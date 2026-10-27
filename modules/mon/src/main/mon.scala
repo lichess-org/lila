@@ -662,8 +662,10 @@ object push:
       val create = send("challengeCreate")
       val accept = send("challengeAccept")
   val googleTokenTime = timer("push.send.googleToken").withoutTags()
-  def firebaseStatus(project: String, typ: String, status: Int) =
-    counter("push.firebase.status").withTags(tags("status" -> status, "project" -> project, "type" -> typ))
+  def firebaseStatus(project: String, typ: String, target: "token" | "fid", status: Int) =
+    counter("push.firebase.status").withTags(
+      tags("status" -> status, "project" -> project, "type" -> typ, "target" -> target)
+    )
 object fishnet:
   object client:
     object result:
