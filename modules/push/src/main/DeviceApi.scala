@@ -32,19 +32,20 @@ final private class DeviceApi(coll: Coll)(using Executor):
 
   def register(user: User, platform: String, deviceId: String)(using ua: UserAgent) =
     lila.mon.push.register.in(platform).increment()
-    coll.update
-      .one(
-        bid(deviceId),
-        Device(
-          _id = deviceId,
-          platform = platform,
-          userId = user.id,
-          seenAt = nowInstant,
-          ua = ua
-        ),
-        upsert = true
-      )
-      .void
+    val device = Device(
+      _id = deviceId,
+      platform = platform,
+      userId = user.id,
+      seenAt = nowInstant,
+      ua = ua
+    )
+    for
+      _ <- coll.update.one(bid(deviceId), device, upsert = true)
+      // The registration token of an app instance starts with its FID: once the app registers its
+      // FID, forget the token, or the device would get every notification twice.
+      _ <- device.isFirebaseInstallationId.so:
+        coll.delete.one(bdoc("_id".regexStart(s"$deviceId:"))).void
+    yield ()
 
   def unregister(user: User) =
     lila.mon.push.register.out.increment()
