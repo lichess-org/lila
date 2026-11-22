@@ -310,11 +310,20 @@ final class Puzzle(env: Env, apiC: => Api) extends LilaController(env):
 
   def apiNext = AnonOrScoped(_.Puzzle.Read):
     fetchRateLimit(rateLimited, cost = if ctx.isAuth then 1 else 5):
-      WithPuzzlePerf:
-        Found(get("angle").fold(PuzzleAngle.mix.some)(PuzzleAngle.find)): angle =>
-          val settings = reqSettings
-          FoundOk(selector.nextPuzzleFor(angle, settings.color.map(some), settings.difficulty.some)):
-            env.puzzle.jsonView(_, none, none, true)
+      invalidPuzzleParams match
+        case Nil =>
+          WithPuzzlePerf:
+            Found(get("angle").fold(PuzzleAngle.mix.some)(PuzzleAngle.find)): angle =>
+              val settings = reqSettings
+              FoundOk(selector.nextPuzzleFor(angle, settings.color.map(some), settings.difficulty.some)):
+                env.puzzle.jsonView(_, none, none, true)
+        case errors => BadRequest(jsonError(errors.mkString(", "))).toFuccess
+
+  private def invalidPuzzleParams(using Req): List[String] = List(
+    get("angle").filter(PuzzleAngle.find(_).isEmpty).map(v => s"Unknown angle: $v"),
+    get("difficulty").filter(PuzzleDifficulty.find(_).isEmpty).map(v => s"Unknown difficulty: $v"),
+    get("color").filter(Color.fromName(_).isEmpty).map(v => s"Unknown color: $v")
+  ).flatten
 
   def frame = Anon:
     InEmbedContext:
