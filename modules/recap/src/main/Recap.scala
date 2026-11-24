@@ -39,6 +39,9 @@ object Recap:
   def availableForMe(mode: play.api.Mode)(using Me) =
     mode.notProd || nowInstant.isAfter(availableAt) || Granter(_.LichessTeam)
 
+  private val promotedUntil = instantOf(yearToRecap + 1, 1, 7, 0, 0)
+  def promoted = nowInstant.isAfter(availableAt) && nowInstant.isBefore(promotedUntil)
+
   case class Counted[A](value: A, count: Int)
   case class Perf(key: PerfKey, games: Int)
 

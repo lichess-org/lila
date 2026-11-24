@@ -173,3 +173,12 @@ object lobby:
         span(trans.site.playChessInStyle())
       )
     )
+
+  def recapLink(year: Int)(using Translate) =
+    a(cls := "lobby__support-link lobby__support-link--recap", href := routes.Recap.home)(
+      iconTag(Icon.BarChart),
+      span(cls := "lobby__support-link__text")(
+        strong(trans.recap.homepageTitle(year)),
+        span(trans.recap.homepageSubtitle())
+      )
+    )

@@ -51,6 +51,23 @@
   }
 }
 
+// the yearly recap, in its own colours
+.lobby__support-link--recap {
+  background: linear-gradient(110deg, #7c3aed, #c026d3 55%, #f43f5e) 0 0 / 200% 100%;
+  transition: background-position 0.4s;
+
+  &:hover {
+    background: linear-gradient(110deg, #7c3aed, #c026d3 55%, #f43f5e) 100% 0 / 200% 100%;
+  }
+
+  icon::before,
+  &:hover icon::before,
+  .lobby__support-link__text,
+  &:hover .lobby__support-link__text {
+    color: #fff;
+  }
+}
+
 .lobby__support a {
   display: flex;
   padding: 0.2em 0.5em;
