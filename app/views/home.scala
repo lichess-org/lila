@@ -33,7 +33,11 @@ def home(homepage: Homepage)(using ctx: Context) =
     ):
       given Option[UserWithPerfs] = homepage.me
       val donateLink = lobby.donateLink
-      val swagLink = lobby.swagLink
+      // the yearly recap takes the place of the swag store while it's fresh
+      val swagLink =
+        if ctx.isAuth && ctx.noBot && lila.recap.Recap.promoted
+        then lobby.recapLink(lila.recap.yearToRecap)
+        else lobby.swagLink
       main(
         cls := List(
           "lobby" -> true,
