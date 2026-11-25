@@ -126,6 +126,5 @@
 	<string name="donateReplay">Replay my recap</string>
 	<string name="donateChangedMyMind">Changed my mind</string>
 	<string name="homepageTitle" comment="Title of the link to the recap on the homepage. %s is the year of the recap">Your %s Lichess Recap</string>
-	<string name="homepageSubtitle" comment="Shown under the title of the link to the recap on the homepage">See how your chess year went</string>
 	<string name="recapReady" comment="%s is the year of the recap">Your %s recap is ready!</string>
 </resources>
