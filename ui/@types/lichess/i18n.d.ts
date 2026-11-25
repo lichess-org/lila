@@ -3301,8 +3301,6 @@ interface I18n {
     gamesYouWon: I18nFormat;
     /** Hi, %s */
     hiUser: I18nFormat;
-    /** See how your chess year went */
-    homepageSubtitle: string;
     /** Your %s Lichess Recap */
     homepageTitle: I18nFormat;
     /** What a chess year you've had! */

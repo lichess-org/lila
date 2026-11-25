@@ -182,6 +182,6 @@ object lobby:
       sparkle,
       span(cls := "lobby__support-link__text")(
         strong(trans.recap.homepageTitle(year)),
-        span(trans.recap.homepageSubtitle())
+        span(trans.recap.recapReady(year))
       )
     )
