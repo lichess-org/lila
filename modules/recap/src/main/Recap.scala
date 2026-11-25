@@ -35,7 +35,7 @@ case class RecapPuzzles(nbs: NbWin = NbWin(), votes: PuzzleVotes = PuzzleVotes()
 
 object Recap:
 
-  private val availableAt = instantOf(yearToRecap, 12, 7, 0, 0)
+  private val availableAt = instantOf(yearToRecap, 12, 8, 0, 0)
   def availableForMe(mode: play.api.Mode)(using Me) =
     mode.notProd || nowInstant.isAfter(availableAt) || Granter(_.LichessTeam)
 
