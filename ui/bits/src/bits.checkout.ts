@@ -39,7 +39,7 @@ export function initModule({
 
   const hasLifetime = $('#freq_lifetime').prop('disabled');
   const $coverFees = $('#cover-fees');
-  const $coverFeesLabel = $('label[for="cover-fees"]');
+  const $coverFeesLabel = $('.cover-fees .form-label');
 
   const toggleInput = ($input: Cash, enable: boolean) =>
     $input.prop('disabled', !enable).toggleClass('disabled', !enable);
