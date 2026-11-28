@@ -43,9 +43,9 @@ final class RacerJson:
       "id" -> race.id,
       "owner" -> race.ownerName,
       "players" -> race.players,
-      "puzzles" -> race.puzzles,
-      "practice" -> race.practice
+      "puzzles" -> race.puzzles
     )
+    .add("practice", race.practice)
     .add("startsAt", race.startsAt)
     .add("finishesAt", race.finishesAt)
     .add("rematch", race.rematch)

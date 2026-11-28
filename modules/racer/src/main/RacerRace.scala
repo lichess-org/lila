@@ -6,7 +6,7 @@ import scalalib.model.Seconds
 import lila.storm.StormPuzzle
 
 case class RacerRace(
-    _id: RacerRace.Id,
+    id: RacerRace.Id,
     owner: RacerPlayer.Id,
     duration: Seconds,
     players: List[RacerPlayer],
@@ -16,9 +16,6 @@ case class RacerRace(
     rematch: Option[RacerRace.Id],
     practice: Boolean = false
 ):
-
-  inline def id = _id
-
   def has(id: RacerPlayer.Id) = players.exists(_.id == id)
 
   def player(id: RacerPlayer.Id) = players.find(_.id == id)
@@ -42,8 +39,9 @@ case class RacerRace(
       )
 
   def startCountdown: Option[RacerRace] =
-    (startsAt.isEmpty && players.sizeIs > (if isLobby then 2 else if practice then 0 else 1))
-      .option(copy(startsAt = nowInstant.plus(countdown.duration).some))
+    val minPlayers = if practice then 1 else if isLobby then 3 else 2
+    (startsAt.isEmpty && players.sizeIs >= minPlayers).option:
+      copy(startsAt = nowInstant.plus(countdown.duration).some)
 
   def startsInMillis = startsAt.map(d => d.toMillis - nowMillis)
 
@@ -64,7 +62,7 @@ object RacerRace:
 
   def make(owner: RacerPlayer.Id, puzzles: List[StormPuzzle], countdown: Seconds, practice: Boolean = false) =
     RacerRace(
-      _id = Id(ThreadLocalRandom.nextString(5)),
+      id = Id(ThreadLocalRandom.nextString(5)),
       owner = owner,
       duration = Seconds(90),
       players = Nil,
