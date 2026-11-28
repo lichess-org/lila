@@ -32,23 +32,15 @@ final class RacerApi(
       join(id, player)
       id
 
-  def createAndJoin(player: RacerPlayer.Id): Fu[RacerRace.Id] =
-    create(player).map: id =>
+  def createAndJoin(player: RacerPlayer.Id, practice: Boolean): Fu[RacerRace.Id] =
+    create(player, Seconds(if practice then 3 else 10), practice).map: id =>
       join(id, player)
       id
 
-  def createPracticeAndJoin(player: RacerPlayer.Id): Fu[RacerRace.Id] =
-    createWithMode(player, Seconds(3), practice = true).map: id =>
-      join(id, player)
-      id
-
-  def create(player: RacerPlayer.Id, countdown: Seconds = Seconds(10)): Fu[RacerRace.Id] =
-    createWithMode(player, countdown, practice = false)
-
-  private def createWithMode(
+  private[racer] def create(
       player: RacerPlayer.Id,
-      countdown: Seconds,
-      practice: Boolean
+      countdown: Seconds = Seconds(10),
+      practice: Boolean = false
   ): Fu[RacerRace.Id] =
     selector.apply.map: puzzles =>
       val race = RacerRace.make(
@@ -70,7 +62,7 @@ final class RacerApi(
   )
 
   def rematch(race: RacerRace, player: RacerPlayer.Id): Fu[RacerRace.Id] =
-    if race.practice then createPracticeAndJoin(player)
+    if race.practice then createAndJoin(player, practice = true)
     else
       race.rematch.flatMap(get) match
         case Some(found) if found.finished => rematch(found, player)
