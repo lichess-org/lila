@@ -30,7 +30,7 @@ export default class StormCtrl implements PuzCtrl {
   vm: StormVm;
   filters: PuzFilters;
   promotion: PromotionCtrl;
-  readonly keyboardMove?: KeyboardMove;
+  keyboardMove?: KeyboardMove;
   ground: Prop<CgApi | false> = prop<CgApi | false>(false);
   flipped = false;
 
@@ -56,19 +56,6 @@ export default class StormCtrl implements PuzCtrl {
       lateStart: false,
     };
     this.promotion = new PromotionCtrl(this.withGround, this.setGround, this.redraw);
-    if (this.pref.keyboardMove)
-      this.keyboardMove = makeKeyboardMove({
-        data: {
-          game: { variant: { key: 'standard' } },
-          player: { color: this.run.pov },
-        },
-        pluginMove: (orig, dest, role) =>
-          this.withGround(g => {
-            if (g.state.movable.dests?.get(orig)?.includes(dest)) this.playUserMove(orig, dest, role);
-          }),
-        redraw: () => requestAnimationFrame(this.redraw),
-        flipNow: this.flip,
-      });
     setTimeout(() => {
       this.run.current.moveIndex = 0;
       this.setGround();
@@ -110,6 +97,7 @@ export default class StormCtrl implements PuzCtrl {
 
   userMove = (orig: Key, dest: Key): void => {
     if (!this.promotion.start(orig, dest, { submit: this.playUserMove })) this.playUserMove(orig, dest);
+    else this.keyboardMove?.update({ fen: this.groundConfig().fen, canMove: false });
   };
 
   playUserMove = (orig: Key, dest: Key, promotion?: Role): void => {
@@ -199,17 +187,29 @@ export default class StormCtrl implements PuzCtrl {
 
   setChessground = (cg: CgApi, fen: FEN): void => {
     this.ground(cg);
-    this.updateKeyboard(cg, fen);
+    if (this.pref.keyboardMove) {
+      this.keyboardMove ??= makeKeyboardMove({
+        data: {
+          game: { variant: { key: 'standard' } },
+          player: { color: this.run.pov },
+        },
+        pluginMove: (orig, dest, role) =>
+          this.withGround(g => {
+            if (g.state.movable.dests?.get(orig)?.includes(dest)) this.playUserMove(orig, dest, role);
+          }),
+        redraw: () => requestAnimationFrame(this.redraw),
+        flipNow: this.flip,
+      });
+      this.keyboardMove.update({ cg, fen, canMove: cg.state.turnColor === this.run.pov });
+      requestAnimationFrame(() => this.redraw());
+    }
   };
-
-  private readonly updateKeyboard = (cg: CgApi, fen: FEN): void =>
-    this.keyboardMove?.update({ cg, fen, canMove: cg.state.turnColor === this.run.pov });
 
   private readonly setGround = () =>
     this.withGround(g => {
       const opts = this.groundConfig();
       g.set(opts);
-      this.updateKeyboard(g, opts.fen);
+      this.keyboardMove?.update({ fen: opts.fen, canMove: g.state.turnColor === this.run.pov });
     });
 
   countWins = (): number => this.run.history.reduce((c, r) => c + (r.win ? 1 : 0), 0);
