@@ -1,4 +1,5 @@
 import type { Api as CgApi } from '@lichess-org/chessground/api';
+import { ctrl as makeKeyboardMove, type KeyboardMove } from 'keyboard-move';
 
 import { prop, type Prop } from 'lib';
 import type { WithGround } from 'lib/game/ground';
@@ -29,6 +30,7 @@ export default class StormCtrl implements PuzCtrl {
   vm: StormVm;
   filters: PuzFilters;
   promotion: PromotionCtrl;
+  readonly keyboardMove?: KeyboardMove;
   ground: Prop<CgApi | false> = prop<CgApi | false>(false);
   flipped = false;
 
@@ -54,6 +56,20 @@ export default class StormCtrl implements PuzCtrl {
       lateStart: false,
     };
     this.promotion = new PromotionCtrl(this.withGround, this.setGround, this.redraw);
+    if (this.pref.keyboardMove)
+      this.keyboardMove = makeKeyboardMove({
+        data: {
+          game: { variant: { key: 'standard' } },
+          player: { color: this.run.pov },
+        },
+        pluginMove: (orig, dest, role) =>
+          this.withGround(g => {
+            if (g.state.movable.dests?.get(orig)?.includes(dest)) this.playUserMove(orig, dest, role);
+          }),
+        // Removing the focused input on the results screen fires blur during the patch.
+        redraw: () => requestAnimationFrame(this.redraw),
+        flipNow: this.flip,
+      });
     setTimeout(() => {
       this.run.current.moveIndex = 0;
       this.setGround();
@@ -98,6 +114,7 @@ export default class StormCtrl implements PuzCtrl {
   };
 
   playUserMove = (orig: Key, dest: Key, promotion?: Role): void => {
+    if (this.run.endAt) return;
     const now = getNow();
     const puzzle = this.run.current;
     if (puzzle.startAt + config.minFirstMoveTime > now) console.log('reverted!');
@@ -178,8 +195,23 @@ export default class StormCtrl implements PuzCtrl {
     return g ? f(g) : undefined;
   };
 
+  groundConfig = (): ReturnType<typeof makeCgOpts> =>
+    makeCgOpts(this.run, !this.run.endAt && this.run.current.moveIndex >= 0, this.flipped);
+
+  setChessground = (cg: CgApi, fen: FEN): void => {
+    this.ground(cg);
+    this.updateKeyboard(cg, fen);
+  };
+
+  private readonly updateKeyboard = (cg: CgApi, fen: FEN): void =>
+    this.keyboardMove?.update({ cg, fen, canMove: cg.state.turnColor === this.run.pov });
+
   private readonly setGround = () =>
-    this.withGround(g => g.set(makeCgOpts(this.run, !this.run.endAt, this.flipped)));
+    this.withGround(g => {
+      const opts = this.groundConfig();
+      g.set(opts);
+      this.updateKeyboard(g, opts.fen);
+    });
 
   countWins = (): number => this.run.history.reduce((c, r) => c + (r.win ? 1 : 0), 0);
 

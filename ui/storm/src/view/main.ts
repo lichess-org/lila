@@ -1,8 +1,9 @@
 import { Chessground as makeChessground } from '@lichess-org/chessground';
+import { render as renderKeyboardMove } from 'keyboard-move';
 
 import { licon } from 'lib/licon';
 import { pubsub } from 'lib/pubsub';
-import { makeCgOpts, povMessage } from 'lib/puz/run';
+import { povMessage } from 'lib/puz/run';
 import { getNow } from 'lib/puz/util';
 import { makeConfig as makeCgConfig } from 'lib/puz/view/chessground';
 import renderClock from 'lib/puz/view/clock';
@@ -19,7 +20,11 @@ export default function (ctrl: StormCtrl): VNode {
   if (ctrl.vm.dupTab) return renderReload(i18n.storm.thisRunWasOpenedInAnotherTab);
   if (ctrl.vm.lateStart) return renderReload(i18n.storm.thisRunHasExpired);
   if (!ctrl.run.endAt) {
-    return div('.storm.storm-app.storm--play', { class: playModifiers(ctrl.run) }, renderPlay(ctrl));
+    return div(
+      '.storm.storm-app.storm--play',
+      { class: { ...playModifiers(ctrl.run), 'keyboard-enabled': !!ctrl.keyboardMove } },
+      renderPlay(ctrl),
+    );
   }
   return main('.storm.storm--end', [renderSummary(ctrl), renderHistory(ctrl)]);
 }
@@ -27,12 +32,8 @@ export default function (ctrl: StormCtrl): VNode {
 const chessground = (ctrl: StormCtrl): VNode =>
   div('.cg-wrap', {
     hook: onInsert(el => {
-      ctrl.ground(
-        makeChessground(
-          el,
-          makeCgConfig(makeCgOpts(ctrl.run, !ctrl.run.endAt, ctrl.flipped), ctrl.pref, ctrl.userMove),
-        ),
-      );
+      const opts = ctrl.groundConfig();
+      ctrl.setChessground(makeChessground(el, makeCgConfig(opts, ctrl.pref, ctrl.userMove)), opts.fen);
       pubsub.on('board.change', (is3d: boolean) =>
         ctrl.withGround(g => {
           g.state.addPieceZIndex = is3d;
@@ -44,13 +45,14 @@ const chessground = (ctrl: StormCtrl): VNode =>
 
 const renderBonus = (bonus: number) => `${bonus}s`;
 
-const renderPlay = (ctrl: StormCtrl): VNode[] => {
+const renderPlay = (ctrl: StormCtrl): (VNode | undefined)[] => {
   const run = ctrl.run;
   const now = getNow();
   const start = now - ctrl.duration;
   const { malus, bonus } = run.modifier;
   return [
     div('.puz-board.main-board', [chessground(ctrl), ctrl.promotion.view()]),
+    ctrl.keyboardMove && renderKeyboardMove(ctrl.keyboardMove),
     div('.puz-side', [
       run.clock.startAt ? renderSolved(ctrl) : startNode,
       div('.puz-clock', [
