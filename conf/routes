@@ -59,6 +59,7 @@ GET   /rel/blocks                      controllers.Relation.blocks(page: Int ?= 
 POST  /rel/:action/:user               controllers.Relation.bcAction(action: String, user: UserStr)
 
 # Insight
+GET   /insights                        controllers.Insight.home
 POST  /insights/refresh/:username      controllers.Insight.refresh(username: UserStr)
 POST  /insights/data/:username         controllers.Insight.json(username: UserStr)
 GET   /insights/:username              controllers.Insight.index(username: UserStr)
