@@ -66,7 +66,6 @@ export default class StormCtrl implements PuzCtrl {
           this.withGround(g => {
             if (g.state.movable.dests?.get(orig)?.includes(dest)) this.playUserMove(orig, dest, role);
           }),
-        // Removing the focused input on the results screen fires blur during the patch.
         redraw: () => requestAnimationFrame(this.redraw),
         flipNow: this.flip,
       });
