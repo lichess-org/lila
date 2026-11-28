@@ -51,13 +51,12 @@ final class RacerApi(
       practice: Boolean
   ): Fu[RacerRace.Id] =
     selector.apply.map: puzzles =>
-      val race = RacerRace
-        .make(
-          owner = player,
-          puzzles = puzzles.grouped(2).flatMap(_.headOption).toList,
-          countdown = countdown,
-          practice = practice
-        )
+      val race = RacerRace.make(
+        owner = player,
+        puzzles = puzzles.grouped(2).flatMap(_.headOption).toList,
+        countdown = countdown,
+        practice = practice
+      )
       store.put(race.id, race)
       mongoCache.put(s"racer.race.${race.id}", true, nowInstant.plusHours(1).some) // for lila-ws
       lila.mon.racer.race(lobby = race.isLobby).increment()
@@ -126,6 +125,7 @@ final class RacerApi(
   private def saveAndPublish(race: RacerRace): Unit =
     save(race)
     publish(race)
+
   private def publish(race: RacerRace): Unit =
     socket.foreach(_.publishState(race))
 
