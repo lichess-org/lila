@@ -710,6 +710,9 @@ importers:
 
   ui/storm:
     dependencies:
+      keyboard-move:
+        specifier: workspace:*
+        version: link:../keyboardMove
       lib:
         specifier: workspace:*
         version: link:../lib
