@@ -78,11 +78,7 @@ function localEvalNodes(ctrl: CevalHandler, evs: NodeEvals): Array<VNode | strin
 }
 
 const renderWdl = (wdl: Wdl): VNode =>
-  span(
-    '.wdl',
-    { title: 'Win / Draw / Loss probability' },
-    wdl.map(v => `${v / 10}%`).join(' / '),
-  );
+  span('.wdl', { title: 'Win / Draw / Loss probability' }, wdl.map(v => `${v / 10}%`).join(' / '));
 
 function threatInfo(ctrl: CevalHandler, threat?: LocalEval | false): string {
   const info = localInfo(ctrl, threat);
@@ -462,13 +458,7 @@ export function renderPvs(ctrl: CevalHandler): VNode | undefined {
 
 const MAX_NUM_MOVES = 16;
 
-function renderPv(
-  threat: boolean,
-  multiPv: number,
-  showWdl: boolean,
-  pv?: PvData,
-  pos?: Position,
-): VNode {
+function renderPv(threat: boolean, multiPv: number, showWdl: boolean, pv?: PvData, pos?: Position): VNode {
   const data: any = {};
   const children: VNode[] = [renderPvWrapToggle()];
   if (pv) {

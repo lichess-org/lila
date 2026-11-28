@@ -70,8 +70,7 @@ export class Protocol {
     else if (parts[0] === 'id' && parts[1] === 'name') this.engineName = parts.slice(2).join(' ');
     else if (parts[0] === 'option' && parts[1] === 'name' && parts[2] === 'UCI_ShowWDL') {
       this.supportsWdl = true;
-    }
-    else if (parts[0] === 'bestmove') {
+    } else if (parts[0] === 'bestmove') {
       const work = this.work;
       this.work = undefined;
       if (work) {
@@ -139,7 +138,8 @@ export class Protocol {
       const pivot = this.work.threatMode ? 0 : 1;
       const ev = this.work.ply % 2 === pivot ? -povEv : povEv;
       const validWdl = povWdl?.every(Number.isFinite) ? povWdl : undefined;
-      const wdl: Wdl | undefined = validWdl && this.work.ply % 2 === pivot ? [validWdl[2], validWdl[1], validWdl[0]] : validWdl;
+      const wdl: Wdl | undefined =
+        validWdl && this.work.ply % 2 === pivot ? [validWdl[2], validWdl[1], validWdl[0]] : validWdl;
 
       // For now, ignore most upperbound/lowerbound messages.
       // However non-primary pvs may only have an upperbound.
