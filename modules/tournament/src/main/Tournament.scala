@@ -148,7 +148,8 @@ case class Tournament(
 
   def startingPosition = position.flatMap(Thematic.byFen)
 
-  lazy val nonOfficialPrize = !isScheduled && lila.gathering.looksLikePrize(s"$name $description")
+  lazy val nonOfficialPrize =
+    payouts.isEmpty && !isScheduled && lila.gathering.looksLikePrize(s"$name $description")
 
   def hasPrize = payouts.nonEmpty || nonOfficialPrize
 
