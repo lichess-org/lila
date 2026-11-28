@@ -27,6 +27,7 @@ export interface Work extends EvalMeta {
   stopRequested: boolean;
   search: SearchBy;
   multiPv: number;
+  showWdl: boolean;
   initialFen: string;
   currentFen: string;
   moves: string[];

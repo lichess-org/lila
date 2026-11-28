@@ -4,7 +4,11 @@ import type { Outcome, Position } from 'chessops';
 export type TreeNodeId = string;
 export type TreePath = string;
 
+// win/draw/loss expectation in permille, from white's point of view
+export type Wdl = [win: number, draw: number, loss: number];
+
 interface ClientEvalBase extends EvalScore {
+  wdl?: Wdl;
   bestmove?: Uci | '(none)';
   ponder?: Uci;
   fen: FEN;
@@ -38,6 +42,7 @@ export interface PvDataServer extends EvalScore {
 
 export interface PvData extends EvalScore {
   moves: string[];
+  wdl?: Wdl;
 }
 
 export interface TablebaseHit {
