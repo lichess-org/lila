@@ -90,7 +90,6 @@ export class Protocol {
       this.swapWork();
     } else if (this.work && !this.work.stopRequested && parts[0] === 'info') {
       this.throwOnFatalError(parts);
-      console.log(parts);
       let depth = 0;
       let nodes;
       let multiPv = 1;
