@@ -20,11 +20,7 @@ export default function (ctrl: StormCtrl): VNode {
   if (ctrl.vm.dupTab) return renderReload(i18n.storm.thisRunWasOpenedInAnotherTab);
   if (ctrl.vm.lateStart) return renderReload(i18n.storm.thisRunHasExpired);
   if (!ctrl.run.endAt) {
-    return div(
-      '.storm.storm-app.storm--play',
-      { class: { ...playModifiers(ctrl.run), 'keyboard-enabled': !!ctrl.keyboardMove } },
-      renderPlay(ctrl),
-    );
+    return div('.storm.storm-app.storm--play', { class: playModifiers(ctrl.run) }, renderPlay(ctrl));
   }
   return main('.storm.storm--end', [renderSummary(ctrl), renderHistory(ctrl)]);
 }

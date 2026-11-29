@@ -187,22 +187,19 @@ export default class StormCtrl implements PuzCtrl {
 
   setChessground = (cg: CgApi): void => {
     this.ground(cg);
-    if (this.pref.keyboardMove) {
-      this.keyboardMove ??= makeKeyboardMove({
-        data: { game: { variant: { key: 'standard' } } },
-        pluginMove: (orig, dest, role) =>
-          this.withGround(g => {
-            if (g.state.movable.dests?.get(orig)?.includes(dest)) this.playUserMove(orig, dest, role);
-          }),
-        redraw: () => requestAnimationFrame(this.redraw),
-      });
-      this.keyboardMove.update({
-        fen: this.makeCgOpts().fen,
-        canMove: cg.state.turnColor === this.run.pov,
-        cg,
-      });
-      requestAnimationFrame(() => this.redraw());
-    }
+    if (!this.pref.keyboardMove) return;
+    const redraw = () => requestAnimationFrame(this.redraw);
+    this.keyboardMove ??= makeKeyboardMove({
+      data: { game: { variant: { key: 'standard' } } },
+      pluginMove: (orig, dest, role) => {
+        const dests = this.withGround(g => g.state.movable.dests);
+        if (dests?.get(orig)?.includes(dest)) this.playUserMove(orig, dest, role);
+      },
+      redraw,
+    });
+    const canMove = cg.state.turnColor === this.run.pov;
+    this.keyboardMove.update({ fen: this.makeCgOpts().fen, canMove, cg });
+    redraw();
   };
 
   private readonly setGround = () =>
