@@ -18,7 +18,6 @@ import type { CevalHandler } from 'lib/ceval/types';
 import { plyColor } from 'lib/game/chess';
 import { endgameShapes } from 'lib/game/endgame';
 import { type WithGround } from 'lib/game/ground';
-import type { MoveRootCtrl } from 'lib/game/moveRootCtrl';
 import { PromotionCtrl } from 'lib/game/promotion';
 import { pubsub } from 'lib/pubsub';
 import { type StoredProp, storedBooleanProp, storedBooleanPropWithEffect, storage } from 'lib/storage';
@@ -183,7 +182,7 @@ export default class PuzzleCtrl implements CevalHandler {
 
   setChessground = (cg: CgApi): void => {
     this.ground(cg);
-    const makeRoot = (): KeyboardMoveRootCtrl & MoveRootCtrl => ({
+    const makeRoot = (): KeyboardMoveRootCtrl => ({
       data: {
         game: { variant: { key: 'standard' } },
         player: { color: this.pov },

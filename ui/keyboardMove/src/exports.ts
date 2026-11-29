@@ -50,7 +50,7 @@ export interface RootData {
 
 export type ArrowKey = 'ArrowUp' | 'ArrowDown' | 'ArrowLeft' | 'ArrowRight';
 
-export interface KeyboardMoveRootCtrl extends Omit<MoveRootCtrl, 'flipNow'> {
+export interface KeyboardMoveRootCtrl extends MoveRootCtrl {
   sendNewPiece?: (role: Role, key: Key, isPredrop: boolean) => void;
   userJumpPlyDelta?: (plyDelta: Ply) => void;
   handleArrowKey?: (arrowKey: ArrowKey) => void;
