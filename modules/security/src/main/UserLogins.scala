@@ -172,10 +172,10 @@ final class UserLoginsApi(
 
 object UserLogins:
 
-  case class OtherUser[U](user: U, ips: Set[IpAddress], fps: Set[FingerHash]):
+  case class OtherUser[U](user: U, ips: Set[IpAddress], fps: Set[FingerHash], email: Boolean):
     val nbIps = ips.size
     val nbFps = fps.size
-    val score = nbIps + nbFps + nbIps * nbFps
+    val score = nbIps + nbFps + nbIps * nbFps + email.so(1000)
   object OtherUser:
     given [U: AtInstant] => AtInstant[OtherUser[U]] = _.user.atInstant
 
