@@ -72,6 +72,7 @@ export default class RacerCtrl implements PuzCtrl {
     this.vm = {
       alreadyStarted: defined(opts.data.startsIn) && opts.data.startsIn <= 0,
     };
+    if (this.vm.alreadyStarted && this.race.practice) site.redirect('/racer');
     this.countdown = new Countdown(
       this.run.clock,
       () => {
