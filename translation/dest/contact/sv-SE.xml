@@ -60,7 +60,6 @@
   <string name="falsePositives">Falska positiva saker händer ibland, och vi beklagar det.</string>
   <string name="ifLegit">Om ditt överklagande är giltigt, kommer vi att häva förbudet så fort som möjligt.</string>
   <string name="accountLost">Men om du verkligen använde motorhjälp, om så bara en gång, då är ditt konto tyvärr förlorat.</string>
-  <string name="doNotDeny">Förneka inte om du har fuskat. Om du vill få skapa ett nytt konto, bara erkänna vad du gjorde, och visa att du förstod att det var ett misstag.</string>
   <string name="otherRestriction">Annan begränsning</string>
   <string name="collaboration">Samarbete, juridiskt och kommersiellt</string>
   <string name="monetizing">Tjäna pengar på Lichess</string>

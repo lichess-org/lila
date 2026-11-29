@@ -59,7 +59,6 @@
   <string name="falsePositives">Лажно позитивни резултати се десе понекад и нама је жао због тога.</string>
   <string name="ifLegit">Ако је твоја жалба легитимна, уклонићемо забрану што пре.</string>
   <string name="accountLost">Међутим, ако си ипак користио/ла рачунарску помоћ, макар једном, онда је твој налог нажалост изгубљен.</string>
-  <string name="doNotDeny">Немој порицати варање. Ако желиш да ти буде дозвољено да направиш нови налог, само признај шта си урадио/ла и покажи да разумеш да је то била грешка.</string>
   <string name="otherRestriction">Друго ограничење</string>
   <string name="collaboration">Сарадња, легално, комерцијално</string>
   <string name="monetizing">Монетизовање Lichess-а</string>

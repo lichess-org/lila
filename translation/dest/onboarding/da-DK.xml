@@ -3,6 +3,8 @@
   <string name="logInAsUsername">Log ind som %s</string>
   <string name="welcome">Velkommen!</string>
   <string name="welcomeToLichess">Velkommen til lichess.org!</string>
+  <string name="welcomeToLichessX">Velkommen til Lichess, %s!</string>
+  <string name="verifyYourAccount">Bekræft din konto</string>
   <string name="thisIsYourProfilePage">Dette er din profilside.</string>
   <string name="enabledKidModeSuggestion">Skal et barn bruge denne konto? Det kan være en god idé at aktivere %s.</string>
   <string name="whatNowSuggestions">Hvad nu? Her er et par forslag:</string>

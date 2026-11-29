@@ -705,7 +705,6 @@
   <string name="xIsAFreeYLibreOpenSourceChessServer">وبگاه %1$s (%2$s) رایگان، آزاد، بی‌تبلیغ و با کارسازِ متن‌بازِ شطرنج است.</string>
   <string name="really">واقعاً</string>
   <string name="lichessUpdates">خوراکِ Lichess</string>
-  <string name="allUpdates">همهٔ روزامدها</string>
   <string name="contribute">مشارکت</string>
   <string name="changelog">تغییرشرح</string>
   <string name="termsOfService">شرایطِ استفاده</string>
@@ -855,6 +854,8 @@
   <string name="hue">فام</string>
   <string name="boardReset">بازنشاندن به رنگ‌های پیش‌فرض</string>
   <string name="pieceSet">نوع مهره</string>
+  <string name="showLess">نمایش کمتر</string>
+  <string name="showMore">نمایش بیشتر</string>
   <string name="embedInYourWebsite">قرار دادن در وبگاه خود</string>
   <string name="usernameAlreadyUsed">این نام کاربری در حال حاضر انتخاب شده است.لطفا نام دیگری انتخاب کنید.</string>
   <string name="usernamePrefixInvalid">نام کاربری باید با حرف شروع شود.</string>

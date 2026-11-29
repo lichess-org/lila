@@ -667,7 +667,6 @@
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s は無料 (%2$s)・自由・広告なし・オープンソースのチェス サーバです。</string>
   <string name="really">本当に</string>
   <string name="lichessUpdates">Lichess フィード</string>
-  <string name="allUpdates">すべてのアップデート</string>
   <string name="contribute">力を貸す</string>
   <string name="changelog">変更ログ</string>
   <string name="termsOfService">利用規約（英文）</string>
@@ -814,6 +813,8 @@
   <string name="hue">色</string>
   <string name="boardReset">色をデフォルトに戻す</string>
   <string name="pieceSet">駒のデザイン</string>
+  <string name="showLess">少なく表示</string>
+  <string name="showMore">さらに表示</string>
   <string name="embedInYourWebsite">自分のウェブサイトに埋め込む</string>
   <string name="usernameAlreadyUsed">このユーザー名は既に使用されています。別の名前にしてください。</string>
   <string name="usernamePrefixInvalid">ユーザー名の最初は英字でなくてはなりません。</string>

@@ -24,7 +24,6 @@
   <string name="teachingMethod">Metod för undervisning</string>
   <string name="publicStudies">Offentliga studier</string>
   <string name="youtubeVideos">YouTube-videor</string>
-  <string name="allCountries">Alla länder</string>
   <string name="lastLogin">Senaste inloggning</string>
   <string name="lichessRating">Lichess rating</string>
 </resources>

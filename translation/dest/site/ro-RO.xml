@@ -740,7 +740,6 @@ Prieteni jucând: %2$s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s este un server de șah gratuit (%2$s), fără reclame și open-source.</string>
   <string name="really">pe bune</string>
   <string name="lichessUpdates">Noutăți Lichess</string>
-  <string name="allUpdates">Toate actualizările</string>
   <string name="contribute">Contribuie</string>
   <string name="changelog">Jurnal de schimbări</string>
   <string name="termsOfService">Termeni și condiții</string>
@@ -891,6 +890,8 @@ Prieteni jucând: %2$s</string>
   <string name="hue">Nuanță</string>
   <string name="boardReset">Resetează culorile la valorile implicite</string>
   <string name="pieceSet">Set de piese</string>
+  <string name="showLess">Arată mai puțin</string>
+  <string name="showMore">Arată mai mult</string>
   <string name="embedInYourWebsite">Incorporează în site-ul tău</string>
   <string name="usernameAlreadyUsed">Numele de utilizator este deja folosit, te rugăm să încerci altul.</string>
   <string name="usernamePrefixInvalid">Numele de utilizator trebuie să înceapă cu o literă.</string>

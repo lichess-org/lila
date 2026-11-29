@@ -776,7 +776,6 @@ Znajomi grający: %2$s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s jest %2$s darmowym, wolnym, pozbawionym reklam, otwartym serwisem szachowym.</string>
   <string name="really">naprawdę</string>
   <string name="lichessUpdates">Aktualności Lichess</string>
-  <string name="allUpdates">Wszystkie aktualności</string>
   <string name="contribute">Wsparcie</string>
   <string name="changelog">Dziennik zmian</string>
   <string name="termsOfService">Regulamin</string>
@@ -929,6 +928,8 @@ Znajomi grający: %2$s</string>
   <string name="hue">Odcień</string>
   <string name="boardReset">Przywróć domyślne kolory</string>
   <string name="pieceSet">Zestaw bierek</string>
+  <string name="showLess">Pokaż mniej</string>
+  <string name="showMore">Pokaż więcej</string>
   <string name="embedInYourWebsite">Osadź na swojej stronie internetowej</string>
   <string name="usernameAlreadyUsed">Ta nazwa użytkownika jest już zajęta, wybierz inną.</string>
   <string name="usernamePrefixInvalid">Nazwa użytkownika musi zaczynać się literą.</string>

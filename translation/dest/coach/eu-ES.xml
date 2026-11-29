@@ -24,7 +24,6 @@
   <string name="teachingMethod">Irakasteko metodologia</string>
   <string name="publicStudies">Azterlan publikoak</string>
   <string name="youtubeVideos">YouTubeko bideoak</string>
-  <string name="allCountries">Herrialde guztiak</string>
   <string name="lastLogin">Noiz sartu den azken aldiz</string>
   <string name="lichessRating">Lichesseko sailkapena</string>
 </resources>

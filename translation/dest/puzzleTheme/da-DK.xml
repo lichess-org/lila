@@ -115,7 +115,7 @@
   <string name="pin">Binding</string>
   <string name="pinDescription">En taktik med bindinger, hvor en brik er ude af stand til at bevæge sig uden at afdække et angreb på en brik af højere værdi.</string>
   <string name="promotion">Bondeforvandling</string>
-  <string name="promotePawnToQueenRookOrMinor">Forfrem en af dine bønder til en dronning, et tårn eller en mindre brik.</string>
+  <string name="promotePawnToQueenRookOrMinor">Forvandl en af dine bønder til en dronning, et tårn eller en let officer.</string>
   <string name="queenEndgame">Dronningeslutspil</string>
   <string name="queenEndgameDescription">Et slutspil med kun dronninger og bønder.</string>
   <string name="queenRookEndgame">Dronning og tårn-slutspil</string>

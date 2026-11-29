@@ -704,7 +704,6 @@ Amigos jugando: %2$s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s es un servidor de ajedrez libre y gratuito (%2$s) de código abierto y sin publicidad.</string>
   <string name="really">realmente</string>
   <string name="lichessUpdates">Canal de Lichess</string>
-  <string name="allUpdates">Todas las actualizaciones</string>
   <string name="contribute">Contribuir</string>
   <string name="changelog">Registro de cambios</string>
   <string name="termsOfService">Condiciones del servicio</string>
@@ -853,6 +852,8 @@ Amigos jugando: %2$s</string>
   <string name="hue">Tono</string>
   <string name="boardReset">Restablecer los colores predeterminados</string>
   <string name="pieceSet">Estilo de piezas</string>
+  <string name="showLess">Mostrar menos</string>
+  <string name="showMore">Mostrar más</string>
   <string name="embedInYourWebsite">Añadir a mi sitio</string>
   <string name="usernameAlreadyUsed">Este nombre de usuario ya existe. Pruebe con otro, por favor.</string>
   <string name="usernamePrefixInvalid">El nombre de usuario debe comenzar con una letra.</string>
