@@ -6,7 +6,7 @@ import { capitalize } from '@/game';
 
 import type { Run } from './interfaces';
 
-export const makeCgOpts = (run: Run, canMove: boolean, flipped: boolean): CgConfig & { fen: FEN } => {
+export const makeCgOpts = (run: Run, canMove: boolean, flipped: boolean): CgConfig => {
   const cur = run.current;
   const pos = cur.position();
   return {

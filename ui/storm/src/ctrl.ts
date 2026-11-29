@@ -97,7 +97,7 @@ export default class StormCtrl implements PuzCtrl {
 
   userMove = (orig: Key, dest: Key): void => {
     if (!this.promotion.start(orig, dest, { submit: this.playUserMove })) this.playUserMove(orig, dest);
-    else this.keyboardMove?.update({ fen: this.makeCgOpts().fen, canMove: false });
+    else if (this.keyboardMove) this.updateKeyboardMove(this.makeCgOpts().fen, false);
   };
 
   playUserMove = (orig: Key, dest: Key, promotion?: Role): void => {
@@ -182,7 +182,7 @@ export default class StormCtrl implements PuzCtrl {
     return g ? f(g) : undefined;
   };
 
-  makeCgOpts = (): ReturnType<typeof makeCgOpts> =>
+  makeCgOpts = (): CgConfig =>
     makeCgOpts(this.run, !this.run.endAt && this.run.current.moveIndex >= 0, this.flipped);
 
   setChessground = (cg: CgApi): void => {
@@ -199,9 +199,9 @@ export default class StormCtrl implements PuzCtrl {
         if (dests?.get(orig)?.includes(dest)) this.playUserMove(orig, dest, role);
       },
       redraw,
+      flipNow: this.flip,
     });
-    const canMove = cg.state.turnColor === this.run.pov;
-    this.keyboardMove.update({ fen: this.makeCgOpts().fen, canMove, cg });
+    this.updateKeyboardMove(this.makeCgOpts().fen, cg.state.turnColor === this.run.pov, cg);
     redraw();
   };
 
@@ -209,8 +209,12 @@ export default class StormCtrl implements PuzCtrl {
     this.withGround(g => {
       const opts = this.makeCgOpts();
       g.set(opts);
-      this.keyboardMove?.update({ fen: opts.fen, canMove: g.state.turnColor === this.run.pov });
+      this.updateKeyboardMove(opts.fen, g.state.turnColor === this.run.pov, g);
     });
+
+  private updateKeyboardMove(fen: FEN | undefined, canMove: boolean, cg?: CgApi): void {
+    if (fen) this.keyboardMove?.update({ fen, canMove, cg });
+  }
 
   countWins = (): number => this.run.history.reduce((c, r) => c + (r.win ? 1 : 0), 0);
 
