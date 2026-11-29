@@ -7,7 +7,7 @@
 Anything even slightly inappropriate could get your account closed.</string>
   <string name="emptyTournamentName">Leave blank and the tournament will be named after a notable chess player.</string>
   <string name="tournDescription">Tournament description</string>
-  <string name="tournDescriptionHelp">Anything special you want to tell the participants? Try to keep it short. You can add links using Markdown, for example [text](https://example.com)</string>
+  <string name="tournDescriptionHelp">Anything special you want to tell the players? Try to keep it short. You can add links using Markdown, for example [text](https://example.com).</string>
 
   <string name="clockInitialTime">Clock initial time</string>
   <string name="clockIncrement">Clock increment</string>
@@ -18,27 +18,28 @@ Anything even slightly inappropriate could get your account closed.</string>
 &lt;br&gt;Leave blank to start games from the normal initial position.</string>
 
   <string name="startDate">Start date</string>
-  <string name="timeBeforeTournamentStarts">Time before tournament starts</string>
+  <string name="timeBeforeTournamentStarts">Time until the tournament starts</string>
   <string name="customStartDate">Custom start date</string>
-  <string name="customStartDateHelp">In your own local timezone. This overrides the "Time before tournament starts" setting</string>
+  <string name="customStartDateHelp">The time you pick is in your local timezone.
+A custom start date overrides the "Time until the tournament starts" setting.</string>
 
   <string name="entryConditions">Entry conditions</string>
   <string name="tournamentEntryCode">Tournament entry code</string>
-  <string name="makePrivateTournament">Make the tournament private, and restrict access with a password</string>
-  <string name="onlyMembersOfTeam">Only members of team</string>
+  <string name="makePrivateTournament">Make the tournament private and require an entry code to join.</string>
+  <string name="onlyMembersOfTeam">Only members of the selected team</string>
   <string name="minimumRatedGames">Minimum rated games</string>
   <string name="minimumAccountAge">Minimum account age</string>
-  <string name="titledPlayersBypassRestriction">Titled players bypass this restriction.</string>
+  <string name="titledPlayersBypassRestriction">Titled players are exempt from this restriction.</string>
   <string name="minimumRating">Minimum rating</string>
-  <string name="maximumWeeklyRating">Maximum weekly rating</string>
+  <string name="maximumWeeklyRating">Maximum rating (weekly)</string>
   <string name="predefinedUsers">Only allow specific players to join</string>
-  <string name="predefinedUsersHelp">Enter one username per line. Only these players will be allowed to join.
+  <string name="predefinedUsersHelp">Enter one username per line.
 Leave blank to allow all eligible players.</string>
   <string name="onlyTitled">Only titled players</string>
   <string name="onlyTitledHelp">Require an official title to join the tournament</string>
   <string name="allowBotAccounts">Allow bot accounts</string>
   <string name="allowBotAccountsDescription">Let &lt;a href='%s' target='_blank'&gt;bots&lt;/a&gt; join the tournament and play using their engines.
-  &lt;br&gt;Many human players prefer tournaments without bots.</string>
+&lt;br&gt;Many human players prefer tournaments without bots.</string>
 
   <string name="features">Features</string>
   <string name="allowBerserk">Allow Berserk</string>

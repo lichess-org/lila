@@ -6535,7 +6535,7 @@ interface I18n {
     clockInitialTime: string;
     /** Custom start date */
     customStartDate: string;
-    /** In your own local timezone. This overrides the "Time before tournament starts" setting */
+    /** The time you pick is in your local timezone. */
     customStartDateHelp: string;
     /** Leave blank and the tournament will be named after a notable chess player. */
     emptyTournamentName: string;
@@ -6543,9 +6543,9 @@ interface I18n {
     entryConditions: string;
     /** Features */
     features: string;
-    /** Make the tournament private, and restrict access with a password */
+    /** Make the tournament private and require an entry code to join. */
     makePrivateTournament: string;
-    /** Maximum weekly rating */
+    /** Maximum rating (weekly) */
     maximumWeeklyRating: string;
     /** Minimum account age */
     minimumAccountAge: string;
@@ -6555,7 +6555,7 @@ interface I18n {
     minimumRating: string;
     /** New tournament */
     newTournament: string;
-    /** Only members of team */
+    /** Only members of the selected team */
     onlyMembersOfTeam: string;
     /** Only titled players */
     onlyTitled: string;
@@ -6567,7 +6567,7 @@ interface I18n {
     positionInputHelp: string;
     /** Only allow specific players to join */
     predefinedUsers: string;
-    /** Enter one username per line. Only these players will be allowed to join. */
+    /** Enter one username per line. */
     predefinedUsersHelp: string;
     /** Rated */
     rated: string;
@@ -6579,15 +6579,15 @@ interface I18n {
     startDate: string;
     /** Starting position */
     startPosition: string;
-    /** Time before tournament starts */
+    /** Time until the tournament starts */
     timeBeforeTournamentStarts: string;
-    /** Titled players bypass this restriction. */
+    /** Titled players are exempt from this restriction. */
     titledPlayersBypassRestriction: string;
     /** Tournament entry code */
     tournamentEntryCode: string;
     /** Tournament description */
     tournDescription: string;
-    /** Anything special you want to tell the participants? Try to keep it short. You can add links using Markdown, for example [text](https://example.com) */
+    /** Anything special you want to tell the players? Try to keep it short. You can add links using Markdown, for example [text](https://example.com). */
     tournDescriptionHelp: string;
   };
   ublog: {
