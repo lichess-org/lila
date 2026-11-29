@@ -190,7 +190,10 @@ export default class StormCtrl implements PuzCtrl {
     if (!this.pref.keyboardMove) return;
     const redraw = () => requestAnimationFrame(this.redraw);
     this.keyboardMove ??= makeKeyboardMove({
-      data: { game: { variant: { key: 'standard' } } },
+      data: {
+        game: { variant: { key: 'standard' } },
+        player: { color: this.run.pov },
+      },
       pluginMove: (orig, dest, role) => {
         const dests = this.withGround(g => g.state.movable.dests);
         if (dests?.get(orig)?.includes(dest)) this.playUserMove(orig, dest, role);

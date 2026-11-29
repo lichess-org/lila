@@ -44,7 +44,7 @@ export interface KeyboardMove {
 
 export interface RootData {
   game: { variant: { key: VariantKey } };
-  player?: { color: Color | 'both' };
+  player: { color: Color | 'both' };
   opponent?: { color: Color; user?: { username: string } };
 }
 
@@ -95,8 +95,7 @@ export function ctrl(root: KeyboardMoveRootCtrl): KeyboardMove {
     drop(key, piece) {
       const role = charToRole(piece);
       const crazyhousePockets = root.getCrazyhousePockets?.();
-      const playerColor = root.data.player?.color;
-      const color = playerColor === 'both' ? cg.state.movable.color : playerColor;
+      const color = root.data.player.color === 'both' ? cg.state.movable.color : root.data.player.color;
       // Unable to determine what color we are
       if (!color || color === 'both') return;
       // Crazyhouse not set up properly
