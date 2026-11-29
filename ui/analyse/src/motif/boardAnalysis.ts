@@ -119,7 +119,14 @@ export function detectPins(cb: Board): Pin[] {
       }
     }
   }
-  return pins;
+  // one pin per pinned square, preferring an absolute pin
+  const byPinned = new Map<Square, Pin>();
+  for (const pin of pins) {
+    const kept = byPinned.get(pin.pinned);
+    if (!kept || (cb.get(pin.target)?.role === 'king' && cb.get(kept.target)?.role !== 'king'))
+      byPinned.set(pin.pinned, pin);
+  }
+  return [...byPinned.values()];
 }
 
 const epTargetPawnSq = (epSquare: Square): Square =>
