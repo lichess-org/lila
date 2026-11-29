@@ -64,7 +64,6 @@
   <string name="falsePositives">Batzuetan positibo faltsuak gertatzen dira, barkatu.</string>
   <string name="ifLegit">Zure kexa zuzena bada, debekua berehala kenduko dugu.</string>
   <string name="accountLost">Baina motore baten laguntza erabili baduzu, nahiz eta behin izan, zure kontua galdu egingo duzu.</string>
-  <string name="doNotDeny">Ez ukatu tranpak egin dituzula. Beste kontu bat sortzen uztea nahi baduzu, onartu egin duzuna eta erakutsiguzu egindakoa errore bat zela ulertu duzula.</string>
   <string name="otherRestriction">Beste murriztapen batzuk</string>
   <string name="collaboration">Laguntza, lege-laguntza, salmenta laguntza</string>
   <string name="monetizing">Lichessekin dirua egiten</string>

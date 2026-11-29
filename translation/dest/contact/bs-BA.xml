@@ -61,7 +61,6 @@
   <string name="falsePositives">Ponekad lažni rezultat analize dovede do blokiranja računa, i izvinjavamo se zbog toga.</string>
   <string name="ifLegit">Ako se vaša žalba uvaži, zabrana će biti hitno uklonjena.</string>
   <string name="accountLost">Međutim, ako ste zaista koristili pomoć računara, čak i samo jednom, Vaš je račun nažalost izgubljen.</string>
-  <string name="doNotDeny">Ne poričite da ste varali. Ako želite da vam se dozvoli da kreirate novi korisnički račun, samo priznajte šta ste učinili i pokažite da ste shvatili da je to bila greška.</string>
   <string name="otherRestriction">Neko drugo ograničenje</string>
   <string name="collaboration">Saradnja, pravna, komercijalna</string>
   <string name="monetizing">Unovčenje Lichess-a</string>

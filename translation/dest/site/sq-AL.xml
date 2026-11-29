@@ -692,7 +692,6 @@ Shokë që po luajnë: %2$s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s është një shërbyes shahu i lirë (%2$s), “libre”, pa reklama, me burim të hapët.</string>
   <string name="really">për vërtetë</string>
   <string name="lichessUpdates">Prurje Lichess</string>
-  <string name="allUpdates">Krejt përditësimet</string>
   <string name="contribute">Jepni ndihmesë</string>
   <string name="changelog">Regjistër ndryshimesh</string>
   <string name="termsOfService">Kushte Shërbimi</string>
@@ -828,6 +827,8 @@ Shokë që po luajnë: %2$s</string>
   <string name="hue">Ngjyrim</string>
   <string name="boardReset">Riktheji ngjyrat te parazgjedhjet</string>
   <string name="pieceSet">Figura</string>
+  <string name="showLess">Shfaq më pak</string>
+  <string name="showMore">Shfaq më shumë</string>
   <string name="embedInYourWebsite">Trupëzojeni në sajtin tuaj</string>
   <string name="usernameAlreadyUsed">Ky emër përdoruesi është tashmë në përdorim, ju lutemi, provoni një tjetër.</string>
   <string name="usernamePrefixInvalid">Emri i përdoruesit duhet të fillojë me një shkronjë.</string>

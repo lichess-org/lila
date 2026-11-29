@@ -60,7 +60,6 @@
   <string name="falsePositives">Talvolta si verificano falsi positivi, e ce ne dispiace.</string>
   <string name="ifLegit">Se il tuo ricorso è legittimo, sospenderemo il ban il prima possibile.</string>
   <string name="accountLost">Tuttavia, se hai effettivamente utilizzato l\'assistenza del motore, anche solo una volta, il tuo account purtroppo va perso.</string>
-  <string name="doNotDeny">Non negare di aver imbrogliato. Se vuoi essere autorizzato a creare un nuovo account, devi solo ammettere ciò che hai fatto, e mostrare che hai capito che era un errore.</string>
   <string name="otherRestriction">Altre restrizioni</string>
   <string name="collaboration">Collaborazione, legale, commerciale</string>
   <string name="monetizing">Monetizzando Lichess</string>

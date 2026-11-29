@@ -24,7 +24,7 @@
   <string name="teachingMethod">منهجية التدريس</string>
   <string name="publicStudies">دراسات عامة</string>
   <string name="youtubeVideos">فيديوهات اليوتيوب</string>
-  <string name="allCountries">كافة الدول</string>
+  <string name="allRegions">جميع المناطق</string>
   <string name="lastLogin">آخر تواجد</string>
   <string name="lichessRating">تقييم Lichess</string>
 </resources>

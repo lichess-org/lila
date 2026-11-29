@@ -10,6 +10,11 @@
 	<string name="timeDedication" comment="Shown to players who played more than 10 days of chess this year">Aceasta este o dedicare serioasă!</string>
 	<string name="timeEveryMinuteCounted" comment="Shown to players who played between 5 and 10 days of chess this year">Fiecare dintre aceste minute contează.</string>
 	<string name="timeWellSpent" comment="Shown to players who played less than 5 days of chess this year">Timp cheltuit bine, mutare cu mutare.</string>
+	<plurals name="timeLordOfTheRings" comment="%s is a number. The Lord of the Rings extended trilogy lasts about 11 hours and 26 minutes">
+		<item quantity="one">Ai fi putut viziona versiunea extinsă a Stăpânului Inelelor o dată.</item>
+		<item quantity="few">Ai fi putut viziona versiunea extinsă a Stăpânului Inelelor de %s ori</item>
+		<item quantity="other">Ai fi putut viziona versiunea extinsă a Stăpânului Inelelor de %s ori</item>
+	</plurals>
 	<string name="timeHowManyMoves">Câte mutări ai jucat în tot timpul acela?</string>
 	<plurals name="nbMovesPlayed">
 		<item quantity="one">o mutare jucată</item>

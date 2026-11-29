@@ -88,6 +88,10 @@
 		<item quantity="one">Bu yıl, Lichess\'te yaklaşık %s dakika oynadınız!</item>
 		<item quantity="other">Bu yıl, Lichess\'te yaklaşık %s dakika oynadınız!</item>
 	</plurals>
+	<string name="donateConsiderMonthly" comment="%s is a duration e.g. '5 minutes'">Bunlardan keyif aldıysanız, her ay küresel çalışma süresinin %s\'i kadar bağış yapmayı düşünebilirsiniz:</string>
+	<string name="donateConsiderOnce" comment="%s is a duration e.g. '60 minutes'">Bunlardan keyif aldıysanız, küresel çalışma süresinin %s\'i kadar bağış yapmayı düşünebilirsiniz:</string>
+	<string name="donateConsiderMonthlyNoGames" comment="For players who did not play this year. %s is a duration e.g. '5 minutes'">Lütfen her ay küresel çalışma süresinin %s\'i kadar bağış yapmayı değerlendirin:</string>
+	<string name="donateConsiderOnceNoGames" comment="For players who did not play this year. %s is a duration e.g. '60 minutes'">Lütfen küresel çalışma süresinin %s\'i kadar bağış yapmayı değerlendirin:</string>
 	<string name="donateNotToday">Bugün değil</string>
 	<string name="donateAnotherAmount" comment="Link to the donation page, where any amount can be chosen">Başka bir tutarda bağış yap</string>
 	<string name="donateCharity">Lichess bir yardım kuruluşudur.</string>

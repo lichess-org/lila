@@ -31,7 +31,7 @@
   <string name="fairPlayPage">side om fair play</string>
   <string name="youCanUseOpeningBookNoEngine">På Lichess er den primære forskel i reglerne for korrespondance-skak, at en åbningsbog er tilladt. Brugen af skakmotorer er stadig forbudt og vil resultere i en anmærkning for skakmotor-assistance. Selvom ICCF tillader brug af skakmotor i korrespondance, er dette ikke tilfælder på Lichess.</string>
   <string name="gameplay">Spilforløb</string>
-  <string name="howBulletBlitzEtcDecided">Hvordan afgøres forskellen mellem Bullet, Blitz og andre tidskontroller?</string>
+  <string name="howBulletBlitzEtcDecided">Hvordan afgøres forskellen mellem Bullet, Lyn og andre tidskontroller?</string>
   <string name="basedOnGameDuration">Tidskontroller på Lichess er baseret på en estimeret varighed af partiet = %1$s
   For eksempel er den estimeret varighed af et 5+3 parti 5 * 60 + 40 * 3 = 420 sekunder.</string>
   <string name="durationFormula">(starttid på uret) + 40 * (tillægstid)</string>
@@ -66,6 +66,7 @@ Det beskrives i sektion 3.7 (d) af de %2$s:
 Tjek %3$s for dette træk og for at øve det.</string>
   <string name="goodIntroduction">god introduktion</string>
   <string name="lichessTraining">Lichess træning</string>
+  <string name="watchIMRosenCheckmate">Se International Mester Eric Rosen sætte skakmat &lt;a href=\'%s\' target=\'_blank\'&gt;en passant&lt;/a&gt;.</string>
   <string name="threefoldRepetition">Trækgentagelse</string>
   <string name="threefoldRepetitionExplanation">Hvis en stilling forekommer tre gange, kan spillere forlange remis ved %1$s. Lichess implementerer de officielle FIDE-regler som beskrevet i Artikel 9.2 i %2$s.</string>
   <string name="threefoldRepetitionLowerCase">trækgentagelse</string>

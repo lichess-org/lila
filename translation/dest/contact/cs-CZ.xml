@@ -54,6 +54,9 @@
   <string name="ratedGame">Ujistěte se, že jste hráli hodnocenou hru. Neformální hry neovlivňují hodnocení hráčů.</string>
   <string name="botRatingAbuse">Za určitých okolností při hraní proti účtu bota hodnocená hra neudělí žádné body, pokud je zjištěno, že hráč zneužívá bota jen pro změnu hodnocení.</string>
   <string name="errorPage">Chybová stránka</string>
+  <string name="reportTheBug">Můžete to nahlásit:</string>
+  <string name="securityVulnerability">Bezpečnostní zranitelnost</string>
+  <string name="otherBug">Jiná chyba</string>
   <string name="learnHowToMakeBroadcasts">Naučte se vytvořit své vlastní vysílání na Lichess</string>
   <string name="banAppeal">Žádost o zákaz nebo IP omezení</string>
   <string name="engineAppeal">Ozčnačení za engine nebo podvádění</string>
@@ -61,7 +64,7 @@
   <string name="falsePositives">Někdy dochází k falešným označením, a to je nám líto.</string>
   <string name="ifLegit">Pokud je vaše odvolání oprávněné, zrušíme zákaz co nejdříve.</string>
   <string name="accountLost">Pokud jste však skutečně použili pomoc enginu, a to i jednou, pak je váš účet bohužel ztracen.</string>
-  <string name="doNotDeny">Nepopírejte podvádění. Pokud chcete mít možnost vytvořit nový účet, stačí připustit, co jste udělali, a ukázat, že jste pochopili, že to byla chyba.</string>
+  <string name="admitMistakeForNewAccount">Pokud chcete dostat možnost vytvoření nového účtu, nepopírejte, že jste podváděl. Místo toho přiznejte, co jste udělal, a dejte najevo, že chápete, že to byla chyba.</string>
   <string name="otherRestriction">Jiné omezení</string>
   <string name="collaboration">Spolupráce, právo, komerce</string>
   <string name="monetizing">Monetizace Lichess</string>
@@ -73,11 +76,13 @@
   <string name="noneOfTheAbove">Nic z výše uvedených</string>
   <string name="sendEmailAt">Pošlete nám e-mail na %s.</string>
   <string name="explainYourRequest">Prosím, vysvětlete svůj požadavek jasně a důkladně. Zadejte své Lichess uživatelské jméno a veškeré informace, které nám mohou pomoci s pomocí vám.</string>
+  <string name="monetiseNotInterested">Nemáme zájem Lichess jakkoli monetizovat.</string>
   <string name="monetiseNoAdsTrackingOrTraffic">Nikdy nebudeme zobrazovat žádné reklamy, nebudeme sledovat naše hráče a nebudeme prodávat ani kupovat provoz ani uživatele.</string>
   <string name="monetiseNoMarketingEmail">Prosím, neposílejte nám e-maily o marketingu, trackingu nebo reklamě.</string>
   <string name="monetiseEncourageEveryoneTo" comment="string is value of key monetiseBlockAllAdsAndTrackers">Všem doporučujeme %s.</string>
   <string name="monetiseBlockAllAdsAndTrackers">blokovat reklamy a trackery</string>
   <string name="broadcastTournamentOnLichess">Vysílat turnaj na Lichess</string>
   <string name="ifYouWantToBroadcastClause1">Pokud si přejete oficiálně vysílat turnaj na Lichess, nebo máte jakékoliv dotazy ohledně našich vysílání:</string>
+  <string name="ifYouWantToBroadcastClause2" comment="string1 is Lichess email, string2 is value of key ourDiscordServer">Prosím kontaktujte náš vysílací tým na %1$s nebo na %2$s.</string>
   <string name="ourDiscordServer">náš Discord server</string>
 </resources>

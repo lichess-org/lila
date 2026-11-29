@@ -64,7 +64,6 @@
   <string name="falsePositives">Vahel tuleb ette võltspositiivseid ja palume selle eest vabandust.</string>
   <string name="ifLegit">Kui sinu kaebus on korralik, tühistame bänni nii kiiresti kui võimalik.</string>
   <string name="accountLost">Aga kui sa kasutasid arvuti abi, isegi ühe korra, siis sinu konto on kahjuks kaotatud.</string>
-  <string name="doNotDeny">Ära eita, et tegid pettust. Kui sa soovid saada loa luua uus konto, tunnusta üles mida tegid ja näita, et sa said aru, et see oli viga.</string>
   <string name="otherRestriction">Muud piirangud</string>
   <string name="collaboration">Koostöö, kohtuasjad, kaubandus</string>
   <string name="monetizing">Lichessi turustamine</string>

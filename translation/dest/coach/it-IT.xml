@@ -24,7 +24,6 @@
   <string name="teachingMethod">Metodo di insegnamento</string>
   <string name="publicStudies">I miei studi</string>
   <string name="youtubeVideos">Video di YouTube</string>
-  <string name="allCountries">Tutti i Paesi</string>
   <string name="lastLogin">Ultimo accesso</string>
   <string name="lichessRating">Punteggio Lichess</string>
 </resources>

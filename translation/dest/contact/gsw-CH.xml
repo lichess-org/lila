@@ -64,7 +64,8 @@
   <string name="falsePositives">Fählalarm chömed Mal vor - das tuet eus leid.</string>
   <string name="ifLegit">Wänn din Ischpruch legitim isch, hebed mir de Usschluss so schnäll wie möglich uf.</string>
   <string name="accountLost">Falls du tatsächlich Computer Underschtützig g\'nutzt häsch - nur es einzigs Mal - häsch dis Konto leider verlore.</string>
-  <string name="doNotDeny">Schtrit de Betrug nöd ab. Wänn du es neus Konto wettsch, gibsch eifach zue, was du g\'macht häsch und zeigsch, dass du verschtande häsch, dass es en Fähler gsi isch.</string>
+  <string name="admitMistakeForNewAccount">Wänn du es neus Konto mache dörfsch, dänn schtrit din Bschiss nöd ab. 
+Gib zue was du g\'macht häsch, zeig das du verschtasch das es en Fähler gsi isch.</string>
   <string name="otherRestriction">Anderi Beschränkige</string>
   <string name="collaboration">Zämmearbet, Rächtlichs, Kommerziells</string>
   <string name="monetizing">Lichess finanzielli Bewertig</string>

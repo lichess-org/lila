@@ -23,6 +23,7 @@ Tlačítko Berserk není přístupné pro partie s nulovým základním časem (
 Hráč získá za Berserk bod navíc pouze v případě, že partie měla alespoň 7 tahů.</string>
   <string name="howIsTheWinnerDecided">Kdo se stane vítězem?</string>
   <string name="howIsTheWinnerDecidedAnswer">Hráč s nejvyšším počtem bodů na konci stanoveného časového limitu pro turnaj se stane jeho vítězem.</string>
+  <string name="howArePlayersPaired">Jak se párují hráči?</string>
   <string name="howDoesPairingWorkAnswer">Na začátku turnaje jsou hráči spárováni podle svých ratingů.
 Jakmile skončíte svou partii, vraťte se do turnajové místnosti - budete spárováni s hráčem, který má podobný rating jako Vy. Díky tomu budete na další spárování čekat velmi krátce, ale pravděpodobně nebudete hrát se všemi ostatními hráči v turnaji.
 Hrajte rychle a vraťte se vždy co nejdříve do turnajové místnosti - stihnete tak odehrát více her a získat více bodů.</string>
@@ -50,6 +51,8 @@ Hrajte rychle a vraťte se vždy co nejdříve do turnajové místnosti - stihne
     <item quantity="other">Zobrazit seznam všech %s týmů</item>
   </plurals>
   <string name="newTeamBattle">Nová týmová bitva</string>
+  <string name="startDate">Datum zahájení</string>
+  <string name="entryConditions">Podmínky účasti</string>
   <string name="customStartDate">Vlastní datum zahájení</string>
   <string name="customStartDateHelp">Ve vašem vlastním časovém pásmu. Přepíše nastavení \"Čas před zahájením turnaje\"</string>
   <string name="allowBerserk">Povolit Berserk</string>
@@ -88,4 +91,7 @@ Například průměrné umístění 3 % znamená, že jste obvykle skončili mez
   <string name="onlyTitledHelp">Požadovat oficiální titul k připojení se do turnaje</string>
   <string name="tournamentPairingsAreNowClosed">Turnajové rozlosování je nyní uzavřeno.</string>
   <string name="berserkRate">Berserkův mat</string>
+  <string name="leaguesAndStreamerBattles">Ligy &amp; streamerské bitvy</string>
+  <string name="allowBotAccounts">Povolit účty botů</string>
+  <string name="allowBotAccountsDescription">Nech &lt;a href=\'%s\' target=\'_blank\'&gt;boty&lt;/a&gt; vstoupit do turnaje a hrát se svými enginy. Často to odrazuje lidské hráče.</string>
 </resources>

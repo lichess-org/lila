@@ -64,7 +64,7 @@
   <string name="falsePositives">误判确实有时会发生，我们对此表示歉意。</string>
   <string name="ifLegit">如果您的申诉合理，我们将尽快解除封禁。</string>
   <string name="accountLost">但是，如果您确实使用了引擎辅助，即使只有一次，那么很遗憾，您的账户将无法恢复。</string>
-  <string name="doNotDeny">请不要否认作弊行为。如果您希望被允许创建新账户，只需承认您的所作所为，并表明您认识到那是一个错误。</string>
+  <string name="admitMistakeForNewAccount">若您希望获准创建新账户，请勿否认作弊事实。请坦诚承认违规行为，并表明您已深刻认识到这一错误。</string>
   <string name="otherRestriction">其他限制</string>
   <string name="collaboration">合作、法律、商业</string>
   <string name="monetizing">Lichess 商业化</string>
