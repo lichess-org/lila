@@ -54,6 +54,6 @@ final class ForumAccess(
 
   def restrictedDiagnostic(categId: ForumCategId, slug: ForumTopicSlug)(using me: Option[Me]): Boolean =
     categId == ForumCateg.diagnosticId &&
-      !me.exists(me => slug.value.startsWith(me.userId.value)) &&
+      !me.exists(me => slug == ForumTopic.problemReportSlug(me.userId)) &&
       !Granter.opt(_.ModerateForum) &&
       !Granter.opt(_.Diagnostics)
