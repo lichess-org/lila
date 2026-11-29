@@ -32,8 +32,7 @@ export default function (ctrl: StormCtrl): VNode {
 const chessground = (ctrl: StormCtrl): VNode =>
   div('.cg-wrap', {
     hook: onInsert(el => {
-      const opts = ctrl.groundConfig();
-      ctrl.setChessground(makeChessground(el, makeCgConfig(opts, ctrl.pref, ctrl.userMove)), opts.fen);
+      ctrl.setChessground(makeChessground(el, makeCgConfig(ctrl.makeCgOpts(), ctrl.pref, ctrl.userMove)));
       pubsub.on('board.change', (is3d: boolean) =>
         ctrl.withGround(g => {
           g.state.addPieceZIndex = is3d;
