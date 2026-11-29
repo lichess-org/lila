@@ -97,7 +97,7 @@ export default class StormCtrl implements PuzCtrl {
 
   userMove = (orig: Key, dest: Key): void => {
     if (!this.promotion.start(orig, dest, { submit: this.playUserMove })) this.playUserMove(orig, dest);
-    else this.keyboardMove?.update({ fen: this.groundConfig().fen, canMove: false });
+    else this.keyboardMove?.update({ fen: this.makeCgOpts().fen, canMove: false });
   };
 
   playUserMove = (orig: Key, dest: Key, promotion?: Role): void => {
@@ -182,10 +182,10 @@ export default class StormCtrl implements PuzCtrl {
     return g ? f(g) : undefined;
   };
 
-  groundConfig = (): ReturnType<typeof makeCgOpts> =>
+  makeCgOpts = (): ReturnType<typeof makeCgOpts> =>
     makeCgOpts(this.run, !this.run.endAt && this.run.current.moveIndex >= 0, this.flipped);
 
-  setChessground = (cg: CgApi, fen: FEN): void => {
+  setChessground = (cg: CgApi): void => {
     this.ground(cg);
     if (this.pref.keyboardMove) {
       this.keyboardMove ??= makeKeyboardMove({
@@ -200,14 +200,18 @@ export default class StormCtrl implements PuzCtrl {
         redraw: () => requestAnimationFrame(this.redraw),
         flipNow: this.flip,
       });
-      this.keyboardMove.update({ cg, fen, canMove: cg.state.turnColor === this.run.pov });
+      this.keyboardMove.update({
+        fen: this.makeCgOpts().fen,
+        canMove: cg.state.turnColor === this.run.pov,
+        cg,
+      });
       requestAnimationFrame(() => this.redraw());
     }
   };
 
   private readonly setGround = () =>
     this.withGround(g => {
-      const opts = this.groundConfig();
+      const opts = this.makeCgOpts();
       g.set(opts);
       this.keyboardMove?.update({ fen: opts.fen, canMove: g.state.turnColor === this.run.pov });
     });
