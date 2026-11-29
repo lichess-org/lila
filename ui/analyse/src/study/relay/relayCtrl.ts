@@ -210,13 +210,13 @@ export default class RelayCtrl {
 
   isStreamer = () => this.streams.some(([id]) => id === myUserId());
 
-  private isRoundStreamable = () =>
+  private readonly isRoundStreamable = () =>
     !this.round.finishedAt && Date.now() >= this.round.startsAt! - 1000 * 3600;
 
   isPinnedStreamOngoing = () => !!this.data.pinned && this.isRoundStreamable();
 
   // admin-curated streams, listed before the Lichess streamers
-  private curatedStreams = (): StreamInfo[] => {
+  private readonly curatedStreams = (): StreamInfo[] => {
     if (!this.isRoundStreamable()) return [];
     const streams: StreamInfo[] = (this.data.extraStreams ?? []).map((name, i) => [
       `xs:${i}`,
