@@ -15,7 +15,7 @@
   <plurals name="xRoundsSwiss" comment="%s rounds of a Swiss game">
     <item quantity="one">%s раунд Швейцарської сістемы</item>
     <item quantity="few">%s раунды Швайцарської сістемы</item>
-    <item quantity="other">%s раунду Швайцарської сістемы%</item>
+    <item quantity="other">%s раунду Швайцарської сістемы</item>
   </plurals>
   <plurals name="oneRoundEveryXDays">
     <item quantity="one">Єден раунд у динь</item>
