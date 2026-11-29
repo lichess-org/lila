@@ -48,6 +48,18 @@ final class RelayTourForm(langList: lila.core.i18n.LangList, groupForm: RelayGro
     "text" -> optional(cleanText(maxLength = 100))
   )(RelayPinnedStream.apply)(unapply)
 
+  private val extraStreamMapping = mapping(
+    "name" -> cleanNonEmptyText(maxLength = 100),
+    "url" -> url.field
+      .verifying("Invalid stream URL", url => RelayPinnedStream("", url, None).upstream.isDefined)
+  )((name, url) => RelayPinnedStream(name, url, None))(s => Some((s.name, s.url)))
+
+  // blank rows are submitted by the form and dropped here
+  private val extraStreamsMapping: Mapping[List[RelayPinnedStream]] =
+    list(optional(extraStreamMapping))
+      .transform[List[RelayPinnedStream]](_.flatten, _.map(some))
+      .verifying(s"At most $maxExtraStreams extra streams", _.sizeIs <= maxExtraStreams)
+
   private given Formatter[RelayTour.Tier] =
     formatter.intOptionFormatter[RelayTour.Tier](_.v, RelayTour.Tier.byV.get)
 
@@ -79,6 +91,7 @@ final class RelayTourForm(langList: lila.core.i18n.LangList, groupForm: RelayGro
       "spotlight" -> optional(spotlightMapping),
       "grouping" -> groupForm.mapping,
       "pinnedStream" -> optional(pinnedStreamMapping),
+      "extraStreams" -> extraStreamsMapping,
       "note" -> optional(nonEmptyText(maxLength = 20_000)),
       "orphanWarn" -> boolean
     )(Data.apply)(unapply)
@@ -117,6 +130,7 @@ final class RelayTourForm(langList: lila.core.i18n.LangList, groupForm: RelayGro
       spotlight = tour.spotlight,
       grouping = groupForm.data(group),
       pinnedStream = tour.pinnedStream,
+      extraStreams = tour.extraStreamList,
       note = tour.note,
       orphanWarn = tour.orphanWarn
     )
@@ -126,6 +140,8 @@ object RelayTourForm:
   import chess.FideTC
   given Formatter[FideTC] = formatter.stringFormatter(_.toString, FideTC.valueOf)
   val fideTCMapping: Mapping[FideTC] = typeIn(FideTC.values.toSet)
+
+  val maxExtraStreams = 5
 
   case class Data(
       name: RelayTour.Name,
@@ -143,6 +159,7 @@ object RelayTourForm:
       spotlight: Option[RelayTour.Spotlight] = none,
       grouping: RelayGroupData = RelayGroupData.empty,
       pinnedStream: Option[RelayPinnedStream] = none,
+      extraStreams: List[RelayPinnedStream] = Nil,
       note: Option[String] = none,
       orphanWarn: Boolean = true
   ):
@@ -164,6 +181,8 @@ object RelayTourForm:
           showTeamScores = showTeamScores,
           spotlight = if Granter(_.StudyAdmin) then spotlight.filterNot(_.isEmpty) else tour.spotlight,
           pinnedStream = if Granter(_.RelayStream) then pinnedStream else tour.pinnedStream,
+          extraStreams =
+            if Granter(_.RelayStream) then extraStreams.some.filter(_.nonEmpty) else tour.extraStreams,
           note = note,
           orphanWarn = if Granter(_.StudyAdmin) then orphanWarn else tour.orphanWarn
         )
@@ -191,6 +210,7 @@ object RelayTourForm:
         teams = teams,
         spotlight = spotlight.filterNot(_.isEmpty).ifTrue(Granter(_.StudyAdmin)),
         pinnedStream = pinnedStream.ifTrue(Granter(_.RelayStream)),
+        extraStreams = extraStreams.some.filter(_.nonEmpty).ifTrue(Granter(_.RelayStream)),
         note = note,
         orphanWarn = orphanWarn || !Granter(_.StudyAdmin)
       ).giveOfficialToBroadcasterIf(Granter(_.StudyAdmin))
