@@ -377,6 +377,8 @@ abstract private[controllers] class LilaController(val env: Env)
       else form.bindFromRequest()
     bound.fold(error, success)
 
+  extension [U: UserIdOf](userId: U) def load(using Context) = Found(env.user.repo.byId(userId))
+
   protected def hasOAuthBearer(using req: Req) =
     req.headers.get(HeaderNames.AUTHORIZATION).exists(_.startsWith("Bearer "))
 

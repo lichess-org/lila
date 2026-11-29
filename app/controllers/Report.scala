@@ -128,7 +128,7 @@ final class Report(env: Env, userC: => User, modC: => Mod) extends LilaControlle
   }
 
   def currentCheatInquiry(username: UserStr) = Secure(_.CheatHunter) { _ ?=> me ?=>
-    Found(env.user.repo.byId(username)): user =>
+    username.load: user =>
       Found(api.currentCheatReport(lila.report.Suspect(user))): report =>
         api.inquiries.toggle(Left(report.id)).inject(NoContent)
   }
@@ -182,14 +182,14 @@ final class Report(env: Env, userC: => User, modC: => Mod) extends LilaControlle
   yield (msgs, page)
 
   def inboxForm(username: UserStr) = Auth { _ ?=> _ ?=>
-    Found(env.user.repo.byId(username)): user =>
+    username.load: user =>
       inboxFormPage(user, env.report.forms.create).map: (msgs, page) =>
         if msgs.nonEmpty then Ok(page)
         else Redirect(s"${routes.Report.form}?username=${user.username}")
   }
 
   def inboxCreate(username: UserStr) = AuthBody { _ ?=> me ?=>
-    Found(env.user.repo.byId(username)): user =>
+    username.load: user =>
       bindForm(env.report.forms.create)(
         err => inboxFormPage(user, err).map((_, page) => BadRequest(page)),
         data =>
@@ -205,8 +205,8 @@ final class Report(env: Env, userC: => User, modC: => Mod) extends LilaControlle
     bindForm(env.report.forms.flag)(
       _ => BadRequest,
       data =>
-        Found(env.user.repo.byId(data.username)): user =>
-          if user == me then BadRequest
+        data.username.load: user =>
+          if user.is(me) then BadRequest
           else api.commFlag(Reporter(me), Suspect(user), data.resource, data.text).inject(jsonOkResult)
     )
   }
