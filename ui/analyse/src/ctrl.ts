@@ -399,7 +399,6 @@ export default class AnalyseCtrl implements CevalHandler {
       this.keyboardMove ??= makeKeyboardMove({
         ...this,
         data: { ...this.data, player: { color: 'both' } },
-        flipNow: this.flip,
       });
       this.keyboardMove.update({ fen: this.node.fen, canMove: true, cg });
       requestAnimationFrame(() => this.redraw());

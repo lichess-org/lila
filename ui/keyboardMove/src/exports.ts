@@ -44,13 +44,13 @@ export interface KeyboardMove {
 
 export interface RootData {
   game: { variant: { key: VariantKey } };
-  player: { color: Color | 'both' };
+  player?: { color: Color | 'both' };
   opponent?: { color: Color; user?: { username: string } };
 }
 
 export type ArrowKey = 'ArrowUp' | 'ArrowDown' | 'ArrowLeft' | 'ArrowRight';
 
-export interface KeyboardMoveRootCtrl extends MoveRootCtrl {
+export interface KeyboardMoveRootCtrl extends Omit<MoveRootCtrl, 'flipNow'> {
   sendNewPiece?: (role: Role, key: Key, isPredrop: boolean) => void;
   userJumpPlyDelta?: (plyDelta: Ply) => void;
   handleArrowKey?: (arrowKey: ArrowKey) => void;
@@ -95,7 +95,8 @@ export function ctrl(root: KeyboardMoveRootCtrl): KeyboardMove {
     drop(key, piece) {
       const role = charToRole(piece);
       const crazyhousePockets = root.getCrazyhousePockets?.();
-      const color = root.data.player.color === 'both' ? cg.state.movable.color : root.data.player.color;
+      const playerColor = root.data.player?.color;
+      const color = playerColor === 'both' ? cg.state.movable.color : playerColor;
       // Unable to determine what color we are
       if (!color || color === 'both') return;
       // Crazyhouse not set up properly
