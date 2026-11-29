@@ -159,6 +159,7 @@ final class RelayRound(env: Env, studyC: => Study) extends LilaController(env):
             isSubscribed = none,
             videoUrls = none,
             pinned = none,
+            extraStreams = Nil,
             delayedUntil = none,
             photos = photos
           )
@@ -319,9 +320,16 @@ final class RelayRound(env: Env, studyC: => Study) extends LilaController(env):
                 .ifFalse(rt.round.isFinished)
                 .flatMap(_.upstream)
                 .map(_.urls.toPair(netDomain))
+          case VideoEmbed.ExtraStream(index) =>
+            fuccess:
+              rt.tour.extraStreamList
+                .lift(index)
+                .ifFalse(rt.round.isFinished)
+                .flatMap(_.upstream)
+                .map(_.urls.toPair(netDomain))
           case _ => fuccess(none)
         crossSiteIsolation = videoUrls.isEmpty || (
-          rt.tour.pinnedStream.isDefined && crossOriginPolicy.supportsCredentiallessIFrames(ctx.req)
+          rt.tour.hasCuratedStreams && crossOriginPolicy.supportsCredentiallessIFrames(ctx.req)
         )
         photos <- playerApi.photosJson(rt.tour.id)
         data = jsonView.makeData(
@@ -333,6 +341,7 @@ final class RelayRound(env: Env, studyC: => Study) extends LilaController(env):
           isSubscribed,
           videoUrls,
           rt.tour.pinnedStream,
+          rt.tour.extraStreamList,
           delayedUntil,
           photos
         )
