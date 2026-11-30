@@ -166,20 +166,11 @@
     }
 
     .cover-fees {
-      @extend %flex-center-nowrap;
-
       margin-bottom: 1.5em;
       font-size: 0.95em;
 
-      input {
-        margin-inline-end: 0.5em;
-        transform: scale(1.2);
-      }
-
-      label {
-        cursor: pointer;
+      .form-label {
         color: $c-font-dim;
-        user-select: none;
       }
     }
 
