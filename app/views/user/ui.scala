@@ -23,24 +23,7 @@ def mini(
     realName: Option[RealName]
 )(using ctx: Context) =
   val rel = views.relation.mini(u.id, blocked, followable, relation)
-  def crosstable(myId: UserId) = ct
-    .flatMap(_.nonEmpty)
-    .map: cross =>
-      val opponent = ~cross.showOpponentScore(myId)
-      a(
-        cls := "upt__score",
-        href := s"${routes.User.games(u.username, "me")}#games"
-      )(
-        span(trans.site.yourScoreLabel()),
-        span(
-          strong(cross.showScore(myId)),
-          " - ",
-          strong(opponent),
-          " (",
-          trans.site.nbGames.pluralTxt(cross.nbGames, cross.nbGames.localize),
-          ")"
-        )
-      )
+  val crosstable = (ct, ctx.myId).mapN(views.game.mini.crosstable(u)).flatten
   val playing = playingGame.map(views.game.mini(_))
   def userMarks = views.mod.user.userMarks(u.user, None)
   val flag = u.profileOrDefault.flagInfo

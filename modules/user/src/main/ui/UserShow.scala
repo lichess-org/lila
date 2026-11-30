@@ -15,7 +15,7 @@ final class UserShow(helpers: Helpers, bits: UserBits):
       blocked: Boolean,
       ping: Option[Int],
       relation: Frag,
-      crosstable: UserId => Option[Frag],
+      crosstable: Option[Frag],
       flag: Option[Flag],
       realName: Option[Frag],
       best8Perfs: List[PerfKey],
@@ -74,7 +74,7 @@ final class UserShow(helpers: Helpers, bits: UserBits):
               relation
             )
           ),
-          crosstable(myId)
+          crosstable
         ),
       div(cls := "upt__details")(
         div(cls := "upt__details__row")(
