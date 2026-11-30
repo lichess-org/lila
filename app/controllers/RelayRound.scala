@@ -313,20 +313,11 @@ final class RelayRound(env: Env, studyC: => Study) extends LilaController(env):
               .find(userId)
               .flatMapz(s => env.streamer.liveApi.of(s).dmap(some))
               .map:
-                _.flatMap(_.stream).map(_.urls.toPair(netDomain))
+                _.flatMap(_.stream).map(_.urls.toPair)
           case VideoEmbed.PinnedStream =>
-            fuccess:
-              rt.tour.pinnedStream
-                .ifFalse(rt.round.isFinished)
-                .flatMap(_.upstream)
-                .map(_.urls.toPair(netDomain))
+            fuccess(rt.tour.pinnedStream.flatMap(_.urlPairs(rt.round)))
           case VideoEmbed.ExtraStream(index) =>
-            fuccess:
-              rt.tour.extraStreams
-                .lift(index)
-                .ifFalse(rt.round.isFinished)
-                .flatMap(_.upstream)
-                .map(_.urls.toPair(netDomain))
+            fuccess(rt.tour.extraStreams.lift(index).flatMap(_.urlPairs(rt.round)))
           case _ => fuccess(none)
         crossSiteIsolation = videoUrls.isEmpty || (
           rt.tour.hasCuratedStreams && crossOriginPolicy.supportsCredentiallessIFrames(ctx.req)
