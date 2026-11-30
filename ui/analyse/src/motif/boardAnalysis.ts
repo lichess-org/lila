@@ -122,9 +122,7 @@ export function detectPins(cb: Board): Pin[] {
   // one pin per pinned square, preferring an absolute pin
   const byPinned = new Map<Square, Pin>();
   for (const pin of pins) {
-    const kept = byPinned.get(pin.pinned);
-    if (!kept || (cb.get(pin.target)?.role === 'king' && cb.get(kept.target)?.role !== 'king'))
-      byPinned.set(pin.pinned, pin);
+    if (!byPinned.has(pin.pinned) || cb.get(pin.target)?.role === 'king') byPinned.set(pin.pinned, pin);
   }
   return [...byPinned.values()];
 }
