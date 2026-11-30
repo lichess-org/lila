@@ -36,7 +36,7 @@ case class RelayTour(
     image: Option[ImageId] = None,
     dates: Option[RelayTour.Dates] = None, // denormalized from round dates
     pinnedStream: Option[RelayPinnedStream] = None,
-    extraStreams: Option[List[RelayPinnedStream]] = None, // admin-curated, listed in the streamer menu
+    extraStreams: List[RelayExtraStream] = Nil, // admin-curated, listed in the streamer menu
     note: Option[String] = None,
     orphanWarn: Boolean = true
 ):
@@ -46,9 +46,7 @@ case class RelayTour(
 
   def official = tier.isDefined
 
-  def extraStreamList: List[RelayPinnedStream] = extraStreams.orZero
-
-  def hasCuratedStreams = pinnedStream.isDefined || extraStreamList.nonEmpty
+  def hasCuratedStreams = pinnedStream.isDefined || extraStreams.nonEmpty
 
   def isOwnedBy[U: UserIdOf](u: U): Boolean = ownerIds.contains(u.id)
 

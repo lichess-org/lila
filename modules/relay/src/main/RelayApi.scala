@@ -245,7 +245,7 @@ final class RelayApi(
           "spotlight" -> tour.spotlight,
           "ownerIds" -> tour.ownerIds.some,
           "pinnedStream" -> tour.pinnedStream,
-          "extraStreams" -> tour.extraStreams,
+          "extraStreams" -> tour.extraStreams.some.filter(_.nonEmpty),
           "note" -> tour.note,
           "orphanWarn" -> tour.orphanWarn.some
         )

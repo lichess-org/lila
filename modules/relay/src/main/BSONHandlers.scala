@@ -98,6 +98,7 @@ object BSONHandlers:
   given BSONDocumentHandler[RelayRound] = Macros.handler
 
   given BSONDocumentHandler[RelayPinnedStream] = Macros.handler
+  given BSONDocumentHandler[RelayExtraStream] = Macros.handler
   given BSONHandler[Continent] = valueMapHandler(Continent.byCode)(_.code)
   given BSONDocumentHandler[RelayTour.Spotlight] = Macros.handler
   given BSONDocumentHandler[RelayTour.Info] = Macros.handler

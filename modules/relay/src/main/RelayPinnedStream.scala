@@ -6,11 +6,14 @@ import scala.jdk.CollectionConverters.*
 
 import lila.core.config.NetDomain
 
-case class RelayPinnedStream(name: String, url: URL, text: Option[String]):
+trait RelayStream:
 
-  import RelayPinnedStream.*
+  val name: String
+  val url: URL
 
-  def upstream: Option[RelayPinnedStream.Upstream] =
+  import RelayStream.*
+
+  def upstream: Option[Upstream] =
     parseYoutube.orElse(parseTwitch)
 
   def parseYoutube: Option[Youtube] =
@@ -29,7 +32,11 @@ case class RelayPinnedStream(name: String, url: URL, text: Option[String]):
           case List(id) => Twitch(id).some
           case _ => none
 
-object RelayPinnedStream:
+case class RelayPinnedStream(name: String, url: URL, text: Option[String]) extends RelayStream
+
+case class RelayExtraStream(name: String, url: URL) extends RelayStream
+
+object RelayStream:
   case class Urls(embed: NetDomain => String, redirect: String):
     def toPair(domain: NetDomain) = (embed(domain), redirect)
   sealed trait Upstream:

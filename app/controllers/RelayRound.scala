@@ -322,7 +322,7 @@ final class RelayRound(env: Env, studyC: => Study) extends LilaController(env):
                 .map(_.urls.toPair(netDomain))
           case VideoEmbed.ExtraStream(index) =>
             fuccess:
-              rt.tour.extraStreamList
+              rt.tour.extraStreams
                 .lift(index)
                 .ifFalse(rt.round.isFinished)
                 .flatMap(_.upstream)
@@ -341,7 +341,7 @@ final class RelayRound(env: Env, studyC: => Study) extends LilaController(env):
           isSubscribed,
           videoUrls,
           rt.tour.pinnedStream,
-          rt.tour.extraStreamList,
+          rt.tour.extraStreams,
           delayedUntil,
           photos
         )
