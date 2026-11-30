@@ -1972,7 +1972,7 @@ object I18nKey:
     val `currentGames`: I18nKey = "currentGames"
     val `joined`: I18nKey = "joined"
     val `joinedX`: I18nKey = "joinedX"
-    val `xGamesXRanked`: I18nKey = "xGamesXRanked"
+    val `xGamesXRated`: I18nKey = "xGamesXRated"
     val `viewInFullSize`: I18nKey = "viewInFullSize"
     val `logOut`: I18nKey = "logOut"
     val `signIn`: I18nKey = "signIn"

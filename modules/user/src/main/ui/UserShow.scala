@@ -79,7 +79,7 @@ final class UserShow(helpers: Helpers, bits: UserBits):
       div(cls := "upt__details")(
         div(cls := "upt__details__row")(
           span(trans.site.gamesPlayed()),
-          span(trans.site.xGamesXRanked(u.count.game.localize, u.count.rated.localize))
+          span(trans.site.xGamesXRated(u.count.game.localize, u.count.rated.localize))
         ),
         u.playTime.map(pt =>
           div(cls := "upt__details__row")(

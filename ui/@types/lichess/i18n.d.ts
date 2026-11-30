@@ -5323,8 +5323,8 @@ interface I18n {
     xCompetesInY: I18nFormat;
     /** %1$s created team %2$s */
     xCreatedTeamY: I18nFormat;
-    /** %1$s (%2$s ranked) */
-    xGamesXRanked: I18nFormat;
+    /** %1$s (%2$s rated) */
+    xGamesXRated: I18nFormat;
     /** %1$s hosts %2$s */
     xHostsY: I18nFormat;
     /** %1$s invited you to "%2$s". */
