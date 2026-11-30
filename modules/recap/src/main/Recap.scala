@@ -40,7 +40,7 @@ object Recap:
   def availableForMe(mode: play.api.Mode)(using Me) =
     mode.notProd || nowInstant.isAfter(availableAt) || Granter(_.LichessTeam)
 
-  private val promotedFrom = instantOf(yearToRecap, 11, 9, 0, 0)
+  private val promotedFrom = instantOf(yearToRecap, 12, 9, 0, 0)
   private val promotedUntil = instantOf(yearToRecap, 12, 21, 0, 0)
   def promotedYear(using ctx: Context): Option[Int] =
     Option.when(
