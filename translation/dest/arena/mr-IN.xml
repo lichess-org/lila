@@ -82,4 +82,5 @@
   <string name="onlyTitledHelp">आखाड्यात भाग घेण्यासाठी अधिकृत शीर्षकाची गरज आहे</string>
   <string name="tournamentPairingsAreNowClosed">आखाड्याचे जोड्या बंद झाल्या आहेत.</string>
   <string name="berserkRate">बेभानीचा दार</string>
+  <string name="allowBotAccountsDescription">&lt;a href=\'%s\' target=\'_blank\'&gt;सांगकाम्यांना&lt;/a&gt; स्पर्धेत भाग घेऊ द्या आणि त्यांच्या इंधुयंत्रांबरोबर खेळू द्या. हे अनेकदा मानवी खेळाडूंना दूर लोटते.</string>
 </resources>

@@ -23,6 +23,8 @@
   <string name="onlyLeaderLeavesTeam">Ajoutez un nouveau chef d\'équipe avant de partir ou fermez l\'équipe.</string>
   <string name="removeSomeone">Retirer une personne</string>
   <string name="whoToRemove">Qui voulez-vous retirer de l\'équipe?</string>
+  <string name="blockedUsers">Utilisateurs bloqués</string>
+  <string name="blockedUsersDesc">Saisissez un nom d\'utilisateur par ligne. Ces joueurs ne pourront pas rejoindre l\'équipe.</string>
   <plurals name="xJoinRequests">
     <item quantity="one">%s demande d\'adhésion</item>
     <item quantity="other">%s demandes d\'adhésion</item>
@@ -45,4 +47,5 @@
 Vous ne pouvez pas supprimer une équipe si un joueur a déjà joint le tournoi.</string>
   <string name="numberOfLeadsPerTeam">Nombre de leaders par équipe. La somme de leurs résultats constituera celui de l\'équipe.</string>
   <string name="numberOfLeadsPerTeamHelp">Vous ne devez pas modifier ce nombre après le début du tournoi !</string>
+  <string name="teamIntroPrompt">Présentez votre équipe !</string>
 </resources>
