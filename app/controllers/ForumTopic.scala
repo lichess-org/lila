@@ -42,7 +42,7 @@ final class ForumTopic(env: Env) extends LilaController(env) with ForumControlle
   def show(categId: ForumCategId, slug: ForumTopicSlug, page: Int) = Open:
     NotForKids:
       Found(topicApi.show(categId, slug, page)): (categ, topic, posts) =>
-        if access.restrictedDiagnostic(categ.id, topic.slug) then notFound
+        if access.restrictedDiagnostic(topic) then notFound
         else
           for
             unsub <- ctx.useMe(env.timeline.status(s"forum:${topic.id}"))
@@ -89,10 +89,13 @@ final class ForumTopic(env: Env) extends LilaController(env) with ForumControlle
   /** Returns a list of the usernames of people participating in a forum topic conversation
     */
   def participants(topicId: ForumTopicId) = Auth { _ ?=> _ ?=>
-    for
-      userIds <- postApi.allUserIds(topicId)
-      usernames <- env.user.repo.usernamesByIds(userIds)
-    yield Ok(Json.toJson(usernames.sortBy(_.value.toLowerCase)))
+    Found(topicRepo.byId(topicId)): topic =>
+      if access.restrictedDiagnostic(topic) then notFound
+      else
+        for
+          userIds <- postApi.allUserIds(topicId)
+          usernames <- env.user.repo.usernamesByIds(userIds)
+        yield Ok(Json.toJson(usernames.sortBy(_.value.toLowerCase)))
   }
 
   def diagnostic = AuthBody { ctx ?=> me ?=>
