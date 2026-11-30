@@ -8,7 +8,9 @@ import lila.core.id.{ ForumCategId, ForumTopicId, ForumTopicSlug }
 import lila.forum.ForumCateg.diagnosticId
 import lila.forum.ForumTopic.problemReportSlug
 
-final class ForumTopic(env: Env) extends LilaController(env) with ForumController:
+final class ForumTopic(env: Env) extends LilaController(env):
+
+  export env.forum.{ topicApi, topicRepo, postApi, forms, access }
 
   def form(categId: ForumCategId) = Auth { _ ?=> me ?=>
     NoBot:
@@ -21,7 +23,7 @@ final class ForumTopic(env: Env) extends LilaController(env) with ForumControlle
 
   def create(categId: ForumCategId) = AuthBody { ctx ?=> me ?=>
     NoBot:
-      CategGrantWrite(categId):
+      access.CategGrantWrite(categId):
         Found(env.forum.categRepo.byId(categId)): categ =>
           categ.team.so(env.team.api.isLeader).flatMap { inOwnTeam =>
             bindForm(forms.topic(inOwnTeam))(
