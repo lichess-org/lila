@@ -42,11 +42,7 @@ final private class ForumTopicApi(
   )(using me: Option[Me]): Fu[Option[(ForumCateg, ForumTopic, Paginator[ForumPost.WithFrag])]] =
     for
       data <- categRepo.byId(categId).flatMapz { categ =>
-        topicRepo
-          .forUser(me)
-          .byTree(categId, slug)
-          .dmap:
-            _.map(categ -> _)
+        topicRepo.forUser(me).byTree(categId, slug).map2(categ -> _)
       }
       res <- data.so: (categ, topic) =>
         lila.mon.forum.topic.view.increment()
