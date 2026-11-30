@@ -7,7 +7,7 @@ import type { ClientEval, LocalEval, TreeNodeLite, TreePath } from 'lib/tree/typ
 import type AnalyseCtrl from './ctrl';
 import type { AnalysisMeta } from './interfaces';
 import type { LocalAnalysisResult, ServerAnalysisDocument } from './local/localAnalysisEngine';
-import { pruneMainlineAnalysis } from './util';
+import { hasUserComment, pruneMainlineAnalysis } from './util';
 
 export type DiscloseState = undefined | 'expanded' | 'collapsed';
 export class IdbTree {
@@ -222,11 +222,7 @@ export class IdbTree {
       first?.forceVariation ||
       third ||
       (second && treeOps.hasBranching(second, 6)) ||
-      (isMainline &&
-        this.ctrl.treeView.mode === 'column' &&
-        (second ||
-          first?.comments?.filter(Boolean).filter(comment => !comment.comp).length ||
-          first?.startingComments?.filter(Boolean).filter(comment => !comment.comp).length)),
+      (isMainline && this.ctrl.treeView.mode === 'column' && (second || (first && hasUserComment(first)))),
     );
   }
 
