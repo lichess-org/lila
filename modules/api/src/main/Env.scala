@@ -52,6 +52,7 @@ final class Env(
     picfitUrl: lila.memo.PicfitUrl,
     cacheApi: lila.memo.CacheApi,
     webConfig: lila.web.WebConfig,
+    websocketConfig: lila.web.WebSocketConfig,
     manifest: lila.web.AssetManifest,
     tokenApi: lila.oauth.AccessTokenApi,
     tv: lila.tv.Tv,
