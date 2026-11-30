@@ -4241,6 +4241,8 @@ interface I18n {
     itsYourTurn: string;
     /** Join */
     join: string;
+    /** Joined */
+    joined: string;
     /** Joined %s */
     joinedX: I18nFormat;
     /** Join the game */
@@ -5053,6 +5055,8 @@ interface I18n {
     timeControl: string;
     /** Timeline */
     timeline: string;
+    /** Time spent playing */
+    timeSpentPlaying: string;
     /** Time to process a move on Lichess's server */
     timeToProcessAMoveOnLichessServer: string;
     /** Titled players bypass this restriction. */
@@ -5321,10 +5325,10 @@ interface I18n {
     xCompetesInY: I18nFormat;
     /** %1$s created team %2$s */
     xCreatedTeamY: I18nFormat;
+    /** %1$s (%2$s ranked) */
+    xGamesXRanked: I18nFormat;
     /** %1$s hosts %2$s */
     xHostsY: I18nFormat;
-    /** %sh played */
-    xHoursPlayed: I18nFormat;
     /** %1$s invited you to "%2$s". */
     xInvitedYouToY: I18nFormat;
     /** %1$s is a free (%2$s), libre, no-ads, open source chess server. */
@@ -5413,6 +5417,8 @@ interface I18n {
     yourRatingIsX: I18nFormat;
     /** Your score: %s */
     yourScore: I18nFormat;
+    /** Your score */
+    yourScoreLabel: string;
     /** Your top weekly %1$s rating (%2$s) is too high */
     yourTopWeeklyPerfRatingIsTooHigh: I18nFormat;
     /** Your turn */

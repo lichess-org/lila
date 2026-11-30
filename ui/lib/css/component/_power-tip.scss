@@ -72,7 +72,7 @@ $tip-border: 1px solid color-mix(in oklab, var(--c-border) 65%, transparent);
 
     &__ratings {
       display: grid;
-      margin-top: 3px;
+      margin: 2px 0;
       gap: 2px;
       grid-template-columns: repeat(4, 1fr);
 
@@ -104,10 +104,14 @@ $tip-border: 1px solid color-mix(in oklab, var(--c-border) 65%, transparent);
   }
 
   &__score {
-    display: block;
-    font-size: 1rem;
+    @extend %flex-between;
+
+    width: 100%;
     line-height: 1.5rem;
-    text-align: center;
+    background: $c-bg-zebra;
+    padding: 0 0.5em;
+    white-space: nowrap;
+    font-size: 12px;
   }
 
   &__actions.btn-rack {
@@ -136,11 +140,26 @@ $tip-border: 1px solid color-mix(in oklab, var(--c-border) 65%, transparent);
   }
 
   &__details {
-    @extend %flex-between;
+    @extend %flex-column;
 
     white-space: nowrap;
     padding-bottom: 1px;
     font-size: 12px;
+
+    &__row {
+      @extend %flex-between;
+
+      width: 100%;
+
+      &:nth-child(2n) {
+        background: $c-bg-zebra;
+      }
+
+      span:first-child {
+        color: $c-font-dim;
+        opacity: 0.9;
+      }
+    }
 
     &__marks {
       padding: 3px 5px;
@@ -149,11 +168,12 @@ $tip-border: 1px solid color-mix(in oklab, var(--c-border) 65%, transparent);
     }
 
     span {
-      padding: 0.3em 0.5em 0.3em 0.5em;
+      padding: 0.3em 0.5em;
     }
 
     time {
       font-size: 100%;
+      opacity: 1;
     }
   }
 }
