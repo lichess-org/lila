@@ -16,6 +16,9 @@ trait RelayStream:
   def upstream: Option[Upstream] =
     parseYoutube.orElse(parseTwitch)
 
+  def urlPairs(round: RelayRound)(using NetDomain): Option[(String, String)] =
+    upstream.ifFalse(round.isFinished).map(_.urls.toPair)
+
   def parseYoutube: Option[Youtube] =
     if List("www.youtube.com", "youtube.com", "youtu.be").contains(url.host.toString) then
       url.pathSegments.asScala.toList match
@@ -38,7 +41,7 @@ case class RelayExtraStream(name: String, url: URL) extends RelayStream
 
 object RelayStream:
   case class Urls(embed: NetDomain => String, redirect: String):
-    def toPair(domain: NetDomain) = (embed(domain), redirect)
+    def toPair(using domain: NetDomain) = (embed(domain), redirect)
   sealed trait Upstream:
     def urls: Urls
   case class Youtube(id: String) extends Upstream:
