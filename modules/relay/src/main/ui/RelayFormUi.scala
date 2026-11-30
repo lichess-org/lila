@@ -857,10 +857,7 @@ Team Dogs ; Scooby Doo"""),
                   "Stream URL",
                   help = frag(
                     p("Embed a live stream in the broadcast. Examples:"),
-                    ul(
-                      li("https://www.youtube.com/live/Lg0askmGqvo"),
-                      li("https://www.twitch.tv/tcec_chess_tv")
-                    )
+                    streamUrlExamples
                   ).some,
                   half = true
                 )(form3.input(_)),
@@ -887,9 +884,11 @@ Team Dogs ; Scooby Doo"""),
               toggle = form("extraStreams[0].url").value.isDefined.some
             )(
               p(cls := "form-help")(
-                "Additional YouTube or Twitch streams, listed in the streamers menu next to Lichess streamers. Leave a row empty to remove it."
+                "Additional YouTube or Twitch streams, listed in the streamers menu next to Lichess streamers. Example URLs:"
               ),
-              (0 until lila.relay.RelayTourForm.maxExtraStreams).map: i =>
+              streamUrlExamples(cls := "form-help"),
+              br,
+              (0 until RelayTourForm.maxExtraStreams).map: i =>
                 form3.split(
                   form3.group(form(s"extraStreams[$i].url"), s"Stream URL #${i + 1}", half = true)(
                     form3.input(_)
@@ -908,6 +907,11 @@ Team Dogs ; Scooby Doo"""),
           )(form3.textarea(_)(rows := 4))
         )
       )
+
+  private def streamUrlExamples = ul(
+    li("https://www.youtube.com/live/Lg0askmGqvo"),
+    li("https://www.twitch.tv/tcec_chess_tv")
+  )
 
   private def nameHelp = small(cls := "form-help relay-name-help text none", dataIcon := Icon.Language)
 
