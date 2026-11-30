@@ -1,3 +1,5 @@
+$tip-border: 1px solid color-mix(in oklab, var(--c-border) 65%, transparent);
+
 #powerTip,
 #miniGame,
 #miniBoard {
@@ -19,6 +21,10 @@
   }
 }
 
+#powerTip {
+  border: $tip-border;
+}
+
 .upt {
   &__info {
     @extend %flex-column;
@@ -28,7 +34,7 @@
     }
 
     padding: 0.4em 0.5em 0.3em 0.5em;
-    border-bottom: $border;
+    border-bottom: $tip-border;
     overflow: hidden;
 
     &__top {
@@ -65,15 +71,22 @@
     }
 
     &__ratings {
-      @extend %flex-between;
-
+      display: grid;
       margin-top: 3px;
+      gap: 2px;
+      grid-template-columns: repeat(4, 1fr);
 
-      > span {
-        flex: 0 0 25%;
-        max-width: 25%;
-        padding: 2px 3px;
+      .text {
+        padding: 0 4px 0 2px;
         text-align: left;
+
+        &.unknown {
+          opacity: 0.5;
+        }
+
+        &::before {
+          color: $c-font-dimmer;
+        }
       }
 
       body.no-rating & {
@@ -98,12 +111,15 @@
   }
 
   &__actions.btn-rack {
-    @extend %box-shadow;
-
     width: 100%;
     justify-content: stretch;
     border: 0;
     border-radius: 0;
+    border-bottom: $tip-border;
+
+    @include if-not-light {
+      border-bottom-color: color-mix(in oklab, $c-bg-box 60%, transparent);
+    }
 
     .btn-rack__btn:first-child,
     .btn-rack__btn:last-child {
@@ -123,6 +139,7 @@
     @extend %flex-between;
 
     white-space: nowrap;
+    padding-bottom: 1px;
 
     &__marks {
       padding: 3px 5px;
