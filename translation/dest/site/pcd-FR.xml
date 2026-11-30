@@ -563,7 +563,7 @@ Amis jouant : %2$s</string>
   <string name="onlineBots">Bots en ligne</string>
   <string name="aboutBotsOnLichess">À propos des bots sur Lichess</string>
   <string name="featuredBots">Bots en vedette</string>
-  <string name="tryPlayingTheseInnovativeChessEngines">Jouez contre ces moteurs d\'échecs novateurs! Ils sont nos favoris.</string>
+  <string name="tryPlayingTheseInnovativeChessEngines">Jouez contre ces moteurs d\'échecs novateurs ! Ils sont nos favoris.</string>
   <string name="communityBots">Bots de la communauté</string>
   <string name="moreChessEnginesCreatedByTheLichessCommunity">Autres moteurs d\'échecs créés par la communauté Lichess. Ils sont hébergés par leurs créateurs et ne sont peut-être pas toujours en ligne.</string>
   <string name="name">Nom</string>

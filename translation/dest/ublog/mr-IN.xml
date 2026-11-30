@@ -34,6 +34,7 @@
   <string name="publishHelp">जर तपासले गेले तर तुमची नेमणी तुमच्या अनुदिनीवर सूचिबद्ध केले जाईल. जर नाही, ते गुप्त राहील, तुमच्या मसुद्या नेमण्यांमध्ये</string>
   <string name="includesPromotedContent">यात प्रायोजित मजकूर किंवा संलग्न दुव्यांचा समावेश आहे.</string>
   <string name="mandatoryForSponsoredContent">प्रायोजित मजकूर, संलग्न दुवे किंवा व्यावसायिक जाहिरातींसाठी अनिवार्य</string>
+  <string name="containsSponsoredContent">यात प्रायोजित आशय, संलग्न लिंक्स किंवा व्यावसायिक जाहिरातींचा समावेश आहे.</string>
   <string name="stickyPost" comment="Label for the toggle that can make this blog post sticky.">क्षणिक नेमणी</string>
   <string name="stickyPostHelp">जर तपासले गेले तर ही नेमणी तुमच्या पार्शवचित्रातील नुकते नेमन्यांमध्ये व अनुदिनीत सूचीबद्ध केले जाईल.</string>
   <plurals name="publishedNbBlogPosts">
@@ -61,11 +62,24 @@
   <string name="deleteBlog">ह्या अनुदिनीला निश्चितपणे हटवा</string>
   <string name="freeImagesComplyWithLicensing" comment="safeToUseImages&#10;&#10;This is mentioned because the images there are royalty-free, so there is no risk of copyright infringement.">खालील संकेतस्थळे मोफत चित्रे उपलब्ध करून देतात. कृपया तुम्ही वापरत असलेल्या चित्राच्या परवाना अटींचे पालन करा.</string>
   <string name="selectPostTopics">तुमची नेमणी कोणत्या विषयांबद्दल आहे ते निवडा</string>
+  <string name="topicChess">बुद्धिबळ</string>
+  <string name="topicPuzzle">कोडी</string>
+  <string name="topicTactics">युक्ती</string>
+  <string name="topicStrategy">धोरण</string>
+  <string name="topicChessEngine">बुद्धिबळ इंधुयंत्र</string>
+  <string name="topicChessBot">बुद्धिबळ संगणक</string>
+  <string name="topicChessPersonalities">बुद्धिबळ व्यक्तिमत्त्वे</string>
+  <string name="topicOverTheBoard">पटावरील खेळ</string>
+  <string name="topicSoftwareDevelopment">आज्ञावली विकास</string>
+  <string name="topicOffTopic">विषयांतर</string>
+  <string name="topicPosts">%s नेमणी</string>
   <string name="etiquette">शिष्टाचार</string>
   <string name="safeAndRespectfulContent">कृपया फक्त सुरक्षित आणि आदरयुक्त सामग्री नेमणी करा. दुसऱ्याच्या सामग्रीची नक्कल करू नका.</string>
   <string name="noCopyrightedImages">केवळ अशाच चित्रांचा वापर करा जे दुसऱ्यांद्वारे प्रताधिकारीत नाहीत.</string>
   <string name="inappropriateContentAccountClosed">कोणत्याही अनुचित गोष्टीमुळे तुमचे खाते बंद होऊ शकते.</string>
   <string name="blogTips">उत्तम अनुदिनीचे नेमणी लिहिण्यासाठी आमचे सोपे सल्ले</string>
   <string name="discussThisBlogPostInTheForum">या नेमणीवर लोकमंचामध्ये चर्चा करा</string>
+  <string name="opinionsExpressedByContributorsAreTheirOwn">Lichess वर योगदान देणाऱ्या व्यक्तींची मते त्यांची स्वतःची आहेत.</string>
+  <string name="youMayAlsoLike">तुम्हाला हे देखील आवडेल</string>
   <string name="youBlockedByBlogAuthor">तुम्हाला अनुदिनीच्या लेखकाने प्रतिबंध केले आहे.</string>
 </resources>
