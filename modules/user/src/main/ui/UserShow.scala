@@ -88,7 +88,7 @@ final class UserShow(helpers: Helpers, bits: UserBits):
         ),
         div(cls := "upt__details__row")(
           span(trans.site.joined()),
-          span(momentFromNow(u.createdAt))
+          span(momentFromNow(u.createdAt, once = true))
         ),
         (Granter.opt(_.AccountInfo) && (u.lameOrTroll || u.enabled.no || u.marks.rankban))
           .option(span(cls := "upt__details__marks")(userMarks))
