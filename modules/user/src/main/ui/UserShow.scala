@@ -78,7 +78,8 @@ final class UserShow(helpers: Helpers, bits: UserBits):
         ),
       div(cls := "upt__details")(
         span(trans.site.nbGames.plural(u.count.game, u.count.game.localize)),
-        span(trans.site.joinedX(momentFromNow(u.createdAt))),
+        u.playTime.map(pt => span(trans.site.xHoursPlayed(pt.total / 3600))),
+        span(trans.site.joinedX(momentFromNow(u.createdAt, short = true))),
         (Granter.opt(_.AccountInfo) && (u.lameOrTroll || u.enabled.no || u.marks.rankban))
           .option(span(cls := "upt__details__marks")(userMarks))
       ),

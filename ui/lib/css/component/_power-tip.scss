@@ -140,6 +140,7 @@ $tip-border: 1px solid color-mix(in oklab, var(--c-border) 65%, transparent);
 
     white-space: nowrap;
     padding-bottom: 1px;
+    font-size: 12px;
 
     &__marks {
       padding: 3px 5px;
@@ -149,6 +150,10 @@ $tip-border: 1px solid color-mix(in oklab, var(--c-border) 65%, transparent);
 
     span {
       padding: 0.3em 0.5em 0.3em 0.5em;
+    }
+
+    time {
+      font-size: 100%;
     }
   }
 }

@@ -1,4 +1,4 @@
-import { commonDateFormat, toDate, formatAgo, displayLocale, timeago } from 'lib/i18n';
+import { commonDateFormat, toDate, formatAgo, formatAgoShort, displayLocale, timeago } from 'lib/i18n';
 
 interface ElementWithDate extends Element {
   lichessDate: Date;
@@ -26,7 +26,7 @@ export const renderTimeAgo = (parent?: HTMLElement): number =>
           node.textContent = formatRemaining(diff);
         } else if (!abs) {
           const diff = (now - node.lichessDate.getTime()) / 1000;
-          node.textContent = formatAgo(diff);
+          node.textContent = cl.contains('short') ? formatAgoShort(diff) : formatAgo(diff);
           if (Math.abs(diff) > 9999) cl.remove('timeago'); // ~3h
         }
         if (site.blindMode) {

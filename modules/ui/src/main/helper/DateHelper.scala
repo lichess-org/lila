@@ -72,10 +72,19 @@ trait DateHelper:
 
   private val oneDayMillis = 1000 * 60 * 60 * 24
 
-  def momentFromNow(instant: Instant, alwaysRelative: Boolean = false, once: Boolean = false): Tag =
+  def momentFromNow(
+      instant: Instant,
+      alwaysRelative: Boolean = false,
+      once: Boolean = false,
+      short: Boolean = false
+  ): Tag =
     if !alwaysRelative && (instant.toMillis - nowMillis) > oneDayMillis then
       absClientInstantEmpty(instant)(nbsp)
-    else timeTag(cls := s"timeago${once.so(" once")}", datetimeAttr := isoDateTime(instant))
+    else
+      timeTag(
+        cls := s"timeago${once.so(" once")}${short.so(" short")}",
+        datetimeAttr := isoDateTime(instant)
+      )
 
   def pastMomentWithPreload(instant: Instant)(using Translate): Frag =
     momentFromNow(instant)(pastMomentServerText(instant))
