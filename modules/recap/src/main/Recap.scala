@@ -9,6 +9,7 @@ import lila.common.SimpleOpening
 import lila.core.game.Source
 import lila.recap.Recap.Counted
 import lila.core.perm.Granter
+import lila.ui.Context
 
 case class Recap(
     @Key("_id") id: UserId,
@@ -38,6 +39,14 @@ object Recap:
   private val availableAt = instantOf(yearToRecap, 12, 7, 0, 0)
   def availableForMe(mode: play.api.Mode)(using Me) =
     mode.notProd || nowInstant.isAfter(availableAt) || Granter(_.LichessTeam)
+
+  private val promotedFrom = instantOf(yearToRecap, 11, 9, 0, 0)
+  private val promotedUntil = instantOf(yearToRecap, 12, 21, 0, 0)
+  def promotedYear(using ctx: Context): Option[Int] =
+    Option.when(
+      ctx.user.exists(_.createdSinceDays(30)) &&
+        ctx.noBot && nowInstant.isAfter(promotedFrom) && nowInstant.isBefore(promotedUntil)
+    )(yearToRecap)
 
   case class Counted[A](value: A, count: Int)
   case class Perf(key: PerfKey, games: Int)

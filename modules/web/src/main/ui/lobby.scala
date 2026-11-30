@@ -173,3 +173,15 @@ object lobby:
         span(trans.site.playChessInStyle())
       )
     )
+
+  private val sparkle = raw:
+    """<svg class="lobby__support-link__sparkle" viewBox="0 0 48 48" aria-hidden="true"><path d="M20 10Q23.06 23.94 37 27Q23.06 30.06 20 44Q16.94 30.06 3 27Q16.94 23.94 20 10ZM39 2.5Q40.35 8.65 46.5 10Q40.35 11.35 39 17.5Q37.65 11.35 31.5 10Q37.65 8.65 39 2.5ZM39 35Q39.9 39.1 44 40Q39.9 40.9 39 45Q38.1 40.9 34 40Q38.1 39.1 39 35Z" fill="currentColor"/></svg>"""
+
+  def recapLink(year: Int)(using Translate) =
+    a(cls := "lobby__support-link lobby__support-link--recap", href := routes.Recap.home)(
+      sparkle,
+      span(cls := "lobby__support-link__text")(
+        strong(trans.recap.homepageTitle()),
+        span(trans.recap.recapReady(year))
+      )
+    )
