@@ -83,7 +83,7 @@ final class UserAnalysis(
 
   private[controllers] def makePov(fen: Option[Fen.Full], variant: Variant): Pov =
     makePov:
-      Position.AndFullMoveNumber(variant, fen.filter(_.value.nonEmpty))
+      Position.AndFullMoveNumber(variant, fen.filterNot(_.value.isBlank))
 
   private[controllers] def makePov(from: Position.AndFullMoveNumber): Pov =
     Pov(
