@@ -181,7 +181,7 @@ object lobby:
     a(cls := "lobby__support-link lobby__support-link--recap", href := routes.Recap.home)(
       sparkle,
       span(cls := "lobby__support-link__text")(
-        strong(trans.recap.homepageTitle(year)),
+        strong(trans.recap.homepageTitle()),
         span(trans.recap.recapReady(year))
       )
     )
