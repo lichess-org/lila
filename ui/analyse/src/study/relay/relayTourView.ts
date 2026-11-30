@@ -516,6 +516,9 @@ const makeTabs = ({ study, isEmbed }: AnalyseCtrl) => {
       name: 'relay-tour-tab',
       active: relay.tab(),
       onChange: relay.openTab,
+      onClick: key => {
+        if (key === 'players' && relay.tab() === 'players' && relay.players.show) relay.openTab('players');
+      },
       buttons: [
         { key: 'overview', content: i18n.broadcast.overview },
         { key: 'boards', content: i18n.broadcast.boards },
