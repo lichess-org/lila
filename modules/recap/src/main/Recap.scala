@@ -44,7 +44,8 @@ object Recap:
   private val promotedUntil = instantOf(yearToRecap, 12, 21, 0, 0)
   def promotedYear(using ctx: Context): Option[Int] =
     Option.when(
-      ctx.isAuth && ctx.noBot && nowInstant.isAfter(promotedFrom) && nowInstant.isBefore(promotedUntil)
+      ctx.user.exists(_.createdSinceDays(30)) &&
+        ctx.noBot && nowInstant.isAfter(promotedFrom) && nowInstant.isBefore(promotedUntil)
     )(yearToRecap)
 
   case class Counted[A](value: A, count: Int)
