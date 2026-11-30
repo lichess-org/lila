@@ -1729,6 +1729,7 @@ object I18nKey:
     val `donateNoWorries`: I18nKey = "recap:donateNoWorries"
     val `donateReplay`: I18nKey = "recap:donateReplay"
     val `donateChangedMyMind`: I18nKey = "recap:donateChangedMyMind"
+    val `homepageTitle`: I18nKey = "recap:homepageTitle"
     val `recapReady`: I18nKey = "recap:recapReady"
     val `timeLordOfTheRings`: I18nKey = "recap:timeLordOfTheRings"
     val `nbMovesPlayed`: I18nKey = "recap:nbMovesPlayed"
