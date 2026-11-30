@@ -222,7 +222,7 @@ export class IdbTree {
       first?.forceVariation ||
       third ||
       (second && treeOps.hasBranching(second, 6)) ||
-      (isMainline && this.ctrl.treeView.mode === 'column' && (second || (first && hasUserComment(first)))),
+      (isMainline && this.ctrl.treeView.mode === 'column' && (second || hasUserComment(first))),
     );
   }
 
