@@ -13,27 +13,10 @@ trait RelayStream:
 
   import RelayStream.*
 
-  def upstream: Option[Upstream] =
-    parseYoutube.orElse(parseTwitch)
+  def upstream: Option[Upstream] = upstreamOf(url)
 
   def urlPairs(round: RelayRound)(using NetDomain): Option[(String, String)] =
     upstream.ifFalse(round.isFinished).map(_.urls.toPair)
-
-  def parseYoutube: Option[Youtube] =
-    if List("www.youtube.com", "youtube.com", "youtu.be").contains(url.host.toString) then
-      url.pathSegments.asScala.toList match
-        case List("live", id) => Option(Youtube(id))
-        case _ => Option(url.queryParameter("v")).map(Youtube.apply)
-    else None
-
-  // https://www.twitch.tv/tcec_chess_tv
-  def parseTwitch: Option[Twitch] =
-    url.host.toString
-      .endsWith("twitch.tv")
-      .so:
-        url.pathSegments.asScala.toList match
-          case List(id) => Twitch(id).some
-          case _ => none
 
 case class RelayPinnedStream(name: String, url: URL, text: Option[String]) extends RelayStream
 
@@ -54,3 +37,22 @@ object RelayStream:
       parent => s"https://player.twitch.tv/?channel=${id}&parent=${parent}&autoplay=true",
       s"https://www.twitch.tv/${id}"
     )
+
+  def upstreamOf(url: URL): Option[Upstream] =
+    parseYoutube(url).orElse(parseTwitch(url))
+
+  private def parseYoutube(url: URL): Option[Youtube] =
+    if List("www.youtube.com", "youtube.com", "youtu.be").contains(url.host.toString) then
+      url.pathSegments.asScala.toList match
+        case List("live", id) => Option(Youtube(id))
+        case _ => Option(url.queryParameter("v")).map(Youtube.apply)
+    else None
+
+  // https://www.twitch.tv/tcec_chess_tv
+  private def parseTwitch(url: URL): Option[Twitch] =
+    url.host.toString
+      .endsWith("twitch.tv")
+      .so:
+        url.pathSegments.asScala.toList match
+          case List(id) => Twitch(id).some
+          case _ => none

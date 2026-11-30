@@ -41,17 +41,18 @@ final class RelayTourForm(langList: lila.core.i18n.LangList, groupForm: RelayGro
     "regulations" -> optional(url.field)
   )(RelayTour.Info.apply)(unapply)
 
+  private val streamUrl =
+    url.field.verifying("Invalid stream URL", url => RelayStream.upstreamOf(url).isDefined)
+
   private val pinnedStreamMapping = mapping(
     "name" -> cleanNonEmptyText(maxLength = 100),
-    "url" -> url.field
-      .verifying("Invalid stream URL", url => RelayPinnedStream("", url, None).upstream.isDefined),
+    "url" -> streamUrl,
     "text" -> optional(cleanText(maxLength = 100))
   )(RelayPinnedStream.apply)(unapply)
 
   private val extraStreamMapping = mapping(
     "name" -> cleanNonEmptyText(maxLength = 100),
-    "url" -> url.field
-      .verifying("Invalid stream URL", url => RelayExtraStream("", url).upstream.isDefined)
+    "url" -> streamUrl
   )((name, url) => RelayExtraStream(name, url))(s => Some((s.name, s.url)))
 
   // blank rows are submitted by the form and dropped here
