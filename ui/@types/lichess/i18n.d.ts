@@ -5323,6 +5323,8 @@ interface I18n {
     xCreatedTeamY: I18nFormat;
     /** %1$s hosts %2$s */
     xHostsY: I18nFormat;
+    /** %sh played */
+    xHoursPlayed: I18nFormat;
     /** %1$s invited you to "%2$s". */
     xInvitedYouToY: I18nFormat;
     /** %1$s is a free (%2$s), libre, no-ads, open source chess server. */

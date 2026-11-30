@@ -11,6 +11,10 @@ const commonDateFormatter = new Intl.DateTimeFormat(displayLocale, {
   hour: 'numeric',
   minute: 'numeric',
 });
+const shortRelativeTimeFormatter = new Intl.RelativeTimeFormat(displayLocale, {
+  numeric: 'always',
+  style: 'narrow',
+});
 
 export const commonDateFormat: (d?: Date | number) => string = commonDateFormatter.format;
 
@@ -36,18 +40,32 @@ export const formatAgo = (seconds: number): string => {
   return typeof fmt === 'string' ? fmt : fmt(Math.floor(absSeconds / unit[2]));
 };
 
+export const formatAgoShort = (seconds: number): string => {
+  const absSeconds = Math.abs(seconds);
+  if (absSeconds < 60) return formatAgo(seconds);
+  const unit = agoUnits.find(unit => absSeconds >= unit[2] * unit[3])!;
+  const value = Math.floor(absSeconds / unit[2]) * (seconds < 0 ? 1 : -1);
+  return shortRelativeTimeFormatter.format(value, unit[4]);
+};
+
 type DateLike = Date | number | string;
 
 // past, future, divisor, at least
-const agoUnits: [keyof I18n['timeago'] | undefined, keyof I18n['timeago'], number, number][] = [
-  ['nbYearsAgo', 'inNbYears', 60 * 60 * 24 * 365, 1],
-  ['nbMonthsAgo', 'inNbMonths', (60 * 60 * 24 * 365) / 12, 1],
-  ['nbWeeksAgo', 'inNbWeeks', 60 * 60 * 24 * 7, 1],
-  ['nbDaysAgo', 'inNbDays', 60 * 60 * 24, 2],
-  ['nbHoursAgo', 'inNbHours', 60 * 60, 1],
-  ['nbMinutesAgo', 'inNbMinutes', 60, 1],
-  [undefined, 'inNbSeconds', 1, 9],
-  ['rightNow', 'justNow', 1, 0],
+const agoUnits: [
+  keyof I18n['timeago'] | undefined,
+  keyof I18n['timeago'],
+  number,
+  number,
+  Intl.RelativeTimeFormatUnit,
+][] = [
+  ['nbYearsAgo', 'inNbYears', 60 * 60 * 24 * 365, 1, 'year'],
+  ['nbMonthsAgo', 'inNbMonths', (60 * 60 * 24 * 365) / 12, 1, 'month'],
+  ['nbWeeksAgo', 'inNbWeeks', 60 * 60 * 24 * 7, 1, 'week'],
+  ['nbDaysAgo', 'inNbDays', 60 * 60 * 24, 2, 'day'],
+  ['nbHoursAgo', 'inNbHours', 60 * 60, 1, 'hour'],
+  ['nbMinutesAgo', 'inNbMinutes', 60, 1, 'minute'],
+  [undefined, 'inNbSeconds', 1, 9, 'second'],
+  ['rightNow', 'justNow', 1, 0, 'second'],
 ];
 
 let numberFormatter: false | Intl.NumberFormat | null = false;

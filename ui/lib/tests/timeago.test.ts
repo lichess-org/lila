@@ -4,6 +4,12 @@ import { describe, test } from 'node:test';
 import { freshImport } from '#/helpers';
 
 describe('test formatter', () => {
+  test('short relative time uses compact units', async () => {
+    document.documentElement.lang = 'en-US';
+    const { formatAgoShort } = await freshImport('lib/src/i18n');
+    assert.equal(formatAgoShort(3 * 365 * 24 * 60 * 60), '3y ago');
+  });
+
   test('lang code formatting', async () => {
     const cases: Array<[string, string]> = [
       ['en-US', 'Jan 1, 2024, 5:00 PM'],
