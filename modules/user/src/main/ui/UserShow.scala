@@ -2,9 +2,9 @@ package lila.user
 package ui
 
 import lila.core.perf.UserWithPerfs
-import lila.core.user.Flag
 import lila.ui.*
 import lila.ui.ScalatagsTemplate.{ *, given }
+import lila.user.Profile.flagInfo
 
 final class UserShow(helpers: Helpers, bits: UserBits):
   import helpers.{ *, given }
@@ -16,7 +16,6 @@ final class UserShow(helpers: Helpers, bits: UserBits):
       ping: Option[Int],
       relation: Frag,
       crosstable: Option[Frag],
-      flag: Option[Flag],
       realName: Option[Frag],
       best8Perfs: List[PerfKey],
       userMarks: => Frag
@@ -25,7 +24,7 @@ final class UserShow(helpers: Helpers, bits: UserBits):
       div(cls := "upt__info")(
         div(cls := "upt__info__top")(
           userLink(u, withPowerTip = false),
-          flag.map: c =>
+          u.profileOrDefault.flagInfo.map: c =>
             val titleNameSize = u.title.fold(0)(_.value.length + 1) + u.username.value.length
             val hasRoomForNameText = titleNameSize + c.shortName.length < 21
             span(

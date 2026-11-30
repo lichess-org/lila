@@ -6,7 +6,6 @@ import lila.core.perf.UserWithPerfs
 import lila.core.user.RealName
 import lila.perfStat.PerfStatData
 import lila.rating.UserPerfsExt.best8Perfs
-import lila.user.Profile.flagInfo
 
 val bits = lila.user.ui.UserBits(helpers)
 val noteUi = lila.user.ui.NoteUi(helpers)
@@ -26,10 +25,9 @@ def mini(
   val crosstable = (ct, ctx.myId).mapN(views.game.mini.crosstable(u)).flatten
   val playing = playingGame.map(views.game.mini(_))
   def userMarks = views.mod.user.userMarks(u.user, None)
-  val flag = u.profileOrDefault.flagInfo
   val perfs = u.perfs.best8Perfs
   val nameFrag = realName.map(frag(_))
-  show.ui.mini(u, playing, blocked, ping, rel, crosstable, flag, nameFrag, perfs, userMarks)
+  show.ui.mini(u, playing, blocked, ping, rel, crosstable, nameFrag, perfs, userMarks)
 
 val perfStat = lila.perfStat.PerfStatUi(helpers)(views.user.bits.communityMenu("ratings"))
 def perfStatPage(data: PerfStatData, ratingChart: Option[SafeJsonStr])(using Context) =
