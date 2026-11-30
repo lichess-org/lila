@@ -173,7 +173,7 @@ final class RelayJsonView(
       isSubscribed: Option[Boolean],
       videoUrls: Option[PairOf[String]],
       pinned: Option[RelayPinnedStream],
-      extraStreams: List[RelayPinnedStream],
+      extraStreams: List[RelayExtraStream],
       delayedUntil: Option[Instant],
       photos: PhotosJson
   )(using Translate) =
@@ -238,7 +238,7 @@ object RelayJsonView:
       group: Option[RelayGroup.Name]
   )
 
-  given OWrites[RelayPinnedStream] = OWrites: s =>
+  given OWrites[RelayStream] = OWrites: s =>
     Json.obj("name" -> s.name)
 
   given OWrites[SyncLog.Event] = Json.writes
