@@ -45,8 +45,10 @@ final class InsightApi(
         .validate[JsonQuestion]
         .fold(
           err => fuccess(Left(err.toString)),
-          _.question.fold(fuccess(Left("Invalid question"))): q =>
-            ask(q, user).flatMap(lila.insight.InsightChart.fromAnswer).map(Right(_))
+          _.question
+            .filter(_.canAsk)
+            .fold(nope): q =>
+              ask(q, user).flatMap(InsightChart.fromAnswer).map(Right(_))
         )
 
   def ask[X](question: Question[X], user: User, withPovs: Boolean = true): Fu[Answer[X]] =
