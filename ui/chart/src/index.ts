@@ -114,9 +114,9 @@ export const colorSeries: string[] = [
 type Advice = 'blunder' | 'mistake' | 'inaccuracy';
 export const glyphProperties = (node: TreeNodeBase): { advice?: Advice; color?: string } => {
   if (node?.glyphs?.some(g => g.id === 4)) return { advice: 'blunder', color: '#db3031' };
-  else if (node?.glyphs?.some(g => g.id === 2)) return { advice: 'mistake', color: '#e69d00' };
-  else if (node?.glyphs?.some(g => g.id === 6)) return { advice: 'inaccuracy', color: '#4da3d5' };
-  else return { advice: undefined, color: undefined };
+  if (node?.glyphs?.some(g => g.id === 2)) return { advice: 'mistake', color: '#e69d00' };
+  if (node?.glyphs?.some(g => g.id === 6)) return { advice: 'inaccuracy', color: '#4da3d5' };
+  return {};
 };
 
 export const nodesWithGlyphByColor = (
