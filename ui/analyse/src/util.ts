@@ -1,7 +1,7 @@
 import { Position } from 'chessops';
 
 import { completeNode } from 'lib/tree/node';
-import type { TreeNode, TreeNodeBase, TreeNodeLite } from 'lib/tree/types';
+import type { TreeComment, TreeNode, TreeNodeBase, TreeNodeLite } from 'lib/tree/types';
 
 import type AnalyseCtrl from './ctrl';
 
@@ -32,11 +32,17 @@ export function addCrazyData(node: TreeNode, pos: Position): void {
 export function hasUserContent(node: TreeNodeLite): boolean {
   return (
     !node.comp ||
-    Boolean(node.comments?.some(comment => !comment.comp)) ||
+    hasUserComment(node) ||
     Boolean(node.glyphs?.some(glyph => !glyph.comp)) ||
     node.children.some(hasUserContent)
   );
 }
+
+export const hasUserComment = (node?: TreeNodeLite): boolean =>
+  containsUserComment(node?.comments) || containsUserComment(node?.startingComments);
+
+const containsUserComment = (comments?: TreeComment[]): boolean =>
+  Boolean(comments?.some(comment => !comment.comp));
 
 // keep computer nodes only when they are needed as ancestors of a user node
 export function pruneMainlineAnalysis(node: TreeNodeLite): boolean {

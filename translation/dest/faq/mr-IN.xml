@@ -65,6 +65,7 @@ Lichess वरील संगणकीय विश्लेषण Stockfish �
 याचा सराव करण्यासाठी %3$s पहा.</string>
   <string name="goodIntroduction">याचा चांगला परिचय</string>
   <string name="lichessTraining">Lichess प्रशिक्षण</string>
+  <string name="watchIMRosenCheckmate">आंतरराष्ट्रीय मास्तर एरिक रोझेन यांचा शहमात पहा &lt;a href=\'%s\' target=\'_blank\'&gt;उत्तीर्ण मध्ये&lt;/a&gt;.</string>
   <string name="threefoldRepetition">तीनदा पुनरावृत्ती</string>
   <string name="threefoldRepetitionExplanation">जर एखादी स्थिती तीन वेळा उद्भवली गेली असेल, तर दोन्ही खेळाडू %1$s द्वारे सामना बरोबरीत सोडवण्याचा दावा करू शकतात. Lichess हे %2$s च्या कलम ९.२ मध्ये वर्णन केल्यानुसार अधिकृत FIDE नियमांची अंमलबजावणी करते.</string>
   <string name="threefoldRepetitionLowerCase">तीनदा पुनरावृत्ती</string>
@@ -166,6 +167,8 @@ LM पदवी मागू नका.</string>
 ३. कुकीज आणि साइट परवानग्यांवर क्लिक करा
 ४. खाली स्क्रोल करा आणि मीडिया ऑटोप्लेवर क्लिक करा
 ५. परवानगी देण्यासाठी lichess.org जोडा</string>
+  <string name="makeBotTitle">Lichess वर रोबोट बनवू?</string>
+  <string name="makeBotDescription">Lichess वर &lt;a href=\'%1$s\'&gt;स्वतःचा रोबोट&lt;/a&gt; कसा तयार करायचा हे जाणून घेण्यासाठी, Lichess वर रोबोट तयार करण्याबाबतची &lt;a href=\'%2$s\'&gt;ही अनुदिनी वाचा&lt;/a&gt;.</string>
   <string name="stopMyselfFromPlaying">मी स्वतःला खेळण्यापासून थांबवू का?</string>
   <string name="mentalHealthCondition">स्वतंत्र मानसिक आरोग्य स्थिती</string>
   <string name="lichessUserstyles">Lichess वापरकर्ता शैली</string>

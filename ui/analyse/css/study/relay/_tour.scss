@@ -460,9 +460,10 @@
       }
 
       input:checked + label {
-        &,
+        background: $c-brag !important;
+
         &:hover {
-          background: $c-brag !important;
+          background: $c-brag-hover !important;
         }
       }
     }
@@ -668,6 +669,13 @@
         text-transform: uppercase;
         gap: 0.5ch;
         color: $c-font-dim;
+      }
+
+      .performances,
+      .diffs {
+        @extend %flex-column;
+
+        gap: 0.5em;
       }
 
       .performance,
@@ -900,6 +908,12 @@
 
     @media (max-width: at-most($xxx-small)) {
       td.rating-diff {
+        display: none;
+      }
+    }
+
+    @media (max-width: at-most($xx-small)) {
+      td.fide-tc {
         display: none;
       }
     }

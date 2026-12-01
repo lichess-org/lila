@@ -668,7 +668,6 @@
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s 是一个%2$s免费、开源共享、绝无广告的国际象棋平台。</string>
   <string name="really">完全</string>
   <string name="lichessUpdates">Lichess 动态</string>
-  <string name="allUpdates">全部动态</string>
   <string name="contribute">协助我们</string>
   <string name="changelog">更新日志</string>
   <string name="termsOfService">服务条款</string>
@@ -815,6 +814,8 @@
   <string name="hue">色调</string>
   <string name="boardReset">恢复默认</string>
   <string name="pieceSet">棋子样式</string>
+  <string name="showLess">收起</string>
+  <string name="showMore">展开</string>
   <string name="embedInYourWebsite">嵌入到您的网站</string>
   <string name="usernameAlreadyUsed">此用户名已被使用，请尝试其他名称。</string>
   <string name="usernamePrefixInvalid">用户名必须以字母开头。</string>

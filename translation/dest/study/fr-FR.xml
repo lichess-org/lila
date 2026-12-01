@@ -36,7 +36,6 @@
   <string name="searchByUsername">Rechercher par nom d\'utilisateur</string>
   <string name="spectator">Spectateur</string>
   <string name="contributor">Contributeur</string>
-  <string name="kick">Éjecter</string>
   <string name="remove">Supprimer</string>
   <string name="leaveTheStudy">Quitter l\'étude</string>
   <string name="youAreNowAContributor">Vous êtes maintenant un contributeur</string>
@@ -126,7 +125,7 @@
   <string name="clearChat">Effacer le tchat</string>
   <string name="deleteTheStudyChatHistory">Supprimer l\'historique du tchat de l\'étude ? Cette action est irréversible !</string>
   <string name="deleteStudy">Supprimer l\'étude</string>
-  <string name="confirmDeleteStudy" comment="%s is replaced with the name of the study">Supprimer toute l’étude? Aucun retour en arrière possible! Taper le nom de l’étude pour confirmer : %s</string>
+  <string name="confirmDeleteStudy" comment="%s is replaced with the name of the study">Supprimer toute l’étude ? Aucun retour en arrière possible ! Taper le nom de l’étude pour confirmer : %s</string>
   <string name="whereDoYouWantToStudyThat">Où voulez-vous étudier cela ?</string>
   <string name="goodMove">Bon coup</string>
   <string name="brilliantMove">Excellent coup</string>
@@ -162,7 +161,7 @@
   <string name="whatWouldYouPlay">Que joueriez-vous dans cette position ?</string>
   <string name="youCompletedThisLesson">Félicitations ! Vous avez terminé ce cours.</string>
   <string name="perPage">%s par page</string>
-  <string name="getTheTour">Besoin d\'aide? Effectuez la visite!</string>
+  <string name="getTheTour">Besoin d\'aide ? Effectuez la visite !</string>
   <string name="welcomeToLichessStudyTitle">Études Lichess</string>
   <string name="welcomeToLichessStudyText">Ceci est un échiquier d\'analyse partagé.&lt;br&gt;&lt;br&gt;Utilisez-le pour analyser et annoter des parties,&lt;br&gt;discuter de positions avec des amis,&lt;br&gt;et aussi pour des leçons d\'échecs!&lt;br&gt;&lt;br&gt;C\'est un outil très pratique, voyons comment il fonctionne.</string>
   <string name="sharedAndSaveTitle" comment="As in: shared with other members and saved to database">Partagé et sauvegardé</string>

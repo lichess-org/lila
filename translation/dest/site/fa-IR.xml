@@ -146,12 +146,12 @@
   <string name="memoryDescription">مقدارهای بالاتر ممکن است عملکرد را بهبود بخشد</string>
   <string name="infiniteAnalysis">تحلیل بی‌کران</string>
   <string name="removesTheDepthLimit">محدودیت عمق را برمی‌دارد و رایانه‌تان داغ می‌ماند</string>
-  <string name="blunder">اشتباه فاحش</string>
+  <string name="blunder">خَبط</string>
   <string name="mistake">اشتباه</string>
   <string name="inaccuracy">بی‌دقتی</string>
   <plurals name="numberBlunders">
-    <item quantity="one">%s اشتباه بزرگ</item>
-    <item quantity="other">%s اشتباه بزرگ</item>
+    <item quantity="one">%s خَبط</item>
+    <item quantity="other">%s خَبط</item>
   </plurals>
   <plurals name="numberMistakes">
     <item quantity="one">%s اشتباه</item>
@@ -705,7 +705,6 @@
   <string name="xIsAFreeYLibreOpenSourceChessServer">وبگاه %1$s (%2$s) رایگان، آزاد، بی‌تبلیغ و با کارسازِ متن‌بازِ شطرنج است.</string>
   <string name="really">واقعاً</string>
   <string name="lichessUpdates">خوراکِ Lichess</string>
-  <string name="allUpdates">همهٔ روزامدها</string>
   <string name="contribute">مشارکت</string>
   <string name="changelog">تغییرشرح</string>
   <string name="termsOfService">شرایطِ استفاده</string>
@@ -801,7 +800,7 @@
   <string name="analysisShapesHowTo">برای رسم دایره و پیکان روی تخته، shift+click یا راست-تِلیک را بفشارید.</string>
   <string name="primaryColorArrowsHowTo">مهار/ctrl یا کیب/shift = قرمز؛ فرمان/command، دگرساز/alt یا مَتا/meta = آبی؛ یک کلید از هر کدام = زرد.</string>
   <string name="letOtherPlayersMessageYou">ارسال پیام توسط بقیه به شما</string>
-  <string name="receiveForumNotifications">دریافت اعلان هنگام نام‌بَری در انجمن</string>
+  <string name="receiveForumNotifications">دریافت اعلان هنگام نامبَری در انجمن</string>
   <string name="shareYourInsightsData">اشتراک گذاشتن داده های شما</string>
   <string name="withNobody">هیچکس</string>
   <string name="withFriends">با دوستان</string>
@@ -855,6 +854,8 @@
   <string name="hue">فام</string>
   <string name="boardReset">بازنشاندن به رنگ‌های پیش‌فرض</string>
   <string name="pieceSet">نوع مهره</string>
+  <string name="showLess">نمایش کمتر</string>
+  <string name="showMore">نمایش بیشتر</string>
   <string name="embedInYourWebsite">قرار دادن در وبگاه خود</string>
   <string name="usernameAlreadyUsed">این نام کاربری در حال حاضر انتخاب شده است.لطفا نام دیگری انتخاب کنید.</string>
   <string name="usernamePrefixInvalid">نام کاربری باید با حرف شروع شود.</string>
@@ -977,8 +978,8 @@
   <string name="youCannotPostYetPlaySomeGames">هنوز نمی‌توانید در انجمن‌ها فرسته گذارید. چند بازی کنید!</string>
   <string name="subscribe">مشترک شدن</string>
   <string name="unsubscribe">لغو اشتراک</string>
-  <string name="mentionedYouInX">در «%1$s» از شما نام‌برده شد.</string>
-  <string name="xMentionedYouInY">%1$s از شما در \"%2$s\" نام برد.</string>
+  <string name="mentionedYouInX">در «%1$s» از شما نامبُرد.</string>
+  <string name="xMentionedYouInY">%1$s از شما در «%2$s» نامبُرد.</string>
   <string name="invitedYouToX">به «%1$s» دعوت شده‌اید.</string>
   <string name="xInvitedYouToY">%1$s شما را به «%2$s» دعوت کرده است.</string>
   <string name="youAreNowPartOfTeam">شما در حال حاضر عضوی از تیم هستید.</string>

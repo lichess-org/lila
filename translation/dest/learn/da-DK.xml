@@ -43,7 +43,7 @@
   <string name="pawnsMoveOneSquareOnly">Bønder rykker kun ét felt. Men når de frem til modsatte side af brættet, bliver de til en stærk brik!</string>
   <string name="mostOfTheTimePromotingToAQueenIsBest">For det meste er det bedst at forvandle til en dronning. Men nogle gange kan en springer være nyttig!</string>
   <string name="pawnsMoveForward">Bønder bevæger sig fremad, men tager diagonalt!</string>
-  <string name="captureThenPromote">Tag og forfrem derefter!</string>
+  <string name="captureThenPromote">Slå, og forvandl så!</string>
   <string name="useAllThePawns">Brug alle bønder! Ingen grund til at forvandle.</string>
   <string name="aPawnOnTheSecondRank">En bonde på anden række kan flytte 2 felter på én gang!</string>
   <string name="grabAllTheStarsNoNeedToPromote">Fang alle stjernerne! Ingen grund til at forvandle.</string>

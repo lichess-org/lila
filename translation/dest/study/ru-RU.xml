@@ -42,7 +42,6 @@
   <string name="searchByUsername">Поиск по имени</string>
   <string name="spectator">Зритель</string>
   <string name="contributor">Редактор</string>
-  <string name="kick">Выгнать</string>
   <string name="remove">Удалить</string>
   <string name="leaveTheStudy">Покинуть студию</string>
   <string name="youAreNowAContributor">Теперь вы редактор</string>
@@ -111,6 +110,12 @@
     <item quantity="few">Вставьте сюда свой текст PGN, вплоть до %s игр.</item>
     <item quantity="many">Вставьте сюда свой текст PGN, вплоть до  %s игр.</item>
     <item quantity="other">Вставляйте игры в виде текста PGN сюда. Для каждой игры создается новая глава. Студия может содержать до %s глав.</item>
+  </plurals>
+  <plurals name="onlyFirstNbGamesCanBeImported">
+    <item quantity="one">Импортировать можно только первую игру. Создайте новую студию, чтобы импортировать остальные.</item>
+    <item quantity="few">Импортировать можно только первые %s игры. Создайте новую студию, чтобы импортировать остальные.</item>
+    <item quantity="many">Импортировать можно только первые %s игр. Создайте новую студию, чтобы импортировать остальные.</item>
+    <item quantity="other">Импортировать можно только первые %s игр. Создайте новую студию, чтобы импортировать остальные.</item>
   </plurals>
   <string name="urlOfTheGame">URL игры</string>
   <string name="createChapter">Создать главу</string>

@@ -2,9 +2,9 @@ package lila.user
 package ui
 
 import lila.core.perf.UserWithPerfs
-import lila.core.user.Flag
 import lila.ui.*
 import lila.ui.ScalatagsTemplate.{ *, given }
+import lila.user.Profile.flagInfo
 
 final class UserShow(helpers: Helpers, bits: UserBits):
   import helpers.{ *, given }
@@ -15,8 +15,7 @@ final class UserShow(helpers: Helpers, bits: UserBits):
       blocked: Boolean,
       ping: Option[Int],
       relation: Frag,
-      crosstable: UserId => Option[Frag],
-      flag: Option[Flag],
+      crosstable: Option[Frag],
       realName: Option[Frag],
       best8Perfs: List[PerfKey],
       userMarks: => Frag
@@ -25,7 +24,7 @@ final class UserShow(helpers: Helpers, bits: UserBits):
       div(cls := "upt__info")(
         div(cls := "upt__info__top")(
           userLink(u, withPowerTip = false),
-          flag.map: c =>
+          u.profileOrDefault.flagInfo.map: c =>
             val titleNameSize = u.title.fold(0)(_.value.length + 1) + u.username.value.length
             val hasRoomForNameText = titleNameSize + c.shortName.length < 21
             span(
@@ -74,11 +73,23 @@ final class UserShow(helpers: Helpers, bits: UserBits):
               relation
             )
           ),
-          crosstable(myId)
+          crosstable
         ),
       div(cls := "upt__details")(
-        span(trans.site.nbGames.plural(u.count.game, u.count.game.localize)),
-        span(trans.site.joinedX(momentFromNow(u.createdAt))),
+        div(cls := "upt__details__row")(
+          span(trans.site.gamesPlayed()),
+          span(trans.site.xGamesXRated(u.count.game.localize, u.count.rated.localize))
+        ),
+        u.playTime.map(pt =>
+          div(cls := "upt__details__row")(
+            span(trans.site.timeSpentPlaying()),
+            span(trans.site.nbHours.plural(pt.total / 3600, (pt.total / 3600).localize))
+          )
+        ),
+        div(cls := "upt__details__row")(
+          span(trans.site.joined()),
+          span(momentFromNow(u.createdAt, once = true))
+        ),
         (Granter.opt(_.AccountInfo) && (u.lameOrTroll || u.enabled.no || u.marks.rankban))
           .option(span(cls := "upt__details__marks")(userMarks))
       ),

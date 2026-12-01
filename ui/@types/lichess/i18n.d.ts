@@ -833,6 +833,8 @@ interface I18n {
     accountLost: string;
     /** I need account support */
     accountSupport: string;
+    /** If you want to be allowed to create a new account, then do not deny having cheated. Instead, admit to what you did and show that you understand that it was a mistake. */
+    admitMistakeForNewAccount: string;
     /** Authorisation to use Lichess */
     authorizationToUse: string;
     /** Appeal for a ban or IP restriction */
@@ -871,8 +873,6 @@ interface I18n {
     doNotAskByEmail: string;
     /** Do not ask us by email to reopen an account, we won't do it. */
     doNotAskByEmailToReopen: string;
-    /** Do not deny having cheated. If you want to be allowed to create a new account, just admit to what you did, and show that you understood that it was a mistake. */
-    doNotDeny: string;
     /** Please do not send direct messages to moderators. */
     doNotMessageModerators: string;
     /** Do not report players in the forum. */
@@ -3301,6 +3301,8 @@ interface I18n {
     gamesYouWon: I18nFormat;
     /** Hi, %s */
     hiUser: I18nFormat;
+    /** Your Lichess Recap */
+    homepageTitle: string;
     /** What a chess year you've had! */
     initTitle: string;
     /** %s of them were yours. */
@@ -3593,8 +3595,6 @@ interface I18n {
     allSet: string;
     /** All squares */
     allSquaresOfTheBoard: string;
-    /** All updates */
-    allUpdates: string;
     /** Always */
     always: string;
     /** Analysis board */
@@ -4241,6 +4241,8 @@ interface I18n {
     itsYourTurn: string;
     /** Join */
     join: string;
+    /** Joined */
+    joined: string;
     /** Joined %s */
     joinedX: I18nFormat;
     /** Join the game */
@@ -4887,8 +4889,12 @@ interface I18n {
     shareYourInsightsData: string;
     /** View this help overlay */
     showHelpDialog: string;
+    /** Show less */
+    showLess: string;
     /** Show me everything */
     showMeEverything: string;
+    /** Show more */
+    showMore: string;
     /** Show password */
     showPassword: string;
     /** Show threat */
@@ -5049,6 +5055,8 @@ interface I18n {
     timeControl: string;
     /** Timeline */
     timeline: string;
+    /** Time spent playing */
+    timeSpentPlaying: string;
     /** Time to process a move on Lichess's server */
     timeToProcessAMoveOnLichessServer: string;
     /** Titled players bypass this restriction. */
@@ -5317,6 +5325,8 @@ interface I18n {
     xCompetesInY: I18nFormat;
     /** %1$s created team %2$s */
     xCreatedTeamY: I18nFormat;
+    /** %1$s (%2$s rated) */
+    xGamesXRated: I18nFormat;
     /** %1$s hosts %2$s */
     xHostsY: I18nFormat;
     /** %1$s invited you to "%2$s". */
@@ -5407,6 +5417,8 @@ interface I18n {
     yourRatingIsX: I18nFormat;
     /** Your score: %s */
     yourScore: I18nFormat;
+    /** Your score */
+    yourScoreLabel: string;
     /** Your top weekly %1$s rating (%2$s) is too high */
     yourTopWeeklyPerfRatingIsTooHigh: I18nFormat;
     /** Your turn */
@@ -5843,6 +5855,8 @@ interface I18n {
     novelty: string;
     /** Only the study contributors can request a computer analysis. */
     onlyContributorsCanRequestAnalysis: string;
+    /** Only the first %s games can be imported. Create a new study to import the rest. */
+    onlyFirstNbGamesCanBeImported: I18nPlural;
     /** Only me */
     onlyMe: string;
     /** Only move */

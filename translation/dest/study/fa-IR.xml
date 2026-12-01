@@ -36,7 +36,6 @@
   <string name="searchByUsername">جستجو بر اساس نام کاربری</string>
   <string name="spectator">تماشاگر</string>
   <string name="contributor">مشارکت‌گر</string>
-  <string name="kick">اخراج</string>
   <string name="remove">برچیدن</string>
   <string name="leaveTheStudy">ترک مطالعه</string>
   <string name="youAreNowAContributor">اکنون شما مشارکت‌گرید</string>
@@ -190,8 +189,8 @@
   <string name="fromFenStringText">برای آغازیدن بخش از یک وضعیت، وضعیت را با قالبِ FEN&lt;br&gt;&lt;i&gt;4k3/4rb2/8/7p/8/5Q2/1PP5/1K6 w&lt;/i&gt;&lt;br&gt;جایگذارید.</string>
   <string name="fromPgnGameTitle">از بازی یک فایل PGN</string>
   <string name="fromPgnGameText">برای بارگذاری حرکت‌ها، یادداشت‌ها و ورتش‌ها درون بخش&lt;br&gt;بازی‌ای با قالبِ PGN را جایگذارید.</string>
-  <string name="variantsAreSupportedTitle">مطالعه‌ها از واریانت‌ها پشتیبانی می‌کنند</string>
-  <string name="variantsAreSupportedText">بله، شما می‌توانید شطرنج دیوانه‌وار (Crazyhouse) و تمام واریانت‌های لیچس را مطالعه کنید!</string>
+  <string name="variantsAreSupportedTitle">مطالعه‌ها از وَرتاها پشتیبانی می‌کنند</string>
+  <string name="variantsAreSupportedText">بله، شما می‌توانید دیوانه‌خانه&lt;br&gt;و تمام وَرتاهای lichess را مطالعه کنید!</string>
   <string name="chapterConclusionText">بخش‌ها برای همیشه ذخیره می‌شوند.&lt;br&gt;از سازمانیدنِ محتوای شطرنجی‌تان لذت ببرید!</string>
   <string name="doubleDefeat">باخت دوطرفه</string>
   <string name="blackDefeatWhiteCanNotWin">سیاه باخت، اما سفید نمی‌تواند ببرد</string>

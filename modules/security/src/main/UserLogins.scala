@@ -7,6 +7,7 @@ import lila.core.net.IpAddress
 import lila.core.security.{ FingerHash, Ip2ProxyApi, IsProxy }
 import lila.db.dsl.{ *, given }
 import lila.user.{ User, UserRepo }
+import scalalib.HeapSort
 
 case class UserLogins(
     ips: List[UserLogins.IPData],
@@ -22,7 +23,7 @@ case class UserLogins(
   def otherUserIds = otherUsers.map(_.user.id)
 
   def usersSharingIp = otherUsers.collect:
-    case OtherUser(user, ips, _) if ips.nonEmpty => user
+    case OtherUser(user, ips, _, _) if ips.nonEmpty => user
 
   def distinctLocations = UserLogins.distinctRecent(ips.map(_.datedLocation).sortBy(-_.seconds))
 
@@ -30,6 +31,8 @@ case class UserLogins(
     .collect:
       case ip if inIps(ip.ip.value) => ip.location.id
     .distinct
+
+  def emailReuse = otherUsers.exists(_.email)
 
 final class UserLoginsApi(
     firewall: Firewall,
@@ -43,6 +46,9 @@ final class UserLoginsApi(
   import UserLogins.*
 
   def apply(user: User, maxOthers: Int): Fu[UserLogins] =
+    userRepo.emailOrPrevious(user.id).flatMap(apply(user, _, maxOthers))
+
+  def apply(user: User, email: Option[EmailAddress], maxOthers: Int): Fu[UserLogins] =
     store.chronoInfoByUser(user).flatMap { infos =>
       val ips = distinctRecent(infos.map(_.datedIp))
       val fps = distinctRecent(infos.flatMap(_.datedFp))
@@ -53,7 +59,7 @@ final class UserLoginsApi(
       val ipClients: Map[IpAddress, Set[UserClient]] =
         infos.foldLeft(Map.empty[IpAddress, Set[UserClient]]): (acc, info) =>
           acc.updated(info.ip, acc.get(info.ip).foldLeft(Set(UserClient(info.ua)))(_ ++ _))
-      fetchOtherUsers(user, ips.map(_.value).toSet, fps.map(_.value).toSet, maxOthers)
+      fetchOtherUsers(user, email, ips.map(_.value).toSet, fps.map(_.value).toSet, maxOthers)
         .zip:
           ip2proxy.keepProxies:
             ips.toList.sortedReverse.map(_.value).toList
@@ -93,11 +99,30 @@ final class UserLoginsApi(
 
   private def fetchOtherUsers(
       user: User,
+      email: Option[EmailAddress],
       ipSet: Set[IpAddress],
       fpSet: Set[FingerHash],
       max: Int
   ): Fu[List[OtherUser[User]]] =
-    ipSet.nonEmpty.so(
+    for
+      deviceMatches <- fetchOtherUsersByDeviceMatch(user, ipSet, fpSet, max)
+      devIds = deviceMatches.view.map(_.user.id).toSet
+      emailMatches <- email.map(_.normalize).so(userRepo.recentByEmail(_, user.id, max))
+      emailMatchesIds = emailMatches.view.map(_.id).toSet
+      both = deviceMatches.map: dev =>
+        dev.copy(email = emailMatchesIds(dev.user.id))
+      emailOnly = emailMatches
+        .filterNot(u => devIds(u.id))
+        .map(u => OtherUser(u, Set.empty, Set.empty, email = true))
+    yield HeapSort.topN(both ++ emailOnly, max)(using Ordering.by(-_.score))
+
+  private def fetchOtherUsersByDeviceMatch(
+      user: User,
+      ipSet: Set[IpAddress],
+      fpSet: Set[FingerHash],
+      max: Int
+  ): Fu[List[OtherUser[User]]] =
+    ipSet.nonEmpty.so:
       store.coll
         .aggregateList(max, _.sec): framework =>
           import framework.*
@@ -149,8 +174,7 @@ final class UserLoginsApi(
             user <- doc.getAsOpt[User]("user")
             ips <- doc.getAsOpt[Set[IpAddress]]("ips")(using collectionReader)
             fps <- doc.getAsOpt[Set[FingerHash]]("fps")(using collectionReader)
-          yield OtherUser(user, ips.intersect(ipSet), fps.intersect(fpSet))
-    )
+          yield OtherUser(user, ips.intersect(ipSet), fps.intersect(fpSet), email = false)
 
   def getUserIdsWithSameIpAndPrint(userId: UserId): Fu[Set[UserId]] =
     for
@@ -172,10 +196,10 @@ final class UserLoginsApi(
 
 object UserLogins:
 
-  case class OtherUser[U](user: U, ips: Set[IpAddress], fps: Set[FingerHash]):
+  case class OtherUser[U](user: U, ips: Set[IpAddress], fps: Set[FingerHash], email: Boolean):
     val nbIps = ips.size
     val nbFps = fps.size
-    val score = nbIps + nbFps + nbIps * nbFps
+    val score = nbIps + nbFps + nbIps * nbFps + email.so(1000)
   object OtherUser:
     given [U: AtInstant] => AtInstant[OtherUser[U]] = _.user.atInstant
 
@@ -233,7 +257,7 @@ object UserLogins:
   )(using Executor): Fu[WithMeSortedWithEmails[User]] =
     userRepo.emailMap(me.id :: userLogins.otherUsers.map(_.user.id)).map { emailMap =>
       WithMeSortedWithEmails(
-        OtherUser(me, userLogins.rawIps.toSet, userLogins.rawFps.toSet) :: userLogins.otherUsers,
+        OtherUser(me, userLogins.rawIps.toSet, userLogins.rawFps.toSet, true) :: userLogins.otherUsers,
         emailMap
       )
     }

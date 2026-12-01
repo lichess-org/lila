@@ -42,7 +42,6 @@
   <string name="searchByUsername">Iskanje po uporabniškem imenu</string>
   <string name="spectator">Opazovalec</string>
   <string name="contributor">Sodelovalec</string>
-  <string name="kick">Odstrani</string>
   <string name="remove">Odstrani</string>
   <string name="leaveTheStudy">Zapusti študijo</string>
   <string name="youAreNowAContributor">Ste nov sodelovalec</string>
@@ -111,6 +110,12 @@
     <item quantity="two">Prilepite PGN besedilo, z največ %s partijama.</item>
     <item quantity="few">Prilepite PGN besedilo, z največ %s partijami.</item>
     <item quantity="other">Prilepite PGN besedilo, z največ %s partijami.</item>
+  </plurals>
+  <plurals name="onlyFirstNbGamesCanBeImported">
+    <item quantity="one">Uvoziti je mogoče le prvo igro. Za uvoz preostalih ustvarite novo študijo.</item>
+    <item quantity="two">Uvoziti je mogoče le prvi %s igri. Za uvoz preostalih ustvarite novo študijo.</item>
+    <item quantity="few">Uvoziti je mogoče le prve %s igre. Za uvoz preostalih ustvarite novo študijo.</item>
+    <item quantity="other">Uvoziti je mogoče le prvih %s iger. Za uvoz preostalih ustvarite novo študijo.</item>
   </plurals>
   <string name="urlOfTheGame">URL igre</string>
   <string name="createChapter">Ustvari poglavje</string>

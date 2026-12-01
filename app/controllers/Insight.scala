@@ -8,6 +8,10 @@ import lila.insight.{ InsightDimension, InsightMetric }
 
 final class Insight(env: Env) extends LilaController(env):
 
+  def home = Auth { _ ?=> me ?=>
+    Redirect(routes.Insight.index(me.username))
+  }
+
   def refresh(username: UserStr) = OpenOrScoped(): ctx ?=>
     AccessibleApi(username): user =>
       val byMod = isGrantedOpt(_.SeeInsight)

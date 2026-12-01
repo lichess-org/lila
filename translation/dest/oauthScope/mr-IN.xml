@@ -6,6 +6,7 @@
   <string name="tokenDescription">प्रवेशचिन्हाचे वर्णन</string>
   <string name="rememberTokenUse">तर तुम्हाला आठवेल हे प्रवेशचिन्ह कश्यासाठी आहे</string>
   <string name="whatTheTokenCanDo">हे प्रवेशचिन्ह तुमच्या वतीने काय करू शकतं:</string>
+  <string name="oauthCatExternalEngine">बाह्यइंधुयंत्र</string>
   <string name="doNotShareIt">हे प्रवेशचिन्ह तुमच्या खातेत प्रवेश करण्याची परवानगी देते. कृपया कोणालाही हे पाठवू नये!</string>
   <string name="copyTokenNow">तुमच्या नवीन वैयक्तिक प्रवेशचिन्हाला कॉपी करण्याची खात्री करून घ्या. तुम्ही हे परत बघू शकणार नाही!</string>
   <string name="preferenceRead">वाचण्याचे प्राधान्ये</string>
@@ -26,8 +27,8 @@
   <string name="msgWrite">बाकी खेळाडूंना गुप्त संदेश पाठवा</string>
   <string name="boardPlay">पट API सोबत खेळ खेळा</string>
   <string name="botPlay">संगणक API सोबत खेळ खेळा</string>
-  <string name="engineRead">तुमच्या बाह्य खेळविश्लेषण यंत्रांना पहा व वापरा</string>
-  <string name="engineWrite">बाह्य खेळविश्लेषण यंत्र बनवा व अद्यतना</string>
+  <string name="engineRead">तुमच्या बाह्य खेळविश्लेषण इंधुयंत्रांना पहा व वापरा</string>
+  <string name="engineWrite">बाह्य खेळविश्लेषण इंधुयंत्र बनवा व अद्यतना</string>
   <string name="webMod">नियंत्रक साधने वापरा (तुमच्या परवानगीच्या मर्यादात)</string>
   <string name="personalAccessTokens">वैयक्तिक API प्रवेशचिन्हे</string>
   <string name="canMakeOauthRequests">%s च्या माध्यमातून न जाता तुम्ही OAuth विनंत्या बनवू शकता.</string>

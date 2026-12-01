@@ -49,6 +49,24 @@ final class GameUi(helpers: Helpers):
         else Fen.writeBoardAndColor(pov.game.position)
       dataState := s"${fen},${pov.color.name},${~pov.game.lastMoveKeys}"
 
+    def crosstable(u: User)(ct: Crosstable, myId: MyId)(using Translate) =
+      ct.nonEmpty.map: cross =>
+        val opponent = ~cross.showOpponentScore(myId)
+        a(
+          cls := "upt__score",
+          href := s"${routes.User.games(u.username, "me")}#games"
+        )(
+          span(trans.site.yourScoreLabel()),
+          span(
+            strong(cross.showScore(myId)),
+            " - ",
+            strong(opponent),
+            " (",
+            trans.site.nbGames.pluralTxt(cross.nbGames, cross.nbGames.localize),
+            ")"
+          )
+        )
+
     private def showTimeControl(c: chess.Clock.Config) = s"${c.limitSeconds}+${c.incrementSeconds}"
 
     private def renderMini(

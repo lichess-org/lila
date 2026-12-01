@@ -36,7 +36,6 @@
   <string name="searchByUsername">Zoeken op gebruikersnaam</string>
   <string name="spectator">Kijker</string>
   <string name="contributor">Bijdrager</string>
-  <string name="kick">Verwijder</string>
   <string name="remove">Verwijderen</string>
   <string name="leaveTheStudy">Verlaat de studie</string>
   <string name="youAreNowAContributor">Je bent nu een bijdrager</string>
@@ -100,6 +99,10 @@
   <string name="loadAPositionFromFen">Laad een spel via een FEN</string>
   <string name="loadAGameFromPgn">Laad partijen via een PGN</string>
   <string name="automatic">Automatisch</string>
+  <plurals name="onlyFirstNbGamesCanBeImported">
+    <item quantity="one">Alleen de eerste partij kan worden geïmporteerd. Maak een nieuwe studie om de rest te importeren.</item>
+    <item quantity="other">Alleen de eerste %s partijen kunnen worden geïmporteerd. Maak een nieuwe studie om de rest te importeren.</item>
+  </plurals>
   <string name="urlOfTheGame">URL van de partijen, één per regel</string>
   <string name="createChapter">Creëer hoofdstuk</string>
   <string name="createStudy">Maak studie</string>

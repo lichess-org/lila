@@ -42,7 +42,6 @@
   <string name="searchByUsername">Пошук за іменем користувача</string>
   <string name="spectator">Глядач</string>
   <string name="contributor">Співавтор</string>
-  <string name="kick">Вигнати</string>
   <string name="remove">Видалити</string>
   <string name="leaveTheStudy">Покинути дослідження</string>
   <string name="youAreNowAContributor">Тепер ви співавтор</string>
@@ -106,6 +105,18 @@
   <string name="loadAPositionFromFen">Завантажити позицію з FEN</string>
   <string name="loadAGameFromPgn">Завантажити гру з PGN</string>
   <string name="automatic">Автоматично</string>
+  <plurals name="pasteYourPgnTextHereUpToNbGames" comment="It is possible to create multiple chapters in one go. Please try to convey this using a short translation.">
+    <item quantity="one">Вставте сюди PGN-текст, максимум %s партія.</item>
+    <item quantity="few">Вставте сюди PGN-текст, максимум %s партії.</item>
+    <item quantity="many">Вставте сюди PGN-текст. Для кожної створиться окремий розділ. Максимум %s розділів.</item>
+    <item quantity="other">Вставте сюди PGN-текст. Для кожної створиться окремий розділ. Максимум %s розділів.</item>
+  </plurals>
+  <plurals name="onlyFirstNbGamesCanBeImported">
+    <item quantity="one">Можна імпортувати лише першу гру. Створіть нове дослідження, щоб імпортувати решту.</item>
+    <item quantity="few">Можна імпортувати лише перших %s гри. Створіть нове дослідження, щоб імпортувати решту.</item>
+    <item quantity="many">Можна імпортувати лише перших %s ігор. Створіть нове дослідження, щоб імпортувати решту.</item>
+    <item quantity="other">Можна імпортувати лише перших %s ігор. Створіть нове дослідження, щоб імпортувати решту.</item>
+  </plurals>
   <string name="urlOfTheGame">Посилання на гру</string>
   <string name="createChapter">Створити розділ</string>
   <string name="createStudy">Створити дослідження</string>
@@ -202,4 +213,7 @@
   <string name="clearLocal">Очистити локальний аналіз?</string>
   <string name="clearPublished">Очистити опублікований аналіз?</string>
   <string name="requestAServerAnalysis">Зробити запит на серверний аналіз</string>
+  <string name="analyzeOnYourDevice">Аналізувати на вашому пристрої</string>
+  <string name="searchChapters">Пошук розділів</string>
+  <string name="searchGames">Пошук ігор</string>
 </resources>

@@ -36,7 +36,6 @@
   <string name="searchByUsername">Search by username</string>
   <string name="spectator">Spectator</string>
   <string name="contributor">Contributor</string>
-  <string name="kick">Kick</string>
   <string name="remove">Remove</string>
   <string name="leaveTheStudy">Leave the study</string>
   <string name="youAreNowAContributor">You are now a contributor</string>
@@ -103,6 +102,10 @@
   <plurals name="pasteYourPgnTextHereUpToNbGames" comment="It is possible to create multiple chapters in one go. Please try to convey this using a short translation.">
     <item quantity="one">Paste your PGN text here, up to %s game.</item>
     <item quantity="other">Paste games as PGN text here. For each game, a new chapter is created. The study can have up to %s chapters.</item>
+  </plurals>
+  <plurals name="onlyFirstNbGamesCanBeImported">
+    <item quantity="one">Only the first game can be imported. Create a new study to import the remaining games.</item>
+    <item quantity="other">Only the first %s games can be imported. Create a new study to import the remaining games.</item>
   </plurals>
   <string name="urlOfTheGame">URL of the games, one per line</string>
   <string name="createChapter">Create chapter</string>

@@ -456,7 +456,12 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
                 _ <- env.security.store.closeAllSessionsOf(user.id)
                 _ <- env.push.browserSub.unsubscribeByUser(user)
                 _ <- env.push.unregisterDevices(user)
-                res <- authenticateUser(user, remember = true, pwned = IsPwned.No)
+                res <- authenticateUser(
+                  user,
+                  remember = true,
+                  pwned = IsPwned.No,
+                  result = Redirect(routes.Lobby.home).some
+                )
               yield
                 lila.mon.user.auth.passwordResetConfirm("success").increment()
                 res
@@ -549,7 +554,7 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
         case None =>
           BadRequest.page:
             import scalatags.Text.all.stringFrag
-            views.site.message("This token has expired.")(stringFrag("Please go back and try again."))
+            views.site.message("This token has expired.")("Please go back and try again.")
         case Some(user) => f(user)
 
   private[controllers] object LoginRateLimit:

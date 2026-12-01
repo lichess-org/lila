@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="swiss">Швайцарськый</string>
+  <string name="swissTournaments">Турнір подля швайцарської сістемы</string>
   <plurals name="viewAllXRounds" comment="viewAllXRounds [one] [other]&#10;&#10;%s is the number of rounds in the Swiss tournament.">
     <item quantity="one">Побзерати рунду</item>
     <item quantity="few">Побзерати %s рунд</item>
@@ -10,18 +12,64 @@
     <item quantity="few">%s рунд</item>
     <item quantity="other">%s рундув</item>
   </plurals>
+  <plurals name="xRoundsSwiss" comment="%s rounds of a Swiss game">
+    <item quantity="one">%s раунд Швейцарської сістемы</item>
+    <item quantity="few">%s раунды Швайцарської сістемы</item>
+    <item quantity="other">%s раунду Швайцарської сістемы</item>
+  </plurals>
+  <plurals name="oneRoundEveryXDays">
+    <item quantity="one">Єден раунд у динь</item>
+    <item quantity="few">Єден раунд у %s дны</item>
+    <item quantity="other">Єден раунд у %s дню</item>
+  </plurals>
+  <string name="roundsAreStartedManually">Раунды ся запускавут вручну</string>
+  <plurals name="xSecondsBetweenRounds">
+    <item quantity="one">%s секунда межи раундами</item>
+    <item quantity="few">%s секунды межи раундами</item>
+    <item quantity="other">%s секунд межи раундами</item>
+  </plurals>
+  <plurals name="xMinutesBetweenRounds">
+    <item quantity="one">%s минута межи раундами</item>
+    <item quantity="few">%s минуты межи раундами </item>
+    <item quantity="other">%s минут межи раундами</item>
+  </plurals>
   <string name="nextRound">Слїдувуча рунда</string>
   <plurals name="ongoingGames" comment="Displayed next to the ongoing games count">
     <item quantity="one">Тепирішня бавка</item>
     <item quantity="few">Тепирішні бавкы</item>
     <item quantity="other">Тепирішні бавкы</item>
   </plurals>
+  <string name="tournStartDate">Дата зачатка турніра</string>
+  <string name="numberOfRounds">Число раунду</string>
+  <string name="numberOfRoundsHelp">Непарноє число раунду позволит оптімізовати баланс цвіту </string>
+  <string name="roundInterval">Інтервал межи раундами</string>
+  <string name="customPairings">Свої пары</string>
+  <string name="forbiddenPairings">Заказані пары</string>
+  <string name="forbiddenPairingsHelp">Имена бавлячу, котрі не мавут бавити вєдно (приміром, родичі). Два мня на шорик, розділені пробілом.</string>
+  <string name="manualPairings">Свої пары в слідувучум раунді</string>
+  <string name="manualPairingsHelp">Укажіт всі пары слідувучого раунда самі. Єдна пара на шорик. Примір:
+PlayerA PlayerB
+PlayerC PlayerD
+Убы дати автопобіду (1 очко) бавлячу місто даваня пары, добавте шорик ги
+ PlayerE 1
+Пролишені бавлячі рахувут ся гибы їх ниє и уни дустанут по 0 очку.
+Лишіт се поле пустым, обы Lichess учинив пары автоматічно.</string>
+  <string name="mustHavePlayedTheirLastSwissGame">Мав забавити послідню бавку подля швайцарської сістемы</string>
+  <string name="newSwiss">Новый турнір подля швайцарської сістемы</string>
+  <string name="pointsCalculationQ">Як ся давут очкы?</string>
+  <string name="sonnebornBergerScore">Коефіцієнт Берґера</string>
   <string name="dutchSystem">Голандська сістема</string>
   <string name="FIDEHandbook">Напутя FIDE</string>
+  <string name="numberOfByesQ">Кулько автопобід годен дустати бавляч?</string>
+  <string name="whatIfOneDoesntPlayQ">Што ся стане, кой бавляч не буде бавити?</string>
+  <string name="lateJoinQ">Ци годні бавлячі ся пудкапчати по зачаткови турніра?</string>
   <string name="nowPlaying">Тепирь ся бавлят</string>
   <string name="startingSoon">Зачинат ся скоро</string>
   <string name="comparison">Порувняня</string>
+  <string name="numberOfGames">Число партій</string>
+  <string name="pairingWaitTime">Чеканя парованя бавлячу</string>
   <string name="identicalForbidden">Заказано</string>
   <string name="lateJoin">Позженя</string>
   <string name="pause">Пауза</string>
+  <string name="byes">Пуддавкы</string>
 </resources>

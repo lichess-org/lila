@@ -4,13 +4,18 @@
 	<string name="awaitQuestion" comment="Displayed while waiting for results">Co robiłeś w tym roku?</string>
 	<string name="initTitle">Cóż to był za szachowy rok!</string>
 	<string name="noGamesText">Nie rozegrałeś żadnej partii szachów w tym roku.</string>
-	<string name="noGamesCta">Chcesz zagrać?</string>
 	<string name="gamesYouWon" comment="%s is the number of games won">I wygrałeś %s!</string>
 	<string name="gamesNextQuestion">Jak do tego doszło?</string>
-	<string name="timeSpentPlayingExclam" comment="%s is the time spent playing animated from 0 e.g. '1 day, 17 hours'. The time is also translated">Czas spędzony na grze to %s!</string>
-	<string name="timeTooMuch">To zdecydowanie za dużo.</string>
-	<string name="timeALot">To naprawdę sporo gry.</string>
-	<string name="timeReasonable">Wydaje się to być rozsądną ilością gry.</string>
+	<string name="timeSpentPlaying" comment="Title above a clock and the time the user spent playing chess this year">Czas spędzony na grze</string>
+	<string name="timeDedication" comment="Shown to players who played more than 10 days of chess this year">To dopiero poważne poświęcenie!</string>
+	<string name="timeEveryMinuteCounted" comment="Shown to players who played between 5 and 10 days of chess this year">Każda z tych minut miała znaczenie.</string>
+	<string name="timeWellSpent" comment="Shown to players who played less than 5 days of chess this year">Dobrze spędzony czas, jedno posunięcie na raz.</string>
+	<plurals name="timeLordOfTheRings" comment="%s is a number. The Lord of the Rings extended trilogy lasts about 11 hours and 26 minutes">
+		<item quantity="one">Mogłeś w tym czasie obejrzeć rozszerzoną trylogię „Władcy Pierścieni” %s raz</item>
+		<item quantity="few">Mogłeś w tym czasie obejrzeć rozszerzoną trylogię „Władcy Pierścieni” %s razy</item>
+		<item quantity="many">Mogłeś w tym czasie obejrzeć rozszerzoną trylogię „Władcy Pierścieni” %s razy</item>
+		<item quantity="other">Mogłeś w tym czasie obejrzeć rozszerzoną trylogię „Władcy Pierścieni” %s razy</item>
+	</plurals>
 	<string name="timeHowManyMoves">Ile posunięć wykonałeś w tym czasie?</string>
 	<plurals name="nbMovesPlayed">
 		<item quantity="one">%s wykonane posunięcie</item>
@@ -18,15 +23,34 @@
 		<item quantity="many">%s wykonanych posunięć</item>
 		<item quantity="other">%s wykonanych posunięć</item>
 	</plurals>
-	<string name="movesOfWoodPushed" comment="%s is a weight in grams or kilograms">To %s podniesionego drewna!</string>
+	<string name="movesOfWoodPushed" comment="%s is a weight in grams, kilograms, ounces or pounds">To %s podniesionego drewna!</string>
 	<string name="movesStandardPiecesWeight">Przeciętna waga bierki szachowej to około 40 gram</string>
+	<string name="movesStandardPiecesWeightImperial">Przeciętna waga bierki szachowej to około 1,4 uncji</string>
+	<plurals name="movesGrandPianos" comment="%s is a number of grand pianos weighing about 450kg each">
+		<item quantity="one">Mniej więcej tyle, ile waży %s fortepian</item>
+		<item quantity="few">Mniej więcej tyle, ile ważą %s fortepiany</item>
+		<item quantity="many">Mniej więcej tyle, ile waży %s fortepianów</item>
+		<item quantity="other">Mniej więcej tyle, ile waży %s fortepianów</item>
+	</plurals>
 	<plurals name="nbMoves">
 		<item quantity="one">%s posunięcie</item>
 		<item quantity="few">%s posunięcia</item>
 		<item quantity="many">%s posunięć</item>
 		<item quantity="other">%s posunięć</item>
 	</plurals>
-	<string name="chessFoes">Twoi najsilniejsi przeciwnicy</string>
+	<plurals name="nbGamesAnalysedByStockfish" comment="%s is a number of games that got a computer analysis, shown with how many moves, games and players Lichess sees in a few minutes">
+		<item quantity="one">%s partia przeanalizowana przez Stockfisha</item>
+		<item quantity="few">%s partie przeanalizowane przez Stockfisha</item>
+		<item quantity="many">%s partii przeanalizowanych przez Stockfisha</item>
+		<item quantity="other">%s partii przeanalizowanych przez Stockfisha</item>
+	</plurals>
+	<plurals name="nbNewGames" comment="%s is a number of games started, shown with how many moves, players and students Lichess sees in a few minutes">
+		<item quantity="one">%s nowa partia</item>
+		<item quantity="few">%s nowe partie</item>
+		<item quantity="many">%s nowych partii</item>
+		<item quantity="other">%s nowych partii</item>
+	</plurals>
+	<string name="mostFrequentOpponents">Twoi najczęstsi przeciwnicy</string>
 	<plurals name="nbGrams">
 		<item quantity="one">%s gram</item>
 		<item quantity="few">%s gramy</item>
@@ -39,19 +63,20 @@
 		<item quantity="many">%s kilogramów</item>
 		<item quantity="other">%s kilogramów</item>
 	</plurals>
+	<plurals name="nbOunces">
+		<item quantity="one">%s uncja</item>
+		<item quantity="few">%s uncje</item>
+		<item quantity="many">%s uncji</item>
+		<item quantity="other">%s uncji</item>
+	</plurals>
+	<plurals name="nbPounds">
+		<item quantity="one">%s funt</item>
+		<item quantity="few">%s funty</item>
+		<item quantity="many">%s funtów</item>
+		<item quantity="other">%s funtów</item>
+	</plurals>
+	<string name="firstMoveTitle" comment="Title above the first move the user played most often as white, e.g. '1. e4'">Twój popisowy pierwszy ruch</string>
 	<string name="firstMoveStats" comment="Subtitle to your most played move e.g. '1. e4'. %s is the number of games played and its percentage in parentheses. e.g. '50 (67%)'">to posunięcie, którym rozpocząłeś %s swoich partii grając białymi</string>
-	<plurals name="openingsMostPlayedAsWhite" comment="%s is the number of games">
-		<item quantity="one">Najczęściej rozgrywane otwarcie białymi (%s partia)</item>
-		<item quantity="few">Najczęściej rozgrywane otwarcie białymi (%s partie)</item>
-		<item quantity="many">Najczęściej rozgrywane otwarcie białymi (%s partii)</item>
-		<item quantity="other">Najczęściej rozgrywane otwarcie białymi (%s partii)</item>
-	</plurals>
-	<plurals name="openingsMostPlayedAsBlack" comment="%s is the number of games">
-		<item quantity="one">Najczęściej rozgrywane otwarcie czarnymi (%s partia)</item>
-		<item quantity="few">Najczęściej rozgrywane otwarcie czarnymi (%s partie)</item>
-		<item quantity="many">Najczęściej rozgrywane otwarcie czarnymi (%s partii)</item>
-		<item quantity="other">Najczęściej rozgrywane otwarcie czarnymi (%s partii)</item>
-	</plurals>
 	<plurals name="puzzlesThanksVoting" comment="%s is the number of puzzles. It is also translated.">
 		<item quantity="one">Dziękujemy za zagłosowanie na %s zadanie szachowe.</item>
 		<item quantity="few">Dziękujemy za zagłosowanie na %s zadania szachowe.</item>
@@ -59,35 +84,76 @@
 		<item quantity="other">Dziękujemy za zagłosowanie na %s zadań szachowych.</item>
 	</plurals>
 	<string name="puzzlesHelpedTagging" comment="%s is a number e.g. 5">Pomogłeś/aś również oznakować %s z nich.</string>
-	<string name="puzzlesNone">W tym roku nie rozwiązałeś żadnego zadania szachowego.</string>
-	<string name="puzzlesTryNow">Chcesz spróbować teraz?</string>
-	<string name="puzzlesYouWonOnFirstTry">Rozwiązałeś %s z nich za pierwszym razem!</string>
+	<string name="puzzlesYouSolvedOnFirstTry" comment="%s is a number of puzzles">Rozwiązałeś %s z nich za pierwszym razem!</string>
+	<string name="puzzlesFirstTry" comment="Legend of a chart: puzzles solved on the first try">Za pierwszym razem</string>
+	<string name="puzzlesAnotherGo" comment="Legend of a chart: puzzles that were not solved on the first try">Potrzebna była kolejna próba</string>
 	<string name="sourcesTitle">Gdzie znajdowałeś przeciwników do gry?</string>
 	<string name="perfsTitle">Jakie tempo gry i warianty wybierałeś?</string>
 	<string name="malwareNoneLoaded" comment="%s is 0">%s reklam i trackerów</string>
+	<string name="malwareAds" comment="Label of something Lichess blocks or doesn't do">Reklamy</string>
+	<string name="malwareTrackers" comment="Label of something Lichess blocks or doesn't do">Elementy śledzące</string>
+	<string name="malwareDataBrokers" comment="Label of something Lichess blocks or doesn't do">Brokerzy danych</string>
+	<string name="malwarePopups" comment="Label of something Lichess blocks or doesn't do">Wyskakujące okna</string>
+	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">Paywalle</string>
 	<string name="malwareNoSell">Nie sprzedajemy Twoich danych osobowych</string>
 	<string name="malwareNoAbuse">Chroniliśmy Twoje konto przed potencjalnie podejrzanymi aktywnościami</string>
-	<string name="malwareWarningPrefix" comment="%s is 'be careful'">Ale inne strony internetowe to robią, więc proszę %s.</string>
-	<string name="malwareWarningCta" comment="It is a link to https://lichess.org/ads">zachowaj ostrożność</string>
 	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s partii rozegranych na Lichess w %2$s roku</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s z nich należało do Ciebie.</string>
+	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">Ty</string>
 	<string name="thanksTitle">Dziękujemy za to, że grasz na Lichess!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">Cieszymy się, że jesteś z nami. Życzymy Ci udanego roku %s!</string>
-	<string name="patronCostsThisYear" comment="%1$s is 'costs'. %2$s is the cost with currency symbol e.g. '$750,000'">%1$s utrzymania Lichess w tym roku to %2$s.</string>
-	<string name="patronCosts" comment="It is a link to lichess.org/costs">Koszty</string>
-	<string name="patronCharity">Jesteśmy organizacją nie przynoszącą zysku, działającą na rzecz środowiska szachowego, wyłącznie w oparciu o darowizny.</string>
-	<string name="patronConsiderDonating" comment="%s is 'supporting us with a donation'">Jeśli dostarczyliśmy Ci w tym roku rozrywki, lub doceniasz naszą pracę, rozważ %s!</string>
-	<string name="patronMakeDonation" comment="It is a link to https://lichess.org/patron">wsparcie nas darowizną</string>
-	<string name="shareableTitle" comment="%s is the current year">Moje podsumowanie roku %s</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">Moje podsumowanie %s roku na Lichess</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">czas spędzony na grze</string>
 	<string name="shareableMostPlayedOpponent">najczęstszy przeciwnik</string>
 	<string name="shareableFavouriteVariant">ulubiony wariant</string>
 	<string name="shareableFavouriteTimeControl">ulubione tempo gry</string>
+	<string name="shareableFavouriteFirstMove">ulubione pierwsze posunięcie</string>
 	<plurals name="shareableNbPuzzlesSolved">
 		<item quantity="one">%s zadanie rozwiązane</item>
 		<item quantity="few">%s zadania rozwiązane</item>
 		<item quantity="many">%s zadań rozwiązanych</item>
 		<item quantity="other">%s zadań rozwiązanych</item>
 	</plurals>
+	<string name="donateOneMoreThing">Jeszcze jedna rzecz…</string>
+	<string name="donateAlreadyPatron">Już jesteś Patronem. Dziękujemy! Jeszcze tylko jedna rzecz…</string>
+	<plurals name="donateYouPlayedMinutes" comment="%s is the number of minutes the user played this year">
+		<item quantity="one">W tym roku spędziłeś na Lichess około %s minuty!</item>
+		<item quantity="few">W tym roku spędziłeś na Lichess około %s minuty!</item>
+		<item quantity="many">W tym roku spędziłeś na Lichess około %s minut!</item>
+		<item quantity="other">W tym roku spędziłeś na Lichess około %s minut!</item>
+	</plurals>
+	<string name="donateConsiderMonthly" comment="%s is a duration e.g. '5 minutes'">Jeśli sprawiły Ci przyjemność, rozważ przekazanie darowizny w wysokości %s globalnego czasu działania serwisu, co miesiąc:</string>
+	<string name="donateConsiderOnce" comment="%s is a duration e.g. '60 minutes'">Jeśli sprawiły Ci przyjemność, rozważ przekazanie darowizny w wysokości %s globalnego czasu działania serwisu:</string>
+	<string name="donateConsiderMonthlyNoGames" comment="For players who did not play this year. %s is a duration e.g. '5 minutes'">Rozważ przekazywanie co miesiąc darowizny w wysokości %s globalnego czasu działania serwisu:</string>
+	<string name="donateConsiderOnceNoGames" comment="For players who did not play this year. %s is a duration e.g. '60 minutes'">Rozważ przekazanie darowizny w wysokości %s globalnego czasu działania serwisu:</string>
+	<plurals name="donateMinutesOfUptimePerMonth" comment="%s is a number of minutes, possibly with decimals e.g. 2.5">
+		<item quantity="one">%s minuta działania serwisu miesięcznie</item>
+		<item quantity="few">%s minuty działania serwisu miesięcznie</item>
+		<item quantity="many">%s minut działania serwisu miesięcznie</item>
+		<item quantity="other">%s minut działania serwisu miesięcznie</item>
+	</plurals>
+	<plurals name="donateMinutesOfUptime" comment="%s is a number of minutes">
+		<item quantity="one">%s minuta działania serwisu</item>
+		<item quantity="few">%s minuty działania serwisu</item>
+		<item quantity="many">%s minut działania serwisu</item>
+		<item quantity="other">%s minut działania serwisu</item>
+	</plurals>
+	<string name="donateNotToday">Nie dziś</string>
+	<string name="donateAnotherAmount" comment="Link to the donation page, where any amount can be chosen">Przekaż inną kwotę</string>
+	<string name="donateCharity">Lichess to organizacja charytatywna.</string>
+	<string name="donateUptimeCosts" comment="%1$s is a duration e.g. '5 minutes'. %2$s is an amount of money e.g. '$7.50'">Utrzymanie Lichess na całym świecie przez %1$s kosztuje nas %2$s.</string>
+	<string name="donateSameAs" comment="%s is something that costs about the same, e.g. 'a Starbucks coffee in New York'">To mniej więcej tyle samo, co %s</string>
+	<string name="donateAnchorNewYork">latte w Nowym Jorku</string>
+	<string name="donateAnchorLondon">duże piwo w centrum Londynu</string>
+	<string name="donateAnchorParis">kieliszek wina stołowego w Paryżu</string>
+	<string name="donateAnchorBerlin">kebab w Berlinie</string>
+	<string name="donateAnchorTokyo">miska ramenu w Tokio</string>
+	<string name="donateAnchorSaoPaulo">talerz feijoady w São Paulo</string>
+	<string name="donateAnchorCapeTown">bilet do kina w Kapsztadzie</string>
+	<string name="donateAnchorMelbourne">kawa flat white i ciastko w Melbourne</string>
+	<string name="donateInThoseMinutes" comment="%s is a duration e.g. '5 minutes'. Followed by numbers of moves, games, players and games analysed by Stockfish">W ciągu tych %s na Lichess odbędzie się</string>
+	<string name="donateNoWorries">Nie martw się! Każda forma wsparcia ze strony społeczności jest dla nas niezwykle ważna, a samo bycie tutaj również jest formą wsparcia.</string>
+	<string name="donateReplay">Odtwórz ponownie moje podsumowanie</string>
+	<string name="donateChangedMyMind">Zmieniłem zdanie</string>
 	<string name="recapReady" comment="%s is the year of the recap">Twoje podsumowanie roku %s jest gotowe!</string>
 </resources>

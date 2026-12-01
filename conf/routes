@@ -59,6 +59,7 @@ GET   /rel/blocks                      controllers.Relation.blocks(page: Int ?= 
 POST  /rel/:action/:user               controllers.Relation.bcAction(action: String, user: UserStr)
 
 # Insight
+GET   /insights                        controllers.Insight.home
 POST  /insights/refresh/:username      controllers.Insight.refresh(username: UserStr)
 POST  /insights/data/:username         controllers.Insight.json(username: UserStr)
 GET   /insights/:username              controllers.Insight.index(username: UserStr)
@@ -211,6 +212,7 @@ GET   /$lang<\w\w\w?>/storm             controllers.Storm.homeLang(lang: Languag
 # Puzzle Racer
 GET   /racer                            controllers.Racer.home
 POST  /racer                            controllers.Racer.create
+POST  /racer/practice                   controllers.Racer.practice
 POST  /api/racer                        controllers.Racer.apiCreate
 GET   /api/racer/:id                    controllers.Racer.apiGet(id)
 GET   /racer/:id                        controllers.Racer.show(id)
@@ -269,6 +271,7 @@ GET   /api/study/$id<\w{8}>.pgn        controllers.Study.apiPgn(id: StudyId)
 GET   /api/study/$id<\w{8}>/$chapterId<\w{8}>.pgn controllers.Study.apiChapterPgn(id: StudyId, chapterId: StudyChapterId)
 DELETE /api/study/$id<\w{8}>/$chapterId<\w{8}>    controllers.Study.apiChapterDelete(id: StudyId, chapterId: StudyChapterId)
 GET   /api/study/by/:user              controllers.Study.apiListByOwner(user: UserStr)
+GET   /api/study/member                controllers.Study.apiListMember
 GET   /api/study/by/:username/export.pgn controllers.Study.apiExportPgn(username: UserStr)
 POST  /api/study/$id<\w{8}>/import-pgn controllers.Study.apiImportPgn(id: StudyId)
 POST  /api/study/$id<\w{8}>/$chapterId<\w{8}>/tags controllers.Study.apiChapterTagsUpdate(id: StudyId, chapterId: StudyChapterId)
@@ -291,7 +294,7 @@ GET   /api/broadcast/$tourId<\w{8}>.pgn       controllers.RelayTour.pgn(tourId: 
 GET   /broadcast/$tourId<\w{8}>/edit          controllers.RelayTour.edit(tourId: RelayTourId)
 POST  /broadcast/$tourId<\w{8}>/edit          controllers.RelayTour.update(tourId: RelayTourId)
 POST  /broadcast/$tourId<\w{8}>/delete        controllers.RelayTour.delete(tourId: RelayTourId)
-POST  /upload/image/broadcast/$id<\w{8}>      controllers.RelayTour.image(id: RelayTourId, tag: Option[String] ?= None)
+POST  /upload/image/broadcast/$id<\w{8}>      controllers.RelayTour.image(id: RelayTourId)
 POST  /broadcast/$tourId<\w{8}>/clone         controllers.RelayTour.cloneTour(tourId: RelayTourId)
 POST  /broadcast/$tourId<\w{8}>/subscribe     controllers.RelayTour.subscribe(tourId: RelayTourId, set: Boolean)
 GET   /broadcast/$tourId<\w{8}>/new           controllers.RelayRound.form(tourId: RelayTourId)
@@ -718,6 +721,7 @@ GET   /api/mobile/home                 controllers.Api.mobileHome
 GET   /api/mobile/watch                controllers.Api.mobileWatch
 GET   /api/mobile/profile/:username    controllers.Api.mobileProfile(username:  UserStr)
 GET   /api/mobile/my-games             controllers.Api.mobileGames
+GET   /api/mobile/sockets              controllers.Api.mobileSockets
 GET   /api/mobile/following            controllers.Relation.apiMobileFollowing
 
 ->    /team                            team.Routes

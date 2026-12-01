@@ -48,7 +48,6 @@
   <string name="searchByUsername">البحث بواسطة اسم المستخدم</string>
   <string name="spectator">مشاهد</string>
   <string name="contributor">مساهم</string>
-  <string name="kick">طرد</string>
   <string name="remove">إزالة</string>
   <string name="leaveTheStudy">مغادرة الدراسة</string>
   <string name="youAreNowAContributor">انت الان اصبحت مساهم</string>
@@ -119,6 +118,14 @@
     <item quantity="few">ألصق المباريات هنا بصيغة PGN. سيُنشأ فصل جديد لكل مباراة، ويمكن أن تحتوي الدراسة على ما يصل إلى %s فصلًا.</item>
     <item quantity="many">ألصق المباريات هنا بصيغة PGN. سيُنشأ فصل جديد لكل مباراة، ويمكن أن تحتوي الدراسة على ما يصل إلى %s فصلًا.</item>
     <item quantity="other">ألصق المباريات هنا بصيغة PGN. سيُنشأ فصل جديد لكل مباراة، ويمكن أن تحتوي الدراسة على ما يصل إلى %s فصلًا.</item>
+  </plurals>
+  <plurals name="onlyFirstNbGamesCanBeImported">
+    <item quantity="zero">يمكن استيراد أول %s مباريات فقط. أنشئ دراسة جديدة لاستيراد بقية المباريات.</item>
+    <item quantity="one">يمكن استيراد المباراة الأولى فقط. أنشئ دراسة جديدة لاستيراد بقية المباريات.</item>
+    <item quantity="two">يمكن استيراد أول %s مباريات فقط. أنشئ دراسة جديدة لاستيراد بقية المباريات.</item>
+    <item quantity="few">يمكن استيراد أول %s مباريات فقط. أنشئ دراسة جديدة لاستيراد بقية المباريات.</item>
+    <item quantity="many">يمكن استيراد أول %s مباره فقط. أنشئ دراسة جديدة لاستيراد بقية المباريات.</item>
+    <item quantity="other">يمكن استيراد أول %s مباريات فقط. أنشئ دراسة جديدة لاستيراد بقية المباريات.</item>
   </plurals>
   <string name="urlOfTheGame">رابط اللعبة</string>
   <string name="createChapter">أنشئ الفصل</string>

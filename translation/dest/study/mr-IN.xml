@@ -36,7 +36,6 @@
   <string name="searchByUsername">सदस्यनावानुसार शोधा</string>
   <string name="spectator">प्रेक्षक</string>
   <string name="contributor">योगदानकर्ता</string>
-  <string name="kick">हकला</string>
   <string name="remove">काढून टाका</string>
   <string name="leaveTheStudy">अभ्यासातून बाहेर पडा</string>
   <string name="youAreNowAContributor">तुम्ही आता योगदानकर्ते आहात</string>
@@ -56,7 +55,7 @@
   <string name="showResults">निकाल</string>
   <string name="showEvalBar">मूल्यांकन पट्ट्या</string>
   <string name="next">पुढील</string>
-  <string name="shareAndExport">शेअर आणि निर्यात करा</string>
+  <string name="shareAndExport">शेअर &amp; निर्यात करा</string>
   <string name="cloneStudy">प्रतिकृती तयार करा</string>
   <string name="studyPgn">अभ्यासाची PGN</string>
   <string name="chapterPgn">अध्याय PGN</string>
@@ -103,6 +102,10 @@
   <plurals name="pasteYourPgnTextHereUpToNbGames" comment="It is possible to create multiple chapters in one go. Please try to convey this using a short translation.">
     <item quantity="one">तुमचे PGN इथे टाका, %s खेळ पर्यंत.</item>
     <item quantity="other">इथे खेळ PGN म्हणून टाका. प्रत्येक खेळासाठी एक नवीन अध्याय बनवला जाईल. एका अभ्यासिकेत जास्तीत जास्त %s अध्याय बसू शकतात</item>
+  </plurals>
+  <plurals name="onlyFirstNbGamesCanBeImported">
+    <item quantity="one">फक्त पहिला खेळ आयात केला जाऊ शकतो. बाकींसाठी एक नवीन अभ्यासिका बनवा.</item>
+    <item quantity="other">फक्त %s खेळ आयात केले जाऊ शकतात. बाकींसाठी एक नवीन अभ्यासिका बनवा.</item>
   </plurals>
   <string name="urlOfTheGame">खेळांची URL, एक प्रति ओळ</string>
   <string name="createChapter">अध्याय तयार करा</string>

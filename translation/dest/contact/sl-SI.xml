@@ -61,7 +61,6 @@
   <string name="falsePositives">Včasih se zgodijo lažni pozitivni rezultati in žal nam je zaradi tega.</string>
   <string name="ifLegit">Če je vaša pritožba legitimna, bomo prepoved čim prej odpravili.</string>
   <string name="accountLost">Če ste uporabili računalniško pomoč, pa čeprav samo enkrat, je vaš račun žal izgubljen.</string>
-  <string name="doNotDeny">Ne zanikajte, da ste goljufali. Če želite imeti dovoljenje za ustvarjanje novega računa, samo priznajte, kaj ste storili, in pokažite, da ste razumeli, da gre za napako.</string>
   <string name="otherRestriction">Druge omejitve</string>
   <string name="collaboration">Sodelovanje, pravno, komercialno</string>
   <string name="monetizing">Monetizacija Lichess</string>

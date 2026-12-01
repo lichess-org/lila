@@ -310,6 +310,9 @@ final class Api(env: Env, gameC: => Game) extends LilaController(env):
       JsonOk(env.api.mobile.profile(user))
   }
 
+  def mobileSockets = Anon:
+    Ok(env.api.mobile.sockets).publicCache(10.minutes) // also controls the app local cache
+
   def ApiRequest(js: Context ?=> Fu[ApiResult]) = Anon:
     js.map(toHttp)
 

@@ -479,6 +479,7 @@ Bạn bè đang chơi: %2$s</string>
   <string name="standByX">Hãy sẵn sàng, đang ghép cặp đấu, chuẩn bị chiến nhé %s!</string>
   <string name="pause">Tạm rút</string>
   <string name="resume">Tiếp tục</string>
+  <string name="stop">Dừng</string>
   <string name="youArePlaying">Bạn đã vào ván!</string>
   <string name="winRate">Tỉ lệ thắng</string>
   <string name="performance">Hiệu suất</string>
@@ -668,7 +669,6 @@ Bạn bè đang chơi: %2$s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s là một máy chủ cờ vua miễn phí (%2$s), có mã nguồn mở và không có quảng cáo.</string>
   <string name="really">thật sự</string>
   <string name="lichessUpdates">Bản tin Lichess</string>
-  <string name="allUpdates">Tất cả tin cập nhật</string>
   <string name="contribute">Đóng góp</string>
   <string name="changelog">Nhật kí thay đổi</string>
   <string name="termsOfService">Điều khoản Dịch vụ</string>
@@ -814,6 +814,8 @@ Bạn bè đang chơi: %2$s</string>
   <string name="hue">Màu gốc</string>
   <string name="boardReset">Đặt lại màu về mặc định</string>
   <string name="pieceSet">Bộ cờ</string>
+  <string name="showLess">Ẩn bớt</string>
+  <string name="showMore">Hiện thêm</string>
   <string name="embedInYourWebsite">Nhúng vào trang web của bạn</string>
   <string name="usernameAlreadyUsed">Tên người dùng này đã được sử dụng, hãy chọn tên khác.</string>
   <string name="usernamePrefixInvalid">Tên người dùng phải bắt đầu với một chữ cái.</string>

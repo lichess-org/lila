@@ -42,7 +42,6 @@
   <string name="searchByUsername">Szukaj wg nazwy użytkownika</string>
   <string name="spectator">Obserwator</string>
   <string name="contributor">Współautor</string>
-  <string name="kick">Wyrzuć</string>
   <string name="remove">Usuń</string>
   <string name="leaveTheStudy">Opuść opracowanie</string>
   <string name="youAreNowAContributor">Jesteś teraz współautorem</string>
@@ -111,6 +110,12 @@
     <item quantity="few">Wklej tutaj gry w formacie PGN. Dla każdej gry zostanie stworzony nowy rozdział. Opracowanie może mieć do %s rozdziałów.</item>
     <item quantity="many">Wklej tutaj gry w formacie PGN. Dla każdej gry zostanie stworzony nowy rozdział. Opracowanie może mieć do %s rozdziałów.</item>
     <item quantity="other">Wklej tutaj gry w formacie PGN. Dla każdej gry zostanie stworzony nowy rozdział. Opracowanie może mieć do %s rozdziałów.</item>
+  </plurals>
+  <plurals name="onlyFirstNbGamesCanBeImported">
+    <item quantity="one">Tylko pierwsza partia może być zaimportowana. Utwórz nowe opracowanie, aby zaimportować pozostałe.</item>
+    <item quantity="few">Tylko pierwsze %s partie mogą być zaimportowane. Utwórz nowe opracowanie, aby zaimportować pozostałe.</item>
+    <item quantity="many">Tylko pierwsze %s partii może być zaimportowanych. Utwórz nowe opracowanie, aby zaimportować pozostałe.</item>
+    <item quantity="other">Tylko pierwsze %s partii może być zaimportowanych. Utwórz nowe opracowanie, aby zaimportować pozostałe.</item>
   </plurals>
   <string name="urlOfTheGame">Link do partii</string>
   <string name="createChapter">Stwórz rozdział</string>

@@ -26,6 +26,7 @@
   <string name="howIsTheWinnerDecidedAnswer">स्पर्धेच्या निर्धारित मुदतीच्या समाप्तीच्या वेळी सर्वाधिक गुण असणारा खेळाडू विजेता घोषित केला जाईल.
 
 जेव्हा दोन किंवा अधिक खेळाडूंचे गुण समान असतात, तेव्हा स्पर्धेतील कामगिरी टाय ब्रेक होते.</string>
+  <string name="howArePlayersPaired">खेळाडूंच्या जोड्या कशा लावल्या जातात?</string>
   <string name="howDoesPairingWorkAnswer">स्पर्धेच्या सुरूवातीला, खेळाडूंच्या मानांकनाच्या आधारे जोड्या तयार करतात.
 एखादा खेळ संपताच, स्पर्धेच्या लॉबीकडे परत या: त्यानंतर आपल्यास आपल्या क्रमवारीच्या जवळच्या खेळाडूसह जोडले जाईल. यामुळे पुढच्या खेळासाठी जास्त वेळ प्रतीक्षा करावी लागत नाही, तथापि आपण स्पर्धेत इतर सर्व खेळाडूंना सामोरे जाऊ शकत नाही.
 अधिक खेळ खेळण्यासाठी आणि अधिक गुण जिंकण्यासाठी जलद खेळा आणि लॉबीवर परत या.</string>
@@ -49,6 +50,8 @@
     <item quantity="other">सर्व %s संघ पहा</item>
   </plurals>
   <string name="newTeamBattle">नवीन संघ लढाई</string>
+  <string name="startDate">सुरुवात दिनांक</string>
+  <string name="entryConditions">प्रवेशाच्या अटी</string>
   <string name="customStartDate">सानुकूल सुरुवातीची तारीख</string>
   <string name="customStartDateHelp">तुमच्या स्वतःच्या स्थानिक वेळेत. ह्यामुळे \"स्पर्धा सुरू होण्यापूर्वीची वेळ\" या वेळेचे सेटिंग अधिलिखित होईल</string>
   <string name="allowBerserk">बेभान खेळास परवानगी द्या</string>
@@ -63,6 +66,7 @@
   <string name="myTournaments">माझ्या स्पर्धा</string>
   <string name="editTournament">आखाड्यात संपादने आणा</string>
   <string name="editTeamBattle">सांघिक लढाईत संपादने आणा</string>
+  <string name="defenderLabel" comment="In this context, this is the current holder of a shield trophy, who is defending their trophy in the next shield tournament of that variant. https://lichess.org/tournament/shields">रक्षक:</string>
   <string name="pickYourTeam">तुमचा संघ निवडा</string>
   <string name="whichTeamWillYouRepresentInThisBattle">तुम्ही ह्या लढाईत कोणत्या संघाच्या बाजूने खेळाल?</string>
   <string name="youMustJoinOneOfTheseTeamsToParticipate">तुम्हाला खेळण्यासाठी ह्यांमधून एका संघाला निवडावे लागेल!</string>
@@ -70,6 +74,10 @@
   <string name="recentlyPlayed">नुकतेच खेळले गेले</string>
   <string name="bestResults">सर्वोत्तम निकाल</string>
   <string name="tournamentStats">आखाड्याची आकडेवारी</string>
+  <string name="rankAverageHelp">तुमचे \'सरासरी रांग\' म्हणजे प्रत्येक स्पर्धेतील एकूण खेळाडूंच्या तुलनेत तुमचे साधारणपणे मिळणारे स्थान होय.
+हे तुमच्या स्पर्धेतील कामगिरीचे एक मापन आहे, तुमचे सर्वसाधारण \'मानांकन\' नव्हे.
+
+उदाहरणार्थ, ३% सरासरी रांगचा अर्थ असा की, तुम्ही साधारणपणे पहिल्या ३% खेळाडूंमध्ये असता (उदा. १,००० खेळाडूंपैकी ३० व्या क्रमांकावर).</string>
   <string name="medians">मध्यवर्ती</string>
   <string name="allAveragesAreX">ह्या पानावरचे सर्व सरासरी %s आहेत.</string>
   <string name="total">एकूण</string>
@@ -82,4 +90,7 @@
   <string name="onlyTitledHelp">आखाड्यात भाग घेण्यासाठी अधिकृत शीर्षकाची गरज आहे</string>
   <string name="tournamentPairingsAreNowClosed">आखाड्याचे जोड्या बंद झाल्या आहेत.</string>
   <string name="berserkRate">बेभानीचा दार</string>
+  <string name="leaguesAndStreamerBattles">क्रीडावर्ग &amp; प्रसारक युद्ध</string>
+  <string name="allowBotAccounts">रोबोट खात्यांना अनुमती द्या</string>
+  <string name="allowBotAccountsDescription">&lt;a href=\'%s\' target=\'_blank\'&gt;सांगकाम्यांना&lt;/a&gt; स्पर्धेत भाग घेऊ द्या आणि त्यांच्या इंधुयंत्रांबरोबर खेळू द्या. हे अनेकदा मानवी खेळाडूंना दूर लोटते.</string>
 </resources>

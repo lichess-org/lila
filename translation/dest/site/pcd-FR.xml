@@ -563,7 +563,7 @@ Amis jouant : %2$s</string>
   <string name="onlineBots">Bots en ligne</string>
   <string name="aboutBotsOnLichess">À propos des bots sur Lichess</string>
   <string name="featuredBots">Bots en vedette</string>
-  <string name="tryPlayingTheseInnovativeChessEngines">Jouez contre ces moteurs d\'échecs novateurs! Ils sont nos favoris.</string>
+  <string name="tryPlayingTheseInnovativeChessEngines">Jouez contre ces moteurs d\'échecs novateurs ! Ils sont nos favoris.</string>
   <string name="communityBots">Bots de la communauté</string>
   <string name="moreChessEnginesCreatedByTheLichessCommunity">Autres moteurs d\'échecs créés par la communauté Lichess. Ils sont hébergés par leurs créateurs et ne sont peut-être pas toujours en ligne.</string>
   <string name="name">Nom</string>
@@ -703,7 +703,6 @@ Amis jouant : %2$s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s est un serveur d\'échecs gratuit (%2$s), libre, sans pubs et open source.</string>
   <string name="really">pour de vrai</string>
   <string name="lichessUpdates">Nouvelles Lichess</string>
-  <string name="allUpdates">Toutes les nouvelles</string>
   <string name="contribute">Contribuer</string>
   <string name="changelog">Changements</string>
   <string name="termsOfService">Conditions d\'utilisation</string>
@@ -852,6 +851,8 @@ Amis jouant : %2$s</string>
   <string name="hue">Teinte</string>
   <string name="boardReset">Rétablir les couleurs par défaut</string>
   <string name="pieceSet">Jeu de pièces</string>
+  <string name="showLess">Afficher moins</string>
+  <string name="showMore">Afficher plus</string>
   <string name="embedInYourWebsite">Intégrer dans votre site web</string>
   <string name="usernameAlreadyUsed">Ce nom d\'utilisateur existe déjà, merci d\'en choisir un autre.</string>
   <string name="usernamePrefixInvalid">Le nom d\'utilisateur doit commencer par une lettre.</string>

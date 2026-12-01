@@ -4,25 +4,41 @@
 	<string name="awaitQuestion" comment="Displayed while waiting for results">Hvordan har dit år været?</string>
 	<string name="initTitle">Sikke et skakår du har haft!</string>
 	<string name="noGamesText">Du spillede ikke nogen partier i år.</string>
-	<string name="noGamesCta">Vil du spille nu?</string>
 	<string name="gamesYouWon" comment="%s is the number of games won">Og du vandt %s!</string>
 	<string name="gamesNextQuestion">Hvad tog det for at komme dertil?</string>
-	<string name="timeSpentPlayingExclam" comment="%s is the time spent playing animated from 0 e.g. '1 day, 17 hours'. The time is also translated">%s brugt på at spille!</string>
-	<string name="timeTooMuch">Det er alt for meget skak.</string>
-	<string name="timeALot">Det er meget skak.</string>
-	<string name="timeReasonable">Det virker som en rimelig mængde skak.</string>
+	<string name="timeSpentPlaying" comment="Title above a clock and the time the user spent playing chess this year">Tid brugt på at spille</string>
+	<string name="timeDedication" comment="Shown to players who played more than 10 days of chess this year">Det kan man kalde ægte dedikation!</string>
+	<string name="timeEveryMinuteCounted" comment="Shown to players who played between 5 and 10 days of chess this year">Hvert eneste af de minutter talte.</string>
+	<string name="timeWellSpent" comment="Shown to players who played less than 5 days of chess this year">Godt brugt tid, ét træk ad gangen.</string>
+	<plurals name="timeLordOfTheRings" comment="%s is a number. The Lord of the Rings extended trilogy lasts about 11 hours and 26 minutes">
+		<item quantity="one">Du kunne have set den forlængede udgave af Ringenes Herre-trilogien %s gang</item>
+		<item quantity="other">Du kunne have set den forlængede udgave af Ringenes Herre-trilogien %s gange</item>
+	</plurals>
 	<string name="timeHowManyMoves">Hvor mange træk spillede du i al den tid?</string>
 	<plurals name="nbMovesPlayed">
 		<item quantity="one">%s træk spillet</item>
 		<item quantity="other">%s træk spillet</item>
 	</plurals>
-	<string name="movesOfWoodPushed" comment="%s is a weight in grams or kilograms">Det er %s træ skubbet!</string>
+	<string name="movesOfWoodPushed" comment="%s is a weight in grams, kilograms, ounces or pounds">Det er %s træ skubbet!</string>
 	<string name="movesStandardPiecesWeight">Standardbrikker vejer omkring 40 g hver</string>
+	<string name="movesStandardPiecesWeightImperial">Standardbrikker vejer ca. 40 g stykket</string>
+	<plurals name="movesGrandPianos" comment="%s is a number of grand pianos weighing about 450kg each">
+		<item quantity="one">Omtrent lige så meget som %s flygel</item>
+		<item quantity="other">Omtrent lige så meget som %s flygler</item>
+	</plurals>
 	<plurals name="nbMoves">
 		<item quantity="one">%s træk</item>
 		<item quantity="other">%s træk</item>
 	</plurals>
-	<string name="chessFoes">Dine bedste skakmodstandere</string>
+	<plurals name="nbGamesAnalysedByStockfish" comment="%s is a number of games that got a computer analysis, shown with how many moves, games and players Lichess sees in a few minutes">
+		<item quantity="one">%s parti analyseret af Stockfish</item>
+		<item quantity="other">%s partier analyseret af Stockfish</item>
+	</plurals>
+	<plurals name="nbNewGames" comment="%s is a number of games started, shown with how many moves, players and students Lichess sees in a few minutes">
+		<item quantity="one">%s nyt parti</item>
+		<item quantity="other">%s nye partier</item>
+	</plurals>
+	<string name="mostFrequentOpponents">Dine hyppigste modstandere</string>
 	<plurals name="nbGrams">
 		<item quantity="one">%s gram</item>
 		<item quantity="other">%s gram</item>
@@ -31,47 +47,79 @@
 		<item quantity="one">%s kilogram</item>
 		<item quantity="other">%s kilogram</item>
 	</plurals>
+	<plurals name="nbPounds">
+		<item quantity="one">%s pund</item>
+		<item quantity="other">%s pund</item>
+	</plurals>
+	<string name="firstMoveTitle" comment="Title above the first move the user played most often as white, e.g. '1. e4'">Dit foretrukne åbningstræk</string>
 	<string name="firstMoveStats" comment="Subtitle to your most played move e.g. '1. e4'. %s is the number of games played and its percentage in parentheses. e.g. '50 (67%)'">er hvordan du startede %s af dine partier som hvid</string>
-	<plurals name="openingsMostPlayedAsWhite" comment="%s is the number of games">
-		<item quantity="one">Din mest spillede åbning som hvid med %s parti</item>
-		<item quantity="other">Din mest spillede åbning som hvid med %s partier</item>
-	</plurals>
-	<plurals name="openingsMostPlayedAsBlack" comment="%s is the number of games">
-		<item quantity="one">Din mest spillede åbning som sort med %s parti</item>
-		<item quantity="other">Din mest spillede åbning som sort med %s partier</item>
-	</plurals>
 	<plurals name="puzzlesThanksVoting" comment="%s is the number of puzzles. It is also translated.">
 		<item quantity="one">Tak fordi du stemte på %s opgave.</item>
 		<item quantity="other">Tak fordi du stemte på %s opgaver.</item>
 	</plurals>
 	<string name="puzzlesHelpedTagging" comment="%s is a number e.g. 5">Du hjalp også med at tagge %s af dem.</string>
-	<string name="puzzlesNone">Du har ikke løst nogen opgaver i år.</string>
-	<string name="puzzlesTryNow">Vil du prøve nogle nu?</string>
-	<string name="puzzlesYouWonOnFirstTry">Du vandt %s af dem i første forsøg!</string>
+	<string name="puzzlesYouSolvedOnFirstTry" comment="%s is a number of puzzles">Du løste %s af dem i første forsøg!</string>
+	<string name="puzzlesFirstTry" comment="Legend of a chart: puzzles solved on the first try">Første forsøg</string>
+	<string name="puzzlesAnotherGo" comment="Legend of a chart: puzzles that were not solved on the first try">Krævede endnu et forsøg</string>
 	<string name="sourcesTitle">Hvor fandt du partier?</string>
 	<string name="perfsTitle">Hvilke tidskontroller og varianter spillede du?</string>
 	<string name="malwareNoneLoaded" comment="%s is 0">%s annoncer og trackers indlæst</string>
+	<string name="malwareAds" comment="Label of something Lichess blocks or doesn't do">Annoncer</string>
+	<string name="malwareTrackers" comment="Label of something Lichess blocks or doesn't do">Trackere</string>
+	<string name="malwareDataBrokers" comment="Label of something Lichess blocks or doesn't do">Datamæglere</string>
+	<string name="malwarePopups" comment="Label of something Lichess blocks or doesn't do">Pop-ups</string>
+	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">Betalingsvægge</string>
 	<string name="malwareNoSell">Vi har ikke solgt dine personlige data</string>
 	<string name="malwareNoAbuse">Vi har ikke brugt din enhed mod dig</string>
-	<string name="malwareWarningPrefix" comment="%s is 'be careful'">Men andre hjemmesider gør, så vær %s.</string>
-	<string name="malwareWarningCta" comment="It is a link to https://lichess.org/ads">forsigtig</string>
 	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s partier spillet på Lichess i %2$s</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s af dem var dine.</string>
+	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">dig</string>
 	<string name="thanksTitle">Tak fordi du spiller på Lichess!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">Vi er glade for at du er her. Hav et fantastisk %s!</string>
-	<string name="patronCostsThisYear" comment="%1$s is 'costs'. %2$s is the cost with currency symbol e.g. '$750,000'">Lichess\'s %1$s var i år på %2$s.</string>
-	<string name="patronCosts" comment="It is a link to lichess.org/costs">omkostninger</string>
-	<string name="patronCharity">Vi er en velgørenhedsorganisation, der udelukkende drives af donationer.</string>
-	<string name="patronConsiderDonating" comment="%s is 'supporting us with a donation'">Hvis vi har bidraget til at underholde dig i år, eller hvis du kan lide vores arbejde, så overvej %s!</string>
-	<string name="patronMakeDonation" comment="It is a link to https://lichess.org/patron">at støtte os med en donation</string>
-	<string name="shareableTitle" comment="%s is the current year">Mit %s resumé</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">Mit Lichess-tilbageblik for %s</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">brugt på at spille</string>
 	<string name="shareableMostPlayedOpponent">mest spillede modstander</string>
 	<string name="shareableFavouriteVariant">favoritvariant</string>
 	<string name="shareableFavouriteTimeControl">favorittidskontrol</string>
+	<string name="shareableFavouriteFirstMove">foretrukne åbningstræk</string>
 	<plurals name="shareableNbPuzzlesSolved">
 		<item quantity="one">%s opgave løst</item>
 		<item quantity="other">%s opgaver løst</item>
 	</plurals>
+	<string name="donateOneMoreThing">En ting mere…</string>
+	<string name="donateAlreadyPatron">Du er allerede en protektor, tak! En ting mere…</string>
+	<plurals name="donateYouPlayedMinutes" comment="%s is the number of minutes the user played this year">
+		<item quantity="one">I år spillede du omkring %s minut på Lichess!</item>
+		<item quantity="other">I år spillede du omkring %s minutter på Lichess!</item>
+	</plurals>
+	<string name="donateConsiderMonthly" comment="%s is a duration e.g. '5 minutes'">Hvis du har nydt dem, så overvej at donere %s af den samlede oppetid, hver måned:</string>
+	<string name="donateConsiderOnce" comment="%s is a duration e.g. '60 minutes'">Hvis du har nydt dem, så overvej at donere %s af den samlede oppetid:</string>
+	<string name="donateConsiderMonthlyNoGames" comment="For players who did not play this year. %s is a duration e.g. '5 minutes'">Overvej venligst at donere %s af den samlede oppetid hver måned:</string>
+	<string name="donateConsiderOnceNoGames" comment="For players who did not play this year. %s is a duration e.g. '60 minutes'">Overvej venligst at donere %s af den samlede oppetid:</string>
+	<plurals name="donateMinutesOfUptimePerMonth" comment="%s is a number of minutes, possibly with decimals e.g. 2.5">
+		<item quantity="one">%s minuts oppetid pr. måned</item>
+		<item quantity="other">%s minutter oppetid pr. måned</item>
+	</plurals>
+	<plurals name="donateMinutesOfUptime" comment="%s is a number of minutes">
+		<item quantity="one">%s minuts oppetid</item>
+		<item quantity="other">%s minutter oppetid</item>
+	</plurals>
+	<string name="donateNotToday">Ikke i dag</string>
+	<string name="donateAnotherAmount" comment="Link to the donation page, where any amount can be chosen">Donér et andet beløb</string>
+	<string name="donateCharity">Lichess er en velgørende organisation.</string>
+	<string name="donateUptimeCosts" comment="%1$s is a duration e.g. '5 minutes'. %2$s is an amount of money e.g. '$7.50'">Det koster os %2$s at holde Lichess kørende i %1$s i hele verden.</string>
+	<string name="donateSameAs" comment="%s is something that costs about the same, e.g. 'a Starbucks coffee in New York'">Det svarer omtrent til %s</string>
+	<string name="donateAnchorNewYork">en latte i New York</string>
+	<string name="donateAnchorLondon">en pint øl i det centrale London</string>
+	<string name="donateAnchorParis">et glas husets vin i Paris</string>
+	<string name="donateAnchorBerlin">en dönerkebab i Berlin</string>
+	<string name="donateAnchorTokyo">en skål ramen i Tokyo</string>
+	<string name="donateAnchorSaoPaulo">en tallerken feijoada i São Paulo</string>
+	<string name="donateAnchorCapeTown">en biografbillet i Cape Town</string>
+	<string name="donateAnchorMelbourne">en flat white og et stykke wienerbrød i Melbourne</string>
+	<string name="donateInThoseMinutes" comment="%s is a duration e.g. '5 minutes'. Followed by numbers of moves, games, players and games analysed by Stockfish">I de %s vil Lichess se</string>
+	<string name="donateNoWorries">Det er helt i orden! Al form for støtte fra fællesskabet er afgørende for os, og det gælder også bare det at være her.</string>
+	<string name="donateReplay">Se min opsummering igen</string>
+	<string name="donateChangedMyMind">Jeg har fortrudt</string>
 	<string name="recapReady" comment="%s is the year of the recap">Dit %s resumé er klar!</string>
 </resources>

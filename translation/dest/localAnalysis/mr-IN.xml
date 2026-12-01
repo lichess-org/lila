@@ -10,4 +10,9 @@
   <string name="willUse" comment="A label preceding the chess engine that will be used to evaluate the full game if the user clicks the Analyse button.">वापरणारे</string>
   <string name="quality" comment="Label for a slider control to choose the overall strength/quality for an upcoming analysis.">गुणवत्ता</string>
   <string name="publish" comment="Label for an action button that uploads/publishes a local analysis to the server to share it with others.">प्रकाशित करा</string>
+  <string name="analysisUploadFailed" comment="An error message indicating failure to publish for an unspecified reason. This message should be friendly, vague, and counsel patience because the problem may be temporary.">विश्लेषण निर्यात करणे अयशस्वी झाले. नंतर पुन्हा प्रयत्न करा.</string>
+  <string name="moveXOfY" comment="%$1s is the current move being processed, where %2$s is the total number of moves.">%2$s डावांपैकी %1$s डाव</string>
+  <string name="downloadingXofY" comment="A phrase shown when downloading a large engine prior to running analysis. %1$s will be a percentage string like &quot;32%&quot; whereas %2$s will be the total download size in megabytes like &quot;94MB&quot;">%2$s मधले %1$s आयात करत आहे</string>
+  <string name="timeToComplete" comment="An estimate of time required given to users prior to starting an analysis. %s is the placeholder for a duration string like &quot;5 minutes&quot;">यासाठी साधारण %s वेळ लागेल</string>
+  <string name="xWouldBeFaster" comment="A hint (prior to starting analysis) that they should use &quot;engine X&quot; (currently Stockfish 19 94MB) to achieve the quickest results.">%s अधिक जलद असेल</string>
 </resources>

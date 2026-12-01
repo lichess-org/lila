@@ -36,7 +36,6 @@
   <string name="searchByUsername">Buscar por nombre de usuario</string>
   <string name="spectator">Espectador</string>
   <string name="contributor">Colaborador</string>
-  <string name="kick">Expulsar</string>
   <string name="remove">Quitar</string>
   <string name="leaveTheStudy">Dejar el estudio</string>
   <string name="youAreNowAContributor">Ahora eres un colaborador</string>
@@ -103,6 +102,10 @@
   <plurals name="pasteYourPgnTextHereUpToNbGames" comment="It is possible to create multiple chapters in one go. Please try to convey this using a short translation.">
     <item quantity="one">Pega aquí partidas como texto PGN. Se creará un capítulo por cada una. El estudio puede tener hasta %s capítulos.</item>
     <item quantity="other">Pega aquí las partidas en formato PGN. Se creará un capítulo nuevo para cada partida. El estudio puede tener hasta %s capítulos.</item>
+  </plurals>
+  <plurals name="onlyFirstNbGamesCanBeImported">
+    <item quantity="one">Solo puede importarse la primera partida. Crea un nuevo estudio para importar el resto.</item>
+    <item quantity="other">Solo pueden importarse las primeras %s partidas. Crea un nuevo estudio para importar el resto.</item>
   </plurals>
   <string name="urlOfTheGame">URL de la partida</string>
   <string name="createChapter">Crear capítulo</string>

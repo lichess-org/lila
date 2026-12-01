@@ -51,3 +51,18 @@ final class ForumAccess(
     (topic.ublogId.isDefined && !canModCateg).so:
       topic.userId.so: topicAuthor =>
         relationApi.fetchBlocks(topicAuthor, me)
+
+  def restrictedDiagnostic(topic: ForumTopic)(using me: Option[Me]): Boolean =
+    topic.categId == ForumCateg.diagnosticId &&
+      !me.exists(me => topic.slug == ForumTopic.problemReportSlug(me.userId)) &&
+      !Granter.opt(_.ModerateForum) &&
+      !Granter.opt(_.Diagnostics)
+
+  import play.api.mvc.{ Result, Results }
+  def CategGrantWrite[A <: Result](categId: ForumCategId, tryingToPostAsMod: Boolean = false)(
+      a: => Fu[A]
+  )(using Option[Me]): Fu[Result] =
+    isGrantedWrite(categId, tryingToPostAsMod)
+      .flatMap:
+        if _ then a
+        else fuccess(Results.Forbidden("You cannot post to this category"))

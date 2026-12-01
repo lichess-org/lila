@@ -33,7 +33,6 @@
   <string name="searchByUsername">ユーザー名で検索</string>
   <string name="spectator">観戦者</string>
   <string name="contributor">投稿参加者</string>
-  <string name="kick">追放</string>
   <string name="leaveTheStudy">この研究から出る</string>
   <string name="youAreNowAContributor">投稿参加者になりました</string>
   <string name="youAreNowASpectator">観戦者になりました</string>
@@ -96,6 +95,9 @@
   <string name="loadAPositionFromFen">局面を FEN で読み込み</string>
   <string name="loadAGameFromPgn">棋譜を PGN で読み込み</string>
   <string name="automatic">自動</string>
+  <plurals name="onlyFirstNbGamesCanBeImported">
+    <item quantity="other">最初の %s 局だけインポートできます。残りをインポートするには別の研究を作成してください。</item>
+  </plurals>
   <string name="urlOfTheGame">棋譜の URL</string>
   <string name="createChapter">章を作成</string>
   <string name="createStudy">研究を作成</string>

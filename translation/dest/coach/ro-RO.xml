@@ -24,7 +24,7 @@
   <string name="teachingMethod">Metodologia de predare</string>
   <string name="publicStudies">Studii publice</string>
   <string name="youtubeVideos">Videoclipuri pe YouTube</string>
-  <string name="allCountries">Orice țară</string>
+  <string name="allRegions">Toate regiunile</string>
   <string name="lastLogin">Ultima autentificare</string>
   <string name="lichessRating">Rating lichess</string>
 </resources>

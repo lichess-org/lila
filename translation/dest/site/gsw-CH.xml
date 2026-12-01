@@ -706,7 +706,6 @@ Fründe am Schpille: %2$s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s isch en freie, quälle-offene Schachserver. Gratis (%2$s) und ohni Werbig.</string>
   <string name="really">würkli</string>
   <string name="lichessUpdates">Lichess Feed</string>
-  <string name="allUpdates">Alli Aktualisierige</string>
   <string name="contribute">Mitmache</string>
   <string name="changelog">Log wächsle</string>
   <string name="termsOfService">Nutzigs Bedingige</string>
@@ -861,6 +860,8 @@ gits nöd und es isch nie g\'wertet.</string>
   <string name="hue">Farbton</string>
   <string name="boardReset">Farbe uf Grundischtellig</string>
   <string name="pieceSet">Figureart</string>
+  <string name="showLess">Zeig weniger</string>
+  <string name="showMore">Zeig meh</string>
   <string name="embedInYourWebsite">I dini Website integriere</string>
   <string name="usernameAlreadyUsed">De Benutzername isch bereits vergeh, bitte probier en andere.</string>
   <string name="usernamePrefixInvalid">De Benutzername muess mit eme Buechschtabe afange.</string>

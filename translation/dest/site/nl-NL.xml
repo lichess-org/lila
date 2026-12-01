@@ -703,8 +703,7 @@ Vrienden die spelen: %2$s</string>
   <string name="aboutX">Over %s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s is een gratis (%2$s), vrije, advertentie-loze open source schaakserver.</string>
   <string name="really">echt waar</string>
-  <string name="lichessUpdates">Lichess tijdlijn</string>
-  <string name="allUpdates">Alle updates</string>
+  <string name="lichessUpdates">Tijdlijn</string>
   <string name="contribute">Draag bij</string>
   <string name="changelog">Wijzigingen</string>
   <string name="termsOfService">Algemene voorwaarden</string>
@@ -852,6 +851,8 @@ Vrienden die spelen: %2$s</string>
   <string name="hue">Tint</string>
   <string name="boardReset">Kleuren terugzetten naar standaard</string>
   <string name="pieceSet">Schaakstukken</string>
+  <string name="showLess">Minder weergeven</string>
+  <string name="showMore">Meer weergeven</string>
   <string name="embedInYourWebsite">Insluiten in uw website</string>
   <string name="usernameAlreadyUsed">Deze naam is al in gebruik, probeer a.u.b. een andere naam.</string>
   <string name="usernamePrefixInvalid">De gebruikersnaam moet met een letter beginnen.</string>

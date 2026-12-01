@@ -35,7 +35,7 @@
   <string name="premovesPlayingDuringOpponentTurn">Forhåndstræk (spilles på modstanderens tur)</string>
   <string name="takebacksWithOpponentApproval">Fortrydelse af træk (med modstanderens accept)</string>
   <string name="inCasualGamesOnly">Kun i ikke-ratede spil</string>
-  <string name="promoteToQueenAutomatically">Forfrem til dronning automatisk</string>
+  <string name="promoteToQueenAutomatically">Forvandl automatisk til dronning</string>
   <string name="explainPromoteToQueenAutomatically">Hold ctrl-tasten nede, mens du forfremmer for midlertidigt at deaktivere auto-forfremmelse</string>
   <string name="whenPremoving">Ved forhåndstræk</string>
   <string name="claimDrawOnThreefoldRepetitionAutomatically">Kræv automatisk remis ved trækgentagelse</string>
