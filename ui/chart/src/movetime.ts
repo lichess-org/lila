@@ -275,7 +275,6 @@ function christmasTree(
         }));
         const movetimeDataset = chart.data.datasets[COLORS.indexOf(color)];
         movetimeDataset.hoverBackgroundColor = hoverColors[color];
-        movetimeDataset.hoverBackgroundColor = hoverColors[color];
         movetimeDataset.hoverBorderColor = hoverColors[color];
         chart.setActiveElements(points);
         chart.update('none');
