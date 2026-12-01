@@ -477,7 +477,8 @@ export function buildSlides(ctx: SlideCtx): SlideDef[] {
   const donate: SlideDef = {
     key: 'donate',
     theme: ['#14b8a6', '#fbbf24', '#6366f1'],
-    dur: Infinity,
+    // the last slide stays put: this is just how long its bar takes to fill, as its content comes in
+    dur: 4500,
     top: true,
     render: (el, sc) => renderDonate(el, sc, ctx),
   };

@@ -109,7 +109,7 @@ export function play(root: HTMLElement, opts: Opts): void {
     if (def && !paused && !holding) {
       elapsed += dt;
       const dur = (def.dur ?? 6000) * slideDurationMultiplier;
-      bars[idx].style.transform = `scaleX(${dur === Infinity ? 1 : Math.min(1, elapsed / dur)})`;
+      bars[idx].style.transform = `scaleX(${Math.min(1, elapsed / dur)})`;
       if (elapsed >= dur && idx < slides.length - 1) go(idx + 1);
     }
     requestAnimationFrame(tick);
