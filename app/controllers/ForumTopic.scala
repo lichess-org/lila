@@ -10,7 +10,7 @@ import lila.forum.ForumTopic.problemReportSlug
 
 final class ForumTopic(env: Env) extends LilaController(env):
 
-  export env.forum.{ topicApi, topicRepo, postApi, forms, access }
+  import env.forum.{ topicApi, topicRepo, postApi, forms, access }
 
   def form(categId: ForumCategId) = Auth { _ ?=> me ?=>
     NoBot:

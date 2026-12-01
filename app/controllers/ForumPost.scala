@@ -8,7 +8,7 @@ import lila.msg.MsgPreset
 
 final class ForumPost(env: Env) extends LilaController(env):
 
-  export env.forum.{ topicApi, topicRepo, postApi, forms, access }
+  import env.forum.{ topicApi, topicRepo, postApi, forms, access }
 
   def search(text: String, page: Int) = AuthBody: _ ?=>
     _ ?=>

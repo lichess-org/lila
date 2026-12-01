@@ -6,7 +6,7 @@ import lila.forum.ForumCateg.{ diagnosticId, ublogId }
 
 final class ForumCateg(env: Env) extends LilaController(env):
 
-  export env.forum.{ categApi, topicApi, postApi, access }
+  import env.forum.{ categApi, postApi, access }
 
   def index = Open:
     NotForKids:
