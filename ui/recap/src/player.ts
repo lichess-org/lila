@@ -42,11 +42,19 @@ export function play(root: HTMLElement, opts: Opts): void {
   const go = (i: number, force = false) => {
     if (i < 0 || i >= slides.length || (i === idx && !force)) return;
     const back = i < idx;
+    // skipping quickly: only ever one slide fading out, the others go at once
+    stage.querySelectorAll('.slide--leaving').forEach(e => e.remove());
+    let fading = false;
     if (current) {
       const old = current;
       old.scope.dispose();
-      old.el.classList.add('slide--leaving');
-      setTimeout(() => old.el.remove(), 500);
+      // a slide skipped before it had settled in just goes, rather than flashing in to fade out
+      if (old.el.classList.contains('slide--arriving')) old.el.remove();
+      else {
+        old.el.classList.add('slide--leaving');
+        setTimeout(() => old.el.remove(), 500);
+        fading = true;
+      }
     }
     idx = i;
     elapsed = 0;
@@ -58,7 +66,7 @@ export function play(root: HTMLElement, opts: Opts): void {
     // arriving: the tap that brought this slide must not also press what is now under the finger
     el.className = `slide slide--arriving slide--${def.key}${back ? ' slide--back' : ''}${def.top ? ' slide--top' : ''}`;
     // come in once the previous slide is mostly gone, so the two don't overlap
-    if (current) el.classList.add('slide--after');
+    if (fading) el.classList.add('slide--after');
     stage.appendChild(el);
     const scope = makeScope();
     def.render(el, scope);
