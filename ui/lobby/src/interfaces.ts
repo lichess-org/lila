@@ -51,7 +51,7 @@ export interface LobbyOpts {
   hasUnreadLichessMessage: boolean;
   playban: boolean;
   showRatings: boolean;
-  data: LobbyData;
+  data: LobbyData & LobbyHooksData;
   bots?: boolean;
 }
 
@@ -60,8 +60,11 @@ export interface LobbyMe {
   username: string;
 }
 
-export interface LobbyData {
+export interface LobbyHooksData {
   hooks: Hook[];
+}
+
+export interface LobbyData {
   seeks: Seek[];
   me?: LobbyMe;
   nbNowPlaying: number;

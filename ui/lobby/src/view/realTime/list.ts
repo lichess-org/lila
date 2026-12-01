@@ -5,7 +5,7 @@ import { bind, dataIcon, tr, span, td, button, th, thead, tbody, icon, table } f
 import { profileUrl } from 'lib/view/userLink';
 
 import type LobbyController from '@/ctrl';
-import * as hookRepo from '@/hookRepo';
+import { sort as sortHooks } from '@/hooks';
 import type { Hook } from '@/interfaces';
 
 function renderHook(ctrl: LobbyController, hook: Hook) {
@@ -55,13 +55,13 @@ export const render = (ctrl: LobbyController, allHooks: Hook[]) => {
   const hooks = allHooks.slice(0, max);
   const render = (hook: Hook) => renderHook(ctrl, hook);
   const standards = hooks.filter(isNotMine).filter(isStandard(true));
-  hookRepo.sort(ctrl, standards);
+  sortHooks(ctrl.sort, standards);
 
   const variants = hooks
     .filter(isNotMine)
     .filter(isStandard(false))
     .slice(0, Math.max(0, max - standards.length - 1));
-  hookRepo.sort(ctrl, variants);
+  sortHooks(ctrl.sort, variants);
 
   const renderedHooks = [
     ...standards.map(render),
