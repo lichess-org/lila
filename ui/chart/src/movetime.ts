@@ -227,7 +227,7 @@ export default async function (
 
   const movetimeChart = new Chart(el, config) as PlyChart;
   movetimeChart.selectPly = selectPly.bind(movetimeChart);
-  pubsub.on('ply', (ply: number, isMainline?: boolean) => movetimeChart.selectPly(ply, isMainline ?? false));
+  pubsub.on('ply', movetimeChart.selectPly);
   pubsub.emit('ply.trigger');
   if (!analysisIsPartial(data)) {
     christmasTree(movetimeChart, data.treeParts, adviceHoverColors);
