@@ -283,7 +283,6 @@ function christmasTree(chart: PlyChart, mainline: TreeNodeBase[], hoverColors: B
         const dataset = chart.data.datasets[i];
         dataset.hoverBorderColor = orangeAccent;
         dataset.hoverBackgroundColor = undefined;
-        dataset.hoverBackgroundColor = undefined;
       });
       chart.update('none');
     });
