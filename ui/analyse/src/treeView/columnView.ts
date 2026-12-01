@@ -10,7 +10,7 @@ import { InlineView, type Args } from './inlineView';
 export function renderColumnView(ctrl: AnalyseCtrl, concealOf: ConcealOf = () => () => null): VNode {
   const renderer = new ColumnView(ctrl, concealOf);
   const node = ctrl.tree.root;
-  const commentTags = renderer.commentNodes(node);
+  const commentTags = renderer.commentNodes(node, node.comments);
   const blackStarts = (node.ply & 1) === 1;
   return hl('div.tview2.tview2-column', { class: { hidden: ctrl.treeView.hidden } }, [
     commentTags.length > 0 && hl('interrupt', commentTags),
@@ -41,12 +41,8 @@ class ColumnView extends InlineView {
     if (conceal === 'hide') return undefined;
     const emptyMove = () => hl('move.empty', { class: { conceal: conceal === 'conceal' } }, '...');
     const isWhite = child.ply % 2 === 1;
-    const comments = this.commentNodes(child, { conceal: conceal === 'conceal' });
-    const starting = this.commentNodes(
-      child,
-      { conceal: conceal === 'conceal' },
-      child.startingComments ?? [],
-    );
+    const comments = this.commentNodes(child, child.comments, { conceal: conceal === 'conceal' });
+    const starting = this.commentNodes(child, child.startingComments, { conceal: conceal === 'conceal' });
     const interruptData = { class: { anchor: parentDisclose === 'expanded' } };
     return child.forceVariation
       ? hl('interrupt', interruptData, this.lines([child, ...siblings], opts))
