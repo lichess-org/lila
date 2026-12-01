@@ -1,9 +1,8 @@
 package controllers
-import play.api.libs.json.{ JsValue, Json }
+import play.api.libs.json.Json
 import play.api.mvc.*
 
 import lila.app.{ *, given }
-import lila.core.i18n.Translate
 import lila.insight.{ InsightDimension, InsightMetric }
 
 final class Insight(env: Env) extends LilaController(env):
@@ -58,23 +57,12 @@ final class Insight(env: Env) extends LilaController(env):
 
   def json(username: UserStr) =
     OpenOrScopedBody(parse.json)(): ctx ?=>
-      AccessibleApi(username)(processQuestion(_, ctx.body))
-
-  private def processQuestion(user: lila.user.User, body: Request[JsValue])(using Translate) =
-    if !lila.insight.JsonQuestion.isValid(body.body)
-    then BadRequest.toFuccess
-    else
-      body.body
-        .validate[lila.insight.JsonQuestion]
-        .fold(
-          err => BadRequest(jsonError(err.toString)).toFuccess,
-          _.question.fold(BadRequest.toFuccess): q =>
-            env.insight.api
-              .ask(q, user)
-              .flatMap(lila.insight.InsightChart.fromAnswer(env.user.lightUser))
-              .map(env.insight.jsonView.chartWrites.writes)
-              .map(Ok(_))
-        )
+      AccessibleApi(username): user =>
+        env.insight.api
+          .processQuestion(user, ctx.body.body)
+          .map:
+            case Left(err) => BadRequest(jsonError(err))
+            case Right(chart) => Ok(env.insight.jsonView.chartWrites.writes(chart))
 
   private def Accessible(username: UserStr)(f: lila.user.User => Fu[Result])(using Context) =
     isAccessible(username)(f, u => Forbidden.page(views.insight.forbidden(u, views.site.message.apply)))
