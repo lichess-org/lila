@@ -32,6 +32,8 @@ export function play(root: HTMLElement, opts: Opts): void {
   const stage = $in('.stage');
   const progress = $in('.progress');
   const bg = makeBackground($in<HTMLCanvasElement>('.recap__bg'));
+  const prev = $in('.nav--prev');
+  const next = $in('.nav--next');
   let idx = -1;
   let current: { el: HTMLElement; scope: Scope } | undefined;
   let elapsed = 0;
@@ -58,6 +60,8 @@ export function play(root: HTMLElement, opts: Opts): void {
     }
     idx = i;
     elapsed = 0;
+    prev.classList.toggle('nav--off', i === 0);
+    next.classList.toggle('nav--off', i === slides.length - 1);
     const def = slides[i];
     setTheme(def.theme);
     bg.warp(back ? 0.4 : 1);
@@ -140,8 +144,8 @@ export function play(root: HTMLElement, opts: Opts): void {
   };
   stage.addEventListener('pointerup', release);
   stage.addEventListener('pointercancel', release);
-  $in('.nav--prev').onclick = () => go(idx - 1);
-  $in('.nav--next').onclick = () => go(idx + 1);
+  prev.onclick = () => go(idx - 1);
+  next.onclick = () => go(idx + 1);
   pauseBtn.onclick = () => setPaused(!paused);
   addEventListener('keydown', e => {
     // let focused controls handle their own keys: typing in fields, Space on a button or link

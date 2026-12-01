@@ -247,6 +247,10 @@ body {
     right: 24px;
   }
 
+  .nav--off {
+    visibility: hidden;
+  }
+
   @media (hover: hover) and (min-width: 900px) {
     .nav {
       display: grid;
