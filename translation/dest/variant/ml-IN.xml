@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="standard">സാധാരണം</string>
+  <string name="standardTitle">ചതുരംഗത്തിൻ്റെ അടിസ്ഥാന നിയമങ്ങൾ (എഫ്. ഐ. ഡി. ഇ.)</string>
+  <string name="kingOfTheHillTitle">കളി ജയിക്കാൻ നിങ്ങളുടെ രാജാവിനെ മധ്യഭാഗത്തേക്ക് കൊണ്ടുവരിക.</string>
+  <string name="threeCheckTitle">കളി ജയിക്കാൻ എതിരാളിയെ 3 തവണ \'ചെക്ക്\' ചെയ്യുക.</string>
+  <string name="atomicTitle">ജയിക്കാൻ എതിരാളിയുടെ രാജാവിനെ തകർക്കുക.</string>
+  <string name="crazyhouseTitle">ഒരു കരുവിനെ നീക്കുന്നതിന് പകരമായി, പിടിച്ചെടുത്ത കരുക്കൾ തിരികെ ബോർഡിൽ ഇറക്കിവെക്കാവുന്നതാണ്.</string>
+  <string name="fromPosition">സ്ഥാനത്തു നിന്ന്</string>
+  <string name="fromPositionTitle">ഇഷ്ടാനുസൃത സ്ഥാനത്തു നിന്ന് അടിസ്ഥാന 
+ചതുരംഗം</string>
 </resources>

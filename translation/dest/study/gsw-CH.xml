@@ -103,6 +103,10 @@
     <item quantity="one">Füeg da din PGN Tegscht i, bis u. mit Schpil %s.</item>
     <item quantity="other">Füeg da Schpil als PNG Tegscht i. Pro Schpil wird es neus Kapitel g\'macht. Die Schtudie cha bis %s Kapitel ha.</item>
   </plurals>
+  <plurals name="onlyFirstNbGamesCanBeImported">
+    <item quantity="one">Me chan nur s\'erschte Schpil importierte. Für de Rescht muesch e neui Schtudie erschtelle.</item>
+    <item quantity="other">Me chan nur die erschte %s Schpil importierte. Für de Rescht muesch e neui Schtudie erschtelle.</item>
+  </plurals>
   <string name="urlOfTheGame">URL vu de Schpil, 1 pro Zile</string>
   <string name="createChapter">Kapitel erschtelle</string>
   <string name="createStudy">Schtudie erschtelle</string>
