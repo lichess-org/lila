@@ -37,16 +37,13 @@ final class SelfReport(
 
   private lazy val logger = lila.log("cheat.jslog")
 
-  def apply(userId: Option[UserId], fullId: GameFullId, name: String)(using
-      ip: IpAddress,
-      me: Option[Me]
-  ): Funit =
+  def apply(fullId: GameFullId, name: String)(using ip: IpAddress, me: Option[MyId]): Funit =
     (name != "err").so:
       val gameUrl = s"https://lichess.org/$fullId"
       if name != "ceval" && logOnceEvery(ip) then
-        logger.info(s"$ip $gameUrl ${userId | "-"} $name")
-        lila.mon.cheat.selfReport(name, userId.isDefined).increment()
-      userId.so(userApi.withPerfs).flatMapz { u =>
+        logger.info(s"$ip $gameUrl ${me | "-"} $name")
+        lila.mon.cheat.selfReport(name, me.isDefined).increment()
+      me.so(userApi.withPerfs).flatMapz { u =>
         proxyRepo
           .pov(fullId)
           .mapz: pov =>
