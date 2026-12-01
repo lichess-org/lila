@@ -46,10 +46,10 @@
     <item quantity="other">Opublikowano %s wpisów na blogu</item>
   </plurals>
   <plurals name="nbViews">
-    <item quantity="one">Raz przeczytane</item>
-    <item quantity="few">%s razy przeczytane</item>
-    <item quantity="many">%s razy przeczytane</item>
-    <item quantity="other">%s razy przeczytane</item>
+    <item quantity="one">Jedna odsłona</item>
+    <item quantity="few">%s odsłony</item>
+    <item quantity="many">%s odsłon</item>
+    <item quantity="other">%s odsłon</item>
   </plurals>
   <string name="xPublishedY">%1$s opublikował %2$s</string>
   <string name="thisPostIsPublished">Ten wpis jest opublikowany</string>

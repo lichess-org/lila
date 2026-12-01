@@ -23,6 +23,8 @@
   <string name="onlyLeaderLeavesTeam">Zanim opuścisz klub dodaj proszę nowego lidera lub zamknij klub.</string>
   <string name="removeSomeone">Usuń kogoś</string>
   <string name="whoToRemove">Kogo chcesz usunąć z klubu?</string>
+  <string name="blockedUsers">Zablokowani użytkownicy</string>
+  <string name="blockedUsersDesc">Wpisz jedną nazwę użytkownika w każdym wierszu. Ci gracze nie będą mogli dołączyć do klubu.</string>
   <plurals name="xJoinRequests">
     <item quantity="one">Prośba o dołączenie od %s</item>
     <item quantity="few">Prośby o dołączenie od %s</item>
@@ -47,4 +49,5 @@
 Nie możesz usunąć drużyny, jeśli jej gracz już dołączył do turnieju.</string>
   <string name="numberOfLeadsPerTeam">Liczba liderów na drużynę. Suma ich punktów to wynik drużyny.</string>
   <string name="numberOfLeadsPerTeamHelp">Naprawdę nie powinieneś zmieniać tej wartości po rozpoczęciu turnieju!</string>
+  <string name="teamIntroPrompt">Powiedz innym o swoim klubie!</string>
 </resources>
