@@ -100,6 +100,10 @@ in
           "net.domain" = lilaHost;
           "net.base_url" = "https://${lilaHost}";
           "net.socket.domains.0" = lilaHost;
+          "kamon.prometheus.lilaKey" = "localprom"; # https://lila.localhost/prometheus-metrics/localprom
+          "kamon.enabled" = "true";
+          "kamon.modules.influxdb.enabled" = "no";
+          "kamon.metric.tick-interval" = "10s";
         };
       };
     };
