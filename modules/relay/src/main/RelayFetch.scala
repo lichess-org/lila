@@ -88,9 +88,9 @@ final private class RelayFetch(
         allGamesInSource = allGamesInSourceNoLimit.take(maxGamesToRead(rt.tour.official).value)
         filtered = RelayGame.filter(rt.round.sync.onlyRound)(allGamesInSource)
         sliced = RelayGame.Slices.filterAndOrder(~rt.round.sync.slices)(filtered)
-        limited = sliced.take(RelayFetch.maxChaptersToShow.value)
+        limited = sliced.take(rt.tour.maxChaptersToShow.value)
         _ <- (sliced.sizeCompare(limited) != 0 && rt.tour.official)
-          .so(notifyAdmin.tooManyGames(rt, sliced.size, RelayFetch.maxChaptersToShow))
+          .so(notifyAdmin.tooManyGames(rt, sliced.size, rt.tour.maxChaptersToShow))
         withPlayers = playerEnrich.enrichAndReportAmbiguous(rt)(limited)
         withFide <- fidePlayers.enrichGames(rt)(withPlayers)
         withReplacements = rt.tour.players.fold(withFide)(_.parse.update(withFide)._1)
@@ -371,7 +371,6 @@ final private class RelayFetch(
 
 private object RelayFetch:
 
-  val maxChaptersToShow: Max = Max(100)
   private val maxGamesToRead: Max = Max(256)
   private val maxGamesToReadOfficial: Max = maxGamesToRead.map(_ * 3)
   def maxGamesToRead(official: Boolean): Max = if official then maxGamesToReadOfficial else maxGamesToRead
