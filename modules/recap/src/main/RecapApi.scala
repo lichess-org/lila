@@ -27,4 +27,6 @@ final class RecapApi(
       case Recap.Availability.Queued(_) =>
         if counter < 60
         then delay(2.seconds)(awaiter(user, counter + 1))
-        else fufail(LilaException(s"Recap awaiter timeout for ${user.id}"))
+        else
+          lila.mon.recap.awaiterTimeout.increment()
+          fufail(LilaException(s"Recap awaiter timeout for ${user.id}"))
