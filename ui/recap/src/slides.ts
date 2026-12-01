@@ -259,7 +259,7 @@ export function buildSlides(ctx: SlideCtx): SlideDef[] {
       el.innerHTML = `
             <p class="kicker reveal">${esc(i18n.recap.mostFrequentOpponents)}</p>
             <div class="versus">
-              <div class="fighter fighter--l"><div class="avatar avatar--you"><span>${esc(U.name[0].toUpperCase())}</span></div>${userLabel(U)}</div>
+              <div class="fighter fighter--l"><div class="avatar avatar--you"><img src="${site.asset.flairSrc(flairOf(U))}" alt=""></div>${userLabel(U)}</div>
               <div class="vs">VS</div>
               <div class="fighter fighter--r">
                 <div class="avatar"><img src="${site.asset.flairSrc(flairOf(top.value))}" alt=""></div>${userLabel(top.value)}

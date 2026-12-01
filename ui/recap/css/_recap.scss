@@ -946,11 +946,6 @@ body {
       linear-gradient(135deg, var(--c2), var(--c1));
   }
 
-  .avatar--you span {
-    font-size: clamp(40px, 10vw, 64px);
-    font-weight: 900;
-  }
-
   .vs {
     font-size: clamp(42px, 10vw, 80px);
     font-weight: 900;
