@@ -35,8 +35,22 @@
   <string name="kingComplete">Типирь годні сьте командовати командиром!</string>
   <string name="theKnight">Кунь</string>
   <string name="itMovesInAnLShape">Ходит буквов „Г“</string>
+  <string name="knightIntro">Маєте выклик. Кунь то... хытра фіґура.</string>
   <string name="thePawn">Пішак</string>
+  <string name="itMovesForwardOnly">Ходит лем уперед</string>
+  <string name="pawnIntro">Пішакы слабі, айбо уни мавут читавый потенціал.</string>
   <string name="pawnsMoveOneSquareOnly">Пішакы ходят лем на єдну клітку уперед. 
-Айбо лем они здобывавут другу частина дощкы, ставут майважнов фіґуров!</string>
+Айбо лем уни здобывавут другу частину дощкы, ставут майважнов фіґуров!</string>
+  <string name="aPawnOnTheSecondRank">Пішак на другуй лінії годен посунути ся на дві кліткы за раз!</string>
+  <string name="pawnComplete">Ґратулації! Знаєте за пішаку вшитко.</string>
+  <string name="yourPawnReachedTheEndOfTheBoard">Ваш пішак дуйшов д крайови дощкы!</string>
+  <string name="selectThePieceYouWant">Вуберайте фіґуру, котру хочете!</string>
+  <string name="fundamentals">Основы</string>
+  <string name="capture">Битя</string>
+  <string name="takeTheEnemyPieces">Побийте фіґуры противника</string>
+  <string name="takeTheBlackPieces">Побийте чорні фіґуры!</string>
+  <string name="takeTheBlackPiecesAndDontLoseYours">Побийте всі чорні фіґуры! И не стратьте свої.</string>
+  <string name="captureComplete">Ґратулації! Типирь вы знаєте, як бити шахматні фіґуры!</string>
+  <string name="mateInOne">Мат в єден ход</string>
   <string name="next">Дале</string>
 </resources>
