@@ -295,6 +295,11 @@ body {
     animation-name: recap-slide-in-back;
   }
 
+  // the previous slide is leaving: see slide--leaving
+  .slide--after {
+    animation-delay: 0.22s;
+  }
+
   @keyframes recap-slide-in {
     from {
       opacity: 0;

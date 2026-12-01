@@ -57,6 +57,8 @@ export function play(root: HTMLElement, opts: Opts): void {
     const el = document.createElement('section');
     // arriving: the tap that brought this slide must not also press what is now under the finger
     el.className = `slide slide--arriving slide--${def.key}${back ? ' slide--back' : ''}${def.top ? ' slide--top' : ''}`;
+    // come in once the previous slide is mostly gone, so the two don't overlap
+    if (current) el.classList.add('slide--after');
     stage.appendChild(el);
     const scope = makeScope();
     def.render(el, scope);
