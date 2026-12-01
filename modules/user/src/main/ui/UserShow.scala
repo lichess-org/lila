@@ -14,13 +14,12 @@ final class UserShow(helpers: Helpers, bits: UserBits):
       playing: Option[Frag],
       blocked: Boolean,
       ping: Option[Int],
-      relation: Frag,
+      relation: Option[Frag],
       crosstable: Option[Frag],
       realName: Option[Frag],
       best8Perfs: List[PerfKey],
       userMarks: => Frag
   )(using ctx: Context) =
-    val noFollow = !blocked && relation == emptyFrag
     frag(
       div(cls := "upt__info")(
         div(cls := "upt__info__top")(
@@ -51,7 +50,7 @@ final class UserShow(helpers: Helpers, bits: UserBits):
             div(
               cls := List(
                 "upt__actions btn-rack" -> true,
-                "upt__actions--no-follow" -> noFollow
+                "upt__actions--no-follow" -> (!blocked && relation.isEmpty)
               )
             )(
               a(
