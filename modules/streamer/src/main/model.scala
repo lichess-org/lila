@@ -40,7 +40,7 @@ object Stream:
     def toLowerCase = value.toLowerCase
 
   case class Urls(embed: NetDomain => String, redirect: String):
-    def toPair(domain: NetDomain) = (embed(domain), redirect)
+    def toPair(using domain: NetDomain) = (embed(domain), redirect)
 
   def toLichessJson(picfit: lila.memo.PicfitUrl, stream: Stream) = Json.obj(
     "stream" -> Json.obj(
@@ -55,7 +55,7 @@ object Stream:
       .add("twitch" -> stream.streamer.twitch.map(_.fullUrl))
       .add("youtube" -> stream.streamer.youtube.map(_.fullUrl))
       .add("image" -> stream.streamer.picture.map: pic =>
-        picfit.thumbnail(pic)(Streamer.imageDimensions))
+        picfit.thumbnail(pic)(Streamer.imageDimensions.pfp))
   )
 
 case class Streamer(
@@ -100,7 +100,10 @@ object Streamer:
   given UserIdOf[Streamer] = _.id.userId
 
   val maxNameLength = 30
-  val imageDimensions = lila.memo.Dimensions.square(350)
+
+  object imageDimensions:
+    val thumbnail = lila.memo.Dimensions.square(150)
+    val pfp = lila.memo.Dimensions.square(350)
 
   def make(user: User) =
     Streamer(

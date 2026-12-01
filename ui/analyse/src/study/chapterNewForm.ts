@@ -12,6 +12,7 @@ import { storedProp } from 'lib/storage';
 import {
   snabDialog,
   alert,
+  confirm,
   bind,
   bindSubmit,
   onInsert,
@@ -72,7 +73,7 @@ export class StudyChapterNewForm {
   editor: LichessEditor | null = null;
   editorFen: Prop<FEN | null> = prop(null);
   isDefaultName = toggle(true);
-  orientation: Color | 'automatic';
+  orientation: Color | 'automatic' = 'automatic';
   chess960Position: Prop<number> = prop(518); // 518 = standard chess starting position
   selectedVariant: Prop<VariantKey> = prop('standard');
 
@@ -85,7 +86,6 @@ export class StudyChapterNewForm {
     private readonly currentChapter: () => StudyChapter,
   ) {
     pubsub.on('analysis.closeAll', () => this.dialog?.close());
-    this.orientation = root.bottomColor();
   }
 
   isOpen = () => {
@@ -124,19 +124,32 @@ export class StudyChapterNewForm {
       });
   };
 
-  submit = (d: Omit<ChapterData, 'initial'>) => {
+  submit = async (d: Omit<ChapterData, 'initial'>): Promise<boolean> => {
     const study = this.root.study!;
     const showRatings = study.data.showRatings ? undefined : false; // define only if false
     const dd = { ...d, sticky: study.vm.mode.sticky, showRatings, initial: this.initial() };
     if (!dd.pgn) this.send('addChapter', dd);
-    else
+    else {
+      const count = this.chapters.size();
+      const available = this.multiPgnMax - count + (this.initial() ? 1 : 0);
+      const pgns = splitMultiPgnText(dd.pgn, this.chapters.maxChapters);
+      if (pgns.length > available) {
+        const dialog = this.dialog;
+        if (!(await confirm(i18n.study.onlyFirstNbGamesCanBeImported(available))) || dialog !== this.dialog)
+          return false;
+        dd.pgn = pgns.slice(0, available).join('\n\n');
+      }
       importPgn(study.data.id, dd).catch(e => {
         if (e.message === 'Too many requests') alert('Limit of 1000 pgn imports every 24 hours');
         if (e.message === 'Too many chapters')
-          alert('You have reached the maximum number of chapters (64). Some of the games were not imported.');
+          alert(
+            `You have reached the maximum number of chapters (${this.chapters.maxChapters}). Some of the games were not imported.`,
+          );
         throw e;
       });
+    }
     this.setChaptersTab();
+    return true;
   };
   startTour = async () => {
     const [tour] = await Promise.all([
@@ -157,7 +170,6 @@ export class StudyChapterNewForm {
 
   open = async (initial = false) => {
     pubsub.emit('analysis.closeAll');
-    this.orientation = this.root.bottomColor();
     this.loadVariants();
     this.initial(initial);
     this.isDefaultName(true);
@@ -209,9 +221,9 @@ export class StudyChapterNewForm {
         hl(
           'form.form3',
           {
-            hook: bindSubmit(e => {
+            hook: bindSubmit(async e => {
               const tab = this.tab();
-              this.submit({
+              const submitted = await this.submit({
                 name: fieldValue(e, 'name'),
                 game: fieldValue(e, 'game'),
                 variant: fieldValue(e, 'variant') as VariantKey,
@@ -224,7 +236,7 @@ export class StudyChapterNewForm {
                     : fieldValue(e, 'fen') || (tab === 'edit' ? this.editorFen() : null),
                 isDefaultName: this.isDefaultName(),
               });
-              dlg.close();
+              if (submitted) dlg.close();
             }, this.redraw),
           },
           [
@@ -268,7 +280,7 @@ export class StudyChapterNewForm {
                         data.embed = true;
                         data.options = {
                           inlineCastling: true,
-                          orientation: dlg.ctx.orientation,
+                          orientation: dlg.ctx.orientation === 'black' ? 'black' : 'white',
                           onChange: dlg.ctx.editorFen,
                           coordinates: true,
                           bindHotkeys: false,
@@ -463,3 +475,10 @@ export class StudyChapterNewForm {
     });
   };
 }
+
+const splitMultiPgnText = (text: string, max: number): string[] =>
+  text
+    .replaceAll('\r', '')
+    .trimStart()
+    .split(/\n\n(?=\[)/, max)
+    .filter(Boolean);

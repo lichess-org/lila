@@ -60,7 +60,6 @@
   <string name="falsePositives">Falsjákvæðar niðurstöður kunna að gerast, og þykir það okkur leitt.</string>
   <string name="ifLegit">Verði áfrýjun þín réttmæt munum við tafarlaust aflétta banninu.</string>
   <string name="accountLost">Komi í ljós að þú hafir notast við aðstoð tölvuforrits, þótt ekki væri nema einu sinni, þá er aðgangur þinn því miður frátekinn.</string>
-  <string name="doNotDeny">Ekki neita því að hafa svindlað. Ef þú vilt fá að búa til nýjan aðgang skaltu bara viðurkenna hvað þú gerðir og sýna að þú skildir að þetta voru mistök.</string>
   <string name="otherRestriction">Aðrar hömlur</string>
   <string name="collaboration">Samstarf, lagastoð, viðskipti</string>
   <string name="monetizing">Að afla tekna af Lichess</string>

@@ -85,6 +85,7 @@ final class JsonView(
         "name" -> s.study.name,
         "liked" -> s.liked,
         "likes" -> s.study.likes,
+        "createdAt" -> s.study.createdAt,
         "updatedAt" -> s.study.updatedAt,
         "owner" -> lightUserApi.sync(s.study.ownerId),
         "chapters" -> s.chapters.take(Study.previewNbChapters),
@@ -93,6 +94,8 @@ final class JsonView(
         "visibility" -> s.study.visibility
       )
       .add("flair", s.study.flair)
+
+  given Writes[Study.WithChaptersAndLiked] = Writes(pagerData)
 
   private def addChapterMode(c: Chapter)(js: JsObject): JsObject =
     js.add("practice", c.isPractice)
@@ -131,12 +134,14 @@ object JsonView:
 
   given OWrites[lila.core.study.IdName] = Json.writes
 
-  def metadata(study: Study) = Json.obj(
-    "id" -> study.id,
-    "name" -> study.name,
-    "createdAt" -> study.createdAt,
-    "updatedAt" -> study.updatedAt
-  )
+  def metadata(study: Study)(using req: Req) = Json
+    .obj(
+      "id" -> study.id,
+      "name" -> study.name,
+      "createdAt" -> study.createdAt,
+      "updatedAt" -> study.updatedAt
+    )
+    .add("topics" -> lila.common.HTTPRequest.queryStringBool("topics").option(study.topicsOrEmpty))
 
   def glyphs(using Translate): JsObject =
     import lila.core.i18n.I18nKey.{ study, site }

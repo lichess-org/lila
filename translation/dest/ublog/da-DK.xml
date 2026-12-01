@@ -34,6 +34,7 @@
   <string name="publishHelp">Hvis markeret, vil indlægget blive vist på din blog. Hvis ikke, vil det være privat i dine udkast</string>
   <string name="includesPromotedContent">Indeholder promoveret/sponsoreret indhold eller henvisningslinks</string>
   <string name="mandatoryForSponsoredContent">Obligatorisk for sponsoreret indhold, affiliate-links eller kommerciel reklame</string>
+  <string name="containsSponsoredContent">Indeholder sponsoreret indhold, affiliate-links eller kommerciel reklame</string>
   <string name="stickyPost" comment="Label for the toggle that can make this blog post sticky.">Fastgjort indlæg</string>
   <string name="stickyPostHelp">Hvis markeret, vil dette indlæg blive vist først i din profils seneste indlæg.</string>
   <plurals name="publishedNbBlogPosts">
@@ -62,6 +63,7 @@
   <string name="freeImagesComplyWithLicensing" comment="safeToUseImages&#10;&#10;This is mentioned because the images there are royalty-free, so there is no risk of copyright infringement.">Følgende websteder tilbyder billeder gratis. Sørg for at overholde licensbetingelserne for det billede, du bruger.</string>
   <string name="selectPostTopics">Vælg de emner dit indlæg handler om</string>
   <string name="topicChess">Skak</string>
+  <string name="topicPuzzle">Opgave</string>
   <string name="topicTactics">Taktik</string>
   <string name="topicStrategy">Strategi</string>
   <string name="topicChessEngine">Skakmotor</string>

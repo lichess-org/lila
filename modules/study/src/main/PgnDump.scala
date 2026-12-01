@@ -3,7 +3,6 @@ package lila.study
 import chess.format.pgn as chessPgn
 import chess.format.pgn.{ Comment, Glyphs, InitialComments, Pgn, PgnStr, PgnTree, Tag, Tags }
 import org.apache.pekko.stream.scaladsl.*
-import play.api.mvc.RequestHeader
 import scalalib.StringOps.slug
 
 import lila.tree.Node.{ Shape, Shapes }
@@ -37,7 +36,7 @@ final class PgnDump(
       .so(eval => analyser.byId(eval.fromGameId.fold(Analysis.Id(study.id, chapter.id))(Analysis.Id(_))))
       .map(ofChapter(study, flags)(chapter, _))
 
-  def requestPgnFlags(default: WithFlags = defaultFlags)(using RequestHeader): WithFlags =
+  def requestPgnFlags(default: WithFlags = defaultFlags)(using Req): WithFlags =
     import lila.common.HTTPRequest.{ queryStringBool, queryStringBoolOpt }
     WithFlags(
       comments = queryStringBoolOpt("comments") | default.comments,
@@ -50,7 +49,7 @@ final class PgnDump(
     comments = true,
     variations = true,
     clocks = true,
-    orientation = false
+    orientation = true
   )
 
   private val fileR = """[\s,]""".r
@@ -182,18 +181,22 @@ object PgnDump:
 
   private def branchToVariation(branch: Branch)(using WithFlags, Exporter) =
     chess.Variation(
-      value = branchToMove(branch),
+      value = branchToMove(branch, asVariation = true),
       child = branch.children.first.map(branchToTree(_, branch.children.variationsOnly))
     )
 
-  private def branchToMove(node: Branch)(using flags: WithFlags)(using Exporter) =
+  private def branchToMove(node: Branch, asVariation: Boolean = false)(using
+      flags: WithFlags
+  )(using Exporter) =
     chessPgn.Move(
       san = node.move.san,
       glyphs = flags.comments.so(node.glyphs.toBase),
       comments = flags.comments.so(commentsWithShapes(node)),
       opening = none,
       result = none,
-      timeLeft = flags.clocks.so(node.clock.map(_.centis.roundSeconds))
+      timeLeft = flags.clocks.so(node.clock.map(_.centis.roundSeconds)),
+      variationComments = asVariation.so:
+        flags.comments.so(node.startingComments.value.map(authoredComment))
     )
 
   private def commentsWithShapes(node: Node)(using Exporter): List[Comment] =

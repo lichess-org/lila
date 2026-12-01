@@ -345,7 +345,11 @@ export default class StudyCtrl {
 
   configurePractice = () => {
     if (!this.data.chapter.practice && this.ctrl.practice) this.ctrl.togglePractice();
-    if (this.data.chapter.practice) this.ctrl.togglePractice(true);
+    if (this.data.chapter.practice) {
+      // rebuild it, as the player color it captured may not match the new chapter
+      this.ctrl.practice = undefined;
+      this.ctrl.togglePractice(true);
+    }
     this.practice?.onLoad();
   };
 
@@ -489,7 +493,11 @@ export default class StudyCtrl {
 
   likeToggler = debounce(() => this.send('like', { liked: this.data.liked }), 1000);
 
-  setChapter = async (idOrNumber: ChapterId | number, force?: boolean): Promise<boolean> => {
+  setChapter = async (
+    idOrNumber: ChapterId | number,
+    force?: boolean,
+    callback?: () => void,
+  ): Promise<boolean> => {
     const id = this.chapters.list.get(idOrNumber)?.id;
     if (!id) {
       console.warn(`Chapter ${idOrNumber} not found`);
@@ -497,6 +505,7 @@ export default class StudyCtrl {
     }
     const componentCallbacks = (id: ChapterId) => {
       this.relay?.onChapterChange(id);
+      callback?.();
     };
     const alreadySet = id === this.vm.chapterId && !force;
     if (alreadySet) {
@@ -796,11 +805,8 @@ export default class StudyCtrl {
       if (d.s) this.data.position = d.p;
       if (d.w?.s === site.sri) {
         this.vm.mode.write = this.relay ? this.relayRecProp() : this.nonRelayRecMapProp(this.data.id);
-        this.vm.chapterId = d.p.chapterId;
-        this.vm.nextChapterId = d.p.chapterId;
-        this.chapters.scroller.request('instant');
-      } else this.chapters.scroller.request('smooth');
-      this.xhrReload(true);
+      }
+      this.xhrReload(true, () => this.chapters.scroller.request('smooth'));
     },
     members: d => {
       this.members.update(d);

@@ -88,7 +88,7 @@ final class Appeal(env: Env, reportC: => report.Report, userC: => User) extends 
   }
 
   def modHandle(username: UserStr, topic: AppealTopic) = Secure(_.Appeals) { ctx ?=> me ?=>
-    Found(env.user.repo.byId(username)): user =>
+    username.load: user =>
       Found(env.appeal.api.find(user, topic)): appeal =>
         env.report.api.inquiries
           .ongoingAppealOf(user.id)

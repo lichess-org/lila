@@ -471,6 +471,13 @@ final class UserRepo(c: Coll)(using Executor) extends lila.core.user.UserRepo(c)
         yield id -> email
       .dmap(_.toMap)
 
+  def recentByEmail(email: NormalizedEmailAddress, notId: UserId, max: Int): Fu[List[User]] =
+    coll
+      .find("_id".neq(notId) ++ or(bdoc(F.email -> email), bdoc(F.prevEmail -> email)))
+      .sort(sort.desc(F.createdAt))
+      .cursor[User](ReadPref.sec)
+      .list(max)
+
   def isManaged(id: UserId): Fu[Boolean] = email(id).dmap(_.exists(_.isNoReply))
 
   def botSelect(v: Boolean) =

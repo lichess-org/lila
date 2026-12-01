@@ -23,7 +23,6 @@
   <string name="searchByUsername">Sairch by uisername</string>
   <string name="spectator">Oanleuker</string>
   <string name="contributor">Inpiter</string>
-  <string name="kick">Fleme</string>
   <string name="leaveTheStudy">Leave the muise</string>
   <string name="youAreNowAContributor">Ye are noo an inpiter</string>
   <string name="youAreNowASpectator">Ye are noo an oanleuker</string>
@@ -35,6 +34,4 @@
   <string name="annotateWithGlyphs">Shaw wae glyphs</string>
   <string name="theChapterIsTooShortToBeAnalysed">The chaipter is ower short tae be scance\'t.</string>
   <string name="onlyContributorsCanRequestAnalysis">Onny thae muise inpiters can requeest a computer scance.</string>
-  <string name="mistake">Mistak</string>
-  <string name="blunder">Blunner</string>
 </resources>

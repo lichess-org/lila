@@ -438,6 +438,7 @@ Para incrementar a súa estabilidade tes que xogar máis partidas puntuadas.</st
   <string name="pasteTheFenStringHere">Pega o texto FEN aquí</string>
   <string name="pasteThePgnStringHere">Pega o texto PGN aquí</string>
   <string name="orUploadPgnFile">Ou sube un ficheiro PGN</string>
+  <string name="selectImage">Selecciona unha imaxe</string>
   <string name="continueFromHere">Continuar dende aquí</string>
   <string name="toStudy">Estudar</string>
   <string name="importGame">Importar partida</string>
@@ -702,7 +703,7 @@ Amizades xogando: %2$s</string>
   <string name="aboutX">Acerca de %s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s é un servidor de xadrez de código aberto, gratuíto (%2$s), libre, e sen publicidade.</string>
   <string name="really">de verdade</string>
-  <string name="lichessUpdates">Actualizacións de Lichess</string>
+  <string name="lichessUpdates">Canle de Lichess</string>
   <string name="contribute">Contribuír</string>
   <string name="changelog">Rexistro de cambios</string>
   <string name="termsOfService">Termos do Servizo</string>
@@ -851,6 +852,8 @@ Amizades xogando: %2$s</string>
   <string name="hue">Matiz</string>
   <string name="boardReset">Restaurar ás cores por defecto</string>
   <string name="pieceSet">Estilo das pezas</string>
+  <string name="showLess">Amosar menos</string>
+  <string name="showMore">Amosar máis</string>
   <string name="embedInYourWebsite">Incrustar na túa páxina web</string>
   <string name="usernameAlreadyUsed">Este nome de usuario xa está en uso. Proba outro, por favor.</string>
   <string name="usernamePrefixInvalid">O nome de usuario debe comezar cunha letra.</string>
@@ -986,7 +989,7 @@ Amizades xogando: %2$s</string>
   <string name="refundXpointsTimeControlY">Recuperaches %1$s puntos en %2$s.</string>
   <string name="timeAlmostUp">Quédache pouco tempo!</string>
   <string name="clickToRevealEmailAddress">[Pincha para ver o correo electrónico]</string>
-  <string name="download">Descarga</string>
+  <string name="download">Descargar</string>
   <string name="coachManager">Adestrador</string>
   <string name="streamerManager">Administrador de presentadores</string>
   <string name="cancelTournament">Cancelar o torneo</string>

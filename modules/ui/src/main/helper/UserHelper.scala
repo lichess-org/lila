@@ -225,7 +225,7 @@ trait UserHelper:
     span(
       title := trans.site.ratingXOverYGames.pluralTxt(nb, name, nb.localize),
       dataIcon := icon,
-      cls := "text"
+      cls := List("text" -> true, "unknown" -> clueless)
     )(
       if clueless then frag(nbsp, nbsp, nbsp, if nb < 1 then "-" else "?")
       else frag(rating, provisional.yes.option("?"))

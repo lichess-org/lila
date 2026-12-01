@@ -46,4 +46,6 @@ final class RelayHomeApi(listing: RelayListing, pager: RelayPager, jsonView: Rel
           cache = cards
             .filter(_.tour.spotlight.exists(_.enabled))
             .filter: tr =>
-              tr.display.hasStarted || tr.display.startsAtTime.exists(_.isBefore(nowInstant.plusMinutes(30)))
+              val minutesBefore = if tr.tour.tierIs(_.best) then 60 else 30
+              tr.display.hasStarted ||
+              tr.display.startsAtTime.exists(_.isBefore(nowInstant.plusMinutes(minutesBefore)))

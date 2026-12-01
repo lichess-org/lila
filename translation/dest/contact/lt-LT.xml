@@ -60,7 +60,6 @@
   <string name="falsePositives">Kartais atvejus užfiksuojame neteisingai, labai dėl to atsiprašome.</string>
   <string name="ifLegit">Jeigu jūsų apeliacija tikra blokavimą pašalinsime kaip įmanoma greičiau.</string>
   <string name="accountLost">Jeigu iš tikrųjų naudojote variklio pagalbą, net jei tik kartą, jūsų paskyra - prarasta.</string>
-  <string name="doNotDeny">Neneikite, kad sukčiavote. Jei norite susikurti naują paskyrą, pripažinkite, kad žinote, ką darėte, ir parodykite, kad supratote, jog tai buvo klaida.</string>
   <string name="otherRestriction">Kiti apribojimai</string>
   <string name="collaboration">Bendradarbiavimas, teisinė pagalba, komerciniai ryšiai</string>
   <string name="monetizing">Lichess apmokestinimas</string>

@@ -1,8 +1,56 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="learnChess">Учіт шахматы</string>
+  <string name="byPlaying">бавлячи ся!</string>
   <string name="menu">Меню</string>
+  <string name="progressX">Проґрес: %s</string>
+  <string name="resetMyProgress">Зверечи проґрес</string>
+  <string name="youWillLoseAllYourProgress">Стратите вшиткый проґрес!</string>
   <string name="play">бавити!</string>
+  <string name="chessPieces">Шахматні фіґуры</string>
+  <string name="theRook">Тура</string>
+  <string name="itMovesInStraightLines">Ходит по прямых лініях</string>
+  <string name="rookIntro">Тура то битярська фіґура. Побируєте командовати нив?</string>
+  <string name="rookGoal">Клопкніт по турі и посуньте єї д звізді!</string>
+  <string name="grabAllTheStars">Вузьміт вшиткі звізды!</string>
+  <string name="theFewerMoves">Кам май мало походите, тым булше дустанете очку!</string>
+  <string name="useTwoRooks">Убы май скоро, орудуйте двома турами!</string>
+  <string name="rookComplete">Ґратулації! Вы майстерно овладіли туров.</string>
+  <string name="theBishop">Слон</string>
+  <string name="itMovesDiagonally">Ходит по діаґоналных лініях</string>
+  <string name="bishopIntro">Дораз ся дузнаєме, як ходит слон!</string>
+  <string name="youNeedBothBishops">Кліткы білого цвіта контролує єден слон,
+кліткы чорного цвіта — другый.
+Вам треба обыдва слона!</string>
+  <string name="bishopComplete">Ґратулації! Вы знаєте командовати слоном.</string>
+  <string name="theQueen">Королева</string>
+  <string name="queenCombinesRookAndBishop">Королева = тура + слон</string>
+  <string name="queenIntro">Маймоцна фіґура. Єї світлость королева!</string>
+  <string name="queenComplete">Ґратулації! Знаєте за королеву вшитко.</string>
+  <string name="theKing">Король</string>
+  <string name="theMostImportantPiece">Майважна фіґура</string>
+  <string name="kingIntro">Король єсьте. Кідь вас забют в бойови — бавка пруграна.</string>
+  <string name="theKingIsSlow">Король неспішный.</string>
+  <string name="lastOne">И напослід!</string>
+  <string name="kingComplete">Типирь годні сьте командовати командиром!</string>
+  <string name="theKnight">Кунь</string>
+  <string name="itMovesInAnLShape">Ходит буквов „Г“</string>
+  <string name="knightIntro">Маєте выклик. Кунь то... хытра фіґура.</string>
+  <string name="thePawn">Пішак</string>
+  <string name="itMovesForwardOnly">Ходит лем уперед</string>
+  <string name="pawnIntro">Пішакы слабі, айбо уни мавут читавый потенціал.</string>
   <string name="pawnsMoveOneSquareOnly">Пішакы ходят лем на єдну клітку уперед. 
-Айбо лем они здобывавут другу частина дощкы, ставут майважнов фіґуров!</string>
+Айбо лем уни здобывавут другу частину дощкы, ставут майважнов фіґуров!</string>
+  <string name="aPawnOnTheSecondRank">Пішак на другуй лінії годен посунути ся на дві кліткы за раз!</string>
+  <string name="pawnComplete">Ґратулації! Знаєте за пішаку вшитко.</string>
+  <string name="yourPawnReachedTheEndOfTheBoard">Ваш пішак дуйшов д крайови дощкы!</string>
+  <string name="selectThePieceYouWant">Вуберайте фіґуру, котру хочете!</string>
+  <string name="fundamentals">Основы</string>
+  <string name="capture">Битя</string>
+  <string name="takeTheEnemyPieces">Побийте фіґуры противника</string>
+  <string name="takeTheBlackPieces">Побийте чорні фіґуры!</string>
+  <string name="takeTheBlackPiecesAndDontLoseYours">Побийте всі чорні фіґуры! И не стратьте свої.</string>
+  <string name="captureComplete">Ґратулації! Типирь вы знаєте, як бити шахматні фіґуры!</string>
+  <string name="mateInOne">Мат в єден ход</string>
   <string name="next">Дале</string>
 </resources>

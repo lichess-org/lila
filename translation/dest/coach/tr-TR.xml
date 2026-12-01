@@ -24,7 +24,7 @@
   <string name="teachingMethod">Eğitim yöntemi</string>
   <string name="publicStudies">Herkese açık çalışmalar</string>
   <string name="youtubeVideos">YouTube videoları</string>
-  <string name="allCountries">Tüm ülkeler</string>
+  <string name="allRegions">Tüm bölgeler</string>
   <string name="lastLogin">Son giriş</string>
   <string name="lichessRating">Lichess puanı</string>
 </resources>

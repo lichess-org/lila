@@ -1,8 +1,8 @@
 package controllers
 
 import chess.format.pgn.{ PgnStr, Tag }
-import play.api.mvc.*
 import org.apache.pekko.stream.scaladsl.Source
+import play.api.mvc.*
 
 import scala.annotation.nowarn
 
@@ -144,7 +144,7 @@ final class RelayRound(env: Env, studyC: => Study) extends LilaController(env):
           .firstId(rt.round.studyId)
           .flatMapz(env.study.api.byIdWithChapterOrFallback(rt.round.studyId, _))
     FoundEmbed(studyAndChapter): sc =>
-      studyC.CanView(sc.study)(
+      studyC.CanView(sc.study):
         for
           (sc, studyData) <- studyC.getJsonData(sc, withChapters = true)
           rounds <- api.byTourOrdered(rt.tour)
@@ -159,6 +159,7 @@ final class RelayRound(env: Env, studyC: => Study) extends LilaController(env):
             isSubscribed = none,
             videoUrls = none,
             pinned = none,
+            extraStreams = Nil,
             delayedUntil = none,
             photos = photos
           )
@@ -166,15 +167,11 @@ final class RelayRound(env: Env, studyC: => Study) extends LilaController(env):
           embed <- views.relay.embed(rt.withStudy(sc.study), data, sVersion)
           _ = env.relay.stats.viewers.hit(rt)
         yield Ok(embed).enforceCrossSiteIsolation
-      )(
-        studyC.privateUnauthorizedFu(sc.study),
-        studyC.privateForbiddenFu(sc.study)
-      )
 
   private def doApiShow(id: RelayRoundId)(using Context): Fu[Result] =
     Found(api.byIdWithTour(id)): rt =>
       Found(env.study.studyRepo.byId(rt.round.studyId)): study =>
-        studyC.CanView(study)(
+        studyC.CanViewOr(study)(
           for
             group <- api.withTours.get(rt.tour.id)
             previews <- env.study.preview.jsonList.withoutInitialEmpty(study.id)
@@ -216,19 +213,19 @@ final class RelayRound(env: Env, studyC: => Study) extends LilaController(env):
 
   def apiMyRounds = Scoped(_.Study.Read) { ctx ?=> _ ?=>
     val source = api.myRounds(MaxPerSecond(20), getIntAs[Max]("nb")).map(jsonView.myRound)
-    limit.GlobalConcurrencyLimitPerIP.download(ctx.ip)(source)(jsToNdJson)
+    limit.GlobalConcurrencyLimitPerIP.download.use(source)(jsToNdJson)
   }
 
   def apiSpotlightRounds = SecuredScoped(_.StudyAdmin) { ctx ?=> _ ?=>
     val source = api
       .spotlightRounds(MaxPerSecond(120), getIntAs[Max]("nb"), getTimestamp("since"), getTimestamp("until"))
       .map(jsonView.withSpotlight)
-    limit.GlobalConcurrencyLimitPerIP.download(ctx.ip)(source)(jsToNdJson)
+    limit.GlobalConcurrencyLimitPerIP.download.use(source)(jsToNdJson)
   }
 
   def streamRound(id: RelayRoundId) = AnonOrScoped(): ctx ?=>
     Found(api.byIdWithStudy(id)): rs =>
-      studyC.CanView(rs.study) {
+      studyC.CanViewOr(rs.study) {
         pgnStreamResponse(pgnStream.streamRoundGames(rs))
       }(Unauthorized, Forbidden)
 
@@ -264,7 +261,7 @@ final class RelayRound(env: Env, studyC: => Study) extends LilaController(env):
 
   def teamsView(id: RelayRoundId) = Open:
     Found(api.byIdWithTourAndStudy(id)): rt =>
-      studyC.CanView(rt.study) {
+      studyC.CanViewOr(rt.study) {
         rt.tour.teamTable.so:
           env.relay.teamTable.tableJson(rt.relay.id).map(JsonOk)
       }(Unauthorized, Forbidden)
@@ -303,7 +300,7 @@ final class RelayRound(env: Env, studyC: => Study) extends LilaController(env):
   private def doShow(rt: RoundModel.WithTour, oldSc: StudyModel.WithChapter, embed: VideoEmbed)(using
       ctx: Context
   ): Fu[Result] =
-    studyC.CanView(oldSc.study)(
+    studyC.CanView(oldSc.study):
       for
         (sc, studyData) <- studyC.getJsonData(oldSc, withChapters = true)
         rounds <- api.byTourOrdered(rt.tour)
@@ -316,16 +313,14 @@ final class RelayRound(env: Env, studyC: => Study) extends LilaController(env):
               .find(userId)
               .flatMapz(s => env.streamer.liveApi.of(s).dmap(some))
               .map:
-                _.flatMap(_.stream).map(_.urls.toPair(netDomain))
+                _.flatMap(_.stream).map(_.urls.toPair)
           case VideoEmbed.PinnedStream =>
-            fuccess:
-              rt.tour.pinnedStream
-                .ifFalse(rt.round.isFinished)
-                .flatMap(_.upstream)
-                .map(_.urls.toPair(netDomain))
+            fuccess(rt.tour.pinnedStream.flatMap(_.urlPairs(rt.round)))
+          case VideoEmbed.ExtraStream(index) =>
+            fuccess(rt.tour.extraStreams.lift(index).flatMap(_.urlPairs(rt.round)))
           case _ => fuccess(none)
         crossSiteIsolation = videoUrls.isEmpty || (
-          rt.tour.pinnedStream.isDefined && crossOriginPolicy.supportsCredentiallessIFrames(ctx.req)
+          rt.tour.hasCuratedStreams && crossOriginPolicy.supportsCredentiallessIFrames(ctx.req)
         )
         photos <- playerApi.photosJson(rt.tour.id)
         data = jsonView.makeData(
@@ -337,6 +332,7 @@ final class RelayRound(env: Env, studyC: => Study) extends LilaController(env):
           isSubscribed,
           videoUrls,
           rt.tour.pinnedStream,
+          rt.tour.extraStreams,
           delayedUntil,
           photos
         )
@@ -348,7 +344,3 @@ final class RelayRound(env: Env, studyC: => Study) extends LilaController(env):
         env.relay.stats.viewers.hit(rt)
         if crossSiteIsolation then Ok(page).enforceCrossSiteIsolation
         else Ok(page).withHeaders(crossOriginPolicy.unsafe*)
-    )(
-      studyC.privateUnauthorizedFu(oldSc.study),
-      studyC.privateForbiddenFu(oldSc.study)
-    )

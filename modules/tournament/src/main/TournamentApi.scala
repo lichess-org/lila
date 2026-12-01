@@ -288,8 +288,10 @@ final class TournamentApi(
           if tour.isTeamBattle then
             for
               rankedTeams <- cached.battle.teamStanding.get(tour.id)
-              owners <- rankedTeams.take(payouts.nbWinners).traverse(rt => teamApi.creatorOf(rt.teamId))
-            yield owners.flatten
+              recipients <- rankedTeams
+                .take(payouts.nbWinners)
+                .traverse(rt => teamApi.prizeRecipient(rt.teamId))
+            yield recipients.flatten.distinct
           else
             for players <- playerRepo.bestByTour(tour.id, payouts.nbWinners)
             yield players.map(_.userId)
@@ -322,7 +324,7 @@ final class TournamentApi(
         .find(tour.id, me)
         .flatMap: prevPlayer =>
           if me.marks.arenaBan then fuccess(JoinResult.ArenaBanned)
-          else if me.marks.prizeban && tour.prizeInDescription then fuccess(JoinResult.PrizeBanned)
+          else if me.marks.prizeban && tour.hasPrize then fuccess(JoinResult.PrizeBanned)
           else if prevPlayer.isEmpty && !initialJoin.hit(
               me.userId,
               cost = if asLeader || tour.createdBy.is(me) then 0 else if tour.byLichess then 1 else 2

@@ -267,13 +267,15 @@ export class CevalCtrl {
   }
 
   isFinished(search: Search, step: Step, isThreat: boolean): boolean {
+    const ev = isThreat ? step.threat : step.ceval;
     return (
       !this.isDeeper() &&
       'movetime' in search.by &&
-      !step.ceval?.cloud &&
-      (isThreat ? (step.threat?.millis ?? 0) : (step.ceval?.millis ?? 0)) >= search.by.movetime &&
-      step.ceval?.pvs.length === search.multiPv &&
-      step.ceval?.engineId === this.engines.active()?.id
+      !!ev &&
+      !ev.cloud &&
+      (ev.millis ?? 0) >= search.by.movetime &&
+      ev.pvs.length === Math.max(1, search.multiPv) &&
+      ev.engineId === this.engines.active()?.id
     );
   }
 
@@ -282,7 +284,7 @@ export class CevalCtrl {
     if (!stored || Boolean(this.opts.custom?.search)) return true;
 
     // If one has the correct multipv and the other doesn't, prefer the right multipv regardless of strength
-    const multipv = this.search.multiPv;
+    const multipv = Math.max(1, this.search.multiPv);
     if (stored.pvs.length === multipv && latest.pvs.length !== multipv) return false;
     if (latest.pvs.length === multipv && stored.pvs.length !== multipv) return true;
 
@@ -320,6 +322,7 @@ export class CevalCtrl {
   }
 
   private letCloudWin(ev: LocalEval, movetime: number | false, started: StartedState) {
+    if (started.threatMode) return false;
     const evNode = started.steps[started.steps.length - 1];
     const { engine, threads } = started.info;
     if (movetime && evNode.ceval?.cloud) {

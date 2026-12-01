@@ -64,7 +64,7 @@
   <string name="falsePositives">Onterechte markeringen komen een enkele keer voor, en dat spijt ons.</string>
   <string name="ifLegit">Als uw verzoek gegrond is, zullen we het toegangsverbod zo snel mogelijk opheffen.</string>
   <string name="accountLost">Maar als u inderdaad, ook was het maar voor één keer, gebruik hebt gemaakt van een schaakcomputer, gaat uw account helaas verloren.</string>
-  <string name="doNotDeny">Ontken niet als er is vals gespeeld. Als u toestemming wilt hebben om een nieuw account aan te maken, geef dan eerlijk toe wat u hebt gedaan en laat merken dat u begrijpt dat het een vergissing was.</string>
+  <string name="admitMistakeForNewAccount">Als u toestemming wilt hebben om een nieuwe account aan te maken, ontken dan niet dat u vals hebt gespeeld. Geef in plaats daarvan toe wat u hebt gedaan en laat zien dat u begrijpt dat het een vergissing was.</string>
   <string name="otherRestriction">Andere restricties</string>
   <string name="collaboration">Samenwerking, juridisch, commercieel</string>
   <string name="monetizing">Geld verdienen aan Lichess</string>

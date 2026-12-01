@@ -2,14 +2,13 @@ import * as co from 'chessops';
 import { lichessRules } from 'chessops/compat';
 import { setupPosition } from 'chessops/variant';
 
-import { myUserId } from 'lib';
 import { randomId } from 'lib/algo';
 import type { CustomCeval } from 'lib/ceval/types';
 import { mainlineNodeList, structuredCloneLite } from 'lib/tree/ops';
 import type { ClientEval, Glyph, TreeNodeLite, TreePath } from 'lib/tree/types';
 
 import AnalyseCtrl from '../ctrl';
-import type { AnalysisUpdate, AnalysisEngineInfo, AnalysisMeta, Division } from '../interfaces';
+import type { AnalysisUpdate, AnalysisMeta, Division } from '../interfaces';
 
 // modules/tree/.../Analysis.scala
 export interface ServerAnalysisDocument {
@@ -19,7 +18,6 @@ export interface ServerAnalysisDocument {
   infos: { ply: Ply; eval: ServerEvalScore & { best?: Uci }; variation: San[] }[];
   startPly: Ply;
   date: Date;
-  engine: AnalysisEngineInfo;
 }
 
 type ServerEvalScore = EvalScore & { mateGiven?: boolean };
@@ -60,7 +58,7 @@ export class LocalAnalysisEngine {
   async analyse(
     custom: CustomCeval,
     division: Division,
-    status: (moves: number, totalMoves: number, nodesPerMove: number) => void,
+    status: (nodeIndex: number, totalNodes: number, nodesPerMove: number) => void,
   ): Promise<LocalAnalysisResult> {
     try {
       this.busy = true;
@@ -68,11 +66,13 @@ export class LocalAnalysisEngine {
       this.ctrl.initCeval({ emit: this.onEval, custom });
       const update = () => {
         const done = this.nodes.length - this.nodeIndex - 1;
-        status(done, this.nodes.length, this.nodesSearched / done);
+        status(Math.max(0, this.nodeIndex), this.nodes.length, this.nodesSearched / done);
       };
-      for (update(); this.isRunning(); update()) {
+      while (this.isRunning()) {
+        update();
         await this.evaluateNode();
       }
+      update();
       return this.review(division);
     } finally {
       this.busy = false;
@@ -94,7 +94,6 @@ export class LocalAnalysisEngine {
       this.nodes[this.nodeIndex].eval = {
         cp: ev.cp,
         mate: ev.mate,
-        best: ev.bestmove,
         fen: ev.fen,
         knodes: Math.round(ev.nodes / 1000),
         depth: ev.depth,
@@ -144,10 +143,8 @@ export class LocalAnalysisEngine {
             this.nodes.reduce((sum, node) => sum + (node.eval?.knodes ?? 1000), 0) / this.nodes.length,
           ) * 1000;
     const engine = {
-      id: String(this.ctrl.ceval.engines.active()!.id),
       nodesPerMove,
-      userId: myUserId() ?? 'lichess',
-      engineVersion: this.ctrl.ceval.engineVersion!,
+      version: this.ctrl.ceval.engineVersion!,
     };
     const serverDocument: ServerAnalysisDocument = {
       id: this.ctrl.idbTree.id,
@@ -160,12 +157,19 @@ export class LocalAnalysisEngine {
       })),
       startPly: this.nodes[0].ply,
       date: new Date(),
-      engine,
+    };
+    const withServerEngine = {
+      ...serverDocument,
+      engine: {
+        ...engine,
+        engineVersion: engine.version,
+        id: String(this.ctrl.ceval.engines.active()!.id),
+      },
     };
     const rsp = await fetch('/analysis/review', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ analysis: serverDocument, division }),
+      body: JSON.stringify({ analysis: withServerEngine, division }),
     });
     if (!rsp.ok) throw new Error(`${rsp.status} ${rsp.statusText}`);
 
@@ -177,6 +181,7 @@ export class LocalAnalysisEngine {
         return;
       }
       const [parent, bad] = this.nodes.slice(i, i + 2);
+      if (bad.eval) bad.eval.best = lines[i].ucis[0];
       bad.comments = [{ id: randomId().slice(0, 4), by: 'lichess', comp: true, text: move.judgment.comment }];
       bad.glyphs = [{ ...move.judgment.glyph, comp: true }];
       parent.children.push(

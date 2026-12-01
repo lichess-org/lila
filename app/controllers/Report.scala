@@ -2,7 +2,7 @@ package controllers
 package report
 
 import play.api.data.*
-import play.api.mvc.{ AnyContentAsFormUrlEncoded, RequestHeader, Result }
+import play.api.mvc.{ AnyContentAsFormUrlEncoded, Result }
 
 import lila.app.{ *, given }
 import lila.common.HTTPRequest
@@ -54,7 +54,7 @@ final class Report(env: Env, userC: => User, modC: => Mod) extends LilaControlle
     )(onInquiryStart)
   }
 
-  private def onInquiryStart(inquiry: ReportModel)(using RequestHeader): Result =
+  private def onInquiryStart(inquiry: ReportModel)(using Req): Result =
     if inquiry.isRecentComm then Redirect(routes.Mod.communicationPrivate(inquiry.user))
     else if inquiry.is(_.Comm) then Redirect(routes.Mod.communicationPublic(inquiry.user))
     else modC.redirect(inquiry.user)
@@ -80,7 +80,7 @@ final class Report(env: Env, userC: => User, modC: => Mod) extends LilaControlle
         .flatMap:
           case "profile" => modC.userUrl(inquiry.user, mod = true).some
           case url => url.some
-        .orElse(env.web.referrerRedirect.fromReq.map(_.value))
+        .orElse(env.web.referrerRedirect.fromQueryParam.map(_.value))
     def process() = (!processed).so(api.process(inquiry))
     thenGoTo match
       case Some(url) => process().inject(Redirect(url))
@@ -128,7 +128,7 @@ final class Report(env: Env, userC: => User, modC: => Mod) extends LilaControlle
   }
 
   def currentCheatInquiry(username: UserStr) = Secure(_.CheatHunter) { _ ?=> me ?=>
-    Found(env.user.repo.byId(username)): user =>
+    username.load: user =>
       Found(api.currentCheatReport(lila.report.Suspect(user))): report =>
         api.inquiries.toggle(Left(report.id)).inject(NoContent)
   }
@@ -182,14 +182,14 @@ final class Report(env: Env, userC: => User, modC: => Mod) extends LilaControlle
   yield (msgs, page)
 
   def inboxForm(username: UserStr) = Auth { _ ?=> _ ?=>
-    Found(env.user.repo.byId(username)): user =>
+    username.load: user =>
       inboxFormPage(user, env.report.forms.create).map: (msgs, page) =>
         if msgs.nonEmpty then Ok(page)
         else Redirect(s"${routes.Report.form}?username=${user.username}")
   }
 
   def inboxCreate(username: UserStr) = AuthBody { _ ?=> me ?=>
-    Found(env.user.repo.byId(username)): user =>
+    username.load: user =>
       bindForm(env.report.forms.create)(
         err => inboxFormPage(user, err).map((_, page) => BadRequest(page)),
         data =>
@@ -205,8 +205,8 @@ final class Report(env: Env, userC: => User, modC: => Mod) extends LilaControlle
     bindForm(env.report.forms.flag)(
       _ => BadRequest,
       data =>
-        Found(env.user.repo.byId(data.username)): user =>
-          if user == me then BadRequest
+        data.username.load: user =>
+          if user.is(me) then BadRequest
           else api.commFlag(Reporter(me), Suspect(user), data.resource, data.text).inject(jsonOkResult)
     )
   }

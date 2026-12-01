@@ -1,11 +1,13 @@
 @use 'sass:map';
+@import '../../lib/css/form/radio';
 @import '../../lib/css/theme/board/boards';
 
 #dasher_app .board {
   .list {
     @extend %flex-wrap;
 
-    margin: 5px 0;
+    padding: 5px 0;
+    border-block: $border;
   }
 
   .list button {
@@ -54,9 +56,8 @@
     }
   }
 
-  .selector {
-    display: flex;
-    justify-content: stretch;
+  .radio {
+    margin: 6px 6px 4px;
   }
 
   .zoom,

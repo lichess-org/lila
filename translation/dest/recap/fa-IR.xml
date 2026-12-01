@@ -4,25 +4,41 @@
 	<string name="awaitQuestion" comment="Displayed while waiting for results">امسال چه کرده‌اید؟</string>
 	<string name="initTitle">چه سالِ شطرنج-ی داشته‌اید!</string>
 	<string name="noGamesText">امسال هیچ بازی‌ای نکردید.</string>
-	<string name="noGamesCta">می‌خواهید اکنون بازی کنید؟</string>
 	<string name="gamesYouWon" comment="%s is the number of games won">و %sتای‌شان را بردید!</string>
 	<string name="gamesNextQuestion">لازمهٔ رسیدن به این آمار چه بود؟</string>
-	<string name="timeSpentPlayingExclam" comment="%s is the time spent playing animated from 0 e.g. '1 day, 17 hours'. The time is also translated">صرفِ %s!</string>
-	<string name="timeTooMuch">این مقدار شطرنج، اِفراط است.</string>
-	<string name="timeALot">این مقدار شطرنج، خیلی است.</string>
-	<string name="timeReasonable">به نظر مقداری منطقی برای شطرنج است.</string>
+	<string name="timeSpentPlaying" comment="Title above a clock and the time the user spent playing chess this year">زمانِ صرفیده برای بازی</string>
+	<string name="timeDedication" comment="Shown to players who played more than 10 days of chess this year">این یعنی تعهد جدی!</string>
+	<string name="timeEveryMinuteCounted" comment="Shown to players who played between 5 and 10 days of chess this year">تک‌تکِ آن دقیقه‌ها شمرده شدند.</string>
+	<string name="timeWellSpent" comment="Shown to players who played less than 5 days of chess this year">خوش گذشت، هر بار، یک حرکت.</string>
+	<plurals name="timeLordOfTheRings" comment="%s is a number. The Lord of the Rings extended trilogy lasts about 11 hours and 26 minutes">
+		<item quantity="one">می‌توانستی سه‌گانهٔ اُستَنیدهٔ ارباب حلقه‌ها را %s بار تماشا کنی</item>
+		<item quantity="other">می‌توانستی سه‌گانهٔ اُستَنیدهٔ ارباب حلقه‌ها را %s بار تماشا کنی</item>
+	</plurals>
 	<string name="timeHowManyMoves">در تمام این مدت، چند حرکت کردی؟</string>
 	<plurals name="nbMovesPlayed">
 		<item quantity="one">%s حرکت کردی</item>
 		<item quantity="other">%s حرکت کردی</item>
 	</plurals>
-	<string name="movesOfWoodPushed" comment="%s is a weight in grams or kilograms">این یعنی %s چوب هُل دادید!</string>
+	<string name="movesOfWoodPushed" comment="%s is a weight in grams, kilograms, ounces or pounds">این یعنی %s چوب هُل دادید!</string>
 	<string name="movesStandardPiecesWeight">وزنِ هر مُهرهٔ اِستانده حدودِ ۴۰ گرم است</string>
+	<string name="movesStandardPiecesWeightImperial">مهره‌های اِستانده هر کدام حدود ۱٫۴ اُنس وزن دارند</string>
+	<plurals name="movesGrandPianos" comment="%s is a number of grand pianos weighing about 450kg each">
+		<item quantity="one">حدود وزن %s عظیم‌پیانو</item>
+		<item quantity="other">حدود وزن %s عظیم‌پیانو</item>
+	</plurals>
 	<plurals name="nbMoves">
 		<item quantity="one">%s حرکت</item>
 		<item quantity="other">%s حرکت</item>
 	</plurals>
-	<string name="chessFoes">بهترین هَماوَردهای شطرنجی‌تان</string>
+	<plurals name="nbGamesAnalysedByStockfish" comment="%s is a number of games that got a computer analysis, shown with how many moves, games and players Lichess sees in a few minutes">
+		<item quantity="one">موتور Stockfish %s بازی را تحلیل کرد</item>
+		<item quantity="other">موتور Stockfish %s بازی را تحلیل کرد</item>
+	</plurals>
+	<plurals name="nbNewGames" comment="%s is a number of games started, shown with how many moves, players and students Lichess sees in a few minutes">
+		<item quantity="one">%s بازی جدید</item>
+		<item quantity="other">%s بازی جدید</item>
+	</plurals>
+	<string name="mostFrequentOpponents">رایج‌ترین حریفان‌تان</string>
 	<plurals name="nbGrams">
 		<item quantity="one">%s گرم</item>
 		<item quantity="other">%s گرم</item>
@@ -31,47 +47,83 @@
 		<item quantity="one">%s کیلوگرم</item>
 		<item quantity="other">%s کیلوگرم</item>
 	</plurals>
+	<plurals name="nbOunces">
+		<item quantity="one">%s اُنس</item>
+		<item quantity="other">%s اُنس</item>
+	</plurals>
+	<plurals name="nbPounds">
+		<item quantity="one">%s پوند</item>
+		<item quantity="other">%s پوند</item>
+	</plurals>
+	<string name="firstMoveTitle" comment="Title above the first move the user played most often as white, e.g. '1. e4'">حرکتِ نخست و امضای‌تان</string>
 	<string name="firstMoveStats" comment="Subtitle to your most played move e.g. '1. e4'. %s is the number of games played and its percentage in parentheses. e.g. '50 (67%)'">حرکتی‌ست که %s تا از بازی‌های‌تان با سفید را آغازیدید</string>
-	<plurals name="openingsMostPlayedAsWhite" comment="%s is the number of games">
-		<item quantity="one">بازی‌شده‌ترین گشایشِ شما با سفید، %s بازی</item>
-		<item quantity="other">بازی‌شده‌ترین گشایشِ شما با سفید، %s بازی</item>
-	</plurals>
-	<plurals name="openingsMostPlayedAsBlack" comment="%s is the number of games">
-		<item quantity="one">بازی‌شده‌ترین گشایشِ شما با سیاه، %s بازی</item>
-		<item quantity="other">بازی‌شده‌ترین گشایشِ شما با سیاه، %s بازی</item>
-	</plurals>
 	<plurals name="puzzlesThanksVoting" comment="%s is the number of puzzles. It is also translated.">
 		<item quantity="one">از شما برای رأی‌دهی به %s معما سپاسگزاریم.</item>
 		<item quantity="other">از شما برای رأی‌دهی به %s معما سپاسگزاریم.</item>
 	</plurals>
 	<string name="puzzlesHelpedTagging" comment="%s is a number e.g. 5">همچنین شما به برچسب‌زنی %s از آنها کمک کردید.</string>
-	<string name="puzzlesNone">امسال هیچ معمایی را حل نکردید.</string>
-	<string name="puzzlesTryNow">می‌خواهی اکنون امتحان کنی؟</string>
-	<string name="puzzlesYouWonOnFirstTry">شما %s از آنها را در تلاشِ نخست حل کردید!</string>
+	<string name="puzzlesYouSolvedOnFirstTry" comment="%s is a number of puzzles">شما %s از آنها را در تلاشِ نخست حل کردید!</string>
+	<string name="puzzlesFirstTry" comment="Legend of a chart: puzzles solved on the first try">تلاشِ نخست</string>
+	<string name="puzzlesAnotherGo" comment="Legend of a chart: puzzles that were not solved on the first try">تلاش دیگری نیاز بود</string>
 	<string name="sourcesTitle">کجا بازی‌ها را یافتید؟</string>
 	<string name="perfsTitle">شما چه زمان‌بندی‌ها و وَرتاهایی را بازی کردید؟</string>
-	<string name="malwareNoneLoaded" comment="%s is 0">%s تَبلیغ و تُرگر بار شد</string>
+	<string name="malwareNoneLoaded" comment="%s is 0">%s آگهی و رَدیاب بار شد</string>
+	<string name="malwareAds" comment="Label of something Lichess blocks or doesn't do">آگهی‌ها</string>
+	<string name="malwareTrackers" comment="Label of something Lichess blocks or doesn't do">ردیاب‌ها</string>
+	<string name="malwareDataBrokers" comment="Label of something Lichess blocks or doesn't do">کارگزاران داده</string>
+	<string name="malwarePopups" comment="Label of something Lichess blocks or doesn't do">بالاپَر</string>
+	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">سدپرداخت</string>
 	<string name="malwareNoSell">ما داده‌های شخصی‌تان را نفروختیم</string>
 	<string name="malwareNoAbuse">ما از اَفزاره‌تان علیه‌تان نَبَهریدیم</string>
-	<string name="malwareWarningPrefix" comment="%s is 'be careful'">اما وبگاه‌های دیگر این کار را می‌کنند، بنابراین لطفاً %s.</string>
-	<string name="malwareWarningCta" comment="It is a link to https://lichess.org/ads">مراقب باشید</string>
 	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s بازی در سالِ %2$s در Lichess شده</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s‌ شان مالِ شما بود.</string>
+	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">شما</string>
 	<string name="thanksTitle">از بازی کردن‌تان در Lichess سپاسگزاریم!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">خُرسندیم که اینجایید. سال %s محشری داشته باشید!</string>
-	<string name="patronCostsThisYear" comment="%1$s is 'costs'. %2$s is the cost with currency symbol e.g. '$750,000'">%1$s اِمسالِ Lichess مقدارِ %2$s بود.</string>
-	<string name="patronCosts" comment="It is a link to lichess.org/costs">هزینه‌های</string>
-	<string name="patronCharity">ما یک خیریه‌ایم که صرفا با داشَن‌ها اداره می‌شود.</string>
-	<string name="patronConsiderDonating" comment="%s is 'supporting us with a donation'">اگر ما اِمسال به سرگرمیدنِ شما کمک کرده‌ایم، یا به کار ما باور دارید، لطفاً %s را در نظر بگیرید!</string>
-	<string name="patronMakeDonation" comment="It is a link to https://lichess.org/patron">حمایت از ما با داشَن</string>
-	<string name="shareableTitle" comment="%s is the current year">سَرجمعِ من در سال %s</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">سَرجمعِ Lichess ِ سالِ %s من</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">صرفِ بازی</string>
 	<string name="shareableMostPlayedOpponent">بازی‌شده‌ترین حریف</string>
 	<string name="shareableFavouriteVariant">وَرتای دلپسند</string>
 	<string name="shareableFavouriteTimeControl">زمان‌بندیِ دلپسند</string>
+	<string name="shareableFavouriteFirstMove">حرکتِ نخستِ دلپسند</string>
 	<plurals name="shareableNbPuzzlesSolved">
 		<item quantity="one">%s معما حل شد</item>
 		<item quantity="other">%s معما حل شد</item>
 	</plurals>
+	<string name="donateOneMoreThing">یک مورد دیگر…</string>
+	<string name="donateAlreadyPatron">شما از قبل یاور-ید، سپاس! یک مورد دیگر…</string>
+	<plurals name="donateYouPlayedMinutes" comment="%s is the number of minutes the user played this year">
+		<item quantity="one">امسال، حدود %s دقیقه در Lichess بازی کردید!</item>
+		<item quantity="other">امسال، حدود %s دقیقه در Lichess بازی کردید!</item>
+	</plurals>
+	<string name="donateConsiderMonthly" comment="%s is a duration e.g. '5 minutes'">اگر از آنها لذت برده‌اید، داشَنِ هر ماه %s از دایروقت جهانی را در نظر گیرید:</string>
+	<string name="donateConsiderOnce" comment="%s is a duration e.g. '60 minutes'">اگر از آنها لذت برده‌اید، داشَنِ %s از دایروقت جهانی را در نظر گیرید:</string>
+	<string name="donateConsiderMonthlyNoGames" comment="For players who did not play this year. %s is a duration e.g. '5 minutes'">لطفا داشَنِ هر ماه %s از دایروقت جهانی را در نظر گیرید:</string>
+	<string name="donateConsiderOnceNoGames" comment="For players who did not play this year. %s is a duration e.g. '60 minutes'">لطفا داشَنِ %s از دایروقت جهانی را در نظر گیرید:</string>
+	<plurals name="donateMinutesOfUptimePerMonth" comment="%s is a number of minutes, possibly with decimals e.g. 2.5">
+		<item quantity="one">%s دقیقه دایروقت در ماه</item>
+		<item quantity="other">%s دقیقه دایروقت در ماه</item>
+	</plurals>
+	<plurals name="donateMinutesOfUptime" comment="%s is a number of minutes">
+		<item quantity="one">%s دقیقه دایروقت</item>
+		<item quantity="other">%s دقیقه دایروقت</item>
+	</plurals>
+	<string name="donateNotToday">امروز نه</string>
+	<string name="donateAnotherAmount" comment="Link to the donation page, where any amount can be chosen">داشَنِ مقدارِ دیگری</string>
+	<string name="donateCharity">وبگاه Lichess خیریه است.</string>
+	<string name="donateUptimeCosts" comment="%1$s is a duration e.g. '5 minutes'. %2$s is an amount of money e.g. '$7.50'">نگهداری فعال و جهان‌گسترِ Lichess به مدت %1$s، برای ما %2$s هزینه دارد.</string>
+	<string name="donateSameAs" comment="%s is something that costs about the same, e.g. 'a Starbucks coffee in New York'">تقریباً برابر با %s است</string>
+	<string name="donateAnchorNewYork">یک شیرقهوه در شهر نیویورک</string>
+	<string name="donateAnchorLondon">یک لیوان آبجو در مرکز لندن</string>
+	<string name="donateAnchorParis">یک لیوان شراب خانگی در پاریس</string>
+	<string name="donateAnchorBerlin">یک کباب تُرکی در برلین</string>
+	<string name="donateAnchorTokyo">یک کاسه سوپ‌رشته در توکیو</string>
+	<string name="donateAnchorSaoPaulo">یک بشقاب لوبگوشت در سائوپائولو</string>
+	<string name="donateAnchorCapeTown">یک بلیط سینما در کیپتان</string>
+	<string name="donateAnchorMelbourne">یک سفیدپَخ و یک آردینَک در مِلبورن</string>
+	<string name="donateInThoseMinutes" comment="%s is a duration e.g. '5 minutes'. Followed by numbers of moves, games, players and games analysed by Stockfish">در آن %s، Lichess خواهد دید</string>
+	<string name="donateNoWorries">نگران نباشید! همه شکل‌های پشتیبانی از همدارگان برای ما حیاتی است، و این شامل همین حضور شما هم می‌شود.</string>
+	<string name="donateReplay">بازپخشِ سَرجمعِ من</string>
+	<string name="donateChangedMyMind">نظرم عوض شد</string>
 	<string name="recapReady" comment="%s is the year of the recap">سَرجمعِ سالِ %s تان آماده است!</string>
 </resources>

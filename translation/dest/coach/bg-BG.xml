@@ -24,7 +24,6 @@
   <string name="teachingMethod">Методика на преподаване</string>
   <string name="publicStudies">Обществени проучвания</string>
   <string name="youtubeVideos">YouTube видеа</string>
-  <string name="allCountries">Всички държави</string>
   <string name="lastLogin">Последно влизане</string>
   <string name="lichessRating">Lichess рейтинг</string>
 </resources>

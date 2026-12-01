@@ -1,21 +1,20 @@
 package lila.relay
 
-import play.api.libs.json.*
 import play.api.i18n.Lang
+import play.api.libs.json.*
 import scalalib.Json.paginatorWriteNoNbResults
 import scalalib.paginator.Paginator
 
 import lila.common.Json.{ *, given }
 import lila.core.LightUser.GetterSync
 import lila.core.config.RouteUrl
-import lila.core.study.Study
 import lila.core.fide.PhotosJson
-import lila.core.i18n.Translate
+import lila.core.i18n.{ Translate, defaultLanguage, toLanguage }
 import lila.core.socket.SocketVersion
+import lila.core.study.Study
 import lila.memo.PicfitUrl
 import lila.relay.RelayTour.{ WithFirstRound, WithLastRound, WithRounds }
 import lila.study.{ ChapterPreview, Settings }
-import lila.core.i18n.{ toLanguage, defaultLanguage }
 
 final class RelayJsonView(
     routeUrl: RouteUrl,
@@ -174,6 +173,7 @@ final class RelayJsonView(
       isSubscribed: Option[Boolean],
       videoUrls: Option[PairOf[String]],
       pinned: Option[RelayPinnedStream],
+      extraStreams: List[RelayExtraStream],
       delayedUntil: Option[Instant],
       photos: PhotosJson
   )(using Translate) =
@@ -190,7 +190,8 @@ final class RelayJsonView(
           Json
             .obj("name" -> p.name)
             .add("redirect" -> p.upstream.map(_.urls.redirect))
-            .add("text" -> p.text)),
+            .add("text" -> p.text))
+        .add("extraStreams" -> extraStreams.nonEmpty.option(extraStreams.map(_.name))),
       study = studyData.study,
       analysis = studyData.analysis,
       group = group.map(_.group.name)
@@ -237,7 +238,7 @@ object RelayJsonView:
       group: Option[RelayGroup.Name]
   )
 
-  given OWrites[RelayPinnedStream] = OWrites: s =>
+  given OWrites[RelayStream] = OWrites: s =>
     Json.obj("name" -> s.name)
 
   given OWrites[SyncLog.Event] = Json.writes

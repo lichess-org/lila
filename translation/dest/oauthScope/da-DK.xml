@@ -26,6 +26,7 @@
   <string name="tournamentWrite">Opret, opdater og deltag i turneringer</string>
   <string name="racerWrite">Opret og deltag i opgave-race</string>
   <string name="puzzleRead">Læs opgaveaktivitet</string>
+  <string name="puzzleWrite">Løs opgaver</string>
   <string name="teamRead">Læs privat holdinformation</string>
   <string name="teamWrite">Tilmeld, forlad og administrer hold</string>
   <string name="manageTeamsYouLead">Administrer de hold, du leder: send direkte beskeder, fjern medlemmer</string>

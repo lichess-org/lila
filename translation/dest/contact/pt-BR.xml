@@ -64,7 +64,6 @@
   <string name="falsePositives">Erros podem acontecer e lamentamos por isso.</string>
   <string name="ifLegit">Se a sua apelação for legítima, retiraremos a proibição o mais rápido possível.</string>
   <string name="accountLost">No entanto, se você realmente usou a assistência de softwares, mesmo que apenas uma vez, infelizmente sua conta não poderá ser recuperada.</string>
-  <string name="doNotDeny">Não minta sobre ter trapaceado. Se você deseja criar uma nova conta, apenas admita o que fez e mostre que entendeu que foi um erro.</string>
   <string name="otherRestriction">Outra restrição</string>
   <string name="collaboration">Colaborações, termos legais, termos comerciais</string>
   <string name="monetizing">Monetização do Lichess</string>

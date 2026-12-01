@@ -157,15 +157,15 @@ final class RelayTour(env: Env, apiC: => Api, roundC: => RelayRound) extends Lil
       yield Redirect(routes.RelayTour.by(me.username)).flashSuccess
   }
 
-  def image(id: RelayTourId, tag: Option[String]) = AuthBody(lila.web.HashedMultiPart(parse)) { ctx ?=> _ ?=>
+  def image(id: RelayTourId) = AuthBody(lila.web.HashedMultiPart(parse)) { ctx ?=> _ ?=>
     WithTourCanUpdate(id): nav =>
       ctx.body.body.file("image") match
         case Some(image) =>
           limit.imageUpload(rateLimited):
-            api.image.upload(nav.tour, image, tag, ctx.impersonatedBy).inject(Ok).recover {
-              case e: Exception => BadRequest(e.getMessage)
+            api.image.upload(nav.tour, image, ctx.impersonatedBy).inject(Ok).recover { case e: Exception =>
+              BadRequest(e.getMessage)
             }
-        case None => api.image.delete(nav.tour, tag, ctx.impersonatedBy) >> Ok
+        case None => api.image.delete(nav.tour, ctx.impersonatedBy) >> Ok
   }
 
   def playersView(id: RelayTourId) = Open:
@@ -264,17 +264,16 @@ final class RelayTour(env: Env, apiC: => Api, roundC: => RelayRound) extends Lil
       ): source =>
         Ok.chunked(source)
           .asAttachmentStream(s"${env.relay.pgnStream.filename(tour)}.pgn")
-          .as(pgnContentType)
+          .as(PGN)
           .publicCache(jsonView.responseCache(tour))
 
   def apiIndex = Anon:
     apiC.jsonDownload:
-      env.relay.tourStream
-        .officialTourStream(
-          MaxPerSecond(20),
-          Max(getInt("nb") | 20).atMost(100),
-          liveOnly = getBool("live")
-        )
+      env.relay.tourStream.officialTourStream(
+        MaxPerSecond(20),
+        Max(getInt("nb") | 20).atMost(100),
+        liveOnly = getBool("live")
+      )
 
   def apiTop(page: Int) = Anon:
     Reasonable(page, Max(5)):
@@ -306,7 +305,7 @@ final class RelayTour(env: Env, apiC: => Api, roundC: => RelayRound) extends Lil
 
   private def searchPageCost(page: Int) = (page / 2).atLeast(1)
 
-  private given (using RequestHeader): RelayJsonView.Config = RelayJsonView.Config(html = getBool("html"))
+  private given (using Req): RelayJsonView.Config = RelayJsonView.Config(html = getBool("html"))
 
   private def WithTour(id: RelayTourId)(f: TourModel => Fu[Result])(using Context): Fu[Result] =
     Found(api.tourById(id))(f)

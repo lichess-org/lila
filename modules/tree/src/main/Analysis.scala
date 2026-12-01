@@ -1,29 +1,24 @@
 package lila.tree
 
+import play.api.libs.json.JsObject
 import chess.eval.WhiteScore
 import chess.format.pgn.{ Pgn, PgnStr }
 import chess.{ Color, Ply }
-import play.api.libs.json.JsObject
 
-import Analysis.EngineId
-
-opaque type FishnetKey = String
-object FishnetKey extends OpaqueString[FishnetKey]
+import lila.tree.Analysis.EngineId
 
 case class AnalysisProgress(gameId: GameId, payload: () => JsObject)
 case class StudyAnalysisProgress(analysis: Analysis, complete: Boolean)
 case class Engine(
     nodesPerMove: Int,
     id: EngineId,
-    userId: UserId,
-    engineVersion: String,
-    fishnetKey: Option[FishnetKey] = none
+    engineVersion: String
 )
 
 object Engine:
   val unknownVersion = "/unknown/"
-  val unknown = Engine(0, EngineId.unknown, UserId.lichess, unknownVersion)
-  val default = Engine(1_000_000, EngineId.fishnet, UserId.lichess, unknownVersion)
+  val unknown = Engine(0, EngineId.unknown, unknownVersion)
+  val default = Engine(1_000_000, EngineId.fishnet, unknownVersion)
 
 trait Analyser:
   def byId(id: Analysis.Id): Fu[Option[Analysis]]
@@ -79,9 +74,6 @@ object Analysis:
 
   val MAX_PLIES = 600
 
-  import play.api.libs.json.*
-  import scalalib.json.Json.given
-
   enum Id:
     case Game(id: GameId)
     case Study(study: StudyId, id: StudyChapterId)
@@ -124,6 +116,3 @@ object Analysis:
     val fishnet: EngineId = "fishnet"
     val unknown: EngineId = "unknown"
     def fishnet(version: String): EngineId = s"fishnet-${version.replace('.', '_')}"
-
-  given Reads[Engine] = Json.reads[Engine]
-  given Writes[Engine] = Json.writes

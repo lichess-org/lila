@@ -15,24 +15,23 @@ final class Racer(env: Env) extends LilaController(env):
   private def serveHome(using Context) = NoBot:
     Ok.page(views.racer.home)
 
-  def create = WithPlayerId { _ ?=> playerId =>
+  def create = WithPlayerId(makeAndGo(practice = false))
+
+  def practice = WithPlayerId(makeAndGo(practice = true))
+
+  private def makeAndGo(practice: Boolean)(playerId: RacerPlayer.Id)(using Context) =
     AuthOrTrustedIp:
-      env.racer.api
-        .createAndJoin(playerId)
-        .map: raceId =>
-          Redirect(routes.Racer.show(raceId.value))
-  }
+      for raceId <- env.racer.api.createAndJoin(playerId, practice)
+      yield Redirect(routes.Racer.show(raceId.value))
 
   def apiCreate = Scoped(_.Racer.Write) { _ ?=> me ?=>
     me.noBot.so:
-      env.racer.api
-        .createAndJoin(RacerPlayer.Id.User(me))
-        .map: raceId =>
-          JsonOk:
-            Json.obj(
-              "id" -> raceId,
-              "url" -> routeUrl(routes.Racer.show(raceId.value))
-            )
+      for raceId <- env.racer.api.createAndJoin(RacerPlayer.Id.User(me), practice = false)
+      yield JsonOk:
+        Json.obj(
+          "id" -> raceId,
+          "url" -> routeUrl(routes.Racer.show(raceId.value))
+        )
   }
 
   def apiGet(id: String) = Anon:
@@ -42,6 +41,7 @@ final class Racer(env: Env) extends LilaController(env):
   def show(id: String) = WithPlayerId { ctx ?=> playerId =>
     env.racer.api.get(RacerRace.Id(id)) match
       case None => Redirect(routes.Racer.home)
+      case Some(r) if r.practice && !r.has(playerId) => Redirect(routes.Racer.home)
       case Some(r) =>
         val race = r.isLobby.so(env.racer.api.join(r.id, playerId)) | r
         val player = race.player(playerId) | env.racer.api.makePlayer(playerId)

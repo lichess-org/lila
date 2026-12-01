@@ -340,8 +340,6 @@ object relay:
     histogram("relay.push.errors").withTags(histogramTags).record(errors)
     counter("relay.push.games.nb").withTags(counterTags).increment(games)
     counter("relay.push.moves.nb").withTags(counterTags).increment(moves)
-  object listing:
-    def time(section: String) = timer("relay.listing.time").withTag("section", section)
 
 object bot:
   def moves(username: String) = counter("bot.moves").withTag("name", username)
@@ -618,7 +616,7 @@ object game:
     def encode(format: String) = timer("game.pgn.encode").withTag("format", format)
     def decode(format: String) = timer("game.pgn.decode").withTag("format", format)
   val idCollision = counter("game.idCollision").withoutTags()
-  def idGenerator(collisions: Int) = timer("game.idGenerator").withTags(tags("collisions" -> collisions))
+  val idGenerator = timer("game.idGenerator").withoutTags()
   final class StreamByOauthOrigin(origin: Origin):
     def event(tpe: String) =
       counter("game.streamByOauthOrigin.event").withTags(tags("type" -> tpe, "origin" -> origin))

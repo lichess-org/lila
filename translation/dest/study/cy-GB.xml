@@ -9,7 +9,6 @@
   <string name="addMembers">Ychwanegu aelodau</string>
   <string name="spectator">Ymwelwr</string>
   <string name="contributor">Cyfrannwr</string>
-  <string name="kick">Cicio</string>
   <string name="like">Hoffi</string>
   <string name="newTag">Tag newydd</string>
   <string name="playing">Yn chwarae</string>
@@ -31,6 +30,4 @@
   <string name="members">Aelodau</string>
   <string name="start">Cychwyn</string>
   <string name="clearChat">Clirio\'r sgwrs</string>
-  <string name="mistake">Camgymeriad</string>
-  <string name="blunder">Camgymeriad difrifol</string>
 </resources>
