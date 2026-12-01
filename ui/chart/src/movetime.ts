@@ -58,9 +58,9 @@ export default async function (
   };
   const labels: { title: string; label: string[] }[] = [];
   const blueLineColor = '#3893e8';
-  const pointStyles: { white: PointStyle[]; black: PointStyle[] } = { white: [], black: [] };
-  const pointRadius: { white: number[]; black: number[] } = { white: [], black: [] };
-  const adviceHoverColors: { white: string[]; black: string[] } = { white: [], black: [] };
+  const pointStyles: ByColor<PointStyle[]> = { white: [], black: [] };
+  const pointRadius: ByColor<number[]> = { white: [], black: [] };
+  const adviceHoverColors: ByColor<string[]> = { white: [], black: [] };
 
   const tree = data.treeParts;
   const firstPly = tree[0].ply;
@@ -258,11 +258,7 @@ const formatClock = (centis: number) => {
   return result;
 };
 
-function christmasTree(
-  chart: PlyChart,
-  mainline: TreeNodeBase[],
-  hoverColors: { white: string[]; black: string[] },
-) {
+function christmasTree(chart: PlyChart, mainline: TreeNodeBase[], hoverColors: ByColor<string[]>) {
   $('div.advice-summary')
     .on('mouseenter', 'div.symbol', function (this: HTMLElement) {
       if (!chart.canvas.isConnected) return;
