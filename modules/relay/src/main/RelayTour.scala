@@ -66,7 +66,7 @@ case class RelayTour(
   def tierIs(selector: RelayTour.Tier.Selector) = tier.has(selector(RelayTour.Tier))
 
   def isPublic = visibility == Visibility.public
-  def isPrivate = visibility == Visibility.`private`
+  def isPrivate = visibility.isPrivate
 
   def canView(using me: Option[Me]) = !isPrivate || me.so(isOwnedBy)
 

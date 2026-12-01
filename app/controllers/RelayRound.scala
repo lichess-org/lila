@@ -231,7 +231,8 @@ final class RelayRound(env: Env, studyC: => Study) extends LilaController(env):
 
   def streamTour(id: RelayTourId) = AnonOrScoped(): ctx ?=>
     Found(api.tourById(id)): tour =>
-      pgnStreamResponse(pgnStream.streamTourGames(tour))
+      tour.canView.so:
+        pgnStreamResponse(pgnStream.streamTourGames(tour))
 
   def streamGroup(id: RelayGroupId) = AnonOrScoped(): ctx ?=>
     Found(api.groupById(id)): group =>
