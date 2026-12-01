@@ -65,7 +65,8 @@ export function play(root: HTMLElement, opts: Opts): void {
     const def = slides[i];
     setTheme(def.theme);
     bg.warp(back ? 0.4 : 1);
-    bars.forEach((b, k) => (b.style.transform = `scaleX(${k < i ? 1 : 0})`));
+    // while paused, the current slide's bar is full too, to show where you are
+    bars.forEach((b, k) => (b.style.transform = `scaleX(${k < i || (k === i && paused) ? 1 : 0})`));
     const el = document.createElement('section');
     // arriving: the tap that brought this slide must not also press what is now under the finger
     el.className = `slide slide--arriving slide--${def.key}${back ? ' slide--back' : ''}${def.top ? ' slide--top' : ''}`;
