@@ -67,7 +67,6 @@ case class Hook(
   def render: JsObject = Json
     .obj(
       "id" -> id,
-      "sri" -> sri,
       "clock" -> clock.show,
       "perf" -> perfType.key,
       "t" -> clock.estimateTotalSeconds,

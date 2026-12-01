@@ -244,7 +244,7 @@ export default class LobbyController {
 
   clickPool = (id: string) => {
     if (!this.me) {
-      xhr.anonPoolSeek(this.pools.find(p => p.id === id)!);
+      xhr.anonPoolSeek(this.pools.find(p => p.id === id)!).then(hookRepo.onCreate);
       this.setTab('real_time');
     } else if (this.poolMember?.id === id) this.leavePool();
     else this.enterPool({ id });

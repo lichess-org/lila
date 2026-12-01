@@ -1,6 +1,13 @@
 import type LobbyController from './ctrl';
 import type { Hook } from './interfaces';
 
+const myHookIds = new Set<string>();
+
+export function onCreate({ hook }: { hook: Hook }) {
+  console.log(hook);
+  myHookIds.add(hook.id);
+}
+
 function ratingOrder(a: Hook, b: Hook) {
   return (a.rating || 0) > (b.rating || 0) ? -1 : 1;
 }
@@ -14,7 +21,7 @@ export function sort(ctrl: LobbyController, hooks: Hook[]) {
 }
 
 export function init(hook: Hook) {
-  hook.action = hook.sri === site.sri ? 'cancel' : 'join';
+  hook.action = myHookIds.has(hook.id) ? 'cancel' : 'join';
   hook.variant = hook.variant || 'standard';
 }
 
