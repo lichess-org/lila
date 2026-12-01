@@ -42,7 +42,11 @@ class ColumnView extends InlineView {
     const emptyMove = () => hl('move.empty', { class: { conceal: conceal === 'conceal' } }, '...');
     const isWhite = child.ply % 2 === 1;
     const comments = this.commentNodes(child, { conceal: conceal === 'conceal' });
-    const starting = this.commentNodes(child, { conceal: conceal === 'conceal' }, child.startingComments);
+    const starting = this.commentNodes(
+      child,
+      { conceal: conceal === 'conceal' },
+      child.startingComments ?? [],
+    );
     const interruptData = { class: { anchor: parentDisclose === 'expanded' } };
     return child.forceVariation
       ? hl('interrupt', interruptData, this.lines([child, ...siblings], opts))

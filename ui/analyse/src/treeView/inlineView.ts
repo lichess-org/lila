@@ -53,7 +53,7 @@ export class InlineView {
     return child.forceVariation && isMainline
       ? hl('interrupt', this.lines([child, ...siblings], args))
       : [
-          parentDisclose !== 'collapsed' && this.commentNodes(child, {}, child.startingComments),
+          parentDisclose !== 'collapsed' && this.commentNodes(child, {}, child.startingComments ?? []),
           this.moveNode(child, args),
           parentDisclose !== 'collapsed' && [
             this.commentNodes(child),
@@ -116,7 +116,7 @@ export class InlineView {
     const childArgs = this.childArgs(child, args, false);
     const children = this.ctrl.visibleChildren(child);
     const sideline = [
-      this.commentNodes(child, {}, child.startingComments),
+      this.commentNodes(child, {}, child.startingComments ?? []),
       this.moveNode(child, args),
       this.commentNodes(child),
       args.parenthetical && this.lines(siblings, args),
