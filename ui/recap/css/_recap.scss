@@ -1356,6 +1356,7 @@ body {
   .card__grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    grid-auto-flow: dense; // a tile widened to fit a long name leaves no gap
     gap: 10px;
   }
 
@@ -1385,6 +1386,20 @@ body {
 
   .card__stat--wide {
     grid-column: span 2;
+  }
+
+  // long opening names wrap rather than being cut off
+  .card__stat--wide b {
+    font-size: 19px;
+    white-space: normal;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  // a name widened to fit, see the share slide: one line, shrunk if needed
+  .card__stat--name b {
+    font-size: 22px;
+    white-space: nowrap;
   }
 
   /* ---------- donate ---------- */

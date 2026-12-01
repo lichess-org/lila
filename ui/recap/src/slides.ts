@@ -453,6 +453,19 @@ export function buildSlides(ctx: SlideCtx): SlideDef[] {
               .join('')}
           </div>
         </div>`;
+      // long names in the half-width tiles shrink to fit rather than being cut off,
+      // and take the full width, still on one line, when that would make them too small to read
+      const fits = (b: HTMLElement, min: number) => {
+        let size = parseFloat(getComputedStyle(b).fontSize);
+        while (b.scrollWidth > b.clientWidth && size > min) b.style.fontSize = `${--size}px`;
+        return b.scrollWidth <= b.clientWidth;
+      };
+      el.querySelectorAll<HTMLElement>('.card__stat:not(.card__stat--wide) b').forEach(b => {
+        if (fits(b, 13)) return;
+        b.style.fontSize = '';
+        b.parentElement!.classList.add('card__stat--wide', 'card__stat--name');
+        fits(b, 12);
+      });
       const card = el.querySelector<HTMLElement>('.card')!;
       sc.after(600, () => {
         const r = card.getBoundingClientRect();
