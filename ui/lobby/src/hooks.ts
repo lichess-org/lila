@@ -2,7 +2,7 @@ import type { Hook, Sort } from './interfaces';
 
 export default class LobbyHooks {
   hooks: Hook[] = [];
-  stepHooks: Hook[] = []; // grayed out hooks that are no longer available
+  stepHooks: Hook[] = [];
   myIds: Set<string> = new Set();
 
   constructor(hooks: Hook[]) {

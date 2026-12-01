@@ -64,7 +64,7 @@ export function initModule(opts: LobbyOpts) {
       .json(xhr.url(`/setup/hook/${site.sri}/like/${gameId}`, { deltaMin: ratingMin, deltaMax: ratingMax }), {
         method: 'post',
       })
-      .then(lobbyCtrl.hooks.onCreate);
+      .then(lobbyCtrl.onHookCreate);
     lobbyCtrl.setTab('real_time');
     history.replaceState(null, '', '/');
   });

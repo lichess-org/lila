@@ -18,6 +18,7 @@ import type {
   GameType,
   ForceSetupOptions,
   LobbyMe,
+  Hook,
 } from './interfaces';
 import * as seekRepo from './seekRepo';
 import SetupController from './setupCtrl';
@@ -240,9 +241,14 @@ export default class LobbyController {
     this.redraw();
   };
 
+  onHookCreate = (hook: Hook) => {
+    this.hooks.onCreate({ hook });
+    this.flushHooks(true);
+  };
+
   clickPool = (id: string) => {
     if (!this.me) {
-      xhr.anonPoolSeek(this.pools.find(p => p.id === id)!).then(this.hooks.onCreate);
+      xhr.anonPoolSeek(this.pools.find(p => p.id === id)!).then(this.onHookCreate);
       this.setTab('real_time');
     } else if (this.poolMember?.id === id) this.leavePool();
     else this.enterPool({ id });
