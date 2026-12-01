@@ -103,6 +103,10 @@
     <item quantity="one">Füge deinen PGN Text hier ein, bis zu %s Partie.</item>
     <item quantity="other">Füge deinen PGN Text hier ein, bis zu %s Partien.</item>
   </plurals>
+  <plurals name="onlyFirstNbGamesCanBeImported">
+    <item quantity="one">Nur die ersten %s Partien können importiert werden. Erstelle eine neue Studie, um die restlichen zu importieren.</item>
+    <item quantity="other">Nur die ersten %s Partien können importiert werden. Erstelle eine neue Studie, um die restlichen zu importieren.</item>
+  </plurals>
   <string name="urlOfTheGame">URL der Partie</string>
   <string name="createChapter">Kapitel erstellen</string>
   <string name="createStudy">Studie erstellen</string>
