@@ -3,7 +3,6 @@ import { pubsub } from 'lib/pubsub';
 import { wsConnect, wsPingInterval } from 'lib/socket';
 import * as xhr from 'lib/xhr';
 
-import * as hookRepo from './hookRepo';
 import type { LobbyOpts } from './interfaces';
 import main from './main';
 
@@ -65,7 +64,7 @@ export function initModule(opts: LobbyOpts) {
       .json(xhr.url(`/setup/hook/${site.sri}/like/${gameId}`, { deltaMin: ratingMin, deltaMax: ratingMax }), {
         method: 'post',
       })
-      .then(hookRepo.onCreate);
+      .then(lobbyCtrl.hooks.onCreate);
     lobbyCtrl.setTab('real_time');
     history.replaceState(null, '', '/');
   });

@@ -28,7 +28,7 @@ final private class RelaySync(
     updates <- plan.update.sequentially: (chapter, game) =>
       updateChapter(rt, study, chapter, game)
     allowedNbChapters <- plan.append.nonEmpty.so:
-      chapterRepo.countByStudyId(study.id).map(RelayFetch.maxChaptersToShow.value - _)
+      chapterRepo.countByStudyId(study.id).map(rt.tour.maxChaptersToShow.value - _)
     appends <- plan.append.take(allowedNbChapters).toList.sequentially(createChapter(rt, study, _))
     groupId <- groupRepo.idByTour(rt.tour.id)
     result = SyncResult.Ok(updates ::: appends.flatten, plan, rt.withStudy(study))
@@ -70,7 +70,7 @@ final private class RelaySync(
     chapterRepo
       .countByStudyId(study.id)
       .flatMap: nb =>
-        (RelayFetch.maxChaptersToShow > nb).so:
+        (rt.tour.maxChaptersToShow > nb).so:
           for
             chapter <- createChapter(study, game)(using rt.tour)
             _ <- chapter.tags.outcome.isDefined.so:

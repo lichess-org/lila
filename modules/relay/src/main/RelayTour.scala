@@ -74,6 +74,9 @@ case class RelayTour(
     import java.time.temporal.ChronoUnit
     dates.flatMap(_.end).map(ChronoUnit.DAYS.between(_, nowInstant))
 
+  def maxChaptersToShow = Max:
+    if visibility.isPrivate then 200 else 100
+
 object RelayTour:
 
   val maxRelays = Max(64)

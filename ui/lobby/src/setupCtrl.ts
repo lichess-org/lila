@@ -10,7 +10,6 @@ import { alert, type Dialog } from 'lib/view';
 import * as xhr from 'lib/xhr';
 
 import type LobbyController from './ctrl';
-import * as hookRepo from './hookRepo';
 import type { ForceSetupOptions, GameMode, GameType, PoolMember, SetupStore } from './interfaces';
 import setupModal from './view/setup/modal';
 
@@ -339,7 +338,7 @@ export default class SetupController {
       this.loading = false;
       this.dialog?.close();
       if (this.gameType === 'hook') {
-        hookRepo.onCreate(await response.json());
+        this.root.hooks.onCreate(await response.json());
       }
     }
   };
