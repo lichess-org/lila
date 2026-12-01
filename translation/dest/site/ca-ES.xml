@@ -852,6 +852,8 @@ Amics jugant: %2$s</string>
   <string name="hue">Tonalitat</string>
   <string name="boardReset">Restableix els colors per defecte</string>
   <string name="pieceSet">Conjunt de peces</string>
+  <string name="showLess">Mostra\'n menys</string>
+  <string name="showMore">Mostra\'n més</string>
   <string name="embedInYourWebsite">Integrar en el seu lloc web</string>
   <string name="usernameAlreadyUsed">Aquest nom d\'usuari ja està en ús. Si us plau, tria un altre nom.</string>
   <string name="usernamePrefixInvalid">El nom d\'usuari ha de començar amb una lletra.</string>

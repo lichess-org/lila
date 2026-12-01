@@ -14,6 +14,7 @@ interface RadioButtons {
   name: string;
   active?: Key;
   onChange: (key: Key) => void;
+  onClick?: (key: Key) => void;
   buttons: (Button | undefined | false)[];
   attrs?: Attrs;
 }
@@ -30,6 +31,7 @@ export const radioGroup = (opts: RadioButtons): VNode =>
       .map(btn =>
         hl('div', [
           hl(`input#${opts.name}-${btn.key}`, {
+            on: opts.onClick ? { click: () => opts.onClick?.(btn.key) } : undefined,
             attrs: {
               name: opts.name,
               type: 'radio',

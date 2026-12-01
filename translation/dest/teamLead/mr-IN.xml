@@ -20,5 +20,5 @@
   <string name="thisTeamBattleIsOver">हि स्पर्धा संपलेली आहे, आणि संघांचे ह्यापुढे अद्यायावत केले नाही जाऊ शकत.</string>
   <string name="oneTeamPerLine">प्रति ओळ एक संघ. आपोआप-पूर्णतेचा वापर करा.</string>
   <string name="numberOfLeadsPerTeam">प्रति संघ नेत्यांची संख्या. त्यांच्या गुणांची बेरीज संघाचे गुण आहे.</string>
-  <string name="numberOfLeadsPerTeamHelp">तुम्ही स्पर्धा चालू झ्हाल्यानंतर ह्या मूल्याला खरंच बदलू करू नये!</string>
+  <string name="numberOfLeadsPerTeamHelp">तुम्ही स्पर्धा चालू केल्यानंतर ह्या मूल्याला  बदलू नये!</string>
 </resources>

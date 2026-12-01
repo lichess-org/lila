@@ -138,7 +138,7 @@ object mod:
                     other.fps.nonEmpty.so(3000000) +
                     other.email.so(5000000)
                 ):
-                  val email = other.email.so("@").toList
+                  val email = (other.email && (!o.is(u) || userLogins.emailReuse)).so("@").toList
                   val device = List(other.ips.size -> "IP", other.fps.size -> "Print").collect:
                     case (nb, name) if nb > 0 => s"$nb $name"
                   email.concat(device).mkString(", ")

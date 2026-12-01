@@ -32,6 +32,8 @@ case class UserLogins(
       case ip if inIps(ip.ip.value) => ip.location.id
     .distinct
 
+  def emailReuse = otherUsers.exists(_.email)
+
 final class UserLoginsApi(
     firewall: Firewall,
     store: SessionStore,

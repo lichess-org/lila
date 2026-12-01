@@ -929,6 +929,8 @@
   <string name="hue">Відтінок</string>
   <string name="boardReset">Застосувати кольори за замовчуванням</string>
   <string name="pieceSet">Набір фігур</string>
+  <string name="showLess">Показати менше</string>
+  <string name="showMore">Показати більше</string>
   <string name="embedInYourWebsite">Вставити на свій сайт</string>
   <string name="usernameAlreadyUsed">Таке ім\'я користувача вже використовується, будь ласка, спробуйте інше.</string>
   <string name="usernamePrefixInvalid">Ім\'я користувача має починатися з літери.</string>

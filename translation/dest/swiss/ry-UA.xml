@@ -55,11 +55,19 @@ PlayerC PlayerD
 Пролишені бавлячі рахувут ся гибы їх ниє и уни дустанут по 0 очку.
 Лишіт се поле пустым, обы Lichess учинив пары автоматічно.</string>
   <string name="mustHavePlayedTheirLastSwissGame">Мав забавити послідню бавку подля швайцарської сістемы</string>
+  <string name="newSwiss">Новый турнір подля швайцарської сістемы</string>
+  <string name="pointsCalculationQ">Як ся давут очкы?</string>
+  <string name="sonnebornBergerScore">Коефіцієнт Берґера</string>
   <string name="dutchSystem">Голандська сістема</string>
   <string name="FIDEHandbook">Напутя FIDE</string>
+  <string name="numberOfByesQ">Кулько автопобід годен дустати бавляч?</string>
+  <string name="whatIfOneDoesntPlayQ">Што ся стане, кой бавляч не буде бавити?</string>
+  <string name="lateJoinQ">Ци годні бавлячі ся пудкапчати по зачаткови турніра?</string>
   <string name="nowPlaying">Тепирь ся бавлят</string>
   <string name="startingSoon">Зачинат ся скоро</string>
   <string name="comparison">Порувняня</string>
+  <string name="numberOfGames">Число партій</string>
+  <string name="pairingWaitTime">Чеканя парованя бавлячу</string>
   <string name="identicalForbidden">Заказано</string>
   <string name="lateJoin">Позженя</string>
   <string name="pause">Пауза</string>

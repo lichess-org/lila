@@ -68,7 +68,7 @@
   <string name="usingServerAnalysis">संगणक विश्लेषणाच्या वापराने</string>
   <string name="loadingEngine">इंजिन लोड करीत आहे ...</string>
   <string name="calculatingMoves">चाली शोधत आहे...</string>
-  <string name="engineFailed">इंजिन लोड होताना त्रुटी</string>
+  <string name="engineFailed">इंधुयंत्राची प्रक्रिया होताना त्रुटी</string>
   <string name="cloudAnalysis">क्लाऊड संगणक विश्लेषण</string>
   <string name="goDeeper">अजून गहन विश्लेषण</string>
   <string name="showThreat">धोका दाखवा</string>
@@ -163,8 +163,9 @@
   <string name="moveTimes">चालीसाठी लागलेला वेळ</string>
   <string name="flipBoard">पटाला पलटा</string>
   <string name="toggleLocalEngine">स्थानिक यंत्र बदला</string>
-  <string name="engineSettings">यंत्राची मांडणी</string>
-  <string name="enginesFromStrongestToWeakest">सर्वात शक्तिशाली ते सर्वात कमकुवत यंत्र</string>
+  <string name="engineSettings">इंधुयंत्राची मांडणी</string>
+  <string name="engine">इंधुयंत्र</string>
+  <string name="enginesFromStrongestToWeakest">सर्वात शक्तिशाली ते सर्वात कमकुवत इंधुयंत्र</string>
   <string name="illegalPosition">बेकायदेशीर स्थिती</string>
   <string name="threefoldRepetition">तीनदा पुनरावृत्ती</string>
   <string name="claimADraw">बरोबरीत सोडवण्याचा दावा करा</string>
@@ -437,6 +438,7 @@
   <string name="pasteTheFenStringHere">FEN संहिता येथे पेस्ट करा</string>
   <string name="pasteThePgnStringHere">PGN संहिता येथे पेस्ट करा</string>
   <string name="orUploadPgnFile">किंवा PGN निर्यात करा</string>
+  <string name="selectImage">चित्र निवडा</string>
   <string name="continueFromHere">येथून खेळायला सुरवात करा</string>
   <string name="toStudy">अभ्यास</string>
   <string name="importGame">खेळ आयात करा</string>
@@ -459,6 +461,8 @@
     <item quantity="one">%s सक्रिय मित्र</item>
     <item quantity="other">%s सक्रिय मित्र</item>
   </plurals>
+  <string name="friendsOnlineAndPlaying">मित्र ऑनलाईन: %1$s
+मित्र खेळत आहेत: %2$s</string>
   <string name="favoriteOpponents">आवडणारे प्रतिस्पर्धी</string>
   <string name="follow">अनुसरण करा</string>
   <string name="following">अनुयायी</string>
@@ -506,6 +510,7 @@
   <string name="standByX">जरा थांबा %s, खेळाडूंच्या जोड्या लागत आहेत, तयार रहा!</string>
   <string name="pause">विराम</string>
   <string name="resume">परत सुरू करा</string>
+  <string name="stop">थांबा</string>
   <string name="youArePlaying">आपण खेळत आहात!</string>
   <string name="winRate">जिंकण्याचा दर</string>
   <string name="performance">कामगिरी</string>
@@ -559,7 +564,7 @@
   <string name="onlineBots">ऑनलाइन सांगकामे</string>
   <string name="aboutBotsOnLichess">Lichess वरच्या संगणकांबद्दल</string>
   <string name="featuredBots">विशेष संगणक</string>
-  <string name="tryPlayingTheseInnovativeChessEngines">हे नाविन्यपूर्ण बुद्धिबळ यंत्र वापरून पहा! हे आमचे आवडते आहेत.</string>
+  <string name="tryPlayingTheseInnovativeChessEngines">हे नाविन्यपूर्ण बुद्धिबळ इंधुयंत्र वापरून पहा! हे आमचे आवडते आहेत.</string>
   <string name="communityBots">समुदाय संगणक</string>
   <string name="moreChessEnginesCreatedByTheLichessCommunity">Lichess समुदायाने तयार केलेले आणखी काही बुद्धिबळ यंत्र. हे यंत्र त्यांच्या निर्मात्यांद्वारे यजमानीत केले जातात आणि ते नेहमीच उपलब्ध असतीलच असे नाही.</string>
   <string name="name">नाव</string>
@@ -698,6 +703,7 @@
   <string name="aboutX">%s च्याविषयी</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s एक विनामूल्य (%2$s), नि: शुल्क, जाहिराती नसलेले, मुक्त स्रोत बुद्धिबळ सर्व्हर आहे.</string>
   <string name="really">खरंच</string>
+  <string name="lichessUpdates">Lichess पृष्ठ</string>
   <string name="contribute">हातभार लावा</string>
   <string name="changelog">बदल-नोंद</string>
   <string name="termsOfService">सेवा अटी</string>
@@ -783,7 +789,9 @@
   <string name="downloadAnnotated">अवचयन भाष्य</string>
   <string name="downloadRaw">अवचयन मुळ स्थितीत</string>
   <string name="downloadImported">अवचयन आयात</string>
+  <string name="downloadMyGames">माझे खेळ आयात करा</string>
   <string name="downloadAllGames">सर्व खेळांचे अवचयन करा</string>
+  <string name="downloadResults">निकाल आयात करा</string>
   <string name="crosstable">अभिलेख</string>
   <string name="youCanAlsoScrollOverTheBoardToMoveInTheGame">खेळमध्ये जाण्यासाठी आपण पटावर स्क्रोल देखील करू शकता.</string>
   <string name="scrollOverComputerVariationsToPreviewThem">संगणक बदलांचे पूर्वावलोकन करण्यासाठी त्यांचेवर स्क्रोल करा.</string>
@@ -844,6 +852,8 @@
   <string name="hue">रंग</string>
   <string name="boardReset">रंगांना परत पाहिल्यासारखे करा</string>
   <string name="pieceSet">सोंगट्या</string>
+  <string name="showLess">कमी दाखवा</string>
+  <string name="showMore">अधिक दाखवा</string>
   <string name="embedInYourWebsite">तुमच्या वेबसाइटवर टाका</string>
   <string name="usernameAlreadyUsed">हे नाव अगोदर वापरलेले आहे, कृपया अन्य वापरा.</string>
   <string name="usernamePrefixInvalid">वापरकर्तानाव शब्दाने सुरू करा.</string>
@@ -989,6 +999,8 @@
   <string name="onlyMembersOfTeam">फक्त संघाचे सदस्य</string>
   <string name="noRestriction">निर्बंध नाहीत</string>
   <string name="minimumRatedGames">किमान मानांकित केलेले खेळ</string>
+  <string name="minimumAccountAge">खाते उघडण्यासाठी किमान वय</string>
+  <string name="titledPlayersBypassRestriction">पदकप्राप्त खेळाडू या निर्बंधातून मुक्त असतात.</string>
   <string name="minimumRating">कमीत कमी मूल्यांकन</string>
   <string name="maximumWeeklyRating">जास्तीत जास्त आठवढ्यातील मूल्यांकन</string>
   <string name="positionInputHelp">खेळ हव्या त्या स्थितीपासून सुरू करण्याकरिता वैध FEN पेस्ट करा.
@@ -1036,6 +1048,7 @@
   <string name="ourEventTips">कार्यक्रम आयोजित करण्यासाठी आमच्या सल्ला</string>
   <string name="instructions">सूचना</string>
   <string name="showMeEverything">मला सगळं दाखवा</string>
+  <string name="lichessPatronInfo">Lichess ही एक धर्मादाय संस्था असून, आमची आज्ञावली पूर्णपणे मोफत आणि \'मुक्त स्रोत\' स्वरूपाची आहे. आमचा दैनंदिन खर्च, आज्ञावलीचा विकास आणि आशयनिर्मिती यासाठी आम्ही वापरकर्त्यांकडून मिळणाऱ्या देणग्यांवर अवलंबून असतो. आमच्या उदार समुदायाशिवाय ही वेबसाइट सुरू ठेवणे शक्य झाले नसते. आमच्यासोबत जोडल्याबद्दल धन्यवाद!</string>
   <string name="nothingToSeeHere">सध्या येथे पाहण्यासाठी काहीही नाही.</string>
   <string name="stats">आकडेवारी</string>
   <string name="accessibility">सुलभता</string>
@@ -1046,6 +1059,7 @@
   <string name="offline" comment="status of a user">उपस्थित नाही</string>
   <string name="search">शोधा</string>
   <string name="clearSearch">शोध हटवा</string>
+  <string name="searchInX">\"%s\" मध्ये शोधा</string>
   <string name="thereAreNoResultsForX">\"%s\" साठी कोणताही निकाल नाही</string>
   <string name="tags">टॅंग्स</string>
   <string name="enPassant">उत्तीर्ण मध्येचे अधिकार</string>

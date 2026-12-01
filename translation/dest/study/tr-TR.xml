@@ -103,6 +103,10 @@
     <item quantity="one">PGN metninizi buraya yapıştırın, en fazla %s oyuna kadar.</item>
     <item quantity="other">Oyunları PGN metni olarak buraya yapıştırın. Her oyun için yeni bir bölüm oluşturulur. Çalışma, en fazla %s bölüm içerebilir.</item>
   </plurals>
+  <plurals name="onlyFirstNbGamesCanBeImported">
+    <item quantity="one">Sadece ilk oyun içe aktarılabilir. Geri kalanını içe aktarmak için yeni bir çalışma oluşturun.</item>
+    <item quantity="other">Sadece ilk %s oyun içe aktarılabilir. Geri kalanını içe aktarmak için yeni bir çalışma oluşturun.</item>
+  </plurals>
   <string name="urlOfTheGame">Oyunun bağlantısı</string>
   <string name="createChapter">Bölüm oluştur</string>
   <string name="createStudy">Çalışma oluştur</string>

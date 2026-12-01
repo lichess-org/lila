@@ -10,7 +10,6 @@ import lila.core.forum.BusForum.CreatePost
 import lila.core.id.ForumTopicSlug
 import lila.core.perm.Granter as MasterGranter
 import lila.core.shutup.ShutupApi
-import lila.core.timeline.{ ForumPost as TimelinePost, Propagate }
 import lila.db.dsl.{ *, given }
 import lila.memo.CacheApi
 
@@ -43,11 +42,7 @@ final private class ForumTopicApi(
   )(using me: Option[Me]): Fu[Option[(ForumCateg, ForumTopic, Paginator[ForumPost.WithFrag])]] =
     for
       data <- categRepo.byId(categId).flatMapz { categ =>
-        topicRepo
-          .forUser(me)
-          .byTree(categId, slug)
-          .dmap:
-            _.map(categ -> _)
+        topicRepo.forUser(me).byTree(categId, slug).map2(categ -> _)
       }
       res <- data.so: (categ, topic) =>
         lila.mon.forum.topic.view.increment()

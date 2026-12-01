@@ -111,6 +111,12 @@
     <item quantity="many">Вставте сюди PGN-текст. Для кожної створиться окремий розділ. Максимум %s розділів.</item>
     <item quantity="other">Вставте сюди PGN-текст. Для кожної створиться окремий розділ. Максимум %s розділів.</item>
   </plurals>
+  <plurals name="onlyFirstNbGamesCanBeImported">
+    <item quantity="one">Можна імпортувати лише першу гру. Створіть нове дослідження, щоб імпортувати решту.</item>
+    <item quantity="few">Можна імпортувати лише перших %s гри. Створіть нове дослідження, щоб імпортувати решту.</item>
+    <item quantity="many">Можна імпортувати лише перших %s ігор. Створіть нове дослідження, щоб імпортувати решту.</item>
+    <item quantity="other">Можна імпортувати лише перших %s ігор. Створіть нове дослідження, щоб імпортувати решту.</item>
+  </plurals>
   <string name="urlOfTheGame">Посилання на гру</string>
   <string name="createChapter">Створити розділ</string>
   <string name="createStudy">Створити дослідження</string>

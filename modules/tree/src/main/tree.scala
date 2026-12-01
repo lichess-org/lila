@@ -293,7 +293,9 @@ case class Branch(
     comp: Boolean = false,
     clock: Option[Clock] = None, // clock state after the move is played, and the increment applied
     crazyData: Option[Crazyhouse.Data],
-    forceVariation: Boolean = false // cannot be mainline
+    forceVariation: Boolean = false, // cannot be mainline
+    // comments that belong before this move, such as `{or}` in `1. e4 ({or} 1. c4)`
+    startingComments: Node.Comments = Node.Comments(Nil)
 ) extends Node:
 
   val id = UciCharPair(move.uci)
@@ -329,10 +331,13 @@ case class Branch(
   def withClock(clock: Option[Clock]) = copy(clock = clock)
   def withForceVariation(force: Boolean) = copy(forceVariation = force)
 
-  def isCommented = comments.value.nonEmpty
+  def isCommented = comments.nonEmpty || startingComments.nonEmpty
   def setComment(comment: Comment) = copy(comments = comments.set(comment))
-  def deleteComment(commentId: Comment.Id) = copy(comments = comments.delete(commentId))
-  def deleteComments = copy(comments = Comments.empty)
+  def deleteComment(commentId: Comment.Id) = copy(
+    comments = comments.delete(commentId),
+    startingComments = startingComments.delete(commentId)
+  )
+  def deleteComments = copy(comments = Comments.empty, startingComments = Comments.empty)
   def setGamebook(gamebook: Gamebook) = copy(gamebook = gamebook.some)
   def setShapes(s: Shapes) = copy(shapes = s)
   def toggleGlyph(glyph: BaseGlyph) = copy(glyphs = glyphs.toggle(glyph))
@@ -346,6 +351,7 @@ case class Branch(
     copy(
       eval = none,
       comments = Comments(Nil),
+      startingComments = Comments(Nil),
       shapes = Shapes(Nil),
       glyphs = Node.Glyphs.empty
     )
@@ -364,6 +370,7 @@ case class Branch(
     copy(
       shapes = shapes ++ n.shapes,
       comments = comments ++ n.comments,
+      startingComments = startingComments ++ n.startingComments,
       gamebook = n.gamebook.orElse(gamebook),
       glyphs = glyphs.merge(n.glyphs),
       eval = n.eval.orElse(eval),
@@ -385,7 +392,9 @@ object Node:
 
   opaque type Shapes = List[Shape]
   object Shapes extends TotalWrapper[Shapes, List[Shape]]:
-    extension (a: Shapes) def ++(shapes: Shapes): Shapes = (a ::: shapes.value).distinct
+    extension (a: Shapes)
+      def ++(shapes: Shapes): Shapes = (a ::: shapes.value).distinct
+      def nonEmpty = a.nonEmpty
     val empty: Shapes = Nil
 
   case class Glyph(value: BaseGlyph, comp: Boolean = false):
@@ -406,7 +415,8 @@ object Node:
           fromBase(split(glyphs, true).merge(split(other, true)), comp = true)
       def toggle(glyph: BaseGlyph): Glyphs =
         fromBase(split(glyphs, false).toggle(glyph)) ::: glyphs.value.filter(_.comp)
-      def nonEmptyOption: Option[Glyphs] = Option.when(glyphs.nonEmpty)(glyphs)
+      def nonEmpty = glyphs.nonEmpty
+      def nonEmptyOption: Option[Glyphs] = Option.when(nonEmpty)(glyphs)
 
     val empty: Glyphs = Nil
 
@@ -477,8 +487,8 @@ object Node:
       def delete(commentId: Comment.Id): Comments = a.filterNot(_.id == commentId)
       def +(comment: Comment): Comments = comment :: a
       def ++(comments: Comments): Comments = a ::: comments.value
-      def filterEmpty: Comments = a.filter(_.text.value.nonEmpty)
-      def hasLichessComment = a.exists(_.by == Comment.Author.Lichess)
+      def filterEmpty: Comments = a.filterNot(_.text.value.isBlank)
+      def nonEmpty = a.nonEmpty
     val empty = Comments(Nil)
 
   case class Gamebook(deviation: Option[String], hint: Option[String]):
@@ -496,9 +506,8 @@ object Node:
   given shapeWrites: Writes[Shape] = Writes[Shape]:
     case s: Shape.Circle => shapeCircleWrites.writes(s)
     case s: Shape.Arrow => shapeArrowWrites.writes(s)
-  given Writes[Node.Shapes] = Writes[Node.Shapes] { s =>
+  given Writes[Node.Shapes] = Writes[Node.Shapes]: s =>
     JsArray(s.map(shapeWrites.writes))
-  }
 
   given Writes[Comment.Author] = Writes[Comment.Author]:
     case Comment.Author.User(id, name) => Json.obj("id" -> id, "name" -> name)
@@ -528,6 +537,9 @@ object Node:
     import node.*
     try
       val comments = node.comments.flatMap(_.removeMeta)
+      val startingComments = node match
+        case branch: Branch => branch.startingComments.flatMap(_.removeMeta)
+        case _ => Nil
       Json
         .obj(
           "ply" -> ply,
@@ -538,6 +550,7 @@ object Node:
         .add("san", moveOption.map(_.san))
         .add("eval", eval.flatMap(evals.json))
         .add("comments", comments.nonEmpty.option(comments))
+        .add("startingComments", startingComments.nonEmpty.option(startingComments))
         .add("gamebook", gamebook)
         .add("glyphs", glyphs.nonEmptyOption)
         .add("shapes", shapes.nonEmpty.option(shapes))

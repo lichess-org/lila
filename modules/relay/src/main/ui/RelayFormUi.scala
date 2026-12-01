@@ -849,36 +849,54 @@ Team Dogs ; Scooby Doo"""),
           )
         else form3.hidden(form("tier")),
         (tg.isDefined && Granter.opt(_.RelayStream)).option(
-          form3.fieldset("Pinned stream", toggle = form("pinnedStream.url").value.isDefined.some)(
-            form3.split(
-              form3.group(
-                form("pinnedStream.url"),
-                "Stream URL",
-                help = frag(
-                  p("Embed a live stream in the broadcast. Examples:"),
-                  ul(
-                    li("https://www.youtube.com/live/Lg0askmGqvo"),
-                    li("https://www.twitch.tv/tcec_chess_tv")
-                  )
-                ).some,
-                half = true
-              )(form3.input(_)),
-              form3.group(
-                form("pinnedStream.name"),
-                "Stream name",
-                half = true
-              )(form3.input(_))
+          frag(
+            form3.fieldset("Pinned stream", toggle = form("pinnedStream.url").value.isDefined.some)(
+              form3.split(
+                form3.group(
+                  form("pinnedStream.url"),
+                  "Stream URL",
+                  help = frag(
+                    p("Embed a live stream in the broadcast. Examples:"),
+                    streamUrlExamples
+                  ).some,
+                  half = true
+                )(form3.input(_)),
+                form3.group(
+                  form("pinnedStream.name"),
+                  "Stream name",
+                  half = true
+                )(form3.input(_))
+              ),
+              form3.split(
+                form3.group(
+                  form("pinnedStream.text"),
+                  "Stream link label",
+                  help = frag(
+                    "Optional. Show a label on the image link to your live stream.",
+                    br,
+                    "Example: 'Watch us live on YouTube!'"
+                  ).some
+                )(form3.input(_))
+              )
             ),
-            form3.split(
-              form3.group(
-                form("pinnedStream.text"),
-                "Stream link label",
-                help = frag(
-                  "Optional. Show a label on the image link to your live stream.",
-                  br,
-                  "Example: 'Watch us live on YouTube!'"
-                ).some
-              )(form3.input(_))
+            form3.fieldset(
+              "Extra streams",
+              toggle = form("extraStreams[0].url").value.isDefined.some
+            )(
+              p(cls := "form-help")(
+                "Additional YouTube or Twitch streams, listed in the streamers menu next to Lichess streamers. Example URLs:"
+              ),
+              streamUrlExamples(cls := "form-help"),
+              br,
+              (0 until RelayTourForm.maxExtraStreams).map: i =>
+                form3.split(
+                  form3.group(form(s"extraStreams[$i].url"), s"Stream URL #${i + 1}", half = true)(
+                    form3.input(_)
+                  ),
+                  form3.group(form(s"extraStreams[$i].name"), s"Stream name #${i + 1}", half = true)(
+                    form3.input(_)
+                  )
+                )
             )
           )
         ),
@@ -889,6 +907,11 @@ Team Dogs ; Scooby Doo"""),
           )(form3.textarea(_)(rows := 4))
         )
       )
+
+  private def streamUrlExamples = ul(
+    li("https://www.youtube.com/live/Lg0askmGqvo"),
+    li("https://www.twitch.tv/tcec_chess_tv")
+  )
 
   private def nameHelp = small(cls := "form-help relay-name-help text none", dataIcon := Icon.Language)
 

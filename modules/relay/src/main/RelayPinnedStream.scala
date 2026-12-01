@@ -6,32 +6,25 @@ import scala.jdk.CollectionConverters.*
 
 import lila.core.config.NetDomain
 
-case class RelayPinnedStream(name: String, url: URL, text: Option[String]):
+trait RelayStream:
 
-  import RelayPinnedStream.*
+  val name: String
+  val url: URL
 
-  def upstream: Option[RelayPinnedStream.Upstream] =
-    parseYoutube.orElse(parseTwitch)
+  import RelayStream.*
 
-  def parseYoutube: Option[Youtube] =
-    if List("www.youtube.com", "youtube.com", "youtu.be").contains(url.host.toString) then
-      url.pathSegments.asScala.toList match
-        case List("live", id) => Option(Youtube(id))
-        case _ => Option(url.queryParameter("v")).map(Youtube.apply)
-    else None
+  def upstream: Option[Upstream] = upstreamOf(url)
 
-  // https://www.twitch.tv/tcec_chess_tv
-  def parseTwitch: Option[Twitch] =
-    url.host.toString
-      .endsWith("twitch.tv")
-      .so:
-        url.pathSegments.asScala.toList match
-          case List(id) => Twitch(id).some
-          case _ => none
+  def urlPairs(round: RelayRound)(using NetDomain): Option[(String, String)] =
+    upstream.ifFalse(round.isFinished).map(_.urls.toPair)
 
-object RelayPinnedStream:
+case class RelayPinnedStream(name: String, url: URL, text: Option[String]) extends RelayStream
+
+case class RelayExtraStream(name: String, url: URL) extends RelayStream
+
+object RelayStream:
   case class Urls(embed: NetDomain => String, redirect: String):
-    def toPair(domain: NetDomain) = (embed(domain), redirect)
+    def toPair(using domain: NetDomain) = (embed(domain), redirect)
   sealed trait Upstream:
     def urls: Urls
   case class Youtube(id: String) extends Upstream:
@@ -44,3 +37,22 @@ object RelayPinnedStream:
       parent => s"https://player.twitch.tv/?channel=${id}&parent=${parent}&autoplay=true",
       s"https://www.twitch.tv/${id}"
     )
+
+  def upstreamOf(url: URL): Option[Upstream] =
+    parseYoutube(url).orElse(parseTwitch(url))
+
+  private def parseYoutube(url: URL): Option[Youtube] =
+    if List("www.youtube.com", "youtube.com", "youtu.be").contains(url.host.toString) then
+      url.pathSegments.asScala.toList match
+        case List("live", id) => Option(Youtube(id))
+        case _ => Option(url.queryParameter("v")).map(Youtube.apply)
+    else None
+
+  // https://www.twitch.tv/tcec_chess_tv
+  private def parseTwitch(url: URL): Option[Twitch] =
+    url.host.toString
+      .endsWith("twitch.tv")
+      .so:
+        url.pathSegments.asScala.toList match
+          case List(id) => Twitch(id).some
+          case _ => none

@@ -119,10 +119,10 @@ final class ChapterRepo(val coll: AsyncColl)(using Executor, org.apache.pekko.st
     coll(_.updateField(bid(chapter.id), "tags", chapter.tags)).void
 
   def setShapes(shapes: lila.tree.Node.Shapes) =
-    setNodeValue(F.shapes, shapes.value.nonEmpty.option(shapes))
+    setNodeValue(F.shapes, shapes.nonEmpty.option(shapes))
 
   def setComments(comments: lila.tree.Node.Comments) =
-    setNodeValue(F.comments, comments.value.nonEmpty.option(comments))
+    setNodeValue(F.comments, comments.nonEmpty.option(comments))
 
   def setGamebook(gamebook: lila.tree.Node.Gamebook) =
     setNodeValue(F.gamebook, gamebook.nonEmpty.option(gamebook))

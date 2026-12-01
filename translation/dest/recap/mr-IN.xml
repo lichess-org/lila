@@ -6,6 +6,8 @@
 	<string name="noGamesText">तुम्ही ह्या वर्षी काहीच खेळ खेळले नाही.</string>
 	<string name="gamesYouWon" comment="%s is the number of games won">आणि %s तुम्ही जिंकलात!</string>
 	<string name="gamesNextQuestion">पण इथपर्यंत पोहोचायला तुम्हाला काय करावे लागले?</string>
+	<string name="timeSpentPlaying" comment="Title above a clock and the time the user spent playing chess this year">खेळण्यात घालवलेले वेळ</string>
+	<string name="timeDedication" comment="Shown to players who played more than 10 days of chess this year">हे तर खऱ्या अर्थाने समर्पित असणे होय!</string>
 	<string name="timeHowManyMoves">ह्या वेळात तुम्ही किती चाले खेळली?</string>
 	<plurals name="nbMovesPlayed">
 		<item quantity="one">%s चाल खेळली</item>
@@ -48,5 +50,21 @@
 		<item quantity="one">%s कोडी सोडवली</item>
 		<item quantity="other">%s कोड्या सोडवल्या</item>
 	</plurals>
-	<string name="recapReady" comment="%s is the year of the recap">तुमचे %s संक्षेप तयार आहे</string>
+	<string name="donateNotToday">आज नको</string>
+	<string name="donateAnotherAmount" comment="Link to the donation page, where any amount can be chosen">इतर रक्कम दान करा</string>
+	<string name="donateCharity">Lichess ही एक धर्मादाय संस्था आहे</string>
+	<string name="donateUptimeCosts" comment="%1$s is a duration e.g. '5 minutes'. %2$s is an amount of money e.g. '$7.50'">जगभरात %1$s साठी Lichess सुरू ठेवण्यास, आम्हाला %2$s खर्च येतो.</string>
+	<string name="donateSameAs" comment="%s is something that costs about the same, e.g. 'a Starbucks coffee in New York'">ते जवळपास %s एवढेच आहे</string>
+	<string name="donateAnchorNewYork">न्यू यॉर्क मधली एक कॉफी</string>
+	<string name="donateAnchorLondon">इंग्रधऱ्यामधील एक ग्लास बिअर</string>
+	<string name="donateAnchorParis">पॅरिस मधली एक ग्लास वाईन</string>
+	<string name="donateAnchorBerlin">बर्लिन मधले डोनर कबाब</string>
+	<string name="donateAnchorTokyo">टोकीयो मधील एक रामेन चा बाउल</string>
+	<string name="donateAnchorSaoPaulo">साओ पाउलो मधील एक प्लेट फेओहाडा</string>
+	<string name="donateAnchorCapeTown">कॅप टाउन मधील एक चित्रपटाची तिकीट</string>
+	<string name="donateAnchorMelbourne">मेलबर्न मधील एक फ्लॅट व्हाईट आणि पेस्त्री</string>
+	<string name="donateInThoseMinutes" comment="%s is a duration e.g. '5 minutes'. Followed by numbers of moves, games, players and games analysed by Stockfish">त्या %s, Lichess बघेल</string>
+	<string name="donateReplay">माझा सारांश पुन्हा ऐकवा</string>
+	<string name="donateChangedMyMind">माझा विचार बदलला</string>
+	<string name="recapReady" comment="%s is the year of the recap">तुमचे %s संक्षेप तयार आहे!</string>
 </resources>

@@ -14,6 +14,7 @@ object Node:
     val check = "c"
     val shapes = "h"
     val comments = "co"
+    val startingComments = "sc"
     val gamebook = "ga"
     val glyphs = "g"
     val score = "e"
@@ -24,12 +25,14 @@ object Node:
 
   object Comments:
     def hasComp(comments: TreeNode.Comments): Boolean = comments.value.exists(_.comp)
+    def hasNonComp(comments: TreeNode.Comments): Boolean = comments.value.exists(!_.comp)
     def withoutComp(comments: TreeNode.Comments): TreeNode.Comments =
       TreeNode.Comments(comments.value.filterNot(_.comp))
 
   object Glyphs:
     def withoutComp(glyphs: TreeNode.Glyphs): TreeNode.Glyphs =
       TreeNode.Glyphs(glyphs.value.filterNot(_.comp))
+    def hasNonComp(glyphs: TreeNode.Glyphs): Boolean = glyphs.value.exists(!_.comp)
 
   object extensions:
 
@@ -41,8 +44,9 @@ object Node:
       def hasNonComp: Boolean =
         nodes.toList.exists: node =>
           !node.comp ||
-            Comments.withoutComp(node.comments).value.nonEmpty ||
-            Glyphs.withoutComp(node.glyphs).value.nonEmpty ||
+            Comments.hasNonComp(node.comments) ||
+            Comments.hasNonComp(node.startingComments) ||
+            Glyphs.hasNonComp(node.glyphs) ||
             node.children.hasNonComp
 
       def deleteNodeAt(path: UciPath): Option[Branches] =

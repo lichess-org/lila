@@ -18,7 +18,7 @@ import { VideoPlayer } from './videoPlayer';
 
 export const relayTabs = ['overview', 'boards', 'teams', 'players', 'stats', 'team-results'] as const;
 export type RelayTab = (typeof relayTabs)[number];
-type StreamInfo = [UserId, { name: string; lang: string }];
+type StreamInfo = [string, { name: string; lang: string }];
 
 export default class RelayCtrl {
   readonly round: RelayRound;
@@ -108,11 +108,10 @@ export default class RelayCtrl {
         },
         this.redraw,
       );
-    const pinnedName = this.isPinnedStreamOngoing() && data.pinned?.name;
-    if (pinnedName) this.streams.push(['ps', { name: pinnedName, lang: '' }]);
+    const curatedStreams = this.curatedStreams();
+    this.streams.push(...curatedStreams);
     pubsub.on('socket.in.crowd', d => {
-      const s = d.streams?.slice() ?? [];
-      if (pinnedName) s.unshift(['ps', { name: pinnedName, lang: '' }]);
+      const s: StreamInfo[] = [...curatedStreams, ...(d.streams ?? [])];
       if (this.streams.length === s.length && this.streams.every(([id], i) => id === s[i][0])) return;
       this.streams = s;
       this.redraw();
@@ -211,10 +210,20 @@ export default class RelayCtrl {
 
   isStreamer = () => this.streams.some(([id]) => id === myUserId());
 
-  isPinnedStreamOngoing = () => {
-    if (!this.data.pinned) return false;
-    if (this.round.finishedAt) return false;
-    return Date.now() >= this.round.startsAt! - 1000 * 3600;
+  private readonly isRoundStreamable = () =>
+    !this.round.finishedAt && Date.now() >= this.round.startsAt! - 1000 * 3600;
+
+  isPinnedStreamOngoing = () => !!this.data.pinned && this.isRoundStreamable();
+
+  // admin-curated streams, listed before the Lichess streamers
+  private readonly curatedStreams = (): StreamInfo[] => {
+    if (!this.isRoundStreamable()) return [];
+    const streams: StreamInfo[] = (this.data.extraStreams ?? []).map((name, i) => [
+      `xs:${i}`,
+      { name, lang: '' },
+    ]);
+    if (this.data.pinned) streams.unshift(['ps', { name: this.data.pinned.name, lang: '' }]);
+    return streams;
   };
 
   userClosedTheVideoEmbed() {

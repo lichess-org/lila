@@ -1,6 +1,6 @@
 package lila.forum
 
-import lila.core.id.{ ForumCategId, ForumTopicSlug }
+import lila.core.id.ForumCategId
 import lila.core.perm.Granter
 import lila.core.team.Access
 
@@ -52,8 +52,17 @@ final class ForumAccess(
       topic.userId.so: topicAuthor =>
         relationApi.fetchBlocks(topicAuthor, me)
 
-  def restrictedDiagnostic(categId: ForumCategId, slug: ForumTopicSlug)(using me: Option[Me]): Boolean =
-    categId == ForumCateg.diagnosticId &&
-      !me.exists(me => slug == ForumTopic.problemReportSlug(me.userId)) &&
+  def restrictedDiagnostic(topic: ForumTopic)(using me: Option[Me]): Boolean =
+    topic.categId == ForumCateg.diagnosticId &&
+      !me.exists(me => topic.slug == ForumTopic.problemReportSlug(me.userId)) &&
       !Granter.opt(_.ModerateForum) &&
       !Granter.opt(_.Diagnostics)
+
+  import play.api.mvc.{ Result, Results }
+  def CategGrantWrite[A <: Result](categId: ForumCategId, tryingToPostAsMod: Boolean = false)(
+      a: => Fu[A]
+  )(using Option[Me]): Fu[Result] =
+    isGrantedWrite(categId, tryingToPostAsMod)
+      .flatMap:
+        if _ then a
+        else fuccess(Results.Forbidden("You cannot post to this category"))
