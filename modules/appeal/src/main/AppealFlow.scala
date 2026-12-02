@@ -1,5 +1,7 @@
 package lila.appeal
 
+import java.time.ZoneOffset
+
 opaque type NodeId = String
 object NodeId extends OpaqueString[NodeId]
 opaque type AnswerId = String
@@ -40,7 +42,14 @@ case class ActionNode(
     id: NodeId,
     text: String,
     effects: List[AppealEffect] = Nil
-) extends AppealNode
+) extends AppealNode:
+  def withDate: String =
+    """in (\d+) months""".r.replaceAllIn(
+      text,
+      m =>
+        val date = nowInstant.atZone(ZoneOffset.UTC).toLocalDate.plusDays(m.group(1).toInt * 30)
+        s"${m.matched} ($date)"
+    )
 
 case class AnswerBranch(id: AnswerId, answer: String, nextNodeId: NodeId)
 

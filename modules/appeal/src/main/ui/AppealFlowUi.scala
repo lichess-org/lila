@@ -278,7 +278,7 @@ final class AppealFlowUi(helpers: Helpers, ui: AppealUi)(using NetDomain):
       case an: ActionNode =>
         div(cls := "appeal__choice__followup appeal__choice__followup--steps")(
           interleave(
-            List[Frag](previewBox("action", "Message", an.text)) ++ an.effects.map(effectBox),
+            List[Frag](previewBox("action", "Message", an.withDate)) ++ an.effects.map(effectBox),
             div(cls := "appeal__choice__arrow", aria.hidden := "true")
           )
         )

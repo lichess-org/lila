@@ -87,7 +87,8 @@ final class AppealApi(
   private def autoAdvance(appeal: Appeal): (Appeal, List[AppealEffect]) =
     appeal.nextNode match
       case Some(node: ActionNode) =>
-        val appealWithEvent = appeal.postEvent(ActionEvent(UserId.lichess, node.id, node.text, nowInstant))
+        val appealWithEvent =
+          appeal.postEvent(ActionEvent(UserId.lichess, node.id, node.withDate, nowInstant))
         val appealWithEffects = node.effects.foldLeft(appealWithEvent)(applyEffect)
         (appealWithEffects, node.effects)
       case _ => (appeal, Nil)
