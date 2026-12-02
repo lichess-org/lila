@@ -49,17 +49,13 @@ export interface LobbyOpts {
   hasUnreadLichessMessage: boolean;
   playban: boolean;
   showRatings: boolean;
-  data: LobbyData & LobbyHooksData;
+  data: LobbyData;
   bots?: boolean;
 }
 
 export interface LobbyMe {
   isBot: boolean;
   username: string;
-}
-
-export interface LobbyHooksData {
-  hooks: Hook[];
 }
 
 export interface LobbyData {

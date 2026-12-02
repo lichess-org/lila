@@ -6,10 +6,6 @@ export default class LobbyHooks {
   stepping = false;
   myIds: Set<string> = new Set();
 
-  constructor(hooks: Hook[]) {
-    this.hooks = hooks;
-  }
-
   count = () => this.hooks.length;
 
   init = (hook: Hook) => {

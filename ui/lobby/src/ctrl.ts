@@ -58,7 +58,7 @@ export default class LobbyController {
     this.me = opts.data.me;
     this.pools = opts.pools;
     this.playban = opts.playban;
-    this.hooks = new LobbyHooks(opts.data.hooks || []);
+    this.hooks = new LobbyHooks();
     this.filter = new Filter(storage.make('lobby.filter'), this);
     this.setupCtrl = new SetupController(this);
     seekRepo.initAll(this);
