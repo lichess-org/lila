@@ -225,6 +225,7 @@ final class AuthUi(helpers: Helpers):
                   input(
                     id := "new-email",
                     tpe := "email",
+                    autocomplete := "email",
                     required,
                     name := "email",
                     value := form.flatMap(_("email").value).getOrElse(email.value),

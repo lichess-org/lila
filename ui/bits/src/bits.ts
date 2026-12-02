@@ -1,3 +1,4 @@
+import { wireFormValidation } from 'lib/form/validation';
 import { spinnerHtml } from 'lib/view';
 import { text } from 'lib/xhr';
 
@@ -245,6 +246,7 @@ function validateEmail() {
   email.addEventListener('input', function () {
     email.setCustomValidity(email.validity.patternMismatch ? currentError : '');
   });
+  wireFormValidation(email.form!);
 }
 
 function emailErrorCheck() {

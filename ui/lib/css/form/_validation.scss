@@ -1,0 +1,14 @@
+:is(input, select, textarea):user-invalid {
+  border-color: $c-error;
+}
+
+:is(input, select, textarea):user-invalid + .error-msg {
+  display: block;
+}
+
+.error-msg {
+  display: none;
+  color: $c-error;
+  font-size: 90%;
+  margin-top: 0.25rem;
+}
