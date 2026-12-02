@@ -196,7 +196,7 @@ export class EditDialog {
     this.janitor?.cleanup();
     this.panes = new Panes();
     const el = this.view.querySelector('.edit-bot') as HTMLElement;
-    el.innerHTML = '';
+    el.replaceChildren();
     el.appendChild(this.botCardEl);
     el.appendChild(buildFromSchema(this, ['behavior']).el);
     el.appendChild(buildFromSchema(this, ['bot_filters']).el);

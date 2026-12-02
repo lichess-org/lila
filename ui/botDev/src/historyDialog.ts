@@ -72,7 +72,7 @@ class HistoryDialog {
         author: myUserId() ?? 'anonymous',
       });
     const versionsEl = this.view.querySelector('.versions') as HTMLElement;
-    versionsEl.innerHTML = '';
+    versionsEl.replaceChildren();
     for (const bot of this.versions) {
       const isLive =
         bot === env.bot.localBots[this.host.uid] || bot === this.versions[this.versions.length - 1];
@@ -156,7 +156,7 @@ class HistoryDialog {
 
   json(hover?: BotVersionInfo) {
     const json = this.view.querySelector('.json') as HTMLElement;
-    json.innerHTML = '';
+    json.replaceChildren();
     const changes = diff(
       stringify(this.selected, { indent: 2, maxLength: 80 }),
       stringify(hover ?? this.selected, { indent: 2, maxLength: 80 }),
