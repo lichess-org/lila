@@ -9,7 +9,20 @@ import { makeConfig as makeCgConfig } from 'lib/puz/view/chessground';
 import renderClock from 'lib/puz/view/clock';
 import renderHistory from 'lib/puz/view/history';
 import { playModifiers, renderCombo } from 'lib/puz/view/util';
-import { onInsert, icon, div, main, button, dataIcon, a, strong, span, p, type VNode } from 'lib/view';
+import {
+  onInsert,
+  icon,
+  div,
+  main,
+  button,
+  dataIcon,
+  a,
+  strong,
+  span,
+  p,
+  type VNode,
+  type MaybeVNodes,
+} from 'lib/view';
 
 import config from '@/config';
 import type StormCtrl from '@/ctrl';
@@ -40,7 +53,7 @@ const chessground = (ctrl: StormCtrl): VNode =>
 
 const renderBonus = (bonus: number) => `${bonus}s`;
 
-const renderPlay = (ctrl: StormCtrl): (VNode | undefined)[] => {
+const renderPlay = (ctrl: StormCtrl): MaybeVNodes => {
   const run = ctrl.run;
   const now = getNow();
   const start = now - ctrl.duration;
