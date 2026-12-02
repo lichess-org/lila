@@ -115,7 +115,9 @@ Did you ever get help from a chess engine during a game?""",
           Answerer.Mod,
           "Does user have many infractions?",
           NonEmptyList.of(
-            AnswerBranch(AnswerId("yes"), "Yes", NodeId("wait-6-months")),
+            AnswerBranch(AnswerId("yes-3"), "Yes (3 months)", NodeId("wait-3-months")),
+            AnswerBranch(AnswerId("yes-6"), "Yes (6 months)", NodeId("wait-6-months")),
+            AnswerBranch(AnswerId("yes-12"), "Yes (12 months)", NodeId("wait-12-months")),
             AnswerBranch(AnswerId("no"), "No", NodeId("second-chance"))
           )
         ),
@@ -154,10 +156,26 @@ Did you ever get help from a chess engine during a game?""",
           )
         ),
         ActionNode(
+          NodeId("wait-3-months"),
+          """At least two accounts controlled by you or related to this account have broken our fair play rules (https://lichess.org/terms-of-service).
+
+Please appeal again in 3 months, as we will not give another chance before then. Do not create any new accounts until you appeal again.
+
+We do not remove restrictions from accounts marked correctly for external assistance. Hence, following a review after the waiting period, we may allow you a separate account to resume playing without restrictions."""
+        ),
+        ActionNode(
           NodeId("wait-6-months"),
           """At least two accounts controlled by you or related to this account have broken our fair play rules (https://lichess.org/terms-of-service).
 
 Please appeal again in 6 months, as we will not give another chance before then. Do not create any new accounts until you appeal again.
+
+We do not remove restrictions from accounts marked correctly for external assistance. Hence, following a review after the waiting period, we may allow you a separate account to resume playing without restrictions."""
+        ),
+        ActionNode(
+          NodeId("wait-12-months"),
+          """At least two accounts controlled by you or related to this account have broken our fair play rules (https://lichess.org/terms-of-service).
+
+Please appeal again in 12 months, as we will not give another chance before then. Do not create any new accounts until you appeal again.
 
 We do not remove restrictions from accounts marked correctly for external assistance. Hence, following a review after the waiting period, we may allow you a separate account to resume playing without restrictions."""
         ),
