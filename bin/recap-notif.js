@@ -2,7 +2,14 @@
 
 import { MongoClient } from 'mongodb';
 
+const year = 2026;
+const dry = true;
+
 const oauthToken = process.env.OAUTH_TOKEN;
+if (!dry && !oauthToken) {
+  console.error('OAUTH_TOKEN env var is required to send notifications');
+  process.exit(1);
+}
 
 const sec = new MongoClient(
   'mongodb://127.0.0.1:27117/lichess?directConnection=true&serverSelectionTimeoutMS=2000&appName=recat-notif',
@@ -19,9 +26,6 @@ const colls = {
   user_perf: sec.db().collection('user_perf'),
   user4: sec.db().collection('user4'),
 };
-
-const year = 2026;
-const dry = true;
 
 let countAll = 0;
 let countSent = 0;
