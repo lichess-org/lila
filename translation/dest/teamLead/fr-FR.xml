@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="permPublicName">Publique</string>
-  <string name="permPublicDesc">Figurer en tant que chef sur la page de l\'équipe</string>
+  <string name="permPublicDesc">Figurer comme chef sur la page de l\'équipe</string>
   <string name="permSettingsName">Paramètres</string>
   <string name="permSettingsDesc">Modifier les paramètres et la description de l\'équipe</string>
   <string name="permTourName">Tournois</string>
@@ -32,7 +32,7 @@
   <string name="declinedRequests">Demandes refusées</string>
   <string name="newTeamUpdate">Nouvelle mise à jour – équipe</string>
   <string name="teamUpdatesPerWeek">Vous pouvez envoyer jusqu\'à %1$s mises à jour d\'équipe par semaine. Il reste &lt;strong&gt;%2$s&lt;/strong&gt; mises à jour jusqu\'au %3$s.</string>
-  <string name="youWayWantToLinkOneOfTheseTournaments">Souhaitez-vous rejoindre l\'un de ces prochains tournois ?</string>
+  <string name="youWayWantToLinkOneOfTheseTournaments">Souhaitez-vous ajouter un lien pour un de ces prochains tournois ?</string>
   <string name="teamIntroductionHelp">Brève description affichée dans la liste des équipes. Maximum de 200 caractères.</string>
   <string name="teamDescriptionHelp">Description complète affichée sur la page de l\'équipe.</string>
   <string name="closeTeam">Fermer l\'équipe</string>
@@ -44,7 +44,7 @@
   <string name="oneTeamPerLine">Une équipe par ligne. Utilisez l\'auto-complétion.</string>
   <string name="oneTeamPerLineHelp">Vous pouvez copier-coller cette liste d\'un tournoi à l\'autre!
 
-Vous ne pouvez pas supprimer une équipe si un joueur a déjà joint le tournoi.</string>
+Vous ne pouvez pas supprimer une équipe si un joueur s\'est déjà joint au tournoi.</string>
   <string name="numberOfLeadsPerTeam">Nombre de leaders par équipe. La somme de leurs résultats constituera celui de l\'équipe.</string>
   <string name="numberOfLeadsPerTeamHelp">Vous ne devez pas modifier ce nombre après le début du tournoi !</string>
   <string name="teamIntroPrompt">Présentez votre équipe !</string>

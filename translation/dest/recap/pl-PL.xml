@@ -155,5 +155,6 @@
 	<string name="donateNoWorries">Nie martw się! Każda forma wsparcia ze strony społeczności jest dla nas niezwykle ważna, a samo bycie tutaj również jest formą wsparcia.</string>
 	<string name="donateReplay">Odtwórz ponownie moje podsumowanie</string>
 	<string name="donateChangedMyMind">Zmieniłem zdanie</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Twoje podsumowanie roku na Lichess</string>
 	<string name="recapReady" comment="%s is the year of the recap">Twoje podsumowanie roku %s jest gotowe!</string>
 </resources>

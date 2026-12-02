@@ -64,6 +64,7 @@
   <string name="falsePositives">Tizimda baʼzan xatoliklar (false positives) uçrab turadi, buning uçun uzr söraymiz.</string>
   <string name="ifLegit">Agar arizangiz asosli bölsa, blokni imkon qadar tezroq yeçamiz.</string>
   <string name="accountLost">Biroq, agar haqiqatan ham kompyuter yordamidan (dvigatel) foydalangan bölsangiz — hatto bir marta bölsa ham — afsuski, akkauntingizni qaytarib bölmaydi.</string>
+  <string name="admitMistakeForNewAccount">Agar yangi akkaunt oçişga ruxsat berilişini istasangiz, ğirromlik qilganingizni inkor etmang. Buning örniga qilgan işingizni tan oling va buni xato deb tuşunganingizni körsating.</string>
   <string name="otherRestriction">Boşqa çeklovlar</string>
   <string name="collaboration">Hamkorlik, huquqiy va tijoriy masalalar</string>
   <string name="monetizing">Lichessʼdan daromad oliş (monetizatsiya)</string>

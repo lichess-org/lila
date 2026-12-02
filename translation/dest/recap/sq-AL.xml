@@ -82,5 +82,6 @@
 	<string name="donateAnchorCapeTown">një biletë kinemaje në Kejp Taun</string>
 	<string name="donateNoWorries">Mos u bëni merak! Tërë format e përkrahjes nga bashkësia janë jetike për ne dhe kjo përfshin edhe thjesht të qenët këtu.</string>
 	<string name="donateChangedMyMind">Ndërrova mendje</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Përmbledhja Juaj Lichess</string>
 	<string name="recapReady" comment="%s is the year of the recap">Përmbledhja juaj për %s është gati!</string>
 </resources>

@@ -184,6 +184,7 @@
     <item quantity="one">%s parti</item>
     <item quantity="other">%s partier</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (%2$s ratede)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="one">%1$s rating over %2$s parti</item>
     <item quantity="other">%1$s rating over %2$s partier</item>
@@ -281,6 +282,7 @@
     <item quantity="other">%s taktikopgaver</item>
   </plurals>
   <string name="gamesPlayed">Antal partier spillet</string>
+  <string name="timeSpentPlaying">Tid brugt på at spille</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">%s parti med dig</item>
     <item quantity="other">%s partier med dig</item>
@@ -831,6 +833,7 @@ Venner der spiller: %2$s</string>
   <string name="quickPairing">Hurtig parring</string>
   <string name="lobby">Lobbyen</string>
   <string name="anonymous">Anonym</string>
+  <string name="yourScoreLabel">Din score</string>
   <string name="yourScore">Din score: %s</string>
   <string name="language">Sprog</string>
   <string name="allLanguages">Alle sprog</string>

@@ -110,5 +110,6 @@
 	<string name="donateNoWorries">ご心配なく！　チェスコミュニティからの支援はどんな形でも貴重であり、ただ Lichess にいることも支援のうちです。</string>
 	<string name="donateReplay">まとめを再表示</string>
 	<string name="donateChangedMyMind">気が変わった</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">あなたの Lichess のまとめ</string>
 	<string name="recapReady" comment="%s is the year of the recap">%s 年のまとめが用意できました！</string>
 </resources>
