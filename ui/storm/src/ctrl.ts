@@ -97,7 +97,7 @@ export default class StormCtrl implements PuzCtrl {
 
   userMove = (orig: Key, dest: Key): void => {
     if (!this.promotion.start(orig, dest, { submit: this.playUserMove })) this.playUserMove(orig, dest);
-    else if (this.keyboardMove) this.updateKeyboardMove(this.makeCgOpts().fen, false);
+    else if (this.keyboardMove) this.updateKeyboardMove(this.run.current.makeFen(), false);
   };
 
   playUserMove = (orig: Key, dest: Key, promotion?: Role): void => {
@@ -201,7 +201,7 @@ export default class StormCtrl implements PuzCtrl {
       redraw,
       flipNow: this.flip,
     });
-    this.updateKeyboardMove(this.makeCgOpts().fen, cg.state.turnColor === this.run.pov, cg);
+    this.updateKeyboardMove(this.run.current.makeFen(), cg.state.turnColor === this.run.pov, cg);
     redraw();
   };
 
