@@ -223,14 +223,13 @@ export default class LobbyController {
   clickHook = async (id: string) => {
     const hook = this.hooks.find(id);
     if (!hook || hook.disabled || this.hooks.stepping || this.redirecting) return;
-    if (hook.action === 'cancel' || (await variantConfirm(hook.variant)))
-      this.socket.send(hook.action, hook.id);
+    if (hook.action === 'cancel' || (await variantConfirm(hook.perf))) this.socket.send(hook.action, hook.id);
   };
 
   clickSeek = async (id: string) => {
     const seek = seekRepo.find(this, id);
     if (!seek || this.redirecting) return;
-    if (seek.action === 'cancelSeek' || (await variantConfirm(seek.variant?.key)))
+    if (seek.action === 'cancelSeek' || (await variantConfirm(seek.perf.key)))
       this.socket.send(seek.action, seek.id);
   };
 

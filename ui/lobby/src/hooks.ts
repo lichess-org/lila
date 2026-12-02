@@ -14,7 +14,6 @@ export default class LobbyHooks {
 
   init = (hook: Hook) => {
     hook.action = this.myIds.has(hook.id) ? 'cancel' : 'join';
-    hook.variant = hook.variant || 'standard';
   };
 
   initAll = () => {

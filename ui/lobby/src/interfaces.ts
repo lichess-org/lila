@@ -14,7 +14,6 @@ export interface Hook {
   t: number; // time
   s: number; // speed
   i: number; // increment
-  variant: VariantKey;
   perf: Exclude<Perf, 'fromPosition'>;
   prov?: true; // is rating provisional
   u?: string; // username

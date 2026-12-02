@@ -7,6 +7,7 @@ import { profileUrl } from 'lib/view/userLink';
 import type LobbyController from '@/ctrl';
 import { sort as sortHooks } from '@/hooks';
 import type { Hook } from '@/interfaces';
+import { variantOf } from '@/variant';
 
 function renderHook(ctrl: LobbyController, hook: Hook) {
   return tr(
@@ -35,7 +36,7 @@ function renderHook(ctrl: LobbyController, hook: Hook) {
   );
 }
 
-const isStandard = (value: boolean) => (hook: Hook) => (hook.variant === 'standard') === value;
+const isStandard = (value: boolean) => (hook: Hook) => (variantOf(hook) === 'standard') === value;
 
 const isMine = (hook: Hook) => hook.action === 'cancel';
 
@@ -103,7 +104,7 @@ export const render = (ctrl: LobbyController, allHooks: Hook[]) => {
     ),
     tbody(
       {
-        class: { stepping: ctrl.stepping },
+        class: { stepping: ctrl.hooks.stepping },
         hook: bind(
           'click',
           async e => {
