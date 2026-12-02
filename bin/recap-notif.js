@@ -109,12 +109,12 @@ async function sendToRandomOfflinePlayers() {
   const grouper = group(100);
   grouper.next();
   const process = async user => {
-    countAll++;
+    if (user) countAll++;
     const batch = grouper.next(user).value;
     if (batch) {
       const newUsers = await filterNewUsers(batch);
       newUsers.forEach(sendToUser);
-      if (countAll % 1000 === 0) {
+      if (user && countAll % 1000 === 0) {
         console.log(
           `+ ${countSent - lastPrinted} = ${countSent} / ${countAll} | ${user.createdAt.toLocaleDateString('fr')}`,
         );
@@ -134,7 +134,7 @@ async function sendToRandomOfflinePlayers() {
     marks: { $nin: ['boost', 'engine', 'troll'] },
   });
   for await (const user of userCursor) await process(user);
-  process(); // flush the generator
+  await process(); // flush the generator
 }
 
 await sendToRandomOfflinePlayers();
