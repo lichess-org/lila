@@ -27,10 +27,10 @@
   --c-clas: rgb(88 28 135);
   --c-future: hsl(274 48% 60%);
   --c-page-mask: hsl(0 0% 0% / 0.6);
-  --c-metal-top: hsl(var(---site-hue) 7% 19%);
-  --c-metal-bottom: hsl(var(---site-hue) 5% 16%);
-  --c-metal-top-hover: hsl(var(---site-hue) 7% 22%);
-  --c-metal-bottom-hover: hsl(var(---site-hue) 5% 19%);
+  --c-metal-top: hsl(var(---site-hue) 7% 18%);
+  --c-metal-bottom: hsl(var(---site-hue) 5% 15%);
+  --c-metal-top-hover: hsl(var(---site-hue) 7% 21%);
+  --c-metal-bottom-hover: hsl(var(---site-hue) 5% 18%);
   --c-font-dim: hsl(0 0% 58%);
   --c-font-dimmer: hsl(from var(--c-font) h s 42%);
   --c-font-clear: hsl(from var(--c-font) h s 80%);
@@ -42,8 +42,8 @@
   --c-chat-host-bg: rgb(78 122 29 / 0.4);
   --c-chat-mention-bg: rgb(59 92 22 / 0.4);
   --c-fancy: hsl(294 62% 48%);
-  --c-border: hsl(0 0% 23%);
-  --c-border-page: hsl(0 0% 20%);
+  --c-border: hsl(0 0% 21%);
+  --c-border-page: hsl(0 0% 18%);
   --c-border-tour: color-mix(in oklab, var(--c-border-page) 50%, var(--c-bg-page));
   --c-border-light: hsl(0 0% 40%);
   --c-primary: hsl(209 79% 56%);
