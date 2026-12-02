@@ -104,5 +104,6 @@
 	<string name="donateNoWorries">Đừng lo lắng! Mọi hình thức hỗ trợ từ cộng đồng đều vô cùng quan trọng đối với chúng tôi, và điều đó bao gồm cả việc chỉ cần có mặt ở đây là tuyệt rồi.</string>
 	<string name="donateReplay">Xem lại phần tóm tắt của tôi</string>
 	<string name="donateChangedMyMind">Tôi đã thay đổi ý định</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Tổng kết Lichess của bạn</string>
 	<string name="recapReady" comment="%s is the year of the recap">Bản tóm tắt năm %s của bạn đã sẵn sàng rồi đây!</string>
 </resources>

@@ -179,11 +179,13 @@
   <string name="drawByMutualAgreement">Özaro kelişuv asosida durang natija qayd etildi</string>
   <string name="fiftyMovesWithoutProgress">Progressiz ellikta yuriş</string>
   <string name="currentGames">Hozirgi öyinlar</string>
+  <string name="joined">Qöşilgan</string>
   <string name="joinedX">%s qöşilgan</string>
   <plurals name="nbGames">
     <item quantity="one">%s öyin</item>
     <item quantity="other">%s öyin</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (%2$s ta reytingli)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="one">%2$s ta öyin uçun %1$s reyting</item>
     <item quantity="other">%2$s ta öyin uçun %1$s reyting</item>
@@ -281,6 +283,7 @@
     <item quantity="other">%s masala</item>
   </plurals>
   <string name="gamesPlayed">Öynalgan öyinlar</string>
+  <string name="timeSpentPlaying">Jami öynagan vaqt</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">Siz bilan %s ta öyin öynagan</item>
     <item quantity="other">Siz bilan %s ta öyin öynagan</item>
@@ -831,6 +834,7 @@ Reytingli öyinlar öynasangiz reyting barqarorligi oşadi.</string>
   <string name="quickPairing">Raqibni tez topiş</string>
   <string name="lobby">Kutiş zali</string>
   <string name="anonymous">Anonim</string>
+  <string name="yourScoreLabel">Sizning hisobingiz</string>
   <string name="yourScore">Hisob: %s</string>
   <string name="language">Til</string>
   <string name="allLanguages">Barça tillar</string>
@@ -852,6 +856,8 @@ Reytingli öyinlar öynasangiz reyting barqarorligi oşadi.</string>
   <string name="hue">Rang tusi</string>
   <string name="boardReset">Ranglarni asl holiga qaytariş</string>
   <string name="pieceSet">Şaxmat donalari</string>
+  <string name="showLess">Kamroq körsatiş</string>
+  <string name="showMore">Köproq körsatiş</string>
   <string name="embedInYourWebsite">Öz veb‑saytingizga joylaştiring</string>
   <string name="usernameAlreadyUsed">Uşbu foydalanuvçi nomi egallangan, boşqasini sinab köring.</string>
   <string name="usernamePrefixInvalid">Foydalanuvçi nomi harf bilan boşlanişi kerak.</string>

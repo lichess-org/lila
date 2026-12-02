@@ -179,11 +179,13 @@
   <string name="drawByMutualAgreement">Taules per acord</string>
   <string name="fiftyMovesWithoutProgress">Cinquanta moviments sense captures ni moviments de peó</string>
   <string name="currentGames">Partides en joc</string>
+  <string name="joined">S\'ha unit</string>
   <string name="joinedX">Ha entrat a %s</string>
   <plurals name="nbGames">
     <item quantity="one">%s partida</item>
     <item quantity="other">%s partides</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (%2$s puntuat)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="one">%1$s puntuació en %2$s partida</item>
     <item quantity="other">%1$s puntuació en %2$s partides</item>
@@ -281,6 +283,7 @@
     <item quantity="other">%s problemes</item>
   </plurals>
   <string name="gamesPlayed">Partides jugades</string>
+  <string name="timeSpentPlaying">Temps dedicat a jugar</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">%s partida amb tu</item>
     <item quantity="other">%s partides amb tu</item>
@@ -831,6 +834,7 @@ Amics jugant: %2$s</string>
   <string name="quickPairing">Emparellament ràpid</string>
   <string name="lobby">Lobby</string>
   <string name="anonymous">Anònim</string>
+  <string name="yourScoreLabel">La teva puntuació</string>
   <string name="yourScore">El seu resultat: %s</string>
   <string name="language">Llengua</string>
   <string name="allLanguages">Tots els idiomes</string>

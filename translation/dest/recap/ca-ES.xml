@@ -48,5 +48,6 @@
 		<item quantity="one">%s problema resolt</item>
 		<item quantity="other">%s problemes resolts</item>
 	</plurals>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">El teu resum anual de Lichess</string>
 	<string name="recapReady" comment="%s is the year of the recap">El teu resum del %s esta disponible!</string>
 </resources>

@@ -179,11 +179,13 @@
   <string name="drawByMutualAgreement">Remis dur Einigung</string>
   <string name="fiftyMovesWithoutProgress">50 Züg ohni Fortschritt</string>
   <string name="currentGames">Laufendi Schpil</string>
+  <string name="joined">Biträte</string>
   <string name="joinedX">Biträte %s</string>
   <plurals name="nbGames">
     <item quantity="one">%s Schpil</item>
     <item quantity="other">%s Schpil</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (%2$s g\'wertet)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="one">%1$s Wertig vu %2$s Schpil</item>
     <item quantity="other">%1$s Wertig vu %2$s Schpil</item>
@@ -282,6 +284,7 @@ Au vum Erschtelle vu mehrere Konte wird dringend abgrate - übermässigs Multiko
     <item quantity="other">%s Ufgabe</item>
   </plurals>
   <string name="gamesPlayed">G\'schpillti Schpil</string>
+  <string name="timeSpentPlaying">G\'samti Schpillzit</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">%s Schpil mit dir</item>
     <item quantity="other">%s Schpil mit dir</item>
@@ -839,6 +842,7 @@ gits nöd und es isch nie g\'wertet.</string>
   <string name="quickPairing">Schnälli Paarig</string>
   <string name="lobby">Lobby</string>
   <string name="anonymous">Anonym</string>
+  <string name="yourScoreLabel">Din Punkteschtand</string>
   <string name="yourScore">Din Punkteschtand: %s</string>
   <string name="language">Schprach</string>
   <string name="allLanguages">Alli Schprache</string>

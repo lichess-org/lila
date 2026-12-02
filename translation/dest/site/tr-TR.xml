@@ -179,6 +179,7 @@
   <string name="drawByMutualAgreement">Karşılıklı anlaşma ile berabere</string>
   <string name="fiftyMovesWithoutProgress">Gelişme olmadan elli hamle</string>
   <string name="currentGames">Şu anda oynanan oyunlar</string>
+  <string name="joined">Katıldı</string>
   <string name="joinedX">%s katıldı</string>
   <plurals name="nbGames">
     <item quantity="one">%s oynanan oyun</item>
@@ -281,6 +282,7 @@
     <item quantity="other">%s bulmaca</item>
   </plurals>
   <string name="gamesPlayed">Oynanmış oyunlar</string>
+  <string name="timeSpentPlaying">Toplam oynama süresi</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">Sizinle oynadığı oyun sayısı: %s</item>
     <item quantity="other">Sizinle oynadığı oyun sayısı: %s</item>
@@ -831,6 +833,7 @@ Oynayan arkadaşlar: %2$s</string>
   <string name="quickPairing">Hızlı eşleşme</string>
   <string name="lobby">Lobi</string>
   <string name="anonymous">Anonim</string>
+  <string name="yourScoreLabel">Puanın</string>
   <string name="yourScore">Puan durumu: %s</string>
   <string name="language">Dil</string>
   <string name="allLanguages">Tüm diller</string>

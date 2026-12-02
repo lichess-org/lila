@@ -177,6 +177,7 @@
   <plurals name="nbGames">
     <item quantity="other">%s 局</item>
   </plurals>
+  <string name="xGamesXRated">%1$s 局（レート戦 %2$s局）</string>
   <plurals name="ratingXOverYGames">
     <item quantity="other">%1$s レーティング（%2$s 局で）</item>
   </plurals>
@@ -267,6 +268,7 @@
     <item quantity="other">%s タクティクス問題</item>
   </plurals>
   <string name="gamesPlayed">対局数</string>
+  <string name="timeSpentPlaying">総プレイ時間</string>
   <plurals name="nbGamesWithYou">
     <item quantity="other">あなたと %s 局対局</item>
   </plurals>
@@ -792,6 +794,7 @@
   <string name="quickPairing">自動ペアリング</string>
   <string name="lobby">ロビー</string>
   <string name="anonymous">匿名</string>
+  <string name="yourScoreLabel">あなたのスコア</string>
   <string name="yourScore">通算成績：%s</string>
   <string name="language">言語</string>
   <string name="allLanguages">すべての言語</string>

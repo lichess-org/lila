@@ -6,7 +6,7 @@
 	<string name="noGamesText">امسال هیچ بازی‌ای نکردید.</string>
 	<string name="gamesYouWon" comment="%s is the number of games won">و %sتای‌شان را بردید!</string>
 	<string name="gamesNextQuestion">لازمهٔ رسیدن به این آمار چه بود؟</string>
-	<string name="timeSpentPlaying" comment="Title above a clock and the time the user spent playing chess this year">زمانِ صرفیده برای بازی</string>
+	<string name="timeSpentPlaying" comment="Title above a clock and the time the user spent playing chess this year">مدتِ صرفیدهٔ بازی</string>
 	<string name="timeDedication" comment="Shown to players who played more than 10 days of chess this year">این یعنی تعهد جدی!</string>
 	<string name="timeEveryMinuteCounted" comment="Shown to players who played between 5 and 10 days of chess this year">تک‌تکِ آن دقیقه‌ها شمرده شدند.</string>
 	<string name="timeWellSpent" comment="Shown to players who played less than 5 days of chess this year">خوش گذشت، هر بار، یک حرکت.</string>
@@ -125,5 +125,6 @@
 	<string name="donateNoWorries">نگران نباشید! همه شکل‌های پشتیبانی از همدارگان برای ما حیاتی است، و این شامل همین حضور شما هم می‌شود.</string>
 	<string name="donateReplay">بازپخشِ سَرجمعِ من</string>
 	<string name="donateChangedMyMind">نظرم عوض شد</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">سَرجمعِ Lichess-تان</string>
 	<string name="recapReady" comment="%s is the year of the recap">سَرجمعِ سالِ %s تان آماده است!</string>
 </resources>
