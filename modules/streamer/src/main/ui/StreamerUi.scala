@@ -1,16 +1,21 @@
 package lila.streamer
 package ui
 import scalalib.paginator.Paginator
+import play.api.Mode
 
 import lila.core.config.NetDomain
+import lila.pref.Pref.Bg
 import lila.ui.*
 import lila.ui.ScalatagsTemplate.{ *, given }
 
-final class StreamerUi(helpers: Helpers, bits: StreamerBits)(using netDomain: NetDomain):
+final class StreamerUi(helpers: Helpers, bits: StreamerBits, mode: Mode)(using netDomain: NetDomain):
   import helpers.{ *, given }
   import trans.streamer as trs
 
   private val dataDedup = attr("data-dedup")
+  private val twitchParent =
+    if mode == Mode.Dev then netDomain.value.takeWhile(_ != ':')
+    else netDomain.value
 
   def csp: Update[ContentSecurityPolicy] = csp =>
     csp.copy(
@@ -94,6 +99,9 @@ final class StreamerUi(helpers: Helpers, bits: StreamerBits)(using netDomain: Ne
         )
 
   def show(s: Streamer.WithUserAndStream, perfRatings: Frag, activities: Frag)(using ctx: Context) =
+    val twitchChatTheme = ctx.pref.bg match
+      case Bg.DARK | Bg.DARK_TRANSP => "&darkpopout"
+      case _ => ""
     Page(s"${s.titleName} streams chess")
       .csp(csp)
       .css("bits.streamer.show")
@@ -126,7 +134,7 @@ final class StreamerUi(helpers: Helpers, bits: StreamerBits)(using netDomain: Ne
                         frame.credentialless,
                         st.frameborder := "0",
                         frame.scrolling := "yes",
-                        src := s"https://twitch.tv/embed/${twitch.login}/chat?parent=$netDomain"
+                        src := s"https://twitch.tv/embed/${twitch.login}/chat?parent=$twitchParent$twitchChatTheme"
                       )
               )
             ),
@@ -145,15 +153,14 @@ final class StreamerUi(helpers: Helpers, bits: StreamerBits)(using netDomain: Ne
                 )
               case _ =>
                 s.streamer.twitch
-                  .map: twitch =>
+                  .fold(div(cls := "box embed")(div(cls := "nostream")(trans.streamer.offline()))): twitch =>
                     div(cls := "box embed twitch")(
                       iframe(
-                        src := s"https://player.twitch.tv/?channel=${twitch.login}&parent=$netDomain",
+                        src := s"https://player.twitch.tv/?channel=${twitch.login}&parent=$twitchParent",
                         frame.allowfullscreen,
                         frame.credentialless
                       )
                     )
-                  .getOrElse(div(cls := "box embed")(div(cls := "nostream")(trans.streamer.offline())))
             ,
             standardFlash,
             div(cls := "box streamer")(
