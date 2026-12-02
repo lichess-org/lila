@@ -190,7 +190,7 @@ lazy val coach = module("coach",
 )
 
 lazy val streamer = module("streamer",
-  Seq(ui, memo, pref),
+  Seq(ui, memo),
   Seq()
 )
 

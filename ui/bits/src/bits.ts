@@ -1,3 +1,5 @@
+import { currentTheme } from 'lib/device';
+import { pubsub } from 'lib/pubsub';
 import { spinnerHtml } from 'lib/view';
 import { text } from 'lib/xhr';
 
@@ -31,8 +33,8 @@ export function initModule(args: { fn: string } & any): void {
       return relayForm();
     case 'setAssetInfo':
       return setAssetInfo();
-    case 'streamerSubscribe':
-      return streamerSubscribe();
+    case 'streamerBits':
+      return streamerBits();
     case 'thanksReport':
       return thanksReport();
     case 'titleRequest':
@@ -204,7 +206,22 @@ function setAssetInfo() {
     .text('...');
 }
 
-function streamerSubscribe() {
+function streamerBits() {
+  const updateTwitchChatTheme = () => {
+    document
+      .querySelectorAll<HTMLIFrameElement>('.streamer-chat iframe[src*="twitch.tv"]')
+      .forEach(iframe => {
+        const url = new URL(iframe.src);
+        if (currentTheme() === 'dark') url.searchParams.set('darkpopout', '');
+        else url.searchParams.delete('darkpopout');
+        const src = url.toString();
+        if (iframe.src !== src) iframe.src = src;
+      });
+  };
+
+  updateTwitchChatTheme();
+  pubsub.on('theme', updateTwitchChatTheme);
+
   $('.streamer-show').on('change', '.streamer-subscribe input', (e: Event) => {
     const target = e.target as HTMLInputElement;
     const action = target.dataset.action;

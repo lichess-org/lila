@@ -4,7 +4,6 @@ import scalalib.paginator.Paginator
 import play.api.Mode
 
 import lila.core.config.NetDomain
-import lila.pref.Pref.Bg
 import lila.ui.*
 import lila.ui.ScalatagsTemplate.{ *, given }
 
@@ -69,7 +68,7 @@ final class StreamerUi(helpers: Helpers, bits: StreamerBits, mode: Mode)(using n
     Page(title)
       .css("bits.streamer.list")
       .js(infiniteScrollEsmInit)
-      .js(esmInitBit("streamerSubscribe")):
+      .js(esmInitBit("streamerBits")):
         main(cls := "page-menu")(
           bits.menu(if requests then "requests" else "index", none)(cls := " page-menu__menu"),
           div(cls := "page-menu__content box streamer-list")(
@@ -99,13 +98,10 @@ final class StreamerUi(helpers: Helpers, bits: StreamerBits, mode: Mode)(using n
         )
 
   def show(s: Streamer.WithUserAndStream, perfRatings: Frag, activities: Frag)(using ctx: Context) =
-    val twitchChatTheme = ctx.pref.bg match
-      case Bg.DARK | Bg.DARK_TRANSP => "&darkpopout"
-      case _ => ""
     Page(s"${s.titleName} streams chess")
       .csp(csp)
       .css("bits.streamer.show")
-      .js(esmInitBit("streamerSubscribe"))
+      .js(esmInitBit("streamerBits"))
       .graph(
         OpenGraph(
           title = s"${s.titleName} streams chess",
@@ -134,7 +130,7 @@ final class StreamerUi(helpers: Helpers, bits: StreamerBits, mode: Mode)(using n
                         frame.credentialless,
                         st.frameborder := "0",
                         frame.scrolling := "yes",
-                        src := s"https://twitch.tv/embed/${twitch.login}/chat?parent=$twitchParent$twitchChatTheme"
+                        src := s"https://twitch.tv/embed/${twitch.login}/chat?parent=$twitchParent"
                       )
               )
             ),
