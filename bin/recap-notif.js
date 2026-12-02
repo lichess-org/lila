@@ -13,10 +13,10 @@ if (!dry && !oauthToken) {
 }
 
 const sec = new MongoClient(
-  'mongodb://127.0.0.1:27117/lichess?directConnection=true&serverSelectionTimeoutMS=2000&appName=recat-notif',
+  'mongodb://127.0.0.1:27117/lichess?directConnection=true&serverSelectionTimeoutMS=2000&appName=recap-notif',
 );
 const pri = new MongoClient(
-  'mongodb://127.0.0.1:27917/lichess?directConnection=true&serverSelectionTimeoutMS=2000&appName=recat-notif',
+  'mongodb://127.0.0.1:27917/lichess?directConnection=true&serverSelectionTimeoutMS=2000&appName=recap-notif',
 );
 await sec.connect();
 await pri.connect();
