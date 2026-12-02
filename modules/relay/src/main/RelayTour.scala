@@ -36,6 +36,7 @@ case class RelayTour(
     image: Option[ImageId] = None,
     dates: Option[RelayTour.Dates] = None, // denormalized from round dates
     pinnedStream: Option[RelayPinnedStream] = None,
+    extraStreams: List[RelayExtraStream] = Nil, // admin-curated, listed in the streamer menu
     note: Option[String] = None,
     orphanWarn: Boolean = true
 ):
@@ -44,6 +45,8 @@ case class RelayTour(
   def withRounds(rounds: List[RelayRound]) = RelayTour.WithRounds(this, rounds)
 
   def official = tier.isDefined
+
+  def hasCuratedStreams = pinnedStream.isDefined || extraStreams.nonEmpty
 
   def isOwnedBy[U: UserIdOf](u: U): Boolean = ownerIds.contains(u.id)
 
@@ -63,13 +66,16 @@ case class RelayTour(
   def tierIs(selector: RelayTour.Tier.Selector) = tier.has(selector(RelayTour.Tier))
 
   def isPublic = visibility == Visibility.public
-  def isPrivate = visibility == Visibility.`private`
+  def isPrivate = visibility.isPrivate
 
   def canView(using me: Option[Me]) = !isPrivate || me.so(isOwnedBy)
 
   def daysSinceFinished =
     import java.time.temporal.ChronoUnit
     dates.flatMap(_.end).map(ChronoUnit.DAYS.between(_, nowInstant))
+
+  def maxChaptersToShow = Max:
+    if visibility.isPrivate then 200 else 100
 
 object RelayTour:
 

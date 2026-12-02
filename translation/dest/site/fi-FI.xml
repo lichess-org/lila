@@ -703,7 +703,6 @@ Kavereita pelaamassa: %2$s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s on ilmainen (%2$s), vapaa ja mainokseton avoimen lähdekoodin shakkipalvelin.</string>
   <string name="really">oikeasti</string>
   <string name="lichessUpdates">Lichess-syöte</string>
-  <string name="allUpdates">Kaikki päivitykset</string>
   <string name="contribute">Osallistu</string>
   <string name="changelog">Muutosloki</string>
   <string name="termsOfService">Käyttöehdot</string>
@@ -852,6 +851,8 @@ Kavereita pelaamassa: %2$s</string>
   <string name="hue">Värisävy</string>
   <string name="boardReset">Palauta oletusvärit</string>
   <string name="pieceSet">Nappuloiden tyyli</string>
+  <string name="showLess">Näytä vähemmän</string>
+  <string name="showMore">Näytä lisää</string>
   <string name="embedInYourWebsite">Upota sivustollesi</string>
   <string name="usernameAlreadyUsed">Käyttäjänimi varattu, kokeile jotain toista.</string>
   <string name="usernamePrefixInvalid">Käyttäjänimen täytyy alkaa kirjaimella.</string>

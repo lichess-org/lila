@@ -39,7 +39,9 @@ final class ParallelMongoQueue[A: BSONHandler](
       case None =>
         val entry = Entry(a, nowInstant, none)
         for _ <- coll.insert.one(entry).recover(lila.db.ignoreDuplicateKey)
-        yield entry
+        yield
+          monitoring.enqueued.increment()
+          entry
 
   def status(a: A): Fu[Option[Entry[A]]] = coll.byId[Entry[A]](a)
 
@@ -65,17 +67,18 @@ final class ParallelMongoQueue[A: BSONHandler](
     def start(id: A): Funit = coll.updateField(bid(id), F.startedAt, nowInstant).void
 
     // we only wait for enqueuing - NOT for the computation
-    def computeThenRemoveFromQueue(id: A): Funit =
-      for _ <- start(id)
-      yield computation(id).foreach: _ =>
-        remove(id)
+    def computeThenRemoveFromQueue(entry: Entry[A]): Funit =
+      monitoring.waitTime.record(java.time.Duration.between(entry.createdAt, nowInstant).toNanos)
+      for _ <- start(entry.id)
+      yield computation(entry.id).foreach: _ =>
+        remove(entry.id)
 
     def remove(id: A): Funit = coll.delete.one(bid(id)).void
 
     fetchEntriesToProcess.flatMap: entries =>
       monitoring.parallelism.update(entries.size)
       entries.sequentiallyVoid: next =>
-        next.startedAt.fold(computeThenRemoveFromQueue(next.id)): started =>
+        next.startedAt.fold(computeThenRemoveFromQueue(next)): started =>
           val expired =
             started.isBefore(nowInstant.minusSeconds(computationTimeout.toSeconds.toInt)) ||
               started.isBefore(Uptime.startedAt)
@@ -84,3 +87,12 @@ final class ParallelMongoQueue[A: BSONHandler](
               _ <- remove(next.id)
               _ = monitoring.computeTimeout.increment()
             yield ()
+
+  LilaScheduler(
+    s"ParallelQueue($name).monitor",
+    _.Every(10.seconds),
+    _.AtMost(5.seconds),
+    _.Delay(startAfter)
+  ):
+    monitoring.parallelismSetting.update(parallelism())
+    coll.countAll.map(n => monitoring.size.update(n.toDouble))

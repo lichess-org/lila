@@ -179,11 +179,13 @@
   <string name="drawByMutualAgreement">Tablas de mutuo acuerdo</string>
   <string name="fiftyMovesWithoutProgress">Cincuenta movimientos sin ningún progreso</string>
   <string name="currentGames">Partidas en juego</string>
+  <string name="joined">Se unió</string>
   <string name="joinedX">Se unió %s</string>
   <plurals name="nbGames">
     <item quantity="one">%s Partida</item>
     <item quantity="other">%s Partidas</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (%2$s valorado)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="one">Puntuación de %1$s en %2$s partida</item>
     <item quantity="other">Puntuación de %1$s en %2$s partidas</item>
@@ -281,6 +283,7 @@
     <item quantity="other">%s ejercicios</item>
   </plurals>
   <string name="gamesPlayed">Partidas jugadas</string>
+  <string name="timeSpentPlaying">Tiempo dedicado a jugar</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">%s partida contigo</item>
     <item quantity="other">%s partidas contigo</item>
@@ -704,7 +707,6 @@ Amigos jugando: %2$s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s es un servidor de ajedrez libre y gratuito (%2$s) de código abierto y sin publicidad.</string>
   <string name="really">realmente</string>
   <string name="lichessUpdates">Canal de Lichess</string>
-  <string name="allUpdates">Todas las actualizaciones</string>
   <string name="contribute">Contribuir</string>
   <string name="changelog">Registro de cambios</string>
   <string name="termsOfService">Condiciones del servicio</string>
@@ -832,6 +834,7 @@ Amigos jugando: %2$s</string>
   <string name="quickPairing">Emparejamiento rápido</string>
   <string name="lobby">Sala de espera</string>
   <string name="anonymous">Anónimo</string>
+  <string name="yourScoreLabel">Tu puntuación</string>
   <string name="yourScore">Tu puntuación: %s</string>
   <string name="language">Idioma</string>
   <string name="allLanguages">Cualquier idioma</string>
@@ -853,6 +856,8 @@ Amigos jugando: %2$s</string>
   <string name="hue">Tono</string>
   <string name="boardReset">Restablecer los colores predeterminados</string>
   <string name="pieceSet">Estilo de piezas</string>
+  <string name="showLess">Mostrar menos</string>
+  <string name="showMore">Mostrar más</string>
   <string name="embedInYourWebsite">Añadir a mi sitio</string>
   <string name="usernameAlreadyUsed">Este nombre de usuario ya existe. Pruebe con otro, por favor.</string>
   <string name="usernamePrefixInvalid">El nombre de usuario debe comenzar con una letra.</string>

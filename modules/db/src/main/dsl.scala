@@ -354,14 +354,13 @@ object dsl extends dsl with Handlers:
         .dmap(_.toInt)
 
     def countAll: Fu[Long] =
-      coll
-        .count(
-          selector = none,
-          limit = None,
-          skip = 0,
-          hint = None,
-          readConcern = ReadConcern.Local
-        )
+      coll.secondary.count(
+        selector = none,
+        limit = None,
+        skip = 0,
+        hint = None,
+        readConcern = ReadConcern.Local
+      )
 
     def exists(selector: Bdoc): Fu[Boolean] = countSel(selector, 1.some).dmap(0 !=)
 

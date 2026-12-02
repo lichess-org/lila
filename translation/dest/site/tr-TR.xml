@@ -179,6 +179,7 @@
   <string name="drawByMutualAgreement">Karşılıklı anlaşma ile berabere</string>
   <string name="fiftyMovesWithoutProgress">Gelişme olmadan elli hamle</string>
   <string name="currentGames">Şu anda oynanan oyunlar</string>
+  <string name="joined">Katıldı</string>
   <string name="joinedX">%s katıldı</string>
   <plurals name="nbGames">
     <item quantity="one">%s oynanan oyun</item>
@@ -281,6 +282,7 @@
     <item quantity="other">%s bulmaca</item>
   </plurals>
   <string name="gamesPlayed">Oynanmış oyunlar</string>
+  <string name="timeSpentPlaying">Toplam oynama süresi</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">Sizinle oynadığı oyun sayısı: %s</item>
     <item quantity="other">Sizinle oynadığı oyun sayısı: %s</item>
@@ -704,7 +706,6 @@ Oynayan arkadaşlar: %2$s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s; tamamen ücretsiz (%2$s), özgür, reklamsız, açık kaynak kodlu bir satranç sitesidir.</string>
   <string name="really">ciddiyiz</string>
   <string name="lichessUpdates">Lichess akışı</string>
-  <string name="allUpdates">Tüm güncellemeler</string>
   <string name="contribute">Katkıda bulun</string>
   <string name="changelog">Değişiklik Notları</string>
   <string name="termsOfService">Hizmet Koşulları</string>
@@ -832,6 +833,7 @@ Oynayan arkadaşlar: %2$s</string>
   <string name="quickPairing">Hızlı eşleşme</string>
   <string name="lobby">Lobi</string>
   <string name="anonymous">Anonim</string>
+  <string name="yourScoreLabel">Puanın</string>
   <string name="yourScore">Puan durumu: %s</string>
   <string name="language">Dil</string>
   <string name="allLanguages">Tüm diller</string>
@@ -853,6 +855,8 @@ Oynayan arkadaşlar: %2$s</string>
   <string name="hue">Ton</string>
   <string name="boardReset">Renkleri varsayılana döndür</string>
   <string name="pieceSet">Taş seti</string>
+  <string name="showLess">Daha az göster</string>
+  <string name="showMore">Daha fazla göster</string>
   <string name="embedInYourWebsite">İnternet sitenizde gömülü olarak paylaşın</string>
   <string name="usernameAlreadyUsed">Bu kullanıcı adı zaten kullanılıyor, lütfen başka bir kullanıcı adı deneyin.</string>
   <string name="usernamePrefixInvalid">Kullanıcı adınız bir harfle başlamak zorundadır.</string>

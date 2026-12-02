@@ -67,17 +67,15 @@ case class Hook(
   def render: JsObject = Json
     .obj(
       "id" -> id,
-      "sri" -> sri,
       "clock" -> clock.show,
       "perf" -> perfType.key,
       "t" -> clock.estimateTotalSeconds,
       "s" -> speed.id,
       "i" -> (if clock.incrementSeconds > 0 then 1 else 0)
     )
-    .add("prov" -> perf.map(_.provisional))
+    .add("prov" -> perf.so(_.provisional))
     .add("u" -> user.map(_.username))
     .add("rating" -> rating)
-    .add("variant" -> realVariant.exotic.option(realVariant.key))
     .add("ra" -> rated.yes.option(1))
 
   def seemsCompatibleWithPools = rated.yes && realVariant.standard && color == TriColor.Random

@@ -10,6 +10,11 @@
 	<string name="timeDedication" comment="Shown to players who played more than 10 days of chess this year">Aceasta este o dedicare serioasă!</string>
 	<string name="timeEveryMinuteCounted" comment="Shown to players who played between 5 and 10 days of chess this year">Fiecare dintre aceste minute contează.</string>
 	<string name="timeWellSpent" comment="Shown to players who played less than 5 days of chess this year">Timp cheltuit bine, mutare cu mutare.</string>
+	<plurals name="timeLordOfTheRings" comment="%s is a number. The Lord of the Rings extended trilogy lasts about 11 hours and 26 minutes">
+		<item quantity="one">Ai fi putut viziona versiunea extinsă a Stăpânului Inelelor o dată.</item>
+		<item quantity="few">Ai fi putut viziona versiunea extinsă a Stăpânului Inelelor de %s ori</item>
+		<item quantity="other">Ai fi putut viziona versiunea extinsă a Stăpânului Inelelor de %s ori</item>
+	</plurals>
 	<string name="timeHowManyMoves">Câte mutări ai jucat în tot timpul acela?</string>
 	<plurals name="nbMovesPlayed">
 		<item quantity="one">o mutare jucată</item>
@@ -18,7 +23,7 @@
 	</plurals>
 	<string name="movesOfWoodPushed" comment="%s is a weight in grams, kilograms, ounces or pounds">Asta înseamnă %s de lemn ridicat!</string>
 	<string name="movesStandardPiecesWeight">Piesele standard cântăresc aproximativ 40g fiecare</string>
-	<string name="movesStandardPiecesWeightImperial" comment="This string will only be shown to visitors in countries that use imperial units (not metric). The weight and units should not be converted.">Piesele standard cântăresc aproximativ 40g fiecare</string>
+	<string name="movesStandardPiecesWeightImperial">Piesele standard cântăresc aproximativ 40g fiecare</string>
 	<plurals name="movesGrandPianos" comment="%s is a number of grand pianos weighing about 450kg each">
 		<item quantity="one">Greutatea aproximativă a unui pian</item>
 		<item quantity="few">Greutatea aproximativă a %s piane</item>

@@ -1,9 +1,11 @@
 package lila.insight
 
+import play.api.libs.json.JsValue
 import scalalib.HeapSort.botN
 
 import lila.game.GameRepo
 import lila.mon.extensions.*
+import lila.core.i18n.Translate
 
 final class InsightApi(
     storage: InsightStorage,
@@ -11,7 +13,7 @@ final class InsightApi(
     gameRepo: GameRepo,
     indexer: InsightIndexer,
     cacheApi: lila.memo.CacheApi
-)(using Executor)
+)(using Executor, lila.core.LightUser.Getter)
     extends lila.game.core.insight.InsightApi:
 
   import InsightApi.*
@@ -31,6 +33,23 @@ final class InsightApi(
   private given Ordering[GameId] = stringOrdering
 
   def insightUser(user: User): Fu[InsightUser] = userCache.get(user.id)
+
+  def processQuestion(user: User, body: JsValue)(using
+      Translate,
+      Option[Me]
+  ): Fu[Either[String, InsightChart]] =
+    def nope = fuccess(Left("Invalid question"))
+    if !JsonQuestion.isValid(body) then nope
+    else
+      body
+        .validate[JsonQuestion]
+        .fold(
+          err => fuccess(Left(err.toString)),
+          _.question
+            .filter(_.canAsk)
+            .fold(nope): q =>
+              ask(q, user).flatMap(InsightChart.fromAnswer).map(Right(_))
+        )
 
   def ask[X](question: Question[X], user: User, withPovs: Boolean = true): Fu[Answer[X]] =
     pipeline

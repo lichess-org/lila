@@ -179,11 +179,13 @@
   <string name="drawByMutualAgreement">Remise overeengekomen</string>
   <string name="fiftyMovesWithoutProgress">Vijftig zetten zonder voortgang</string>
   <string name="currentGames">Lopende partijen</string>
+  <string name="joined">Lid sinds</string>
   <string name="joinedX">Lid sinds %s</string>
   <plurals name="nbGames">
     <item quantity="one">%s partij</item>
     <item quantity="other">%s partijen</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (%2$s met rating)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="one">%1$s rating na %2$s partij</item>
     <item quantity="other">%1$s rating na %2$s partijen</item>
@@ -281,6 +283,7 @@
     <item quantity="other">%s puzzels</item>
   </plurals>
   <string name="gamesPlayed">Gespeelde partijen</string>
+  <string name="timeSpentPlaying">Tijd schakend besteed</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">%s partij met u</item>
     <item quantity="other">%s partijen met u</item>
@@ -704,7 +707,6 @@ Vrienden die spelen: %2$s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s is een gratis (%2$s), vrije, advertentie-loze open source schaakserver.</string>
   <string name="really">echt waar</string>
   <string name="lichessUpdates">Tijdlijn</string>
-  <string name="allUpdates">Alle updates</string>
   <string name="contribute">Draag bij</string>
   <string name="changelog">Wijzigingen</string>
   <string name="termsOfService">Algemene voorwaarden</string>
@@ -831,6 +833,7 @@ Vrienden die spelen: %2$s</string>
   <string name="quickPairing">Snel koppelen</string>
   <string name="lobby">Lobby</string>
   <string name="anonymous">Anoniem</string>
+  <string name="yourScoreLabel">Je score</string>
   <string name="yourScore">Uw score: %s</string>
   <string name="language">Taal</string>
   <string name="allLanguages">Alle talen</string>
@@ -852,6 +855,8 @@ Vrienden die spelen: %2$s</string>
   <string name="hue">Tint</string>
   <string name="boardReset">Kleuren terugzetten naar standaard</string>
   <string name="pieceSet">Schaakstukken</string>
+  <string name="showLess">Minder weergeven</string>
+  <string name="showMore">Meer weergeven</string>
   <string name="embedInYourWebsite">Insluiten in uw website</string>
   <string name="usernameAlreadyUsed">Deze naam is al in gebruik, probeer a.u.b. een andere naam.</string>
   <string name="usernamePrefixInvalid">De gebruikersnaam moet met een letter beginnen.</string>

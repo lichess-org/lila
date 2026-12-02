@@ -60,7 +60,6 @@
   <string name="falsePositives">Viltus pozitīvi dažreiz notiek, atvainojamies par to.</string>
   <string name="ifLegit">Ja jūsu lūgums ir pamatots, mēs noņemsim liegumu pēc iespējas ātrāk.</string>
   <string name="accountLost">Taču, ja tiešām izmantojāt šaha dzinēju, kaut vienu reizi, jūsu konts ir diemžēl zaudēts.</string>
-  <string name="doNotDeny">Nenoliedziet, ka esat šmaucies. Ja vēlaties, lai jums ļauj izveidot jaunu kontu, atzīstiet, ko esat darījis, un parādiet, ka sapratāt savu kļūdu.</string>
   <string name="otherRestriction">Cits ierobežojums</string>
   <string name="collaboration">Sadarbība, likumīgi, komerciāli</string>
   <string name="monetizing">Pelnīt ar Lichess</string>

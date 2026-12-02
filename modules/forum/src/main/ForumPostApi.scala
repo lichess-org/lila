@@ -63,25 +63,8 @@ final class ForumPostApi(
             recentUsers <- recentUserIds(topic)
             blockingUsers <- relationApi.filterBlocking(recentUsers, me.userId)
           yield recentUsers.filterNot(blockingUsers.contains)
-          if anonMod
-          then logAnonPost(post, edit = false)
-          else if !post.troll && !categ.quiet then
-            interestedUsers.foreach: propagateTo =>
-              lila.common.Bus.pub:
-                Propagate(TimelinePost(me, topic.id, topic.name, post.id))
-                  .toFollowersOf(me)
-                  .toUsers(propagateTo)
-                  .exceptUser(me)
-                  .withTeam(categ.team)
-          else if categ.id == ForumCateg.diagnosticId then
-            interestedUsers.foreach: propagateTo =>
-              lila.common.Bus.pub:
-                Propagate(TimelinePost(me, topic.id, topic.name, post.id))
-                  .toUsers(propagateTo)
-                  .exceptUser(me)
-          lila.mon.forum.post.create.increment()
-          mentionNotifier.notifyMentionedUsers(post, topic)
-          Bus.pub(BusForum.CreatePost(post.mini))
+          if anonMod then logAnonPost(post, edit = false)
+          else ForumPostApi.onCreate(mentionNotifier)(post, topic, categ, interestedUsers)
           post
   yield post
 
@@ -246,3 +229,22 @@ final class ForumPostApi(
         edit
       )
     }
+
+private object ForumPostApi:
+
+  def onCreate(
+      mentionNotifier: MentionNotifier
+  )(post: ForumPost, topic: ForumTopic, categ: ForumCateg, interestedUsers: => Fu[List[UserId]])(using
+      me: Me
+  )(using Executor) =
+    if !post.troll && !categ.quiet then
+      interestedUsers.foreach: toUsers =>
+        lila.common.Bus.pub:
+          Propagate(TimelinePost(me, topic.id, topic.name, post.id))
+            .toFollowersOf(me)
+            .toUsers(toUsers)
+            .exceptUser(me)
+            .withTeam(categ.team)
+      Bus.pub(BusForum.CreatePost(post.mini))
+    mentionNotifier.notifyMentionedUsers(post, topic)
+    lila.mon.forum.post.create.increment()

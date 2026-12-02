@@ -5,6 +5,7 @@ import lila.core.misc.clas.ClasBus
 import lila.core.report.SuspectId
 import lila.core.shutup.TextAnalyser
 import lila.core.team.IsLeaderOf
+import lila.core.security.IsProxy
 import lila.db.dsl.{ *, given }
 import lila.memo.RateLimit
 
@@ -55,6 +56,7 @@ final private class MsgSecurity(
         contacts: Contacts,
         rawText: String,
         isNew: Boolean,
+        apiProxy: Option[IsProxy],
         unlimited: Boolean = false
     ): Fu[Verdict] =
       val text = rawText.trim
@@ -70,6 +72,7 @@ final private class MsgSecurity(
                 .map(_ orElse isSpam(text))
                 .map(_ orElse isTroll(contacts))
                 .map(_ orElse isAlt(contacts))
+                .map(_ orElse isChatBot(contacts, isNew, apiProxy))
                 .orElse(isDirt(contacts.orig, text, isNew))
                 .getOrElse(fuccess(Ok))
           .flatMap:
@@ -128,6 +131,15 @@ final private class MsgSecurity(
         .so(userApi.isCreatedSince(user.id, nowInstant.minusDays(30)).not)
         .dmap(_.option(Dirt))
 
+    private def isChatBot(
+        contacts: Contacts,
+        newThread: Boolean,
+        apiProxy: Option[IsProxy]
+    ): Option[Verdict] =
+      val is =
+        newThread && !contacts.orig.isVerified && !contacts.orig.isDaysOld(30) && apiProxy.exists(_.yes)
+      Option.when(is)(ChatBot)
+
     private def destFollowsOrig(contacts: Contacts): Fu[Boolean] =
       relationApi.fetchFollows(contacts.dest.id, contacts.orig.id)
 
@@ -161,10 +173,9 @@ final private class MsgSecurity(
     // you can still reply if they recently messaged you,
     // unless they deleted the thread.
     private def reply(contacts: Contacts): Fu[Boolean] =
-      colls.thread.exists(
+      colls.thread.secondary.exists:
         bid(MsgThread.id(contacts.orig.id, contacts.dest.id)) ++
           bdoc("del".neq(contacts.dest.id))
-      )
 
     private def kidCheck(contacts: Contacts, isNew: Boolean): Fu[Boolean] =
       import contacts.*
@@ -197,6 +208,7 @@ private object MsgSecurity:
   case object Troll extends Mute
   case object Alt extends Mute
   case object Spam extends Mute
+  case object ChatBot extends Mute
   case object Dirt extends Mute
   case object Block extends Reject
   case object Limit extends Reject

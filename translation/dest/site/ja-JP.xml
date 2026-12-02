@@ -177,6 +177,7 @@
   <plurals name="nbGames">
     <item quantity="other">%s 局</item>
   </plurals>
+  <string name="xGamesXRated">%1$s 局（レート戦 %2$s局）</string>
   <plurals name="ratingXOverYGames">
     <item quantity="other">%1$s レーティング（%2$s 局で）</item>
   </plurals>
@@ -267,6 +268,7 @@
     <item quantity="other">%s タクティクス問題</item>
   </plurals>
   <string name="gamesPlayed">対局数</string>
+  <string name="timeSpentPlaying">総プレイ時間</string>
   <plurals name="nbGamesWithYou">
     <item quantity="other">あなたと %s 局対局</item>
   </plurals>
@@ -667,7 +669,6 @@
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s は無料 (%2$s)・自由・広告なし・オープンソースのチェス サーバです。</string>
   <string name="really">本当に</string>
   <string name="lichessUpdates">Lichess フィード</string>
-  <string name="allUpdates">すべてのアップデート</string>
   <string name="contribute">力を貸す</string>
   <string name="changelog">変更ログ</string>
   <string name="termsOfService">利用規約（英文）</string>
@@ -793,6 +794,7 @@
   <string name="quickPairing">自動ペアリング</string>
   <string name="lobby">ロビー</string>
   <string name="anonymous">匿名</string>
+  <string name="yourScoreLabel">あなたのスコア</string>
   <string name="yourScore">通算成績：%s</string>
   <string name="language">言語</string>
   <string name="allLanguages">すべての言語</string>
@@ -814,6 +816,8 @@
   <string name="hue">色</string>
   <string name="boardReset">色をデフォルトに戻す</string>
   <string name="pieceSet">駒のデザイン</string>
+  <string name="showLess">少なく表示</string>
+  <string name="showMore">さらに表示</string>
   <string name="embedInYourWebsite">自分のウェブサイトに埋め込む</string>
   <string name="usernameAlreadyUsed">このユーザー名は既に使用されています。別の名前にしてください。</string>
   <string name="usernamePrefixInvalid">ユーザー名の最初は英字でなくてはなりません。</string>

@@ -6,7 +6,9 @@ import lila.core.id.{ ForumCategId, ForumTopicSlug }
 import lila.core.msg.SystemMsg
 import lila.msg.MsgPreset
 
-final class ForumPost(env: Env) extends LilaController(env) with ForumController:
+final class ForumPost(env: Env) extends LilaController(env):
+
+  import env.forum.{ topicApi, topicRepo, postApi, forms, access }
 
   def search(text: String, page: Int) = AuthBody: _ ?=>
     _ ?=>
@@ -28,7 +30,8 @@ final class ForumPost(env: Env) extends LilaController(env) with ForumController
   def create(categId: ForumCategId, slug: ForumTopicSlug, page: Int) = AuthBody { ctx ?=> me ?=>
     NoBot:
       Found(topicApi.show(categId, slug, page)): (categ, topic, posts) =>
-        if topic.closed then BadRequest("This topic is closed")
+        if access.restrictedDiagnostic(topic) then notFound
+        else if topic.closed then BadRequest("This topic is closed")
         else if topic.isOld then BadRequest("This topic is archived")
         else
           for
@@ -40,7 +43,7 @@ final class ForumPost(env: Env) extends LilaController(env) with ForumController
                 categ.team.so(env.team.api.isLeader).flatMap { inOwnTeam =>
                   bindForm(forms.post(inOwnTeam))(
                     err =>
-                      CategGrantWrite(categId, tryingToPostAsMod = true):
+                      access.CategGrantWrite(categId, tryingToPostAsMod = true):
                         for
                           unsub <- env.timeline.status(s"forum:${topic.id}")
                           canModCateg <- access.isGrantedMod(categ.id)
@@ -57,7 +60,7 @@ final class ForumPost(env: Env) extends LilaController(env) with ForumController
                         yield BadRequest(page)
                     ,
                     data =>
-                      CategGrantWrite(categId, tryingToPostAsMod = ~data.modIcon):
+                      access.CategGrantWrite(categId, tryingToPostAsMod = ~data.modIcon):
                         limit.forumPost.use(rateLimited):
                           for
                             post <- postApi.makePost(categ, topic, data)
@@ -98,22 +101,31 @@ final class ForumPost(env: Env) extends LilaController(env) with ForumController
           env.forum.delete.deleteTopic(view).inject(Redirect(routes.ForumCateg.show(view.categ.id)))
         else postApi.erasePost(post).inject(Redirect(routes.ForumPost.redirect(id)))
       else
-        TopicGrantModById(post.categId, post.topicId):
-          env.forum.delete
-            .deletePost(view)
-            .inject:
-              for
-                userId <- post.userId
-                reasonOpt <- forms.deleteWithReason.bindFromRequest().value
-                topic <- topicRepo.forUser(me.some).byId(post.topicId)
-                reason <- reasonOpt.filter(MsgPreset.forumDeletion.presets.contains)
-                preset =
-                  if isGranted(_.ModerateForum) then MsgPreset.forumDeletion.byModerator
-                  else if topic.exists(_.isUblogAuthor(me)) then
-                    MsgPreset.forumDeletion.byBlogAuthor(me.username)
-                  else MsgPreset.forumDeletion.byTeamLeader(post.categId)
-              do env.msg.api.systemPost(SystemMsg.standard(userId, preset(reason, view.logFormatted)))
-              NoContent
+        def doDelete = for
+          _ <- env.forum.delete.deletePost(view)
+          _ =
+            for
+              userId <- post.userId
+              reasonOpt <- forms.deleteWithReason.bindFromRequest().value
+              topic <- topicRepo.forUser(me.some).byId(post.topicId)
+              reason <- reasonOpt.filter(MsgPreset.forumDeletion.presets.contains)
+              preset =
+                if isGranted(_.ModerateForum) then MsgPreset.forumDeletion.byModerator
+                else if topic.exists(_.isUblogAuthor(me)) then
+                  MsgPreset.forumDeletion.byBlogAuthor(me.username)
+                else MsgPreset.forumDeletion.byTeamLeader(post.categId)
+            do env.msg.api.systemPost(SystemMsg.standard(userId, preset(reason, view.logFormatted)))
+        yield NoContent
+        access.isGrantedMod(post.categId).flatMap { granted =>
+          if granted | isGranted(_.ModerateForum) then doDelete
+          else
+            topicRepo
+              .forUser(me.some)
+              .byId(post.topicId)
+              .flatMap: topic =>
+                if topic.exists(_.isUblogAuthor(me)) then doDelete
+                else Forbidden("You cannot moderate this forum")
+        }
   }
 
   def relocate(id: ForumPostId) = SecureBody(_.ModerateForum) { ctx ?=> me ?=>
@@ -133,7 +145,7 @@ final class ForumPost(env: Env) extends LilaController(env) with ForumController
   }
 
   def react(categId: ForumCategId, id: ForumPostId, reaction: String, v: Boolean) = Auth { _ ?=> me ?=>
-    CategGrantWrite(categId):
+    access.CategGrantWrite(categId):
       FoundSnip(postApi.react(categId, id, reaction, v)): post =>
         lila.ui.Snippet(views.forum.post.reactions(post, canReact = true))
   }

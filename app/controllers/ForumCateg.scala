@@ -4,7 +4,9 @@ import lila.app.{ *, given }
 import lila.core.id.ForumCategId
 import lila.forum.ForumCateg.{ diagnosticId, ublogId }
 
-final class ForumCateg(env: Env) extends LilaController(env) with ForumController:
+final class ForumCateg(env: Env) extends LilaController(env):
+
+  import env.forum.{ categApi, postApi, access }
 
   def index = Open:
     NotForKids:

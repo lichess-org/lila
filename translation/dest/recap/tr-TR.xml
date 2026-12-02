@@ -21,7 +21,7 @@
 	</plurals>
 	<string name="movesOfWoodPushed" comment="%s is a weight in grams, kilograms, ounces or pounds">Bu, %s oranında odun hareket ettirmek anlamına geliyor!</string>
 	<string name="movesStandardPiecesWeight">Standart parçaların her biri yaklaşık 40g ağırlığındadır</string>
-	<string name="movesStandardPiecesWeightImperial" comment="This string will only be shown to visitors in countries that use imperial units (not metric). The weight and units should not be converted.">Standart taşların her biri yaklaşık 40g ağırlığındadır</string>
+	<string name="movesStandardPiecesWeightImperial">Standart taşların her biri yaklaşık 40g ağırlığındadır</string>
 	<plurals name="movesGrandPianos" comment="%s is a number of grand pianos weighing about 450kg each">
 		<item quantity="one">Hemen hemen %s kuyruklu piyanonun ağırlığı kadar</item>
 		<item quantity="other">Hemen hemen %s kuyruklu piyanonun ağırlığı kadar</item>
@@ -46,6 +46,14 @@
 	<plurals name="nbKilograms">
 		<item quantity="one">%s kilogram</item>
 		<item quantity="other">%s kilogram</item>
+	</plurals>
+	<plurals name="nbOunces">
+		<item quantity="one">%s ons</item>
+		<item quantity="other">%s ons</item>
+	</plurals>
+	<plurals name="nbPounds">
+		<item quantity="one">%s pound</item>
+		<item quantity="other">%s pound</item>
 	</plurals>
 	<string name="firstMoveTitle" comment="Title above the first move the user played most often as white, e.g. '1. e4'">İmza niteliğindeki ilk hamleniz</string>
 	<string name="firstMoveStats" comment="Subtitle to your most played move e.g. '1. e4'. %s is the number of games played and its percentage in parentheses. e.g. '50 (67%)'">oyunlarınızın %s ine beyaz olarak bu hamleyle başladınız</string>
@@ -88,6 +96,18 @@
 		<item quantity="one">Bu yıl, Lichess\'te yaklaşık %s dakika oynadınız!</item>
 		<item quantity="other">Bu yıl, Lichess\'te yaklaşık %s dakika oynadınız!</item>
 	</plurals>
+	<string name="donateConsiderMonthly" comment="%s is a duration e.g. '5 minutes'">Bunlardan keyif aldıysanız, her ay küresel çalışma süresinin %s\'i kadar bağış yapmayı düşünün:</string>
+	<string name="donateConsiderOnce" comment="%s is a duration e.g. '60 minutes'">Bunlardan keyif aldıysanız, küresel çalışma süresinin %s\'i kadar bağış yapmayı düşünün:</string>
+	<string name="donateConsiderMonthlyNoGames" comment="For players who did not play this year. %s is a duration e.g. '5 minutes'">Lütfen her ay küresel çalışma süresinin %s\'i kadar bağış yapmayı değerlendirin:</string>
+	<string name="donateConsiderOnceNoGames" comment="For players who did not play this year. %s is a duration e.g. '60 minutes'">Lütfen küresel çalışma süresinin %s\'i kadar bağış yapmayı değerlendirin:</string>
+	<plurals name="donateMinutesOfUptimePerMonth" comment="%s is a number of minutes, possibly with decimals e.g. 2.5">
+		<item quantity="one">Ayda %s dakika çalışma süresi</item>
+		<item quantity="other">Ayda %s dakika çalışma süresi</item>
+	</plurals>
+	<plurals name="donateMinutesOfUptime" comment="%s is a number of minutes">
+		<item quantity="one">%s dakika çalışma süresi</item>
+		<item quantity="other">%s dakika çalışma süresi</item>
+	</plurals>
 	<string name="donateNotToday">Bugün değil</string>
 	<string name="donateAnotherAmount" comment="Link to the donation page, where any amount can be chosen">Başka bir tutarda bağış yap</string>
 	<string name="donateCharity">Lichess bir yardım kuruluşudur.</string>
@@ -101,8 +121,10 @@
 	<string name="donateAnchorSaoPaulo">São Paulo\'da bir tabak feijoada</string>
 	<string name="donateAnchorCapeTown">Cape Town\'da bir sinema bileti</string>
 	<string name="donateAnchorMelbourne">Melbourne’de bir flat white ve bir hamur işi</string>
+	<string name="donateInThoseMinutes" comment="%s is a duration e.g. '5 minutes'. Followed by numbers of moves, games, players and games analysed by Stockfish">Bu %s\'da, Lichess\'te şunlar olacak</string>
 	<string name="donateNoWorries">Hiç sorun değil! Topluluktan gelen her türlü destek bizim için hayati önem taşıyor, burada bulunmanız da buna dahil.</string>
 	<string name="donateReplay">Özetimi tekrar oynat</string>
 	<string name="donateChangedMyMind">Fikrimi değiştirdim</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Lichess Özetin</string>
 	<string name="recapReady" comment="%s is the year of the recap">%s özetiniz hazır!</string>
 </resources>

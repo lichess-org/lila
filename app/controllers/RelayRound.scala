@@ -159,6 +159,7 @@ final class RelayRound(env: Env, studyC: => Study) extends LilaController(env):
             isSubscribed = none,
             videoUrls = none,
             pinned = none,
+            extraStreams = Nil,
             delayedUntil = none,
             photos = photos
           )
@@ -230,7 +231,8 @@ final class RelayRound(env: Env, studyC: => Study) extends LilaController(env):
 
   def streamTour(id: RelayTourId) = AnonOrScoped(): ctx ?=>
     Found(api.tourById(id)): tour =>
-      pgnStreamResponse(pgnStream.streamTourGames(tour))
+      tour.canView.so:
+        pgnStreamResponse(pgnStream.streamTourGames(tour))
 
   def streamGroup(id: RelayGroupId) = AnonOrScoped(): ctx ?=>
     Found(api.groupById(id)): group =>
@@ -312,16 +314,14 @@ final class RelayRound(env: Env, studyC: => Study) extends LilaController(env):
               .find(userId)
               .flatMapz(s => env.streamer.liveApi.of(s).dmap(some))
               .map:
-                _.flatMap(_.stream).map(_.urls.toPair(netDomain))
+                _.flatMap(_.stream).map(_.urls.toPair)
           case VideoEmbed.PinnedStream =>
-            fuccess:
-              rt.tour.pinnedStream
-                .ifFalse(rt.round.isFinished)
-                .flatMap(_.upstream)
-                .map(_.urls.toPair(netDomain))
+            fuccess(rt.tour.pinnedStream.flatMap(_.urlPairs(rt.round)))
+          case VideoEmbed.ExtraStream(index) =>
+            fuccess(rt.tour.extraStreams.lift(index).flatMap(_.urlPairs(rt.round)))
           case _ => fuccess(none)
         crossSiteIsolation = videoUrls.isEmpty || (
-          rt.tour.pinnedStream.isDefined && crossOriginPolicy.supportsCredentiallessIFrames(ctx.req)
+          rt.tour.hasCuratedStreams && crossOriginPolicy.supportsCredentiallessIFrames(ctx.req)
         )
         photos <- playerApi.photosJson(rt.tour.id)
         data = jsonView.makeData(
@@ -333,6 +333,7 @@ final class RelayRound(env: Env, studyC: => Study) extends LilaController(env):
           isSubscribed,
           videoUrls,
           rt.tour.pinnedStream,
+          rt.tour.extraStreams,
           delayedUntil,
           photos
         )

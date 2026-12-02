@@ -24,7 +24,7 @@
   <string name="teachingMethod">Opetusmetodit</string>
   <string name="publicStudies">Julkiset tutkielmat</string>
   <string name="youtubeVideos">YouTube-videot</string>
-  <string name="allCountries">Kaikki maat</string>
+  <string name="allRegions">Kaikki alueet</string>
   <string name="lastLogin">Viimeksi täällä</string>
   <string name="lichessRating">Lichess-vahvuusluku</string>
 </resources>

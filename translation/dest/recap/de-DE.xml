@@ -125,5 +125,6 @@
 	<string name="donateNoWorries">Keine Sorge! Jegliche Form der Unterstützung durch die Gemeinschaft ist für uns essentiell, und das schließt auch ein, einfach hier zu sein.</string>
 	<string name="donateReplay">Spiele meine Zusammenfassung ab</string>
 	<string name="donateChangedMyMind">Ich habe meine Meinung geändert</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Deine Lichess Zusammenfassung</string>
 	<string name="recapReady" comment="%s is the year of the recap">Deine %s Zusammenfassung ist da!</string>
 </resources>

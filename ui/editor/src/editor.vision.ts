@@ -15,7 +15,7 @@ type ImageInput = { file: File } | { url: string };
 export async function initModule(input: ImageInput): Promise<VisionPlacement> {
   const statusDialog = await domDialog({
     htmlText: $html`
-      <p><strong class="status">Downloading ChessQ Lite V5...</strong></p>
+      <p><strong class="status">Downloading ChessQ V6 Lite...</strong></p>
       <div class="mini-board cg-wrap is2d standard" style="width: 240px;height:240px"></div>`,
     class: 'vision-status',
     modal: false,
@@ -86,7 +86,7 @@ const getReader = memoize<Promise<Worker>>(async () => {
     //   requires: ['wasm', 'webgpu', 'dynamicImportFromWorker'],
     // },
     {
-      model: 'lifat/vision/chessq-lite-v5-int8.onnx',
+      model: 'lifat/vision/chessq-lite-v6-int8.onnx',
       runtime: 'npm/onnxruntime-web/ort.wasm.min.mjs',
       wasm: 'npm/onnxruntime-web/ort-wasm-simd-threaded',
       providers: ['wasm'],

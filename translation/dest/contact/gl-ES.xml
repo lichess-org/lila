@@ -64,7 +64,7 @@
   <string name="falsePositives">Ás veces ocorren falsos positivos, pedímosche desculpas.</string>
   <string name="ifLegit">Se a túa apelación é lexítima, eliminaremos a suspensión o antes posible.</string>
   <string name="accountLost">Porén, se realmente utilizaches un módulo, incluso unha soa vez, a túa conta está lamentablemente perdida.</string>
-  <string name="doNotDeny">Non negues ter feito unha trampullada. Se queres que se che permita crear unha nova conta, só tes que admitir o que fixeches e amosar que comprendiches que se trataba dun erro.</string>
+  <string name="admitMistakeForNewAccount">Se queres que se che permita crear unha nova conta, non negues ter feito unha trampullada. No seu lugar, admite o que fixeches e amosa que comprendes que se trataba dun erro.</string>
   <string name="otherRestriction">Outra restrición</string>
   <string name="collaboration">Colaboración, legal, comercial</string>
   <string name="monetizing">Monetizar Lichess</string>

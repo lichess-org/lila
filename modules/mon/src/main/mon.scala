@@ -616,7 +616,7 @@ object game:
     def encode(format: String) = timer("game.pgn.encode").withTag("format", format)
     def decode(format: String) = timer("game.pgn.decode").withTag("format", format)
   val idCollision = counter("game.idCollision").withoutTags()
-  def idGenerator(collisions: Int) = timer("game.idGenerator").withTags(tags("collisions" -> collisions))
+  val idGenerator = timer("game.idGenerator").withoutTags()
   final class StreamByOauthOrigin(origin: Origin):
     def event(tpe: String) =
       counter("game.streamByOauthOrigin.event").withTags(tags("type" -> tpe, "origin" -> origin))
@@ -745,6 +745,10 @@ object workQueue:
   def timeout(name: String) = counter("workQueue.timeout").withTag("name", name)
 class parallelQueue(name: String):
   val parallelism = gauge("parallelQueue.parallelism").withTag("name", name)
+  val parallelismSetting = gauge("parallelQueue.parallelismSetting").withTag("name", name)
+  val size = gauge("parallelQueue.size").withTag("name", name)
+  val enqueued = counter("parallelQueue.enqueued").withTag("name", name)
+  val waitTime = timer("parallelQueue.wait").withTag("name", name)
   val computeTimeout = counter("parallelQueue.buildTimeout").withTag("name", name)
 object markdown:
   val time = timer("markdown.time").withoutTags()
@@ -767,6 +771,10 @@ object fideSync:
 object recap:
   val games = future("recap.build.games.time")
   val puzzles = future("recap.build.puzzles.time")
+  val build = future("recap.build.time")
+  val nbGames = histogram("recap.build.nbGames").withoutTags()
+  val total = gauge("recap.total").withoutTags()
+  val awaiterTimeout = counter("recap.awaiter.timeout").withoutTags()
 object signedClient:
   final class AuthPage(name: String):
     def load(unique: Boolean)(client: String) = counter(s"signedClient.$name.load")

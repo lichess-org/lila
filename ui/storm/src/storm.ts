@@ -7,7 +7,7 @@ import view from './view/main';
 
 export async function initModule(opts: StormOpts): Promise<void> {
   await site.asset.loadPieces;
-  const element = document.querySelector('.storm-app') as HTMLElement;
+  const element = document.querySelector<HTMLElement>('.storm-app')!;
 
   mountApp({
     el: element,

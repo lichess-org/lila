@@ -179,11 +179,13 @@
   <string name="drawByMutualAgreement">Draw by agreement</string>
   <string name="fiftyMovesWithoutProgress">Fifty moves without progress</string>
   <string name="currentGames">Current games</string>
+  <string name="joined">Joined</string>
   <string name="joinedX">Joined %s</string>
   <plurals name="nbGames">
     <item quantity="one">%s game</item>
     <item quantity="other">%s games</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (%2$s rated)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="one">%1$s rating over %2$s game</item>
     <item quantity="other">%1$s rating over %2$s games</item>
@@ -281,6 +283,7 @@
     <item quantity="other">%s puzzles</item>
   </plurals>
   <string name="gamesPlayed">Games played</string>
+  <string name="timeSpentPlaying">Time spent playing</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">%s game with you</item>
     <item quantity="other">%s games with you</item>
@@ -703,8 +706,7 @@ Friends playing: %2$s</string>
   <string name="aboutX">About %s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s is a free (%2$s), libre, no-ads, open source chess server.</string>
   <string name="really">really</string>
-   <string name="lichessUpdates">Lichess feed</string>
-  <string name="allUpdates">All updates</string>
+  <string name="lichessUpdates">Lichess feed</string>
   <string name="contribute">Contribute</string>
   <string name="changelog">Changelog</string>
   <string name="termsOfService">Terms of Service</string>
@@ -832,6 +834,7 @@ Friends playing: %2$s</string>
   <string name="quickPairing">Quick pairing</string>
   <string name="lobby">Lobby</string>
   <string name="anonymous">Anonymous</string>
+  <string name="yourScoreLabel">Your score</string>
   <string name="yourScore">Your score: %s</string>
   <string name="language">Language</string>
   <string name="allLanguages">All languages</string>
@@ -853,6 +856,8 @@ Friends playing: %2$s</string>
   <string name="hue">Hue</string>
   <string name="boardReset">Reset colours to default</string>
   <string name="pieceSet">Piece set</string>
+  <string name="showLess">Show less</string>
+  <string name="showMore">Show more</string>
   <string name="embedInYourWebsite">Embed in your website</string>
   <string name="usernameAlreadyUsed">This username is already in use, please try another one.</string>
   <string name="usernamePrefixInvalid">The username must start with a letter.</string>

@@ -172,6 +172,11 @@
   </plurals>
   <string name="moveTimes">Čas na tah</string>
   <string name="flipBoard">Otočit šachovnici</string>
+  <string name="toggleLocalEngine">Zapnout/vypnout lokální engine</string>
+  <string name="engineSettings">Nastavení enginu</string>
+  <string name="engine">Engine</string>
+  <string name="enginesFromStrongestToWeakest">Enginy od nejsilnějších po nejslabší</string>
+  <string name="illegalPosition">Nepřípustná pozice</string>
   <string name="threefoldRepetition">Trojí opakování pozice</string>
   <string name="claimADraw">Reklamovat remízu</string>
   <string name="drawClaimed">Remíza přijata</string>
@@ -460,6 +465,7 @@
     <item quantity="other">Potřebujete odehrát ještě %s hodnocených partií</item>
   </plurals>
   <string name="yourPerfRatingIsProvisional">Váš rating %s je provizorní</string>
+  <string name="cannotFilterByUnstableRating" comment="Tooltip to explain why the control for filtering by rating is disabled">Filtrování podle hodnocení není možné, protože vaše hodnocení není stabilní. Hraním hodnocených partií se stabilita zvýší.</string>
   <string name="yourPerfRatingIsTooHigh">Váš %1$s rating (%2$s) je příliš vysoký</string>
   <string name="yourTopWeeklyPerfRatingIsTooHigh">Váš týdenní rating ve variantě %1$s (%2$s) je příliš vysoký</string>
   <string name="yourPerfRatingIsTooLow">Váš %1$s rating (%2$s) je příliš nízký</string>
@@ -480,12 +486,14 @@
   <string name="apply">Použít</string>
   <string name="save">Uložit</string>
   <string name="leaderboard">Žebříček</string>
+  <string name="positionAsImage" comment="screenshotCurrentPosition&#10;&#10;Screenshot is used as a verb here.&#10;Download/share a picture of the current position.">Pozice jako obrázek</string>
   <string name="gameAsGIF">Uložit jako GIF</string>
   <string name="playerNames">Jména hráčů</string>
   <string name="moveAnnotations">Anotace tahů</string>
   <string name="pasteTheFenStringHere">Zde vložte FEN řetězec</string>
   <string name="pasteThePgnStringHere">Zde vložte PGN řetězec</string>
   <string name="orUploadPgnFile">Nebo nahrajte soubor PGN</string>
+  <string name="selectImage">Vybrat obrázek</string>
   <string name="continueFromHere">Pokračovat zde</string>
   <string name="toStudy">Do studie</string>
   <string name="importGame">Importovat hru</string>
@@ -512,6 +520,8 @@
     <item quantity="many">%s kamarádů online</item>
     <item quantity="other">%s kamarádů online</item>
   </plurals>
+  <string name="friendsOnlineAndPlaying">Přátelé online: %1$s
+Přátelé ve hře: %2$s</string>
   <string name="favoriteOpponents">Oblíbení soupeři</string>
   <string name="follow">Sledovat</string>
   <string name="following">Sledován</string>
@@ -563,6 +573,7 @@
   <string name="standByX">Vyčkejte %s, vybírám soupeře, připravte se!</string>
   <string name="pause">Pozastavit</string>
   <string name="resume">Pokračovat</string>
+  <string name="stop">Zastavit</string>
   <string name="youArePlaying">Hra začala!</string>
   <string name="winRate">Poměr výher</string>
   <string name="performance">Výkon</string>
@@ -600,6 +611,7 @@
   <string name="oneUrlPerLine">Jedna URL na řádek.</string>
   <string name="inlineNotation">Notace v řádcích</string>
   <string name="makeAStudy">Pro bezpečné uložení a sdílení zvažte vytvoření studie.</string>
+  <string name="clearLocalData">Vymazat místní data</string>
   <string name="previouslyOnLichessTV">Dříve na Lichess TV</string>
   <string name="onlinePlayers">Hráči online</string>
   <string name="activePlayers">Aktivní hráči</string>
@@ -615,6 +627,11 @@
   <string name="autoSwitch">Přepnout automaticky</string>
   <string name="puzzles">Úlohy</string>
   <string name="onlineBots">Online roboti</string>
+  <string name="aboutBotsOnLichess">O botech na Lichess</string>
+  <string name="featuredBots">Doporučení boti</string>
+  <string name="tryPlayingTheseInnovativeChessEngines">Zkuste hrát proti těmto inovativním šachovým enginům! Jsou naše oblíbené.</string>
+  <string name="communityBots">Komunitní boti</string>
+  <string name="moreChessEnginesCreatedByTheLichessCommunity">Další šachové enginy vytvořené komunitou Lichess. Hostují je jejich autoři a nemusí být vždy online.</string>
   <string name="name">Jméno</string>
   <string name="description">Popis</string>
   <string name="descPrivate">Soukromý popis</string>
@@ -660,6 +677,7 @@
   <string name="clearField">Vyčistit pole</string>
   <string name="orSeparator">Nebo</string>
   <string name="logInByEmail">Přihlásit se e-mailem</string>
+  <string name="emailLoginInstructions">Pošleme vám e-mail s odkazem pro přihlášení.</string>
   <string name="emailMeALink">Pošlete mi odkaz e-mailem</string>
   <string name="currentPassword">Současné heslo</string>
   <string name="newPassword">Nové heslo</string>
@@ -684,6 +702,8 @@
   <string name="onSlowGames">Při pomalých hrách</string>
   <string name="always">Vždy</string>
   <string name="never">Nikdy</string>
+  <string name="defeatOnly">Pouze porážky</string>
+  <string name="drawAndDefeat">Porážky a remízy</string>
   <string name="xCompetesInY">%1$s se účastní %2$s</string>
   <string name="victory">Vítězství</string>
   <string name="defeat">Porážka</string>
@@ -754,10 +774,13 @@
   <string name="aboutX">O %s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s je bezplatný (%2$s), svobodný open source šachový server bez reklam.</string>
   <string name="really">opravdu</string>
+  <string name="lichessUpdates">Novinky na Lichess</string>
   <string name="contribute">Přispějte</string>
+  <string name="changelog">Seznam změn</string>
   <string name="termsOfService">Podmínky používání</string>
   <string name="titleVerification">Ověření titulu</string>
   <string name="sourceCode">Zdrojový kod</string>
+  <string name="blockAds">Blokovat reklamy</string>
   <string name="simultaneousExhibitions">Simultánky</string>
   <string name="host">Host</string>
   <string name="hostColorX">Barva zakladatele: %s</string>
@@ -778,6 +801,7 @@
   <string name="simulVariantsHint">Pokud vyberete více variant, každý ze soupeřů si může vybrat.</string>
   <string name="simulClockHint">Nastavení Fisherových hodin. Čím víc hráčů přijmete, tím víc času budete potřebovat.</string>
   <string name="simulAddExtraTime">Můžete si přidat více času, abyste  tu simultánku lépe zvládli.</string>
+  <string name="extraClockTimeForHost" comment="Appears on: https://lichess.org/simul/new&#10;&#10;Allows a simul host to select extra time for the simul.&#10;&#10;Please note this string used to state &quot;Host extra clock time&quot;, without the word &quot;initial&quot;">Čas navíc pro hostitele:</string>
   <string name="simulAddExtraTimePerPlayer">Přidat extra čas za každého hráče který se přidá do simultánky.</string>
   <string name="simulHostExtraTimePerPlayer">Extra čas pro hostitele za každého hráče</string>
   <string name="lichessTournaments">Lichess turnaje</string>
@@ -788,8 +812,10 @@
   <string name="keyboardShortcuts">Klávesové zkratky</string>
   <string name="keyMoveBackwardOrForward">O tah vpřed/vzad</string>
   <string name="keyGoToStartOrEnd">běžte na začátek/konec</string>
+  <string name="keyGoToPreviousOrNextLine">přejít na předchozí/další variantu</string>
   <string name="keyCycleSelectedVariation">Projdi zkrze vybranou variaci</string>
   <string name="keyShowOrHideComments">zobrazte/skryjte komentáře</string>
+  <string name="keyShowOrHideCurrentVariation">zobrazit/skrýt aktuální variantu</string>
   <string name="keyEnterOrExitVariation">Zobraz variantu</string>
   <string name="keyPreviousBranch">Předchozí větev</string>
   <string name="keyNextBranch">Další větev</string>
@@ -836,7 +862,9 @@
   <string name="downloadAnnotated">Stáhnout s poznámkami</string>
   <string name="downloadRaw">Stáhnout jako text</string>
   <string name="downloadImported">Stáhnout importované</string>
+  <string name="downloadMyGames">Stáhnout mé partie</string>
   <string name="downloadAllGames">Stáhnout všechny hry</string>
+  <string name="downloadResults">Stáhnout výsledky</string>
   <string name="crosstable">Výsledky</string>
   <string name="youCanAlsoScrollOverTheBoardToMoveInTheGame">K pohybu v partii můžete také použít scrollovací kolečko myši nad šachovnicí.</string>
   <string name="scrollOverComputerVariationsToPreviewThem">Najetím na varianty počítače zobrazíte jejich náhled.</string>
@@ -856,12 +884,14 @@
   <string name="enableKidMode">Povolit dětský režim</string>
   <string name="disableKidMode">Vypnout dětský režim</string>
   <string name="security">Zabezpečení</string>
+  <string name="activeSessionsDescription">Toto je seznam zařízení a aplikací, které jsou přihlášené k vašemu účtu. Pokud zaznamenáte podezřelou aktivitu, nezapomeňte &lt;a href=\'%1$s\'&gt;zkontrolovat e-mail obnovení&lt;/a&gt; a &lt;a href=\'%2$s\'&gt;změnit své heslo&lt;/a&gt;.</string>
   <string name="sessions">Relace</string>
   <string name="revokeAllSessions">odebrat všechny relace</string>
   <string name="playChessEverywhere">Hrajte šachy kdekoliv</string>
   <string name="everybodyGetsAllFeaturesForFree">Každý dostane všechny možnosti zdarma</string>
   <string name="viewTheSolution">Zobrazit řešení</string>
   <string name="noChallenges">Žádné výzvy.</string>
+  <string name="browserNotificationsDenied">Vyskakovací oznámení jsou zakázána v nastavení prohlížeče</string>
   <plurals name="availableInNbLanguages">
     <item quantity="one">Dostupné v %s jazyku!</item>
     <item quantity="few">Dostupné v %s jazycích!</item>
@@ -897,6 +927,8 @@
   <string name="hue">Hue</string>
   <string name="boardReset">Vrátit barvy na původní nastavení</string>
   <string name="pieceSet">Vzhled figur</string>
+  <string name="showLess">Zobrazit méně</string>
+  <string name="showMore">Zobrazit více</string>
   <string name="embedInYourWebsite">Vložit na web</string>
   <string name="usernameAlreadyUsed">Toto uživatelské jméno již existuje. Zvol, prosím, jiné.</string>
   <string name="usernamePrefixInvalid">Uživatelské jméno musí začínat písmenem.</string>
@@ -976,6 +1008,7 @@
     <item quantity="other">a uložit %s předtažených variant</item>
   </plurals>
   <string name="showUnreadLichessMessage">Dostali jste soukromou zprávu od Lichess.</string>
+  <string name="readTheMessage" comment="'It' refers to a private message. This text follows after a different string which advises players they have received a private message from Lichess. For users, this is appears as a regular private message from the Lichess account: https://lichess.org/@/Lichess">Přečíst zprávu</string>
   <string name="sorry">Omlouváme se :(</string>
   <string name="weHadToTimeYouOutForAWhile">Museli jsme tě odpojit na chvíli.</string>
   <string name="why">Proč?</string>
@@ -1047,6 +1080,8 @@
   <string name="onlyMembersOfTeam">Pouze členové týmu</string>
   <string name="noRestriction">Bez omezení</string>
   <string name="minimumRatedGames">Minimální počet her s ratingem</string>
+  <string name="minimumAccountAge">Minimální stáří účtu</string>
+  <string name="titledPlayersBypassRestriction">Hráči s titulem toto omezení obcházejí.</string>
   <string name="minimumRating">Minimální rating</string>
   <string name="maximumWeeklyRating">Maximální tydenní rating</string>
   <string name="positionInputHelp">Vložte platný FEN popis šachovnice, pokud chcete, aby všechny hry začaly z dané pozice.
@@ -1093,6 +1128,7 @@ Nechte toto pole prázdné, pokud chcete začínat z běžného základního pos
   <string name="ourEventTips">Naše tipy pro organizování akcí</string>
   <string name="instructions">Pokyny</string>
   <string name="showMeEverything">Ukaž mi všechno</string>
+  <string name="lichessPatronInfo">Lichess je charitativní a plně svobodný open source proejkt. Provoz, vývoj a obsah závisí na darech uživatelů. Bez naší štědré komunity bychom stránku nemohli udržet v provozu. Děkujeme, že jste s námi!</string>
   <string name="nothingToSeeHere">Momentálně zde není nic k vidění.</string>
   <string name="stats">Statistiky</string>
   <string name="accessibility">Přístupnost</string>
@@ -1103,8 +1139,15 @@ Nechte toto pole prázdné, pokud chcete začínat z běžného základního pos
   <string name="offline" comment="status of a user">offline</string>
   <string name="search">Hledat</string>
   <string name="clearSearch">Vymazat vyhledávání</string>
+  <string name="searchInX">Hledat v \"%s\"</string>
   <string name="thereAreNoResultsForX">Žádné výsledky pro „%s“</string>
   <string name="tags">Štítky</string>
   <string name="enPassant">Braní mimochodem</string>
   <string name="settings">Nastavení</string>
+  <string name="verifyingYourDevice">Ověřuji vaše zařízení...</string>
+  <string name="chessOpenings">Šachová zahájení</string>
+  <string name="boards">Šachovnice</string>
+  <string name="write">Psát</string>
+  <string name="preview">Náhled</string>
+  <string name="done">Hotovo</string>
 </resources>

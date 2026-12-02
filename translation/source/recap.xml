@@ -125,5 +125,6 @@
 	<string name="donateNoWorries">No worries! All forms of support from the community are vital for us, and that includes just being here.</string>
 	<string name="donateReplay">Replay my recap</string>
 	<string name="donateChangedMyMind">Changed my mind</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Your Lichess Recap</string>
 	<string name="recapReady" comment="%s is the year of the recap">Your %s recap is ready!</string>
 </resources>

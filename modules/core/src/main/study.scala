@@ -23,11 +23,12 @@ trait Study:
   def name: StudyName
   def ownerId: UserId
   def visibility: Visibility
-  def isPrivate = visibility == Visibility.`private`
+  def isPrivate = visibility.isPrivate
 
 enum Visibility:
   case `private`, unlisted, public
   def key = toString
+  def isPrivate = this == Visibility.`private`
 object Visibility:
   val byKey = values.mapBy(_.key)
 

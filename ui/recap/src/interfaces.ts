@@ -82,7 +82,7 @@ export interface CheckoutOpts {
 export interface SlideDef {
   key: string;
   theme: [string, string, string];
-  dur?: number; // ms, Infinity to wait for the user
+  dur?: number; // ms; the last slide never advances on its own
   top?: boolean; // align content to the top, for slides that may scroll
   render(el: HTMLElement, sc: Scope): void;
 }

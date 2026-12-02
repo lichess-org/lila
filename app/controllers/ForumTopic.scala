@@ -8,7 +8,9 @@ import lila.core.id.{ ForumCategId, ForumTopicId, ForumTopicSlug }
 import lila.forum.ForumCateg.diagnosticId
 import lila.forum.ForumTopic.problemReportSlug
 
-final class ForumTopic(env: Env) extends LilaController(env) with ForumController:
+final class ForumTopic(env: Env) extends LilaController(env):
+
+  import env.forum.{ topicApi, topicRepo, postApi, forms, access }
 
   def form(categId: ForumCategId) = Auth { _ ?=> me ?=>
     NoBot:
@@ -21,7 +23,7 @@ final class ForumTopic(env: Env) extends LilaController(env) with ForumControlle
 
   def create(categId: ForumCategId) = AuthBody { ctx ?=> me ?=>
     NoBot:
-      CategGrantWrite(categId):
+      access.CategGrantWrite(categId):
         Found(env.forum.categRepo.byId(categId)): categ =>
           categ.team.so(env.team.api.isLeader).flatMap { inOwnTeam =>
             bindForm(forms.topic(inOwnTeam))(
@@ -42,11 +44,7 @@ final class ForumTopic(env: Env) extends LilaController(env) with ForumControlle
   def show(categId: ForumCategId, slug: ForumTopicSlug, page: Int) = Open:
     NotForKids:
       Found(topicApi.show(categId, slug, page)): (categ, topic, posts) =>
-        if categId == diagnosticId &&
-          !ctx.userId.exists(me => slug.value.startsWith(me.value)) &&
-          !isGrantedOpt(_.ModerateForum) &&
-          !isGrantedOpt(_.Diagnostics)
-        then notFound
+        if access.restrictedDiagnostic(topic) then notFound
         else
           for
             unsub <- ctx.useMe(env.timeline.status(s"forum:${topic.id}"))
@@ -69,10 +67,14 @@ final class ForumTopic(env: Env) extends LilaController(env) with ForumControlle
           yield res
 
   def close(categId: ForumCategId, slug: ForumTopicSlug) = Auth { _ ?=> me ?=>
-    TopicGrantModBySlug(categId, slug):
-      Found(topicApi.show(categId, slug, 1)): (categ, topic, pag) =>
-        for _ <- topicApi.toggleClose(categ, topic)
-        yield Redirect(routes.ForumTopic.show(categId, slug, pag.nbPages))
+    Found(topicApi.show(categId, slug, 1)): (categ, topic, pag) =>
+      for
+        canMod <- access.isGrantedMod(categId)
+        _ <-
+          if topic.isAuthor(me) then topicRepo.closeByAuthor(topic)
+          else if canMod then topicApi.toggleClose(categ, topic)
+          else funit
+      yield Redirect(routes.ForumTopic.show(categId, slug, pag.nbPages))
   }
 
   def sticky(categId: ForumCategId, slug: ForumTopicSlug) = Auth { _ ?=> me ?=>
@@ -89,10 +91,13 @@ final class ForumTopic(env: Env) extends LilaController(env) with ForumControlle
   /** Returns a list of the usernames of people participating in a forum topic conversation
     */
   def participants(topicId: ForumTopicId) = Auth { _ ?=> _ ?=>
-    for
-      userIds <- postApi.allUserIds(topicId)
-      usernames <- env.user.repo.usernamesByIds(userIds)
-    yield Ok(Json.toJson(usernames.sortBy(_.value.toLowerCase)))
+    Found(topicRepo.byId(topicId)): topic =>
+      if access.restrictedDiagnostic(topic) then notFound
+      else
+        for
+          userIds <- postApi.allUserIds(topicId)
+          usernames <- env.user.repo.usernamesByIds(userIds)
+        yield Ok(Json.toJson(usernames.sortBy(_.value.toLowerCase)))
   }
 
   def diagnostic = AuthBody { ctx ?=> me ?=>

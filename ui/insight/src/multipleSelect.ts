@@ -542,7 +542,7 @@ export const registerMultipleSelect = () => {
       } else {
         data.init();
         if (typeof args[1] === 'string') {
-          value = (data[args[1] as AllowedMethod] as any).apply(data, [].slice.call(args, 2));
+          value = (data[args[1] as AllowedMethod] as any).call(data, ...Array.from(args).slice(2));
         }
       }
     });

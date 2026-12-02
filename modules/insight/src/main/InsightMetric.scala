@@ -215,6 +215,8 @@ object InsightMetric:
   val requiresStableRating = Set(Performance, RatingDiff, OpponentRating)
   val isStacked = Set(Result, Termination, PieceRole, CplBucket)
 
+  val requiresViewBlurs = Set(Blurs, TimeVariance)
+
   def valuesOf(metric: InsightMetric): Seq[MetricValue] = metric match
     case Result =>
       lila.insight.Result.values.map { r =>

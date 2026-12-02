@@ -158,6 +158,7 @@ object BSONHandlers:
       fen <- doc.getAsOpt[Fen.Full](F.fen)
       shapes = doc.getAsOpt[Shapes](F.shapes).getOrElse(Shapes.empty)
       comments = doc.getAsOpt[Comments](F.comments).getOrElse(Comments.empty)
+      startingComments = doc.getAsOpt[Comments](F.startingComments).getOrElse(Comments.empty)
       gamebook = doc.getAsOpt[Gamebook](F.gamebook)
       glyphs = doc.getAsOpt[NodeGlyphs](F.glyphs).getOrElse(NodeGlyphs.empty)
       eval = doc.getAsOpt[WhiteScore](F.score).map(lila.tree.evals.fromScore)
@@ -171,6 +172,7 @@ object BSONHandlers:
       fen = fen,
       shapes = shapes,
       comments = comments,
+      startingComments = startingComments,
       gamebook = gamebook,
       glyphs = glyphs,
       eval = eval,
@@ -190,8 +192,9 @@ object BSONHandlers:
       F.uci -> n.move.uci,
       F.san -> n.move.san,
       F.fen -> n.fen,
-      F.shapes -> n.shapes.value.nonEmpty.option(n.shapes),
-      F.comments -> n.comments.value.nonEmpty.option(n.comments),
+      F.shapes -> n.shapes.nonEmpty.option(n.shapes),
+      F.comments -> n.comments.nonEmpty.option(n.comments),
+      F.startingComments -> n.startingComments.nonEmpty.option(n.startingComments),
       F.gamebook -> n.gamebook,
       F.glyphs -> n.glyphs.nonEmptyOption,
       F.score -> n.eval.flatMap(_.score),
@@ -223,8 +226,8 @@ object BSONHandlers:
         UciPathDb.rootDbKey -> bdoc(
           F.ply -> r.ply,
           F.fen -> r.fen,
-          F.shapes -> r.shapes.value.nonEmpty.option(r.shapes),
-          F.comments -> r.comments.value.nonEmpty.option(r.comments),
+          F.shapes -> r.shapes.nonEmpty.option(r.shapes),
+          F.comments -> r.comments.nonEmpty.option(r.comments),
           F.gamebook -> r.gamebook,
           F.glyphs -> r.glyphs.nonEmptyOption,
           F.score -> r.eval.flatMap(_.score),

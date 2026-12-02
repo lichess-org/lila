@@ -40,7 +40,7 @@ object Stream:
     def toLowerCase = value.toLowerCase
 
   case class Urls(embed: NetDomain => String, redirect: String):
-    def toPair(domain: NetDomain) = (embed(domain), redirect)
+    def toPair(using domain: NetDomain) = (embed(domain), redirect)
 
   def toLichessJson(picfit: lila.memo.PicfitUrl, stream: Stream) = Json.obj(
     "stream" -> Json.obj(

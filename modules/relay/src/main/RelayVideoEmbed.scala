@@ -9,6 +9,7 @@ enum RelayVideoEmbed:
   case No
   case Auto
   case PinnedStream
+  case ExtraStream(index: Int)
   case Stream(userId: UserId)
   override def toString = this match
     case No => "no"
@@ -27,6 +28,8 @@ final class RelayVideoEmbedStore(baker: LilaCookie):
     HTTPRequest.queryStringGet("embed") match
       case Some("no") => No
       case Some("ps") => PinnedStream
+      // `:` can't appear in a username, so this can't shadow a Lichess streamer
+      case Some(s"xs:$index") => index.toIntOption.filter(_ >= 0).fold(Auto)(ExtraStream.apply)
       case Some(name) => UserStr.read(name).fold(Auto)(u => Stream(u.id))
       case _ => fromCookie
 

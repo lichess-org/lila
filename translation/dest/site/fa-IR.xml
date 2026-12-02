@@ -146,12 +146,12 @@
   <string name="memoryDescription">مقدارهای بالاتر ممکن است عملکرد را بهبود بخشد</string>
   <string name="infiniteAnalysis">تحلیل بی‌کران</string>
   <string name="removesTheDepthLimit">محدودیت عمق را برمی‌دارد و رایانه‌تان داغ می‌ماند</string>
-  <string name="blunder">اشتباه فاحش</string>
+  <string name="blunder">خَبط</string>
   <string name="mistake">اشتباه</string>
   <string name="inaccuracy">بی‌دقتی</string>
   <plurals name="numberBlunders">
-    <item quantity="one">%s اشتباه بزرگ</item>
-    <item quantity="other">%s اشتباه بزرگ</item>
+    <item quantity="one">%s خَبط</item>
+    <item quantity="other">%s خَبط</item>
   </plurals>
   <plurals name="numberMistakes">
     <item quantity="one">%s اشتباه</item>
@@ -180,11 +180,13 @@
   <string name="drawByMutualAgreement">تساوی با توافق طرفین</string>
   <string name="fiftyMovesWithoutProgress">قانون ۵۰ حرکت</string>
   <string name="currentGames">بازی‌های جاری</string>
-  <string name="joinedX">عضو شده در %s</string>
+  <string name="joined">پیوست</string>
+  <string name="joinedX">پیوسته در %s</string>
   <plurals name="nbGames">
     <item quantity="one">%s بازی</item>
     <item quantity="other">%s بازی</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (%2$s رسمی)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="one">درجه‌بندی %1$s در %2$s بازی</item>
     <item quantity="other">درجه‌بندی %1$s در %2$s بازی</item>
@@ -282,6 +284,7 @@
     <item quantity="other">%s معما</item>
   </plurals>
   <string name="gamesPlayed">بازی‌های انجامیده</string>
+  <string name="timeSpentPlaying">مدتِ صرفیدهٔ بازی</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">%s بازی با شما</item>
     <item quantity="other">%s بازی با شما</item>
@@ -692,7 +695,7 @@
     <item quantity="one">%s فرسته در انجمن</item>
     <item quantity="other">%s فرسته در انجمن</item>
   </plurals>
-  <string name="tpTimeSpentPlaying">زمان بازی کردن: %s</string>
+  <string name="tpTimeSpentPlaying">مدتِ صرفیدهٔ بازی: %s</string>
   <string name="watchGames">تماشای بازی‌ها</string>
   <string name="tpTimeSpentOnTV">مدت آرنگیده در تلویزیون: %s</string>
   <string name="watch">تماشا</string>
@@ -705,7 +708,6 @@
   <string name="xIsAFreeYLibreOpenSourceChessServer">وبگاه %1$s (%2$s) رایگان، آزاد، بی‌تبلیغ و با کارسازِ متن‌بازِ شطرنج است.</string>
   <string name="really">واقعاً</string>
   <string name="lichessUpdates">خوراکِ Lichess</string>
-  <string name="allUpdates">همهٔ روزامدها</string>
   <string name="contribute">مشارکت</string>
   <string name="changelog">تغییرشرح</string>
   <string name="termsOfService">شرایطِ استفاده</string>
@@ -834,6 +836,7 @@
   <string name="quickPairing">رویارویی سریع</string>
   <string name="lobby">سَرسَرا</string>
   <string name="anonymous">ناشناس</string>
+  <string name="yourScoreLabel">امتیازتان</string>
   <string name="yourScore">امتیازتان: %s</string>
   <string name="language">زبان</string>
   <string name="allLanguages">تمام زبان ها</string>
@@ -855,6 +858,8 @@
   <string name="hue">فام</string>
   <string name="boardReset">بازنشاندن به رنگ‌های پیش‌فرض</string>
   <string name="pieceSet">نوع مهره</string>
+  <string name="showLess">نمایش کمتر</string>
+  <string name="showMore">نمایش بیشتر</string>
   <string name="embedInYourWebsite">قرار دادن در وبگاه خود</string>
   <string name="usernameAlreadyUsed">این نام کاربری در حال حاضر انتخاب شده است.لطفا نام دیگری انتخاب کنید.</string>
   <string name="usernamePrefixInvalid">نام کاربری باید با حرف شروع شود.</string>

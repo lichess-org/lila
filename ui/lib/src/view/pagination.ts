@@ -21,7 +21,7 @@ export interface PaginatedCtrl<A> {
   redraw: () => void;
   data: { id: string; nbPlayers: number; me?: { rank: number } };
   pages: Record<number, A[]>;
-  toggleFocusOnMe(): void;
+  userScrollToMe(): void;
   toggleSearch(): void;
   jumpToPageOf(name: string): void;
   jumpToRank(rank: number): void;
@@ -48,7 +48,7 @@ function scrollToMeButton(ctrl: PaginatedCtrl<unknown>): VNode | undefined {
   return ctrl.data.me && myPage(ctrl) !== ctrl.page
     ? h('button.fbt', {
         attrs: { 'data-icon': licon.Target, title: 'Scroll to your player' },
-        hook: bind('mousedown', ctrl.toggleFocusOnMe, ctrl.redraw),
+        hook: bind('mousedown', ctrl.userScrollToMe, ctrl.redraw),
       })
     : undefined;
 }

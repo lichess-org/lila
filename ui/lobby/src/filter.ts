@@ -10,6 +10,7 @@ import {
   makeStore,
 } from './form';
 import type { Hook } from './interfaces';
+import { variantOf } from './variant';
 
 interface FilterData {
   form: FormLines;
@@ -60,10 +61,10 @@ export default class Filter {
     const ratingRange = f.ratingRange?.split('-').map((r: string) => parseInt(r, 10));
     const seen: string[] = [];
     const visible: Hook[] = [];
-    let variant: string;
+    let variant: VariantKey;
     let hidden = 0;
     hooks.forEach(hook => {
-      variant = hook.variant;
+      variant = variantOf(hook);
       if (hook.action === 'cancel') visible.push(hook);
       else {
         if (

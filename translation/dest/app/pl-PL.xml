@@ -16,4 +16,8 @@
   <string name="entirelyOpenSource" comment="Link to the mobile app source code">Całkowicie otwarte oprogramowanie</string>
   <string name="fullyFeatured">Pełna możliwości</string>
   <string name="phoneAndTablet">Telefon i tablet</string>
+  <string name="bulletBlitzClassicalVariants">Bullet, blitz, klasyczne, warianty</string>
+  <string name="correspondenceChess">Szachy korespondencyjne</string>
+  <string name="unlimitedPuzzles">Nielimitowane zadania</string>
+  <string name="gameAnalysis">Analiza partii</string>
 </resources>

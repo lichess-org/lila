@@ -64,7 +64,7 @@
   <string name="falsePositives">Vääriä positiivisia voi tulla joskus ja olemme pahoillamme siitä.</string>
   <string name="ifLegit">Jos valituksesi on pätevä, kumoamme porttikiellon pikimmiten.</string>
   <string name="accountLost">Jos kuitenkin olet käyttänyt kerrankin tietokonetta apunasi, tunnuksesi on valitettavasti mennyttä.</string>
-  <string name="doNotDeny">Älä kiellä huijaustasi. Jos haluat saada luvan uuden käyttäjätunnuksen luomiseen, myönnä tekosi ja osoita, että ymmärrät tehneesi virheen.</string>
+  <string name="admitMistakeForNewAccount">Jos haluat saada luvan luoda uuden tilin, älä kiellä sitä, että huijasit. Myönnä mitä teit ja osoita, että ymmärrät sen olleen virhe.</string>
   <string name="otherRestriction">Muusta rajoituksesta</string>
   <string name="collaboration">Yhteistyö, lakiasiat, kaupallisuus</string>
   <string name="monetizing">Lichessin kaupallistaminen</string>

@@ -21,7 +21,7 @@
 	</plurals>
 	<string name="movesOfWoodPushed" comment="%s is a weight in grams, kilograms, ounces or pounds">Kaq është baras %s me dru të ngarkuara!</string>
 	<string name="movesStandardPiecesWeight">Gurët standard peshojnë afërsisht 40g secili</string>
-	<string name="movesStandardPiecesWeightImperial" comment="This string will only be shown to visitors in countries that use imperial units (not metric). The weight and units should not be converted.">Gurët standardë peshojnë afërsisht 39,7 gramë secili</string>
+	<string name="movesStandardPiecesWeightImperial">Gurët standardë peshojnë afërsisht 39,7 gramë secili</string>
 	<plurals name="movesGrandPianos" comment="%s is a number of grand pianos weighing about 450kg each">
 		<item quantity="one">Afërsisht pesha e %s pianoje të madhe</item>
 		<item quantity="other">Afërsisht pesha e %s pianove të mëdha</item>
@@ -82,5 +82,6 @@
 	<string name="donateAnchorCapeTown">një biletë kinemaje në Kejp Taun</string>
 	<string name="donateNoWorries">Mos u bëni merak! Tërë format e përkrahjes nga bashkësia janë jetike për ne dhe kjo përfshin edhe thjesht të qenët këtu.</string>
 	<string name="donateChangedMyMind">Ndërrova mendje</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Përmbledhja Juaj Lichess</string>
 	<string name="recapReady" comment="%s is the year of the recap">Përmbledhja juaj për %s është gati!</string>
 </resources>

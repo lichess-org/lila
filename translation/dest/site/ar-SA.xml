@@ -203,6 +203,7 @@
   <string name="drawByMutualAgreement">التعادل بالاتفاق المتبادل</string>
   <string name="fiftyMovesWithoutProgress">خمسون حركة دون</string>
   <string name="currentGames">المباريات الحالية</string>
+  <string name="joined">انضمّ</string>
   <string name="joinedX">منضم من %s</string>
   <plurals name="nbGames">
     <item quantity="zero">%s مباراة</item>
@@ -212,6 +213,7 @@
     <item quantity="many">%s مباراة</item>
     <item quantity="other">%s مباراة</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (تصنيفه %2$s)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="zero">تصنيف %1$s خلال %2$s مباراة</item>
     <item quantity="one">تصنيف %1$s خلال %2$s مباراة</item>
@@ -339,6 +341,7 @@
     <item quantity="other">%s لغز</item>
   </plurals>
   <string name="gamesPlayed">المباريات الملعوبة</string>
+  <string name="timeSpentPlaying">الوقت المستغرق في اللعب</string>
   <plurals name="nbGamesWithYou">
     <item quantity="zero">%s مباراة معك</item>
     <item quantity="one">%s مباراة معك</item>
@@ -852,7 +855,6 @@ https://lichess. org/report.</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s موقع شطرنج مجاني (%2$s)، حرّ ومفتوح المصدر، بلا إعلانات.</string>
   <string name="really">حقاً</string>
   <string name="lichessUpdates">Lichess تحديثات</string>
-  <string name="allUpdates">جميع التحديثات</string>
   <string name="contribute">ساهم</string>
   <string name="changelog">سجل التغييرات</string>
   <string name="termsOfService">شروط الخدمة</string>
@@ -988,6 +990,7 @@ https://lichess. org/report.</string>
   <string name="quickPairing">مزاوجة سريعة</string>
   <string name="lobby">الصالة</string>
   <string name="anonymous">مجهول</string>
+  <string name="yourScoreLabel">نتيجتك</string>
   <string name="yourScore">نقاطك: %s</string>
   <string name="language">اللغة</string>
   <string name="allLanguages">كل اللغات</string>
@@ -1009,6 +1012,8 @@ https://lichess. org/report.</string>
   <string name="hue">التدرج اللوني</string>
   <string name="boardReset">إعادة تعيين الألوان إلى الافتراضي</string>
   <string name="pieceSet">مجموعة القطع</string>
+  <string name="showLess">عرض أقل</string>
+  <string name="showMore">عرض المزيد</string>
   <string name="embedInYourWebsite">تضمين في موقع الويب الخاص بك</string>
   <string name="usernameAlreadyUsed">اسم المستخدم الذي اخترته موجود بالفعل، الرجاء كتابة اسم آخر.</string>
   <string name="usernamePrefixInvalid">اسم المستخدم يجب أن يبدأ بحرف.</string>

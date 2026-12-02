@@ -61,7 +61,6 @@
   <string name="falsePositives">誤報有時會發生，我們對此表示歉意。</string>
   <string name="ifLegit">如果你的上訴是合理的，我們會盡快撤除懲處。</string>
   <string name="accountLost">若您確實有使用引擎輔助，就算只有一次，您的帳號仍會被永久停用。</string>
-  <string name="doNotDeny">不要否認曾經作弊。如果你想被允許開設新帳號，就必須承認你作過的，並展示出你明白那是錯的。</string>
   <string name="otherRestriction">其他限制</string>
   <string name="collaboration">合作，法律，商業等</string>
   <string name="monetizing">在 Lichess 上獲得營利</string>

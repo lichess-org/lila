@@ -10,7 +10,7 @@ import lila.rating.UserPerfsExt.best6Perfs
 import lila.streamer.{ Platform, Streamer }
 
 lazy val bits = lila.streamer.ui.StreamerBits(helpers)(picfitUrl)
-private lazy val ui = lila.streamer.ui.StreamerUi(helpers, bits)
+private lazy val ui = lila.streamer.ui.StreamerUi(helpers, bits, env.mode)
 export ui.index
 
 def show(s: Streamer.WithUserAndStream, perfs: UserPerfs, activities: Seq[lila.activity.ActivityView])(using
