@@ -16,6 +16,11 @@ main.round--streamer {
 
       &__board {
         z-index: 2;
+
+        // outer file coordinates hang 15px below the board, see lib/css/theme/board/_coords.scss
+        body.coords-out & {
+          margin-bottom: 15px;
+        }
       }
 
       &__table {
@@ -28,13 +33,12 @@ main.round--streamer {
       justify-self: flex-end;
       z-index: 1;
 
-      &-top,
-      &-bottom {
-        grid-area: 1 / 1 / 2 / 2;
+      &-top {
+        grid-area: user-top;
       }
 
       &-bottom {
-        transform: translateY(calc(var(---cg-height) + 30px));
+        grid-area: user-bot;
       }
 
       .tour-rank,
