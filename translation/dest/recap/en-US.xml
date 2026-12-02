@@ -122,7 +122,7 @@
 	<string name="donateInThoseMinutes" comment="%s is a duration e.g. '5 minutes'. Followed by numbers of moves, games, players and games analysed by Stockfish">During those %s, Lichess will see</string>
 	<string name="donateNoWorries">No worries! All forms of community support are vital to us, including simply being here.</string>
 	<string name="donateReplay">Replay my recap</string>
-	<string name="donateChangedMyMind">I Changed my mind</string>
+	<string name="donateChangedMyMind">I changed my mind</string>
 	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Your Lichess Recap</string>
 	<string name="recapReady" comment="%s is the year of the recap">Your %s recap is ready!</string>
 </resources>
