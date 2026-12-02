@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 
 import { MongoClient } from 'mongodb';
+import { randomInt } from 'node:crypto';
 
 const year = 2026;
 const dry = true;
@@ -58,6 +59,9 @@ const filterNewUsers = async users => {
   return noRecap.filter(u => !hasNotif.has(u._id));
 };
 
+const idChars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+const newNotifId = () => Array.from({ length: 8 }, () => idChars[randomInt(idChars.length)]).join('');
+
 function* group(size) {
   let batch = [];
   while (true) {
@@ -88,7 +92,7 @@ async function sendToUser(user) {
   if (!res.ok) console.error(`Failed to notify "${command}" ${res.status} ${res.statusText}`);
   else {
     await colls.notifyPri.insertOne({
-      _id: Math.random().toString(36).substring(2, 10),
+      _id: newNotifId(),
       notifies: user._id,
       content: {
         type: 'recap',
