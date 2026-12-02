@@ -31,6 +31,7 @@ final class AppealFlowUi(helpers: Helpers, ui: AppealUi)(using NetDomain):
     val onFlow = appeal.msgs.forall(isFlowMsg)
     val hasNextFlowStep = onFlow && appeal.nextNode.isDefined
     val handling = me.is(inquiryBy)
+    val markedAboveNext = markedByMe && hasNextFlowStep
     ui.page(s"Appeal by ${user.username}"):
       main(
         cls := List(
@@ -44,7 +45,14 @@ final class AppealFlowUi(helpers: Helpers, ui: AppealUi)(using NetDomain):
           appeal.accounts.map(ui.accountsDisclosure),
           otherUsers(cls := "mod-zone communication__logins"),
           div(cls := "body")(
-            if onFlow then flowTrack(frag(appealEvents(appeal), modNextNode(appeal, modData)))
+            if onFlow then
+              flowTrack(
+                frag(
+                  appealEvents(appeal),
+                  markedAboveNext.option(ui.markedByMeWarning),
+                  modNextNode(appeal, modData)
+                )
+              )
             else appealEvents(appeal, track = true),
             (hasNextFlowStep && handling).option(
               button(
@@ -53,7 +61,7 @@ final class AppealFlowUi(helpers: Helpers, ui: AppealUi)(using NetDomain):
                 dataIcon := Icon.BubbleConvo
               )("Leave automated flow")
             ),
-            standardFlash.orElse(markedByMe.option(ui.markedByMeWarning)),
+            standardFlash.orElse((markedByMe && !markedAboveNext).option(ui.markedByMeWarning)),
             if appeal.isClosed then ui.appealIsClosed(appeal)
             else if handling then modMessageForm(appeal, modData)
             else emptyFrag
