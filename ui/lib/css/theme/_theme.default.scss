@@ -14,7 +14,7 @@
   --c-bg-zebra: hsl(var(---site-hue) 5% 14%);
   --c-bg-zebra2: hsl(var(---site-hue) 5% 19%);
   --c-bg-header-dropdown: hsl(var(---site-hue) 7% 13%);
-  --c-bg-input: hsl(from var(--c-bg-page) h s 9%);
+  --c-bg-input: hsl(from var(--c-bg-page) h s 7.5%);
   --c-bg-variation: hsl(var(---site-hue) 5% 12%);
   --c-bg-opaque: var(--c-bg);
   --c-body-gradient: hsl(var(---site-hue) 10% 11%);
@@ -42,8 +42,8 @@
   --c-chat-host-bg: rgb(78 122 29 / 0.4);
   --c-chat-mention-bg: rgb(59 92 22 / 0.4);
   --c-fancy: hsl(294 62% 48%);
-  --c-border: hsl(0 0% 24%);
-  --c-border-page: hsl(0 0% 21%);
+  --c-border: hsl(0 0% 23%);
+  --c-border-page: hsl(0 0% 20%);
   --c-border-tour: color-mix(in oklab, var(--c-border-page) 50%, var(--c-bg-page));
   --c-border-light: hsl(0 0% 40%);
   --c-primary: hsl(209 79% 56%);
