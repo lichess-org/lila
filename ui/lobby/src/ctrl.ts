@@ -36,7 +36,6 @@ export default class LobbyController {
   tab: Tab;
   mode: Mode;
   sort: Sort;
-  stepping = false;
   redirecting = false;
   poolMember?: PoolMember;
   pools: Pool[];
@@ -181,10 +180,10 @@ export default class LobbyController {
     if (this.flushHooksTimeout) clearTimeout(this.flushHooksTimeout);
     if (now) this.doFlushHooks();
     else {
-      this.stepping = true;
+      this.hooks.stepping = true;
       if (this.tab === 'real_time') this.redraw();
       setTimeout(() => {
-        this.stepping = false;
+        this.hooks.stepping = false;
         this.doFlushHooks();
       }, 500);
     }
@@ -223,7 +222,7 @@ export default class LobbyController {
 
   clickHook = async (id: string) => {
     const hook = this.hooks.find(id);
-    if (!hook || hook.disabled || this.stepping || this.redirecting) return;
+    if (!hook || hook.disabled || this.hooks.stepping || this.redirecting) return;
     if (hook.action === 'cancel' || (await variantConfirm(hook.variant)))
       this.socket.send(hook.action, hook.id);
   };
