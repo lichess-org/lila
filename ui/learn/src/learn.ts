@@ -63,7 +63,7 @@ export async function initModule({ data, pref }: LearnServerOpts) {
   const render = nvui ? () => nvui.render() : () => view(ctrl);
 
   const element = document.getElementById('learn-app')!;
-  element.innerHTML = '';
+  element.replaceChildren();
   const inner = document.createElement('div');
   element.appendChild(inner);
   let vnode = patch(inner, render());
