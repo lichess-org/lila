@@ -113,7 +113,9 @@ async function sendToRandomOfflinePlayers() {
     const batch = grouper.next(user).value;
     if (batch) {
       const newUsers = await filterNewUsers(batch);
-      newUsers.forEach(sendToUser);
+      await Promise.all(
+        newUsers.map(u => sendToUser(u).catch(e => console.error(`Failed to notify ${u._id}: ${e.message}`))),
+      );
       if (user && countAll % 1000 === 0) {
         console.log(
           `+ ${countSent - lastPrinted} = ${countSent} / ${countAll} | ${user.createdAt.toLocaleDateString('fr')}`,
