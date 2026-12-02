@@ -37,8 +37,9 @@ export class BoardCtrl extends PaneCtrl {
         name: 'board-dimension',
         active: this.isReal3D ? '3d' : this.is3d ? '25d' : '2d',
         onChange: key => {
+          const reload = this.isReal3D !== (key === '3d');
           this.setReal3D(key === '3d');
-          this.set3d(key === '25d', this.isReal3D);
+          this.set3d(key === '25d', reload);
         },
         buttons: [
           { key: '2d', content: '2D' },
