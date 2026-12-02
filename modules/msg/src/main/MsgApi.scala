@@ -4,10 +4,11 @@ import org.apache.pekko.stream.scaladsl.*
 import reactivemongo.pekkostream.cursorProducer
 
 import lila.common.{ Bus, LilaStream }
-import lila.core.msg.{ PostResult, IdText, SystemMsg }
-import lila.core.relation.Relations
-import lila.db.dsl.{ *, given }
+import lila.core.msg.{ IdText, PostResult, SystemMsg }
 import lila.core.perm.Granter
+import lila.core.relation.Relations
+import lila.core.security.IsProxy
+import lila.db.dsl.{ *, given }
 
 final class MsgApi(
     colls: MsgColls,
@@ -119,7 +120,8 @@ final class MsgApi(
       multi: Boolean = false,
       date: Instant = nowInstant,
       ignoreSecurity: Boolean = false,
-      mustRead: Boolean = false
+      mustRead: Boolean = false,
+      apiProxy: Option[IsProxy] = None
   ): Fu[PostResult] =
     orig.isnt(dest).so(Msg.make(text, orig, date)).fold(fuccess(PostResult.Invalid)) { msgPre =>
       val threadId = MsgThread.id(orig, dest)
@@ -128,7 +130,7 @@ final class MsgApi(
         isNew <- colls.thread.exists(bid(threadId)).not
         verdict <-
           if ignoreSecurity then fuccess(MsgSecurity.Ok)
-          else security.can.post(contacts, msgPre.text, isNew, unlimited = multi)
+          else security.can.post(contacts, msgPre.text, isNew, unlimited = multi, apiProxy = apiProxy)
         _ = lila.mon.msg.post(verdict.toString, isNew = isNew, multi = multi).increment()
         maskFor = multi.option(orig)
         maskWith <-
@@ -178,11 +180,10 @@ final class MsgApi(
               if send == Ok || send == TrollFriend then
                 notifier.onPost(threadId)
                 Bus.pub(SendTo(dest, makeMessage("msgNew", json.renderMsg(msg))))
-              if send == Ok && !multi then
-                shutupApi.privateMessage(orig, dest, text)
-                if List(orig, dest).has(UserId.broadcaster) then
-                  val topicUser = if orig == UserId.broadcaster then dest else orig
-                  ircApi.broadcasterDm(topicUser, orig, msg.text)
+              if send == Ok && !multi then shutupApi.privateMessage(orig, dest, text)
+              if List(orig, dest).has(UserId.broadcaster) then
+                val topicUser = if orig == UserId.broadcaster then dest else orig
+                ircApi.broadcasterDm(topicUser, orig, msg.text)
               PostResult.Success
       yield res
     }

@@ -5,7 +5,7 @@ import play.api.i18n.Lang
 import scalalib.paginator.Paginator
 
 import lila.core.config.NetDomain
-import lila.core.data.RichText
+import lila.core.data.{ RichText, Url }
 import lila.core.user.{ Flag, Profile }
 import lila.rating.UserPerfsExt.{ best6Perfs, hasEstablishedRating }
 import lila.ui.*
@@ -22,12 +22,12 @@ final class CoachUi(helpers: Helpers)(
   import trans.coach as trc
 
   def titleName(c: Coach.WithUser) =
-    frag(c.user.title.map(t => s"$t "), c.user.realNameOrUsername)
+    frag(c.user.title.map(t => frag(userTitleTag(t), " ")), c.user.realNameOrUsername)
 
-  def thumbnailUrl(c: Coach) =
+  def thumbnailUrl(c: Coach): Url =
     c.picture match
       case Some(image) => picfitUrl.thumbnail(image)(Coach.imageDimensions)
-      case _ => assetUrl("images/placeholder.png")
+      case _ => assetFullUrl("images/placeholder.png")
 
   def thumbnail(c: Coach.WithUser, cssSize: Int = Coach.imageDimensions.width) =
     img(
@@ -62,7 +62,7 @@ final class CoachUi(helpers: Helpers)(
                 flagInfo(profile).map: c =>
                   frag(
                     span(cls := "flag")(
-                      img(src := assetUrl(s"flags/${c.code}.webp")),
+                      img(src := assetPath(s"flags/${c.code}.webp")),
                       " ",
                       c.name
                     )
@@ -236,8 +236,8 @@ final class CoachUi(helpers: Helpers)(
                 ),
                 lila.ui.bits.mselect(
                   "coach-country",
-                  country.fold(trans.coach.allCountries.txt())(flagApi.name),
-                  ((allFlags, trans.coach.allCountries.txt()) :: countries.value).map: (code, name) =>
+                  country.fold(trans.coach.allRegions.txt())(flagApi.name),
+                  ((allFlags, trans.coach.allRegions.txt()) :: countries.value).map: (code, name) =>
                     a(
                       href := routes.Coach.search(lang.fold("all")(_.code), order.key, code),
                       cls := (code == country.fold("all")(_.code)).option("current")

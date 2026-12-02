@@ -25,9 +25,8 @@ trait ResponseBuilder(using Executor)
   val jsonOkResult = JsonOk(jsonOkBody)
   def jsonOkMsg(msg: String) = JsonOk(Json.obj("ok" -> msg))
 
-  def JsonOk(body: JsValue): Result = Ok(body).as(JSON)
-  def JsonOk[A: Writes](body: A): Result = Ok(Json.toJson(body)).as(JSON)
-  def JsonOk[A: Writes](fua: Fu[A]): Fu[Result] = fua.dmap(JsonOk)
+  def JsonOk[A: Writes](body: A): Result = Ok(Json.toJson(body))
+  def JsonOk[A: Writes](fua: Fu[A]): Fu[Result] = fua.map(JsonOk)
   def JsonOptionOk[A: Writes](fua: Fu[Option[A]]) = fua.map(_.fold(notFoundJson())(JsonOk))
   def JsonStrOk(str: JsonStr): Result = Ok(str).as(JSON)
   def JsonBadRequest(body: JsValue): Result = BadRequest(body).as(JSON)
@@ -50,12 +49,12 @@ trait ResponseBuilder(using Executor)
   def action[A](parser: BodyParser[A])(handler: Request[A] ?=> Fu[Result]): EssentialAction = new:
     import play.api.libs.streams.Accumulator
     import org.apache.pekko.util.ByteString
-    def apply(rh: RequestHeader): Accumulator[ByteString, Result] =
+    def apply(rh: Req): Accumulator[ByteString, Result] =
       parser(rh).mapFuture:
         case Left(r) => fuccess(r)
         case Right(a) => handler(using Request(rh, a))
 
-  def redirectWithQueryString(path: String)(using req: RequestHeader) =
+  def redirectWithQueryString(path: String)(using req: Req) =
     Redirect:
       path + req.rawQueryString.nonEmptyOption.so("?" + _)
 
@@ -69,4 +68,6 @@ trait ResponseBuilder(using Executor)
     "donate" -> "/patron",
     "how-to-cheat" -> "/page/how-to-cheat"
   )
-  def staticRedirect(key: String): Option[Fu[Result]] = movedMap.get(key).map { MovedPermanently(_) }
+  def staticRedirect(key: String): Option[Fu[Result]] = movedMap.get(key).map(MovedPermanently(_))
+
+  def MovedPermanently(call: Call): Result = MovedPermanently(call.url)

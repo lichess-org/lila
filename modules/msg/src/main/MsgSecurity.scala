@@ -5,6 +5,7 @@ import lila.core.misc.clas.ClasBus
 import lila.core.report.SuspectId
 import lila.core.shutup.TextAnalyser
 import lila.core.team.IsLeaderOf
+import lila.core.security.IsProxy
 import lila.db.dsl.{ *, given }
 import lila.memo.RateLimit
 
@@ -38,13 +39,13 @@ final private class MsgSecurity(
   private val CreateLimitPerUser = RateLimit[UserId](
     credits = 20 * limitCost.normal,
     duration = 24.hour,
-    key = "msg_create.user"
+    limiterKey = "msg_create.user"
   )
 
   private val ReplyLimitPerUser = RateLimit[UserId](
     credits = 20 * limitCost.normal,
     duration = 1.minute,
-    key = "msg_reply.user"
+    limiterKey = "msg_reply.user"
   )
 
   private val dirtSpamDedup = scalalib.cache.OnceEvery.hashCode[String](1.minute)
@@ -55,6 +56,7 @@ final private class MsgSecurity(
         contacts: Contacts,
         rawText: String,
         isNew: Boolean,
+        apiProxy: Option[IsProxy],
         unlimited: Boolean = false
     ): Fu[Verdict] =
       val text = rawText.trim
@@ -70,6 +72,7 @@ final private class MsgSecurity(
                 .map(_ orElse isSpam(text))
                 .map(_ orElse isTroll(contacts))
                 .map(_ orElse isAlt(contacts))
+                .map(_ orElse isChatBot(contacts, isNew, apiProxy))
                 .orElse(isDirt(contacts.orig, text, isNew))
                 .getOrElse(fuccess(Ok))
           .flatMap:
@@ -128,13 +131,22 @@ final private class MsgSecurity(
         .so(userApi.isCreatedSince(user.id, nowInstant.minusDays(30)).not)
         .dmap(_.option(Dirt))
 
+    private def isChatBot(
+        contacts: Contacts,
+        newThread: Boolean,
+        apiProxy: Option[IsProxy]
+    ): Option[Verdict] =
+      val is =
+        newThread && !contacts.orig.isVerified && !contacts.orig.isDaysOld(30) && apiProxy.exists(_.yes)
+      Option.when(is)(ChatBot)
+
     private def destFollowsOrig(contacts: Contacts): Fu[Boolean] =
       relationApi.fetchFollows(contacts.dest.id, contacts.orig.id)
 
   object may:
 
     def post(orig: UserId, dest: UserId, isNew: Boolean): Fu[Boolean] =
-      contactApi.contacts(orig, dest).flatMapz { post(_, isNew) }
+      contactApi.contacts(orig, dest).flatMapz(post(_, isNew))
 
     def post(contacts: Contacts, isNew: Boolean): Fu[Boolean] =
       (
@@ -146,7 +158,7 @@ final private class MsgSecurity(
           relationApi.fetchBlocks(contacts.dest.id, contacts.orig.id).not >>&
             (create(contacts) >>| reply(contacts)) >>&
             kidCheck(contacts, isNew) >>&
-            userCache.getBotIds.map { botIds => !contacts.userIds.exists(botIds.contains) }
+            userCache.getBotIds.map(botIds => !contacts.userIds.exists(botIds.contains))
         }
 
     private def create(contacts: Contacts): Fu[Boolean] =
@@ -161,17 +173,16 @@ final private class MsgSecurity(
     // you can still reply if they recently messaged you,
     // unless they deleted the thread.
     private def reply(contacts: Contacts): Fu[Boolean] =
-      colls.thread.exists(
+      colls.thread.secondary.exists:
         bid(MsgThread.id(contacts.orig.id, contacts.dest.id)) ++
           bdoc("del".neq(contacts.dest.id))
-      )
 
     private def kidCheck(contacts: Contacts, isNew: Boolean): Fu[Boolean] =
       import contacts.*
       if !isNew || !hasKid then fuTrue
       else
         (orig.isKid, dest.isKid) match
-          case (true, true) => Bus.ask[Boolean, ClasBus] { ClasBus.CanKidsUseMessages(orig.id, dest.id, _) }
+          case (true, true) => Bus.ask[Boolean, ClasBus](ClasBus.CanKidsUseMessages(orig.id, dest.id, _))
           case (false, true) => isTeacherOf(orig.id, dest.id)
           case (true, false) => isTeacherOf(dest.id, orig.id)
           case _ => fuFalse
@@ -180,7 +191,7 @@ final private class MsgSecurity(
     isTeacherOf(contacts.orig.id, contacts.dest.id)
 
   private def isTeacherOf(teacher: UserId, student: UserId): Fu[Boolean] =
-    Bus.ask[Boolean, ClasBus] { ClasBus.IsTeacherOf(teacher, student, _) }
+    Bus.ask[Boolean, ClasBus](ClasBus.IsTeacherOf(teacher, student, _))
 
   private def isLeaderOf(contacts: Contacts) =
     Bus.ask[Boolean, IsLeaderOf](IsLeaderOf(contacts.orig.id, contacts.dest.id, _))
@@ -197,6 +208,7 @@ private object MsgSecurity:
   case object Troll extends Mute
   case object Alt extends Mute
   case object Spam extends Mute
+  case object ChatBot extends Mute
   case object Dirt extends Mute
   case object Block extends Reject
   case object Limit extends Reject

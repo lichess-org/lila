@@ -64,7 +64,7 @@
   <string name="falsePositives">A veces ocurren falsos positivos, y lo lamentamos.</string>
   <string name="ifLegit">Si tu apelación es legítima, levantaremos la prohibición lo antes posible.</string>
   <string name="accountLost">Sin embargo, si realmente has utilizado asistencia del motor, incluso una sola vez, tu cuenta está lamentablemente perdida.</string>
-  <string name="doNotDeny">No niegues haber hecho trampa. Si quieres que se te permita crear una nueva cuenta, sólo tienes que admitir lo que hiciste, y mostrar que has comprendido que se trataba de un error.</string>
+  <string name="admitMistakeForNewAccount">Si deseas que se te permita crear una cuenta nueva, entonces no niegues haber hecho trampa. En lugar de ello, admite que lo hiciste y comprende que fue un error.</string>
   <string name="otherRestriction">Otra restricción</string>
   <string name="collaboration">Colaboración, legal, comercial</string>
   <string name="monetizing">Monetizar Lichess</string>

@@ -4,13 +4,13 @@ import reactivemongo.api.bson.*
 import scalalib.paginator.Paginator
 
 import lila.core.perf.UserWithPerfs
+import lila.core.rating.UserRankMap
 import lila.core.user.LightPerf
 import lila.core.userId.UserSearch
-import lila.core.rating.UserRankMap
 import lila.db.dsl.*
 import lila.memo.CacheApi.*
-import lila.rating.{ PerfType, UserPerfs }
 import lila.mon.extensions.*
+import lila.rating.{ PerfType, UserPerfs }
 
 final class Cached(
     userRepo: UserRepo,
@@ -81,5 +81,8 @@ final class Cached(
     _.expireAfterWrite(5.minutes).buildAsyncTimeout()(userIdsLikeFetch)
 
   def userIdsLike(text: UserSearch): Fu[List[UserId]] =
-    if text.value.lengthIs < 5 then userIdsLikeCache.get(text)
-    else userIdsLikeFetch(text)
+    UserStr.read(text.value).filter(_.value.lengthIs == 3) match
+      case Some(one) => fuccess(List(one.id))
+      case _ =>
+        if text.value.lengthIs < 6 then userIdsLikeCache.get(text)
+        else userIdsLikeFetch(text)

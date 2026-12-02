@@ -24,7 +24,6 @@
   <string name="teachingMethod">Paraan ng pagtuturo</string>
   <string name="publicStudies">Mga pampublikong pag-aaral</string>
   <string name="youtubeVideos">Mga bidyo sa YouTube</string>
-  <string name="allCountries">Lahat ng bansa</string>
   <string name="lastLogin">Huling login</string>
   <string name="lichessRating">Lichess marka</string>
 </resources>

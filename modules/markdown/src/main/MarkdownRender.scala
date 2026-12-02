@@ -1,6 +1,5 @@
 package lila.markdown
 
-import scala.util.chaining.*
 import chess.format.pgn.PgnStr
 import com.vladsch.flexmark.ast.*
 import com.vladsch.flexmark.ext.anchorlink.AnchorLinkExtension
@@ -31,25 +30,26 @@ import com.vladsch.flexmark.parser.{
   LightInlineParser,
   Parser
 }
-import com.vladsch.flexmark.util.ast.{ Node, TextCollectingVisitor, Block }
+import com.vladsch.flexmark.util.ast.{ Block, Node, TextCollectingVisitor }
 import com.vladsch.flexmark.util.data.{ DataHolder, MutableDataHolder, MutableDataSet }
 import com.vladsch.flexmark.util.html.MutableAttributes
 import com.vladsch.flexmark.util.misc.Extension
 import com.vladsch.flexmark.util.sequence.BasedSequence
+import io.mola.galimatias.{ StrictErrorHandler, URL, URLParsingSettings }
 
-import java.time.{ Instant, ZoneOffset }
 import java.time.format.DateTimeFormatter
+import java.time.{ Instant, ZoneOffset }
 import java.util.Arrays
 import java.util.regex.Pattern
 import scala.collection.Set
 import scala.jdk.CollectionConverters.*
-import scala.util.matching.Regex
 import scala.util.Try
-import io.mola.galimatias.{ StrictErrorHandler, URL, URLParsingSettings }
+import scala.util.chaining.*
+import scala.util.matching.Regex
 
-import lila.core.config.{ AssetDomain, NetDomain }
+import lila.core.config.NetDomain
+import lila.core.data.{ Html, Markdown, Url }
 import lila.core.misc.lpv.LpvEmbed
-import lila.core.data.{ Markdown, Html, Url }
 import lila.core.userId.UserName
 
 final class MarkdownRender(
@@ -67,7 +67,7 @@ final class MarkdownRender(
     allowedTags: Set[String] = Set.empty,
     linkRel: String = "nofollow noreferrer",
     pgnExpand: Option[MarkdownRender.PgnSourceExpand] = None,
-    assetDomain: Option[AssetDomain] = None
+    netDomain: Option[NetDomain] = None
 )(using NetDomain):
 
   private val extensions = java.util.ArrayList[Extension]()
@@ -78,7 +78,7 @@ final class MarkdownRender(
   if strikeThrough then extensions.add(StrikethroughExtension.create())
   if autoLink then
     extensions.add(AutolinkExtension.create())
-    extensions.add(MarkdownRender.WhitelistedImage.create(assetDomain, linkRel))
+    extensions.add(MarkdownRender.WhitelistedImage.create(netDomain, linkRel))
   extensions.add(
     pgnExpand.fold[Extension](MarkdownRender.LilaLinkExtension(linkRel))(
       MarkdownRender.PgnEmbedExtension(_, linkRel)
@@ -99,6 +99,7 @@ final class MarkdownRender(
       .set(Parser.HTML_BLOCK_PARSER, false)
       .set(Parser.INDENTED_CODE_BLOCK_PARSER, false)
       .set(Parser.FENCED_CODE_BLOCK_PARSER, code)
+      .set(Parser.REFERENCE_PARAGRAPH_PRE_PROCESSOR, false)
 
     // configurable
     if table then o.set(TablesExtension.CLASS_NAME, "slist")
@@ -125,8 +126,8 @@ final class MarkdownRender(
         .pipe(renderer.render)
     catch
       case _: StackOverflowError =>
-        println(s"markdown StackOverflowError $key")
-        text.value
+        println(s"/!\\ markdown StackOverflowError $key ############################################")
+        scalalib.StringUtils.escapeHtmlRaw(text.value)
 
 object MarkdownRender:
 
@@ -160,7 +161,7 @@ object MarkdownRender:
 
   private object WhitelistedImage:
 
-    private val whitelist = AssetDomain.from:
+    private val whitelist = NetDomain.from:
       List(
         "imgur.com",
         "giphy.com",
@@ -173,10 +174,11 @@ object MarkdownRender:
         "pixabay.com",
         "githubusercontent.com",
         "googleusercontent.com",
-        "i.ibb.co",
         "i.postimg.cc",
         "imgs.xkcd.com",
         "image.lichess1.org",
+        "image.lichess.org",
+        "lichess1.org",
         "pic.lichess.org",
         "127.0.0.1"
       )
@@ -184,16 +186,16 @@ object MarkdownRender:
     private val urlParser = URLParsingSettings.create.withErrorHandler(StrictErrorHandler.getInstance)
     def parseUrl(str: String): Try[URL] = Try(URL.parse(urlParser, str))
 
-    private def whitelistedSrc(src: String, assetDomain: Option[AssetDomain]): Option[String] = for
+    private def whitelistedSrc(src: String, netDomain: Option[NetDomain]): Option[String] = for
       url <- parseUrl(src).toOption
       if url.scheme == "http" || url.scheme == "https"
       host <- Option(url.host).map(_.toHostString)
-      if (assetDomain.toList ::: whitelist).exists(h =>
+      if (netDomain.toList ::: whitelist).exists(h =>
         h.value.split(":").headOption.contains(host) || host.endsWith(s".$h")
       )
     yield url.toString
 
-    def create(assetDomain: Option[AssetDomain], linkRel: String) = new HtmlRenderer.HtmlRendererExtension:
+    def create(netDomain: Option[NetDomain], linkRel: String) = new HtmlRenderer.HtmlRendererExtension:
       override def rendererOptions(options: MutableDataHolder) = ()
       override def extend(htmlRendererBuilder: HtmlRenderer.Builder, rendererType: String) =
         htmlRendererBuilder.nodeRendererFactory:
@@ -210,7 +212,7 @@ object MarkdownRender:
           val resolvedLink = context.resolveLink(LinkType.IMAGE, node.getUrl().unescape(), null, null)
           val url = removeUrlTrackingParameters(resolvedLink.getUrl())
           val altText = new TextCollectingVisitor().collectAndGetText(node)
-          whitelistedSrc(url, assetDomain) match
+          whitelistedSrc(url, netDomain) match
             case Some(src) =>
               html
                 .srcPos(node.getChars())
@@ -405,7 +407,7 @@ object MarkdownRender:
                 NodeRenderingHandler(classOf[TimestampNode], (node, _, html) => renderTimestamp(node, html))
               ).asJava
 
-            private def renderTimestamp(node: TimestampNode, html: HtmlWriter): Unit =
+            private def renderTimestamp(node: TimestampNode, html: HtmlWriter): Unit = try
               val instant = Instant.ofEpochSecond(node.timestamp)
               val isoDateTime = instant.atZone(ZoneOffset.UTC).format(DateTimeFormatter.ISO_INSTANT)
               val displayText = node.format match
@@ -423,9 +425,12 @@ object MarkdownRender:
                 .tag("time")
                 .text(displayText)
                 .tag("/time")
+            catch
+              case _: Exception =>
+                html.text("[invalid date]")
 
   object TimestampParserExtension:
-    private val timestampPattern = Pattern.compile("<t:(\\d+):([a-zA-Z])>")
+    private val timestampPattern = Pattern.compile("<t:(\\d{10}):([dDtTfFsSR])>")
 
     class Factory extends InlineParserExtensionFactory:
       override def getCharacters(): CharSequence = "<"

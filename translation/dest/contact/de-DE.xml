@@ -64,7 +64,7 @@
   <string name="falsePositives">Falsche Positivergebnisse können gelegentlich auftreten und dafür möchten wir uns entschuldigen.</string>
   <string name="ifLegit">Falls dein Einspruch gerechtfertigt ist werden wir den Bann so schnell wie möglich aufheben.</string>
   <string name="accountLost">Falls du jedoch auch nur ein einziges Mal Maschinenunterstützung benutzt hast, ist dein Konto leider verloren.</string>
-  <string name="doNotDeny">Leugne nicht betrogen zu haben. Falls du die Erlaubnis willst ein neues Konto zu eröffnen, gib einfach zu was du getan hast und zeige, dass du eingesehen hast, dass das ein Fehler war.</string>
+  <string name="admitMistakeForNewAccount">Streite nicht ab betrogen zu haben, falls du ein neues Konto erstellen möchtest. Gib stattdessen zu, was du getan hast und zeige, dass du verstanden hast, dass das es ein Fehler war.</string>
   <string name="otherRestriction">Andere Beschränkung</string>
   <string name="collaboration">Zusammenarbeit, Rechtliches, Kommerzielles</string>
   <string name="monetizing">Lichess Monetarisierung</string>

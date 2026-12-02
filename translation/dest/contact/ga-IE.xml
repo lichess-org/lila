@@ -59,7 +59,6 @@
   <string name="falsePositives">Tarlaíonn bréagdheimhnigh uaireanta, agus bíonn brón orainn faoi sin.</string>
   <string name="ifLegit">Má tá d’achomharc dlisteanach, ardóimid an toirmeasc chomh luath agus is féidir.</string>
   <string name="accountLost">Mar sin féin má d’úsáid tú cúnamh innill go deimhin, fiú uair amháin, ar an drochuair cailltear do chuntas.</string>
-  <string name="doNotDeny">Ná séanadh go bhfuil caimiléireacht déanta agat. Más mian leat go gceadófaí duit cuntas nua a chruthú, ní gá ach ligean isteach ar an méid a rinne tú, agus taispeáin gur thuig tú gur botún a bhí ann.</string>
   <string name="otherRestriction">Srian eile</string>
   <string name="collaboration">Comhoibriú, dlíthiúil, tráchtála</string>
   <string name="monetizing">Monatóireacht Lichess</string>

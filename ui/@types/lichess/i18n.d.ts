@@ -61,22 +61,42 @@ interface I18n {
   app: {
     /** all releases */
     allReleases: string;
+    /** As free as Lichess */
+    asFreeAsLichess: string;
+    /** Built for the love of chess, not money */
+    builtForTheLoveOfChessNotMoney: string;
+    /** Bullet, blitz, classical, variants */
+    bulletBlitzClassicalVariants: string;
+    /** Correspondence chess */
+    correspondenceChess: string;
     /** Download on the Apple App Store */
     downloadOnAppleAppStore: string;
     /** Download on F-Droid */
     downloadOnFdroid: string;
     /** Download on Google Play */
     downloadOnGooglePlay: string;
+    /** Entirely Open Source */
+    entirelyOpenSource: string;
+    /** Fully featured */
+    fullyFeatured: string;
+    /** Game analysis */
+    gameAnalysis: string;
     /** If the app does not open automatically, tap the "%s" button. */
     ifAppDoesNotOpenAutomatically: I18nFormat;
     /** Lichess Mobile App */
     lichessMobileApp: string;
     /** Lichess mobile screen */
     lichessMobileScreen: string;
+    /** No ads, no tracking */
+    noAdsNoTracking: string;
     /** Open the Lichess app */
     openTheApp: string;
+    /** Phone and tablet */
+    phoneAndTablet: string;
     /** Returning to the Lichess app */
     returningToApp: string;
+    /** Unlimited puzzles */
+    unlimitedPuzzles: string;
     /** View %s on GitHub */
     viewAllReleases: I18nFormat;
   };
@@ -127,6 +147,10 @@ interface I18n {
     allowBerserk: string;
     /** Let players halve their clock time to gain an extra point */
     allowBerserkHelp: string;
+    /** Allow bot accounts */
+    allowBotAccounts: string;
+    /** Let <a href='%s' target='_blank'>bots</a> join the tournament and play with their engines. This often repels human players. */
+    allowBotAccountsDescription: I18nFormat;
     /** Let players discuss in a chat room */
     allowChatHelp: string;
     /** Arena */
@@ -167,6 +191,8 @@ interface I18n {
     editTeamBattle: string;
     /** Edit tournament */
     editTournament: string;
+    /** Entry conditions */
+    entryConditions: string;
     /** Arena History */
     history: string;
     /** How are players paired? */
@@ -227,6 +253,8 @@ interface I18n {
     shareUrl: I18nFormat;
     /** Some tournaments are rated and will affect your rating. */
     someRated: string;
+    /** Start date */
+    startDate: string;
     /** There is a countdown for your first move. Failing to make a move within this time will forfeit the game to your opponent. */
     thereIsACountdown: string;
     /** This is a private tournament */
@@ -293,6 +321,8 @@ interface I18n {
     deleteTournament: string;
     /** Download all rounds */
     downloadAllRounds: string;
+    /** Download PGN */
+    downloadPgn: string;
     /** Edit round study */
     editRoundStudy: string;
     /** Embed this broadcast in your website */
@@ -341,6 +371,8 @@ interface I18n {
     matchHistory: string;
     /** Match Points */
     matchPoints: string;
+    /** Mention this position in chat */
+    mentionPositionInChat: string;
     /** Men */
     menTournament: string;
     /** My broadcasts */
@@ -401,6 +433,8 @@ interface I18n {
     score: string;
     /** Semifinals */
     semifinals: string;
+    /** Share this broadcast by URL */
+    shareThisBroadcastByUrl: string;
     /** Show player scores based on game results */
     showScores: string;
     /** Since you chose to hide the results, all the preview boards are empty to avoid spoilers. */
@@ -671,7 +705,7 @@ interface I18n {
     quicklyGenerateSafeUsernames: string;
     /** Real name */
     realName: string;
-    /** Real, unique email address of the student. We will send a confirmation email to it, with a link to graduate the account. */
+    /** Real, unique email address of the student. We will send a confirmation email to it, with a link to graduate the account. The link expires after 10 minutes. */
     realUniqueEmail: string;
     /** Graduate */
     release: string;
@@ -743,8 +777,8 @@ interface I18n {
     aboutMe: string;
     /** Accepting students */
     accepting: string;
-    /** All countries */
-    allCountries: string;
+    /** All regions */
+    allRegions: string;
     /** Are you a great chess coach with a %s? */
     areYouCoach: I18nFormat;
     /** Availability */
@@ -799,6 +833,8 @@ interface I18n {
     accountLost: string;
     /** I need account support */
     accountSupport: string;
+    /** If you want to be allowed to create a new account, then do not deny having cheated. Instead, admit to what you did and show that you understand that it was a mistake. */
+    admitMistakeForNewAccount: string;
     /** Authorisation to use Lichess */
     authorizationToUse: string;
     /** Appeal for a ban or IP restriction */
@@ -837,8 +873,6 @@ interface I18n {
     doNotAskByEmail: string;
     /** Do not ask us by email to reopen an account, we won't do it. */
     doNotAskByEmailToReopen: string;
-    /** Do not deny having cheated. If you want to be allowed to create a new account, just admit to what you did, and show that you understood that it was a mistake. */
-    doNotDeny: string;
     /** Please do not send direct messages to moderators. */
     doNotMessageModerators: string;
     /** Do not report players in the forum. */
@@ -979,6 +1013,8 @@ interface I18n {
     coordinates: string;
     /** Coordinate training */
     coordinateTraining: string;
+    /** Enter the coordinate */
+    enterTheCoordinate: string;
     /** Find square */
     findSquare: string;
     /** Go as long as you want, there is no time limit! */
@@ -991,6 +1027,8 @@ interface I18n {
     nameSquare: string;
     /** Practice only some files & ranks */
     practiceOnlySomeFilesAndRanks: string;
+    /** Press %s to start */
+    pressEnterToStart: I18nFormat;
     /** Show coordinates */
     showCoordinates: string;
     /** Coordinates on every square */
@@ -1333,7 +1371,7 @@ interface I18n {
     verificationForm: string;
     /** View site information popup */
     viewSiteInformationPopUp: string;
-    /** Watch International Master Eric Rosen checkmate %s. */
+    /** Watch International Master Eric Rosen checkmate <a href='%s' target='_blank'>en passant</a>. */
     watchIMRosenCheckmate: I18nFormat;
     /** Unfortunately, we cannot give back rating points for games lost due to lag or disconnection, regardless of whether the problem was at your end or our end. The latter is very rare though. Also note that when Lichess restarts and you lose on time because of that, we abort the game to prevent an unfair loss. */
     weCannotDoThatEvenIfItIsServerSideButThatsRare: string;
@@ -1863,16 +1901,12 @@ interface I18n {
     analysisUploadFailed: string;
     /** For the best results in the shortest time, use %1$s with %2$s threads. */
     bestResultsUseXWithYThreads: I18nFormat;
-    /** Cannot publish */
-    cannotPublish: string;
     /** Click Analyse to score the main line. */
     chooseYourEngineSettings: string;
     /** Current analysis */
     currentAnalysis: string;
     /** Downloading %1$s of %2$s */
     downloadingXofY: I18nFormat;
-    /** Fishnet */
-    fishnet: string;
     /** Keep this browser tab active during analysis */
     keepThisBrowserTabActive: string;
     /** Local */
@@ -1903,8 +1937,8 @@ interface I18n {
     whenUpgradingOldChapters: string;
     /** Will use */
     willUse: string;
-    /** %sx fishnet quality */
-    xTimesFishnetQuality: I18nFormat;
+    /** %sx standard quality */
+    xTimesStandardQuality: I18nFormat;
     /** %s would be faster */
     xWouldBeFaster: I18nFormat;
     /** Your local analysis can be published. */
@@ -1919,6 +1953,8 @@ interface I18n {
     modActionFeedback: string;
     /** The old app no longer supports puzzles. Please install the new Lichess app: %s */
     oldAppNoLongerSupportsPuzzles: I18nFormat;
+    /** %s doesn't accept new messages. */
+    xDoesntAcceptNewMessages: I18nFormat;
   };
   nvui: {
     /** Actions */
@@ -2099,7 +2135,7 @@ interface I18n {
     insteadGenerateToken: I18nFormat;
     /** Last used %s */
     lastUsed: I18nFormat;
-    /** Manage teams you lead: send direct messages, kick members */
+    /** Manage teams you lead: send direct messages, remove members */
     manageTeamsYouLead: string;
     /** Send private messages to other players */
     msgWrite: string;
@@ -2187,10 +2223,14 @@ interface I18n {
     playTheArtificialIntelligence: string;
     /** This is your profile page. */
     thisIsYourProfilePage: string;
+    /** Verify your account */
+    verifyYourAccount: string;
     /** Welcome! */
     welcome: string;
     /** Welcome to Lichess! */
     welcomeToLichess: string;
+    /** Welcome to Lichess, %s! */
+    welcomeToLichessX: I18nFormat;
     /** What now? Here are a few suggestions: */
     whatNowSuggestions: string;
   };
@@ -2593,7 +2633,7 @@ interface I18n {
     exceptInGame: string;
     /** Can be disabled during a game with the board menu */
     explainCanThenBeTemporarilyDisabled: string;
-    /** Hold the <ctrl> key while promoting to temporarily disable auto-promotion */
+    /** Hold the ctrl key while promoting to temporarily disable auto-promotion */
     explainPromoteToQueenAutomatically: string;
     /** Hides all ratings from Lichess, to help you focus on the game. */
     explainShowPlayerRatings: string;
@@ -2633,8 +2673,6 @@ interface I18n {
     moveListSettings: string;
     /** Move list while playing */
     moveListWhilePlaying: string;
-    /** Multiple choices. */
-    multipleChoices: string;
     /** Network */
     network: string;
     /** Notifications */
@@ -2709,6 +2747,8 @@ interface I18n {
     showPinnedPieces: string;
     /** Show player ratings */
     showPlayerRatings: string;
+    /** Show trapped pieces */
+    showTrappedPieces: string;
     /** Show undefended pieces */
     showUndefendedPieces: string;
     /** Show variation arrows */
@@ -3199,36 +3239,106 @@ interface I18n {
   recap: {
     /** What have you been up to this year? */
     awaitQuestion: string;
-    /** Your best chess foes */
-    chessFoes: string;
+    /** You are already a Patron, thank you! One more thing… */
+    donateAlreadyPatron: string;
+    /** a döner kebab in Berlin */
+    donateAnchorBerlin: string;
+    /** a cinema ticket in Cape Town */
+    donateAnchorCapeTown: string;
+    /** a pint of beer in central London */
+    donateAnchorLondon: string;
+    /** a flat white and a pastry in Melbourne */
+    donateAnchorMelbourne: string;
+    /** a latte in New York City */
+    donateAnchorNewYork: string;
+    /** a glass of house wine in Paris */
+    donateAnchorParis: string;
+    /** a plate of feijoada in São Paulo */
+    donateAnchorSaoPaulo: string;
+    /** a bowl of ramen in Tokyo */
+    donateAnchorTokyo: string;
+    /** Donate other amount */
+    donateAnotherAmount: string;
+    /** Changed my mind */
+    donateChangedMyMind: string;
+    /** Lichess is a charity. */
+    donateCharity: string;
+    /** If you've enjoyed them, consider donating %s of global uptime, every month: */
+    donateConsiderMonthly: I18nFormat;
+    /** Please consider donating %s of global uptime, every month: */
+    donateConsiderMonthlyNoGames: I18nFormat;
+    /** If you've enjoyed them, consider donating %s of global uptime: */
+    donateConsiderOnce: I18nFormat;
+    /** Please consider donating %s of global uptime: */
+    donateConsiderOnceNoGames: I18nFormat;
+    /** In those %s, Lichess will see */
+    donateInThoseMinutes: I18nFormat;
+    /** %s minutes of uptime */
+    donateMinutesOfUptime: I18nPlural;
+    /** %s minutes of uptime per month */
+    donateMinutesOfUptimePerMonth: I18nPlural;
+    /** Not today */
+    donateNotToday: string;
+    /** No worries! All forms of support from the community are vital for us, and that includes just being here. */
+    donateNoWorries: string;
+    /** One more thing… */
+    donateOneMoreThing: string;
+    /** Replay my recap */
+    donateReplay: string;
+    /** That's about the same as %s */
+    donateSameAs: I18nFormat;
+    /** Keeping Lichess running for %1$s, worldwide, costs us %2$s. */
+    donateUptimeCosts: I18nFormat;
+    /** This year, you played around %s minutes on Lichess! */
+    donateYouPlayedMinutes: I18nPlural;
     /** is how you started %s of your games as white */
     firstMoveStats: I18nFormat;
+    /** Your signature first move */
+    firstMoveTitle: string;
     /** What did it take to get there? */
     gamesNextQuestion: string;
     /** And you won %s! */
     gamesYouWon: I18nFormat;
     /** Hi, %s */
     hiUser: I18nFormat;
+    /** Your Lichess Recap */
+    homepageTitle: string;
     /** What a chess year you've had! */
     initTitle: string;
     /** %s of them were yours. */
     lichessGamesOfThemYours: I18nFormat;
     /** %1$s games played on Lichess in %2$s */
     lichessGamesPlayedIn: I18nFormat;
+    /** you */
+    lichessGamesYou: string;
+    /** Ads */
+    malwareAds: string;
+    /** Data brokers */
+    malwareDataBrokers: string;
     /** We didn't use your device against you */
     malwareNoAbuse: string;
     /** %s ads and trackers loaded */
     malwareNoneLoaded: I18nFormat;
     /** We didn't sell your personal data */
     malwareNoSell: string;
-    /** be careful */
-    malwareWarningCta: string;
-    /** But other websites do, so please %s. */
-    malwareWarningPrefix: I18nFormat;
+    /** Paywalls */
+    malwarePaywalls: string;
+    /** Pop-ups */
+    malwarePopups: string;
+    /** Trackers */
+    malwareTrackers: string;
+    /** Your most frequent opponents */
+    mostFrequentOpponents: string;
+    /** About the weight of %s grand pianos */
+    movesGrandPianos: I18nPlural;
     /** That's %s of wood pushed! */
     movesOfWoodPushed: I18nFormat;
     /** Standard pieces weigh about 40g each */
     movesStandardPiecesWeight: string;
+    /** Standard pieces weigh about 1.4oz each */
+    movesStandardPiecesWeightImperial: string;
+    /** %s games analysed by Stockfish */
+    nbGamesAnalysedByStockfish: I18nPlural;
     /** %s grams */
     nbGrams: I18nPlural;
     /** %s kilograms */
@@ -3237,38 +3347,30 @@ interface I18n {
     nbMoves: I18nPlural;
     /** %s moves played */
     nbMovesPlayed: I18nPlural;
-    /** Wanna play now? */
-    noGamesCta: string;
+    /** %s new games */
+    nbNewGames: I18nPlural;
+    /** %s ounces */
+    nbOunces: I18nPlural;
+    /** %s pounds */
+    nbPounds: I18nPlural;
     /** You did not play any games this year. */
     noGamesText: string;
-    /** Your most played opening as black with %s games */
-    openingsMostPlayedAsBlack: I18nPlural;
-    /** Your most played opening as white with %s games */
-    openingsMostPlayedAsWhite: I18nPlural;
-    /** We're a charity, running purely on donations. */
-    patronCharity: string;
-    /** If we helped entertain you this year, or you believe in our work, please consider %s! */
-    patronConsiderDonating: I18nFormat;
-    /** costs */
-    patronCosts: string;
-    /** Lichess's %1$s this year were %2$s. */
-    patronCostsThisYear: I18nFormat;
-    /** supporting us with a donation */
-    patronMakeDonation: string;
     /** What time controls and variants did you play? */
     perfsTitle: string;
+    /** Needed another go */
+    puzzlesAnotherGo: string;
+    /** First try */
+    puzzlesFirstTry: string;
     /** You also helped tag %s of them. */
     puzzlesHelpedTagging: I18nFormat;
-    /** You did not solve any puzzles this year. */
-    puzzlesNone: string;
     /** Thank you for voting on %s puzzles. */
     puzzlesThanksVoting: I18nPlural;
-    /** Wanna try some now? */
-    puzzlesTryNow: string;
-    /** You won %s of them on the first try! */
-    puzzlesYouWonOnFirstTry: I18nFormat;
+    /** You solved %s of them on the first try! */
+    puzzlesYouSolvedOnFirstTry: I18nFormat;
     /** Your %s recap is ready! */
     recapReady: I18nFormat;
+    /** favourite first move */
+    shareableFavouriteFirstMove: string;
     /** favourite time control */
     shareableFavouriteTimeControl: string;
     /** favourite variant */
@@ -3279,28 +3381,34 @@ interface I18n {
     shareableNbPuzzlesSolved: I18nPlural;
     /** spent playing */
     shareableSpentPlaying: string;
-    /** My %s recap */
-    shareableTitle: I18nFormat;
+    /** My %s Lichess Recap */
+    shareableTitleLichess: I18nFormat;
     /** Where did you find games? */
     sourcesTitle: string;
     /** We're glad you're here. Have a great %s! */
     thanksHaveAGreat: I18nFormat;
     /** Thank you for playing on Lichess! */
     thanksTitle: string;
-    /** That is a lot of chess. */
-    timeALot: string;
+    /** Now that is some serious dedication! */
+    timeDedication: string;
+    /** Every one of those minutes counted. */
+    timeEveryMinuteCounted: string;
     /** How many moves did you play in all that time? */
     timeHowManyMoves: string;
-    /** That seems like a reasonable amount of chess. */
-    timeReasonable: string;
-    /** %s spent playing! */
-    timeSpentPlayingExclam: I18nFormat;
-    /** That is way too much chess. */
-    timeTooMuch: string;
+    /** You could have watched the extended Lord of the Rings trilogy %s times */
+    timeLordOfTheRings: I18nPlural;
+    /** Time spent playing */
+    timeSpentPlaying: string;
+    /** Time well spent, one move at a time. */
+    timeWellSpent: string;
   };
   report: {
+    /** In the meantime, you can block this user: */
+    blockUserInMeantime: string;
     /** Cheat */
     cheat: string;
+    /** The moderators will review it very soon, and take appropriate action. */
+    moderatorsWillReviewSoon: string;
     /** We can process your report faster if you write in English. */
     processReportFasterInEnglish: string;
     /** Please provide at least one link to a game for review. */
@@ -3329,6 +3437,8 @@ interface I18n {
     reportVerbalAbuse: string;
     /** Violence / Threats */
     reportViolence: string;
+    /** Thanks for the report */
+    thanksForTheReport: string;
     /** Troll */
     troll: string;
     /** What's the matter? */
@@ -4025,8 +4135,6 @@ interface I18n {
     gameOver: string;
     /** Games */
     games: string;
-    /** Game setup */
-    gameSetup: string;
     /** Games played */
     gamesPlayed: string;
     /** Game vs %1$s */
@@ -4133,6 +4241,8 @@ interface I18n {
     itsYourTurn: string;
     /** Join */
     join: string;
+    /** Joined */
+    joined: string;
     /** Joined %s */
     joinedX: I18nFormat;
     /** Join the game */
@@ -4201,7 +4311,7 @@ interface I18n {
     lichessPatronInfo: string;
     /** Lichess tournaments */
     lichessTournaments: string;
-    /** Lichess updates */
+    /** Lichess feed */
     lichessUpdates: string;
     /** Lifetime score */
     lifetimeScore: string;
@@ -4275,6 +4385,8 @@ interface I18n {
     message: string;
     /** Middlegame */
     middlegame: string;
+    /** Minimum account age */
+    minimumAccountAge: string;
     /** Minimum rated games */
     minimumRatedGames: string;
     /** Minimum rating */
@@ -4745,6 +4857,8 @@ interface I18n {
     scrollOverComputerVariationsToPreviewThem: string;
     /** Search */
     search: string;
+    /** Search in "%s" */
+    searchInX: I18nFormat;
     /** Search or start new conversation */
     searchOrStartNewDiscussion: string;
     /** Search time */
@@ -4755,6 +4869,8 @@ interface I18n {
     security: string;
     /** See best move */
     seeBestMove: string;
+    /** Select image */
+    selectImage: string;
     /** Send */
     send: string;
     /** If you can't find your confirmation email, send an email to %s and we'll confirm your account for you. */
@@ -4773,8 +4889,12 @@ interface I18n {
     shareYourInsightsData: string;
     /** View this help overlay */
     showHelpDialog: string;
+    /** Show less */
+    showLess: string;
     /** Show me everything */
     showMeEverything: string;
+    /** Show more */
+    showMore: string;
     /** Show password */
     showPassword: string;
     /** Show threat */
@@ -4857,6 +4977,8 @@ interface I18n {
     startPosition: string;
     /** Stats */
     stats: string;
+    /** Stop */
+    stop: string;
     /** Streamer manager */
     streamerManager: string;
     /** Streamers */
@@ -4933,8 +5055,12 @@ interface I18n {
     timeControl: string;
     /** Timeline */
     timeline: string;
+    /** Time spent playing */
+    timeSpentPlaying: string;
     /** Time to process a move on Lichess's server */
     timeToProcessAMoveOnLichessServer: string;
+    /** Titled players bypass this restriction. */
+    titledPlayersBypassRestriction: string;
     /** Title verification */
     titleVerification: string;
     /** Today */
@@ -5199,6 +5325,8 @@ interface I18n {
     xCompetesInY: I18nFormat;
     /** %1$s created team %2$s */
     xCreatedTeamY: I18nFormat;
+    /** %1$s (%2$s rated) */
+    xGamesXRated: I18nFormat;
     /** %1$s hosts %2$s */
     xHostsY: I18nFormat;
     /** %1$s invited you to "%2$s". */
@@ -5289,6 +5417,8 @@ interface I18n {
     yourRatingIsX: I18nFormat;
     /** Your score: %s */
     yourScore: I18nFormat;
+    /** Your score */
+    yourScoreLabel: string;
     /** Your top weekly %1$s rating (%2$s) is too high */
     yourTopWeeklyPerfRatingIsTooHigh: I18nFormat;
     /** Your turn */
@@ -5515,7 +5645,7 @@ interface I18n {
     analysisEditor: string;
     /** Analysis mode */
     analysisMode: string;
-    /** Analyze on your device */
+    /** Analyse on your device */
     analyzeOnYourDevice: string;
     /** Click the !? button, or right-click on the move list.<br>Annotation glyphs are shared and saved. */
     annotatePositionText: string;
@@ -5537,8 +5667,6 @@ interface I18n {
     blackIsSlightlyBetter: string;
     /** Black is winning */
     blackIsWinning: string;
-    /** Blunder */
-    blunder: string;
     /** Brilliant move */
     brilliantMove: string;
     /** Chapters are saved forever.<br>Have fun organizing your chess content! */
@@ -5667,8 +5795,6 @@ interface I18n {
     inviteOnly: string;
     /** Invite to the study */
     inviteToTheStudy: string;
-    /** Kick */
-    kick: string;
     /** Leave the study */
     leaveTheStudy: string;
     /** Like */
@@ -5679,7 +5805,7 @@ interface I18n {
     loadAGameFromPgn: string;
     /** Load a position from FEN */
     loadAPositionFromFen: string;
-    /** Paste a game URL<br>(like lichess.org/7fHIU0XI)<br>to load game moves in the chapter. */
+    /** Paste a game URL<br>(like lichess.org/game/7fHIU0XI)<br>to load game moves in the chapter. */
     loadGameFromTheWebText: string;
     /** Load a game from the web */
     loadGameFromTheWebTitle: string;
@@ -5689,8 +5815,6 @@ interface I18n {
     manageTopics: string;
     /** Members */
     members: string;
-    /** Mistake */
-    mistake: string;
     /** Most popular */
     mostPopular: string;
     /** My favourite studies */
@@ -5731,6 +5855,8 @@ interface I18n {
     novelty: string;
     /** Only the study contributors can request a computer analysis. */
     onlyContributorsCanRequestAnalysis: string;
+    /** Only the first %s games can be imported. Create a new study to import the rest. */
+    onlyFirstNbGamesCanBeImported: I18nPlural;
     /** Only me */
     onlyMe: string;
     /** Only move */
@@ -5773,16 +5899,20 @@ interface I18n {
     recentlyUpdated: string;
     /** Relevant */
     relevant: string;
+    /** Remove */
+    remove: string;
     /** Request a server analysis */
     requestAServerAnalysis: string;
     /** Right under the board */
     rightUnderTheBoard: string;
-    /** Save */
-    save: string;
     /** Save chapter */
     saveChapter: string;
     /** Search by username */
     searchByUsername: string;
+    /** Search chapters */
+    searchChapters: string;
+    /** Search games */
+    searchGames: string;
     /** Share & export */
     shareAndExport: string;
     /** Share changes with spectators and save them on the server */
@@ -5889,6 +6019,8 @@ interface I18n {
     canPlayRoundRobinTournaments: string;
     /** Comparison */
     comparison: string;
+    /** Custom pairings */
+    customPairings: string;
     /** Predefined max rounds, but duration unknown */
     durationUnknown: string;
     /** Dutch system */
@@ -6063,26 +6195,14 @@ interface I18n {
     battleOfNbTeams: I18nPlural;
     /** Your join request is being reviewed by a team leader. */
     beingReviewed: string;
-    /** Close team */
-    closeTeam: string;
-    /** Closes the team forever. */
-    closeTeamDescription: string;
     /** Completed tournaments */
     completedTourns: string;
-    /** Declined Requests */
-    declinedRequests: string;
     /** Team entry code */
     entryCode: string;
     /** (Optional) An entry code that new members must know to join this team. */
     entryCodeDescriptionForLeader: string;
     /** Team forum */
     forumLabel: string;
-    /** Who can see the team forum on the team page?<br>Only team members can post in the team forum. */
-    forumVisibilityHelp: string;
-    /** Hide the forum */
-    forumVisibilityNone: string;
-    /** Hide team member list from non-members. */
-    hideMembersDesc: string;
     /** Incorrect entry code. */
     incorrectEntryCode: string;
     /** Inner team */
@@ -6093,18 +6213,10 @@ interface I18n {
     joinLichessVariantTeam: I18nFormat;
     /** Join team */
     joinTeam: string;
-    /** Kick someone out of the team */
-    kickSomeone: string;
     /** Leaders chat */
     leadersChat: string;
     /** Leader teams */
     leaderTeams: string;
-    /** List the teams that will compete in this battle. */
-    listTheTeamsThatWillCompete: string;
-    /** Manually review admission requests */
-    manuallyReviewAdmissionRequests: string;
-    /** If checked, players will need to request to join the team, which you can accept or decline. */
-    manuallyReviewAdmissionRequestsHelp: string;
     /** My teams */
     myTeams: string;
     /** %s leaders per team */
@@ -6113,20 +6225,8 @@ interface I18n {
     nbMembers: I18nPlural;
     /** New team */
     newTeam: string;
-    /** New team update */
-    newTeamUpdate: string;
     /** No team found */
     noTeamFound: string;
-    /** Number of leaders per team. The sum of their score is the score of the team. */
-    numberOfLeadsPerTeam: string;
-    /** You really shouldn't change this value after the tournament has started! */
-    numberOfLeadsPerTeamHelp: string;
-    /** One team per line. Use the auto-completion. */
-    oneTeamPerLine: string;
-    /** You can copy-paste this list from one tournament to another! */
-    oneTeamPerLineHelp: string;
-    /** Please add a new team leader before leaving, or close the team. */
-    onlyLeaderLeavesTeam: string;
     /** Leave team */
     quitTeam: string;
     /** Your join request was declined by a team leader. */
@@ -6143,10 +6243,8 @@ interface I18n {
     teamBattle: string;
     /** A battle of multiple teams, each player scores points for their team */
     teamBattleOverview: string;
-    /** Full description visible on the team page. */
-    teamDescriptionHelp: string;
-    /** Brief description visible in team listings. Up to 200 chars. */
-    teamIntroductionHelp: string;
+    /** Team events */
+    teamEvents: string;
     /** Team leaders */
     teamLeaders: I18nPlural;
     /** Recent members */
@@ -6161,14 +6259,96 @@ interface I18n {
     teamTournamentOverview: string;
     /** Team updates */
     teamUpdates: string;
-    /** This tournament is over, and the teams can no longer be updated. */
-    thisTeamBattleIsOver: string;
+    /** Upcoming team events */
+    upcomingTeamEvents: string;
     /** Upcoming tournaments */
     upcomingTournaments: string;
-    /** Who do you want to kick out of the team? */
-    whoToKick: string;
     /** Your join request will be reviewed by a team leader. */
     willBeReviewed: string;
+  };
+  teamLead: {
+    /** Blocked Users */
+    blockedUsers: string;
+    /** Enter one username per line. These players will be blocked from joining the team. */
+    blockedUsersDesc: string;
+    /** Close team */
+    closeTeam: string;
+    /** Closes the team forever. */
+    closeTeamDescription: string;
+    /** Declined Requests */
+    declinedRequests: string;
+    /** To demote a leader, revoke all their permissions. */
+    demoteLeaderNote: string;
+    /** Who can see the team forum on the team page?<br>Only team members can post in the team forum. */
+    forumVisibilityHelp: string;
+    /** Hide the forum */
+    forumVisibilityNone: string;
+    /** Hide team member list from non-members. */
+    hideMembersDesc: string;
+    /** List the teams that will compete in this battle. */
+    listTheTeamsThatWillCompete: string;
+    /** Manually review admission requests */
+    manuallyReviewAdmissionRequests: string;
+    /** If checked, players will need to request to join the team, which you can accept or decline. */
+    manuallyReviewAdmissionRequestsHelp: string;
+    /** New team update */
+    newTeamUpdate: string;
+    /** Number of leaders per team. The sum of their score is the score of the team. */
+    numberOfLeadsPerTeam: string;
+    /** You really shouldn't change this value after the tournament has started! */
+    numberOfLeadsPerTeamHelp: string;
+    /** One team per line. Use the auto-completion. */
+    oneTeamPerLine: string;
+    /** You can copy-paste this list from one tournament to another! */
+    oneTeamPerLineHelp: string;
+    /** Please add a new team leader before leaving, or close the team. */
+    onlyLeaderLeavesTeam: string;
+    /** Manage leaders' permissions */
+    permAdminDesc: string;
+    /** Admin */
+    permAdminName: string;
+    /** Moderate the forum and team chat */
+    permCommDesc: string;
+    /** Moderation */
+    permCommName: string;
+    /** Send updates to team members */
+    permPmAllDesc: string;
+    /** Updates */
+    permPmAllName: string;
+    /** Appear as a leader on the team page */
+    permPublicDesc: string;
+    /** Public */
+    permPublicName: string;
+    /** Remove members from the team */
+    permRemoveDesc: string;
+    /** Remove */
+    permRemoveName: string;
+    /** Accept or decline join requests */
+    permRequestDesc: string;
+    /** Requests */
+    permRequestName: string;
+    /** Edit team settings and description */
+    permSettingsDesc: string;
+    /** Settings */
+    permSettingsName: string;
+    /** Create, manage and join team tournaments */
+    permTourDesc: string;
+    /** Tournaments */
+    permTourName: string;
+    /** Remove someone */
+    removeSomeone: string;
+    /** Full description visible on the team page. */
+    teamDescriptionHelp: string;
+    /** Brief description visible in team listings. Up to 200 chars. */
+    teamIntroductionHelp: string;
+    /** Tell others about your team! */
+    teamIntroPrompt: string;
+    /** You can send up to %1$s team updates per week. <strong>%2$s</strong> updates remaining until %3$s. */
+    teamUpdatesPerWeek: I18nFormat;
+    /** This tournament is over, and the teams can no longer be updated. */
+    thisTeamBattleIsOver: string;
+    /** Who do you want to remove from the team? */
+    whoToRemove: string;
     /** %s join requests */
     xJoinRequests: I18nPlural;
     /** You may want to link one of these upcoming tournaments? */
@@ -6353,6 +6533,8 @@ interface I18n {
     community: string;
     /** Community blogs */
     communityBlogs: string;
+    /** Contains sponsored content, affiliate links or commercial advertisement */
+    containsSponsoredContent: string;
     /** Continue reading this post */
     continueReadingPost: string;
     /** Cover image */
@@ -6405,6 +6587,8 @@ interface I18n {
     noDrafts: string;
     /** No posts in this blog, yet. */
     noPostsInThisBlogYet: string;
+    /** Opinions expressed by Lichess contributors are their own. */
+    opinionsExpressedByContributorsAreTheirOwn: string;
     /** Post body */
     postBody: string;
     /** Post intro */
@@ -6467,6 +6651,8 @@ interface I18n {
     xPublishedY: I18nFormat;
     /** You are blocked by the blog author. */
     youBlockedByBlogAuthor: string;
+    /** You may also like */
+    youMayAlsoLike: string;
   };
   variant: {
     /** Antichess */
@@ -6551,6 +6737,8 @@ interface I18n {
     cancelTimerOrDenyARequest: string;
     /** Castle (either side) */
     castle: string;
+    /** Hold the shift key while speaking */
+    holdShiftKeyWhileSpeaking: string;
     /** Use the %1$s button to toggle voice recognition, the %2$s button to open this help dialog, and the %3$s menu to change speech settings. */
     instructions1: I18nFormat;
     /** We show arrows for multiple moves when we are not sure. Speak the colour or number of a move arrow to select it. */
@@ -6563,12 +6751,18 @@ interface I18n {
     instructions5: string;
     /** %s explains the voice move settings in detail. */
     instructions6: I18nFormat;
+    /** Microphone */
+    microphone: string;
     /** Move to e4 or select e4 piece */
     moveToE4OrSelectE4Piece: string;
+    /** None selected */
+    noneSelected: string;
     /** Phonetic alphabet is best */
     phoneticAlphabetIsBest: string;
     /** Play preferred move or confirm something */
     playPreferredMoveOrConfirmSomething: string;
+    /** Push %s key to talk */
+    pushShiftKeyToTalk: I18nFormat;
     /** Select or capture a bishop */
     selectOrCaptureABishop: string;
     /** Show puzzle solution */
@@ -6579,10 +6773,12 @@ interface I18n {
     takeRookWithQueen: string;
     /** This blog post */
     thisBlogPost: string;
-    /** Turn off voice recognition */
-    turnOffVoiceRecognition: string;
     /** Voice commands */
     voiceCommands: string;
+    /** Voice help */
+    voiceHelp: string;
+    /** Voice settings */
+    voiceSettings: string;
     /** Watch the video tutorial */
     watchTheVideoTutorial: string;
   };

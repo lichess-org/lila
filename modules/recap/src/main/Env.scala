@@ -3,8 +3,8 @@ package lila.recap
 import com.softwaremill.macwire.*
 
 import lila.core.config.CollName
+import lila.core.i18n.{ I18nKey, LangPicker, Translator }
 import lila.db.dsl.{ *, given }
-import lila.core.i18n.{ LangPicker, Translator, I18nKey }
 
 @Module
 final class Env(
@@ -40,6 +40,9 @@ final class Env(
     builder.compute(uid)
 
   lazy val api = wire[RecapApi]
+
+  lila.common.LilaScheduler("Recap.monitor", _.Every(1.minute), _.AtMost(10.seconds), _.Delay(1.minute)):
+    colls.recap.countAll.map(n => lila.mon.recap.total.update(n.toDouble))
 
   def translateNotif(userId: UserId, year: String): Fu[(String, String)] = for
     lang <- userApi.langOf(userId).map(langPicker.byLangTagOrDefault)

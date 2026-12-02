@@ -4,7 +4,7 @@
   <string name="standardTitle">Standardregler for skak (FIDE)</string>
   <string name="chess960">Skak960</string>
   <string name="chess960Title">Startopstillingen af den bageste rækkes brikker er tilfældig.</string>
-  <string name="kingOfTheHill">Kongen i centrum</string>
+  <string name="kingOfTheHill">Kongen på bakken</string>
   <string name="kingOfTheHillTitle">Få din konge ind i centrum for at vinde partiet.</string>
   <string name="threeCheck">Tre-skak</string>
   <string name="threeCheckTitle">Sæt din modstander skak 3 gange for at vinde partiet.</string>

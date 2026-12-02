@@ -4,9 +4,9 @@ import chess.FideTC
 import reactivemongo.api.*
 import scalalib.paginator.{ AdapterLike, Paginator }
 
+import lila.core.fide.FidePlayerOrder
 import lila.db.dsl.{ *, given }
 import lila.db.paginator.{ Adapter, CachedAdapter }
-import lila.core.fide.FidePlayerOrder
 
 final class FidePaginator(repo: FideRepo)(using Executor):
 
@@ -14,6 +14,9 @@ final class FidePaginator(repo: FideRepo)(using Executor):
   import repo.federation.given
 
   val maxPerPage = MaxPerPage(30)
+
+  def single(p: FidePlayer.WithFollow) =
+    Paginator.fromResults(Seq(p), nbResults = 1, currentPage = 1, maxPerPage = maxPerPage)
 
   def federations(page: Int): Fu[Paginator[Federation]] =
     Paginator(

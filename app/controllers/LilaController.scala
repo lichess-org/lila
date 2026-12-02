@@ -5,9 +5,9 @@ import play.api.data.{ Form, FormBinding }
 import play.api.http.*
 import play.api.libs.json.Writes
 import play.api.mvc.*
+import scalalib.model.Language
 
 import lila.app.{ *, given }
-import scalalib.model.Language
 import lila.core.perf.UserWithPerfs
 import lila.core.perm.Permission
 import lila.core.security.TurnstilePublicConfig
@@ -46,7 +46,7 @@ abstract private[controllers] class LilaController(val env: Env)
   given TurnstilePublicConfig = env.security.turnstilePublicConfig
 
   inline def ctx(using it: Context) = it // `ctx` is shorter and nicer than `summon[Context]`
-  inline def req(using it: RequestHeader) = it // `req` is shorter and nicer than `summon[RequestHeader]`
+  inline def req(using it: Req) = it // `req` is shorter and nicer than `summon[Req]`
 
   val limit = lila.web.Limiters(using env.executor, env.net.rateLimit)
 
@@ -90,7 +90,7 @@ abstract private[controllers] class LilaController(val env: Env)
       then handleScoped(selectors)(_ ?=> _ ?=> f)
       else handleOpen(f)
 
-  private def handleOpen(f: Context ?=> Fu[Result])(using RequestHeader): Fu[Result] =
+  private def handleOpen(f: Context ?=> Fu[Result])(using Req): Fu[Result] =
     CSRF:
       makeContext.flatMap:
         f(using _)
@@ -153,7 +153,7 @@ abstract private[controllers] class LilaController(val env: Env)
   def Auth[A](parser: BodyParser[A])(f: Context ?=> Me ?=> Fu[Result]): EssentialAction =
     action(parser)(handleAuth(f))
 
-  private def handleAuth(f: Context ?=> Me ?=> Fu[Result])(using RequestHeader): Fu[Result] =
+  private def handleAuth(f: Context ?=> Me ?=> Fu[Result])(using Req): Fu[Result] =
     CSRF:
       makeContext.flatMap: ctx =>
         ctx.me.fold(authenticationFailed(using ctx))(f(using ctx)(using _))
@@ -237,7 +237,7 @@ abstract private[controllers] class LilaController(val env: Env)
 
   private def handleScoped(
       selectors: Seq[OAuthScope.Selector]
-  )(f: Context ?=> Me ?=> Fu[Result])(using RequestHeader): Fu[Result] =
+  )(f: Context ?=> Me ?=> Fu[Result])(using Req): Fu[Result] =
     handleScopedCommon(selectors): scoped =>
       oauthContext(scoped).flatMap: ctx =>
         f(using ctx)(using scoped.me)
@@ -250,7 +250,7 @@ abstract private[controllers] class LilaController(val env: Env)
         f(using ctx)(using scoped.me)
 
   private def handleScopedCommon(selectors: Seq[OAuthScope.Selector])(f: OAuthScope.Scoped => Fu[Result])(
-      using RequestHeader
+      using Req
   ) =
     val accepted = OAuthScope.select(selectors).into(EndpointScopes)
     allow:
@@ -326,15 +326,15 @@ abstract private[controllers] class LilaController(val env: Env)
       form: Form[A]
   )(err: Form[A] => Fu[B])(op: A => Fu[Result])(using Request[?]): Fu[Result] =
     bindForm(form)(
-      form => err(form).dmap { BadRequest(_) },
+      form => err(form).dmap(BadRequest(_)),
       op
     )
 
-  def HeadLastModifiedAt(updatedAt: Instant)(f: => Fu[Result])(using RequestHeader): Fu[Result] =
-    if req.method == "HEAD" then NoContent.withDateHeaders(lastModified(updatedAt))
-    else f
+  def LastModified(updatedAt: Instant)(f: => Fu[Result])(using Req): Fu[Result] =
+    val res = if req.method == "HEAD" then NoContent.toFuccess else f
+    res.map(_.withDateHeaders(lastModified(updatedAt)))
 
-  def pageHit(using req: RequestHeader): Unit =
+  def pageHit(using req: Req): Unit =
     if req.client.isHuman then lila.mon.http.path(req.path).increment()
 
   def LangPage(call: Call)(f: Context ?=> Fu[Result])(language: Language): EssentialAction =
@@ -377,7 +377,9 @@ abstract private[controllers] class LilaController(val env: Env)
       else form.bindFromRequest()
     bound.fold(error, success)
 
-  protected def hasOAuthBearer(using req: RequestHeader) =
+  extension [U: UserIdOf](userId: U) def load(using Context) = Found(env.user.repo.byId(userId))
+
+  protected def hasOAuthBearer(using req: Req) =
     req.headers.get(HeaderNames.AUTHORIZATION).exists(_.startsWith("Bearer "))
 
   private def bindPatchForm[T](form: Form[T])(using req: Request[?], formBinding: FormBinding): Form[T] =
@@ -386,6 +388,6 @@ abstract private[controllers] class LilaController(val env: Env)
       formBinding(req).foldLeft(form.data) { case (s, (key, values)) =>
         if key.endsWith("[]") then
           val k = key.dropRight(2)
-          s ++ values.zipWithIndex.map { (v, i) => s"$k[$i]" -> v }
+          s ++ values.zipWithIndex.map((v, i) => s"$k[$i]" -> v)
         else s + (key -> ~values.headOption)
       }

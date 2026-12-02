@@ -1,6 +1,7 @@
 package lila.pref
 
 import reactivemongo.api.bson.Macros.Annotations.Key
+
 import lila.core.ublog.QualityFilter
 
 case class Pref(
@@ -49,7 +50,8 @@ case class Pref(
     usingAltSocket: Option[Boolean],
     board: Pref.BoardPref,
     sayGG: Int,
-    hasDgt: Boolean
+    hasDgt: Boolean,
+    favFed: Option[lila.core.fide.Federation.Id]
 ) extends lila.core.pref.Pref:
 
   import Pref.*
@@ -142,7 +144,7 @@ case class Pref(
 
 object Pref:
 
-  val defaultBgImgUrl = "//lichess1.org/assets/images/background/landscape.jpg"
+  val defaultBgImgUrl = "//lichess.org/assets/images/background/landscape.jpg"
   val defaultBgOpacity = 50
 
   case class BoardPref(
@@ -497,7 +499,8 @@ object Pref:
     board = BoardPref(brightness = 100, contrast = 100, opacity = 100, hue = 0),
     blogFilter = QualityFilter.best,
     sayGG = SayGG.NO,
-    hasDgt = false
+    hasDgt = false,
+    favFed = None
   )
 
   import alleycats.Zero

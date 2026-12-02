@@ -1,13 +1,14 @@
 package lila.forum
 
+import cats.data.OptionT
+
 import lila.common.Bus
+import lila.core.chat.PublicSource
 import lila.core.forum.{ ForumCateg as _, ForumPost as _, * }
 import lila.core.perm.Granter as MasterGranter
 import lila.core.shutup.ShutupApi
-import lila.core.chat.PublicSource
 import lila.core.timeline.{ ForumPost as TimelinePost, Propagate }
 import lila.db.dsl.{ *, given }
-import cats.data.OptionT
 
 final class ForumPostApi(
     postRepo: ForumPostRepo,
@@ -62,25 +63,8 @@ final class ForumPostApi(
             recentUsers <- recentUserIds(topic)
             blockingUsers <- relationApi.filterBlocking(recentUsers, me.userId)
           yield recentUsers.filterNot(blockingUsers.contains)
-          if anonMod
-          then logAnonPost(post, edit = false)
-          else if !post.troll && !categ.quiet then
-            interestedUsers.foreach: propagateTo =>
-              lila.common.Bus.pub:
-                Propagate(TimelinePost(me, topic.id, topic.name, post.id))
-                  .toFollowersOf(me)
-                  .toUsers(propagateTo)
-                  .exceptUser(me)
-                  .withTeam(categ.team)
-          else if categ.id == ForumCateg.diagnosticId then
-            interestedUsers.foreach: propagateTo =>
-              lila.common.Bus.pub:
-                Propagate(TimelinePost(me, topic.id, topic.name, post.id))
-                  .toUsers(propagateTo)
-                  .exceptUser(me)
-          lila.mon.forum.post.create.increment()
-          mentionNotifier.notifyMentionedUsers(post, topic)
-          Bus.pub(BusForum.CreatePost(post.mini))
+          if anonMod then logAnonPost(post, edit = false)
+          else ForumPostApi.onCreate(mentionNotifier)(post, topic, categ, interestedUsers)
           post
   yield post
 
@@ -163,14 +147,14 @@ final class ForumPostApi(
       posts <- postRepo.miniByIds(postIds)
       topics <- topicRepo.coll.byStringIds[ForumTopicMini](posts.map(_.topicId.value).distinct)
     yield posts.flatMap: post =>
-      topics.find(_.id == post.topicId).map { ForumPostMiniView(post, _) }
+      topics.find(_.id == post.topicId).map(ForumPostMiniView(post, _))
 
   def toMiniViews(posts: List[ForumPostMini]): Fu[List[ForumPostMiniView]] = posts.nonEmpty.so:
     topicRepo
       .byIds(posts.map(_.topicId))
       .map: topics =>
         posts.flatMap: post =>
-          topics.find(_.id == post.topicId).map { ForumPostMiniView(post, _) }
+          topics.find(_.id == post.topicId).map(ForumPostMiniView(post, _))
 
   def toMiniView(post: ForumPost): Fu[Option[ForumPostMiniView]] =
     toMiniViews(List(post.mini)).dmap(_.headOption)
@@ -245,3 +229,22 @@ final class ForumPostApi(
         edit
       )
     }
+
+private object ForumPostApi:
+
+  def onCreate(
+      mentionNotifier: MentionNotifier
+  )(post: ForumPost, topic: ForumTopic, categ: ForumCateg, interestedUsers: => Fu[List[UserId]])(using
+      me: Me
+  )(using Executor) =
+    if !post.troll && !categ.quiet then
+      interestedUsers.foreach: toUsers =>
+        lila.common.Bus.pub:
+          Propagate(TimelinePost(me, topic.id, topic.name, post.id))
+            .toFollowersOf(me)
+            .toUsers(toUsers)
+            .exceptUser(me)
+            .withTeam(categ.team)
+      Bus.pub(BusForum.CreatePost(post.mini))
+    mentionNotifier.notifyMentionedUsers(post, topic)
+    lila.mon.forum.post.create.increment()

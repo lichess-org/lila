@@ -4,13 +4,12 @@ import scalalib.paginator.*
 
 import lila.common.Bus
 import lila.common.String.noShouting
+import lila.core.chat.PublicSource
 import lila.core.config.NetDomain
 import lila.core.forum.BusForum.CreatePost
+import lila.core.id.ForumTopicSlug
 import lila.core.perm.Granter as MasterGranter
 import lila.core.shutup.ShutupApi
-import lila.core.chat.PublicSource
-import lila.core.timeline.{ ForumPost as TimelinePost, Propagate }
-import lila.core.id.ForumTopicSlug
 import lila.db.dsl.{ *, given }
 import lila.memo.CacheApi
 
@@ -43,11 +42,7 @@ final private class ForumTopicApi(
   )(using me: Option[Me]): Fu[Option[(ForumCateg, ForumTopic, Paginator[ForumPost.WithFrag])]] =
     for
       data <- categRepo.byId(categId).flatMapz { categ =>
-        topicRepo
-          .forUser(me)
-          .byTree(categId, slug)
-          .dmap:
-            _.map(categ -> _)
+        topicRepo.forUser(me).byTree(categId, slug).map2(categ -> _)
       }
       res <- data.so: (categ, topic) =>
         lila.mon.forum.topic.view.increment()
@@ -73,7 +68,7 @@ final private class ForumTopicApi(
       val key = (uid, topic.name)
       cache
         .getIfPresent(key)
-        .so { topicRepo.coll.byId[ForumTopic](_) }
+        .so(topicRepo.coll.byId[ForumTopic](_))
         .orElse:
           cache.put(key, topic.id)
           fuccess(none)
@@ -111,14 +106,7 @@ final private class ForumTopicApi(
             val text = s"${topic.name} ${post.text}"
             if post.isTeam then shutupApi.teamForumMessage(me, text)
             else shutupApi.publicText(me, text, PublicSource.Forum(post.id))
-            if !post.troll && !categ.quiet then
-              lila.common.Bus.pub:
-                Propagate(TimelinePost(me, topic.id, topic.name, post.id))
-                  .toFollowersOf(me)
-                  .withTeam(categ.team)
-            lila.mon.forum.post.create.increment()
-            mentionNotifier.notifyMentionedUsers(post, topic)
-            Bus.pub(CreatePost(post.mini))
+            ForumPostApi.onCreate(mentionNotifier)(post, topic, categ, fuccess(Nil))
             topic.withPost(post)
     }
 

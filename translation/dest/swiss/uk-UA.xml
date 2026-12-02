@@ -50,6 +50,7 @@
   <string name="numberOfRounds">Кількість раундів</string>
   <string name="numberOfRoundsHelp">Непарна кількість раундів забезпечує оптимальний баланс кольору.</string>
   <string name="roundInterval">Інтервал між раундами</string>
+  <string name="customPairings">Ручне жеребкування</string>
   <string name="forbiddenPairings">Заборонені пари</string>
   <string name="forbiddenPairingsHelp">Імена гравців, які не повинні грати разом (наприклад, родичі). Два імені у рядку, розділені пробілом.</string>
   <string name="manualPairings">Підбір пар в наступному раунді вручну</string>
@@ -99,6 +100,7 @@
 Ті, хто запізнилися, отримують один bye, навіть якщо вони пропустили кілька раундів.</string>
   <string name="willSwissReplaceArenasQ">Чи замінять турніри за швейцарською системою арену?</string>
   <string name="willSwissReplaceArenasA">Ні, вони доповнюють один одного.</string>
+  <string name="canPlayRoundRobinTournaments" comment="roundRobinQ&#10;&#10;Round-robin is a simple tournament format with some similarities to Swiss. It is not supported by Lichess.">Чи можу я грати у турнірах за круговою системою на Lichess?</string>
   <string name="roundRobinA">Ми хотіли б її додати, але, на жаль, кругова система не працює онлайн.
 Причина в тому, що немає чесного способу уникнути дострокового виходу людей з турніру. Не можна очікувати, що всі гравці зіграють свої ігри під час онлайн заходу. Якщо цього не станеться, результати більшості турнірів за круговою системою будуть зіпсованими та нечесними, що суперечить причині іх створення.
 Найближча альтернатива круговій системі онлайн - гра у турнірі за швейцарською системою з дуже великою кількістю раундів. Тоді всі можливі пари зможуть зіграти до закінчення турніру.</string>

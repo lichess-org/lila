@@ -1,8 +1,8 @@
 package lila.core
 package msg
 
-import lila.core.userId.UserId
 import lila.core.data.Url
+import lila.core.userId.UserId
 
 enum PostResult:
   case Success, Invalid, Limited, Bounced
@@ -34,6 +34,7 @@ trait MsgApi:
       multi: Boolean = false,
       date: Instant = nowInstant,
       ignoreSecurity: Boolean = false,
-      mustRead: Boolean = false
+      mustRead: Boolean = false,
+      apiProxy: Option[lila.core.security.IsProxy] = None
   ): Fu[PostResult]
   def systemPost(msg: SystemMsg): Fu[PostResult]

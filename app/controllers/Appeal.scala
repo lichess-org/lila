@@ -6,8 +6,8 @@ import play.api.mvc.Result
 
 import lila.app.{ *, given }
 import lila.appeal.{ Appeal as AppealModel, AppealTopicApi }
-import lila.report.Suspect
 import lila.core.misc.AppealTopic
+import lila.report.Suspect
 
 final class Appeal(env: Env, reportC: => report.Report, userC: => User) extends LilaController(env):
 
@@ -88,7 +88,7 @@ final class Appeal(env: Env, reportC: => report.Report, userC: => User) extends 
   }
 
   def modHandle(username: UserStr, topic: AppealTopic) = Secure(_.Appeals) { ctx ?=> me ?=>
-    Found(env.user.repo.byId(username)): user =>
+    username.load: user =>
       Found(env.appeal.api.find(user, topic)): appeal =>
         env.report.api.inquiries
           .ongoingAppealOf(user.id)

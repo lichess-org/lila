@@ -35,7 +35,6 @@
   <string name="searchByUsername">Soek vir gebruikersnaam</string>
   <string name="spectator">Toeskouer</string>
   <string name="contributor">Bydraer</string>
-  <string name="kick">Verwyder</string>
   <string name="leaveTheStudy">Verlaat die studie</string>
   <string name="youAreNowAContributor">Jy is nou \'n bydraer</string>
   <string name="youAreNowASpectator">Jy is nou \'n toeskouer</string>
@@ -47,7 +46,6 @@
   <string name="annotateWithGlyphs">Annoteer met karakters</string>
   <string name="theChapterIsTooShortToBeAnalysed">Die hoofstuk is te kort om geanaliseer te word.</string>
   <string name="onlyContributorsCanRequestAnalysis">Slegs die studie bydraers kan versoek om \'n rekenaar analise te doen.</string>
-  <string name="getAFullComputerAnalysis">Kry \'n vol-bediener rekenaar analise van die hooflyn.</string>
   <string name="makeSureTheChapterIsComplete">Maak seker dat die hoofstuk volledig is. Jy kan slegs eenkeer \'n analise versoek.</string>
   <string name="allSyncMembersRemainOnTheSamePosition">Alle SYNC lede bly op dieselfde posisie</string>
   <string name="shareChanges">Deel veranderinge met toeskouers en stoor dit op die bediener</string>
@@ -95,10 +93,6 @@
   <string name="loadAPositionFromFen">Laai posisie vanaf FEN</string>
   <string name="loadAGameFromPgn">Laai wedstryd vanaf PGN</string>
   <string name="automatic">Outomaties</string>
-  <plurals name="pasteYourPgnTextHereUpToNbGames" comment="It is possible to create multiple chapters in one go. Please try to convey this using a short translation.">
-    <item quantity="one">Plak jou PGN teks hier, tot by %s spel</item>
-    <item quantity="other">Plak jou PGN teks hier, tot by %s spelle</item>
-  </plurals>
   <string name="urlOfTheGame">URL van die wedstryd</string>
   <string name="createChapter">Skep \'n hoofstuk</string>
   <string name="createStudy">Skep \'n studie</string>
@@ -118,16 +112,13 @@
   <string name="noLetPeopleBrowseFreely">Nee: laat mense toe om vrylik deur te gaan</string>
   <string name="pinnedStudyComment">Vasgepende studie opmerking</string>
   <string name="start">Begin</string>
-  <string name="save">Stoor</string>
   <string name="clearChat">Maak die gesprek skoon</string>
   <string name="deleteTheStudyChatHistory">Vee die gesprek uit? Onthou, jy kan dit nie terug kry nie!</string>
   <string name="deleteStudy">Vee die studie uit</string>
   <string name="confirmDeleteStudy" comment="%s is replaced with the name of the study">Skrap die hele studie? Daar is geen terugkeer nie! Tik die naam van die studie om te bevesting: %s</string>
   <string name="whereDoYouWantToStudyThat">Waar wil jy dit bestudeer?</string>
   <string name="goodMove">Goeie skuif</string>
-  <string name="mistake">Fout</string>
   <string name="brilliantMove">Skitterende skuif</string>
-  <string name="blunder">Flater</string>
   <string name="interestingMove">Interesante skuif</string>
   <string name="dubiousMove" comment="dubiousMove&#10;A questionable move.">Twyfelagte skuif</string>
   <string name="onlyMove" comment="onlyMove&#10;The only possible move. This is a label that can be placed in a study of a past game. It may not technically be the only move, but the only feasible one.">Eenigste skuif</string>

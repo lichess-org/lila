@@ -78,7 +78,6 @@ export interface AnalysePref {
 export interface AnalysisUpdate {
   ch: string;
   analysis?: AnalysisMeta;
-  meta?: AnalysisMeta;
   tree: TreeNodeLite;
   division?: Division;
 }
@@ -143,9 +142,7 @@ export interface AnalysisMeta {
 
 export interface AnalysisEngineInfo {
   nodesPerMove: number;
-  id: string;
-  userId: string;
-  engineVersion: string;
+  version: string;
 }
 
 export type GamePhase = 'opening' | 'middlegame' | 'endgame';

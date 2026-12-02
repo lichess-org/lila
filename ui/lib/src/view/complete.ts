@@ -1,4 +1,4 @@
-import { memoize } from '@/common';
+import { isComposing, memoize } from '@/common';
 
 type Fetch<Result> = (term: string) => Promise<Result[]>;
 
@@ -14,14 +14,14 @@ export interface CompleteOpts<Result> {
 }
 
 export function complete<Result>(opts: CompleteOpts<Result>): void {
-  const minLength = opts.minLength || 3;
+  const minLength = opts.minLength ?? 3;
   const empty = opts.empty || (() => '<div class="complete-list__empty">No results.</div>');
   const cache = new Map<string, Result[]>();
   const fetchResults: Fetch<Result> = async term => {
     if (cache.has(term)) return new Promise(res => setTimeout(() => res(cache.get(term)!), 50));
     else if (
-      term.length > 3 &&
-      Array.from({ length: term.length - 3 }, (_, i) => -i - 1)
+      term.length > minLength &&
+      Array.from({ length: term.length - minLength }, (_, i) => -i - 1)
         .map(i => term.slice(0, i))
         .some(sub => cache.has(sub) && !cache.get(sub)!.length)
     )
@@ -59,7 +59,7 @@ export function complete<Result>(opts: CompleteOpts<Result>): void {
 
   const update = () => {
     const term = opts.input.value.trim();
-    if (term.length >= minLength && (!opts.regex || term.match(opts.regex)))
+    if (term.length >= minLength && (!opts.regex || opts.regex.test(term)))
       fetchResults(term).then(renderResults, console.log);
     else $container().addClass('none');
   };
@@ -82,7 +82,7 @@ export function complete<Result>(opts: CompleteOpts<Result>): void {
         moveSelection(-1);
         return false;
       }
-      if (e.code === 'Enter') {
+      if (e.code === 'Enter' && !isComposing(e)) {
         $container().addClass('none');
         const result =
           selectedResult() ||

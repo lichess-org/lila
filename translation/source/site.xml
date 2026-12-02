@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="gameSetup">Game setup</string>
   <string name="challengeAFriend" comment="be mindful how 'friend' translates in gendered languages. look for a more neutral term if there's an issue, or base your translation on a different phrase like 'invite to a game'. keep it short and convey the button's meaning without offense.">Challenge a friend</string>
   <string name="playAgainstComputer">Play against computer</string>
   <string name="gameMode">Game mode</string>
@@ -180,11 +179,13 @@
   <string name="drawByMutualAgreement">Draw by agreement</string>
   <string name="fiftyMovesWithoutProgress">Fifty moves without progress</string>
   <string name="currentGames">Current games</string>
+  <string name="joined">Joined</string>
   <string name="joinedX">Joined %s</string>
   <plurals name="nbGames">
     <item quantity="one">%s game</item>
     <item quantity="other">%s games</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (%2$s rated)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="one">%1$s rating over %2$s game</item>
     <item quantity="other">%1$s rating over %2$s games</item>
@@ -282,6 +283,7 @@
     <item quantity="other">%s puzzles</item>
   </plurals>
   <string name="gamesPlayed">Games played</string>
+  <string name="timeSpentPlaying">Time spent playing</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">%s game with you</item>
     <item quantity="other">%s games with you</item>
@@ -439,6 +441,7 @@ Playing rated games will increase stability.</string>
   <string name="pasteTheFenStringHere">Paste the FEN text here</string>
   <string name="pasteThePgnStringHere">Paste the PGN text here</string>
   <string name="orUploadPgnFile">Or upload a PGN file</string>
+  <string name="selectImage">Select image</string>
   <string name="continueFromHere">Continue from here</string>
   <string name="toStudy">Study</string>
   <string name="importGame">Import game</string>
@@ -510,6 +513,7 @@ Friends playing: %2$s</string>
   <string name="standByX">Stand by %s, pairing players, get ready!</string>
   <string name="pause">Pause</string>
   <string name="resume">Resume</string>
+  <string name="stop">Stop</string>
   <string name="youArePlaying">You are playing!</string>
   <string name="winRate">Win rate</string>
   <string name="performance">Performance</string>
@@ -702,7 +706,7 @@ Friends playing: %2$s</string>
   <string name="aboutX">About %s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s is a free (%2$s), libre, no-ads, open source chess server.</string>
   <string name="really">really</string>
-   <string name="lichessUpdates">Lichess updates</string>
+  <string name="lichessUpdates">Lichess feed</string>
   <string name="contribute">Contribute</string>
   <string name="changelog">Changelog</string>
   <string name="termsOfService">Terms of Service</string>
@@ -830,6 +834,7 @@ Friends playing: %2$s</string>
   <string name="quickPairing">Quick pairing</string>
   <string name="lobby">Lobby</string>
   <string name="anonymous">Anonymous</string>
+  <string name="yourScoreLabel">Your score</string>
   <string name="yourScore">Your score: %s</string>
   <string name="language">Language</string>
   <string name="allLanguages">All languages</string>
@@ -851,6 +856,8 @@ Friends playing: %2$s</string>
   <string name="hue">Hue</string>
   <string name="boardReset">Reset colours to default</string>
   <string name="pieceSet">Piece set</string>
+  <string name="showLess">Show less</string>
+  <string name="showMore">Show more</string>
   <string name="embedInYourWebsite">Embed in your website</string>
   <string name="usernameAlreadyUsed">This username is already in use, please try another one.</string>
   <string name="usernamePrefixInvalid">The username must start with a letter.</string>
@@ -996,6 +1003,8 @@ Friends playing: %2$s</string>
   <string name="onlyMembersOfTeam">Only members of team</string>
   <string name="noRestriction">No restriction</string>
   <string name="minimumRatedGames">Minimum rated games</string>
+  <string name="minimumAccountAge">Minimum account age</string>
+  <string name="titledPlayersBypassRestriction">Titled players bypass this restriction.</string>
   <string name="minimumRating">Minimum rating</string>
   <string name="maximumWeeklyRating">Maximum weekly rating</string>
   <string name="positionInputHelp">Paste a valid FEN to start every game from a given position.
@@ -1042,8 +1051,7 @@ Leave empty to start games from the normal initial position.</string>
   <string name="ourEventTips">Our tips for organising events</string>
   <string name="instructions">Instructions</string>
   <string name="showMeEverything">Show me everything</string>
-  <string name="lichessPatronInfo">Lichess is a charity and entirely free/libre open source software. We depend on user donations to support our operating costs, development, and content. Without our generous community, we would not be able to keep the site running. Thank you for joining us!
-  </string>
+  <string name="lichessPatronInfo">Lichess is a charity and entirely free/libre open source software. We depend on user donations to support our operating costs, development, and content. Without our generous community, we would not be able to keep the site running. Thank you for joining us!</string>
   <string name="nothingToSeeHere">Nothing to see here at the moment.</string>
   <string name="stats">Stats</string>
   <string name="accessibility">Accessibility</string>
@@ -1054,6 +1062,7 @@ Leave empty to start games from the normal initial position.</string>
   <string name="offline" comment="status of a user">offline</string>
   <string name="search">Search</string>
   <string name="clearSearch">Clear search</string>
+  <string name="searchInX">Search in "%s"</string>
   <string name="thereAreNoResultsForX">No results for "%s"</string>
   <string name="tags">Tags</string>
   <string name="enPassant">En passant rights</string>

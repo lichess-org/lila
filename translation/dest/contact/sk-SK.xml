@@ -60,7 +60,6 @@
   <string name="falsePositives">Falošné pozitívy sa niekedy stanú a je nám to ľúto.</string>
   <string name="ifLegit">Ak je vaše odvolanie oprávnené, zákaz ASAP zrušíme.</string>
   <string name="accountLost">Ak ste však skutočne využili pomoc s enginom, hoci len raz, váš účet je bohužiaľ stratený.</string>
-  <string name="doNotDeny">Nepopierajte, že ste podvádzali. Ak chcete mať povolenie na založenie nového účtu, jednoducho sa priznajte k tomu, čo ste urobili, a ukážte, že ste pochopili, že to bola chyba.</string>
   <string name="otherRestriction">Iné obmedzenie</string>
   <string name="collaboration">Spolupráca, právna, obchodná</string>
   <string name="monetizing">Monetizovanie Lichess</string>

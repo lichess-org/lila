@@ -1,42 +1,69 @@
 package controllers
 
+import play.api.libs.json.*
 import play.api.mvc.*
+import lila.common.Json.lightUserWrites
+import scalalib.paginator.Paginator
 
 import lila.app.{ *, given }
 import lila.core.fide.FidePlayerOrder
-import lila.fide.{ FidePlayer, Federation }
+import lila.fide.{ Federation, FidePlayer }
 
 final class Fide(env: Env) extends LilaController(env):
 
   import env.fide.json.given
   private def playerUrl(player: FidePlayer) = routes.Fide.show(player.id, player.slug)
 
-  def index(page: Int, q: Option[String] = None) = Open:
+  given OWrites[Paginator[FidePlayer.WithFollow]] = scalalib.Json.paginatorWriteNoNbResults
+
+  def index(page: Int, q: Option[String] = None) = OpenOrScoped(_.Web.Mobile):
     Reasonable(page):
       val order = get("order").flatMap(FidePlayerOrder.byKey.get) | FidePlayerOrder.default
       env.fide
         .search(q, page, order)
         .flatMap:
-          case Left(p) => Redirect(playerUrl(p.player))
-          case Right(pager) => renderPage(views.fide.player.index(pager, q.so(_.trim), order)).map(Ok(_))
+          case Left(p) =>
+            negotiate(
+              Redirect(playerUrl(p.player)),
+              JsonOk(env.fide.paginator.single(p))
+            )
+          case Right(pager) =>
+            negotiate(
+              renderPage(views.fide.player.index(pager, q.so(_.trim), order)).map(Ok(_)),
+              JsonOk(pager)
+            )
 
-  def show(id: chess.FideId, slug: String, page: Int) = Open:
+  def show(id: chess.FideId, slug: String, page: Int) = OpenOrScoped(_.Web.Mobile):
     WithProxy:
       limit.enumeration.fidePlayer(rateLimited):
         env.fide.playerApi
           .get(id)
           .flatMap:
-            case None => NotFound.page(views.fide.player.notFound(id))
+            case None => negotiate(NotFound.page(views.fide.player.notFound(id)), notFound)
             case Some(player) =>
-              if player.slug != slug then Redirect(playerUrl(player))
-              else
-                for
+              negotiate(
+                html =
+                  if player.slug != slug then Redirect(playerUrl(player))
+                  else
+                    for
+                      user <- env.title.api.publicUserOf(player.id)
+                      tours <- env.relay.playerTour.playerTours(player, page)
+                      isFollowing <- ctx.userId.so(env.fide.repo.follower.isFollowing(_, id))
+                      ratings <- env.fide.repo.rating.get(player.id)
+                      rendered <- renderPage(
+                        views.fide.player.show(player, user, tours, ratings, isFollowing)
+                      )
+                    yield Ok(rendered)
+                ,
+                json = for
                   user <- env.title.api.publicUserOf(player.id)
-                  tours <- env.relay.playerTour.playerTours(player, page)
                   isFollowing <- ctx.userId.so(env.fide.repo.follower.isFollowing(_, id))
                   ratings <- env.fide.repo.rating.get(player.id)
-                  rendered <- renderPage(views.fide.player.show(player, user, tours, ratings, isFollowing))
-                yield Ok(rendered)
+                yield JsonOk:
+                  Json
+                    .toJsObject(FidePlayer.WithFollow(player, isFollowing))
+                    .add("user" -> user.map(_.light)) ++ Json.obj("ratings" -> ratings.toJson)
+              )
 
   def follow(fideId: chess.FideId, follow: Boolean) = AuthOrScopedBody(_.Web.Mobile): _ ?=>
     me ?=>
@@ -46,7 +73,7 @@ final class Fide(env: Env) extends LilaController(env):
   def apiShow(id: chess.FideId) = Anon:
     WithProxy:
       limit.enumeration.fidePlayer(rateLimited):
-        Found(env.fide.playerApi.withFollow(id))(JsonOk)
+        Found(env.fide.playerApi.withFollow(id))(JsonOk(_).publicCache(1.hour))
 
   def apiRatings(id: chess.FideId) = AnonOrScoped():
     def proceed = JsonOk(env.fide.playerApi.getRatings(id).map(_.toJson))
@@ -78,17 +105,16 @@ final class Fide(env: Env) extends LilaController(env):
           rendered <- renderPage(views.fide.federation.show(fed, playersList))
         yield Ok(rendered)
 
-  def playerPhoto(id: chess.FideId) = SecureBody(lila.web.HashedMultiPart(parse))(_.FidePlayer) {
-    ctx ?=> _ ?=>
-      Found(env.fide.playerApi.get(id)): p =>
-        ctx.body.body.file("photo") match
-          case Some(photo) =>
-            for
-              pic <- env.fide.playerApi.uploadPhoto(p, photo)
-              picUrl = FidePlayer.PlayerPhoto(env.memo.picfitUrl, pic.id, _.Small)
-              _ <- env.irc.api.fidePhoto(playerUrl(p).url, picUrl)
-            yield Redirect(routes.Coach.edit)
-          case None => Redirect(playerUrl(p))
+  def playerPhoto(id: chess.FideId) = SecureBody(lila.web.HashedMultiPart(parse))(_.FidePlayer) { ctx ?=> _ ?=>
+    Found(env.fide.playerApi.get(id)): p =>
+      ctx.body.body.file("photo") match
+        case Some(photo) =>
+          for
+            pic <- env.fide.playerApi.uploadPhoto(p, photo)
+            picUrl = FidePlayer.PlayerPhoto(env.memo.picfitUrl, pic.id, _.Small)
+            _ <- env.irc.api.fidePhoto(playerUrl(p).url, picUrl)
+          yield Redirect(routes.Coach.edit)
+        case None => Redirect(playerUrl(p))
   }
 
   def playerUpdate(id: chess.FideId) = SecureBody(_.FidePlayer) { ctx ?=> _ ?=>

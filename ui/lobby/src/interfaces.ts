@@ -10,12 +10,10 @@ export type GameMode = 'casual' | 'rated';
 
 export interface Hook {
   id: string;
-  sri: string;
   clock: string;
   t: number; // time
   s: number; // speed
   i: number; // increment
-  variant: VariantKey;
   perf: Exclude<Perf, 'fromPosition'>;
   prov?: true; // is rating provisional
   u?: string; // username
@@ -61,7 +59,6 @@ export interface LobbyMe {
 }
 
 export interface LobbyData {
-  hooks: Hook[];
   seeks: Seek[];
   me?: LobbyMe;
   nbNowPlaying: number;

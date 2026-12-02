@@ -4,9 +4,9 @@ import lila.app.UiEnv.{ *, given }
 import lila.appeal.Appeal
 import lila.mod.IpRender.RenderIp
 import lila.mod.UserWithModlog
-import lila.mod.ui.{ mzSection, ModUserTableUi }
-import lila.security.{ Dated, UserAgentParser, UserClient, UserLogins }
+import lila.mod.ui.{ ModUserTableUi, mzSection }
 import lila.oauth.OAuthScope
+import lila.security.{ Dated, UserAgentParser, UserClient, UserLogins }
 
 object mod:
 
@@ -108,91 +108,96 @@ object mod:
           )
         ),
         tbody(
-          othersWithEmail.others.map { case other @ UserLogins.OtherUser(log @ UserWithModlog(o, _), _, _) =>
-            val userNotes = notes.filter: n =>
-              n.to.is(o.id) && (ctx.me.exists(n.isFrom) || Granter.opt(_.Admin))
-            val userAppeals = appeals.filter(_.user.is(o.id))
-            tr(
-              dataUsername := o.username,
-              dataTitle := o.title,
-              dataTags := List(
-                other.ips.map(renderIp),
-                other.fps,
-                canLocate.so(userLogins.distinctLocationIdsOf(other.ips))
-              ).flatten.mkString(" "),
-              cls := o.is(u).option("same")
-            )(
-              if o.is(u) || lila.security.Granter.canViewAltUsername(o)
-              then
-                td(dataSort := o.id)(
-                  userLink(o, withPerfRating = o.perfs.some, params = "?mod")
-                )
-              else td,
-              Granter.opt(_.Admin).option(td(emailValueOf(othersWithEmail)(o))),
-              td(
-                cls := "ips-prints",
-                // show prints and ips separately
-                dataSort := other.score + (other.ips.nonEmpty.so(1000000)) + (other.fps.nonEmpty.so(3000000))
+          othersWithEmail.others.map {
+            case other @ UserLogins.OtherUser(log @ UserWithModlog(o, _), _, _, _) =>
+              val userNotes = notes.filter: n =>
+                n.to.is(o.id) && (ctx.me.exists(n.isFrom) || Granter.opt(_.Admin))
+              val userAppeals = appeals.filter(_.user.is(o.id))
+              tr(
+                dataUsername := o.username,
+                dataTitle := o.title,
+                dataTags := List(
+                  other.ips.map(renderIp),
+                  other.fps,
+                  canLocate.so(userLogins.distinctLocationIdsOf(other.ips))
+                ).flatten.mkString(" "),
+                cls := o.is(u).option("same")
               )(
-                List(other.ips.size -> "IP", other.fps.size -> "Print")
-                  .collect:
+                if o.is(u) || lila.security.Granter.canViewAltUsername(o)
+                then
+                  td(dataSort := o.id)(
+                    userLink(o, withPerfRating = o.perfs.some, params = "?mod")
+                  )
+                else td,
+                Granter.opt(_.Admin).option(td(emailValueOf(othersWithEmail)(o))),
+                td(
+                  cls := "ips-prints",
+                  // show prints and ips separately
+                  dataSort := other.score +
+                    other.ips.nonEmpty.so(1000000) +
+                    other.fps.nonEmpty.so(3000000) +
+                    other.email.so(5000000)
+                ):
+                  val email = (other.email && (!o.is(u) || userLogins.emailReuse)).so("@").toList
+                  val device = List(other.ips.size -> "IP", other.fps.size -> "Print").collect:
                     case (nb, name) if nb > 0 => s"$nb $name"
-                  .mkString(", ")
-              ),
-              td(dataSort := o.count.game)(o.count.game.localize),
-              markTd(~bans.get(o.id), playban(cls := "text")(~bans.get(o.id): Int)),
-              markTd(o.marks.alt.so(1), alt, log.dateOf(_.alt)),
-              markTd(o.marks.troll.so(1), shadowban, log.dateOf(_.troll)),
-              markTd(o.marks.boost.so(1), boosting, log.dateOf(_.booster)),
-              markTd(o.marks.engine.so(1), engine, log.dateOf(_.engine)),
-              log.closed.fold(markTd(0, closed)): c =>
-                markTd(
-                  1,
-                  if c.byMod then modClosed else closed,
-                  c.at.some
-                )(title := (if c.byMod then "Closed by mod" else s"Self closed${c.forever.so(" forever")}"))(
-                  c.forever.option("∞")
-                ),
-              markTd(o.marks.reportban.so(1), reportban, log.dateOf(_.reportban)),
-              userNotes.nonEmpty
-                .option:
-                  td(dataSort := userNotes.size)(
-                    a(href := s"${routes.User.show(o.username)}?notes")(
-                      notesText(
-                        title := s"Notes from ${userNotes.map(_.from).map(titleNameOrId).mkString(", ")}",
-                        cls := "is-green"
-                      ),
-                      userNotes.size
+                  email.concat(device).mkString(", ")
+                ,
+                td(dataSort := o.count.game)(o.count.game.localize),
+                markTd(~bans.get(o.id), playban(cls := "text")(~bans.get(o.id): Int)),
+                markTd(o.marks.alt.so(1), alt, log.dateOf(_.alt)),
+                markTd(o.marks.troll.so(1), shadowban, log.dateOf(_.troll)),
+                markTd(o.marks.boost.so(1), boosting, log.dateOf(_.booster)),
+                markTd(o.marks.engine.so(1), engine, log.dateOf(_.engine)),
+                log.closed.fold(markTd(0, closed)): c =>
+                  markTd(
+                    1,
+                    if c.byMod then modClosed else closed,
+                    c.at.some
+                  )(title := (if c.byMod then "Closed by mod"
+                              else s"Self closed${c.forever.so(" forever")}"))(
+                    c.forever.option("∞")
+                  ),
+                markTd(o.marks.reportban.so(1), reportban, log.dateOf(_.reportban)),
+                userNotes.nonEmpty
+                  .option:
+                    td(dataSort := userNotes.size)(
+                      a(href := s"${routes.User.show(o.username)}?notes")(
+                        notesText(
+                          title := s"Notes from ${userNotes.map(_.from).map(titleNameOrId).mkString(", ")}",
+                          cls := "is-green"
+                        ),
+                        userNotes.size
+                      )
                     )
-                  )
-                .getOrElse(td(dataSort := 0)),
-              userAppeals match
-                case Nil => td(dataSort := 0)
-                case appeals =>
-                  val nbMsgs = appeals.map(_.msgs.size).sum
-                  val closed = appeals.forall(_.isClosed)
-                  val muted = appeals.exists(_.muted)
-                  td(dataSort := nbMsgs)(
-                    a(
-                      href := Granter.opt(_.Appeals).option(routes.Appeal.modShowAll(o.id)),
-                      cls := List(
-                        "text" -> true,
-                        "appeal-recent" -> appeals.exists(_.isRecent),
-                        "appeal-old" -> appeals.forall(_.isOld),
-                        "appeal-closed" -> closed,
-                        "appeal-muted" -> muted
-                      ),
-                      dataIcon := Icon.InkQuill,
-                      title := s"${pluralize("appeal message", nbMsgs)}${
-                          if muted then " [MUTED]" else if closed then " [CLOSED]" else ""
-                        }\nLast message: ${pastMomentServerText(appeals.map(_.updatedAt).max)}"
-                    )(nbMsgs)
-                  )
-              ,
-              td(dataSort := o.createdAt.toMillis)(pastMomentServer(o.createdAt)),
-              td(dataSort := o.seenAt.map(_.toMillis.toString))(o.seenAt.map(pastMomentServer)),
-              readOnly.not.option(ModUserTableUi.userCheckboxTd(o.marks.alt))
-            )
+                  .getOrElse(td(dataSort := 0)),
+                userAppeals match
+                  case Nil => td(dataSort := 0)
+                  case appeals =>
+                    val nbMsgs = appeals.map(_.msgs.size).sum
+                    val closed = appeals.forall(_.isClosed)
+                    val muted = appeals.exists(_.muted)
+                    td(dataSort := nbMsgs)(
+                      a(
+                        href := Granter.opt(_.Appeals).option(routes.Appeal.modShowAll(o.id)),
+                        cls := List(
+                          "text" -> true,
+                          "appeal-recent" -> appeals.exists(_.isRecent),
+                          "appeal-old" -> appeals.forall(_.isOld),
+                          "appeal-closed" -> closed,
+                          "appeal-muted" -> muted
+                        ),
+                        dataIcon := Icon.InkQuill,
+                        title := s"${pluralize("appeal message", nbMsgs)}${
+                            if muted then " [MUTED]" else if closed then " [CLOSED]" else ""
+                          }\nLast message: ${pastMomentServerText(appeals.map(_.updatedAt).max)}"
+                      )(nbMsgs)
+                    )
+                ,
+                td(dataSort := o.createdAt.toMillis)(pastMomentServer(o.createdAt)),
+                td(dataSort := o.seenAt.map(_.toMillis.toString))(o.seenAt.map(pastMomentServer)),
+                readOnly.not.option(ModUserTableUi.userCheckboxTd(o.marks.alt))
+              )
           }
         )
       )
@@ -235,7 +240,7 @@ object mod:
                 .map: l =>
                   tr(dataValue := l.value.location.id)(
                     td(l.value.location.country),
-                    td(l.value.proxy.name.map { proxy => span(cls := "proxy", title := "Proxy")(proxy) }),
+                    td(l.value.proxy.name.map(proxy => span(cls := "proxy", title := "Proxy")(proxy))),
                     td(l.value.location.region),
                     td(l.value.location.city),
                     td(dataSort := l.date.toMillis)(pastMomentServer(l.date))
@@ -295,7 +300,7 @@ object mod:
                 tr(cls := ip.blocked.option("blocked"), dataValue := renderedIp, dataTags := ip.location.id)(
                   td(a(href := routes.Mod.singleIp(renderedIp))(renderedIp)),
                   td(dataSort := ip.alts.score)(altMarks(ip.alts)),
-                  td(ip.proxy.name.map { proxy => span(cls := "proxy", title := "Proxy")(proxy) }),
+                  td(ip.proxy.name.map(proxy => span(cls := "proxy", title := "Proxy")(proxy))),
                   td(ip.clients.toList.map(_.toString).sorted.mkString(", ")),
                   td(dataSort := ip.ip.date.toMillis)(pastMomentServer(ip.ip.date)),
                   canIpBan.option(

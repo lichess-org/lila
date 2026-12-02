@@ -1,6 +1,7 @@
 package lila.pref
 
 import play.api.libs.json.*
+
 import lila.common.Json.given
 
 case class Theme private[pref] (name: String, file: String, featured: Featured = Featured.No):
@@ -45,6 +46,7 @@ object Theme extends ThemeObject:
     Theme("grey", "grey.jpg", Featured.Yes), // 20/13
     Theme("metal", "metal.jpg", Featured.Yes), // 17/14
     Theme("newspaper", "svg/newspaper.svg", Featured.Yes), // 19/13
+    Theme("chessboart", "svg/chessboart.svg"),
     Theme("purple", "purple.png", Featured.Yes), // 19/11
     Theme("purple-diag", "purple-diag.png", Featured.Yes), // 20/11
     Theme("pink", "pink-pyramid.png") // 12/18

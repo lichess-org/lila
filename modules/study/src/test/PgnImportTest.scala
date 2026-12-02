@@ -1,7 +1,7 @@
 package lila.study
 
 import chess.Ply
-import chess.format.pgn.{ PgnStr, Tags, Comment }
+import chess.format.pgn.{ Comment, PgnStr, Tags }
 
 import scala.language.implicitConversions
 
@@ -40,6 +40,36 @@ class PgnImportTest extends LilaTest:
         assertEquals(parsed.tags, Tags.empty)
         assertEquals(parsed.root.children.toList.size, 1)
         assertEquals(parsed.root.ply, Ply.initial)
+
+  test("starting comment before the first move of a variation"):
+    StudyPgnImport
+      .result("1.e4 ({or} 1.c4 {english})", Nil)
+      .assertRight: parsed =>
+        val mainline = parsed.root.children.toList.head
+        val variation = parsed.root.children.toList(1)
+        assertEquals(mainline.comments.value, Nil)
+        assertEquals(mainline.startingComments.value, Nil)
+        assertEquals(variation.startingComments.value.map(_.text), Comment.from(List("or")))
+        assertEquals(variation.comments.value.map(_.text), Comment.from(List("english")))
+        assertEquals(
+          Helpers.rootToPgn(parsed.root).value,
+          "1. e4 ( { or } 1. c4 { english })"
+        )
+
+  test("starting comment before the first move of a subvariation"):
+    StudyPgnImport
+      .result("1.e4 (1.c4 e5 ({or} 1...e6))", Nil)
+      .assertRight: parsed =>
+        val c4 = parsed.root.children.toList(1)
+        val e5 = c4.children.toList.head
+        val e6 = c4.children.toList(1)
+        assertEquals(e5.startingComments.value, Nil)
+        assertEquals(e6.startingComments.value.map(_.text), Comment.from(List("or")))
+        assertEquals(e6.move.san.value, "e6")
+        assertEquals(
+          Helpers.rootToPgn(parsed.root).value,
+          "1. e4 (1. c4 e5 ( { or } 1... e6))"
+        )
 
   test("comment ordering"):
     StudyPgnImport
@@ -148,7 +178,7 @@ Rad1 {[%clk 1:24:50]} b6 {[%clk 1:09:49]} 18. g4 {[%clk 1:03:52]} *""",
     val bugPgn = """
     [FEN "8/8/4kpp1/3p1b2/p6P/2B5/6P1/7K w - - 1 47"]
 
-    47. Kg1 Bh3 48. gxh3 Kf5 
+    47. Kg1 Bh3 48. gxh3 Kf5
         ( 48... Kf5 49. Kf2 Ke4 50. h5 gxh5 )
         ( 48... f5 49. Kf2 Kd6 50. Ke3 Kc5 )
         ( 48... g5 49. Kf2 gxh4 50. Ke3 Kf5 )
@@ -166,13 +196,13 @@ Rad1 {[%clk 1:24:50]} b6 {[%clk 1:09:49]} 18. g4 {[%clk 1:03:52]} *""",
 
         val pgnDump = Helpers.rootToPgn(parsed.root)
         val pgnExpected =
-          """47. Kg1 Bh3 48. gxh3 Kf5 
-            |  (48... f5 49. Kf2 Kd6 50. Ke3 Kc5) 
-            |  (48... g5 49. Kf2 gxh4 50. Ke3 Kf5) 
-            |49. Kf2 Ke4 50. Bxf6 
-            |  (50. h5 gxh5) 
+          """47. Kg1 Bh3 48. gxh3 Kf5
+            |  (48... f5 49. Kf2 Kd6 50. Ke3 Kc5)
+            |  (48... g5 49. Kf2 gxh4 50. Ke3 Kf5)
+            |49. Kf2 Ke4 50. Bxf6
+            |  (50. h5 gxh5)
             |50... d4 51. Be7 Kd3
-            |""".stripMargin.replaceAll("\n", "").replaceAll("\\s+", " ")
+            |""".stripMargin.replaceAll("\\s+", " ").trim
         assertEquals(pgnDump.value, pgnExpected)
 
   test("merge multiple duplicate variations with same first move"):
@@ -365,8 +395,7 @@ Rad1 {[%clk 1:24:50]} b6 {[%clk 1:09:49]} 18. g4 {[%clk 1:03:52]} *""",
   test("21970: the study owner keeps their comments free of [%anno] under a foreign Annotator tag"):
     val pgn: PgnStr = """[Annotator "https://lichess.org/@/someoneelse"]
 
-{ [%anno "Bobby", bobby] initial comment by the owner }
-1. e4 { [%anno "Bobby", bobby] written by the owner } (1. d4 { [%anno "Bobby", bobby] variation by the owner }) 1... e5 { [%anno "Mary", mary] written by the contributor }"""
+{ [%anno "Bobby", bobby] initial comment by the owner } 1. e4 { [%anno "Bobby", bobby] written by the owner } (1. d4 { [%anno "Bobby", bobby] variation by the owner }) 1... e5 { [%anno "Mary", mary] written by the contributor }"""
     StudyPgnImport
       .result(pgn, List(bobby, mary))
       .assertRight: parsed =>
@@ -374,8 +403,7 @@ Rad1 {[%clk 1:24:50]} b6 {[%clk 1:09:49]} 18. g4 {[%clk 1:03:52]} *""",
           Helpers.rootToPgn(parsed.root, parsed.tags, bobby.id.some).value,
           """[Annotator "https://lichess.org/@/someoneelse"]
 
-{ initial comment by the owner }
-1. e4 { written by the owner } (1. d4 { variation by the owner }) 1... e5 { [%anno "Mary", mary] written by the contributor }"""
+{ initial comment by the owner } 1. e4 { written by the owner } (1. d4 { variation by the owner }) 1... e5 { [%anno "Mary", mary] written by the contributor }"""
         )
 
   test("21211: an external author survives a round trip"):
@@ -384,6 +412,16 @@ Rad1 {[%clk 1:24:50]} b6 {[%clk 1:09:49]} 18. g4 {[%clk 1:03:52]} *""",
       .result(pgn, List(bobby, mary))
       .assertRight: parsed =>
         assertEquals(Helpers.rootToPgn(parsed.root, parsed.tags).value, pgn.value)
+
+  test("chessbase private-use figurines become unicode pieces"):
+    StudyPgnImport
+      .result("1. e4 { missed 36.\uE027c5! after 17.\uE026c1 \uE028f3 \uE025e4 \uE024f1 \uE029e4 }", Nil)
+      .assertRight: parsed =>
+        val text = "missed 36.♗c5! after 17.♖c1 ♘f3 ♕e4 ♔f1 ♙e4"
+        assertEquals(parsed.root.mainlineNodeList(1).comments.value.map(_.text), Comment.from(List(text)))
+        val dumped = Helpers.rootToPgn(parsed.root, parsed.tags).value
+        assert(dumped.contains(text))
+        assert(!dumped.exists(c => c >= '\uE024' && c <= '\uE029'))
 
   test("21211: an [%anno] holding a profile URL resolves to that contributor"):
     val pgn: PgnStr = """1. e4 { [%anno "https://lichess.org/@/mary"] exported from another study }"""

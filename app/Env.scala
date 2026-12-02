@@ -5,8 +5,8 @@ import play.api.libs.ws.StandaloneWSClient
 import play.api.mvc.{ ControllerComponents, SessionCookieBaker }
 import play.api.{ Configuration, Environment, Mode }
 
-import lila.core.config.*
 import lila.common.config.GetRelativeFile
+import lila.core.config.*
 
 final class Env(
     val config: Configuration,
@@ -121,8 +121,5 @@ final class Env(
   lila.common.Bus.sub[lila.tv.RenderFeaturedJs]:
     case lila.tv.RenderFeaturedJs(game, promise) =>
       promise.success(Html(views.game.mini.noCtx(Pov.naturalOrientation(game), tv = true)))
-  lila.common.Bus.sub[lila.puzzle.DailyPuzzle.Render]:
-    case lila.puzzle.DailyPuzzle.Render(puzzle, fen, lastMove, promise) =>
-      promise.success(Html(views.puzzle.bits.daily(puzzle, fen, lastMove)))
 
 end Env

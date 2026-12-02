@@ -13,19 +13,6 @@ trait CtrlFilters(using Executor) extends ControllerHelpers with ResponseBuilder
 
   export Granter.{ apply as isGranted, opt as isGrantedOpt }
 
-  def NoCurrentGame(a: => Fu[Result])(using ctx: Context): Fu[Result] =
-    ctx
-      .useMe(env.preloader.currentGameMyTurn)
-      .flatMap:
-        _.fold(a): current =>
-          negotiate(keyPages.home(Results.Forbidden), currentGameJsonError(current))
-
-  private def currentGameJsonError(current: lila.app.mashup.Preload.CurrentGame) = fuccess:
-    Forbidden(
-      jsonError:
-        s"You are already playing ${current.opponent}"
-    ).as(JSON)
-
   def NoPlaybanOrCurrent(a: => Fu[Result])(using Context): Fu[Result] =
     NoPlayban(NoCurrentGame(a))
 
@@ -37,7 +24,7 @@ trait CtrlFilters(using Executor) extends ControllerHelpers with ResponseBuilder
     if env.security.firewall.accepts(ctx.req) then a
     else keyPages.blacklisted
 
-  def WithProxy[A](res: IsProxy ?=> Fu[A])(using req: RequestHeader): Fu[A] =
+  def WithProxy[A](res: IsProxy ?=> Fu[A])(using req: Req): Fu[A] =
     env.security.ip2proxy.ofReq(req).flatMap(res(using _))
 
   def couldBeEnum(using ctx: Context): Fu[Boolean] =
@@ -86,6 +73,16 @@ trait CtrlFilters(using Executor) extends ControllerHelpers with ResponseBuilder
         _.fold(a): ban =>
           negotiate(keyPages.home(Results.Forbidden), playbanJsonError(ban))
 
+  private def NoCurrentGame(a: => Fu[Result])(using ctx: Context): Fu[Result] =
+    ctx
+      .useMe(env.preloader.currentGameMyTurnOrJustMoved)
+      .flatMap:
+        _.fold(a): current =>
+          negotiate(
+            keyPages.home(Results.Forbidden),
+            Forbidden(jsonError(s"You are already playing ${current.opponent}"))
+          )
+
   def AuthOrTrustedIp(f: => Fu[Result])(using ctx: Context): Fu[Result] =
     if ctx.isAuth then f
     else
@@ -97,7 +94,7 @@ trait CtrlFilters(using Executor) extends ControllerHelpers with ResponseBuilder
 
   private val csrfForbiddenResult = Forbidden("Cross origin request forbidden")
 
-  def CSRF(f: => Fu[Result])(using req: RequestHeader): Fu[Result] =
+  def CSRF(f: => Fu[Result])(using req: Req): Fu[Result] =
     if env.security.csrfRequestHandler.check(req) then f else csrfForbiddenResult
 
   def XhrOnly(res: => Fu[Result])(using ctx: Context): Fu[Result] =
@@ -122,11 +119,6 @@ trait CtrlFilters(using Executor) extends ControllerHelpers with ResponseBuilder
 
   def NoCrawlersRes(result: => Fu[Result])(using ctx: Context): Fu[Result] =
     if ctx.req.client.isCrawler then notFound else result
-
-  def NoCrawlersUnlessPreview(result: => Fu[Result])(using ctx: Context): Fu[Result] =
-    if ctx.req.client.isCrawler && !HTTPRequest.isImagePreviewCrawler(ctx.req)
-    then notFound
-    else result
 
   def NoCrawlers[A](computation: => A)(using ctx: Context, default: Zero[A]): A =
     if ctx.req.client.isCrawler && !ctx.isOAuth

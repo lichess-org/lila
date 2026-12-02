@@ -1,16 +1,16 @@
 package lila.mon
 
+import chess.variant.Variant
 import com.github.benmanes.caffeine.cache.Cache as CaffeineCache
+import kamon.Kamon.{ counter, gauge, histogram, timer }
 import kamon.metric.Timer
 import kamon.tag.TagSet
-import kamon.Kamon.{ timer, gauge, counter, histogram }
-import chess.variant.Variant
 import scalalib.net.UserAgent
 
 import lila.core.id.*
-import lila.core.userId.{ UserId, UserName }
-import lila.core.perf.PerfKey
 import lila.core.net.Origin
+import lila.core.perf.PerfKey
+import lila.core.userId.{ UserId, UserName }
 
 // https://github.com/kamon-io/Kamon/issues/752
 extension (s: String)
@@ -340,8 +340,6 @@ object relay:
     histogram("relay.push.errors").withTags(histogramTags).record(errors)
     counter("relay.push.games.nb").withTags(counterTags).increment(games)
     counter("relay.push.moves.nb").withTags(counterTags).increment(moves)
-  object listing:
-    def time(section: String) = timer("relay.listing.time").withTag("section", section)
 
 object bot:
   def moves(username: String) = counter("bot.moves").withTag("name", username)
@@ -400,14 +398,23 @@ object security:
     val epoch = gauge("security.geoip.epoch").withoutTags()
     val loadTime = gauge("security.geoip.loadTime").withoutTags()
   object login:
-    def attempt(byEmail: Boolean, pwned: Boolean, result: Boolean) =
+    def attempt(
+        byEmail: Boolean,
+        pwned: Boolean,
+        leaked: Boolean,
+        result: Boolean,
+        name: String
+    ) =
       counter("security.login.attempt").withTags:
         tags(
           "by" -> (if byEmail then "email" else "name"),
           "pwned" -> pwned,
-          "result" -> result
+          "leaked" -> leaked,
+          "result" -> result,
+          "name" -> name
         )
     def must2fa(reason: String) = counter("security.login.must2fa").withTag("reason", reason.escape)
+    def block(reason: String) = counter("security.login.block").withTag("reason", reason.escape)
   def secretScanning(tokenType: String, source: String, hit: Boolean) =
     counter("security.githubSecretScanning.hit").withTags(
       tags("type" -> tokenType, "source" -> source.escape, "hit" -> hit)
@@ -609,7 +616,7 @@ object game:
     def encode(format: String) = timer("game.pgn.encode").withTag("format", format)
     def decode(format: String) = timer("game.pgn.decode").withTag("format", format)
   val idCollision = counter("game.idCollision").withoutTags()
-  def idGenerator(collisions: Int) = timer("game.idGenerator").withTags(tags("collisions" -> collisions))
+  val idGenerator = timer("game.idGenerator").withoutTags()
   final class StreamByOauthOrigin(origin: Origin):
     def event(tpe: String) =
       counter("game.streamByOauthOrigin.event").withTags(tags("type" -> tpe, "origin" -> origin))
@@ -715,7 +722,6 @@ object study:
     val time = timer("study.pgn.time").withoutTags()
 object api:
   val users = counter("api.cost").withTag("endpoint", "users")
-  val activity = counter("api.cost").withTag("endpoint", "activity")
   object challenge:
     object bulk:
       def scheduleNb(by: UserId) = counter("api.challenge.bulk.schedule.nb").withTag("by", by)
@@ -739,6 +745,10 @@ object workQueue:
   def timeout(name: String) = counter("workQueue.timeout").withTag("name", name)
 class parallelQueue(name: String):
   val parallelism = gauge("parallelQueue.parallelism").withTag("name", name)
+  val parallelismSetting = gauge("parallelQueue.parallelismSetting").withTag("name", name)
+  val size = gauge("parallelQueue.size").withTag("name", name)
+  val enqueued = counter("parallelQueue.enqueued").withTag("name", name)
+  val waitTime = timer("parallelQueue.wait").withTag("name", name)
   val computeTimeout = counter("parallelQueue.buildTimeout").withTag("name", name)
 object markdown:
   val time = timer("markdown.time").withoutTags()
@@ -761,6 +771,10 @@ object fideSync:
 object recap:
   val games = future("recap.build.games.time")
   val puzzles = future("recap.build.puzzles.time")
+  val build = future("recap.build.time")
+  val nbGames = histogram("recap.build.nbGames").withoutTags()
+  val total = gauge("recap.total").withoutTags()
+  val awaiterTimeout = counter("recap.awaiter.timeout").withoutTags()
 object signedClient:
   final class AuthPage(name: String):
     def load(unique: Boolean)(client: String) = counter(s"signedClient.$name.load")

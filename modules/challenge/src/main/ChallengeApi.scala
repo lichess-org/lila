@@ -1,8 +1,8 @@
 package lila.challenge
 
 import lila.common.Bus
-import lila.core.i18n.LangPicker
 import lila.core.challenge.PositiveEvent
+import lila.core.i18n.LangPicker
 import lila.core.socket.SendTo
 import lila.memo.CacheApi.*
 
@@ -15,6 +15,7 @@ final class ChallengeApi(
     jsonView: JsonView,
     gameApi: lila.core.game.GameApi,
     rematches: lila.game.Rematches,
+    idGenerator: lila.game.IdGenerator,
     cacheApi: lila.memo.CacheApi,
     langPicker: LangPicker
 )(using Executor, org.apache.pekko.actor.ActorSystem, Scheduler, lila.core.i18n.Translator):
@@ -33,22 +34,30 @@ final class ChallengeApi(
     delayedCreate(c).flatMapz: f =>
       for _ <- f() yield true
 
+  def createWithId(make: GameId => Challenge): Fu[Option[Challenge]] = for
+    id <- idGenerator.game
+    challenge = make(id)
+    res <- create(challenge)
+  yield Option.when(res)(challenge)
+
   def createOpen(config: lila.core.setup.OpenConfig)(using me: Option[Me]): Fu[Challenge] =
-    val c = Challenge.make(
-      variant = config.variant,
-      initialFen = config.position,
-      timeControl = Challenge.makeTimeControl(config.clock, config.days),
-      rated = config.rated,
-      color = "random",
-      challenger = Challenger.Open,
-      destUser = none,
-      rematchOf = none,
-      name = config.name,
-      openToUserIds = config.userIds,
-      rules = config.rules,
-      expiresAt = config.expiresAt
-    )
     for
+      id <- idGenerator.game
+      c = Challenge.make(
+        availableGameId = id,
+        variant = config.variant,
+        initialFen = config.position,
+        timeControl = Challenge.makeTimeControl(config.clock, config.days),
+        rated = config.rated,
+        color = "random",
+        challenger = Challenger.Open,
+        destUser = none,
+        rematchOf = none,
+        name = config.name,
+        openToUserIds = config.userIds,
+        rules = config.rules,
+        expiresAt = config.expiresAt
+      )
       _ <- doCreate(c)
       _ = me.foreach(me => openCreatedBy.put(c.id, me))
     yield c
@@ -66,6 +75,13 @@ final class ChallengeApi(
   def isOpenBy(id: ChallengeId, maker: User) = openCreatedBy.getIfPresent(id).contains(maker.id)
 
   export repo.byId
+
+  def redirect(anyPath: String): Fu[Option[play.api.mvc.Call]] =
+    GameId
+      .from(anyPath)
+      .map(_.into(ChallengeId))
+      .so: id =>
+        repo.exists(id).map(_.option(routes.Challenge.show(id)))
 
   def activeByIdFor(id: ChallengeId, dest: User): Future[Option[Challenge]] =
     repo.byIdFor(id, dest).dmap(_.filter(_.active))
@@ -107,7 +123,7 @@ final class ChallengeApi(
       .statusById(id)
       .flatMap:
         case Some(Status.Created) => repo.setSeen(id)
-        case Some(Status.Offline) => repo.setSeenAgain(id) >> byId(id).map { _.foreach(uncacheAndNotify) }
+        case Some(Status.Offline) => repo.setSeenAgain(id) >> byId(id).map(_.foreach(uncacheAndNotify))
         case _ => fuccess(socketReload(id))
 
   def decline(c: Challenge, reason: Challenge.DeclineReason) =
@@ -117,10 +133,11 @@ final class ChallengeApi(
       uncacheAndNotify(c)
       Bus.pub(NegativeEvent.Decline(c.declineWith(reason)))
 
-  private val acceptQueue = scalalib.actor.AsyncActorSequencer(
-    maxSize = Max(64),
+  private val acceptQueue = scalalib.actor.AsyncActorSequencers[ChallengeId](
+    maxSize = Max(8),
+    expiration = 1.minute,
     timeout = 5.seconds,
-    "challengeAccept",
+    name = "challengeAccept",
     lila.mon.asyncActorMonitor.full
   )
 
@@ -129,7 +146,7 @@ final class ChallengeApi(
       anonSecret: Option[String],
       requestedColor: Option[Color] = None
   )(using me: Option[Me]): FuRaise[String, Option[Pov]] =
-    acceptQueue:
+    acceptQueue(c.id):
       def withPerf = me.map(_.value).traverse(userApi.withPerf(_, c.perfType))
       if c.canceled
       then "The challenge has been canceled.".raise

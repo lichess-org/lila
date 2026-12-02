@@ -1,16 +1,19 @@
 package controllers
-import play.api.libs.json.{ JsValue, Json }
+import play.api.libs.json.Json
 import play.api.mvc.*
 
 import lila.app.{ *, given }
-import lila.core.i18n.Translate
 import lila.insight.{ InsightDimension, InsightMetric }
 
 final class Insight(env: Env) extends LilaController(env):
 
-  def refresh(username: UserStr) = Open: ctx ?=>
+  def home = Auth { _ ?=> me ?=>
+    Redirect(routes.Insight.index(me.username))
+  }
+
+  def refresh(username: UserStr) = OpenOrScoped(): ctx ?=>
     AccessibleApi(username): user =>
-      val byMod = isGrantedOpt(_.MarkBooster) || isGrantedOpt(_.MarkEngine)
+      val byMod = isGrantedOpt(_.SeeInsight)
       env.insight.api.indexAll(user, force = byMod).inject(Ok)
 
   def index(username: UserStr) = Open: ctx ?=>
@@ -25,7 +28,7 @@ final class Insight(env: Env) extends LilaController(env):
       )
 
   def path(username: UserStr, metric: String, dimension: String, filters: String) = Open:
-    Accessible(username) { doPath(_, metric, dimension, ~lila.common.String.decodeUriPath(filters)) }
+    Accessible(username)(doPath(_, metric, dimension, ~lila.common.String.decodeUriPath(filters)))
 
   private def doPath(user: lila.user.User, metric: String, dimension: String, filters: String)(using
       Context
@@ -34,7 +37,7 @@ final class Insight(env: Env) extends LilaController(env):
     env.insight.api
       .userStatus(user)
       .flatMap:
-        case NoGame => Ok.page(views.site.message.insightNoGames(user))
+        case NoGame => Ok.page(views.insight.noGames(user, views.site.message.apply))
         case Empty => Ok.page(views.insight.empty(user))
         case s =>
           for
@@ -54,26 +57,15 @@ final class Insight(env: Env) extends LilaController(env):
 
   def json(username: UserStr) =
     OpenOrScopedBody(parse.json)(): ctx ?=>
-      AccessibleApi(username) { processQuestion(_, ctx.body) }
-
-  private def processQuestion(user: lila.user.User, body: Request[JsValue])(using Translate) =
-    if !lila.insight.JsonQuestion.isValid(body.body)
-    then BadRequest.toFuccess
-    else
-      body.body
-        .validate[lila.insight.JsonQuestion]
-        .fold(
-          err => BadRequest(jsonError(err.toString)).toFuccess,
-          _.question.fold(BadRequest.toFuccess): q =>
-            env.insight.api
-              .ask(q, user)
-              .flatMap(lila.insight.InsightChart.fromAnswer(env.user.lightUser))
-              .map(env.insight.jsonView.chartWrites.writes)
-              .map { Ok(_) }
-        )
+      AccessibleApi(username): user =>
+        env.insight.api
+          .processQuestion(user, ctx.body.body)
+          .map:
+            case Left(err) => BadRequest(jsonError(err))
+            case Right(chart) => Ok(env.insight.jsonView.chartWrites.writes(chart))
 
   private def Accessible(username: UserStr)(f: lila.user.User => Fu[Result])(using Context) =
-    isAccessible(username)(f, u => Forbidden.page(views.insight.forbidden(u)))
+    isAccessible(username)(f, u => Forbidden.page(views.insight.forbidden(u, views.site.message.apply)))
 
   private def AccessibleApi(username: UserStr)(f: lila.user.User => Fu[Result])(using Context) =
     isAccessible(username)(f, _ => Forbidden)

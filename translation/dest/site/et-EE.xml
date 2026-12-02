@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="gameSetup">Mängu seadistamine</string>
   <string name="challengeAFriend" comment="be mindful how 'friend' translates in gendered languages. look for a more neutral term if there's an issue, or base your translation on a different phrase like 'invite to a game'. keep it short and convey the button's meaning without offense.">Kutse mängule</string>
   <string name="playAgainstComputer">Mängi arvuti vastu</string>
   <string name="gameMode">Mängulaad</string>
@@ -439,6 +438,7 @@ Reitinguga mängude mängimine suurendab stabiilsust.</string>
   <string name="pasteTheFenStringHere">Aseta FEN kood siia</string>
   <string name="pasteThePgnStringHere">Aseta PGN kood siia</string>
   <string name="orUploadPgnFile">Või lae üles PGN-fail</string>
+  <string name="selectImage">Vali pilt</string>
   <string name="continueFromHere">Jätka siit</string>
   <string name="toStudy">Uuri</string>
   <string name="importGame">Impordi mäng</string>
@@ -511,6 +511,7 @@ Sõbrad mängimas: %2$s</string>
   <string name="standByX">Palun oodake %s, loome mängijate paare, olge valmis!</string>
   <string name="pause">Peata</string>
   <string name="resume">Jätka</string>
+  <string name="stop">Peata</string>
   <string name="youArePlaying">Te mängite!</string>
   <string name="winRate">Võidumäär</string>
   <string name="performance">Sooritus</string>
@@ -703,7 +704,7 @@ Sõbrad mängimas: %2$s</string>
   <string name="aboutX">Info %s kohta</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s on täiesti tasuta (%2$s), reklaamivaba, avatud lähtekoodiga male server.</string>
   <string name="really">päriselt</string>
-  <string name="lichessUpdates">Lichessi uuendused</string>
+  <string name="lichessUpdates">Lichessi infovoog</string>
   <string name="contribute">Panusta</string>
   <string name="changelog">Muudatuste logi</string>
   <string name="termsOfService">Kasutajatingimused</string>
@@ -998,6 +999,8 @@ ja mõjutavad mängijate reitinguid</string>
   <string name="onlyMembersOfTeam">Ainult võistkonnaliikmed</string>
   <string name="noRestriction">Piiranguta</string>
   <string name="minimumRatedGames">Minimaalne reitinguga mängude arv</string>
+  <string name="minimumAccountAge">Konto minimaalne vanus</string>
+  <string name="titledPlayersBypassRestriction">Tiitliga mängijad on sellest piirangust vabastatud.</string>
   <string name="minimumRating">Minimaalne reiting</string>
   <string name="maximumWeeklyRating">Minimaalne nädalane reiting</string>
   <string name="positionInputHelp">Sisesta kehtiv FEN, et alustada iga mängu antud positsioonilt.
@@ -1044,8 +1047,7 @@ Jäta tühjaks, et alustada mänge tavalisest algpositsioonist.</string>
   <string name="ourEventTips">Meie nõuanded ürituste korraldamiseks</string>
   <string name="instructions">Juhised</string>
   <string name="showMeEverything">Näita mulle kõike</string>
-  <string name="lichessPatronInfo">Lichess on heategevuslik ja täiesti tasuta avatud lähtekoodiga tarkvara.
-Kõik tegevuskulud, arendus ja sisu rahastatakse ainult kasutajate annetustest.</string>
+  <string name="lichessPatronInfo">Lichess on heategevusorganisatsioon ja täiesti tasuta ning vaba avatud lähtekoodiga tarkvara. Meie tegevuskulude, arendustöö ja sisu toetamiseks sõltume kasutajate annetustest. Ilma meie suuremeelse kogukonna abita ei suudaks me veebisaiti töös hoida. Täname, et liitusid meiega!</string>
   <string name="nothingToSeeHere">Siin pole hetkel midagi näha.</string>
   <string name="stats">Statistika</string>
   <string name="accessibility">Ligipääsetavus</string>
@@ -1056,6 +1058,7 @@ Kõik tegevuskulud, arendus ja sisu rahastatakse ainult kasutajate annetustest.<
   <string name="offline" comment="status of a user">ühenduseta</string>
   <string name="search">Otsing</string>
   <string name="clearSearch">Tühjenda otsing</string>
+  <string name="searchInX">Otsi \"%s\" seest</string>
   <string name="thereAreNoResultsForX">Otsingule \"%s\" ei leitud vastet</string>
   <string name="tags">Sildid</string>
   <string name="enPassant">En passant õigused</string>

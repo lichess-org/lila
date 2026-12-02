@@ -42,7 +42,7 @@
   <string name="searchByUsername">Пошук за іменем користувача</string>
   <string name="spectator">Глядач</string>
   <string name="contributor">Співавтор</string>
-  <string name="kick">Вигнати</string>
+  <string name="remove">Видалити</string>
   <string name="leaveTheStudy">Покинути дослідження</string>
   <string name="youAreNowAContributor">Тепер ви співавтор</string>
   <string name="youAreNowASpectator">Тепер ви глядач</string>
@@ -54,7 +54,6 @@
   <string name="annotateWithGlyphs">Додати символьну анотацію</string>
   <string name="theChapterIsTooShortToBeAnalysed">Розділ занадто короткий для аналізу.</string>
   <string name="onlyContributorsCanRequestAnalysis">Лише співавтори дослідження можуть дати запит на комп\'ютерний аналіз.</string>
-  <string name="getAFullComputerAnalysis">Отримати повний серверний комп\'ютерний аналіз головної лінії.</string>
   <string name="makeSureTheChapterIsComplete">Переконайтесь, що розділ завершено. Ви можете дати запит на аналіз лише один раз.</string>
   <string name="allSyncMembersRemainOnTheSamePosition">Усі синхронізовані учасники залишаються на тій же позиції</string>
   <string name="shareChanges">Поділитися змінами з глядачами та зберегти їх на сервері</string>
@@ -107,10 +106,16 @@
   <string name="loadAGameFromPgn">Завантажити гру з PGN</string>
   <string name="automatic">Автоматично</string>
   <plurals name="pasteYourPgnTextHereUpToNbGames" comment="It is possible to create multiple chapters in one go. Please try to convey this using a short translation.">
-    <item quantity="one">Вставте ваш PGN текст тут, до %s гри</item>
-    <item quantity="few">Вставте ваш PGN текст тут, до %s ігор</item>
-    <item quantity="many">Вставте ваш PGN текст тут, до %s ігор</item>
-    <item quantity="other">Вставте ваш PGN текст тут, до %s ігор</item>
+    <item quantity="one">Вставте сюди PGN-текст, максимум %s партія.</item>
+    <item quantity="few">Вставте сюди PGN-текст, максимум %s партії.</item>
+    <item quantity="many">Вставте сюди PGN-текст. Для кожної створиться окремий розділ. Максимум %s розділів.</item>
+    <item quantity="other">Вставте сюди PGN-текст. Для кожної створиться окремий розділ. Максимум %s розділів.</item>
+  </plurals>
+  <plurals name="onlyFirstNbGamesCanBeImported">
+    <item quantity="one">Можна імпортувати лише першу гру. Створіть нове дослідження, щоб імпортувати решту.</item>
+    <item quantity="few">Можна імпортувати лише перших %s гри. Створіть нове дослідження, щоб імпортувати решту.</item>
+    <item quantity="many">Можна імпортувати лише перших %s ігор. Створіть нове дослідження, щоб імпортувати решту.</item>
+    <item quantity="other">Можна імпортувати лише перших %s ігор. Створіть нове дослідження, щоб імпортувати решту.</item>
   </plurals>
   <string name="urlOfTheGame">Посилання на гру</string>
   <string name="createChapter">Створити розділ</string>
@@ -131,16 +136,13 @@
   <string name="noLetPeopleBrowseFreely">Ні, дозволити вільний перегляд</string>
   <string name="pinnedStudyComment">Закріплений коментар дослідження</string>
   <string name="start">Почати</string>
-  <string name="save">Зберегти</string>
   <string name="clearChat">Очистити чат</string>
   <string name="deleteTheStudyChatHistory">Видалити історію чату дослідження? Відновити буде неможливо!</string>
   <string name="deleteStudy">Видалити дослідження</string>
   <string name="confirmDeleteStudy" comment="%s is replaced with the name of the study">Ви дійсно бажаєте видалити все дослідження? Назад дороги немає! Введіть назву дослідження для підтвердження: %s</string>
   <string name="whereDoYouWantToStudyThat">Де ви хочете це дослідити?</string>
   <string name="goodMove">Хороший хід</string>
-  <string name="mistake">Помилка</string>
   <string name="brilliantMove">Блискучий хід</string>
-  <string name="blunder">Груба помилка</string>
   <string name="interestingMove">Цікавий хід</string>
   <string name="dubiousMove" comment="dubiousMove&#10;A questionable move.">Сумнівний хід</string>
   <string name="onlyMove" comment="onlyMove&#10;The only possible move. This is a label that can be placed in a study of a past game. It may not technically be the only move, but the only feasible one.">Єдиний хід</string>
@@ -196,7 +198,7 @@
   <string name="customPositionTitle">Довільна позиція</string>
   <string name="customPositionText">Розставте фігури на дошці, як бажаєте.&lt;br&gt;Підходить для дослідження ендшпілів.</string>
   <string name="loadGameFromTheWebTitle">Завантажити гру з інтернету</string>
-  <string name="loadGameFromTheWebText" comment="The special text tags must be retained in exact order, for example &amp;lt;br&amp;gt; must stay exactly as-is. You do not need to add spaces or new lines before or after them.&#10;&#10;Note that &quot;br&quot; in particular means &quot;line break&quot;. In other words, it will start a new line in the final text.">Уставте URL на гру&lt;br&gt;(наприклад, lichess.org/7fHIU0XI)&lt;br&gt;, аби завантажити ходи гри в розділ.</string>
+  <string name="loadGameFromTheWebText" comment="The special text tags must be retained in exact order, for example &amp;lt;br&amp;gt; must stay exactly as-is. You do not need to add spaces or new lines before or after them.&#10;&#10;Note that &quot;br&quot; in particular means &quot;line break&quot;. In other words, it will start a new line in the final text.">Уведіть URL гри &lt;br&gt;(наприклад, lichess.org/game/7fHIU0XI)&lt;br&gt;, щоб завантажити ходи гри в розділ.</string>
   <string name="fromFenStringTitle">З рядка FEN</string>
   <string name="fromFenStringText">Вставте позицію у форматі FEN&lt;br&gt;&lt;i&gt;4k3/4rb2/8/7p/8/5Q2/1PP5/1K6 w&lt;/i&gt;&lt;br&gt;для початку розділу з цієї позиції.</string>
   <string name="fromPgnGameTitle">З гри в форматі PGN</string>
@@ -207,4 +209,11 @@
   <string name="doubleDefeat">Подвійна поразка</string>
   <string name="blackDefeatWhiteCanNotWin">Чорні програють, але Білі не можуть виграти</string>
   <string name="whiteDefeatBlackCanNotWin">Білі програють, але Чорні не можуть виграти</string>
+  <string name="analysisEditor">Редактор аналізу</string>
+  <string name="clearLocal">Очистити локальний аналіз?</string>
+  <string name="clearPublished">Очистити опублікований аналіз?</string>
+  <string name="requestAServerAnalysis">Зробити запит на серверний аналіз</string>
+  <string name="analyzeOnYourDevice">Аналізувати на вашому пристрої</string>
+  <string name="searchChapters">Пошук розділів</string>
+  <string name="searchGames">Пошук ігор</string>
 </resources>

@@ -1,14 +1,15 @@
 package lila.ui
 
-import scala.annotation.targetName
-import chess.{ PlayerTitle, IntRating }
 import chess.rating.{ IntRatingDiff, RatingProvisional }
+import chess.{ IntRating, PlayerTitle }
+
+import scala.annotation.targetName
 
 import lila.core.LightUser
 import lila.core.perf.{ KeyedPerf, UserPerfs, UserWithPerfs }
+import lila.core.plan.PatronTier
 import lila.core.socket.IsOnline
 import lila.ui.ScalatagsTemplate.{ *, given }
-import lila.core.plan.PatronTier
 
 trait UserHelper:
   self: I18nHelper & NumberHelper & AssetHelper =>
@@ -224,7 +225,7 @@ trait UserHelper:
     span(
       title := trans.site.ratingXOverYGames.pluralTxt(nb, name, nb.localize),
       dataIcon := icon,
-      cls := "text"
+      cls := List("text" -> true, "unknown" -> clueless)
     )(
       if clueless then frag(nbsp, nbsp, nbsp, if nb < 1 then "-" else "?")
       else frag(rating, provisional.yes.option("?"))

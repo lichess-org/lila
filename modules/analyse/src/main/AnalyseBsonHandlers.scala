@@ -5,8 +5,8 @@ import reactivemongo.api.bson.*
 
 import lila.db.BSON
 import lila.db.dsl.{ *, given }
-import lila.tree.{ Analysis, FishnetKey, Engine, Info, Eval, evals }
 import lila.tree.Analysis.EngineId
+import lila.tree.{ Analysis, Engine, Eval, Info, evals }
 
 object AnalyseBsonHandlers:
 
@@ -22,12 +22,12 @@ object AnalyseBsonHandlers:
         r.getO[StudyId]("studyId") match
           case Some(studyId) => Analysis.Id(studyId, getId[StudyChapterId])
           case None => Analysis.Id(getId[GameId])
-      val engine = r.getO[Engine]("engine") | Engine.default.copy(
-        nodesPerMove = r.intO("npm") | Engine.default.nodesPerMove,
-        fishnetKey = r.getO[FishnetKey]("fk")
+      val engine = r.getO[Engine]("engine") | Engine.default.copy(nodesPerMove =
+        r.intO("npm") | Engine.default.nodesPerMove
       )
       Analysis(
         id = id,
+        initialScore = r.strO("init").flatMap(InfoBson.decodeScore),
         infos = InfoBson.decodeList(raw, startPly).err(s"Invalid analysis data $raw"),
         startPly = startPly,
         date = r.date("date"),
@@ -37,6 +37,7 @@ object AnalyseBsonHandlers:
       bdoc(
         "_id" -> a.id,
         "studyId" -> a.studyId,
+        "init" -> a.initialScore.map(InfoBson.encodeScore),
         "data" -> a.infos,
         "ply" -> w.intO(a.startPly.value),
         "date" -> w.date(a.date),
@@ -65,6 +66,15 @@ object AnalyseBsonHandlers:
         .toList
         .zipWithIndex
         .traverse((infoStr, index) => decode(fromPly + index + 1, infoStr))
+
+    def encodeScore(score: WhiteScore): String = encodeInfo(
+      Info(
+        Ply.initial, // unused
+        evals.fromScore(score),
+        Nil
+      )
+    )
+    def decodeScore(str: String): Option[WhiteScore] = decode(Ply.initial, str).flatMap(_.eval.score)
 
     private def encodeInfo(i: Info): String =
       List(

@@ -3,9 +3,9 @@ package ui
 
 import play.api.data.Form
 
+import lila.core.misc.AuthCustomUi
 import lila.core.net.ValidReferrer
 import lila.core.security.TurnstilePublicConfig
-import lila.core.misc.AuthCustomUi
 import lila.ui.*
 import lila.ui.ScalatagsTemplate.{ *, given }
 
@@ -27,7 +27,7 @@ final class AuthUi(helpers: Helpers):
   def customLogo(c: AuthCustomUi) =
     div(cls := "oauth__connection")(
       img(
-        src := assetUrl(c.imagePath),
+        src := assetPath(c.imagePath),
         alt := c.name,
         cls := "oauth__connection__service"
       ),
@@ -134,8 +134,7 @@ final class AuthUi(helpers: Helpers):
           postForm(
             id := "signup-form",
             cls := "form3",
-            action := addReferrer(routes.Auth.signupPost.url),
-            autocomplete := "off"
+            action := addReferrer(routes.Auth.signupPost.url)
           )(
             authGlobalError(form),
             form3.group(
@@ -169,7 +168,7 @@ final class AuthUi(helpers: Helpers):
               help = simple.not.option(trans.site.signupEmailPromise())
             ): f =>
               div(cls := "text-wrapper")(
-                form3.input(f, typ = "email")(required),
+                form3.input(f, typ = "email")(required, autocomplete := "email"),
                 clearFieldButton
               ),
             input(id := "signup-fp-input", name := "fp", tpe := "hidden"),
@@ -262,10 +261,10 @@ final class AuthUi(helpers: Helpers):
     Page(trans.site.signUp.txt())
       .css("bits.email-confirm"):
         main(cls := "page-small box box-pad signup-confirm")(
-          h1(iconFlair(Flair("activity.party-popper")), trans.onboarding.welcomeToLichess()),
+          h1(iconFlair(Flair("activity.party-popper")), trans.onboarding.welcomeToLichessX(user.username)),
           postForm(action := addReferrer(routes.Auth.signupConfirmEmailPost(token).url)):
             submitButton(cls := "button button-fat button-no-upper")(
-              trans.onboarding.logInAsUsername(user.username)
+              trans.onboarding.verifyYourAccount()
             )
         )
 
@@ -427,7 +426,9 @@ final class AuthUi(helpers: Helpers):
   private def authGlobalError(form: Form[?])(using Translate): Option[Frag] =
     form.globalError.map: err =>
       div(cls := "form-group is-invalid auth-global-error")(
-        span(cls := "text", dataIcon := Icon.CautionCircle)(transKey(trans(err.message), err.args))
+        span(cls := "text", dataIcon := Icon.CautionCircle)(
+          transKey(trans.unchecked(err.message), err.args)
+        )
       )
 
   private def clearFieldButton(using Context) =

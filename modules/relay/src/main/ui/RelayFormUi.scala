@@ -1,12 +1,14 @@
 package lila.relay
 package ui
 
-import play.api.data.Form
-import lila.ui.*
-import lila.ui.ScalatagsTemplate.{ given, * }
-import lila.core.study.Visibility
 import chess.tiebreak.Tiebreak
+import play.api.data.Form
 import play.api.libs.json.Json
+
+import lila.core.net.Continent
+import lila.core.study.Visibility
+import lila.ui.*
+import lila.ui.ScalatagsTemplate.{ *, given }
 
 case class FormNavigation(
     group: Option[RelayGroup.WithTours],
@@ -82,7 +84,7 @@ final class RelayFormUi(helpers: Helpers, ui: RelayUi, pageMenu: RelayMenuUi):
   def noAccess(rt: RelayRound | RelayTour) =
     val call = rt match
       case r: RelayRound => routes.RelayRound.show("-", "-", r.id)
-      case t: RelayTour => routes.RelayTour.show("-", t.id)
+      case t: RelayTour => t.call
     Page("Insufficient permissions").css("bits.relay.form"):
       main(cls := "page page-small")(
         div(cls := "box box-pad")(
@@ -482,7 +484,7 @@ Hanna Marie ; Kozul, Zdenko"""),
             )
           ),
         form3.actions(
-          a(href := routes.RelayTour.show(nav.tour.slug, nav.tour.id))(trs.cancel()),
+          a(href := nav.tour.call)(trs.cancel()),
           form3.submit(trs.apply())
         )
       )
@@ -526,13 +528,13 @@ Hanna Marie ; Kozul, Zdenko"""),
     def edit(form: Form[RelayTourForm.Data], nav: FormNavigation)(using ctx: Context, me: Me) =
       page(nav.tour.name.value, menu = Right(nav)).markdownTextarea:
         frag(
-          boxTop(h1(a(href := routes.RelayTour.show(nav.tour.slug, nav.tour.id))(nav.tour.name))),
+          boxTop(h1(a(href := nav.tour.call)(nav.tour.name))),
           standardFlash,
           image(nav.tour),
           postForm(cls := "form3", action := routes.RelayTour.update(nav.tour.id))(
             inner(form, nav.tourWithGroup.some),
             form3.actions(
-              a(href := routes.RelayTour.show(nav.tour.slug, nav.tour.id))(trs.cancel()),
+              a(href := nav.tour.call)(trs.cancel()),
               form3.submit(trs.apply())
             )
           ),
@@ -818,6 +820,20 @@ Team Dogs ; Scooby Doo"""),
                         form3.select(_, langList.popularLanguagesForm.choices)
                     ),
                     form3.split(
+                      form3.group(
+                        form("spotlight.continent"),
+                        "Homepage spotlight continent",
+                        help = raw(
+                          "Only show to users connecting from this continent, based on their IP address."
+                        ).some,
+                        half = true
+                      ):
+                        form3.select(
+                          _,
+                          Continent.values.map(c => c.code -> c.name),
+                          default = "Everywhere".some
+                        )
+                      ,
                       form3.checkboxGroup(
                         form("orphanWarn"),
                         "Warn about Orphan Boards",
@@ -833,36 +849,54 @@ Team Dogs ; Scooby Doo"""),
           )
         else form3.hidden(form("tier")),
         (tg.isDefined && Granter.opt(_.RelayStream)).option(
-          form3.fieldset("Pinned stream", toggle = form("pinnedStream.url").value.isDefined.some)(
-            form3.split(
-              form3.group(
-                form("pinnedStream.url"),
-                "Stream URL",
-                help = frag(
-                  p("Embed a live stream in the broadcast. Examples:"),
-                  ul(
-                    li("https://www.youtube.com/live/Lg0askmGqvo"),
-                    li("https://www.twitch.tv/tcec_chess_tv")
-                  )
-                ).some,
-                half = true
-              )(form3.input(_)),
-              form3.group(
-                form("pinnedStream.name"),
-                "Stream name",
-                half = true
-              )(form3.input(_))
+          frag(
+            form3.fieldset("Pinned stream", toggle = form("pinnedStream.url").value.isDefined.some)(
+              form3.split(
+                form3.group(
+                  form("pinnedStream.url"),
+                  "Stream URL",
+                  help = frag(
+                    p("Embed a live stream in the broadcast. Examples:"),
+                    streamUrlExamples
+                  ).some,
+                  half = true
+                )(form3.input(_)),
+                form3.group(
+                  form("pinnedStream.name"),
+                  "Stream name",
+                  half = true
+                )(form3.input(_))
+              ),
+              form3.split(
+                form3.group(
+                  form("pinnedStream.text"),
+                  "Stream link label",
+                  help = frag(
+                    "Optional. Show a label on the image link to your live stream.",
+                    br,
+                    "Example: 'Watch us live on YouTube!'"
+                  ).some
+                )(form3.input(_))
+              )
             ),
-            form3.split(
-              form3.group(
-                form("pinnedStream.text"),
-                "Stream link label",
-                help = frag(
-                  "Optional. Show a label on the image link to your live stream.",
-                  br,
-                  "Example: 'Watch us live on YouTube!'"
-                ).some
-              )(form3.input(_))
+            form3.fieldset(
+              "Extra streams",
+              toggle = form("extraStreams[0].url").value.isDefined.some
+            )(
+              p(cls := "form-help")(
+                "Additional YouTube or Twitch streams, listed in the streamers menu next to Lichess streamers. Example URLs:"
+              ),
+              streamUrlExamples(cls := "form-help"),
+              br,
+              (0 until RelayTourForm.maxExtraStreams).map: i =>
+                form3.split(
+                  form3.group(form(s"extraStreams[$i].url"), s"Stream URL #${i + 1}", half = true)(
+                    form3.input(_)
+                  ),
+                  form3.group(form(s"extraStreams[$i].name"), s"Stream name #${i + 1}", half = true)(
+                    form3.input(_)
+                  )
+                )
             )
           )
         ),
@@ -873,6 +907,11 @@ Team Dogs ; Scooby Doo"""),
           )(form3.textarea(_)(rows := 4))
         )
       )
+
+  private def streamUrlExamples = ul(
+    li("https://www.youtube.com/live/Lg0askmGqvo"),
+    li("https://www.twitch.tv/tcec_chess_tv")
+  )
 
   private def nameHelp = small(cls := "form-help relay-name-help text none", dataIcon := Icon.Language)
 

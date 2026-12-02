@@ -1,8 +1,8 @@
 package lila.forum
 
 import lila.core.forum.ForumTopicMini
-import lila.db.dsl.{ *, given }
 import lila.core.id.ForumTopicSlug
+import lila.db.dsl.{ *, given }
 
 import Filter.*
 
@@ -33,6 +33,18 @@ final private class ForumTopicRepo(val coll: Coll, filter: Filter = Safe)(using
   def close(id: ForumTopicId, value: Boolean, byMod: Boolean): Funit =
     coll.update
       .one(bid(id), set("closed" -> value, "closedByMod" -> (value && byMod)))
+      .void
+
+  def closeByAuthor(topic: ForumTopic): Funit =
+    coll.update
+      .one(
+        bid(topic.id) ++ bdoc("closed" -> false),
+        set(
+          "closed" -> true,
+          "closedByMod" -> false,
+          "updatedAt" -> topic.updatedAt.atLeast(topic.createdAt).minusHours(12) // bump down
+        )
+      )
       .void
 
   def closedByMod(id: ForumTopicId): Fu[Boolean] = coll.exists(bid(id) ++ bdoc("closedByMod" -> true))

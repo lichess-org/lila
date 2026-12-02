@@ -1,8 +1,8 @@
 package lila.study
 
 import org.apache.pekko.stream.scaladsl.*
-import reactivemongo.pekkostream.{ PekkoStreamCursor, cursorProducer }
 import reactivemongo.api.*
+import reactivemongo.pekkostream.{ PekkoStreamCursor, cursorProducer }
 
 import lila.core.study as hub
 import lila.core.study.Visibility
@@ -108,6 +108,9 @@ final class StudyRepo(private[study] val coll: AsyncColl)(using
           .sort(sort.desc("rank"))
           .cursor[Study]()
           .documentSource()
+
+  def sourceContributed(using me: Me): Source[Study, ?] =
+    sourceByMember(me.userId, isMe = true, select = bdoc("ownerId".neq(me.userId)))
 
   def insert(s: Study): Funit =
     coll:

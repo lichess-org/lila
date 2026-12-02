@@ -1,6 +1,7 @@
 package lila.pref
 
 import play.api.libs.json.*
+
 import lila.common.Json.given
 
 opaque type Featured = Boolean
@@ -62,6 +63,7 @@ object PieceSet extends PieceSetObject:
     PieceSet("mpchess", Featured.Yes),
     PieceSet("kiwen-suwi"),
     PieceSet("totoy"),
+    PieceSet("chessboart"),
     PieceSet("horsey", Featured.Yes),
     PieceSet("anarcandy", Featured.Yes),
     PieceSet("xkcd"),

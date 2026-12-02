@@ -16,6 +16,7 @@
         width: 100%;
       }
     </style>
+    <script src="https://cdn.jsdelivr.net/npm/cash-dom/dist/cash.min.js"></script>
   </head>
 
   <body>
@@ -38,57 +39,37 @@
       <tbody></tbody>
     </table>
     <script>
-      document.body.setAttribute('data-socket-domains', location.host);
 
-      window.site = {};
-      window.site.load = new Promise(r => document.addEventListener('DOMContentLoaded', r));
-
-      window
-        .fetch('/assets/compiled/manifest.dev.json')
-        .then(r => r.json())
-        .then(manifest => {
-          [
-            `/assets/compiled/manifest.${manifest.js.manifest.hash}.js`,
-            `/assets/compiled/site.${manifest.js.site.hash}.js`,
-            `/assets/hashed/cash.${manifest.hashed['javascripts/vendor/cash.min.js'].hash}.min.js`,
-          ].forEach(url => {
-            const script = document.createElement('script');
-            script.src = url;
-            script.type = 'module';
-            document.body.appendChild(script);
-          });
-        });
-    </script>
-    <script>
       function playSound(set, name) {
-        site.sound.changeSet(set);
-        site.sound.play(name);
+        // play the sound at /assets/sound/{set}/{name}.ogg
+        const audio = new Audio(`/assets/sound/${set}/${name}.ogg`);
+        audio.play();
       }
 
-      const soundSets = ['standard', 'futuristic', 'lisp', 'nes', 'piano', 'robot', 'sfx', 'woodland'];
+      let soundSets = ['standard', 'futuristic', 'lisp', 'nes', 'piano', 'robot', 'sfx', 'woodland', 'thud'];
 
       const basics = [
-        'genericNotify',
-        'move',
-        'capture',
-        'explosion',
-        'lowTime',
-        'victory',
-        'defeat',
-        'draw',
-        'berserk',
-        'check',
-        'checkmate',
-        'newChallenge',
-        'newPM',
-        'confirmation',
-        'error',
-        'practiceComplete',
-        'practiceWrong',
-        'tournament1st',
-        'tournament2nd',
-        'tournament3rd',
-        'tournamentOther',
+        'GenericNotify',
+        'Move',
+        'Capture',
+        'Explosion',
+        'LowTime',
+        'Victory',
+        'Defeat',
+        'Draw',
+        'Berserk',
+        'Check',
+        'Checkmate',
+        'NewChallenge',
+        'NewPM',
+        'Confirmation',
+        'Error',
+        'PracticeComplete',
+        'PracticeWrong',
+        'Tournament1st',
+        'Tournament2nd',
+        'Tournament3rd',
+        'TournamentOther',
         ...[...Array(11).keys()].reverse().map(i => 'CountDown' + i),
       ];
 
@@ -98,7 +79,7 @@
         });
 
         for (const name of basics) {
-          var tr = $('<tr>').appendTo($('table.common tbody'));
+          let tr = $('<tr>').appendTo($('table.common tbody'));
           $.each(soundSets, function (i, soundSet) {
             $('<td>')
               .append(
@@ -115,7 +96,7 @@
           ['wrong', 'Error'],
           ['end', 'PuzzleStormEnd'],
         ].forEach(([name, sound]) => {
-          var tr = $('<tr>').appendTo($('table.storm tbody'));
+          let tr = $('<tr>').appendTo($('table.storm tbody'));
           $('<td>')
             .append(
               $('<button>')

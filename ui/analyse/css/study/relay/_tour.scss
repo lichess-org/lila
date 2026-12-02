@@ -287,19 +287,14 @@
   }
 
   &__mselect {
-    position: unset;
-    flex: auto;
-
     @include fluid-size('font-size', 12px, 19px);
 
+    position: unset;
+    flex: auto;
     white-space: wrap;
 
     &.mselect__active {
       overflow: visible;
-    }
-
-    .fullscreen-mask {
-      display: block;
     }
 
     .mselect__item {
@@ -452,30 +447,24 @@
 
   &__nav {
     @extend %flex-between, %tour-margin-horiz;
-
-    gap: 1em;
-
     @include prevent-select;
-  }
-
-  &__tabs {
-    @extend %flex-center;
 
     gap: 1em;
 
-    button {
-      @extend %box-radius;
-
-      cursor: pointer;
-      padding: 0.6em 1.5em;
+    .radio {
+      box-shadow: none;
       border: $border;
 
-      &:hover {
-        @extend %box-shadow;
+      label {
+        padding: 8px 12px;
       }
 
-      &.active {
-        border: 1px solid $c-brag;
+      input:checked + label {
+        background: $c-brag !important;
+
+        &:hover {
+          background: $c-brag-hover !important;
+        }
       }
     }
   }
@@ -680,6 +669,13 @@
         text-transform: uppercase;
         gap: 0.5ch;
         color: $c-font-dim;
+      }
+
+      .performances,
+      .diffs {
+        @extend %flex-column;
+
+        gap: 0.5em;
       }
 
       .performance,
@@ -912,6 +908,12 @@
 
     @media (max-width: at-most($xxx-small)) {
       td.rating-diff {
+        display: none;
+      }
+    }
+
+    @media (max-width: at-most($xx-small)) {
+      td.fide-tc {
         display: none;
       }
     }

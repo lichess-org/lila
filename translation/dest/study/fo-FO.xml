@@ -34,7 +34,6 @@
   <string name="searchByUsername">Leita eftir brúkaranavni</string>
   <string name="spectator">Áskoðari</string>
   <string name="contributor">Gevur íkast</string>
-  <string name="kick">Koyr úr</string>
   <string name="leaveTheStudy">Far úr rannsóknini</string>
   <string name="youAreNowAContributor">Tú ert nú ein, ið leggur aftrat rannsóknini</string>
   <string name="youAreNowASpectator">Tú ert nú áskoðari</string>
@@ -46,7 +45,6 @@
   <string name="annotateWithGlyphs">Skriva við teknum</string>
   <string name="theChapterIsTooShortToBeAnalysed">Kapittulin er ov stuttur til at verða greinaður.</string>
   <string name="onlyContributorsCanRequestAnalysis">Bert tey, ið geva sítt íkast til rannsóknina, kunnu biðja um eina teldugreining.</string>
-  <string name="getAFullComputerAnalysis">Fá eina fullfíggjaða teldugreining av høvuðsbrigdinum frá ambætaranum.</string>
   <string name="makeSureTheChapterIsComplete">Tryggja tær, at kapittulin er fullfíggjaður. Tú kanst bert biðja um greining eina ferð.</string>
   <string name="allSyncMembersRemainOnTheSamePosition">Allir SYNC-limir verða verandi í somu støðu</string>
   <string name="shareChanges">Deil broytingar við áskoðarar, og goym tær á ambætaranum</string>
@@ -91,10 +89,6 @@
   <string name="loadAPositionFromFen">Les inn talvstøðu frá FEN</string>
   <string name="loadAGameFromPgn">Les inn talv frá PGN</string>
   <string name="automatic">Sjálvvirkið</string>
-  <plurals name="pasteYourPgnTextHereUpToNbGames" comment="It is possible to create multiple chapters in one go. Please try to convey this using a short translation.">
-    <item quantity="one">Set PGN tekstin hjá tær inn her, upp til %s talv</item>
-    <item quantity="other">Set PGN tekstin hjá tær inn her, upp til %s talv</item>
-  </plurals>
   <string name="urlOfTheGame">URL fyri talvini</string>
   <string name="createChapter">Stovna kapittul</string>
   <string name="createStudy">Stovna rannsókn</string>
@@ -114,15 +108,12 @@
   <string name="noLetPeopleBrowseFreely">Nei: lat fólk kaga frítt</string>
   <string name="pinnedStudyComment">Føst rannsóknarviðmerking</string>
   <string name="start">Byrja</string>
-  <string name="save">Goym</string>
   <string name="clearChat">Rudda kjatt</string>
   <string name="deleteTheStudyChatHistory">Skal kjattsøgan í rannsóknini strikast? Til ber ikki at angra!</string>
   <string name="deleteStudy">Burturbein rannsókn</string>
   <string name="whereDoYouWantToStudyThat">Hvar vilt tú rannsaka hatta?</string>
   <string name="goodMove">Góður leikur</string>
-  <string name="mistake">Mistak</string>
   <string name="brilliantMove">Framúrskarandi leikur</string>
-  <string name="blunder">Bukkur</string>
   <string name="interestingMove">Áhugaverdur leikur</string>
   <string name="dubiousMove" comment="dubiousMove&#10;A questionable move.">Ivasamur leikur</string>
   <string name="onlyMove" comment="onlyMove&#10;The only possible move. This is a label that can be placed in a study of a past game. It may not technically be the only move, but the only feasible one.">Einasti leikur</string>

@@ -32,6 +32,7 @@
   <string name="startDateHelp">Opsionale, nëse e dini kur fillon veprimtaria</string>
   <string name="currentGameUrl">URL e lojës së tanishme</string>
   <string name="downloadAllRounds">Shkarko krejt raundet</string>
+  <string name="downloadPgn">Shkarkoni PGN</string>
   <string name="deleteRound">Fshije këtë raund</string>
   <string name="deleteAllGamesOfThisRound">Fshi krejt lojërat e këtij raundi. Burimi do të duhet të jetë aktiv, që të mund të rikrijohen ato.</string>
   <string name="editRoundStudy">Përpunoni analizë raundi</string>
@@ -99,4 +100,5 @@
   <string name="semifinals">Gjysmëfinale</string>
   <string name="finals">Fiale</string>
   <string name="gameX">Loja %s</string>
+  <string name="mentionPositionInChat" comment="Title of a button next to the broadcast chat input. It adds the board number and current move, e.g. &quot;board 5 23... Nf6&quot;, to the chat message, so others can click it to see that move.">Përmendeni këtë pozicion në fjalosje</string>
 </resources>

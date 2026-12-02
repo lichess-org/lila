@@ -1,5 +1,6 @@
 import { h, type VNode } from 'snabbdom';
 
+import { isComposing } from '../common';
 import { licon } from '../licon';
 import { bind, onInsert, type MaybeVNodes } from './snabbdom';
 import { userComplete, type UserCompleteOpts } from './userComplete';
@@ -20,7 +21,7 @@ export interface PaginatedCtrl<A> {
   redraw: () => void;
   data: { id: string; nbPlayers: number; me?: { rank: number } };
   pages: Record<number, A[]>;
-  toggleFocusOnMe(): void;
+  userScrollToMe(): void;
   toggleSearch(): void;
   jumpToPageOf(name: string): void;
   jumpToRank(rank: number): void;
@@ -47,7 +48,7 @@ function scrollToMeButton(ctrl: PaginatedCtrl<unknown>): VNode | undefined {
   return ctrl.data.me && myPage(ctrl) !== ctrl.page
     ? h('button.fbt', {
         attrs: { 'data-icon': licon.Target, title: 'Scroll to your player' },
-        hook: bind('mousedown', ctrl.toggleFocusOnMe, ctrl.redraw),
+        hook: bind('mousedown', ctrl.userScrollToMe, ctrl.redraw),
       })
     : undefined;
 }
@@ -133,7 +134,7 @@ export function searchInput(ctrl: PaginatedCtrl<unknown>, completeOpts: Partial<
           ...completeOpts,
         });
         $(el).on('keydown', e => {
-          if (e.code === 'Enter') {
+          if (e.code === 'Enter' && !isComposing(e)) {
             const rank = parseInt(e.target.value.replace('#', '').trim());
             if (rank > 0) ctrl.jumpToRank(rank);
           }

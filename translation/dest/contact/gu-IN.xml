@@ -60,7 +60,6 @@
   <string name="falsePositives">ખોટા હકારાત્મક પરિણામો ક્યારેક બને છે, અને અમને તે બદલ દિલગીર છે.</string>
   <string name="ifLegit">જો તમારી અપીલ કાયદેસર હશે, તો અમે શક્ય તેટલી વહેલી તકે પ્રતિબંધ ઉઠાવી લઈશું.</string>
   <string name="accountLost">જોકે, જો તમે ખરેખર એન્જિન સહાયનો ઉપયોગ કર્યો હોય, ફક્ત એક જ વાર, તો કમનસીબે તમારું એકાઉન્ટ ખોવાઈ ગયું છે.</string>
-  <string name="doNotDeny">છેતરપિંડી કરી હોવાનો ઇનકાર ન કરો. જો તમે નવું એકાઉન્ટ બનાવવાની મંજૂરી મેળવવા માંગતા હો, તો ફક્ત તમે જે કર્યું તે સ્વીકારો, અને બતાવો કે તમે સમજ્યા છો કે તે ભૂલ હતી.</string>
   <string name="otherRestriction">અન્ય પ્રતિબંધ</string>
   <string name="collaboration">સહયોગ, કાનૂની, વ્યાપારી</string>
   <string name="monetizing">Lichess નું મુદ્રીકરણ</string>

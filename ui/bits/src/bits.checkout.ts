@@ -39,7 +39,7 @@ export function initModule({
 
   const hasLifetime = $('#freq_lifetime').prop('disabled');
   const $coverFees = $('#cover-fees');
-  const $coverFeesLabel = $('label[for="cover-fees"]');
+  const $coverFeesLabel = $('.cover-fees .form-label');
 
   const toggleInput = ($input: Cash, enable: boolean) =>
     $input.prop('disabled', !enable).toggleClass('disabled', !enable);
@@ -128,7 +128,7 @@ export function initModule({
 
   const getGiftDest = () => {
     const raw = ($userInput.val() as string).trim().toLowerCase();
-    return raw !== myUserId() && raw.match(/^[a-z0-9][\w-]{2,29}$/) ? raw : null;
+    return raw !== myUserId() && /^[a-z0-9][\w-]{2,29}$/.test(raw) ? raw : null;
   };
 
   const toggleCheckout = () => {

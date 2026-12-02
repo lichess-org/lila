@@ -71,6 +71,25 @@ export class Engines {
     const browserEngines: WithMake[] = [
       ...relaxedSimdPair({
         info: {
+          id: '__sf_dev',
+          name: 'Stockfish 20 dev · 132MB',
+          short: 'SF 20 dev 132MB',
+          url: 'https://github.com/lichess-org/stockfish-web#sf_dev-stockfish-dev-20261121-1c6f497a',
+          tech: 'NNUE',
+          nodeEfficiencyVsFishnet: { chess: 1.0 },
+          requires: ['sharedMem', 'simd', 'dynamicImportFromWorker'],
+          minMem: 2560,
+          supportsCloudEval: true,
+          supportsPuzzleReport: true,
+          assets: {
+            root: 'npm/stockfish-web',
+            js: 'sf_dev.js',
+          },
+        },
+        make: (e: BrowserEngineInfo) => new StockfishWebEngine(e, this.statusCallback),
+      }),
+      ...relaxedSimdPair({
+        info: {
           id: '__sf_19',
           name: 'Stockfish 19 · 94MB',
           short: 'SF 19 94MB',
@@ -114,7 +133,8 @@ export class Engines {
           short: 'FSF 14+',
           url: 'https://github.com/lichess-org/stockfish-web#fsf_14-fairy-stockfish-14',
           tech: 'NNUE',
-          nodeEfficiencyVsFishnet: { chess: 0.005, variant: 10 },
+          nodeEfficiencyVsFishnet: { chess: 0.005, variant: 3 }, // 3 is a compromise.
+          // Depending on variant, NNUE can add anywhere from +200 to +1000 ELO according to download page.
           requires: ['sharedMem', 'simd', 'dynamicImportFromWorker'],
           variants: [key],
           supportsCloudEval: true,
@@ -255,7 +275,12 @@ export class Engines {
         .map(e => [e.info.id, { info: withDefaults(e.info), make: e.make }]),
     );
     this.externalEngines =
-      this.ctrl.opts.externalEngines?.map(e => ({ tech: 'EXTERNAL', preferred: true, ...e })) ?? [];
+      this.ctrl.opts.externalEngines?.map(e => ({
+        tech: 'EXTERNAL',
+        preferred: true,
+        minThreads: 1,
+        ...e,
+      })) ?? [];
   }
 
   getEngine(selector?: {
@@ -299,6 +324,7 @@ export class Engines {
     const r = await fetch(`/api/external-engine/${id}`, { method: 'DELETE', headers: xhrHeader });
     if (!r.ok) return false;
     this.externalEngines = this.externalEngines.filter(e => e.id !== id);
+    if (this.activeEngine?.id === id) this.activeEngine = undefined;
     this.active();
     return true;
   }
@@ -360,8 +386,7 @@ function maxHashMB() {
   return 512; // allocating 1024 often fails and offers little benefit over 512, or 16 for that matter
 }
 
-const maxThreads =
-  isAndroid() || isIos() || navigator.userAgent.includes('CrOS') ? navigator.hardwareConcurrency : 32;
+const maxThreads = navigator.hardwareConcurrency || 4;
 
 type GivenInDefaults = 'minThreads' | 'maxThreads';
 type Optional<T, K extends keyof T> = Omit<T, K> & Partial<Pick<T, K>>;

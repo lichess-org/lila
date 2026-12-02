@@ -24,6 +24,7 @@ import {
   randomPositionId,
 } from './chess960';
 import {
+  type VisionPlacement,
   type EditorState,
   type Selected,
   type Redraw,
@@ -81,8 +82,7 @@ export default class EditorCtrl implements CevalHandler {
       site.mousetrap
         .bind('f', () => {
           if (this.chessground) {
-            this.chessground.toggleOrientation();
-            if (this.options.orientation) this.setOrientation(opposite(this.options.orientation));
+            this.setOrientation(opposite(this.bottomColor()));
           }
           this.onChange();
         })
@@ -92,7 +92,9 @@ export default class EditorCtrl implements CevalHandler {
             window.location.assign(this.makeAnalysisUrl(state.legalFen, this.bottomColor()));
         })
         .bind('l', () => this.cevalEnabled(!this.cevalEnabled()))
-        .bind('x', () => this.toggleThreatMode());
+        .bind('x', () => this.toggleThreatMode())
+        .bind('c', () => this.clearBoard())
+        .bind('p', () => this.startPosition());
 
     this.castlingToggles = { K: false, Q: false, k: false, q: false };
     const params = new URLSearchParams(location.search);
@@ -108,7 +110,10 @@ export default class EditorCtrl implements CevalHandler {
           : randomPositionId();
     }
 
-    if (!this.cfg.embed) this.options.orientation = params.get('color') === 'black' ? 'black' : 'white';
+    if (!this.cfg.embed) {
+      this.options.orientation = params.get('color') === 'black' ? 'black' : 'white';
+      (window as any).lichess.chessground = () => this.chessground;
+    }
 
     parseFen(this.initialFen).unwrap(this.setSetup, _ => {
       this.initialFen = INITIAL_FEN;
@@ -218,7 +223,7 @@ export default class EditorCtrl implements CevalHandler {
   startCevalIfEnabled = (): void => {
     if (!this.ceval.download) this.ceval.reset();
     if (!this.cevalEnabled() || !this.ceval.analysable || this.cevalNode.outcome()) return;
-    this.ceval.start('', [this.cevalNode], undefined, this.threatMode());
+    this.ceval.start('', [this.cevalNode], this.threatMode());
   };
 
   clearCeval = (): void => {
@@ -443,10 +448,15 @@ export default class EditorCtrl implements CevalHandler {
     else this.setFen(fen);
   }
 
-  async loadFromImage(file: File): Promise<void> {
+  async loadFromImage(file: File | string): Promise<void> {
     try {
-      const placement = await site.asset.loadEsm<FEN>('editor.vision', { init: { file } });
-      if (!this.setFen(`${placement} w - - 0 1`)) throw new Error("Oops! Couldn't figure it out");
+      const placement = await site.asset.loadEsm<VisionPlacement>('editor.vision', {
+        init: typeof file === 'string' ? { url: file } : { file },
+      });
+      this.setOrientation(placement.orientation);
+      if (!this.setFen(`${placement.boardFen} w - - 0 1`)) {
+        throw new Error("Oops! Couldn't figure it out");
+      }
     } catch (error) {
       alert(String(error));
     }

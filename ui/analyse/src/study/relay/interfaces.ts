@@ -9,6 +9,7 @@ export interface RelayData {
   isSubscribed?: boolean; // undefined if anon
   videoUrls?: [string, string];
   pinned?: { name: string; redirect: string; text?: string };
+  extraStreams?: string[]; // names; selected with ?embed=xs:<index>
   note?: string;
   lcc?: boolean;
   delayedUntil?: number;

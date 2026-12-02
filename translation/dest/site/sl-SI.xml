@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="gameSetup">Nastavitev igre</string>
   <string name="challengeAFriend" comment="be mindful how 'friend' translates in gendered languages. look for a more neutral term if there's an issue, or base your translation on a different phrase like 'invite to a game'. keep it short and convey the button's meaning without offense.">Izzovite prijatelja</string>
   <string name="playAgainstComputer">Igraj proti računalniku</string>
   <string name="gameMode">Igralni način</string>
@@ -184,6 +183,7 @@
   <string name="drawByMutualAgreement">Remi po dogovoru</string>
   <string name="fiftyMovesWithoutProgress">50 potez brez napredka</string>
   <string name="currentGames">Trenutno igrane igre</string>
+  <string name="joined">Pridružen</string>
   <string name="joinedX">Pridružil/a se %s</string>
   <plurals name="nbGames">
     <item quantity="one">%s partija</item>
@@ -191,6 +191,7 @@
     <item quantity="few">%s partij</item>
     <item quantity="other">%s partij</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (rangirano: %2$s)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="one">%1$s rating v %2$s igri</item>
     <item quantity="two">%1$s rating v %2$s igrah</item>
@@ -301,6 +302,7 @@
     <item quantity="other">%s problemov</item>
   </plurals>
   <string name="gamesPlayed">Odigranih iger</string>
+  <string name="timeSpentPlaying">Čas igranja</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">%s partija s teboj</item>
     <item quantity="two">%s partiji s teboj</item>
@@ -486,6 +488,7 @@ Igranje rangiranih iger bo povečalo stabilnost.</string>
   <string name="pasteTheFenStringHere">Prilepi FEN niz sem</string>
   <string name="pasteThePgnStringHere">Prilepi PGN niz sem</string>
   <string name="orUploadPgnFile">Ali pa naložite datoteko PGN</string>
+  <string name="selectImage">Izberi sliko</string>
   <string name="continueFromHere">Nadaljuj od tukaj</string>
   <string name="toStudy">Študiraj</string>
   <string name="importGame">Uvozi igro</string>
@@ -563,6 +566,7 @@ Igranje rangiranih iger bo povečalo stabilnost.</string>
   <string name="standByX">%s počakajte. Delajo se pari, bodite pripravljeni!</string>
   <string name="pause">Premor</string>
   <string name="resume">Nadaljuj</string>
+  <string name="stop">Ustavi</string>
   <string name="youArePlaying">Igraš!</string>
   <string name="winRate">Delež zmag</string>
   <string name="performance">Izkazan rating</string>
@@ -754,6 +758,7 @@ Igranje rangiranih iger bo povečalo stabilnost.</string>
   <string name="aboutX">O %s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s je brezplačen (%2$s), svoboden, brez oglasov, odprtokoden šahovski strežnik.</string>
   <string name="really">resnično</string>
+  <string name="lichessUpdates">Vir Lichess</string>
   <string name="contribute">Prispevaj</string>
   <string name="termsOfService">Pogoji uporabe</string>
   <string name="titleVerification">Preverjanje naslova</string>
@@ -876,6 +881,7 @@ Igranje rangiranih iger bo povečalo stabilnost.</string>
   <string name="quickPairing">Hitri pari</string>
   <string name="lobby">Dvorana</string>
   <string name="anonymous">Anonimen</string>
+  <string name="yourScoreLabel">Vaš rezultat</string>
   <string name="yourScore">Vaš rezultat: %s</string>
   <string name="language">Jezik</string>
   <string name="allLanguages">Vsi jeziki</string>
@@ -1047,6 +1053,8 @@ in vplivajo na rejtinge igralcev</string>
   <string name="onlyMembersOfTeam">Samo člani ekipe</string>
   <string name="noRestriction">Brez omejitev</string>
   <string name="minimumRatedGames">Najmanjše število rangiranih iger</string>
+  <string name="minimumAccountAge">Najmanjša starost računa</string>
+  <string name="titledPlayersBypassRestriction">Igralci z nazivom so izvzeti iz te omejitve.</string>
   <string name="minimumRating">Najmanjši rejting</string>
   <string name="maximumWeeklyRating">Najvišji tedenski rejting</string>
   <string name="positionInputHelp">Prilepite veljaven FEN, da začnete vsako igro z določenega položaja.
@@ -1090,8 +1098,7 @@ Pustite prazno, da začnete igre iz običajnega začetnega položaja.</string>
   <string name="ourEventTips">Naši nasveti za organizacijo dogodkov</string>
   <string name="instructions">Navodila</string>
   <string name="showMeEverything">Prikaži vse</string>
-  <string name="lichessPatronInfo">Lichess je dobrodelna in popolnoma brezplačna odprtokodna programska oprema.
-Vsi operativni stroški, razvoj in vsebina se financirajo izključno iz donacij uporabnikov.</string>
+  <string name="lichessPatronInfo">Lichess je dobrodelna organizacija in v celoti brezplačna odprtokodna programska oprema. Za kritje operativnih stroškov, razvoj in vsebino smo odvisni od donacij uporabnikov. Brez naše velikodušne skupnosti spletnega mesta ne bi mogli ohraniti pri življenju. Hvala, ker ste se nam pridružili!</string>
   <string name="nothingToSeeHere">Tukaj trenutno ni ničesar za videti.</string>
   <string name="stats">Statistika</string>
   <string name="accessibility">Dostopnost</string>
@@ -1102,6 +1109,7 @@ Vsi operativni stroški, razvoj in vsebina se financirajo izključno iz donacij 
   <string name="offline" comment="status of a user">brez povezave</string>
   <string name="search">Išči</string>
   <string name="clearSearch">Počisti iskanje</string>
+  <string name="searchInX">Išči v »%s«</string>
   <string name="thereAreNoResultsForX">Ni rezultatov za \"%s\"</string>
   <string name="tags">Oznake</string>
   <string name="enPassant">En passant</string>

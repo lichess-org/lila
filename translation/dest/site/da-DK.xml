@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="gameSetup">Opsætning af parti</string>
   <string name="challengeAFriend" comment="be mindful how 'friend' translates in gendered languages. look for a more neutral term if there's an issue, or base your translation on a different phrase like 'invite to a game'. keep it short and convey the button's meaning without offense.">Spil mod en ven</string>
   <string name="playAgainstComputer">Spil mod computer</string>
   <string name="gameMode">Spiltype</string>
@@ -67,9 +66,9 @@
   <string name="analysis">Analysebræt</string>
   <string name="depthX">Dybde %s</string>
   <string name="usingServerAnalysis">Ved brug af serveranalyse</string>
-  <string name="loadingEngine">Indlæser skakprogram...</string>
+  <string name="loadingEngine">Indlæser skakmotor...</string>
   <string name="calculatingMoves">Beregner træk...</string>
-  <string name="engineFailed">Fejl under indlæsning af skakprogram</string>
+  <string name="engineFailed">Fejl under indlæsning af skakmotor</string>
   <string name="cloudAnalysis">Cloud-analyse</string>
   <string name="goDeeper">Analysér dybere</string>
   <string name="showThreat">Vis trussel</string>
@@ -164,9 +163,9 @@
   <string name="moveTimes">Træktider</string>
   <string name="flipBoard">Vend bræt</string>
   <string name="toggleLocalEngine">Slå lokalt skakprogram til/fra</string>
-  <string name="engineSettings">Skakprogram-indstillinger</string>
+  <string name="engineSettings">Skakmotor-indstillinger</string>
   <string name="engine">Skakmotor</string>
-  <string name="enginesFromStrongestToWeakest">Skakprogrammer fra stærkeste til svageste</string>
+  <string name="enginesFromStrongestToWeakest">Skakmotorer fra stærkeste til svageste</string>
   <string name="illegalPosition">Ulovlig position</string>
   <string name="threefoldRepetition">Trækgentagelse</string>
   <string name="claimADraw">Kræv remis</string>
@@ -185,6 +184,7 @@
     <item quantity="one">%s parti</item>
     <item quantity="other">%s partier</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (%2$s ratede)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="one">%1$s rating over %2$s parti</item>
     <item quantity="other">%1$s rating over %2$s partier</item>
@@ -199,7 +199,7 @@
   <string name="rememberMe">Husk mig</string>
   <string name="youNeedAnAccountToDoThat">Du skal have en konto for at gøre dette</string>
   <string name="signUp">Registrer</string>
-  <string name="computersAreNotAllowedToPlay">Computere og computerassisterede spillere har ikke lov til at spille. Du må ikke få hjælp fra skakprogrammer, databaser eller fra andre spillere, mens du spiller. Bemærk også, at det kraftigt frarådes at oprette flere konti, og at overdreven brug af flere konti vil føre til udelukkelse.</string>
+  <string name="computersAreNotAllowedToPlay">Computere og computerassisterede spillere har ikke lov til at spille. Du må ikke få hjælp fra skakmotorer, databaser eller fra andre spillere, mens du spiller. Bemærk også, at det kraftigt frarådes at oprette flere konti, og at overdreven brug af flere konti vil føre til udelukkelse.</string>
   <string name="games">Partier</string>
   <string name="forum">Forum</string>
   <string name="xPostedInForumY">%1$s skrev i forum %2$s</string>
@@ -282,6 +282,7 @@
     <item quantity="other">%s taktikopgaver</item>
   </plurals>
   <string name="gamesPlayed">Antal partier spillet</string>
+  <string name="timeSpentPlaying">Tid brugt på at spille</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">%s parti med dig</item>
     <item quantity="other">%s partier med dig</item>
@@ -439,6 +440,7 @@ At spille ratede partier vil øge stabiliteten.</string>
   <string name="pasteTheFenStringHere">Indsæt FEN-teksten her</string>
   <string name="pasteThePgnStringHere">Indsæt PGN-teksten her</string>
   <string name="orUploadPgnFile">Eller upload en PGN-fil</string>
+  <string name="selectImage">Vælg billede</string>
   <string name="continueFromHere">Fortsæt herfra</string>
   <string name="toStudy">Studér</string>
   <string name="importGame">Importér parti</string>
@@ -510,6 +512,7 @@ Venner der spiller: %2$s</string>
   <string name="standByX">Et øjeblik %s, parrer spillere – gør dig klar!</string>
   <string name="pause">Sæt på pause</string>
   <string name="resume">Genoptag</string>
+  <string name="stop">Stop</string>
   <string name="youArePlaying">Du spiller!</string>
   <string name="winRate">Sejrsrate</string>
   <string name="performance">Præstation</string>
@@ -702,7 +705,7 @@ Venner der spiller: %2$s</string>
   <string name="aboutX">Om %s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s er en gratis (%2$s), uafhængig, reklamefri, open source skak-server.</string>
   <string name="really">det er sandt</string>
-  <string name="lichessUpdates">Lichess-opdateringer</string>
+  <string name="lichessUpdates">Lichess-feed</string>
   <string name="contribute">Bidrag</string>
   <string name="changelog">Ændringslog</string>
   <string name="termsOfService">Servicevilkår</string>
@@ -830,6 +833,7 @@ Venner der spiller: %2$s</string>
   <string name="quickPairing">Hurtig parring</string>
   <string name="lobby">Lobbyen</string>
   <string name="anonymous">Anonym</string>
+  <string name="yourScoreLabel">Din score</string>
   <string name="yourScore">Din score: %s</string>
   <string name="language">Sprog</string>
   <string name="allLanguages">Alle sprog</string>
@@ -851,6 +855,8 @@ Venner der spiller: %2$s</string>
   <string name="hue">Farvetone</string>
   <string name="boardReset">Nulstil farver til standard</string>
   <string name="pieceSet">Brikker</string>
+  <string name="showLess">Vis færre</string>
+  <string name="showMore">Vis flere</string>
   <string name="embedInYourWebsite">Indlejr på din hjemmeside</string>
   <string name="usernameAlreadyUsed">Dette brugernavn er allerede i brug. Vælg et andet og prøv igen.</string>
   <string name="usernamePrefixInvalid">Brugernavnet skal begynde med et bogstav.</string>
@@ -949,12 +955,12 @@ Venner der spiller: %2$s</string>
   <string name="bullet" comment="Probably best left untranslated. Leave it as 'Bullet' unless your language has a better word for it.">Bullet</string>
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Blitz</string>
   <string name="rapid">Rapid</string>
-  <string name="classical">Classical</string>
+  <string name="classical">Klassisk</string>
   <string name="ultraBulletDesc">Vanvittigt hurtige spil: mindre end 30 sekunder</string>
   <string name="bulletDesc">Meget hurtige spil: mindre end 3 minutter</string>
   <string name="blitzDesc">Hurtige spil: 3 til 8 minutter</string>
   <string name="rapidDesc">Hurtige spil: 8 til 25 minutter</string>
-  <string name="classicalDesc">Klassiske spil: 25 minutter eller mere</string>
+  <string name="classicalDesc">Klassiske partier: 25 minutter eller mere</string>
   <string name="correspondenceDesc">Korrespondancepartier: en eller adskillige dage pr. træk</string>
   <string name="puzzleDesc">Skaktaktik-træner</string>
   <string name="important">Vigtigt</string>
@@ -997,6 +1003,8 @@ og påvirker spilleres ratings</string>
   <string name="onlyMembersOfTeam">Kun medlemmer af hold</string>
   <string name="noRestriction">Ingen restriktion</string>
   <string name="minimumRatedGames">Minimum ratede partier</string>
+  <string name="minimumAccountAge">Minimumsalder for konto</string>
+  <string name="titledPlayersBypassRestriction">Spillere med titel er undtaget fra denne begrænsning.</string>
   <string name="minimumRating">Minimum rating</string>
   <string name="maximumWeeklyRating">Maksimal ugentlig rating</string>
   <string name="positionInputHelp">Indsæt en gyldig FEN for at starte hvert parti fra en given stilling.
@@ -1043,8 +1051,7 @@ Lad stå tomt for at starte partier fra den normale udgangsstilling.</string>
   <string name="ourEventTips">Tips til organisering af begivenheder</string>
   <string name="instructions">Instruktioner</string>
   <string name="showMeEverything">Vis mig alt</string>
-  <string name="lichessPatronInfo">Lichess er en velgørenhedsorganisation og helt gratis/libre open source-software.
-Alle driftsomkostninger, udvikling og indhold finansieres udelukkende af brugerdonationer.</string>
+  <string name="lichessPatronInfo">Lichess er en velgørenhedsorganisation og fuldstændig fri open source-software. Vi er afhængige af brugernes donationer til at dække vores driftsomkostninger, udvikling og indhold. Uden vores generøse fællesskab ville vi ikke være i stand til at holde sitet kørende. Tak, fordi du er med!</string>
   <string name="nothingToSeeHere">Intet at se her i øjeblikket.</string>
   <string name="stats">Statistik</string>
   <string name="accessibility">Tilgængelighed</string>
@@ -1055,6 +1062,7 @@ Alle driftsomkostninger, udvikling og indhold finansieres udelukkende af brugerd
   <string name="offline" comment="status of a user">offline</string>
   <string name="search">Søg</string>
   <string name="clearSearch">Ryd søgning</string>
+  <string name="searchInX">Søg i \"%s\"</string>
   <string name="thereAreNoResultsForX">Ingen resultater for \"%s\"</string>
   <string name="tags">Etiketter</string>
   <string name="enPassant">En passant</string>

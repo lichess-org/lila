@@ -1,15 +1,15 @@
 package lila.recap
 
-import reactivemongo.pekkostream.cursorProducer
-import reactivemongo.api.bson.BSONNull
 import chess.ByColor
-import chess.opening.OpeningDb
 import chess.format.pgn.SanStr
+import chess.opening.OpeningDb
+import reactivemongo.api.bson.BSONNull
+import reactivemongo.pekkostream.cursorProducer
 
 import lila.common.SimpleOpening
+import lila.core.game.Source
 import lila.db.dsl.{ *, given }
 import lila.game.Query
-import lila.core.game.Source
 import lila.mon.extensions.*
 
 private final class RecapBuilder(
@@ -18,14 +18,16 @@ private final class RecapBuilder(
     puzzleColls: lila.puzzle.PuzzleColls
 )(using Executor, org.apache.pekko.stream.Materializer):
 
-  def compute(userId: UserId): Funit = for
-    recap <- (
-      runGameScan(userId).map(makeGameRecap),
-      runPuzzleScan(userId).map(_ | RecapPuzzles())
-    ).mapN: (game, puzzle) =>
-      Recap(userId, yearToRecap, game, puzzle, nowInstant)
-    _ <- repo.insert(recap)
-  yield ()
+  def compute(userId: UserId): Funit =
+    val build = for
+      recap <- (
+        runGameScan(userId).map(makeGameRecap),
+        runPuzzleScan(userId).map(_ | RecapPuzzles())
+      ).mapN: (game, puzzle) =>
+        Recap(userId, yearToRecap, game, puzzle, nowInstant)
+      _ <- repo.insert(recap)
+    yield ()
+    build.monSuccess(lila.mon.recap.build)
 
   private def runPuzzleScan(userId: UserId): Fu[Option[RecapPuzzles]] =
     puzzleColls.round:
@@ -55,6 +57,7 @@ private final class RecapBuilder(
       .monSuccess(lila.mon.recap.puzzles)
 
   private def makeGameRecap(scan: GameScan): RecapGames =
+    lila.mon.recap.nbGames.record(scan.nbs.total)
     RecapGames(
       nbs = scan.nbs,
       nbWhite = scan.nbWhite,

@@ -1,31 +1,61 @@
 .learn__table {
-  align-self: center;
+  align-self: top;
 
   .wrap {
     @extend %box-neat, %box-radius-force;
   }
 
   .title {
+    @extend %box-radius-top;
+
     display: flex;
-    background: $c-primary;
-    color: $c-over;
+    align-items: center;
+    background: $c-bg-box;
+    color: $c-font;
+    border: $border;
 
     h2,
     h3 {
       font-size: 2.3em;
-      margin: 15px 0 5px -3px;
+      line-height: 1.1;
       white-space: nowrap;
     }
 
     img {
-      width: 80px;
-      height: 80px;
-      margin: 5px 8px 5px 5px;
+      width: 60px;
+      height: 60px;
+      padding: 8px;
+      margin: 1em;
+      opacity: 0.75;
+      filter: brightness(1.1);
+      border-radius: $small-box-radius-size;
+      border-width: 1px;
+      border-style: solid;
+      background: linear-gradient(130deg, $c-future, hsl(from $c-future h s calc(l - 16)));
+      border-color: hsl(from $c-future h s calc(l - 10));
+
+      @media (max-width: $xx-small) {
+        width: 48px;
+        height: 48px;
+        margin: 8px 12px;
+      }
+    }
+
+    &.ongoing img {
+      background: linear-gradient(130deg, $c-primary, hsl(from $c-primary h s calc(l - 16)));
+      border-color: hsl(from $c-primary h s calc(l - 10));
+    }
+
+    &.done img {
+      background: linear-gradient(130deg, $c-secondary, hsl(from $c-secondary h s calc(l - 16)));
+      border-color: hsl(from $c-secondary h s calc(l - 10));
     }
   }
 
   .subtitle {
-    margin-bottom: 1em;
+    color: $c-font-dim;
+    margin-bottom: 0;
+    opacity: 0.8;
   }
 
   .goal {
@@ -40,15 +70,13 @@
 
   .result {
     @extend %flex-center-center;
+    @include transition;
 
     flex-flow: column nowrap;
     border: $border;
     border-top: none;
     text-align: center;
     cursor: pointer;
-
-    @include transition;
-
     min-height: 135px;
     padding: 0;
     font-size: 1.7em;
@@ -82,20 +110,21 @@
 
     .stars {
       margin-top: 4px;
-    }
 
-    .stars icon {
-      margin: 3px;
-      animation: text-shadow-glow 1s 1;
+      icon {
+        margin: 3px;
+        animation: text-shadow-glow 1s 1;
+      }
     }
 
     button {
+      @include box-radius;
+
       margin: 15px auto 15px auto;
       font-size: 30px;
       font-weight: bold;
       text-transform: uppercase;
       background: #fff;
-      border-radius: $box-radius-size;
       padding: 5px 10px;
       box-shadow: 0 0 5px 5px rgb(255 255 255 / 0.5);
       animation: shadow-glow 1s infinite;
@@ -104,19 +133,19 @@
     &.completed {
       background: $c-good;
       color: $c-over;
-    }
 
-    &.completed button {
-      color: $c-good;
+      button {
+        color: $c-good;
+      }
     }
 
     &.failed {
       background: $c-bad;
       color: $c-over;
-    }
 
-    &.failed button {
-      color: $c-bad;
+      button {
+        color: $c-bad;
+      }
     }
 
     @keyframes go-home {
@@ -135,52 +164,53 @@
   }
 
   .progress {
-    @extend %flex-center-nowrap;
+    @extend %flex-center-nowrap, %box-radius-bottom;
 
     text-align: center;
     border: $border;
     border-top: 0;
+    overflow: hidden;
 
     a {
       @extend %flex-center;
+      @include transition;
 
       align-content: center;
       flex: 1 1 100%;
       text-align: center;
       background: $c-bg-high;
       height: 3em;
-      font-size: 0.9em;
+      font-size: 1em;
       border-inline-start: $border;
-      opacity: 0.8;
 
-      @include transition;
-    }
+      &:first-child {
+        border-inline-start: 0;
+      }
 
-    a:first-child {
-      border-inline-start: 0;
-    }
+      &:hover {
+        background-color: $c-bg-zebra;
+      }
 
-    a:hover {
-      opacity: 1;
-    }
+      &.done {
+        color: $c-brag;
+      }
 
-    a span {
-      margin: auto;
-    }
+      &.active {
+        opacity: 1;
+        color: $c-over;
+        background: $c-primary-dim;
+      }
 
-    .st3 icon:first-child {
-      display: block;
-    }
+      icon {
+        font-size: 0.85em;
+      }
 
-    a.done {
-      color: $c-over;
-      background: $c-good;
-    }
+      span {
+        @extend %flex-center-center;
 
-    a.active {
-      opacity: 1;
-      color: $c-over;
-      background: $c-primary;
+        margin: auto;
+        line-height: 1em;
+      }
     }
   }
 }

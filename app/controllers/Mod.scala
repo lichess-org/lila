@@ -1,22 +1,21 @@
 package controllers
 
-import scala.annotation.nowarn
-
 import alleycats.Zero
 import play.api.libs.json.Json
 import play.api.mvc.*
 
+import scala.annotation.nowarn
+
 import lila.app.{ *, given }
 import lila.common.HTTPRequest
 import lila.core.id.ImageId
-import lila.core.net.IpAddress
+import lila.core.msg.SystemMsg
 import lila.core.perm.Permission
 import lila.core.security.FingerHash
 import lila.core.userId.ModId
-import lila.core.msg.SystemMsg
-import lila.mod.{ Modlog, ModUserSearch }
-import lila.report.{ Mod as AsMod, Suspect }
+import lila.mod.{ ModUserSearch, Modlog }
 import lila.mon.extensions.*
+import lila.report.{ Mod as AsMod, Suspect }
 
 final class Mod(
     env: Env,
@@ -162,7 +161,7 @@ final class Mod(
           .read(username)
           .so: username =>
             if lila.mod.canImpersonate(username.id) then
-              Found(env.user.repo.byId(username)): user =>
+              username.load: user =>
                 env.mod.impersonate.start(me.modId, user)
                 Redirect(routes.User.show(user.username))
             else notFound
@@ -183,7 +182,7 @@ final class Mod(
   yield ()
 
   def setEmail(username: UserStr) = SecureBody(_.SetEmail) { ctx ?=> me ?=>
-    Found(env.user.repo.byId(username)): user =>
+    username.load: user =>
       bindForm(env.security.forms.modEmail(user))(
         err => BadRequest(err.toString),
         email => api.setEmail(user.id, email).inject(redirect(user.username, mod = true))
@@ -195,27 +194,23 @@ final class Mod(
       .ofModId(me.id)
       .flatMap:
         _.fold(Redirect(routes.Report.list).toFuccess): report =>
-          Found(env.user.repo.byId(report.user)): user =>
-            for _ <- env.irc.api.inquiry(
-                user = user.light,
-                domain = lila.report.Room.ircDomain(report.room),
-                room = if report.isSpontaneous then "Spontaneous inquiry" else report.room.name
-              )
+          report.user.load: user =>
+            val room = if report.isSpontaneous then "Spontaneous inquiry" else report.room.name
+            for _ <- env.irc.api.inquiry(user.light, lila.report.Room.ircDomain(report.room), room)
             yield NoContent
   }
 
   def createNameCloseVote(username: UserStr) = Secure(_.SendToZulip) { _ ?=> me ?=>
     env.report.api.inquiries.myUsernameReportText.flatMap: txt =>
-      env.user.repo.byId(username).orNotFound { user =>
+      username.load: user =>
         val details = s"created on: ${user.createdAt.date}, ${user.count.game} games"
         env.irc.api
           .nameCloseVote(user.light, details, txt)
           .inject(NoContent)
-      }
   }
 
   def askUsertableCheck(username: UserStr) = Secure(_.SendToZulip) { _ ?=> _ ?=>
-    env.user.lightUser(username.id).orNotFound { env.irc.api.usertableCheck(_).inject(NoContent) }
+    env.user.lightUser(username.id).orNotFound(env.irc.api.usertableCheck(_).inject(NoContent))
   }
 
   def table = Secure(_.Admin) { ctx ?=> _ ?=>
@@ -256,7 +251,7 @@ final class Mod(
       FoundPage(env.user.repo.byId(username)): user =>
         given lila.mod.IpRender.RenderIp = env.mod.ipRender.apply
         env.game.gameRepo
-          .recentPovsByUserFromSecondary(user, 80)
+          .recentPovsByUserFromSecondary(user, 300)
           .mon(lila.mon.mod.comm.segment("recentPovs"))
           .flatMap: povs =>
             (
@@ -315,7 +310,7 @@ final class Mod(
 
   def fullCommsExport(username: UserStr) =
     SecureBody(_.FullCommsExport) { ctx ?=> me ?=>
-      Found(env.user.repo.byId(username)): user =>
+      username.load: user =>
         val source = env.msg.api
           .modFullCommsExport(user.id)
           .map: (tid, msgs) =>
@@ -325,8 +320,8 @@ final class Mod(
         Ok.chunked(source).asAttachmentStream(s"full-comms-export-of-${user.id}.txt")
     }
 
-  protected[controllers] def redirect(username: UserStr, mod: Boolean = true)(using RequestHeader) =
-    env.web.referrerRedirect.fromReq match
+  protected[controllers] def redirect(username: UserStr, mod: Boolean = true)(using Req) =
+    env.web.referrerRedirect.fromQueryParam match
       case Some(ref) => Redirect(ref.value).flashSuccess
       case None => Redirect(userUrl(username, mod))
 
@@ -334,7 +329,7 @@ final class Mod(
     s"${routes.User.show(username).url}${mod.so("?mod")}"
 
   def refreshUserAssess(username: UserStr) = Secure(_.MarkEngine) { ctx ?=> me ?=>
-    Found(env.user.repo.byId(username)): user =>
+    username.load: user =>
       assessApi.refreshAssessOf(user) >>
         env.irwin.irwinApi.requests.fromMod(Suspect(user)) >>
         env.irwin.kaladinApi.modRequest(Suspect(user)) >>
@@ -342,7 +337,7 @@ final class Mod(
   }
 
   def spontaneousInquiry(username: UserStr) = Secure(_.SeeReport) { ctx ?=> me ?=>
-    Found(env.user.repo.byId(username)): user =>
+    username.load: user =>
       for _ <- env.report.api.inquiries.spontaneous(Suspect(user))
       yield redirect(user.username, mod = true)
   }
@@ -375,13 +370,13 @@ final class Mod(
   }
 
   def gdprErase(username: UserStr) = Secure(_.GdprErase) { _ ?=> _ ?=>
-    Found(env.user.repo.byId(username)): user =>
+    username.load: user =>
       for _ <- env.api.accountTermination.scheduleDelete(user)
       yield Redirect(routes.User.show(username)).flashSuccess("Erasure scheduled")
   }
 
   protected[controllers] def searchTerm(query: String)(using Context) =
-    IpAddress.from(query) match
+    lila.core.net.ipAddress.from(query) match
       case Some(ip) => Redirect(routes.Mod.singleIp(ip.value)).toFuccess
       case None =>
         for
@@ -421,7 +416,7 @@ final class Mod(
     val op =
       if v then env.security.firewall.blockIps
       else env.security.firewall.unblockIps
-    val ipAddr = IpAddress.from(ip)
+    val ipAddr = lila.core.net.ipAddress.from(ip)
     op(ipAddr.toList).inject:
       if HTTPRequest.isXhr(ctx.req) then jsonOkResult
       else Redirect(routes.Mod.singleIp(ip))
@@ -436,7 +431,7 @@ final class Mod(
   }
 
   def freePatron(username: UserStr) = Secure(_.FreePatron) { _ ?=> me ?=>
-    Found(env.user.repo.enabledById(username)): dest =>
+    username.load: dest =>
       for
         _ <- env.plan.api.freeMonths(dest, 1)
         _ <- env.mod.logApi.giftPatronMonth(me.modId, dest.id)
@@ -457,14 +452,14 @@ final class Mod(
   }
 
   def savePermissions(username: UserStr) = SecureBody(_.ChangePermission) { ctx ?=> me ?=>
-    Found(env.user.repo.byId(username)): user =>
+    username.load: user =>
       bindForm(lila.security.Permission.form)(
         _ => BadRequest.page(views.mod.permissions(user)),
         permissions =>
           val newPermissions = Permission.ofDbKeys(permissions).diff(Permission(user))
           (api.setPermissions(user.username, Permission.ofDbKeys(permissions)) >> {
             newPermissions(Permission.Coach).so(env.mailer.automaticEmail.onBecomeCoach(user))
-          } >> {
+          } >>
             Permission
               .ofDbKeys(permissions)
               .exists(p =>
@@ -472,8 +467,8 @@ final class Mod(
                   Permission.ContentTeam
                 ) || p.grants(Permission.BroadcastTeam)
               )
-              .so(env.plan.api.setLifetime(user))
-          }).inject(Redirect(routes.Mod.permissions(user.username)).flashSuccess)
+              .so(env.plan.api.setLifetime(user)))
+            .inject(Redirect(routes.Mod.permissions(user.username)).flashSuccess)
       )
   }
 
@@ -501,7 +496,7 @@ final class Mod(
         email
           .so: em =>
             tryWith(em, em.value)
-              .orElse(username.so { tryWith(em, _) })
+              .orElse(username.so(tryWith(em, _)))
               .recover(lila.db.recoverDuplicateKey(_ => none))
           .getOrElse(BadRequest.page(views.mod.ui.emailConfirm(rawQuery, none, none)))
   }
@@ -553,7 +548,7 @@ final class Mod(
 
   def apiUserLog(username: UserStr) = SecuredScoped(_.ModLog) { _ ?=> me ?=>
     import lila.common.Json.given
-    Found(env.user.repo.byId(username)): user =>
+    username.load: user =>
       for
         logs <- env.mod.logApi.userHistory(user.id)
         notes <- env.user.noteApi.getForMyPermissions(user)

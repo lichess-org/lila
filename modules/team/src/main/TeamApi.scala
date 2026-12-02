@@ -1,15 +1,16 @@
 package lila.team
 
-import java.time.Period
 import scalalib.actor.AsyncActorSequencers
-import play.api.mvc.RequestHeader
+
+import java.time.Period
 
 import lila.common.Bus
+import lila.core.i18n.I18nKey
+import lila.core.notify.{ NotificationContent, NotifyApi }
 import lila.core.perm.Granter
 import lila.core.team.*
 import lila.core.timeline as tl
 import lila.core.userId.UserSearch
-import lila.core.notify.{ NotifyApi, NotificationContent }
 import lila.db.dsl.{ *, given }
 import lila.memo.CacheApi.*
 
@@ -28,7 +29,7 @@ final class TeamApi(
 
   import BSONHandlers.given
 
-  export teamRepo.{ filterHideForum, onUserDelete, deleteNewlyCreatedBy, creatorOf }
+  export teamRepo.{ filterHideForum, onUserDelete, creatorOf, prizeRecipient }
 
   private val workQueue = AsyncActorSequencers[TeamId](
     maxSize = Max(8),
@@ -95,18 +96,20 @@ final class TeamApi(
     cached.invalidateTeamIds(me.userId)
     team
 
-  def update(old: Team, edit: TeamEdit)(using me: Me): Fu[String] = update:
-    old.copy(
-      password = edit.password,
-      intro = edit.intro,
-      description = edit.description.map(spam.replace),
-      descPrivate = edit.descPrivate.map(_.map(spam.replace)),
-      open = edit.isOpen,
-      chat = edit.chat,
-      forum = edit.forum,
-      hideMembers = Some(edit.hideMembers),
-      flair = edit.flair
-    )
+  def update(old: Team, edit: TeamEdit)(using me: Me): Fu[String] =
+    update:
+      old.copy(
+        password = edit.password,
+        intro = edit.intro,
+        description = edit.description.map(spam.replace),
+        descPrivate = edit.descPrivate.map(_.map(spam.replace)),
+        open = edit.isOpen,
+        chat = edit.chat,
+        forum = edit.forum,
+        hideMembers = Some(edit.hideMembers),
+        flair = edit.flair,
+        prizeClaimant = edit.prizeClaimant
+      )
 
   def update(team: Team)(using me: Me): Fu[String] =
     import reactivemongo.api.bson.*
@@ -207,12 +210,17 @@ final class TeamApi(
       )
       for _ <- requestRepo.coll.insert.one(request) yield cached.nbRequests.invalidate(team.createdBy)
 
-  def cancelRequestOrQuit(team: Team)(using me: Me): Funit =
-    requestRepo
-      .cancel(team.id, me)
-      .flatMap:
-        if _ then funit
-        else quit(team, me)
+  def cancelRequestOrQuit(team: Team)(using me: Me): Fu[Option[I18nKey]] =
+    withLeaders(team).flatMap: t =>
+      val admins = t.leaders.filter(_.hasPerm(_.Admin))
+      if team.isClas then fuccess(I18nKey.unchecked("Can't leave a class team").some)
+      else if admins.nonEmpty && admins.forall(_.is(me))
+      then fuccess(I18nKey.teamLead.onlyLeaderLeavesTeam.some)
+      else
+        requestRepo
+          .cancel(team.id, me)
+          .flatMap(if _ then funit else quit(team, me))
+          .inject(none)
 
   def processRequest(team: Team, request: TeamRequest, decision: String): Funit = workQueue(team.id) {
     if decision == "decline"
@@ -269,24 +277,26 @@ final class TeamApi(
     teamRepo.coll.byIds[Team, TeamId](ids, _.sec)
 
   def quit(team: Team, userId: UserId): Funit = workQueue(team.id):
-    doQuit(team, userId)
+    doQuit(team.id, userId)
 
-  private def doQuit(team: Team, userId: UserId): Funit =
+  private def doQuit(teamId: TeamId, userId: UserId): Funit =
     for
-      res <- memberRepo.remove(team.id, userId)
+      res <- memberRepo.remove(teamId, userId)
       _ <- (res.n == 1).so:
-        teamRepo.incMembers(team.id, -1)
+        teamRepo.incMembers(teamId, -1)
     yield
-      Bus.pub(LeaveTeam(teamId = team.id, userId = userId))
+      Bus.pub(LeaveTeam(teamId = teamId, userId = userId))
       cached.invalidateTeamIds(userId)
 
   def quitAllOnAccountClosure(userId: UserId): Fu[List[TeamId]] = for
-    teamIds <- cached.teamIdsList(userId)
-    _ <- memberRepo.removeByUser(userId)
+    teamIds <- memberRepo.teamIdsByUser(userId)
     _ <- requestRepo.removeByUser(userId)
-    _ <- teamIds.sequentially(teamRepo.incMembers(_, -1))
-    _ = cached.invalidateTeamIds(userId)
-  yield teamIds
+    _ <- teamIds.sequentially: teamId =>
+      workQueue(teamId):
+        doQuit(teamId, userId)
+  yield
+    cached.invalidateTeamIds(userId)
+    teamIds
 
   def searchMembersAs(teamId: TeamId, term: UserSearch, nb: Int, showHidden: Boolean)(using
       me: Option[MyId]
@@ -313,12 +323,12 @@ final class TeamApi(
         val request = TeamRequest.make(team.id, userId, "Kicked from team", declined = true)
         for
           _ <- requestRepo.coll.update.one(bid(request.id), request, upsert = true)
-          _ <- doQuit(team, userId)
+          _ <- doQuit(team.id, userId)
         yield Bus.pub(KickFromTeam(teamId = team.id, teamName = team.name, userId = userId))
     yield ()
 
-  def kickMembers(team: Team, users: List[UserId])(using me: Me, req: RequestHeader): Funit =
-    val client = lila.common.HTTPRequest.printClient(req)
+  def kickMembers(team: Team, users: List[UserId])(using me: Me)(using Req): Funit =
+    val client = lila.common.HTTPRequest.printClient
     logger.info:
       s"kick members ${users.size} by ${me.username} from lichess.org/team/${team.slug} $client | ${users.mkString(" ")}"
     users.sequentiallyVoid(kick(team, _))
@@ -370,10 +380,18 @@ final class TeamApi(
   export cached.isMember
 
   // delete forever, with members but not forums
-  def delete(team: Team, by: User, explain: String): Funit = for
+  def delete(team: Team, by: UserId, explain: String): Funit = for
+    userIds <- memberRepo.userIdsByTeam(team.id)
     _ <- teamRepo.coll.delete.one(bid(team.id))
     _ <- memberRepo.removeByTeam(team.id)
-  yield logger.info(s"delete team ${team.id} by @${by.id}: $explain")
+    _ <- requestRepo.removeByTeam(team.id)
+    _ = userIds.foreach(cached.invalidateTeamIds)
+  yield logger.info(s"delete team ${team.id} by @$by: $explain")
+
+  def deleteNewlyCreatedBy(userId: UserId): Funit = for
+    teams <- teamRepo.findNewlyCreatedBy(userId)
+    _ <- teams.sequentially(delete(_, UserId.lichess, "newly created"))
+  yield ()
 
   def syncBelongsTo(teamId: TeamId, userId: UserId): Boolean =
     cached.syncTeamIds(userId).contains(teamId)

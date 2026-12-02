@@ -1,16 +1,20 @@
 package lila.streamer
 package ui
 import scalalib.paginator.Paginator
+import play.api.Mode
 
 import lila.core.config.NetDomain
 import lila.ui.*
 import lila.ui.ScalatagsTemplate.{ *, given }
 
-final class StreamerUi(helpers: Helpers, bits: StreamerBits)(using netDomain: NetDomain):
+final class StreamerUi(helpers: Helpers, bits: StreamerBits, mode: Mode)(using netDomain: NetDomain):
   import helpers.{ *, given }
   import trans.streamer as trs
 
   private val dataDedup = attr("data-dedup")
+  private val twitchParent =
+    if mode == Mode.Dev then netDomain.value.takeWhile(_ != ':')
+    else netDomain.value
 
   def csp: Update[ContentSecurityPolicy] = csp =>
     csp.copy(
@@ -32,31 +36,30 @@ final class StreamerUi(helpers: Helpers, bits: StreamerBits)(using netDomain: Ne
       frag(
         if requests then a(href := s"${routes.Streamer.edit}?u=${s.user.username}", cls := "overlay")
         else bits.redirectLink(s.user.username, false.some)(cls := "overlay"),
-        stream.isDefined.option(span(cls := "live-ribbon")(span(trans.streamer.live()))),
-        bits.thumbnail(s.streamer, s.user),
+        div(cls := "thumbnail-wrapper")(
+          stream.isDefined.option(span(cls := "live")(span(trans.streamer.live()))),
+          bits.thumbnail(s.streamer, s.user, _.thumbnail)
+        ),
         div(cls := "overview")(
-          bits.streamerTitle(s),
+          bits.streamerTitle(s, stream.isDefined),
           s.streamer.headline.map(_.value).map { d =>
             val cssClass = if d.length < 60 then "small" else if d.length < 120 then "medium" else "large"
             p(cls := s"headline $cssClass")(d)
           },
-          div(cls := "services")(
-            s.streamer.twitch.map: twitch =>
-              div(cls := "service twitch")(twitch.minUrl),
-            s.streamer.youtube.map: youtube =>
-              div(cls := "service youtube")(youtube.minUrl)
+          div(cls := "ats")(
+            div(cls := "services")(
+              s.streamer.twitch.isDefined.option(div(cls := "service twitch")("Twitch")),
+              s.streamer.youtube.isDefined.option(div(cls := "service youtube")("YouTube"))
+            ),
+            stream.fold(
+              frag(
+                p(cls := "at")(trans.site.lastSeenActive(momentFromNow(s.streamer.seenAt))),
+                s.streamer.liveAt.map: liveAt =>
+                  p(cls := "at")(trs.lastStream(momentFromNow(liveAt)))
+              )
+            ): s =>
+              p(cls := "at")(trs.currentlyStreaming(strong(s.cleanStatus)))
           ),
-          div(cls := "ats"):
-            stream
-              .map: s =>
-                p(cls := "at")(trs.currentlyStreaming(strong(s.cleanStatus)))
-              .getOrElse:
-                frag(
-                  p(cls := "at")(trans.site.lastSeenActive(momentFromNow(s.streamer.seenAt))),
-                  s.streamer.liveAt.map: liveAt =>
-                    p(cls := "at")(trs.lastStream(momentFromNow(liveAt)))
-                )
-          ,
           div(cls := "streamer-footer")(bits.streamerProfile(s))
         )
       )
@@ -65,7 +68,7 @@ final class StreamerUi(helpers: Helpers, bits: StreamerBits)(using netDomain: Ne
     Page(title)
       .css("bits.streamer.list")
       .js(infiniteScrollEsmInit)
-      .js(esmInitBit("streamerSubscribe")):
+      .js(esmInitBit("streamerBits")):
         main(cls := "page-menu")(
           bits.menu(if requests then "requests" else "index", none)(cls := " page-menu__menu"),
           div(cls := "page-menu__content box streamer-list")(
@@ -98,7 +101,7 @@ final class StreamerUi(helpers: Helpers, bits: StreamerBits)(using netDomain: Ne
     Page(s"${s.titleName} streams chess")
       .csp(csp)
       .css("bits.streamer.show")
-      .js(esmInitBit("streamerSubscribe"))
+      .js(esmInitBit("streamerBits"))
       .graph(
         OpenGraph(
           title = s"${s.titleName} streams chess",
@@ -106,7 +109,7 @@ final class StreamerUi(helpers: Helpers, bits: StreamerBits)(using netDomain: Ne
             shorten(~(s.streamer.headline.map(_.value).orElse(s.streamer.description.map(_.value))), 152),
           url = routeUrl(routes.Streamer.show(s.user.username)),
           `type` = "video",
-          image = s.streamer.hasPicture.option(bits.thumbnail.url(s.streamer))
+          image = s.streamer.hasPicture.option(bits.thumbnail.url(s.streamer, _.pfp))
         )
       ):
         main(cls := "page-menu streamer-show")(
@@ -127,7 +130,7 @@ final class StreamerUi(helpers: Helpers, bits: StreamerBits)(using netDomain: Ne
                         frame.credentialless,
                         st.frameborder := "0",
                         frame.scrolling := "yes",
-                        src := s"https://twitch.tv/embed/${twitch.login}/chat?parent=$netDomain"
+                        src := s"https://twitch.tv/embed/${twitch.login}/chat?parent=$twitchParent"
                       )
               )
             ),
@@ -146,15 +149,14 @@ final class StreamerUi(helpers: Helpers, bits: StreamerBits)(using netDomain: Ne
                 )
               case _ =>
                 s.streamer.twitch
-                  .map: twitch =>
+                  .fold(div(cls := "box embed")(div(cls := "nostream")(trans.streamer.offline()))): twitch =>
                     div(cls := "box embed twitch")(
                       iframe(
-                        src := s"https://player.twitch.tv/?channel=${twitch.login}&parent=$netDomain",
+                        src := s"https://player.twitch.tv/?channel=${twitch.login}&parent=$twitchParent",
                         frame.allowfullscreen,
                         frame.credentialless
                       )
                     )
-                  .getOrElse(div(cls := "box embed")(div(cls := "nostream")(trans.streamer.offline())))
             ,
             standardFlash,
             div(cls := "box streamer")(

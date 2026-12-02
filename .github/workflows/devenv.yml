@@ -10,16 +10,17 @@ on:
       - '**/package.json'
       - '**/pnpm-lock.yaml'
       - '**/pnpm-workspace.yaml'
+      - 'bin/check-esbuild-version.mjs'
 
   pull_request:
     paths: *devenv_paths
 
 jobs:
   validate-devenv:
-    runs-on: ubuntu-latest
+    runs-on: depot-ubuntu-24.04-4
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: cachix/install-nix-action@13d8dd58da0234aa297dedd986986ccb8e7f3e24 # v31.11.1
+      - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
       - uses: cachix/cachix-action@38b082610b782e7e93e209c35fd730d399dee866 # v17
         with:
           name: devenv
@@ -27,7 +28,10 @@ jobs:
       - name: Install devenv.sh
         run: nix profile add nixpkgs#devenv
 
-      - name: Make sure `./ui/build` requirements are satisfied
-        shell: devenv shell -- bash -e {0}
+      - name: Check esbuild versions match
+        run: node bin/check-esbuild-version.mjs
+
+      - name: Build UI assets in a clean devenv shell
+        shell: devenv shell --clean -- bash -e {0}
         run: |
-          ./ui/build --help
+          ./ui/build

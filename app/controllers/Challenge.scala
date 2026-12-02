@@ -1,28 +1,28 @@
 package controllers
 
 import play.api.libs.json.Json
-import play.api.mvc.{ RequestHeader, Result }
+import play.api.mvc.Result
 import scalalib.net.Bearer
 
 import lila.app.{ *, given }
 import lila.challenge.{ Challenge as ChallengeModel, Direction }
 import lila.core.id.ChallengeId
 import lila.game.AnonCookie
+import lila.memo.RateLimit.Limited
 import lila.oauth.{ EndpointScopes, OAuthScope, OAuthServer }
 import lila.setup.ApiConfig
-import lila.memo.RateLimit.Limited
 
 final class Challenge(env: Env) extends LilaController(env):
   def api = env.challenge.api
 
   def all = Auth { ctx ?=> me ?=>
     XhrOrRedirectHome:
-      api.allFor(me).map(env.challenge.jsonView.apply).map(JsonOk)
+      api.allFor(me).map(env.challenge.jsonView.apply).map(Ok(_))
   }
 
   def apiList = ScopedBody(_.Challenge.Read, _.Web.Mobile) { ctx ?=> me ?=>
     for all <- api.allFor(me, 300)
-    yield JsonOk(env.challenge.jsonView.all(all))
+    yield Ok(env.challenge.jsonView.all(all))
   }
 
   def show(id: ChallengeId, @annotation.nowarn color: Option[Color]) = Open:
@@ -39,7 +39,7 @@ final class Challenge(env: Env) extends LilaController(env):
           fullId <- c.accepted.so(env.round.proxyRepo.game(c.gameId).map2(c.fullIdOf(_, dir)))
           socketVersion <- ctx.isMobileOauth.so(env.challenge.version(c.id).dmap(some))
           json = env.challenge.jsonView.apiAndMobile(c, socketVersion, dir.some, fullId)
-        yield JsonOk(json)
+        yield Ok(json)
   }
 
   protected[controllers] def showId(id: ChallengeId)(using Context): Fu[Result] =
@@ -104,7 +104,7 @@ final class Challenge(env: Env) extends LilaController(env):
               _.fold("The Challenge has already been accepted".raise): pov =>
                 negotiateApi(
                   html = Redirect(routes.Round.watcher(pov.gameId, color | Color.white)),
-                  api = _ => env.api.roundApi.player(pov, scalalib.data.Preload.none, none).map { Ok(_) }
+                  api = _ => env.api.roundApi.player(pov, scalalib.data.Preload.none, none).map(Ok(_))
                 )
             .flatMap(withChallengeAnonCookie(ctx.isAnon, c, owner = false))
         .rescue: err =>
@@ -214,7 +214,7 @@ final class Challenge(env: Env) extends LilaController(env):
                     env.game.gameRepo
                       .game(id.into(GameId))
                       .dmap:
-                        _.flatMap { Pov(_, me) }
+                        _.flatMap(Pov(_, me))
                       .flatMapz: p =>
                         env.round.proxyRepo.upgradeIfPresent(p).dmap(some)
                       .flatMap:
@@ -274,7 +274,7 @@ final class Challenge(env: Env) extends LilaController(env):
         bindForm(env.setup.forms.toFriend)(
           _ => NoContent,
           username =>
-            limit.challenge(ctx.ip, rateLimited):
+            limit.challenge.use(rateLimited):
               def redir = Redirect(routes.Challenge.show(c.id))
               env.user.repo.byId(username).flatMap {
                 case None => redir
@@ -295,7 +295,7 @@ final class Challenge(env: Env) extends LilaController(env):
       bindForm(env.setup.forms.api.user)(
         doubleJsonFormError,
         config =>
-          limit.challenge(req.ipAddress, rateLimited, cost = if me.isApiHog then 0 else 1):
+          limit.challenge.use(rateLimited, cost = if me.isApiHog then 0 else 1):
             allow:
               for
                 destUser <- env.user.repo.enabledById(username)
@@ -327,7 +327,7 @@ final class Challenge(env: Env) extends LilaController(env):
                           if config.keepAliveStream then
                             val stream = env.challenge.keepAliveStream(challenge, json)(createNow)
                             jsOptToNdJson(ndJson.addKeepAlive(stream)).toFuccess
-                          else createNow().inject(JsonOk(json))
+                          else createNow().inject(Ok(json))
                       yield res
               yield res
             .rescue: err =>
@@ -336,22 +336,22 @@ final class Challenge(env: Env) extends LilaController(env):
     }
 
   private def makeOauthChallenge(config: ApiConfig, orig: lila.user.User, dest: lila.user.User) =
-    import lila.challenge.Challenge.*
-    val timeControl = makeTimeControl(config.clock, config.days)
-    env.user.perfsRepo
-      .withPerf(orig -> dest, config.perfType, _.sec)
-      .map: (orig, dest) =>
-        lila.challenge.Challenge.make(
-          variant = config.variant,
-          initialFen = config.position,
-          timeControl = timeControl,
-          rated = config.rated,
-          color = config.color.name,
-          challenger = ChallengeModel.toRegistered(orig),
-          destUser = dest.some,
-          rematchOf = none,
-          rules = config.rules
-        )
+    import ChallengeModel.*
+    for
+      (orig, dest) <- env.user.perfsRepo.withPerf(orig -> dest, config.perfType, _.sec)
+      gameId <- env.game.idGenerator.game
+    yield make(
+      availableGameId = gameId,
+      variant = config.variant,
+      initialFen = config.position,
+      timeControl = makeTimeControl(config.clock, config.days),
+      rated = config.rated,
+      color = config.color.name,
+      challenger = ChallengeModel.toRegistered(orig),
+      destUser = dest.some,
+      rematchOf = none,
+      rules = config.rules
+    )
 
   def openCreate = AnonOrScopedBody(parse.anyContent)(_.Challenge.Write, _.Web.Mobile, _.Web.Takex3): ctx ?=>
     bindForm(
@@ -359,18 +359,16 @@ final class Challenge(env: Env) extends LilaController(env):
     )(
       jsonFormError,
       config =>
-        limit
-          .challenge(req.ipAddress, rateLimited):
-            env.challenge.api
-              .createOpen(config)
-              .map: challenge =>
-                JsonOk:
-                  val url = s"${env.net.baseUrl}/${challenge.id}"
-                  env.challenge.jsonView.apiAndMobile(challenge, none, none) ++ Json.obj(
-                    "urlWhite" -> s"$url?color=white",
-                    "urlBlack" -> s"$url?color=black"
-                  )
-          .dmap(_.as(JSON))
+        limit.challenge.use(rateLimited):
+          env.challenge.api
+            .createOpen(config)
+            .map: challenge =>
+              Ok:
+                val url = s"${env.net.baseUrl}/game/${challenge.id}"
+                env.challenge.jsonView.apiAndMobile(challenge, none, none) ++ Json.obj(
+                  "urlWhite" -> s"$url?color=white",
+                  "urlBlack" -> s"$url?color=black"
+                )
     )
 
   def offerRematchForGame(gameId: GameId) = AuthOrScoped(_.Web.Mobile) { _ ?=> me ?=>
@@ -390,5 +388,5 @@ final class Challenge(env: Env) extends LilaController(env):
         }
   }
 
-  private def anonSecretFromCookieOrMobileSri(using RequestHeader) =
+  private def anonSecretFromCookieOrMobileSri(using Req) =
     req.sid.map(_.value) orElse lila.security.Mobile.LichessMobileUa.sriFromUA.map(_.value)

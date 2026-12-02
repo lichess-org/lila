@@ -2,6 +2,7 @@ import { type Toggle, toggle } from 'lib';
 import { licon } from 'lib/licon';
 import { pubsub } from 'lib/pubsub';
 import { bind, hl, onInsert, type VNode } from 'lib/view';
+import { radioGroup } from 'lib/view/radio';
 import { text as xhrText, form as xhrForm } from 'lib/xhr';
 
 import type { DasherCtrl } from '@/ctrl';
@@ -32,46 +33,19 @@ export class BoardCtrl extends PaneCtrl {
   render = (): VNode =>
     hl(`div.sub.board.${this.dimension}`, [
       header(i18n.site.board, this.close),
-      hl('div.selector.large', [
-        hl(
-          'button.text',
-          {
-            class: { active: !this.is3d && !this.isReal3D },
-            attrs: { 'data-icon': licon.Checkmark, type: 'button' },
-            hook: bind('click', () => {
-              const reload = this.isReal3D;
-              this.setReal3D(false);
-              this.set3d(false, reload);
-            }),
-          },
-          '2D',
-        ),
-        hl(
-          'button.text',
-          {
-            class: { active: this.is3d && !this.isReal3D },
-            attrs: { 'data-icon': licon.Checkmark, type: 'button' },
-            hook: bind('click', () => {
-              const reload = this.isReal3D;
-              this.setReal3D(false);
-              this.set3d(true, reload);
-            }),
-          },
-          '2.5D',
-        ),
-        hl(
-          'button.text',
-          {
-            class: { active: this.isReal3D },
-            attrs: { 'data-icon': licon.Checkmark, type: 'button' },
-            hook: bind('click', () => {
-              this.setReal3D(true);
-              this.set3d(false, true);
-            }),
-          },
-          '3D',
-        ),
-      ]),
+      radioGroup({
+        name: 'board-dimension',
+        active: this.isReal3D ? '3d' : this.is3d ? '25d' : '2d',
+        onChange: key => {
+          this.setReal3D(key === '3d');
+          this.set3d(key === '25d', this.isReal3D);
+        },
+        buttons: [
+          { key: '2d', content: '2D' },
+          { key: '25d', content: '2.5D' },
+          { key: '3d', content: '3D' },
+        ],
+      }),
       this.propSliders(),
       this.showReset() &&
         hl(
@@ -93,7 +67,7 @@ export class BoardCtrl extends PaneCtrl {
               attrs: { title: t, type: 'button' },
               class: { active: this.current === t },
             },
-            hl('span.' + t),
+            hl('span.preview', hl('span.' + t)),
           ),
         ),
       ),
@@ -153,8 +127,8 @@ export class BoardCtrl extends PaneCtrl {
         if (reload) location.reload();
       });
 
-    if (v) await site.asset.loadCssPath('lib.board-3d');
-    else site.asset.removeCssPath('lib.board-3d');
+    if (v) await site.asset.loadCss({ key: 'lib.board-3d' });
+    else site.asset.removeCss({ key: 'lib.board-3d' });
     $('#main-wrap')
       .removeClass(v ? 'is2d' : 'is3d')
       .addClass(v ? 'is3d' : 'is2d');

@@ -1,20 +1,21 @@
 package lila.i18n
 
 import play.api.i18n.Lang
-import play.api.mvc.RequestHeader
-import scalalib.model.{ Language, LangTag }
+import scalalib.model.{ LangTag, Language }
 
+import lila.common.HTTPRequest
 import lila.core.i18n.{
-  toLanguage,
   defaultLang,
   defaultLanguage,
   fixJavaLanguage,
-  playAcceptLanguages as acceptLanguages
+  playAcceptLanguages as acceptLanguages,
+  toLanguage
 }
+import lila.core.net.CountryCode
 
 object LangPicker extends lila.core.i18n.LangPicker:
 
-  def apply(req: RequestHeader, userLang: Option[LangTag] = None): Lang =
+  def apply(req: Req, userLang: Option[LangTag] = None): Lang =
     userLang
       .orElse(LangTag.from(req.session.get("lang")))
       .flatMap(toLang)
@@ -22,12 +23,16 @@ object LangPicker extends lila.core.i18n.LangPicker:
       .orElse(bestFromRequestHeaders(req))
       .getOrElse(defaultLang)
 
-  def bestFromRequestHeaders(req: RequestHeader): Option[Lang] =
+  def bestFromRequestHeaders(req: Req): Option[Lang] =
     acceptLanguages(req).collectFirstSome(findCloser)
 
-  def allFromRequestHeaders(req: RequestHeader): List[Lang] = {
-    acceptLanguages(req).flatMap(findCloser) ++
-      acceptLanguages(req).flatMap(lang => ~byCountry.get(lang.country))
+  def allFromRequestHeaders(req: Req): List[Lang] =
+    allFromRequestHeaders(acceptLanguages(req), HTTPRequest.country(using req))
+
+  def allFromRequestHeaders(langs: Seq[Lang], ipCountry: Option[CountryCode]): List[Lang] = {
+    langs.flatMap(findCloser) ++
+      langs.flatMap(lang => ~byCountry.get(lang.country)) ++
+      ipCountry.so(country => ~byCountry.get(country.value))
   }.distinct.toList
 
   def byStr(str: String): Option[Lang] =
@@ -36,17 +41,15 @@ object LangPicker extends lila.core.i18n.LangPicker:
   def byLangTagOrDefault(lt: Option[LangTag]): Lang =
     LangTag.raw(lt).flatMap(byStr) | defaultLang
 
-  def sortFor(langs: List[Lang], req: RequestHeader): List[Lang] =
+  def sortFor(langs: List[Lang], req: Req): List[Lang] =
     val mine = allFromRequestHeaders(req).zipWithIndex.toMap
-    langs.sortBy { mine.getOrElse(_, Int.MaxValue) }
+    langs.sortBy(mine.getOrElse(_, Int.MaxValue))
 
-  def preferedLanguages(req: RequestHeader, prefLang: Lang): List[Language] = {
+  def preferedLanguages(req: Req, prefLang: Lang): List[Language] = {
     toLanguage(prefLang) +: acceptLanguages(req).map(toLanguage)
   }.distinct.view.filter(LangList.popularLanguages.contains).toList
 
-  def pickBestOf(
-      candidates: Set[Language]
-  )(req: RequestHeader, userLang: Option[String] = None): Option[Language] =
+  def pickBestOf(candidates: Set[Language])(req: Req, userLang: Option[String] = None): Option[Language] =
     userLang
       .flatMap(Lang.get)
       .map(toLanguage)
@@ -71,7 +74,7 @@ object LangPicker extends lila.core.i18n.LangPicker:
     if LangList.all.keySet contains to then Some(to)
     else defaultByLanguage.get(to.language).orElse(lichessCodes.get(to.language))
 
-  def byHref(language: Language, req: RequestHeader): ByHref =
+  def byHref(language: Language, req: Req): ByHref =
     val accepted = acceptLanguages(req)
     Lang.get(language.value).flatMap(findCloser) match
       case Some(lang) if fixJavaLanguage(lang) == language =>

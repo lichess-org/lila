@@ -2,10 +2,10 @@ package controllers
 
 import play.api.libs.json.*
 import play.api.mvc.*
+import scalalib.model.Language
 
 import lila.app.*
 import lila.common.Json.given
-import scalalib.model.Language
 
 final class Lobby(env: Env) extends LilaController(env):
 
@@ -15,16 +15,14 @@ final class Lobby(env: Env) extends LilaController(env):
       "pools" -> lila.pool.PoolList.json
     ),
     "assets" -> Json.obj(
-      "domain" -> env.net.assetDomain
+      "domain" -> env.net.domain
     )
   )
 
   def home = Open:
     negotiate(
       serveHtmlHome,
-      json =
-        val expiration = 60 * 60 * 24 * 7 // set to one hour, one week before changing the pool config
-        Ok(lobbyJson).headerCacheSeconds(expiration)
+      json = Ok(lobbyJson).publicCache(7.days)
     )
 
   private def serveHtmlHome(using Context) =
@@ -37,12 +35,12 @@ final class Lobby(env: Env) extends LilaController(env):
   def homeLang(lang: Language) =
     staticRedirect(lang.value).map(Action.async(_)).getOrElse(LangPage("/")(serveHtmlHome)(lang))
 
-  def handleStatus(status: Results.Status)(using RequestHeader): Fu[Result] =
+  def handleStatus(status: Results.Status)(using Req): Fu[Result] =
     makeContext.flatMap: ctx =>
       keyPages.home(status)(using ctx)
 
   def seeks = OpenOrScoped():
     negotiateJson:
       ctx.me.fold(env.lobby.seekApi.forAnon)(me => env.lobby.seekApi.forMe(using me)).map { seeks =>
-        Ok(JsArray(seeks.map(_.render))).headerCacheSeconds(10)
+        Ok(JsArray(seeks.map(_.render))).privateCache(10.seconds)
       }

@@ -24,8 +24,8 @@
   <string name="changeUsernameCase">قم بزيارة هذه الصفحة لتغيير اسم المستخدم الخاص بك</string>
   <string name="cantChangeMore">لايمكن تغيير اكثر من حجم الأحرف، لأسباب تقنية، إنه مستحيل.</string>
   <string name="orCloseAccount">على الرغم من ذلك، يمكنك إغلاق حسابك الحالي، وإنشاء حساب جديد.</string>
-  <string name="wantClearHistory">أريد مسح تاريخي أو تقييمي</string>
-  <string name="cantClearHistoryOrResetRatings">لا يمكنك مسح سجل مبارياتك أو سجل ألغازك أو إعادة ضبط تصنيفاتك.</string>
+  <string name="wantClearHistory">أريد مسح سجل مبارياتي أو إعادة ضبط تصنيفي</string>
+  <string name="cantClearHistoryOrResetRatings">لا يمكن مسح سجل المباريات أو الألغاز، أو إعادة ضبط التصنيفات.</string>
   <string name="wantReport">أريد أن أبلغ عن لاعب</string>
   <string name="toReportAPlayerUseForm">للإبلاغ عن لاعب، استعمل(ي) استمارة التبليغ</string>
   <string name="youCanAlsoReachReportPage">يمكنك أيضا الوصول إلى هذه الصفحة بالنقر على زر التبليغ %s في صفحة الملف الشخصي.</string>
@@ -50,8 +50,8 @@
   <string name="insufficientMaterial">قطع غير كافية لعمل كش مات</string>
   <string name="fideMate">وفقاً للفقرة 6 من قوانين الشطرنج الصادرة عن الاتحاد الدولي للشطرنج، تعدّ المباراة تعادلاً إذا وصلت إلى وضع لا يمكن معه تنفيذ كش مات بأية سلسلة نقلات قانونية ممكنة</string>
   <string name="knightMate">من الممكن عمل كش مات للخص باستعمال الحصان والفيل فقط، وهذا حتى إذا كان للخصم أكثر من قطعة متبقية على الرقعة.</string>
-  <string name="noRatingPoints">لم يتم منح أي نقاط تقييم</string>
-  <string name="ratedGame">تأكد من أنك لعبت لعبة مقيمة. الألعاب الاستعراضية لا تؤثر على تقييم اللاعبين.</string>
+  <string name="noRatingPoints">لم تُمنح أي نِقَاط تصنيف</string>
+  <string name="ratedGame">تأكّد من أنك لعبت مباراة مُصنَّفة؛ فالمباريات غير المُصنَّفة لا تؤثر في تصنيفك.</string>
   <string name="botRatingAbuse">في بعض الظروف عند اللعب ضد حساب بوت لعبة مصنفة قد لا تمنح نقاط إذا تقرر أن اللاعب يسيء استخدام البوت لنقاط التقييم.</string>
   <string name="errorPage">صفحة خطأ</string>
   <string name="reportTheBug">يمكنك الإبلاغ عنه:</string>
@@ -64,7 +64,7 @@
   <string name="falsePositives">قد تحدث قرارات خاطئة في بعض الأحيان، ونحن نعتذر على ذلك.</string>
   <string name="ifLegit">اذا كان طلبك مشروعاً، فإننا سنرفع الحظر بأقرب وقت ممكن.</string>
   <string name="accountLost">مع ذلك، اذا كنت استخدمت مساعدة محرك بالفعل، ولو لمرة واحدة، فإن حسابك سيظل مغلق للأسف.</string>
-  <string name="doNotDeny">لاتنكر الغش، إذا اردت ان يسمح لك إنشاء حساب جديد، اعترف بما فعلته، وأظهر انك فهمت ان ما فعلته كان خطأ.</string>
+  <string name="admitMistakeForNewAccount">إذا كنت ترغب في السماح لك بإنشاء حساب جديد، فلا تنكر الغِشّ. بل اعترف بما فعلته، وأظهر أنك تدرك أن ما ارتكبته كان خطأً.</string>
   <string name="otherRestriction">قيود أخرى</string>
   <string name="collaboration">التعاون، قانونيا، تجارياً</string>
   <string name="monetizing">تحويل Lichess الى مشروع ربحي</string>

@@ -3,10 +3,10 @@ package lila.fishnet
 import chess.Ply
 import scalalib.cache.OnceEvery
 
-import lila.mon.extensions.*
 import lila.analyse.AnalysisRepo
 import lila.core.id
 import lila.fishnet.Work.{ Origin, Sender }
+import lila.mon.extensions.*
 
 final class Analyser(
     repo: FishnetRepo,
@@ -131,8 +131,8 @@ final class Analyser(
                             lila.mon.fishnet.analysis.requestCount("study").increment()
                             evalCache
                               .skipPositions(work.game)
-                              .monSuccess(lila.mon.fishnet.analysis.skipPositionsStudy)
                               .withTimeout(2.seconds, s"study analysis skipPositions $work")
+                              .monSuccess(lila.mon.fishnet.analysis.skipPositionsStudy)
                               .recoverDefault
                               .flatMap: skipPositions =>
                                 lila.mon.fishnet.analysis.evalCacheHits.record(skipPositions.size)

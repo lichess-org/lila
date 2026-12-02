@@ -8,7 +8,7 @@ import lila.ui.ScalatagsTemplate.{ *, given }
 
 final class PracticeUi(helpers: Helpers)(
     csp: Update[ContentSecurityPolicy],
-    explorerAndCevalConfig: Context ?=> JsObject
+    endpoints: AnalyseEndpoints
 ):
   import helpers.{ *, given }
   import trans.practice as trp
@@ -29,7 +29,7 @@ final class PracticeUi(helpers: Helpers)(
             "practice" -> data.practice,
             "study" -> data.study,
             "data" -> data.analysis
-          ) ++ explorerAndCevalConfig
+          ) ++ endpoints.json
         )
       )
       .csp(csp)
@@ -51,7 +51,7 @@ final class PracticeUi(helpers: Helpers)(
               img(
                 cls := "practice-side__decoration",
                 alt := "Decorative image of a robotic golem",
-                src := assetUrl("images/practice/robot-golem.svg")
+                src := assetPath("images/practice/robot-golem.svg")
               ),
               div(cls := "practice-side__title")(
                 h1(trans.site.practice()),

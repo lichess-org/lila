@@ -1,4 +1,4 @@
-import { numberFormat } from 'lib/i18n';
+import { numberSpread } from 'lib/i18n';
 import * as poolRangeStorage from 'lib/poolRangeStorage';
 import { pubsub } from 'lib/pubsub';
 import { colors } from 'lib/setup/color';
@@ -6,19 +6,19 @@ import { wsPingInterval } from 'lib/socket';
 import { storage, type LichessStorage } from 'lib/storage';
 
 import Filter from './filter';
-import * as hookRepo from './hookRepo';
+import LobbyHooks from './hooks';
 import type {
   LobbyOpts,
   LobbyData,
   Tab,
   Mode,
   Sort,
-  Hook,
   Pool,
   PoolMember,
   GameType,
   ForceSetupOptions,
   LobbyMe,
+  Hook,
 } from './interfaces';
 import * as seekRepo from './seekRepo';
 import SetupController from './setupCtrl';
@@ -36,12 +36,11 @@ export default class LobbyController {
   tab: Tab;
   mode: Mode;
   sort: Sort;
-  stepHooks: Hook[] = [];
-  stepping = false;
   redirecting = false;
   poolMember?: PoolMember;
   pools: Pool[];
   filter: Filter;
+  hooks: LobbyHooks;
   setupCtrl: SetupController;
 
   private readonly poolInStorage: LichessStorage;
@@ -54,15 +53,14 @@ export default class LobbyController {
   ) {
     this.data = {
       ...opts.data,
-      hooks: [],
       seeks: [],
     };
     this.me = opts.data.me;
     this.pools = opts.pools;
     this.playban = opts.playban;
+    this.hooks = new LobbyHooks();
     this.filter = new Filter(storage.make('lobby.filter'), this);
     this.setupCtrl = new SetupController(this);
-    hookRepo.initAll(this);
     seekRepo.initAll(this);
     this.socket = new LobbySocket(opts.socketSend, this);
 
@@ -152,14 +150,14 @@ export default class LobbyController {
     } else {
       setInterval(() => {
         if (this.poolMember) this.poolIn();
-        else if (this.tab === 'real_time' && !this.data.hooks.length) this.socket.realTimeIn();
+        else if (this.tab === 'real_time' && !this.hooks.count()) this.socket.realTimeIn();
       }, 10 * 1000);
       this.joinPoolFromLocationHash();
     }
 
     pubsub.on('socket.open', () => {
       if (this.tab === 'real_time') {
-        this.data.hooks = [];
+        this.hooks.setAll([]);
         this.socket.realTimeIn();
       } else if (this.tab === 'pools' && this.poolMember) this.poolIn();
       else if (this.tab === 'seeks') this.fetchSeeks();
@@ -170,26 +168,11 @@ export default class LobbyController {
 
   spreadPlayersNumber?: (nb: number) => void;
   spreadGamesNumber?: (nb: number) => void;
-  initNumberSpreader = (elm: HTMLAnchorElement, nbSteps: number, initialCount: number) => {
-    let previous = initialCount;
-    let timeouts: number[] = [];
-    const display = (prev: number, cur: number, it: number) => {
-      elm.textContent = numberFormat(Math.round((prev * (nbSteps - 1 - it) + cur * (it + 1)) / nbSteps));
-    };
-    return (nb: number) => {
-      if (!nb && nb !== 0) return;
-      timeouts.forEach(clearTimeout);
-      timeouts = [];
-      const interv = Math.abs(wsPingInterval() / nbSteps);
-      const prev = previous || nb;
-      previous = nb;
-      for (let i = 0; i < nbSteps; i++)
-        timeouts.push(setTimeout(() => display(prev, nb, i), Math.round(i * interv)));
-    };
-  };
+  initNumberSpreader = (elm: HTMLAnchorElement, nbSteps: number, initialCount: number) =>
+    numberSpread(elm, nbSteps, wsPingInterval(), initialCount);
 
   private doFlushHooks() {
-    this.stepHooks = this.data.hooks.slice(0);
+    this.hooks.flush();
     if (this.tab === 'real_time') this.redraw();
   }
 
@@ -197,10 +180,10 @@ export default class LobbyController {
     if (this.flushHooksTimeout) clearTimeout(this.flushHooksTimeout);
     if (now) this.doFlushHooks();
     else {
-      this.stepping = true;
+      this.hooks.stepping = true;
       if (this.tab === 'real_time') this.redraw();
       setTimeout(() => {
-        this.stepping = false;
+        this.hooks.stepping = false;
         this.doFlushHooks();
       }, 500);
     }
@@ -215,7 +198,7 @@ export default class LobbyController {
       else if (tab === 'real_time') this.socket.realTimeIn();
       else if (this.tab === 'real_time') {
         this.socket.realTimeOut();
-        this.data.hooks = [];
+        this.hooks.setAll([]);
       }
       this.tab = this.stores.tab.set(tab);
       this.redraw();
@@ -238,16 +221,15 @@ export default class LobbyController {
   };
 
   clickHook = async (id: string) => {
-    const hook = hookRepo.find(this, id);
-    if (!hook || hook.disabled || this.stepping || this.redirecting) return;
-    if (hook.action === 'cancel' || (await variantConfirm(hook.variant)))
-      this.socket.send(hook.action, hook.id);
+    const hook = this.hooks.find(id);
+    if (!hook || hook.disabled || this.hooks.stepping || this.redirecting) return;
+    if (hook.action === 'cancel' || (await variantConfirm(hook.perf))) this.socket.send(hook.action, hook.id);
   };
 
   clickSeek = async (id: string) => {
     const seek = seekRepo.find(this, id);
     if (!seek || this.redirecting) return;
-    if (seek.action === 'cancelSeek' || (await variantConfirm(seek.variant?.key)))
+    if (seek.action === 'cancelSeek' || (await variantConfirm(seek.perf.key)))
       this.socket.send(seek.action, seek.id);
   };
 
@@ -257,9 +239,14 @@ export default class LobbyController {
     this.redraw();
   };
 
+  onHookCreate = (hook: Hook) => {
+    this.hooks.onCreate({ hook });
+    this.flushHooks(true);
+  };
+
   clickPool = (id: string) => {
     if (!this.me) {
-      xhr.anonPoolSeek(this.pools.find(p => p.id === id)!);
+      xhr.anonPoolSeek(this.pools.find(p => p.id === id)!).then(this.onHookCreate);
       this.setTab('real_time');
     } else if (this.poolMember?.id === id) this.leavePool();
     else this.enterPool({ id });
@@ -280,6 +267,7 @@ export default class LobbyController {
       undefined,
       false,
     );
+    this.redraw();
   };
 
   leavePool = () => {
@@ -332,7 +320,7 @@ export default class LobbyController {
   awake = () => {
     switch (this.tab) {
       case 'real_time':
-        this.data.hooks = [];
+        this.hooks.setAll([]);
         this.socket.realTimeIn();
         break;
       case 'seeks':

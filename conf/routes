@@ -59,6 +59,7 @@ GET   /rel/blocks                      controllers.Relation.blocks(page: Int ?= 
 POST  /rel/:action/:user               controllers.Relation.bcAction(action: String, user: UserStr)
 
 # Insight
+GET   /insights                        controllers.Insight.home
 POST  /insights/refresh/:username      controllers.Insight.refresh(username: UserStr)
 POST  /insights/data/:username         controllers.Insight.json(username: UserStr)
 GET   /insights/:username              controllers.Insight.index(username: UserStr)
@@ -167,7 +168,7 @@ GET   /training                        controllers.Puzzle.home
 GET   /training/daily                  controllers.Puzzle.daily
 GET   /training/frame                  controllers.Puzzle.frame
 GET   /training/help                   controllers.Puzzle.help
-GET   /training/export/gif/thumbnail/:id.gif controllers.Export.puzzleThumbnail(id: PuzzleId, theme: Option[String], piece: Option[String])
+GET   /training/export/gif/thumbnail/:id.gif controllers.Export.puzzleThumbnail(id: PuzzleId)
 GET   /training/themes                 controllers.Puzzle.themes
 GET   /training/openings               controllers.Puzzle.openings(order ?= "popular")
 GET   /training/of-player              controllers.Puzzle.ofPlayer(name: Option[UserStr] ?= None, page: Int ?= 1)
@@ -211,6 +212,7 @@ GET   /$lang<\w\w\w?>/storm             controllers.Storm.homeLang(lang: Languag
 # Puzzle Racer
 GET   /racer                            controllers.Racer.home
 POST  /racer                            controllers.Racer.create
+POST  /racer/practice                   controllers.Racer.practice
 POST  /api/racer                        controllers.Racer.apiCreate
 GET   /api/racer/:id                    controllers.Racer.apiGet(id)
 GET   /racer/:id                        controllers.Racer.show(id)
@@ -269,6 +271,7 @@ GET   /api/study/$id<\w{8}>.pgn        controllers.Study.apiPgn(id: StudyId)
 GET   /api/study/$id<\w{8}>/$chapterId<\w{8}>.pgn controllers.Study.apiChapterPgn(id: StudyId, chapterId: StudyChapterId)
 DELETE /api/study/$id<\w{8}>/$chapterId<\w{8}>    controllers.Study.apiChapterDelete(id: StudyId, chapterId: StudyChapterId)
 GET   /api/study/by/:user              controllers.Study.apiListByOwner(user: UserStr)
+GET   /api/study/member                controllers.Study.apiListMember
 GET   /api/study/by/:username/export.pgn controllers.Study.apiExportPgn(username: UserStr)
 POST  /api/study/$id<\w{8}>/import-pgn controllers.Study.apiImportPgn(id: StudyId)
 POST  /api/study/$id<\w{8}>/$chapterId<\w{8}>/tags controllers.Study.apiChapterTagsUpdate(id: StudyId, chapterId: StudyChapterId)
@@ -291,7 +294,7 @@ GET   /api/broadcast/$tourId<\w{8}>.pgn       controllers.RelayTour.pgn(tourId: 
 GET   /broadcast/$tourId<\w{8}>/edit          controllers.RelayTour.edit(tourId: RelayTourId)
 POST  /broadcast/$tourId<\w{8}>/edit          controllers.RelayTour.update(tourId: RelayTourId)
 POST  /broadcast/$tourId<\w{8}>/delete        controllers.RelayTour.delete(tourId: RelayTourId)
-POST  /upload/image/broadcast/$id<\w{8}>      controllers.RelayTour.image(id: RelayTourId, tag: Option[String] ?= None)
+POST  /upload/image/broadcast/$id<\w{8}>      controllers.RelayTour.image(id: RelayTourId)
 POST  /broadcast/$tourId<\w{8}>/clone         controllers.RelayTour.cloneTour(tourId: RelayTourId)
 POST  /broadcast/$tourId<\w{8}>/subscribe     controllers.RelayTour.subscribe(tourId: RelayTourId, set: Boolean)
 GET   /broadcast/$tourId<\w{8}>/new           controllers.RelayRound.form(tourId: RelayTourId)
@@ -394,30 +397,31 @@ POST  /bots/dev/asset/$tpe<sound|image|book>/$key<\w{12}(\.\w{2,4})?> controller
 POST  /bots/dev/asset/mv/$key<\w{12}(\.\w{2,4})?>/:name  controllers.JsBot.devNameAsset(key: String, name: String)
 
 # Round
-GET   /$gameId<\w{8}>                            controllers.Round.watcher(gameId: GameId, color: Color = Color.white)
-GET   /$gameId<\w{8}>/$color<white|black>        controllers.Round.watcher(gameId: GameId, color: Color)
-GET   /$fullId<\w{12}>                           controllers.Round.player(fullId: GameFullId)
-GET   /$gameId<\w{8}>/$color<white|black>/sides  controllers.Round.sides(gameId: GameId, color: Color)
-GET   /$gameId<\w{8}>/continue/:mode             controllers.Round.continue(gameId: GameId, mode)
-GET   /$gameId<\w{8}>/note                       controllers.Round.readNote(gameId: GameId)
-POST  /$gameId<\w{8}>/note                       controllers.Round.writeNote(gameId: GameId)
-GET   /$gameId<\w{8}>/mini                       controllers.Round.mini(gameId: GameId, color: Color = Color.white)
-GET   /$gameId<\w{8}>/$color<white|black>/mini   controllers.Round.mini(gameId: GameId, color: Color)
-GET   /$fullId<\w{12}>/mini                      controllers.Round.miniFullId(fullId: GameFullId)
-GET   /$gameId<\w{8}>/edit                       controllers.Editor.game(gameId: GameId)
-GET   /$gameId<\w{8}>/$color<white|black>/analysis controllers.UserAnalysis.game(gameId: GameId, color: Color)
-GET   /$fullId<\w{12}>/forecasts                 controllers.UserAnalysis.forecastsGet(fullId: GameFullId)
-POST  /$fullId<\w{12}>/forecasts                 controllers.UserAnalysis.forecastsPost(fullId: GameFullId)
-POST  /$fullId<\w{12}>/forecasts/:uci            controllers.UserAnalysis.forecastsOnMyTurn(fullId: GameFullId, uci)
-POST  /$fullId<\w{12}>/resign                    controllers.Round.resign(fullId: GameFullId)
+GET   /game/$gameId<\w{8}>                          controllers.Round.watcher(gameId: GameId, color: Color = Color.white)
+GET   /game/$gameId<\w{8}>/$color<white|black>      controllers.Round.watcher(gameId: GameId, color: Color)
+GET   /game/$fullId<\w{12}>                         controllers.Round.player(fullId: GameFullId)
+GET   /game/$gameId<\w{8}>/$color<white|black>/sides controllers.Round.sides(gameId: GameId, color: Color)
+GET   /game/$gameId<\w{8}>/continue/:mode           controllers.Round.continue(gameId: GameId, mode)
+GET   /game/$gameId<\w{8}>/note                     controllers.Round.readNote(gameId: GameId)
+POST  /game/$gameId<\w{8}>/note                     controllers.Round.writeNote(gameId: GameId)
+GET   /game/$gameId<\w{8}>/mini                     controllers.Round.mini(gameId: GameId, color: Color = Color.white)
+GET   /game/$gameId<\w{8}>/$color<white|black>/mini controllers.Round.mini(gameId: GameId, color: Color)
+GET   /game/$fullId<\w{12}>/mini                    controllers.Round.miniFullId(fullId: GameFullId)
+GET   /game/$gameId<\w{8}>/edit                     controllers.Editor.game(gameId: GameId)
+GET   /game/$gameId<\w{8}>/$color<white|black>/analysis controllers.UserAnalysis.game(gameId: GameId, color: Color)
+GET   /game/$fullId<\w{12}>/forecasts               controllers.UserAnalysis.forecastsGet(fullId: GameFullId)
+POST  /game/$fullId<\w{12}>/forecasts               controllers.UserAnalysis.forecastsPost(fullId: GameFullId)
+POST  /game/$fullId<\w{12}>/forecasts/:uci          controllers.UserAnalysis.forecastsOnMyTurn(fullId: GameFullId, uci)
+POST  /game/$fullId<\w{12}>/resign                  controllers.Round.resign(fullId: GameFullId)
+POST  /game/$gameId<\w{8}>/delete                   controllers.Game.delete(gameId: GameId)
+
+GET   /$gameId<\w{8}>/$color<white|black>        controllers.Round.watcherRedirect(gameId: GameId, color: Color)
 
 GET   /embed/$gameId<\w{8}>                      controllers.Analyse.embed(gameId: GameId, color: Color = Color.white)
 GET   /embed/$gameId<\w{8}>/$color<white|black>  controllers.Analyse.embed(gameId: GameId, color: Color)
 
 GET   /embed/game/$gameId<\w{8}>                      controllers.Analyse.embedReplayGame(gameId: GameId, color: Color = Color.white)
 GET   /embed/game/$gameId<\w{8}>/$color<white|black>  controllers.Analyse.embedReplayGame(gameId: GameId, color: Color)
-
-POST  /$gameId<\w{8}>/delete                     controllers.Game.delete(gameId: GameId)
 
 GET   /round-next/$gameId<\w{8}>                 controllers.Round.next(gameId: GameId)
 GET   /whats-next/$fullId<\w{12}>                controllers.Round.whatsNext(fullId: GameFullId)
@@ -509,6 +513,8 @@ POST  /api/team/:id/request/:userId/:decision controllers.TeamApi.requestProcess
 POST  /api/team/:id/kick/:user                controllers.TeamApi.kickUser(id: TeamId, user: UserStr)
 
 # Analyse
+POST  /game/$gameId<\w{8}>/request-analysis      controllers.Analyse.requestAnalysis(gameId: GameId)
+# App BC
 POST  /$gameId<\w{8}>/request-analysis        controllers.Analyse.requestAnalysis(gameId: GameId)
 
 GET   /game/export/$gameId<\w{8}>                             controllers.Game.exportOne(gameId: GameId)
@@ -557,11 +563,9 @@ POST /notify/clear                     controllers.Notify.clear
 
 # Video
 GET   /video                                 controllers.Video.index
-GET   /video/tags                            controllers.Video.tags
 GET   /video/author/:author                  controllers.Video.author(author)
 GET   /video/:id                             controllers.Video.show(id)
 GET   /$lang<\w\w\w?>/video                  controllers.Video.indexLang(lang: Language)
-GET   /$lang<\w\w\w?>/video/tags             controllers.Video.tagsLang(lang: Language)
 GET   /$lang<\w\w\w?>/video/author/:author   controllers.Video.authorLang(lang: Language, author: String)
 GET   /$lang<\w\w\w?>/video/:id              controllers.Video.showLang(lang: Language, id: String)
 
@@ -717,6 +721,7 @@ GET   /api/mobile/home                 controllers.Api.mobileHome
 GET   /api/mobile/watch                controllers.Api.mobileWatch
 GET   /api/mobile/profile/:username    controllers.Api.mobileProfile(username:  UserStr)
 GET   /api/mobile/my-games             controllers.Api.mobileGames
+GET   /api/mobile/sockets              controllers.Api.mobileSockets
 GET   /api/mobile/following            controllers.Relation.apiMobileFollowing
 
 ->    /team                            team.Routes
@@ -728,6 +733,7 @@ GET   /api/mobile/following            controllers.Relation.apiMobileFollowing
 GET    /stat/rating/distribution/:perf controllers.User.ratingDistribution(perf: PerfKey, username: Option[UserStr] ?= None)
 
 # API
+GET   /api/version                     controllers.Api.version
 POST  /api/users                       controllers.Api.usersByIds
 GET   /api/puzzle/daily                controllers.Puzzle.apiDaily
 GET   /api/puzzle/activity             controllers.Puzzle.activity
@@ -754,9 +760,9 @@ GET   /api/game/:id/chat               controllers.Api.gameChat(id: GameId)
 GET   /api/room/:id/chat               controllers.Api.roomChat(id: RoomId)
 GET   /api/tournament                  controllers.Api.currentTournaments
 GET   /api/tournament/$id<\w{8}>            controllers.Tournament.apiShow(id: TourId)
-GET   /api/tournament/$id<\w{8}>/games      controllers.Api.tournamentGames(id: TourId)
-GET   /api/tournament/$id<\w{8}>/results    controllers.Api.tournamentResults(id: TourId)
-GET   /api/tournament/$id<\w{8}>/teams      controllers.Api.tournamentTeams(id: TourId)
+GET   /api/tournament/$id<\w{8}>/games      controllers.Tournament.downloadGames(id: TourId)
+GET   /api/tournament/$id<\w{8}>/results    controllers.Tournament.downloadResults(id: TourId)
+GET   /api/tournament/$id<\w{8}>/teams      controllers.Tournament.apiTeams(id: TourId)
 POST  /api/tournament                       controllers.Tournament.apiCreate
 POST  /api/tournament/$id<\w{8}>            controllers.Tournament.apiUpdate(id: TourId)
 POST  /api/tournament/$id<\w{8}>/join       controllers.Tournament.apiJoin(id: TourId)
@@ -769,8 +775,8 @@ POST  /api/swiss/$id<\w{8}>/join       controllers.Swiss.join(id: SwissId)
 POST  /api/swiss/$id<\w{8}>/withdraw   controllers.Swiss.withdraw(id: SwissId)
 POST  /api/swiss/$id<\w{8}>/terminate  controllers.Swiss.apiTerminate(id: SwissId)
 GET   /api/swiss/$id<\w{8}>            controllers.Swiss.apiShow(id: SwissId)
-GET   /api/swiss/$id<\w{8}>/games      controllers.Api.swissGames(id: SwissId)
-GET   /api/swiss/$id<\w{8}>/results    controllers.Api.swissResults(id: SwissId)
+GET   /api/swiss/$id<\w{8}>/games      controllers.Swiss.downloadGames(id: SwissId)
+GET   /api/swiss/$id<\w{8}>/results    controllers.Swiss.downloadResults(id: SwissId)
 GET   /api/simul                       controllers.Simul.apiList
 GET   /api/status                      controllers.Api.status
 GET   /api/users/status                controllers.Api.usersStatus

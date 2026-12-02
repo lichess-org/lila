@@ -17,6 +17,7 @@ patchedDependencies:
 minimumReleaseAgeExclude:
   - '@lichess-org/*'
   - pnpm
+  - '@pobammer-ts/small-rules'
 ignoredOptionalDependencies:
   - '*arm-*'
   - '*ia32-*'

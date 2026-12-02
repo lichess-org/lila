@@ -1,19 +1,19 @@
 package controllers
 
-import scala.annotation.nowarn
 import play.api.i18n.Lang
-import play.api.mvc.Result
 import play.api.libs.json.*
+import play.api.mvc.Result
+import scalalib.model.Language
+
+import scala.annotation.nowarn
 
 import lila.app.{ *, given }
-import scalalib.model.Language
+import lila.core.i18n.toLanguage
+import lila.core.ublog.{ BlogsBy, QualityFilter }
 import lila.i18n.{ LangList, LangPicker }
 import lila.report.Suspect
-import lila.ublog.{ UblogBlog, UblogPost, UblogByMonth }
-import lila.core.ublog.{ BlogsBy, QualityFilter }
-import lila.core.i18n.toLanguage
 import lila.ublog.UblogForm.{ ModPostData, UblogPostData }
-import lila.common.HTTPRequest
+import lila.ublog.{ UblogBlog, UblogByMonth, UblogPost }
 
 final class Ublog(env: Env) extends LilaController(env):
 
@@ -43,7 +43,7 @@ final class Ublog(env: Env) extends LilaController(env):
 
   def post(username: UserStr, slug: String, id: UblogPostId) = Open: ctx ?=>
     Found(env.ublog.api.getPost(id)): post =>
-      if !post.visibleByCrawlers && ctx.req.client.isCrawler
+      if !post.crawlable && ctx.req.client.isCrawler
       then notFound
       else if slug == post.slug && post.isUserBlog(username) then handlePost(post)
       else if urlOfPost(post).url != ctx.req.path then Redirect(urlOfPost(post))
@@ -54,33 +54,30 @@ final class Ublog(env: Env) extends LilaController(env):
     NotForKidsUnlessOfficial(createdBy):
       WithBlogOf(createdBy): (user, blog) =>
         (canViewBlogOf(user, blog) && post.canView).so:
-          if HTTPRequest.acceptsMarkdown
-          then Ok(views.ublog.post.markdownForAgents(post)).withHeaders(asMarkdown)
-          else
-            for
-              otherPosts <- env.ublog.api.recommend(UblogBlog.Id.User(user.id), post)
-              liked <- ctx.user.so(env.ublog.api.liked(post))
-              followed <- ctx.userId.so(env.relation.api.fetchFollows(_, user.id))
-              prefFollowable <- ctx.isAuth.so(env.pref.api.followable(user.id))
-              blocked <- ctx.userId.so(env.relation.api.fetchBlocks(user.id, _))
-              isInCarousel <- isGrantedOpt(_.ModerateBlog)
-                .so(env.ublog.api.fetchCarouselFromDb().map(_.has(post.id)))
-              followable = prefFollowable && !blocked
-              html <- env.memo.markdown.toHtml(s"blog:${post.id}", post.markdown, lila.ublog.markdownOptions)
-              viewedPost = env.ublog.viewCounter(post)
-              page <- renderPage:
-                views.ublog.post.page(
-                  user,
-                  blog,
-                  viewedPost,
-                  html,
-                  otherPosts,
-                  liked,
-                  followable,
-                  followed,
-                  isInCarousel
-                )
-            yield Ok(page)
+          for
+            otherPosts <- env.ublog.api.recommend(UblogBlog.Id.User(user.id), post)
+            liked <- ctx.user.so(env.ublog.api.liked(post))
+            followed <- ctx.userId.so(env.relation.api.fetchFollows(_, user.id))
+            prefFollowable <- ctx.isAuth.so(env.pref.api.followable(user.id))
+            blocked <- ctx.userId.so(env.relation.api.fetchBlocks(user.id, _))
+            isInCarousel <- isGrantedOpt(_.ModerateBlog)
+              .so(env.ublog.api.fetchCarouselFromDb().map(_.has(post.id)))
+            followable = prefFollowable && !blocked
+            html <- env.ublog.markdown.htmlBody(post)
+            viewedPost = env.ublog.viewCounter(post)
+            page <- renderPage:
+              views.ublog.post.page(
+                user,
+                blog,
+                viewedPost,
+                html,
+                otherPosts,
+                liked,
+                followable,
+                followed,
+                isInCarousel
+              )
+          yield Ok(page)
 
   def discuss(id: UblogPostId) = Open:
     NotForKids:
@@ -131,7 +128,7 @@ final class Ublog(env: Env) extends LilaController(env):
       WithBlogOf(username, _.edit): (user, _) =>
         env.ublog.api
           .newPost(user)
-          .map(post => Redirect(editUrlOfPost(post)))
+          .flatMap(_.fold(rateLimited)(post => Redirect(editUrlOfPost(post))))
   }
 
   def edit(id: UblogPostId) = AuthBody { ctx ?=> me ?=>
@@ -266,9 +263,8 @@ final class Ublog(env: Env) extends LilaController(env):
               .flatMap: newPost =>
                 logModAction(newPost, "delete image")
         .inject(Ok)
-        .recover { case e: Exception =>
-          BadRequest(e.getMessage)
-        }
+        .recover:
+          case e: Exception => BadRequest(e.getMessage)
   }
 
   def friends(page: Int) = Auth { _ ?=> me ?=>
@@ -304,11 +300,15 @@ final class Ublog(env: Env) extends LilaController(env):
               views.ublog.community(language, filter, _)
 
   def communityAtom(language: Language) = Anon:
-    val found: Option[Lang] = LangList.popularNoRegion.find(l => toLanguage(l) == language)
-    env.ublog.paginator
-      .liveByCommunity(found.map(toLanguage), QualityFilter.best, page = 1)
+    val lang: Option[Lang] = LangList.popularNoRegion.find(l => toLanguage(l) == language)
+    env.ublog.api
+      .communityPostsWithContent(lang.map(toLanguage), nb = 10)
       .map: posts =>
-        Ok.snip(views.ublog.ui.atom.community(language, posts.currentPageResults)).as(ATOM)
+        val rendered = posts.map: post =>
+          post -> env.ublog.markdown.atomBody(post)
+        Ok.snip(views.ublog.ui.atom.community(language, rendered))
+          .as(ATOM)
+          .publicCache(10.minutes)
 
   def liked(page: Int) = Auth { ctx ?=> me ?=>
     NotForKids:
@@ -351,12 +351,19 @@ final class Ublog(env: Env) extends LilaController(env):
     Found(env.user.repo.enabledById(username)): user =>
       for
         blog <- env.ublog.api.getUserBlog(user)
-        posts <- isBlogVisible(user, blog).so(env.ublog.paginator.byUser(user, true, 1))
-      yield Ok.snip(views.ublog.ui.atom.user(user, posts.currentPageResults)).as(ATOM)
+        posts <- isBlogVisible(user, blog).so:
+          env.ublog.api.latestPostsWithContent(blog.id, 10)
+        rendered = posts.map: post =>
+          post -> env.ublog.markdown.atomBody(post)
+      yield Ok
+        .snip(views.ublog.ui.atom.user(user, rendered))
+        .as(ATOM)
+        .publicCache(10.minutes)
+        .withHeaders("X-Robots-Tag" -> (if blog.crawlable then "all" else "noindex"))
 
   def historicalBlogPost(id: String, @nowarn slug: String) = Open:
     Found(env.ublog.api.getByPrismicId(id)): post =>
-      Redirect(routes.Ublog.post(UserName.lichess, post.slug, post.id), MOVED_PERMANENTLY)
+      MovedPermanently(routes.Ublog.post(UserName.lichess, post.slug, post.id))
 
   def search(text: String, by: BlogsBy, page: Int) = Open: ctx ?=>
     val queryText = text.take(100).trim

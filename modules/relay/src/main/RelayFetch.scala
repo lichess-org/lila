@@ -1,19 +1,19 @@
 package lila.relay
 
-import chess.format.pgn.{ PgnStr, Tag, Tags }
 import chess.TournamentClock
+import chess.format.pgn.{ PgnStr, Tag, Tags }
 import com.github.blemale.scaffeine.LoadingCache
 import io.mola.galimatias.URL
 import scalalib.model.Seconds
 
 import lila.common.LilaScheduler
-import lila.core.lilaism.LilaInvalid
 import lila.core.fide.{ Federation, Tokenize }
+import lila.core.lilaism.LilaInvalid
 import lila.game.{ GameRepo, PgnDump }
 import lila.memo.CacheApi
+import lila.mon.extensions.*
 import lila.relay.RelayRound.Sync
 import lila.study.{ MultiPgn, StudyPgnImport }
-import lila.mon.extensions.*
 
 final private class RelayFetch(
     sync: RelaySync,
@@ -88,9 +88,9 @@ final private class RelayFetch(
         allGamesInSource = allGamesInSourceNoLimit.take(maxGamesToRead(rt.tour.official).value)
         filtered = RelayGame.filter(rt.round.sync.onlyRound)(allGamesInSource)
         sliced = RelayGame.Slices.filterAndOrder(~rt.round.sync.slices)(filtered)
-        limited = sliced.take(RelayFetch.maxChaptersToShow.value)
+        limited = sliced.take(rt.tour.maxChaptersToShow.value)
         _ <- (sliced.sizeCompare(limited) != 0 && rt.tour.official)
-          .so(notifyAdmin.tooManyGames(rt, sliced.size, RelayFetch.maxChaptersToShow))
+          .so(notifyAdmin.tooManyGames(rt, sliced.size, rt.tour.maxChaptersToShow))
         withPlayers = playerEnrich.enrichAndReportAmbiguous(rt)(limited)
         withFide <- fidePlayers.enrichGames(rt)(withPlayers)
         withReplacements = rt.tour.players.fold(withFide)(_.parse.update(withFide)._1)
@@ -176,7 +176,7 @@ final private class RelayFetch(
         .filterNot(_.contains("Error parsing move"))
         .filterNot(_.contains("Error parsing PGN"))
         .filterNot(_.contains("Found an empty PGN"))
-        .foreach { irc.broadcastError(r.round.id, r.fullNameNoTrans, _) }
+        .foreach(irc.broadcastError(r.round.id, r.fullNameNoTrans, _))
 
   private def dynamicPeriod(tour: RelayTour, round: RelayRound, upstream: Sync.Upstream) = Seconds:
     val base =
@@ -346,7 +346,7 @@ final private class RelayFetch(
                   lccCache(lcc, game, tags, lookForStart): () =>
                     httpGetGameJson(lcc.gameUrl(game)).recover:
                       case _: Exception => GameJson(moves = Nil, result = none)
-                  .map { _.toPgn(tags) }
+                  .map(_.toPgn(tags))
                     .recover: _ =>
                       PgnStr(s"${tags}\n\n${pairing.result}")
                     .map(game -> _)
@@ -371,7 +371,6 @@ final private class RelayFetch(
 
 private object RelayFetch:
 
-  val maxChaptersToShow: Max = Max(100)
   private val maxGamesToRead: Max = Max(256)
   private val maxGamesToReadOfficial: Max = maxGamesToRead.map(_ * 3)
   def maxGamesToRead(official: Boolean): Max = if official then maxGamesToReadOfficial else maxGamesToRead

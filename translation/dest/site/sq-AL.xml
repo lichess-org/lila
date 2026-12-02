@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="gameSetup">Ujdisje loje</string>
   <string name="challengeAFriend" comment="be mindful how 'friend' translates in gendered languages. look for a more neutral term if there's an issue, or base your translation on a different phrase like 'invite to a game'. keep it short and convey the button's meaning without offense.">Sfidoni një shok</string>
   <string name="playAgainstComputer">Luani kundër kompjuterit</string>
   <string name="gameMode">Mënyrë loje</string>
@@ -161,6 +160,8 @@
   </plurals>
   <string name="moveTimes">Koha e lëvizjeve</string>
   <string name="flipBoard">Kthe fushën</string>
+  <string name="engine">Mekanizëm</string>
+  <string name="illegalPosition">Pozicion i paligjshëm</string>
   <string name="threefoldRepetition">Përsëritje trefishe</string>
   <string name="claimADraw">Kërko barazim</string>
   <string name="drawClaimed">U kërkua barazim</string>
@@ -273,6 +274,7 @@
     <item quantity="other">%s ushtrime</item>
   </plurals>
   <string name="gamesPlayed">Lojëra të luajtura</string>
+  <string name="timeSpentPlaying">Kohë e shpenzuar në lojë</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">%s lojë me ju</item>
     <item quantity="other">%s lojëra me ju</item>
@@ -425,6 +427,7 @@
   <string name="pasteTheFenStringHere">Ngjitni këtu tekstin FEN</string>
   <string name="pasteThePgnStringHere">Ngjitni këtu tekstin PGN</string>
   <string name="orUploadPgnFile">Ose ngarkoni një kartelë PGN</string>
+  <string name="selectImage">Përzgjidhni figurë</string>
   <string name="continueFromHere">Vazhdoni nga këtu</string>
   <string name="toStudy">Mësim</string>
   <string name="importGame">Importo lojën</string>
@@ -498,6 +501,7 @@ Shokë që po luajnë: %2$s</string>
   <string name="standByX">Mos u largoni nga %s, çiftimi i lojtarëve po bëhet, bëhuni gati!</string>
   <string name="pause">Pauzë</string>
   <string name="resume">Rifillo</string>
+  <string name="stop">Ndal</string>
   <string name="youArePlaying">Po luani!</string>
   <string name="winRate">Përqindje fitoresh</string>
   <string name="performance">Sukseshmëri</string>
@@ -548,6 +552,11 @@ Shokë që po luajnë: %2$s</string>
   <string name="autoSwitch">Kalim automatik</string>
   <string name="puzzles">Ushtrime</string>
   <string name="onlineBots">Robotë internetorë</string>
+  <string name="aboutBotsOnLichess">Mbi robotë në Lichess</string>
+  <string name="featuredBots">Robotë të zgjedhur</string>
+  <string name="tryPlayingTheseInnovativeChessEngines">Provoni të luani me këta mekanizma risorë shahu! Janë të parapëlqyerit tanë.</string>
+  <string name="communityBots">Robotë bashkësie</string>
+  <string name="moreChessEnginesCreatedByTheLichessCommunity">Më tepër mekanizma shahu të krijuar nga bashkësia Lichess. Strehohen nga krijuesit e tyre dhe mund të mos jenë përherë në linjë.</string>
   <string name="name">Emër</string>
   <string name="description">Përshkrim</string>
   <string name="descPrivate">Përshkrim privat</string>
@@ -592,6 +601,7 @@ Shokë që po luajnë: %2$s</string>
   <string name="clearField">Spatroje fushën</string>
   <string name="orSeparator">Ose</string>
   <string name="logInByEmail">Hyni me email</string>
+  <string name="emailLoginInstructions">Do t’ju dërgojmë një email që përmban një lidhje nga ku mund të bëni hyrjen.</string>
   <string name="emailMeALink">Dërgomëni lidhjen me email</string>
   <string name="currentPassword">Fjalëkalimi i tanishëm</string>
   <string name="newPassword">Fjalëkalimi i ri</string>
@@ -616,6 +626,8 @@ Shokë që po luajnë: %2$s</string>
   <string name="onSlowGames">Në lojëra të ngadalta</string>
   <string name="always">Përherë</string>
   <string name="never">Kurrë</string>
+  <string name="defeatOnly">Vetëm në humbje</string>
+  <string name="drawAndDefeat">Barazim dhe humbje</string>
   <string name="xCompetesInY">%1$s konkurron në %2$s</string>
   <string name="victory">Fitore</string>
   <string name="defeat">Humbje</string>
@@ -680,10 +692,13 @@ Shokë që po luajnë: %2$s</string>
   <string name="aboutX">Mbi %s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s është një shërbyes shahu i lirë (%2$s), “libre”, pa reklama, me burim të hapët.</string>
   <string name="really">për vërtetë</string>
+  <string name="lichessUpdates">Prurje Lichess</string>
   <string name="contribute">Jepni ndihmesë</string>
+  <string name="changelog">Regjistër ndryshimesh</string>
   <string name="termsOfService">Kushte Shërbimi</string>
   <string name="titleVerification">Verifikim titulli</string>
   <string name="sourceCode">Kod Burim</string>
+  <string name="blockAds">Bllokoni reklama</string>
   <string name="simultaneousExhibitions">Simultane</string>
   <string name="host">Organizatori</string>
   <string name="hostColorX">Ngjyra e organizatorit: %s</string>
@@ -754,7 +769,9 @@ Shokë që po luajnë: %2$s</string>
   <string name="downloadAnnotated">Shkarkoje me shënimet</string>
   <string name="downloadRaw">Shkarkoje shqeto</string>
   <string name="downloadImported">Shkarko të importuarën</string>
+  <string name="downloadMyGames">Shkarko lojërat e mia</string>
   <string name="downloadAllGames">Shkarkoji krejt lojërat</string>
+  <string name="downloadResults">Shkarko përfundimet</string>
   <string name="crosstable">Kryqtryeza</string>
   <string name="youCanAlsoScrollOverTheBoardToMoveInTheGame">Ju mund edhe të rrotulloni rrotën mbi fushë për të lëvizur gjatë lojës.</string>
   <string name="scrollOverComputerVariationsToPreviewThem">Lëviz tek variacionet e kompjuterit t\'i shikosh paraprakisht.</string>
@@ -774,12 +791,14 @@ Shokë që po luajnë: %2$s</string>
   <string name="enableKidMode">Aktivizo mënyrën për Fëmijë</string>
   <string name="disableKidMode">Çaktivizo mënyrën për Fëmijë</string>
   <string name="security">Siguri</string>
+  <string name="activeSessionsDescription">Kjo është një listë pajisjesh dhe aplikacionesh prej nga ku është bërë hyrje në llogarinë tuaj. Nëse vini re çfarëdo veprimtarie të dyshmitë, sigurohuni se &lt;a href=\'%1$s\'&gt;kontrolloni adresën tuaj email të rikthimeve&lt;/a&gt; dhe &lt;a href=\'%2$s\'&gt;të ndryshoni fjalëkalimin tuaj&lt;/a&gt;.</string>
   <string name="sessions">Sesione</string>
   <string name="revokeAllSessions">shfuqizoji krejt sesionet</string>
   <string name="playChessEverywhere">Luani shah kudo</string>
   <string name="everybodyGetsAllFeaturesForFree">Gjithkush merr falas krejt veçoritë</string>
   <string name="viewTheSolution">Shihni zgjidhjen</string>
   <string name="noChallenges">Pa sfida.</string>
+  <string name="browserNotificationsDenied">Flluska njoftimesh janë çaktivizuar nga rregullim shfletuesi</string>
   <plurals name="availableInNbLanguages">
     <item quantity="one">I përdorshëm në %s gjuhë!</item>
     <item quantity="other">I përdorshëm në %s gjuhë!</item>
@@ -790,6 +809,7 @@ Shokë që po luajnë: %2$s</string>
   <string name="quickPairing">Çiftim i shpejtë</string>
   <string name="lobby">Holli</string>
   <string name="anonymous">Anonim</string>
+  <string name="yourScoreLabel">Pikët tuaja</string>
   <string name="yourScore">Rezultati juaj: %s</string>
   <string name="language">Gjuha</string>
   <string name="allLanguages">Krejt gjuhët</string>
@@ -809,6 +829,8 @@ Shokë që po luajnë: %2$s</string>
   <string name="hue">Ngjyrim</string>
   <string name="boardReset">Riktheji ngjyrat te parazgjedhjet</string>
   <string name="pieceSet">Figura</string>
+  <string name="showLess">Shfaq më pak</string>
+  <string name="showMore">Shfaq më shumë</string>
   <string name="embedInYourWebsite">Trupëzojeni në sajtin tuaj</string>
   <string name="usernameAlreadyUsed">Ky emër përdoruesi është tashmë në përdorim, ju lutemi, provoni një tjetër.</string>
   <string name="usernamePrefixInvalid">Emri i përdoruesit duhet të fillojë me një shkronjë.</string>
@@ -950,6 +972,7 @@ dhe ndikojnë te vlerësimet e lojëtarëve</string>
   <string name="onlyMembersOfTeam">Vetëm pjesëmarrës të ekipit</string>
   <string name="noRestriction">Pa kufizim</string>
   <string name="minimumRatedGames">Lojëra të vlerësuara në minimum</string>
+  <string name="minimumAccountAge">Moshë minimum për llogari</string>
   <string name="minimumRating">Vlerësim minimum</string>
   <string name="maximumWeeklyRating">Vlerësimi më i madh javor</string>
   <string name="positionInputHelp">Ngjitni një FEN të vlefshëm, që çdo lojë të niset prej një pozicioni të dhënë.
@@ -994,8 +1017,6 @@ Që lojërat të fillojnë nga pozicioni fillestar normal, lëreni të zbrazët.
   <string name="ourEventTips">Këshillat tona për organizim veprimtarish</string>
   <string name="instructions">Udhëzime</string>
   <string name="showMeEverything">Shfaqmë gjithçka</string>
-  <string name="lichessPatronInfo">Lichess është një program bamirësie dhe krejtësisht falas/libre, me burim të hapët.
-Krejt kostot operative, zhvillimi dhe lënda financohen vetëm me dhurime nga përdoruesit.</string>
   <string name="nothingToSeeHere">S’ka ç’shihet këtu tani.</string>
   <string name="stats">Statistika</string>
   <string name="accessibility">Përdorim nga persona me aftësi të kufizuara</string>
@@ -1006,7 +1027,11 @@ Krejt kostot operative, zhvillimi dhe lënda financohen vetëm me dhurime nga p�
   <string name="offline" comment="status of a user">jashtë linje</string>
   <string name="search">Kërko</string>
   <string name="clearSearch">Spastro kërkimin</string>
+  <string name="searchInX">Kërkoni në “%s”</string>
   <string name="thereAreNoResultsForX">S’ka përfundime për “%s”</string>
   <string name="tags">Etiketa</string>
   <string name="settings">Rregullime</string>
+  <string name="write">Shkruani</string>
+  <string name="preview">Paraparje</string>
+  <string name="done">U bë</string>
 </resources>

@@ -36,7 +36,6 @@
   <string name="searchByUsername">Keresés felhasználónév alapján</string>
   <string name="spectator">Néző</string>
   <string name="contributor">Szerkesztő</string>
-  <string name="kick">Eltávolítás</string>
   <string name="leaveTheStudy">Tanulmány elhagyása</string>
   <string name="youAreNowAContributor">Szerkesztő lettél</string>
   <string name="youAreNowASpectator">Néző lettél</string>
@@ -48,7 +47,6 @@
   <string name="annotateWithGlyphs">Lépések megjelölése</string>
   <string name="theChapterIsTooShortToBeAnalysed">A fejezet túl rövid számítógépes elemzéshez.</string>
   <string name="onlyContributorsCanRequestAnalysis">Csak a tanulmány szerkesztői kérhetnek számítógépes elemzést.</string>
-  <string name="getAFullComputerAnalysis">Teljes szerveroldali számítógépes elemzés kérése a főváltozatról.</string>
   <string name="makeSureTheChapterIsComplete">Ellenőrizd, hogy a fejezet elkészült-e. Csak egyszer kérhető számítógépes elemzés.</string>
   <string name="allSyncMembersRemainOnTheSamePosition">Minden szinkronizált tag ugyanazt az állást látja</string>
   <string name="shareChanges">A módosítások láthatóak a nézők számára, és mentésre kerülnek a szerveren</string>
@@ -99,10 +97,6 @@
   <string name="loadAPositionFromFen">Állás betöltése FEN-ből</string>
   <string name="loadAGameFromPgn">Játszmák betöltése PGN-ből</string>
   <string name="automatic">Automatikus</string>
-  <plurals name="pasteYourPgnTextHereUpToNbGames" comment="It is possible to create multiple chapters in one go. Please try to convey this using a short translation.">
-    <item quantity="one">Illeszd be a PGN szövegét legfeljebb %s játszmáig</item>
-    <item quantity="other">Illeszd be a PGN szövegét (legfeljebb %s játszma)</item>
-  </plurals>
   <string name="urlOfTheGame">Játszmák linkje, soronként egy</string>
   <string name="createChapter">Fejezet létrehozása</string>
   <string name="createStudy">Tanulmány létrehozása</string>
@@ -122,16 +116,13 @@
   <string name="noLetPeopleBrowseFreely">Nem: szabadon böngészhető</string>
   <string name="pinnedStudyComment">Rögzített megjegyzés a tanulmányhoz</string>
   <string name="start">Mehet</string>
-  <string name="save">Mentés</string>
   <string name="clearChat">Chat törlése</string>
   <string name="deleteTheStudyChatHistory">Biztosan törlöd a chat előzményeket a tanulmányból? Ezt nem lehet visszavonni!</string>
   <string name="deleteStudy">Tanulmány törlése</string>
   <string name="confirmDeleteStudy" comment="%s is replaced with the name of the study">Törlöd a teljes tanulmányt? Ezt nem lehet visszavonni! Gépeld be a tanulmány nevét a megerősítéshez: %s</string>
   <string name="whereDoYouWantToStudyThat">Melyik tanulmányba kerüljön?</string>
   <string name="goodMove">Jó lépés</string>
-  <string name="mistake">Hiba</string>
   <string name="brilliantMove">Kiváló lépés</string>
-  <string name="blunder">Durva hiba</string>
   <string name="interestingMove">Érdekes lépés</string>
   <string name="dubiousMove" comment="dubiousMove&#10;A questionable move.">Szokatlan lépés</string>
   <string name="onlyMove" comment="onlyMove&#10;The only possible move. This is a label that can be placed in a study of a past game. It may not technically be the only move, but the only feasible one.">Egyetlen lépés</string>

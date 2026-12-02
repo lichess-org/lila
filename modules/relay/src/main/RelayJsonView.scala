@@ -1,19 +1,20 @@
 package lila.relay
 
+import play.api.i18n.Lang
 import play.api.libs.json.*
 import scalalib.Json.paginatorWriteNoNbResults
 import scalalib.paginator.Paginator
 
 import lila.common.Json.{ *, given }
+import lila.core.LightUser.GetterSync
 import lila.core.config.RouteUrl
+import lila.core.fide.PhotosJson
+import lila.core.i18n.{ Translate, defaultLanguage, toLanguage }
+import lila.core.socket.SocketVersion
+import lila.core.study.Study
 import lila.memo.PicfitUrl
 import lila.relay.RelayTour.{ WithFirstRound, WithLastRound, WithRounds }
-import lila.study.ChapterPreview
-import lila.study.Settings
-import lila.core.socket.SocketVersion
-import lila.core.LightUser.GetterSync
-import lila.core.i18n.Translate
-import lila.core.fide.PhotosJson
+import lila.study.{ ChapterPreview, Settings }
 
 final class RelayJsonView(
     routeUrl: RouteUrl,
@@ -160,6 +161,7 @@ final class RelayJsonView(
         Json
           .obj("language" -> s.language)
           .add("title" -> s.title)
+          .add("continent" -> s.continent.map(_.code))
           .add("tier" -> rt.tour.tier)
 
   def makeData(
@@ -171,6 +173,7 @@ final class RelayJsonView(
       isSubscribed: Option[Boolean],
       videoUrls: Option[PairOf[String]],
       pinned: Option[RelayPinnedStream],
+      extraStreams: List[RelayExtraStream],
       delayedUntil: Option[Instant],
       photos: PhotosJson
   )(using Translate) =
@@ -187,7 +190,8 @@ final class RelayJsonView(
           Json
             .obj("name" -> p.name)
             .add("redirect" -> p.upstream.map(_.urls.redirect))
-            .add("text" -> p.text)),
+            .add("text" -> p.text))
+        .add("extraStreams" -> extraStreams.nonEmpty.option(extraStreams.map(_.name))),
       study = studyData.study,
       analysis = studyData.analysis,
       group = group.map(_.group.name)
@@ -205,6 +209,24 @@ final class RelayJsonView(
   def search(tours: Paginator[WithLastRound | RelayCard])(using Config, Translate) =
     paginatorWriteNoNbResults.writes(tours.map(tourWithAnyRound(_)))
 
+  def responseCacheByLang(tour: RelayTour)(using Lang) =
+    isDefaultLanguage.so(responseCache(tour))
+
+  def responseCache(tour: RelayTour)(using Lang) =
+    Option.when(isDefaultLanguage && !tour.isPrivate):
+      if ~tour.live then 10.seconds
+      else if tour.active then 1.minute
+      else 10.minutes
+
+  def responseCache(rt: RelayRound.WithTour, study: Study)(using Lang) =
+    (isDefaultLanguage && !rt.tour.isPrivate && !study.isPrivate).so:
+      if rt.round.isFinished then 30.minutes.some
+      else if rt.round.hasStarted then none
+      else if rt.round.startsSoonOrAfterPrevious then 1.minute.some
+      else 10.minutes.some
+
+  private def isDefaultLanguage(using lang: Lang) = toLanguage(lang) == defaultLanguage
+
 object RelayJsonView:
 
   case class Config(html: Boolean)
@@ -216,7 +238,7 @@ object RelayJsonView:
       group: Option[RelayGroup.Name]
   )
 
-  given OWrites[RelayPinnedStream] = OWrites: s =>
+  given OWrites[RelayStream] = OWrites: s =>
     Json.obj("name" -> s.name)
 
   given OWrites[SyncLog.Event] = Json.writes

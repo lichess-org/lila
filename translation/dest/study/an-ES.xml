@@ -35,7 +35,6 @@
   <string name="searchByUsername">Buscar per nombre d\'usuario</string>
   <string name="spectator">Espectador</string>
   <string name="contributor">Colaborador</string>
-  <string name="kick">Fer fuera</string>
   <string name="leaveTheStudy">Deixar lo estudio</string>
   <string name="youAreNowAContributor">Agora yes un colaborador</string>
   <string name="youAreNowASpectator">Agora yes un espectador</string>
@@ -47,7 +46,6 @@
   <string name="annotateWithGlyphs">Anotar con iconos</string>
   <string name="theChapterIsTooShortToBeAnalysed">Lo capitol ye masiau curto pa analisar-lo.</string>
   <string name="onlyContributorsCanRequestAnalysis">Nomás los colaboradors d\'o estudio pueden solicitar una analisi per ordinador.</string>
-  <string name="getAFullComputerAnalysis">Obtiene una analisi completa d\'a linia prencipal en o servidor.</string>
   <string name="makeSureTheChapterIsComplete">Asegura-te que lo capitol ye completo. Nomás puede solicitar l\'analisi una vegada.</string>
   <string name="allSyncMembersRemainOnTheSamePosition">Toz los miembros de SYNC son en a mesma posición</string>
   <string name="shareChanges">Comparte cambios con os espectadors y alza-los en o servidor</string>
@@ -95,10 +93,6 @@
   <string name="loadAPositionFromFen">Cargar una posición vía codigo FEN</string>
   <string name="loadAGameFromPgn">Cargar una partida vía codigo PGN</string>
   <string name="automatic">Automatica</string>
-  <plurals name="pasteYourPgnTextHereUpToNbGames" comment="It is possible to create multiple chapters in one go. Please try to convey this using a short translation.">
-    <item quantity="one">Apega aquí lo codigo PGN, %s partida como maximo</item>
-    <item quantity="other">Apega aquí lo codigo PGN, %s partidas como maximo</item>
-  </plurals>
   <string name="urlOfTheGame">URL d\'a partida</string>
   <string name="createChapter">Crear capitol</string>
   <string name="createStudy">Crear estudio</string>
@@ -118,16 +112,13 @@
   <string name="noLetPeopleBrowseFreely">No: permitir que la chent navegue librement</string>
   <string name="pinnedStudyComment">Comentario fixau d\'o estudio</string>
   <string name="start">Prencipiar</string>
-  <string name="save">Alzar</string>
   <string name="clearChat">Limpiar lo chat</string>
   <string name="deleteTheStudyChatHistory">Quiers borrar de verdat lo historial de chat? Esta acción no se puede desfer!</string>
   <string name="deleteStudy">Borrar estudio</string>
   <string name="confirmDeleteStudy" comment="%s is replaced with the name of the study">Seguro que quiers borrar lo estudio? Si lo fas, no se puede desfer. Escribe lo nombre d\'o estudio pa confirmar-lo: %s</string>
   <string name="whereDoYouWantToStudyThat">Án quiers estudiar ixo?</string>
   <string name="goodMove">Buena chugada</string>
-  <string name="mistake">Error</string>
   <string name="brilliantMove">Chugada brilant</string>
-  <string name="blunder">Error grieu</string>
   <string name="interestingMove">Chugada interesant</string>
   <string name="dubiousMove" comment="dubiousMove&#10;A questionable move.">Chugada dubdosa</string>
   <string name="onlyMove" comment="onlyMove&#10;The only possible move. This is a label that can be placed in a study of a past game. It may not technically be the only move, but the only feasible one.">Chugada unica</string>

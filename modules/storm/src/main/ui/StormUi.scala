@@ -11,9 +11,10 @@ import lila.ui.ScalatagsTemplate.{ *, given }
 final class StormUi(helpers: Helpers):
   import helpers.{ *, given }
 
-  def home(data: JsObject, high: Option[StormHigh])(using Context) =
+  def home(data: JsObject, high: Option[StormHigh])(using ctx: Context) =
     Page("Puzzle Storm")
       .css("storm")
+      .css(ctx.pref.hasKeyboardMove.option("keyboardMove"))
       .i18n(_.storm)
       .js(PageModule("storm", data))
       .flag(_.zoom)

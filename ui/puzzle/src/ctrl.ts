@@ -10,7 +10,8 @@ import { parseSquare, parseUci, makeSquare, makeUci, opposite } from 'chessops/u
 import { ctrl as makeKeyboardMove, type KeyboardMove, type KeyboardMoveRootCtrl } from 'keyboard-move';
 import { makeVoiceMove, type VoiceMove } from 'voice';
 
-import { prop, type Prop, propWithEffect, type Toggle, toggle, requestIdleCallbackSafe, myUserId } from 'lib';
+import { prop, type Prop, type Toggle, toggle, requestIdleCallbackSafe, myUserId } from 'lib';
+import AnalysisSession from 'lib/analysis/session';
 import { type Deferred, defer, throttle } from 'lib/async';
 import { CevalCtrl } from 'lib/ceval';
 import type { CevalHandler } from 'lib/ceval/types';
@@ -53,7 +54,6 @@ export default class PuzzleCtrl implements CevalHandler {
   autoNext: StoredProp<boolean>;
   rated: StoredProp<boolean>;
   ground: Prop<CgApi> = prop<CgApi | undefined>(undefined) as Prop<CgApi>;
-  threatMode: Toggle = toggle(false);
   streak?: PuzzleStreak;
   streakFailStorage = storage.make('puzzle.streak.fail');
   session: PuzzleSession;
@@ -62,9 +62,7 @@ export default class PuzzleCtrl implements CevalHandler {
   googlyEyes?: () => DrawShape[];
   keyboardMove?: KeyboardMove;
   voiceMove?: VoiceMove;
-  promotion: PromotionCtrl;
-  keyboardHelp: Prop<boolean>;
-  cgConfig?: CgConfig;
+  private readonly nav: AnalysisSession;
   path: TreePath;
   node: TreeNode;
   nodeList: TreeNode[];
@@ -106,12 +104,9 @@ export default class PuzzleCtrl implements CevalHandler {
     this.session = new PuzzleSession(opts.data.angle.key, myUserId(), !!opts.data.streak);
     this.menu = toggle(false, redraw);
 
+    this.nav = new AnalysisSession(this.redraw, this.withGround);
+
     this.initiate(opts.data);
-    this.promotion = new PromotionCtrl(
-      this.withGround,
-      () => this.withGround(g => g.set(this.cgConfig!)),
-      redraw,
-    );
 
     this.ceval = new CevalCtrl({
       redraw: this.redraw,
@@ -146,7 +141,6 @@ export default class PuzzleCtrl implements CevalHandler {
       onUciHover: this.setAutoShapes,
     });
 
-    this.keyboardHelp = propWithEffect(location.hash === '#keyboard', this.redraw);
     keyboard(this);
     this.report = new Report();
 
@@ -182,10 +176,7 @@ export default class PuzzleCtrl implements CevalHandler {
   };
 
   setPath = (path: TreePath): void => {
-    this.path = path;
-    this.nodeList = this.tree.getNodeList(path);
-    this.node = treeOps.last(this.nodeList)!;
-    this.mainline = treeOps.mainlineNodeList(this.tree.root);
+    this.nav.setPath(this, path);
     this.showHint(false);
   };
 
@@ -321,7 +312,7 @@ export default class PuzzleCtrl implements CevalHandler {
         config.premovable.enabled = true;
       }
     }
-    this.cgConfig = config;
+    this.nav.cgConfig(config);
     return config;
   };
 
@@ -420,7 +411,7 @@ export default class PuzzleCtrl implements CevalHandler {
     else setTimeout(this.instantRevertUserMove, 300);
   };
 
-  applyProgress = (progress: undefined | 'fail' | 'win' | MoveTest): void => {
+  applyProgress = (progress: 'fail' | 'win' | MoveTest): void => {
     if (progress === 'fail') {
       this.lastFeedback = 'fail';
       this.revertUserMove();
@@ -443,7 +434,7 @@ export default class PuzzleCtrl implements CevalHandler {
         this.withGround(this.showGround);
         sent.then(_ => (this.autoNext() ? this.nextPuzzle() : this.startCevalIfEnabled()));
       }
-    } else if (progress) {
+    } else {
       this.lastFeedback = 'good';
       setTimeout(
         () => {
@@ -524,11 +515,7 @@ export default class PuzzleCtrl implements CevalHandler {
   setAutoShapes = (): void =>
     this.withGround(g =>
       g.setAutoShapes([
-        ...computeAutoShapes({
-          ...this,
-          node: this.node,
-          hint: this.hintSquare(),
-        }),
+        ...computeAutoShapes(this),
         ...(this.lastFeedback === 'win' && this.node.outcome()
           ? endgameShapes(
               this.node.fen,
@@ -552,7 +539,7 @@ export default class PuzzleCtrl implements CevalHandler {
 
   private readonly doStartCeval = throttle(800, () => {
     this.ceval.reset();
-    this.ceval.start(this.path, this.nodeList, this.data.puzzle.id, this.threatMode());
+    this.ceval.start(this.path, this.nodeList, this.threatMode(), this.data.puzzle.id);
   });
 
   nextNodeBest = () => treeOps.withMainlineChild(this.node, n => n.eval?.best);
@@ -722,4 +709,12 @@ export default class PuzzleCtrl implements CevalHandler {
     const language = document.documentElement.lang.slice(0, 2);
     return language === 'en' ? path : `/${language}${path}`;
   };
+
+  get threatMode(): Toggle {
+    return this.nav.threatMode;
+  }
+
+  get promotion(): PromotionCtrl {
+    return this.nav.promotion;
+  }
 }

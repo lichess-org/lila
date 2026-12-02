@@ -8,14 +8,14 @@ import scalalib.net.Bearer
 import lila.app.{ *, given }
 import lila.common.HTTPRequest
 import lila.common.Json.given
-import lila.core.id.SessionId
 import lila.core.email.{ UserIdOrEmail, UserStrOrEmail }
+import lila.core.id.SessionId
+import lila.core.misc.AuthCustomUi
 import lila.core.net.ValidReferrer
 import lila.core.security.ClearPassword
-import lila.core.misc.AuthCustomUi
 import lila.memo.RateLimit
 import lila.security.SecurityForm.{ MagicLink, PasswordReset }
-import lila.security.{ FingerPrint, Signup, EmailConfirm, IsPwned }
+import lila.security.{ EmailConfirm, FingerPrint, IsPwned, Signup }
 
 final class Auth(env: Env, accountC: => Account) extends LilaController(env):
 
@@ -66,7 +66,7 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
 
   private def authenticateCookie(sessionId: SessionId, remember: Boolean)(
       result: Result
-  )(using RequestHeader) =
+  )(using Req) =
     result.withCookies(
       env.security.lilaCookie.withSession(remember = remember) {
         _ + (api.sessionIdKey -> sessionId.value) - EmailConfirm.cookie.name
@@ -102,7 +102,7 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
       Firewall:
         def redirectTo(url: String) = if HTTPRequest.isXhr(ctx.req) then Ok(s"ok:$url") else Redirect(url)
         val isRemember = api.rememberForm.bindFromRequest().value | true
-        val isLichobile = HTTPRequest.isLichobile(ctx.req)
+        val isLichobile = HTTPRequest.isLichobile
         if isLichobile && !env.security.lichobileLogin.get() then
           BadRequest(Json.obj("global" -> List("Please use our new mobile app! lichess.org/app")))
         else
@@ -123,15 +123,11 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
                       .isPwned(loginData.password)
                       .flatMap: pwned =>
                         if pwned.yes then chargeLimiters()
-                        val isEmail = EmailAddress.isValid(loginData.username.value)
                         api.loadLoginForm(loginData.username, pwned).flatMap {
                           _.bindFromRequest()
                             .fold(
                               err =>
                                 chargeLimiters()
-                                lila.mon.security.login
-                                  .attempt(isEmail, pwned = pwned.yes, result = false)
-                                  .increment()
                                 negotiate(
                                   lila.security.LoginCandidate.totpError(err) match
                                     case None =>
@@ -161,9 +157,6 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
                                     Unauthorized(jsonError("This account is closed."))
                                   )
                                 case Some(u) =>
-                                  lila.mon.security.login
-                                    .attempt(isEmail, pwned = pwned.yes, result = true)
-                                    .increment()
                                   t3Counter(_.login.success)
                                   env.user.repo.email(u.id).foreach(_.foreach(garbageCollect(u)))
                                   val ref = referrerOr(routes.Lobby.home)
@@ -242,7 +235,7 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
     NoTor:
       Firewall:
         WithProxy: _ ?=>
-          if HTTPRequest.isLichobile(ctx.req)
+          if HTTPRequest.isLichobile
           then
             BadRequest:
               jsonError:
@@ -370,7 +363,7 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
     lila.mon.http.fingerPrint.record(ms)
     api
       .setFingerPrint(ctx.req, FingerPrint(fp))
-      .logFailure(logger, _ => s"FP ${HTTPRequest.print(ctx.req)} $fp")
+      .logFailure(logger, _ => s"FP ${HTTPRequest.print} $fp")
       .flatMapz { hash =>
         (!me.lame).so(for
           otherIds <- api.recentUserIdsByFingerHash(hash).map(_.filterNot(_.is(me)))
@@ -390,7 +383,7 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
       views.auth.passwordReset(form | env.security.forms.passwordReset, fail)
 
   def passwordReset = Open:
-    renderPasswordReset(none, fail = none).map { Ok(_) }
+    renderPasswordReset(none, fail = none).map(Ok(_))
 
   def passwordResetApply =
     OpenBody:
@@ -402,7 +395,7 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
             forms.passwordReset
               .bindFromRequest()
               .fold(
-                err => renderPasswordReset(err.some, fail = "".some).map { BadRequest(_) },
+                err => renderPasswordReset(err.some, fail = "".some).map(BadRequest(_)),
                 data =>
                   env.security.passwordReset
                     .limiter(data.email -> req.ipAddress, badRequest("Too many requests")):
@@ -463,7 +456,12 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
                 _ <- env.security.store.closeAllSessionsOf(user.id)
                 _ <- env.push.browserSub.unsubscribeByUser(user)
                 _ <- env.push.unregisterDevices(user)
-                res <- authenticateUser(user, remember = true, pwned = IsPwned.No)
+                res <- authenticateUser(
+                  user,
+                  remember = true,
+                  pwned = IsPwned.No,
+                  result = Redirect(routes.Lobby.home).some
+                )
               yield
                 lila.mon.user.auth.passwordResetConfirm("success").increment()
                 res
@@ -504,10 +502,7 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
     else
       Firewall:
         consumingToken(token): user =>
-          Ok.async:
-            env.security.loginToken.magicLink
-              .generate(user)
-              .map(views.auth.tokenLoginConfirmation(user, _))
+          Ok.page(views.auth.tokenLoginConfirmation(user, token))
 
   def loginWithTokenPost(token: String) =
     Open:
@@ -548,8 +543,8 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
   }
 
   def apiEmailValidate = ScopedBody() { _ ?=> me ?=>
-    if me.isnt(UserId.t3) then notFound
-    else bindForm(env.security.forms.signup.emailCheck)(jsonFormError, JsonOk(_))
+    me.is(UserId.t3)
+      .so(bindForm(env.security.forms.signup.emailCheck)(jsonFormError, Ok(_)))
   }
 
   private def consumingToken(token: String)(f: UserModel => Fu[Result])(using Context) =
@@ -559,11 +554,11 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
         case None =>
           BadRequest.page:
             import scalatags.Text.all.stringFrag
-            views.site.message("This token has expired.")(stringFrag("Please go back and try again."))
+            views.site.message("This token has expired.")("Please go back and try again.")
         case Some(user) => f(user)
 
   private[controllers] object LoginRateLimit:
-    def apply(id: UserIdOrEmail, req: RequestHeader)(run: RateLimit.Charge => Fu[Result])(using
+    def apply(id: UserIdOrEmail, req: Req)(run: RateLimit.Charge => Fu[Result])(using
         Context
     ): Fu[Result] =
       passwordCost(req).flatMap: cost =>
@@ -581,9 +576,9 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
         ipCost = cost.toInt
       )(me.userId.into(UserIdOrEmail), req)(_ => run)
 
-  private def passwordCost(req: RequestHeader): Fu[Float] =
+  private def passwordCost(req: Req): Fu[Float] =
     env.security.ipTrust
-      .rateLimitCostFactor(req, _.proxyMultiplier(if HTTPRequest.nginxWhitelist(req) then 1 else 2))
+      .rateLimitCostFactor(req, _.proxyMultiplier(if HTTPRequest.ipTier(req).yes then 1 else 2))
 
   private[controllers] def EmailConfirmRateLimit = EmailConfirm.rateLimit[Result]
 

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="gameSetup">Paramètres de la partie</string>
   <string name="challengeAFriend" comment="be mindful how 'friend' translates in gendered languages. look for a more neutral term if there's an issue, or base your translation on a different phrase like 'invite to a game'. keep it short and convey the button's meaning without offense.">Défier un ami</string>
   <string name="playAgainstComputer">Jouer contre l\'ordinateur</string>
   <string name="gameMode">Mode de jeu</string>
@@ -180,11 +179,13 @@
   <string name="drawByMutualAgreement">Partie nulle par accord mutuel</string>
   <string name="fiftyMovesWithoutProgress">Cinquante coups joués sans progrès</string>
   <string name="currentGames">Parties en cours</string>
+  <string name="joined">Inscrit</string>
   <string name="joinedX">Inscription : %s</string>
   <plurals name="nbGames">
     <item quantity="one">%s partie</item>
     <item quantity="other">%s parties</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (%2$s cotée[s])</string>
   <plurals name="ratingXOverYGames">
     <item quantity="one">Classement %1$s après %2$s partie</item>
     <item quantity="other">Classement %1$s après %2$s parties</item>
@@ -282,6 +283,7 @@
     <item quantity="other">%s problèmes</item>
   </plurals>
   <string name="gamesPlayed">Parties jouées</string>
+  <string name="timeSpentPlaying">Temps passé à jouer</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">%s partie avec vous</item>
     <item quantity="other">%s parties avec vous</item>
@@ -438,6 +440,7 @@
   <string name="pasteTheFenStringHere">Coller le FEN ici</string>
   <string name="pasteThePgnStringHere">Coller le PGN ici</string>
   <string name="orUploadPgnFile">Ou téléverser un fichier PGN</string>
+  <string name="selectImage">Sélectionner une image</string>
   <string name="continueFromHere">Continuer depuis cette position</string>
   <string name="toStudy">Étude</string>
   <string name="importGame">Importer une partie</string>
@@ -509,6 +512,7 @@ Amis jouant : %2$s</string>
   <string name="standByX">Appariements des joueurs, tenez-vous prêt %s !</string>
   <string name="pause">Pause</string>
   <string name="resume">Reprendre</string>
+  <string name="stop">Arrêter</string>
   <string name="youArePlaying">Vous êtes en train de jouer !</string>
   <string name="winRate">Taux de victoires</string>
   <string name="performance">Performance</string>
@@ -562,7 +566,7 @@ Amis jouant : %2$s</string>
   <string name="onlineBots">Bots en ligne</string>
   <string name="aboutBotsOnLichess">À propos des bots sur Lichess</string>
   <string name="featuredBots">Bots en vedette</string>
-  <string name="tryPlayingTheseInnovativeChessEngines">Jouez contre ces moteurs d\'échecs novateurs! Ils sont nos favoris.</string>
+  <string name="tryPlayingTheseInnovativeChessEngines">Jouez contre ces moteurs d\'échecs novateurs ! Ils sont nos favoris.</string>
   <string name="communityBots">Bots de la communauté</string>
   <string name="moreChessEnginesCreatedByTheLichessCommunity">Autres moteurs d\'échecs créés par la communauté Lichess. Ils sont hébergés par leurs créateurs et ne sont peut-être pas toujours en ligne.</string>
   <string name="name">Nom</string>
@@ -701,7 +705,7 @@ Amis jouant : %2$s</string>
   <string name="aboutX">À propos de %s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s est un serveur d\'échecs gratuit (%2$s), libre, sans pubs et open source.</string>
   <string name="really">pour de vrai</string>
-  <string name="lichessUpdates">Mises à jour de Lichess</string>
+  <string name="lichessUpdates">Nouvelles Lichess</string>
   <string name="contribute">Contribuer</string>
   <string name="changelog">Changements</string>
   <string name="termsOfService">Conditions d\'utilisation</string>
@@ -829,6 +833,7 @@ Amis jouant : %2$s</string>
   <string name="quickPairing">Appariement rapide</string>
   <string name="lobby">Salon</string>
   <string name="anonymous">Anonyme</string>
+  <string name="yourScoreLabel">Votre résultat</string>
   <string name="yourScore">Votre score : %s</string>
   <string name="language">Langue</string>
   <string name="allLanguages">Toutes les langues</string>
@@ -850,6 +855,8 @@ Amis jouant : %2$s</string>
   <string name="hue">Teinte</string>
   <string name="boardReset">Rétablir les couleurs par défaut</string>
   <string name="pieceSet">Jeu de pièces</string>
+  <string name="showLess">Afficher moins</string>
+  <string name="showMore">Afficher plus</string>
   <string name="embedInYourWebsite">Intégrer dans votre site web</string>
   <string name="usernameAlreadyUsed">Ce nom d\'utilisateur existe déjà, merci d\'en choisir un autre.</string>
   <string name="usernamePrefixInvalid">Le nom d\'utilisateur doit commencer par une lettre.</string>
@@ -996,6 +1003,8 @@ et ont un impact sur le classement des joueurs</string>
   <string name="onlyMembersOfTeam">Seulement les membres de l\'équipe</string>
   <string name="noRestriction">Sans restriction</string>
   <string name="minimumRatedGames">Nombre minimum de parties classées</string>
+  <string name="minimumAccountAge">Âge minimum pour le compte</string>
+  <string name="titledPlayersBypassRestriction">Les joueurs titrés ne sont pas soumis à cette restriction.</string>
   <string name="minimumRating">Classement minimal</string>
   <string name="maximumWeeklyRating">Classement hebdomadaire maximal</string>
   <string name="positionInputHelp">Collez un FEN valide pour commencer chaque partie à partir d\'une position donnée.
@@ -1042,8 +1051,7 @@ Laissez vide pour commencer les parties à partir de la position initiale normal
   <string name="ourEventTips">Nos conseils pour l\'organisation d\'événements</string>
   <string name="instructions">Instructions</string>
   <string name="showMeEverything">Tout afficher</string>
-  <string name="lichessPatronInfo">Lichess est une association à but non lucratif et un logiciel open source entièrement libre.
-Tous les coûts d\'exploitation, le développement et le contenu sont financés uniquement par les dons des utilisateurs.</string>
+  <string name="lichessPatronInfo">Lichess est un organisme de bienfaisance dont le logiciel est libre et gratuit. Son financement repose sur des dons. Ces dons soutiennent les coûts d\'exploitation, de développement et de contenu. Sans la généreuse contribution de la communauté, Lichess ne serait pas en mesure de faire fonctionner le site. Merci de votre soutien!</string>
   <string name="nothingToSeeHere">Rien à voir ici pour le moment.</string>
   <string name="stats">Statistiques</string>
   <string name="accessibility">Accessibilité</string>
@@ -1054,6 +1062,7 @@ Tous les coûts d\'exploitation, le développement et le contenu sont financés 
   <string name="offline" comment="status of a user">hors ligne</string>
   <string name="search">Rechercher</string>
   <string name="clearSearch">Réinitialiser la recherche</string>
+  <string name="searchInX">Rechercher dans \"%s\"</string>
   <string name="thereAreNoResultsForX">Aucun résultat pour \"%s\"</string>
   <string name="tags">Étiquettes</string>
   <string name="enPassant">Prise en passant ?</string>

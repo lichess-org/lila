@@ -53,6 +53,9 @@
   <string name="ratedGame">Sigurohuni se luajtët një lojë me pikë. Lojërat rastësore nuk prekin klasifikimin e lojëtarëve.</string>
   <string name="botRatingAbuse">Në ca rrethana, kur luhet kundër një llogarie robot, një lojë me pikë mund të mos sjellë pikë, nëse përcaktohet se lojtari po abuzon robotin për pikë vlerësimi.</string>
   <string name="errorPage">Faqe gabimi</string>
+  <string name="reportTheBug">Mund ta raportoni:</string>
+  <string name="securityVulnerability">Cenueshmëri sigurie</string>
+  <string name="otherBug">Tjetër e metë</string>
   <string name="learnHowToMakeBroadcasts">Mësoni se si të krijoni transmetimet tuaja në Lichess</string>
   <string name="banAppeal">Apeloni për dëbim ose kufizim IP-je</string>
   <string name="engineAppeal">Program ose shenje hileje</string>
@@ -60,7 +63,7 @@
   <string name="falsePositives">Ndonjëherë ndodhin pozitivë të rremë dhe na ndjeni për këtë.</string>
   <string name="ifLegit">Nëse apelimi juaj është legjitim, do ta heqim dëbimin sa më shpejt të jetë e mundur.</string>
   <string name="accountLost">Por, nëse ju vërtet përdorët ndihmë nga motor shahu, qoftë edhe një herë, atëherë, mjerisht, llogaria juaj humb.</string>
-  <string name="doNotDeny">Mos e mohoni që keni bërë hile. Nëse doni të lejoheni të krijoni një llogari të re, thjesht pranoni atë që bëtë dhe tregoni se e kuptuat që qe gabim.</string>
+  <string name="admitMistakeForNewAccount">Nëse doni të lejoheni të krijoni një llogari të re, atëherë mos mohoni se bëtë me hile. Në vend të kësaj, pranoni çfarë bëtë dhe tregoni se e kuptoni se qe një gabim.</string>
   <string name="otherRestriction">Kufizime të tjera</string>
   <string name="collaboration">Bashkëpunim, ligjore, komerciale</string>
   <string name="monetizing">Nxjerrje Parash Nga Lichess-i</string>

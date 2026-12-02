@@ -68,18 +68,17 @@ export default class SwissCtrl {
     this.pages[data.page] = this.readStanding(data).players;
   };
 
-  setPage = (page: number | undefined) => {
+  setPage = (page?: number) => {
     if (page && page !== this.page && page >= 1 && page <= this.pager().nbPages) {
       this.page = page;
       xhr.loadPage(this, page);
     }
   };
 
-  toggleFocusOnMe = () => {
-    if (this.data.me) {
-      this.focusOnMe = !this.focusOnMe;
-      if (this.focusOnMe) this.scrollToMe();
-    }
+  userScrollToMe = () => {
+    if (!this.data.me) return;
+    this.focusOnMe = true;
+    this.scrollToMe();
   };
 
   toggleSearch = () => (this.searching = !this.searching);

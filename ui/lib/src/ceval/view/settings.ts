@@ -23,7 +23,7 @@ import {
 
 import type { CevalCtrl } from '../ctrl';
 
-export const searchTicks: number[] = [2, 4, 6, 8, 10, 12, 15, 20, 30];
+export const searchTicks: number[] = [1, 2, 4, 6, 8, 10, 12, 15, 20, 30];
 if (!isMobile()) searchTicks.push(60, 120, 300, Number.POSITIVE_INFINITY);
 
 export function renderCevalSettings(ctrl: CevalHandler): VNode | null {
@@ -212,21 +212,26 @@ function engineSelection(ctrl: CevalHandler) {
     nonStandardMaterial: ceval.nonStandardMaterial,
   });
   const external = ceval.engines.external();
+  const selectEngine = (id: string) => {
+    ceval.selectEngine(id);
+    ctrl.startCevalIfEnabled();
+  };
 
   return div('.setting', [
     label({ for: 'select-engine' }, i18n.site.engine),
-    engineSelect(engines, active?.id, id => {
-      ceval.selectEngine(id);
-      ctrl.startCevalIfEnabled();
-    }),
+    engineSelect(engines, active?.id, selectEngine),
     external &&
       button('.button.button-red.button-empty', {
         ...dataIcon(licon.Trash),
         title: 'Delete external engine',
         hook: bind('click', async e => {
           (e.currentTarget as HTMLElement).blur();
-          if (await confirm('Remove external engine?'))
-            ceval.engines.deleteExternal(external.id).then(ok => ok && ceval.opts.redraw());
+          const id = ceval.engines.external()?.id;
+          if (!id || !(await confirm('Remove external engine?'))) return;
+          if (await ceval.engines.deleteExternal(id)) {
+            selectEngine(ceval.engines.active()?.id ?? '');
+            ceval.opts.redraw();
+          }
         }),
       }),
     button('.engine-info-button', {
@@ -255,7 +260,9 @@ export function engineSelect(
   return select(
     `#${id}`,
     { hook: bind('change', event => onChange((event.target as HTMLSelectElement).value)) },
-    engines.map(engine => option({ value: engine.id, selected: activeId === engine.id }, engine.name)),
+    engines.map(engine =>
+      option({ key: engine.id, value: engine.id, selected: activeId === engine.id }, engine.name),
+    ),
   );
 }
 
@@ -264,6 +271,7 @@ function engineInfo(engines: EngineInfo[]) {
   const engineHtml = (e: EngineInfo) =>
     `<li>${e.name} ${e.url ? `<a href="${e.url}" target="_blank">source</a>` : ''}</li>`;
   domDialog({
+    closeButton: true,
     class: 'engine-info-popup',
     easyClose: 'clickOutside',
     htmlText: $html`

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="gameSetup">Spieleinstellungen</string>
   <string name="challengeAFriend" comment="be mindful how 'friend' translates in gendered languages. look for a more neutral term if there's an issue, or base your translation on a different phrase like 'invite to a game'. keep it short and convey the button's meaning without offense.">Einen Freund herausfordern</string>
   <string name="playAgainstComputer">Gegen den Computer spielen</string>
   <string name="gameMode">Spielmodus</string>
@@ -180,11 +179,13 @@
   <string name="drawByMutualAgreement">Remis durch Einigung</string>
   <string name="fiftyMovesWithoutProgress">50 Züge ohne Spielfortschritt</string>
   <string name="currentGames">Laufende Partien</string>
+  <string name="joined">Beigetreten</string>
   <string name="joinedX">Ist %s beigetreten</string>
   <plurals name="nbGames">
     <item quantity="one">%s Partie</item>
     <item quantity="other">%s Partien</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (%2$s gewertet)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="one">%1$s-Wertung aus %2$s Partien</item>
     <item quantity="other">%1$s-Wertung aus %2$s Partien</item>
@@ -282,6 +283,7 @@
     <item quantity="other">%s Aufgaben</item>
   </plurals>
   <string name="gamesPlayed">Gespielte Partien</string>
+  <string name="timeSpentPlaying">Gesamtspielzeit</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">%s Partie mit dir</item>
     <item quantity="other">%s Partien mit dir</item>
@@ -439,6 +441,7 @@ Wenn du gewertete Partien spielst, wird die Stabilität erhöht.</string>
   <string name="pasteTheFenStringHere">Füge den FEN-Text hier ein</string>
   <string name="pasteThePgnStringHere">Füge den PGN-Text hier ein</string>
   <string name="orUploadPgnFile">Oder lade eine PGN-Datei hoch</string>
+  <string name="selectImage">Bild auswählen</string>
   <string name="continueFromHere">Von hier aus weiterspielen</string>
   <string name="toStudy">Studie</string>
   <string name="importGame">Partie importieren</string>
@@ -510,6 +513,7 @@ Freunde am Spielen: %2$s</string>
   <string name="standByX">Die Turnier-Paarungen werden zugeteilt. Fertig machen zum Start, %s!</string>
   <string name="pause">Pausieren</string>
   <string name="resume">Fortsetzen</string>
+  <string name="stop">Stopp</string>
   <string name="youArePlaying">Dein Spiel beginnt!</string>
   <string name="winRate">Gewinnrate</string>
   <string name="performance">Turnierleistung</string>
@@ -702,7 +706,7 @@ Freunde am Spielen: %2$s</string>
   <string name="aboutX">Über %s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s ist ein freier, quelloffener Schachserver. Kostenlos (%2$s) und ohne Werbung.</string>
   <string name="really">wirklich</string>
-  <string name="lichessUpdates">Lichess-Updates</string>
+  <string name="lichessUpdates">Lichess-Feed</string>
   <string name="contribute">Mitmachen</string>
   <string name="changelog">Änderungsverlauf</string>
   <string name="termsOfService">AGB</string>
@@ -830,6 +834,7 @@ Freunde am Spielen: %2$s</string>
   <string name="quickPairing">Schnelles Spiel</string>
   <string name="lobby">Lobby</string>
   <string name="anonymous">Anonym</string>
+  <string name="yourScoreLabel">Dein Ergebnis</string>
   <string name="yourScore">Punktestand: %s</string>
   <string name="language">Sprache</string>
   <string name="allLanguages">Alle Sprachen</string>
@@ -851,6 +856,8 @@ Freunde am Spielen: %2$s</string>
   <string name="hue">Farbton</string>
   <string name="boardReset">Farben auf Standardwerte zurücksetzen</string>
   <string name="pieceSet">Figurenstil</string>
+  <string name="showLess">Weniger anzeigen</string>
+  <string name="showMore">Mehr anzeigen</string>
   <string name="embedInYourWebsite">In Webseite einbetten</string>
   <string name="usernameAlreadyUsed">Dieser Benutzername ist bereits vergeben. Bitte versuche es mit einem anderen.</string>
   <string name="usernamePrefixInvalid">Der Benutzername muss mit einem Buchstaben beginnen.</string>
@@ -997,6 +1004,8 @@ und beeinflussen die Wertungszahl der Spieler</string>
   <string name="onlyMembersOfTeam">Nur Teammitglieder</string>
   <string name="noRestriction">Keine Einschränkung</string>
   <string name="minimumRatedGames">Mindestanzahl gewerteter Partien</string>
+  <string name="minimumAccountAge">Mindestalter des Kontos</string>
+  <string name="titledPlayersBypassRestriction">Für Titelträger gilt diese Regelung nicht.</string>
   <string name="minimumRating">Niedrigste Wertungszahl</string>
   <string name="maximumWeeklyRating">Höchste Wertungszahl in dieser Woche</string>
   <string name="positionInputHelp">Füge eine gültige FEN ein, um jede Partie aus einer gegebenen Stellung zu beginnen.
@@ -1043,8 +1052,7 @@ Leer lassen, um Partien von der normalen Ausgangsstellung aus zu starten.</strin
   <string name="ourEventTips">Unsere Tipps für die Organisation von Veranstaltungen</string>
   <string name="instructions">Anleitung</string>
   <string name="showMeEverything">Alles zeigen</string>
-  <string name="lichessPatronInfo">Lichess ist eine Wohltätigkeitsorganisation und eine völlig kostenlose/freie Open-Source-Software.
-Alle Betriebskosten, Entwicklung und Inhalte werden ausschließlich durch Benutzerspenden finanziert.</string>
+  <string name="lichessPatronInfo">Lichess ist eine Wohltätigkeitsorganisation und eine völlig kostenlose und freie Open-Source-Software. Wir sind auf Spenden unserer Nutzer bei Betriebskosten, der Entwicklung und bei der Content-Erstellung angewiesen. Ohne unsere großzügige Community wären wir nicht in der Lage, die Seite am Laufen zu halten. Vielen Dank, dass du uns beigetreten bist!</string>
   <string name="nothingToSeeHere">Im Moment gibt es hier nichts zu sehen.</string>
   <string name="stats">Statistiken</string>
   <string name="accessibility">Barrierefreiheit</string>
@@ -1055,6 +1063,7 @@ Alle Betriebskosten, Entwicklung und Inhalte werden ausschließlich durch Benutz
   <string name="offline" comment="status of a user">offline</string>
   <string name="search">Suchen</string>
   <string name="clearSearch">Neue Suche</string>
+  <string name="searchInX">Suche in \"%s\"</string>
   <string name="thereAreNoResultsForX">Keine Ergebnisse für \"%s\"</string>
   <string name="tags">Schlagwörter</string>
   <string name="enPassant">En passant</string>

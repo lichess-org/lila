@@ -40,7 +40,6 @@ export interface BaseEngineInfo {
   url?: string;
   variants?: Rules[];
   supportsNonStandardMaterial?: boolean;
-  minThreads: number;
   maxThreads: number;
   maxHash?: number;
   maxMovetime?: number;
@@ -62,6 +61,7 @@ export interface ExternalEngineInfoFromServer extends BaseEngineInfo {
 export interface ExternalEngineInfo extends ExternalEngineInfoFromServer {
   tech: 'EXTERNAL';
   preferred: true;
+  minThreads: number;
 }
 
 export interface BrowserEngineInfo extends BaseEngineInfo {
@@ -72,6 +72,7 @@ export interface BrowserEngineInfo extends BaseEngineInfo {
   requires: Feature[];
   obsoletedBy?: Feature;
   preferred?: boolean;
+  minThreads: number;
 }
 
 export type EngineInfo = BrowserEngineInfo | ExternalEngineInfo;

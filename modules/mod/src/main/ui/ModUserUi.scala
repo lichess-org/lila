@@ -4,11 +4,10 @@ package ui
 import lila.core.perm.Permission
 import lila.core.playban.RageSit
 import lila.evaluation.Display
-import lila.ui.*
-import lila.user.{ ClosedFlags, WithPerfsAndEmails }
-
-import lila.ui.ScalatagsTemplate.{ *, given }
 import lila.report.Report
+import lila.ui.*
+import lila.ui.ScalatagsTemplate.{ *, given }
+import lila.user.{ ClosedFlags, WithPerfsAndEmails }
 
 def mzSection(key: String): Tag =
   div(cls := s"mz-section mz-section--$key", dataRel := key, id := s"mz_$key")
@@ -278,8 +277,7 @@ final class ModUserUi(helpers: Helpers, modUi: ModUi, mailerEventsUrl: Url):
               href := mailerEventsUrl.value +
                 List(
                   emails.current.so(_.value),
-                  emails.previous.map(_.value).mkString("+OR+"),
-                  u.username.value
+                  emails.previous.map(_.value).mkString("+OR+")
                 ).filter(_.nonEmpty).mkString("+OR+"),
               target := "_blank",
               title := "View email history",
