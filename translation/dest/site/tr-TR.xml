@@ -185,6 +185,7 @@
     <item quantity="one">%s oynanan oyun</item>
     <item quantity="other">%s oynanan oyun</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (%2$s puanlı)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="one">%2$s oyun üzerinden %1$s puanı</item>
     <item quantity="other">%2$s oyun üzerinden %1$s puanı</item>
@@ -314,7 +315,7 @@
   <string name="rated">Puanlı</string>
   <string name="casualTournament">Puansız</string>
   <string name="ratedTournament">Puanlı</string>
-  <string name="thisGameIsRated">Bu oyun derecelidir</string>
+  <string name="thisGameIsRated">Bu oyun puanlıdır</string>
   <string name="rematch">Yeniden oyna</string>
   <string name="rematchOfferSent">Yeniden oynama teklifi yollandı</string>
   <string name="rematchOfferAccepted">Yeniden oynama teklifi kabul edildi</string>
@@ -395,7 +396,7 @@
   <string name="noDrawBeforeSwissLimit">Bir İsviçre sistemi turnuvasında 30 hamle oynanmadan beraberlik teklif edemezsiniz.</string>
   <string name="thematic">Tematik</string>
   <plurals name="moreThanNbRatedGames">
-    <item quantity="one">≥ %s dereceli maç</item>
+    <item quantity="one">≥ %s puanlı maç</item>
     <item quantity="other">≥ %s dereceli maç</item>
   </plurals>
   <plurals name="moreThanNbPerfRatedGames">
@@ -403,7 +404,7 @@
     <item quantity="other">≥ %1$s puanlı %2$s maçı</item>
   </plurals>
   <plurals name="needNbMorePerfGames">
-    <item quantity="one">%1$s tane daha dereceli %2$s oynamanız gerekiyor</item>
+    <item quantity="one">%1$s tane daha puanlı %2$s oynamanız gerekiyor</item>
     <item quantity="other">%1$s tane daha dereceli %2$s oynamanız gerekiyor</item>
   </plurals>
   <plurals name="needNbMoreGames">
