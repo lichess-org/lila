@@ -108,7 +108,7 @@ final class Appeal(env: Env, reportC: => report.Report, userC: => User) extends 
       data =>
         for
           r <- env.appeal.api.postChoiceEvent(appeal, data)
-          _ <- (asMod && r.exists(a => a.isClosed || a.awaitingUser))
+          _ <- (asMod && r.exists(shouldReleaseInquiry))
             .so(env.report.api.inquiries.toggle(Right(appeal.user)).void)
         yield r.fold(BadRequest)(_ => eventRedirect(appeal, asMod))
     )
@@ -119,7 +119,7 @@ final class Appeal(env: Env, reportC: => report.Report, userC: => User) extends 
       data =>
         for
           r <- env.appeal.api.postFreeResponseEvent(appeal, data)
-          _ <- (asMod && r.exists(a => a.isClosed || a.awaitingUser))
+          _ <- (asMod && r.exists(shouldReleaseInquiry))
             .so(env.report.api.inquiries.toggle(Right(appeal.user)).void)
         yield r.fold(BadRequest)(_ => eventRedirect(appeal, asMod))
     )
@@ -143,6 +143,9 @@ final class Appeal(env: Env, reportC: => report.Report, userC: => User) extends 
     yield
       if dismiss then Redirect(routes.Appeal.modQueue)
       else Redirect(appeal.modShowUrl).flashSuccess("Reply sent")
+
+  private def shouldReleaseInquiry(appeal: AppealModel) =
+    appeal.isClosed || appeal.awaitingUser || appeal.nextNode.isEmpty
 
   private def eventRedirect(appeal: AppealModel, asMod: Boolean) =
     if asMod then Redirect(appeal.modShowUrl)
