@@ -36,6 +36,7 @@
   <string name="takebacksWithOpponentApproval">Vrácení tahu (s protihráčovým souhlasem)</string>
   <string name="inCasualGamesOnly">Pouze v hrách \"jen tak\"</string>
   <string name="promoteToQueenAutomatically">Automaticky vyměnit za dámu</string>
+  <string name="explainPromoteToQueenAutomatically">Při povyšování figurky podržet klávesu Ctrl pro dočasné vypnutí automatického povýšení na královnu</string>
   <string name="whenPremoving">Při předtahu</string>
   <string name="claimDrawOnThreefoldRepetitionAutomatically">Automaticky vyžádat remízu při trojím opakování pozice</string>
   <string name="whenTimeRemainingLessThanThirtySeconds">Když zbývající čas &lt; 30 sekund</string>
@@ -71,6 +72,7 @@
   <string name="blindfold" comment="As in Blindfold chess">Páska přes oči</string>
   <string name="showClockOnTheLeft" comment="During the game on a mobile device, show the clock on the left side of the screen. Only applies to mobile devices.">Zobrazit vlevo na mobilních zařízeních</string>
   <string name="inlineNotation">Řádková notace</string>
+  <string name="showMainlineAnalysis">Zobrazit analýzu hlavní linky</string>
   <string name="showBestMoveArrows">Zobrazit šipky nejlepšího tahu</string>
   <string name="showManeuverArrows">Zobrazit šipky manévru</string>
   <string name="showGauge">Zobrazit měřítko hodnocení</string>
@@ -80,10 +82,18 @@
   <string name="showUndefendedPieces">Zobrazit nebráněné figury</string>
   <string name="showPinnedPieces">Zobrazit „připnuté“ figury</string>
   <string name="showCheckableKing">Zobrazit krále v šachu</string>
+  <string name="showTrappedPieces">Zobrazit polapené figurky</string>
   <string name="disclosureMode">Povolit skrývání variant</string>
   <string name="generalSettings">Obecné</string>
   <string name="moveListSettings">Seznam tahů</string>
   <string name="boardSettings">Šachovnice</string>
   <string name="analysisSettings">Nastavení analýzy</string>
+  <string name="maneuverArrowsHelp">Posloupnost tahů počítače pro jednu figurku</string>
   <string name="hoverOverSettingLabelsForHelp">Najeďte kurzorem na popisky nastavení pro zobrazení nápovědy</string>
+  <string name="network">Síť</string>
+  <string name="youAreCurrentlyUsingDirectRouting">Momentálně používáte přímé směrování.</string>
+  <string name="youAreCurrentlyUsingCdnRouting">Momentálně používáte směrování přes CDN (síť pro doručování obsahu).</string>
+  <string name="frequentDisconnectsAdvice">V případě častých ztrát připojení zkuste změnit způsob směrování.</string>
+  <string name="useDirectRouting">Použít přímé směrování</string>
+  <string name="useCdnRouting">Použít směrování přes CDN</string>
 </resources>

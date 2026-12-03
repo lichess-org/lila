@@ -192,6 +192,7 @@
   <string name="drawByMutualAgreement">Нічия за спільною згодою</string>
   <string name="fiftyMovesWithoutProgress">П\'ятдесят ходів без прогресу</string>
   <string name="currentGames">Поточні партії</string>
+  <string name="joined">Приєднався</string>
   <string name="joinedX">Приєднався %s</string>
   <plurals name="nbGames">
     <item quantity="one">%s гра</item>
@@ -199,6 +200,7 @@
     <item quantity="many">%s ігор</item>
     <item quantity="other">%s ігор</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (%2$s рейтингових)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="one">Рейтинг %1$s за %2$s партію</item>
     <item quantity="few">Рейтинг %1$s за %2$s партії</item>
@@ -310,6 +312,7 @@
     <item quantity="other">%s задач</item>
   </plurals>
   <string name="gamesPlayed">Ігор зіграно</string>
+  <string name="timeSpentPlaying">Проведено часу у грі</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">%s партія з вами</item>
     <item quantity="few">%s партії з вами</item>
@@ -908,6 +911,7 @@
   <string name="quickPairing">Швидкий старт</string>
   <string name="lobby">Лобі</string>
   <string name="anonymous">Анонім</string>
+  <string name="yourScoreLabel">Ваш рахунок</string>
   <string name="yourScore">Ваш рахунок: %s</string>
   <string name="language">Мова</string>
   <string name="allLanguages">Усі мови</string>

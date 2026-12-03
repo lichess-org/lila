@@ -173,6 +173,7 @@
   <string name="drawByMutualAgreement">合意によるドロー</string>
   <string name="fiftyMovesWithoutProgress">50 手中駒取りもポーンの手もなし</string>
   <string name="currentGames">現在対局中</string>
+  <string name="joined">登録日</string>
   <string name="joinedX">参加日：%s</string>
   <plurals name="nbGames">
     <item quantity="other">%s 局</item>
@@ -961,6 +962,8 @@
   <string name="onlyMembersOfTeam">チームメンバーのみ</string>
   <string name="noRestriction">制限なし</string>
   <string name="minimumRatedGames">必要対局数（レート戦）</string>
+  <string name="minimumAccountAge">最小アカウント歴</string>
+  <string name="titledPlayersBypassRestriction">タイトル保持者にはこの制限は適用されません。</string>
   <string name="minimumRating">レーティング下限</string>
   <string name="maximumWeeklyRating">レーティング上限（週内）</string>
   <string name="positionInputHelp">有効な FEN をペーストすると全対局がその局面から始まります。
