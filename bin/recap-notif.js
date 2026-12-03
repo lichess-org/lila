@@ -129,7 +129,7 @@ async function sendToRandomOfflinePlayers() {
       for (const u of newUsers) await sendToUser(u);
       if (user && countAll % 1000 === 0) {
         console.log(
-          `+ ${countSent - lastPrinted} = S:${countSent},P:${countPush} / ${countAll} | ${user.createdAt.toLocaleDateString('fr')}`,
+          `${user.createdAt.toLocaleDateString('fr')} + ${countSent - lastPrinted} = S:${countSent},P:${countPush} / ${countAll}`,
         );
         lastPrinted = countSent;
       }
@@ -152,7 +152,7 @@ async function sendToRandomOfflinePlayers() {
 
 await sendToRandomOfflinePlayers();
 
-console.log('Dry  :' + dry);
+console.log('Dry : ' + dry);
 console.log('Scan: ' + countAll);
 console.log('Sent: ' + countSent);
 console.log('Push: ' + countPush);
