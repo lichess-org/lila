@@ -1,10 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="permPublicName">Veřejná</string>
+  <string name="permPublicDesc">Zobrazovat se jako vůdce na stránce týmu</string>
   <string name="permSettingsName">Nastavení</string>
+  <string name="permSettingsDesc">Upravit předvolby a popis týmu</string>
   <string name="permTourName">Turnaje</string>
+  <string name="permTourDesc">Vytvářet, spravovat a přidávat se k týmovým turnajům</string>
+  <string name="permCommName">Moderace</string>
+  <string name="permCommDesc">Moderovat fórum a týmový chat</string>
+  <string name="permRequestName">Žádosti</string>
+  <string name="permRequestDesc">Přijímat či odmítat žádosti</string>
+  <string name="permPmAllName">Aktuality</string>
+  <string name="permPmAllDesc">Zasílat aktuality členům týmu</string>
+  <string name="permRemoveName">Odstraňování</string>
+  <string name="permRemoveDesc">Odstraňovat členy z týmu</string>
+  <string name="permAdminName">Správa</string>
+  <string name="permAdminDesc">Spravovat oprávnění vedoucích</string>
+  <string name="demoteLeaderNote">Pro ponížení role vedoucímu mu odeberte veškerá oprávnění.</string>
   <string name="manuallyReviewAdmissionRequests">Ruční přezkoumání žádostí o přijetí</string>
+  <string name="manuallyReviewAdmissionRequestsHelp">Je-li zaškrtnuto, budou hráči muset o přijetí do týmu požádat. Žádost můžete přijmout, nebo zamítnout.</string>
+  <string name="hideMembersDesc" comment="Checkbox label: option to hide the team member list from non-members">Schovat seznam členů před hráči, kteří nejsou v tomto týmu.</string>
   <string name="onlyLeaderLeavesTeam">Prosím přidejte jiného vedoucího týmu před opuštěním, nebo tým smažte.</string>
+  <string name="removeSomeone">Odstranit hráče</string>
+  <string name="whoToRemove">Koho chcete z týmu odstranit?</string>
+  <string name="blockedUsers">Zablokovaní uživatelé</string>
+  <string name="blockedUsersDesc">Zadejte jedno uživatelské jméno na řádek. Těmto hráčům bude automaticky odepřeno přijetí do týmu.</string>
   <plurals name="xJoinRequests">
     <item quantity="one">%s Žádost o připojení</item>
     <item quantity="few">%s Žádosti o připojení</item>
@@ -13,14 +33,21 @@
   </plurals>
   <string name="declinedRequests">Odmítnuté žádosti</string>
   <string name="newTeamUpdate">Nová týmová zpráva</string>
+  <string name="teamUpdatesPerWeek">Za týden můžete odeslat až %1$s týmových aktualit. Do %3$s Vám zbývá &lt;strong&gt;%2$s&lt;/strong&gt;.</string>
   <string name="youWayWantToLinkOneOfTheseTournaments">Možná budete chtít připojit jeden z těchto nadcházejících turnajů?</string>
   <string name="teamIntroductionHelp">Stručný popis viditelný v seznamech týmů. Až 200 znaků.</string>
   <string name="teamDescriptionHelp">Kompletní popis viditelný na stránce týmu.</string>
   <string name="closeTeam">Zavřít tým</string>
   <string name="closeTeamDescription">Zavřít tým navždy.</string>
+  <string name="forumVisibilityHelp">Kdo může vidět týmové fórum na stránce týmu?&lt;br&gt;Pouze členové týmu mohou přidávat příspěvky na týmové fórum.</string>
+  <string name="forumVisibilityNone">Skrýt fórum</string>
   <string name="listTheTeamsThatWillCompete">Uveďte týmy, které se zúčastní této bitvy.</string>
   <string name="thisTeamBattleIsOver">Tento turnaj skončil a týmy již nemohou být aktualizovány.</string>
   <string name="oneTeamPerLine">Jeden tým na řádek. Použijte automatické dokončování.</string>
+  <string name="oneTeamPerLineHelp">Tento seznam můžete zkopírovat a vložit do jiného turnaje!
+
+Tým nemůžete z turnaje odebrat, pokud se už do turnaje přidal některý z hráčů.</string>
   <string name="numberOfLeadsPerTeam">Počet vedoucích na tým. Součet jejich dosažených výsledků je výsledkem týmu.</string>
   <string name="numberOfLeadsPerTeamHelp">Tuto hodnotu byste po zahájení turnaje neměli měnit!</string>
+  <string name="teamIntroPrompt">Povězte ostatním o svém týmu!</string>
 </resources>

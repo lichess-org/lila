@@ -50,6 +50,7 @@
   <string name="numberOfRounds">Počet kol</string>
   <string name="numberOfRoundsHelp">Lichý počet kol umožňuje hrát vyváženě oběma barvami.</string>
   <string name="roundInterval">Interval mezi koly</string>
+  <string name="customPairings">Vlastní párování</string>
   <string name="forbiddenPairings">Tato možnost zabraňuje párování určitých hráčů</string>
   <string name="forbiddenPairingsHelp">Jména hráčů, kteří nesmí spolu hrát (například sourozenci). Dvě jména na řádek, oddělená mezerou.</string>
   <string name="manualPairings">Manuální párování v příštím kole</string>
@@ -97,6 +98,7 @@ Správce švýcarského turnaje může rozhodnout, zda hráče nechá znovu při
 Hráči, kteří se připojí pozdě, dostanou jeden bod zdarma i když se nezúčastní více kol.</string>
   <string name="willSwissReplaceArenasQ">Nahradí švýcarské turnaje arény?</string>
   <string name="willSwissReplaceArenasA">Ne, obojí má svůj účel.</string>
+  <string name="canPlayRoundRobinTournaments" comment="roundRobinQ&#10;&#10;Round-robin is a simple tournament format with some similarities to Swiss. It is not supported by Lichess.">Mohu na Lichess hrát turnaje v systému každý-s-každým?</string>
   <string name="roundRobinA">Rádi bychom ho přidali, ale bohužel dobře nefunguje online.
 Důvodem je, že nelze spravedlivě naložit s hráči, kteří opustí turnaj předčasně. Nelze očekávat, že všichni hráči budou hrát všechny své hry na online události. To se prostě nestane a v důsledku toho by byly turnaje hrané každý s každým nespravedlivé, což popírá důvod jejich existence.
 Nejvíce se tomu blíží Švýcarský systém s velkým počtem kol, kdy je možné spárovat všechny hráče během doby turnaje.</string>

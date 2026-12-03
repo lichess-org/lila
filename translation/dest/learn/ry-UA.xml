@@ -93,5 +93,27 @@
   <string name="attackYourOpponentsKing">Атакуйте короля противника так, убы го не мож было защитити!</string>
   <string name="mateInOneComplete">Ґратулації! Сяк вы и будете побіждати!</string>
   <string name="intermediate">Середньый уровинь</string>
+  <string name="boardSetup">Позіції фіґуры</string>
+  <string name="howTheGameStarts">Як ся зачинат партія</string>
+  <string name="boardSetupIntro">Дві армії ся стрічавут, ріхтівні д битці.</string>
+  <string name="thisIsTheInitialPosition">Се стартова позіція в шахматах! Походіт хоть як, убы продовжити.</string>
+  <string name="firstPlaceTheRooks">Раз покладіт туры! Уни стоят на краях.</string>
+  <string name="thenPlaceTheKnights">Пак покладіт коню! Уни стоят пиля тур.</string>
+  <string name="placeTheBishops">Покладіт слону! Уни стоят коло коний.</string>
+  <string name="placeTheQueen">Покладіт королеву! Уна любит свуй цвіт.</string>
+  <string name="placeTheKing">Покладіт короля! Ун стойит пиля королевы.</string>
+  <string name="pawnsFormTheFrontLine">Пішакы стоят на переднюй лінії. Походіт хоть як.</string>
+  <string name="boardSetupComplete">Ґратулації! Вы знаєте як розкласти фіґуры на шахматнуй дощці.</string>
+  <string name="castling">Рокіровка</string>
+  <string name="enPassant">Битя на проходови</string>
+  <string name="theSpecialKingMove">Особый ход короля</string>
+  <string name="castlingIntro">Покладіт свого короля в безпечноє місто и выведіт туру в атаку!</string>
+  <string name="castleKingSide">Посуньте свого короля на дві кліткы до туры королювського фланґа про курту рокіровку!</string>
+  <string name="castleQueenSide">Посуньте свого короля на дві кліткы до туры дамового фланґа про довгу рокіровку!</string>
+  <string name="theKnightIsInTheWay">Кунь у путьови! Походіт коньом, а пак зробіт курту рокіровку.</string>
+  <string name="castleKingSideMovePiecesFirst">Курта рокіровка! Раз вам треба походити фіґурами.</string>
+  <string name="castleQueenSideMovePiecesFirst">Довга рокіровка! Раз вам треба походити фіґурами.</string>
+  <string name="youCannotCastleIfMoved">Вы ся не можете рокіровати, кідь король вадь тура вже походили.</string>
+  <string name="youCannotCastleIfAttacked">Вы ся не можете рокіровати, кідь король пуд шахом. Раз защитіт путь короля, а пак ся рокіруйте!</string>
   <string name="next">Дале</string>
 </resources>

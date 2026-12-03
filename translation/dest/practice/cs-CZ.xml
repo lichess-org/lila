@@ -1,2 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<resources>
+  <string name="makesPerfect">opakování, matka moudrosti</string>
+  <string name="signUpToSaveYourProgress">Zaregistrujte se pro uložení postupu</string>
+  <string name="secHeadCheckmates">Šachy maty</string>
+  <string name="secHeadFundamentalTactics">Základní taktika</string>
+  <string name="secHeadAdvancedTactics">Pokročilá taktika</string>
+  <string name="secHeadPawnEndgames">Koncová hra s pěšci</string>
+  <string name="secHeadRookEndgames">Koncová hra s věžemi</string>
+  <string name="stNamPieceCheckmatesI">Šachy maty s figurkami I</string>
+  <string name="stNamCheckmatePatternsI">Šachmatové vzory I</string>
+  <string name="stNamCheckmatePatternsII">Šachmatové vzory II</string>
+  <string name="stNamCheckmatePatternsIII">Šachmatové vzory III</string>
+  <string name="stNamCheckmatePatternsIV">Šachmatové vzory IV</string>
+  <string name="stNamPieceCheckmatesII">Šachy maty s figurkami II</string>
+  <string name="stNamKnightAndBishopMate">Šach mat s koněm a střelcem</string>
+  <string name="stNamThePin">Vazba</string>
+  <string name="stNamTheFork">Vidlička</string>
+  <string name="stNamDiscoveredAttacks">Odhalené útoky</string>
+  <string name="stNamDoubleCheck">Dvojitý šach</string>
+  <string name="stNamOverloadedPieces">Přehlcené Figurky</string>
+  <string name="stNamZwischenzug">Zwischenzug</string>
+  <string name="stNamZugzwang">Zugzwang</string>
+  <string name="stNamDesperado">Desperado</string>
+  <string name="stNamCounterCheck">Protišach</string>
+  <string name="stNamKeySquares">Klíčová pole</string>
+  <string name="stNamBasicRookEndgames">Základní koncové hry s věžemi</string>
+  <string name="stDesBasicCheckmates">Základní šachy maty</string>
+  <string name="stDesInteractiveLesson">Interaktivní lekce</string>
+  <string name="stDesAVeryPowerfulTactic">Silná taktika</string>
+  <string name="stDesTheyHaveTooMuchWork">Mají příliš práce</string>
+  <string name="stDesInBetweenMoves">Mezitahy</string>
+  <string name="stDesAttackingThroughAnEnemyPiece">Útok skrz nepřátelskou figurku</string>
+</resources>
