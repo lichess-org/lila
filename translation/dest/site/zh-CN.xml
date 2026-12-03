@@ -173,10 +173,12 @@
   <string name="drawByMutualAgreement">双方同意和棋</string>
   <string name="fiftyMovesWithoutProgress">五十步规则</string>
   <string name="currentGames">正在对局</string>
+  <string name="joined">加入时间</string>
   <string name="joinedX">于 %s 加入</string>
   <plurals name="nbGames">
     <item quantity="other">%s 场对局</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (%2$s 排位)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="other">%2$s 场对局后的 %1$s 等级分</item>
   </plurals>
@@ -267,6 +269,7 @@
     <item quantity="other">%s 道谜题</item>
   </plurals>
   <string name="gamesPlayed">已进行对局数</string>
+  <string name="timeSpentPlaying">对弈总时</string>
   <plurals name="nbGamesWithYou">
     <item quantity="other">与您进行了 %s 场对局</item>
   </plurals>
@@ -793,6 +796,7 @@
   <string name="quickPairing">快速匹配</string>
   <string name="lobby">大厅</string>
   <string name="anonymous">匿名</string>
+  <string name="yourScoreLabel">您的得分</string>
   <string name="yourScore">您的得分：%s</string>
   <string name="language">语言</string>
   <string name="allLanguages">所有语言</string>

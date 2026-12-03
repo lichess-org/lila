@@ -57,7 +57,7 @@ function wireMarkdownTextarea(markdown: HTMLElement) {
     previewTab.classList.remove('active');
     writeTab.classList.add('active');
     uploadBtn?.classList.remove('none');
-    preview.innerHTML = '';
+    preview.replaceChildren();
     preview.classList.add('none');
     textarea.focus();
   });
@@ -138,7 +138,7 @@ function wireMarkdownTextarea(markdown: HTMLElement) {
       alert(e instanceof ValidationError ? e.message : `Image upload failed: ${e}`);
     } finally {
       preview.classList.add('none');
-      preview.innerHTML = '';
+      preview.replaceChildren();
     }
   };
 }

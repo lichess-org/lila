@@ -15,7 +15,7 @@ final class RelationUi(helpers: Helpers):
       blocked: Boolean,
       followable: Boolean,
       relation: Option[Relation] = None
-  )(using Context) =
+  )(using Context): Option[Frag] =
     relation match
       case None if followable && !blocked =>
         val name = trans.site.follow.txt()
@@ -25,22 +25,22 @@ final class RelationUi(helpers: Helpers):
           dataIcon := Icon.ThumbsUp,
           href := s"${routes.Relation.follow(userId)}?mini=1",
           title := isLong.option(name)
-        )((!isLong).option(name))
+        )((!isLong).option(name)).some
       case Some(Relation.Follow) =>
         a(
           cls := "btn-rack__btn relation-button text",
           title := trans.site.unfollow.txt(),
           href := s"${routes.Relation.unfollow(userId)}?mini=1",
           dataIcon := Icon.ThumbsUp
-        )(trans.site.following())
+        )(trans.site.following()).some
       case Some(Relation.Block) =>
         a(
           cls := "btn-rack__btn relation-button text",
           title := trans.site.unblock.txt(),
           href := s"${routes.Relation.unblock(userId)}?mini=1",
           dataIcon := Icon.NotAllowed
-        )(trans.site.blocked())
-      case _ => emptyFrag
+        )(trans.site.blocked()).some
+      case _ => none
 
   def actions(
       user: lila.core.LightUser,

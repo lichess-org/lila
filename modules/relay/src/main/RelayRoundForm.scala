@@ -56,7 +56,7 @@ final class RelayRoundForm(using Mode):
       .filterOrElse(_.sizeIs <= max.value, s"Max: $max")
 
   private given Formatter[Upstream.Ids] = formatter.stringTryFormatter(
-    s => toIdList(s, RelayFetch.maxChaptersToShow, GameId.from).map(Upstream.Ids.apply),
+    s => toIdList(s, Max(100), GameId.from).map(Upstream.Ids.apply),
     _.ids.mkString(" ")
   )
   private given Formatter[Upstream.Users] = formatter.stringTryFormatter(

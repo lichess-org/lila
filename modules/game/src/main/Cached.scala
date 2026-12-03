@@ -18,4 +18,4 @@ final class Cached(gameRepo: GameRepo, mongoCache: MongoCache.Api)(using Executo
   private val nbTotalCache = mongoCache.unit[Long]("game:total", 29.minutes): loader =>
     _.refreshAfterWrite(30.minutes).buildAsyncFuture:
       loader: _ =>
-        gameRepo.coll.secondary.countAll
+        gameRepo.coll.countAll

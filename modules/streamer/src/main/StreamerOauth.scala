@@ -57,8 +57,6 @@ final class StreamerOauth(ws: StandaloneWSClient, youtubeCfg: YoutubeConfig, twi
         "redirect_uri" -> redirectUri.value,
         "response_type" -> "code",
         "scope" -> "https://www.googleapis.com/auth/youtube.readonly",
-        "access_type" -> "offline",
-        "include_granted_scopes" -> "true",
         "state" -> state
       ) ++ forceVerify.option("prompt" -> "consent")
       "https://accounts.google.com/o/oauth2/v2/auth?" + lila.common.url.queryString(params)

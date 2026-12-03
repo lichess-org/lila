@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="permPublicName">Publique</string>
-  <string name="permPublicDesc">Figurer en tant que chef sur la page de l\'équipe</string>
+  <string name="permPublicDesc">Figurer comme chef sur la page de l\'équipe</string>
   <string name="permSettingsName">Paramètres</string>
   <string name="permSettingsDesc">Modifier les paramètres et la description de l\'équipe</string>
   <string name="permTourName">Tournois</string>

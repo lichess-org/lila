@@ -21,6 +21,7 @@
 	</plurals>
 	<string name="movesOfWoodPushed" comment="%s is a weight in grams, kilograms, ounces or pounds">Dat is %s hout verplaatst!</string>
 	<string name="movesStandardPiecesWeight">Standaard stukken wegen ongeveer 40g elk</string>
+	<string name="movesStandardPiecesWeightImperial">Standaard stukken wegen elk ongeveer 40g</string>
 	<plurals name="movesGrandPianos" comment="%s is a number of grand pianos weighing about 450kg each">
 		<item quantity="one">Min of meer het gewicht van %s vleugelpiano</item>
 		<item quantity="other">Min of meer het gewicht van %s vleugelpiano\'s</item>
@@ -102,5 +103,6 @@
 	<string name="donateInThoseMinutes" comment="%s is a duration e.g. '5 minutes'. Followed by numbers of moves, games, players and games analysed by Stockfish">In die %s ziet Lichess</string>
 	<string name="donateReplay">Herhaal mijn samenvatting</string>
 	<string name="donateChangedMyMind">Van gedachten veranderd</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Je Lichess-samenvatting</string>
 	<string name="recapReady" comment="%s is the year of the recap">Je samenvatting van %s is klaar!</string>
 </resources>

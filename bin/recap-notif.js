@@ -1,0 +1,143 @@
+#!/usr/bin/env node
+
+import { MongoClient } from 'mongodb';
+import { randomInt } from 'node:crypto';
+
+const year = 2026;
+const dry = true;
+
+const oauthToken = process.env.OAUTH_TOKEN;
+if (!dry && !oauthToken) {
+  console.error('OAUTH_TOKEN env var is required to send notifications');
+  process.exit(1);
+}
+
+const sec = new MongoClient(
+  'mongodb://127.0.0.1:27117/lichess?directConnection=true&serverSelectionTimeoutMS=2000&appName=recap-notif',
+);
+const pri = new MongoClient(
+  'mongodb://127.0.0.1:27917/lichess?directConnection=true&serverSelectionTimeoutMS=2000&appName=recap-notif',
+);
+await sec.connect();
+await pri.connect();
+const colls = {
+  recap_report: sec.db().collection('recap_report'),
+  notify: sec.db().collection('notify'),
+  notifyPri: pri.db().collection('notify'),
+  user_perf: sec.db().collection('user_perf'),
+  user4: sec.db().collection('user4'),
+};
+
+let countAll = 0;
+let countSent = 0;
+let lastPrinted = 0;
+
+let hasRecap = new Set();
+async function reloadHasRecap() {
+  console.log('Loading existing recaps...');
+  const ids = await colls.recap_report.distinct('_id');
+  hasRecap = new Set(ids);
+  console.log('Loaded ' + hasRecap.size + ' recaps');
+}
+await reloadHasRecap();
+setInterval(reloadHasRecap, 1000 * 60 * 10);
+
+const hasPuzzles = async userId =>
+  await colls.user_perf.countDocuments({ _id: userId, 'puzzle.nb': { $gt: 0 } }, { limit: 1 });
+
+// only keeps users that don't yet have a recap notification for the year
+// and don't have yet loaded their recap from another link
+const filterNewUsers = async users => {
+  const noRecap = users.filter(u => !hasRecap.has(u._id));
+  const hasNotif = new Set(
+    await colls.notify.distinct('notifies', {
+      notifies: { $in: noRecap.map(u => u._id) },
+      'content.type': 'recap',
+      'content.year': year,
+    }),
+  );
+  return noRecap.filter(u => !hasNotif.has(u._id));
+};
+
+const idChars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+const newNotifId = () => Array.from({ length: 8 }, () => idChars[randomInt(idChars.length)]).join('');
+
+function* group(size) {
+  let batch = [];
+  while (true) {
+    const element = yield;
+    if (!element) {
+      yield batch;
+      return;
+    }
+    batch.push(element);
+    if (batch.length >= size) {
+      let element = yield batch;
+      batch = [element];
+    }
+  }
+}
+
+async function sendToUser(user) {
+  if (!user.count?.game && !(await hasPuzzles(user._id))) {
+    return;
+  }
+  if (dry) return;
+  const command = `push recap ${user._id} ${year}`;
+  const res = await fetch(`https://lichess.org/run/cli`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${oauthToken}` },
+    body: command,
+  });
+  if (!res.ok) console.error(`Failed to notify "${command}" ${res.status} ${res.statusText}`);
+  else {
+    await colls.notifyPri.insertOne({
+      _id: newNotifId(),
+      notifies: user._id,
+      content: {
+        type: 'recap',
+        year,
+      },
+      read: false,
+      createdAt: new Date(),
+    });
+    countSent++;
+  }
+}
+
+async function sendToRandomOfflinePlayers() {
+  const grouper = group(100);
+  grouper.next();
+  const process = async user => {
+    if (user) countAll++;
+    const batch = grouper.next(user).value;
+    if (batch) {
+      const newUsers = await filterNewUsers(batch);
+      for (const u of newUsers) await sendToUser(u);
+      if (user && countAll % 1000 === 0) {
+        console.log(
+          `+ ${countSent - lastPrinted} = ${countSent} / ${countAll} | ${user.createdAt.toLocaleDateString('fr')}`,
+        );
+        lastPrinted = countSent;
+      }
+      await new Promise(r => setTimeout(r, 10 * newUsers.length));
+    }
+  };
+  const userCursor = colls.user4.find({
+    // _id: { $in: ['thibault'] },
+    enabled: true,
+    createdAt: { $lt: new Date(year, 9, 1) },
+    seenAt: {
+      $gt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 30 * 3),
+      $lt: new Date(Date.now() - 1000 * 60 * 20), // avoid the lila notif cache!
+    },
+    marks: { $nin: ['boost', 'engine', 'troll'] },
+  });
+  for await (const user of userCursor) await process(user);
+  await process(); // flush the generator
+}
+
+await sendToRandomOfflinePlayers();
+
+console.log('Scan: ' + countAll);
+console.log('Sent: ' + countSent);

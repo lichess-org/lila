@@ -107,6 +107,11 @@
     <item quantity="few">Lipiți textul PGN aici, până la %s meciuri. Pentru fiecare joc se creează un nou capitol.</item>
     <item quantity="other">Lipiți textul PGN aici, până la %s de meciuri. Pentru fiecare joc se creează un nou capitol.</item>
   </plurals>
+  <plurals name="onlyFirstNbGamesCanBeImported">
+    <item quantity="one">Doar primul joc poate fi importat. Creează un studiu nou pentru a importa restul.</item>
+    <item quantity="few">Doar primele %s jocuri pot fi importate. Creează un studiu nou pentru a importa restul.</item>
+    <item quantity="other">Doar primele %s jocuri pot fi importate. Creează un studiu nou pentru a importa restul.</item>
+  </plurals>
   <string name="urlOfTheGame">URL-urile jocurilor, câte unul pe linie</string>
   <string name="createChapter">Creați capitolul</string>
   <string name="createStudy">Creați studiul</string>

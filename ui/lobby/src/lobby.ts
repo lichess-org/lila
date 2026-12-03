@@ -60,12 +60,11 @@ export function initModule(opts: LobbyOpts) {
     const gameId = new URLSearchParams(location.search).get('hook_like');
     if (!gameId || !idRegex.test(gameId)) return;
     const { ratingMin, ratingMax } = lobbyCtrl.setupCtrl.makeSetupStore('hook')();
-    xhr.text(
-      xhr.url(`/setup/hook/${site.sri}/like/${gameId}`, { deltaMin: ratingMin, deltaMax: ratingMax }),
-      {
+    xhr
+      .json(xhr.url(`/setup/hook/${site.sri}/like/${gameId}`, { deltaMin: ratingMin, deltaMax: ratingMax }), {
         method: 'post',
-      },
-    );
+      })
+      .then(lobbyCtrl.onHookCreate);
     lobbyCtrl.setTab('real_time');
     history.replaceState(null, '', '/');
   });

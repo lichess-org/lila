@@ -23,7 +23,7 @@
   <string name="white">Белые</string>
   <string name="black">Чёрные</string>
   <string name="asWhite">за белых</string>
-  <string name="asBlack">чёрными</string>
+  <string name="asBlack">за чёрных</string>
   <string name="randomColor">Случайный цвет</string>
   <string name="createAGame">Создать игру</string>
   <string name="createTheGame">Создать игру</string>
@@ -191,6 +191,7 @@
   <string name="drawByMutualAgreement">Ничья по обоюдному согласию</string>
   <string name="fiftyMovesWithoutProgress">Пятьдесят ходов без прогресса</string>
   <string name="currentGames">Текущие партии</string>
+  <string name="joined">Присоединился</string>
   <string name="joinedX">Присоединились %s</string>
   <plurals name="nbGames">
     <item quantity="one">%s игра</item>
@@ -198,6 +199,7 @@
     <item quantity="many">%s игр</item>
     <item quantity="other">%s игр</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (%2$s рейтинговых)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="one">Рейтинг %1$s за %2$s партию</item>
     <item quantity="few">Рейтинг %1$s за %2$s партии</item>
@@ -309,6 +311,7 @@
     <item quantity="other">%s задач</item>
   </plurals>
   <string name="gamesPlayed">Сыграно партий</string>
+  <string name="timeSpentPlaying">Времени за игрой</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">%s партия с вами</item>
     <item quantity="few">%s партии с вами</item>
@@ -907,6 +910,7 @@
   <string name="quickPairing">Быстрый старт</string>
   <string name="lobby">Зал ожидания</string>
   <string name="anonymous">Аноним</string>
+  <string name="yourScoreLabel">Ваш результат</string>
   <string name="yourScore">Ваш счёт: %s</string>
   <string name="language">Язык (Language)</string>
   <string name="allLanguages">Все языки</string>

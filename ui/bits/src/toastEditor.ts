@@ -145,7 +145,7 @@ function setupTabListeners(el: HTMLElement) {
     writeTab.classList.add('active');
     toastUiPanes().forEach(el => (el.style.visibility = 'visible'));
     preview.classList.add('none');
-    preview.innerHTML = '';
+    preview.replaceChildren();
     toastUi.querySelector<HTMLElement>('.toastui-editor-ww-container .ProseMirror')?.focus();
   });
 }

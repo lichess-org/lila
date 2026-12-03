@@ -32,6 +32,8 @@ export function play(root: HTMLElement, opts: Opts): void {
   const stage = $in('.stage');
   const progress = $in('.progress');
   const bg = makeBackground($in<HTMLCanvasElement>('.recap__bg'));
+  const prev = $in('.nav--prev');
+  const next = $in('.nav--next');
   let idx = -1;
   let current: { el: HTMLElement; scope: Scope } | undefined;
   let elapsed = 0;
@@ -42,21 +44,34 @@ export function play(root: HTMLElement, opts: Opts): void {
   const go = (i: number, force = false) => {
     if (i < 0 || i >= slides.length || (i === idx && !force)) return;
     const back = i < idx;
+    // skipping quickly: only ever one slide fading out, the others go at once
+    stage.querySelectorAll('.slide--leaving').forEach(e => e.remove());
+    let fading = false;
     if (current) {
       const old = current;
       old.scope.dispose();
-      old.el.classList.add('slide--leaving');
-      setTimeout(() => old.el.remove(), 500);
+      // a slide skipped before it had settled in just goes, rather than flashing in to fade out
+      if (old.el.classList.contains('slide--arriving')) old.el.remove();
+      else {
+        old.el.classList.add('slide--leaving');
+        setTimeout(() => old.el.remove(), 500);
+        fading = true;
+      }
     }
     idx = i;
     elapsed = 0;
+    prev.classList.toggle('nav--off', i === 0);
+    next.classList.toggle('nav--off', i === slides.length - 1);
     const def = slides[i];
     setTheme(def.theme);
     bg.warp(back ? 0.4 : 1);
-    bars.forEach((b, k) => (b.style.transform = `scaleX(${k < i ? 1 : 0})`));
+    // while paused, the current slide's bar is full too, to show where you are
+    bars.forEach((b, k) => (b.style.transform = `scaleX(${k < i || (k === i && paused) ? 1 : 0})`));
     const el = document.createElement('section');
     // arriving: the tap that brought this slide must not also press what is now under the finger
     el.className = `slide slide--arriving slide--${def.key}${back ? ' slide--back' : ''}${def.top ? ' slide--top' : ''}`;
+    // come in once the previous slide is mostly gone, so the two don't overlap
+    if (fading) el.classList.add('slide--after');
     stage.appendChild(el);
     const scope = makeScope();
     def.render(el, scope);
@@ -95,7 +110,7 @@ export function play(root: HTMLElement, opts: Opts): void {
     if (def && !paused && !holding) {
       elapsed += dt;
       const dur = (def.dur ?? 6000) * slideDurationMultiplier;
-      bars[idx].style.transform = `scaleX(${dur === Infinity ? 1 : Math.min(1, elapsed / dur)})`;
+      bars[idx].style.transform = `scaleX(${Math.min(1, elapsed / dur)})`;
       if (elapsed >= dur && idx < slides.length - 1) go(idx + 1);
     }
     requestAnimationFrame(tick);
@@ -130,8 +145,8 @@ export function play(root: HTMLElement, opts: Opts): void {
   };
   stage.addEventListener('pointerup', release);
   stage.addEventListener('pointercancel', release);
-  $in('.nav--prev').onclick = () => go(idx - 1);
-  $in('.nav--next').onclick = () => go(idx + 1);
+  prev.onclick = () => go(idx - 1);
+  next.onclick = () => go(idx + 1);
   pauseBtn.onclick = () => setPaused(!paused);
   addEventListener('keydown', e => {
     // let focused controls handle their own keys: typing in fields, Space on a button or link

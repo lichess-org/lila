@@ -6,7 +6,7 @@ import com.softwaremill.tagging.*
 import lila.common.Bus
 import lila.core.config.*
 import lila.core.user.RealName
-import lila.core.userId
+import lila.core.{ userId, LightUser }
 
 @Module
 final class Env(
@@ -25,9 +25,9 @@ final class Env(
   val api = wire[UserApi]
 
   given lightUserApi: LightUserApi = wire[LightUserApi]
+  given lightUser: LightUser.Getter = lightUserApi.async
 
   export lightUserApi.{
-    async as lightUser,
     asyncFallback as lightUserFallback,
     sync as lightUserSync,
     syncFallback as lightUserSyncFallback,

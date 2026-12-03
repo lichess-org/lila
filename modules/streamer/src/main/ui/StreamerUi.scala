@@ -1,16 +1,20 @@
 package lila.streamer
 package ui
 import scalalib.paginator.Paginator
+import play.api.Mode
 
 import lila.core.config.NetDomain
 import lila.ui.*
 import lila.ui.ScalatagsTemplate.{ *, given }
 
-final class StreamerUi(helpers: Helpers, bits: StreamerBits)(using netDomain: NetDomain):
+final class StreamerUi(helpers: Helpers, bits: StreamerBits, mode: Mode)(using netDomain: NetDomain):
   import helpers.{ *, given }
   import trans.streamer as trs
 
   private val dataDedup = attr("data-dedup")
+  private val twitchParent =
+    if mode == Mode.Dev then netDomain.value.takeWhile(_ != ':')
+    else netDomain.value
 
   def csp: Update[ContentSecurityPolicy] = csp =>
     csp.copy(
@@ -64,7 +68,7 @@ final class StreamerUi(helpers: Helpers, bits: StreamerBits)(using netDomain: Ne
     Page(title)
       .css("bits.streamer.list")
       .js(infiniteScrollEsmInit)
-      .js(esmInitBit("streamerSubscribe")):
+      .js(esmInitBit("streamerBits")):
         main(cls := "page-menu")(
           bits.menu(if requests then "requests" else "index", none)(cls := " page-menu__menu"),
           div(cls := "page-menu__content box streamer-list")(
@@ -97,7 +101,7 @@ final class StreamerUi(helpers: Helpers, bits: StreamerBits)(using netDomain: Ne
     Page(s"${s.titleName} streams chess")
       .csp(csp)
       .css("bits.streamer.show")
-      .js(esmInitBit("streamerSubscribe"))
+      .js(esmInitBit("streamerBits"))
       .graph(
         OpenGraph(
           title = s"${s.titleName} streams chess",
@@ -126,7 +130,7 @@ final class StreamerUi(helpers: Helpers, bits: StreamerBits)(using netDomain: Ne
                         frame.credentialless,
                         st.frameborder := "0",
                         frame.scrolling := "yes",
-                        src := s"https://twitch.tv/embed/${twitch.login}/chat?parent=$netDomain"
+                        src := s"https://twitch.tv/embed/${twitch.login}/chat?parent=$twitchParent"
                       )
               )
             ),
@@ -145,15 +149,14 @@ final class StreamerUi(helpers: Helpers, bits: StreamerBits)(using netDomain: Ne
                 )
               case _ =>
                 s.streamer.twitch
-                  .map: twitch =>
+                  .fold(div(cls := "box embed")(div(cls := "nostream")(trans.streamer.offline()))): twitch =>
                     div(cls := "box embed twitch")(
                       iframe(
-                        src := s"https://player.twitch.tv/?channel=${twitch.login}&parent=$netDomain",
+                        src := s"https://player.twitch.tv/?channel=${twitch.login}&parent=$twitchParent",
                         frame.allowfullscreen,
                         frame.credentialless
                       )
                     )
-                  .getOrElse(div(cls := "box embed")(div(cls := "nostream")(trans.streamer.offline())))
             ,
             standardFlash,
             div(cls := "box streamer")(

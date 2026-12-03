@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="broadcasts">پخش همگانی</string>
+  <string name="broadcasts">فَراخ‌پخش</string>
   <string name="myBroadcasts">فَراخ‌پخشِ من</string>
   <plurals name="nbBroadcasts">
     <item quantity="one">%s فَراخ‌پخش</item>

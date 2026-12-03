@@ -10,6 +10,30 @@ let
   pkgs-unstable = import inputs.nixpkgs-unstable { system = pkgs.stdenv.system; };
   sasso = inputs.sasso.packages.${pkgs.stdenv.system}.default;
 
+  picfit = pkgs.buildGoModule rec {
+    pname = "picfit";
+    version = "0.15.1";
+    src = pkgs.fetchFromGitHub {
+      owner = "thoas";
+      repo = "picfit";
+      rev = version;
+      hash = "sha256-k86ZB7UqwQMxkqZRaXnACvDzE2Kqp4tcyBq4zBYuFHQ=";
+    };
+    vendorHash = "sha256-h2DcKOzV+yLwZLOwq0XJR3V60fWRluyIA0eGauQ/fVM=";
+    subPackages = [ "cmd/picfit" ];
+    doCheck = false;
+  };
+  picfitConfig = pkgs.writeText "picfit.json" (
+    builtins.toJSON {
+      port = config.processes.picfit.ports.http.value;
+      options.enable_upload = true;
+      storage.src = {
+        type = "fs";
+        location = "${config.devenv.state}/picfit/";
+      };
+    }
+  );
+
   lilaHost = "lila.localhost";
   port = name: toString config.processes.${name}.ports.http.value;
   caddyfile = pkgs.writeText "Caddyfile" ''
@@ -24,29 +48,52 @@ let
       @insecure not header X-Forwarded-Proto https
       redir @insecure https://${lilaHost}{uri}
 
+      handle_path /display* {
+        rewrite * /display
+        reverse_proxy 127.0.0.1:${port "picfit"}
+      }
+
       @websocket header Upgrade websocket
       reverse_proxy @websocket 127.0.0.1:${port "lila-ws"}
       reverse_proxy 127.0.0.1:${port "lila"}
 
       handle_errors 502 {
-        header Content-Type "text/plain; charset=utf-8"
-        respond @websocket "lila-ws is not running. Start it with: devenv processes start lila-ws" 502
-        respond <<TEXT
-             |\_    _ _      _
-             /o \  | (_) ___| |__   ___  ___ ___   ___  _ __ __ _
-           (_. ||  | | |/ __| '_ \ / _ \/ __/ __| / _ \| '__/ _` |
-             /__\  | | | (__| | | |  __/\__ \__ \| (_) | | | (_| |
-            )___(  |_|_|\___|_| |_|\___||___/___(_)___/|_|  \__, |
-                                                             |___/
+        handle @websocket {
+          header Content-Type "text/plain; charset=utf-8"
+          respond "lila-ws is not running. Start it with: devenv processes start lila-ws" 502
+        }
+        handle {
+          header Content-Type "text/html; charset=utf-8"
+          header Cache-Control "no-store"
+          respond <<HTML
+            <!doctype html>
+            <html>
+            <head>
+            <meta charset="utf-8">
+            <meta http-equiv="refresh" content="1">
+            <title>lila is starting…</title>
+            </head>
+            <body style="background:#161512;color:#bababa;font-family:monospace;padding:2em">
+            <pre>
+               |\_    _ _      _
+               /o \  | (_) ___| |__   ___  ___ ___   ___  _ __ __ _
+             (_. ||  | | |/ __| '_ \ / _ \/ __/ __| / _ \| '__/ _` |
+               /__\  | | | (__| | | |  __/\__ \__ \| (_) | | | (_| |
+              )___(  |_|_|\___|_| |_|\___||___/___(_)___/|_|  \__, |
+                                                               |___/
 
-          lila is not running, or is still starting up.
+            lila is not running, or is still starting up.
 
-          Start it with:
+            Start it with:
 
-              devenv processes start lila
+                devenv processes start lila
 
-          then reload this page once it is listening on port ${port "lila"}.
-          TEXT 502
+            This page reloads every second and will show lila once it is listening on port ${port "lila"}.
+            </pre>
+            </body>
+            </html>
+            HTML 502
+        }
       }
     }
   '';
@@ -100,6 +147,12 @@ in
           "net.domain" = lilaHost;
           "net.base_url" = "https://${lilaHost}";
           "net.socket.domains.0" = lilaHost;
+          "memo.picfit.endpointGet" = "https://${lilaHost}";
+          "memo.picfit.endpointPost" = "http://127.0.0.1:${port "picfit"}";
+          "kamon.prometheus.lilaKey" = "localprom"; # https://lila.localhost/prometheus-metrics/localprom
+          "kamon.enabled" = "true";
+          "kamon.modules.influxdb.enabled" = "no";
+          "kamon.metric.tick-interval" = "10s";
         };
       };
     };
@@ -125,6 +178,16 @@ in
     };
     fishnet-analyze = {
       start.enable = false;
+    };
+    picfit = {
+      start.enable = false;
+      exec = ''
+        mkdir -p ${config.devenv.state}/picfit
+        # placeholder images referenced by lila-db-seed users
+        cp -n ${inputs.lila-docker}/docker/assets/*.png ${config.devenv.state}/picfit/ || true
+        exec ${picfit}/bin/picfit -c ${picfitConfig}
+      '';
+      ports.http.allocate = 3001;
     };
     ui = {
       start.enable = false;

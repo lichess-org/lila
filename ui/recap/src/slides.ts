@@ -259,7 +259,7 @@ export function buildSlides(ctx: SlideCtx): SlideDef[] {
       el.innerHTML = `
             <p class="kicker reveal">${esc(i18n.recap.mostFrequentOpponents)}</p>
             <div class="versus">
-              <div class="fighter fighter--l"><div class="avatar avatar--you"><span>${esc(U.name[0].toUpperCase())}</span></div>${userLabel(U)}</div>
+              <div class="fighter fighter--l"><div class="avatar avatar--you"><img src="${site.asset.flairSrc(flairOf(U))}" alt=""></div>${userLabel(U)}</div>
               <div class="vs">VS</div>
               <div class="fighter fighter--r">
                 <div class="avatar"><img src="${site.asset.flairSrc(flairOf(top.value))}" alt=""></div>${userLabel(top.value)}
@@ -453,6 +453,19 @@ export function buildSlides(ctx: SlideCtx): SlideDef[] {
               .join('')}
           </div>
         </div>`;
+      // long names in the half-width tiles shrink to fit rather than being cut off,
+      // and take the full width, still on one line, when that would make them too small to read
+      const fits = (b: HTMLElement, min: number) => {
+        let size = parseFloat(getComputedStyle(b).fontSize);
+        while (b.scrollWidth > b.clientWidth && size > min) b.style.fontSize = `${--size}px`;
+        return b.scrollWidth <= b.clientWidth;
+      };
+      el.querySelectorAll<HTMLElement>('.card__stat:not(.card__stat--wide) b').forEach(b => {
+        if (fits(b, 13)) return;
+        b.style.fontSize = '';
+        b.parentElement!.classList.add('card__stat--wide', 'card__stat--name');
+        fits(b, 12);
+      });
       const card = el.querySelector<HTMLElement>('.card')!;
       sc.after(600, () => {
         const r = card.getBoundingClientRect();
@@ -464,7 +477,8 @@ export function buildSlides(ctx: SlideCtx): SlideDef[] {
   const donate: SlideDef = {
     key: 'donate',
     theme: ['#14b8a6', '#fbbf24', '#6366f1'],
-    dur: Infinity,
+    // the last slide stays put: this is just how long its bar takes to fill, as its content comes in
+    dur: 4500,
     top: true,
     render: (el, sc) => renderDonate(el, sc, ctx),
   };

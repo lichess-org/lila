@@ -6,6 +6,7 @@
 	<string name="noGamesText">Você não jogou nenhuma partida esse ano.</string>
 	<string name="gamesYouWon" comment="%s is the number of games won">E você ganhou %s!</string>
 	<string name="gamesNextQuestion">O que foi preciso para chegar lá?</string>
+	<string name="timeSpentPlaying" comment="Title above a clock and the time the user spent playing chess this year">Tempo jogando</string>
 	<string name="timeHowManyMoves">Quantos lances você jogou ao longo desse tempo?</string>
 	<plurals name="nbMovesPlayed">
 		<item quantity="one">%s lance jogado</item>
@@ -34,10 +35,13 @@
 	<string name="sourcesTitle">Onde você encontrou partidas?</string>
 	<string name="perfsTitle">Quais controles de tempo e variantes você jogou?</string>
 	<string name="malwareNoneLoaded" comment="%s is 0">%s anúncios e rastreadores carregados</string>
+	<string name="malwareAds" comment="Label of something Lichess blocks or doesn't do">Anúncios</string>
+	<string name="malwarePopups" comment="Label of something Lichess blocks or doesn't do">Pop-ups</string>
 	<string name="malwareNoSell">Nós não vendemos seus dados pessoais</string>
 	<string name="malwareNoAbuse">Não utilizamos seu dispositivo contra você</string>
 	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s partidas jogadas no Lichess em %2$s</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s delas foram suas.</string>
+	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">você</string>
 	<string name="thanksTitle">Obrigado por jogar no Lichess!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">Estamos felizes por você estar aqui. Tenha um grande %s!</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">gasto jogando</string>
@@ -48,5 +52,7 @@
 		<item quantity="one">%s problema resolvido</item>
 		<item quantity="other">%s problemas resolvidos</item>
 	</plurals>
+	<string name="donateNotToday">Hoje não</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Sua Recapitulação de Lichess</string>
 	<string name="recapReady" comment="%s is the year of the recap">Sua recapitulação de %s está pronta!</string>
 </resources>

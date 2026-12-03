@@ -36,7 +36,7 @@
 	<string name="malwareNoneLoaded" comment="%s is 0">%s anuncis i rastrejadors carregats</string>
 	<string name="malwareNoSell">Nosaltres no venem les teves dades personals</string>
 	<string name="malwareNoAbuse">No utilitzem el teu dispositiu en contra teu</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s partides jugades al Lliches al %2$s</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s partides jugades al Lichess al %2$s</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s d\'elles han estat teves.</string>
 	<string name="thanksTitle">Gràcies per jugar a Lichess!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">Un plaer que hagis estat aquí. Que tinguis un feliç %s!</string>
@@ -48,5 +48,6 @@
 		<item quantity="one">%s problema resolt</item>
 		<item quantity="other">%s problemes resolts</item>
 	</plurals>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">El teu resum anual de Lichess</string>
 	<string name="recapReady" comment="%s is the year of the recap">El teu resum del %s esta disponible!</string>
 </resources>

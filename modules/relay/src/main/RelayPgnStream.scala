@@ -156,11 +156,12 @@ final class RelayPgnStream(
         .flatMapConcat(initialSource(_, flags))
         .concat(pgnSource(flags, SyncResult.tourBusChannel(tour.id)))
 
-  def streamGroupGames(group: RelayGroup)(using Req): Source[PgnStr, ?] =
+  def streamGroupGames(group: RelayGroup)(using Req, Option[Me]): Source[PgnStr, ?] =
     val flags = requestPgnFlags
     Source.futureSource:
       for
-        tours <- tourRepo.byIds(group.tours.toList)
+        allTours <- tourRepo.byIds(group.tours.toList)
+        tours = allTours.filter(_.canView)
         rounds <- roundRepo.byToursOrdered(tours.map(_.id), notLongFinished)
         tourMap = tours.mapBy(_.id)
         withTours =

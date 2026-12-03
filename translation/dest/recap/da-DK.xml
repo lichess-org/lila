@@ -47,6 +47,10 @@
 		<item quantity="one">%s kilogram</item>
 		<item quantity="other">%s kilogram</item>
 	</plurals>
+	<plurals name="nbOunces">
+		<item quantity="one">%s ounce</item>
+		<item quantity="other">%s ounces</item>
+	</plurals>
 	<plurals name="nbPounds">
 		<item quantity="one">%s pund</item>
 		<item quantity="other">%s pund</item>
@@ -121,5 +125,6 @@
 	<string name="donateNoWorries">Det er helt i orden! Al form for støtte fra fællesskabet er afgørende for os, og det gælder også bare det at være her.</string>
 	<string name="donateReplay">Se min opsummering igen</string>
 	<string name="donateChangedMyMind">Jeg har fortrudt</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Dit Lichess-tilbageblik</string>
 	<string name="recapReady" comment="%s is the year of the recap">Dit %s resumé er klar!</string>
 </resources>

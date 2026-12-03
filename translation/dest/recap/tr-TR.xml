@@ -125,5 +125,6 @@
 	<string name="donateNoWorries">Hiç sorun değil! Topluluktan gelen her türlü destek bizim için hayati önem taşıyor, burada bulunmanız da buna dahil.</string>
 	<string name="donateReplay">Özetimi tekrar oynat</string>
 	<string name="donateChangedMyMind">Fikrimi değiştirdim</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Lichess Özetin</string>
 	<string name="recapReady" comment="%s is the year of the recap">%s özetiniz hazır!</string>
 </resources>

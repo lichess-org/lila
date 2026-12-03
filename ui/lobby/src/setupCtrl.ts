@@ -337,6 +337,9 @@ export default class SetupController {
     } else {
       this.loading = false;
       this.dialog?.close();
+      if (this.gameType === 'hook') {
+        this.root.onHookCreate(await response.json());
+      }
     }
   };
 }

@@ -179,11 +179,13 @@
   <string name="drawByMutualAgreement">Karşılıklı anlaşma ile berabere</string>
   <string name="fiftyMovesWithoutProgress">Gelişme olmadan elli hamle</string>
   <string name="currentGames">Şu anda oynanan oyunlar</string>
+  <string name="joined">Katıldı</string>
   <string name="joinedX">%s katıldı</string>
   <plurals name="nbGames">
     <item quantity="one">%s oynanan oyun</item>
     <item quantity="other">%s oynanan oyun</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (%2$s puanlı)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="one">%2$s oyun üzerinden %1$s puanı</item>
     <item quantity="other">%2$s oyun üzerinden %1$s puanı</item>
@@ -281,6 +283,7 @@
     <item quantity="other">%s bulmaca</item>
   </plurals>
   <string name="gamesPlayed">Oynanmış oyunlar</string>
+  <string name="timeSpentPlaying">Toplam oynama süresi</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">Sizinle oynadığı oyun sayısı: %s</item>
     <item quantity="other">Sizinle oynadığı oyun sayısı: %s</item>
@@ -312,7 +315,7 @@
   <string name="rated">Puanlı</string>
   <string name="casualTournament">Puansız</string>
   <string name="ratedTournament">Puanlı</string>
-  <string name="thisGameIsRated">Bu oyun derecelidir</string>
+  <string name="thisGameIsRated">Bu oyun puanlıdır</string>
   <string name="rematch">Yeniden oyna</string>
   <string name="rematchOfferSent">Yeniden oynama teklifi yollandı</string>
   <string name="rematchOfferAccepted">Yeniden oynama teklifi kabul edildi</string>
@@ -393,7 +396,7 @@
   <string name="noDrawBeforeSwissLimit">Bir İsviçre sistemi turnuvasında 30 hamle oynanmadan beraberlik teklif edemezsiniz.</string>
   <string name="thematic">Tematik</string>
   <plurals name="moreThanNbRatedGames">
-    <item quantity="one">≥ %s dereceli maç</item>
+    <item quantity="one">≥ %s puanlı maç</item>
     <item quantity="other">≥ %s dereceli maç</item>
   </plurals>
   <plurals name="moreThanNbPerfRatedGames">
@@ -401,7 +404,7 @@
     <item quantity="other">≥ %1$s puanlı %2$s maçı</item>
   </plurals>
   <plurals name="needNbMorePerfGames">
-    <item quantity="one">%1$s tane daha dereceli %2$s oynamanız gerekiyor</item>
+    <item quantity="one">%1$s tane daha puanlı %2$s oynamanız gerekiyor</item>
     <item quantity="other">%1$s tane daha dereceli %2$s oynamanız gerekiyor</item>
   </plurals>
   <plurals name="needNbMoreGames">
@@ -831,6 +834,7 @@ Oynayan arkadaşlar: %2$s</string>
   <string name="quickPairing">Hızlı eşleşme</string>
   <string name="lobby">Lobi</string>
   <string name="anonymous">Anonim</string>
+  <string name="yourScoreLabel">Puanın</string>
   <string name="yourScore">Puan durumu: %s</string>
   <string name="language">Dil</string>
   <string name="allLanguages">Tüm diller</string>

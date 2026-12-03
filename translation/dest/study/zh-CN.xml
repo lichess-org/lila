@@ -99,6 +99,9 @@
   <plurals name="pasteYourPgnTextHereUpToNbGames" comment="It is possible to create multiple chapters in one go. Please try to convey this using a short translation.">
     <item quantity="other">在此处以 PGN 文本格式粘贴对局。每个对局将创建一个新章节。研习最多可包含 %s 个章节。</item>
   </plurals>
+  <plurals name="onlyFirstNbGamesCanBeImported">
+    <item quantity="other">只能导入前 %s 场对局，请创建新的研习以导入其余对局。</item>
+  </plurals>
   <string name="urlOfTheGame">对局的链接，每行一个</string>
   <string name="createChapter">创建章节</string>
   <string name="createStudy">创建研习</string>

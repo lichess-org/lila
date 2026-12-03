@@ -116,5 +116,6 @@
 	</plurals>
 	<string name="donateOneMoreThing">Še ena stvar …</string>
 	<string name="donateAlreadyPatron">Že ste podpornik, hvala! Še ena stvar…</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Vaš pregled na Lichessu</string>
 	<string name="recapReady" comment="%s is the year of the recap">Vaš %s povzetek je pripravljen!</string>
 </resources>

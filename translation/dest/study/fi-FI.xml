@@ -103,6 +103,10 @@
     <item quantity="one">Liitä PGN tähän, enintään %s peli.</item>
     <item quantity="other">Liitä pelit tähän PGN-muotoisena tekstinä. Jokaista peliä kohden luodaan uusi luku. Tutkielmassa voi olla maksimissaan %s lukua.</item>
   </plurals>
+  <plurals name="onlyFirstNbGamesCanBeImported">
+    <item quantity="one">Vain ensimmäinen peli pystytään tuomaan. Luo uusi tutkielma loppuja varten.</item>
+    <item quantity="other">Vain %s ensimmäistä peliä pystytään tuomaan. Luo uusi tutkielma loppuja varten.</item>
+  </plurals>
   <string name="urlOfTheGame">URL peliin</string>
   <string name="createChapter">Aloita luku</string>
   <string name="createStudy">Luo tutkielma</string>

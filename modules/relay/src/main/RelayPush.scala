@@ -1,7 +1,6 @@
 package lila.relay
 
 import chess.format.pgn.{ PgnStr, Tags }
-import chess.{ ErrorStr, TournamentClock }
 import com.github.blemale.scaffeine.LoadingCache
 import scalalib.actor.AsyncActorSequencers
 import scalalib.net.UserAgent
@@ -35,7 +34,7 @@ final class RelayPush(
     cantHaveUpstream(rt.round) match
       case Some(failure) => fuccess(List(Left(failure)))
       case None =>
-        val parsed = pgnToGames(pgn, rt.tour.info.clock)
+        val parsed = pgnToGames(pgn, rt.tour)
         val games = parsed.collect { case Right(g) => g }.toVector
         val response: List[Either[Failure, Success]] =
           parsed.map(_.map(g => Success(g.tags, g.root.mainline.size)))
@@ -102,9 +101,9 @@ final class RelayPush(
           .map: importResult =>
             RelayGame.fromStudyImport(StudyPgnImport.result(importResult, Nil))
 
-  private def pgnToGames(pgnBody: PgnStr, tc: Option[TournamentClock]): List[Either[Failure, RelayGame]] =
+  private def pgnToGames(pgnBody: PgnStr, tour: RelayTour): List[Either[Failure, RelayGame]] =
     RelayFetch.injectTimeControl
-      .in(tc)(MultiPgn.split(pgnBody, RelayFetch.maxChaptersToShow))
+      .in(tour.info.clock)(MultiPgn.split(pgnBody, tour.maxChaptersToShow))
       .value
       .map(pgnCache.get)
 

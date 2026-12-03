@@ -116,12 +116,13 @@
 	<string name="donateAnchorNewYork">a latte in New York City</string>
 	<string name="donateAnchorBerlin">a döner kebab in Berlin</string>
 	<string name="donateAnchorTokyo">a bowl of ramen in Tokyo</string>
-	<string name="donateAnchorSaoPaulo">ِa plate of feijoada in São Paulo</string>
+	<string name="donateAnchorSaoPaulo">a plate of feijoada in São Paulo</string>
 	<string name="donateAnchorCapeTown">a movie ticket in Cape Town</string>
 	<string name="donateAnchorMelbourne">a flat white and a pastry in Melbourne</string>
 	<string name="donateInThoseMinutes" comment="%s is a duration e.g. '5 minutes'. Followed by numbers of moves, games, players and games analysed by Stockfish">During those %s, Lichess will see</string>
 	<string name="donateNoWorries">No worries! All forms of community support are vital to us, including simply being here.</string>
 	<string name="donateReplay">Replay my recap</string>
-	<string name="donateChangedMyMind">I Changed my mind</string>
+	<string name="donateChangedMyMind">Changed my mind</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Your Lichess Recap</string>
 	<string name="recapReady" comment="%s is the year of the recap">Your %s recap is ready!</string>
 </resources>
