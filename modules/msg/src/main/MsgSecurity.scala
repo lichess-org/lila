@@ -151,13 +151,12 @@ final private class MsgSecurity(
           (!contacts.any(_.marks.exists(_.isolate)) ||
             contacts.any(c => c.isGranted(_.Shadowban) && c.isGranted(_.PublicMod)))
       ).so:
-        fuccess(ctx.hasDestBearer) >>|
-          fuccess(contacts.orig.isGranted(_.PublicMod)) >>| {
-            relationApi.fetchBlocks(contacts.dest.id, contacts.orig.id).not >>&
-              (create(ctx) >>| reply(contacts)) >>&
-              kidCheck(contacts, newThread) >>&
-              userCache.getBotIds.map(botIds => !contacts.userIds.exists(botIds.contains))
-          }
+        fuccess(contacts.orig.isGranted(_.PublicMod)) >>| {
+          relationApi.fetchBlocks(contacts.dest.id, contacts.orig.id).not >>&
+            (fuccess(ctx.hasDestBearer) >>| create(ctx) >>| reply(contacts)) >>&
+            kidCheck(ctx) >>&
+            userCache.getBotIds.map(botIds => !contacts.userIds.exists(botIds.contains))
+        }
 
     private def create(ctx: MsgCtx): Fu[Boolean] = ctx.newThread.so:
       prefApi
@@ -175,9 +174,9 @@ final private class MsgSecurity(
         bid(MsgThread.id(contacts.orig.id, contacts.dest.id)) ++
           bdoc("del".neq(contacts.dest.id))
 
-    private def kidCheck(contacts: Contacts, isNew: Boolean): Fu[Boolean] =
-      import contacts.*
-      if !isNew || !hasKid then fuTrue
+    private def kidCheck(ctx: MsgCtx): Fu[Boolean] =
+      import ctx.*
+      if !newThread || !hasKid then fuTrue
       else
         (orig.isKid, dest.isKid) match
           case (true, true) => Bus.ask[Boolean, ClasBus](ClasBus.CanKidsUseMessages(orig.id, dest.id, _))
