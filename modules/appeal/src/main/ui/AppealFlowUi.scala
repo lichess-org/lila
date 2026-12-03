@@ -215,14 +215,7 @@ final class AppealFlowUi(helpers: Helpers, ui: AppealUi)(using NetDomain):
   ) =
     val isMod = me.isnt(appeal.user)
     val form = if isMod then AppealEventForm.modFreeResponseForm else AppealEventForm.userFreeResponseForm
-    postForm(
-      cls := "appeal__free-response",
-      action := (if isMod then routes.Appeal.modEvent(appeal.user, appeal.topic)
-                 else routes.Appeal.userEvent(appeal.topic))
-    )(
-      p(cls := "appeal__free-response__question")(node.question),
-      form3.hidden("kind", AppealMsg.Kind.freeResponse.toString),
-      form3.hidden("nodeId", node.id),
+    val fields = frag(
       form3.group(
         form("freeResponse"),
         "",
@@ -236,6 +229,16 @@ final class AppealFlowUi(helpers: Helpers, ui: AppealUi)(using NetDomain):
       ),
       form3.action:
         form3.submit("Send")((!enabled).option(disabled := true))
+    )
+    postForm(
+      cls := "appeal__free-response",
+      action := (if isMod then routes.Appeal.modEvent(appeal.user, appeal.topic)
+                 else routes.Appeal.userEvent(appeal.topic))
+    )(
+      form3.hidden("kind", AppealMsg.Kind.freeResponse.toString),
+      form3.hidden("nodeId", node.id),
+      if node.optional then form3.fieldset(node.question, toggle = false.some)(cls := "form-toggle")(fields)
+      else frag(p(cls := "appeal__free-response__question")(node.question), fields)
     )
 
   private def pendingUserFreeResponse(node: FreeResponseNode) =

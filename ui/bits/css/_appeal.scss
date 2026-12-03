@@ -273,11 +273,7 @@
   }
 
   &__free-response {
-    @extend %box-neat;
-
-    padding: 1.5em;
     margin-bottom: 2em;
-    background: $c-bg-zebra;
 
     &--pending {
       border: $border;
@@ -451,6 +447,19 @@
   .form-toggle {
     margin-top: 2em;
     padding-bottom: 2em;
+  }
+
+  &__free-response .form-toggle {
+    margin: 1.2em 0 0;
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+
+    legend {
+      display: table;
+      margin-inline: auto;
+    }
   }
 
   .appeal-info,
