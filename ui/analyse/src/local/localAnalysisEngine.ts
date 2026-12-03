@@ -211,7 +211,7 @@ export class LocalAnalysisEngine {
           engine,
         },
       },
-      serverDocument,
+      serverDocument: withServerEngine,
     };
   }
 
