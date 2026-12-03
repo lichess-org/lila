@@ -12,7 +12,18 @@ main.round--streamer {
           )
         ) minmax(240px, 400px);
       grid-template-rows: 30px 1fr auto min-content auto auto min-content auto 1fr 30px;
-      grid-template-areas: 'user-top .' 'board .' 'board mat-top' 'board expi-top' 'board moves' 'board controls' 'board expi-bot' 'board mat-bot' 'board .' 'user-bot .' 'kb-move .';
+      grid-template-areas:
+        'user-top voice'
+        'board .'
+        'board mat-top'
+        'board expi-top'
+        'board moves'
+        'board controls'
+        'board expi-bot'
+        'board mat-bot'
+        'board .'
+        'user-bot .'
+        'kb-move .';
 
       &__board {
         z-index: 2;
