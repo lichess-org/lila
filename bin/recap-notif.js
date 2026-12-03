@@ -26,10 +26,13 @@ const colls = {
   notifyPri: pri.db().collection('notify'),
   user_perf: sec.db().collection('user_perf'),
   user4: sec.db().collection('user4'),
+  device: sec.db().collection('push_device'),
+  unifiedpush: sec.db().collection('push_unifiedpush'),
 };
 
 let countAll = 0;
 let countSent = 0;
+let countPush = 0;
 let lastPrinted = 0;
 
 let hasRecap = new Set();
@@ -59,6 +62,10 @@ const filterNewUsers = async users => {
   return noRecap.filter(u => !hasNotif.has(u._id));
 };
 
+const hasPushDevice = async userId =>
+  (await colls.device.countDocuments({ userId, platform: 'firebase' }, 1)) ||
+  (await colls.unifiedpush.countDocuments({ userId }, 1));
+
 const idChars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 const newNotifId = () => Array.from({ length: 8 }, () => idChars[randomInt(idChars.length)]).join('');
 
@@ -82,15 +89,22 @@ async function sendToUser(user) {
   if (!user.count?.game && !(await hasPuzzles(user._id))) {
     return;
   }
-  if (dry) return;
-  const command = `push recap ${user._id} ${year}`;
-  const res = await fetch(`https://lichess.org/run/cli`, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${oauthToken}` },
-    body: command,
-  });
-  if (!res.ok) console.error(`Failed to notify "${command}" ${res.status} ${res.statusText}`);
-  else {
+  if (await hasPushDevice(user._id)) {
+    if (!dry) {
+      const command = `push recap ${user._id} ${year}`;
+      const res = await fetch(`https://lichess.org/run/cli`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${oauthToken}` },
+        body: command,
+      });
+      if (!res.ok) {
+        console.error(`Failed to notify "${command}" ${res.status} ${res.statusText}`);
+        return;
+      }
+    }
+    countPush++;
+  }
+  if (!dry)
     await colls.notifyPri.insertOne({
       _id: newNotifId(),
       notifies: user._id,
@@ -101,8 +115,7 @@ async function sendToUser(user) {
       read: false,
       createdAt: new Date(),
     });
-    countSent++;
-  }
+  countSent++;
 }
 
 async function sendToRandomOfflinePlayers() {
@@ -116,7 +129,7 @@ async function sendToRandomOfflinePlayers() {
       for (const u of newUsers) await sendToUser(u);
       if (user && countAll % 1000 === 0) {
         console.log(
-          `+ ${countSent - lastPrinted} = ${countSent} / ${countAll} | ${user.createdAt.toLocaleDateString('fr')}`,
+          `+ ${countSent - lastPrinted} = S:${countSent},P:${countPush} / ${countAll} | ${user.createdAt.toLocaleDateString('fr')}`,
         );
         lastPrinted = countSent;
       }
@@ -139,5 +152,7 @@ async function sendToRandomOfflinePlayers() {
 
 await sendToRandomOfflinePlayers();
 
+console.log('Dry  :' + dry);
 console.log('Scan: ' + countAll);
 console.log('Sent: ' + countSent);
+console.log('Push: ' + countPush);
