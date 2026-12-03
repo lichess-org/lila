@@ -48,7 +48,7 @@ object oauth:
 
 object edit:
 
-  private val ui = lila.streamer.ui.StreamerEdit(helpers, bits)
+  private val ui = lila.streamer.ui.StreamerEdit(helpers, bits, env.mode)
 
   def apply(
       s: Streamer.WithUserAndStream,

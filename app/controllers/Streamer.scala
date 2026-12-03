@@ -199,7 +199,7 @@ final class Streamer(env: Env, apiC: => Api) extends LilaController(env):
   }
 
   def oauthLinkYoutube = Auth { _ ?=> _ ?=>
-    Found(myStreamer): _ =>
+    Found(myStreamer.map(_.filter(_ => env.mode.notProd))): _ =>
       val state = oauth.makeState()
       val redirectUri = routeUrl(routes.Streamer.oauthYoutubeRedirect)
       val url = oauth.authorizeUrl.youtube(redirectUri, state, getBool("force_verify"))
@@ -214,7 +214,7 @@ final class Streamer(env: Env, apiC: => Api) extends LilaController(env):
           for
             idsMap <- oauth.youtubeChannels(code, redirectUri)
             result <- idsMap.keys.toList match
-              case id :: Nil => env.streamer.repo.oauth.linkYoutube(streamer, id).dmap(Left(_))
+              case id :: Nil => api.oauthLinkYoutube(streamer, id).dmap(Left(_))
               case _ =>
                 oauth.youtubeChannelCache.put(state, idsMap)
                 fuccess(Right(idsMap))
@@ -229,6 +229,6 @@ final class Streamer(env: Env, apiC: => Api) extends LilaController(env):
       oauth.youtubeChannelCache
         .find(channelId)
         .so: _ =>
-          env.streamer.repo.oauth.linkYoutube(streamer, channelId).map(Ok(_))
+          api.oauthLinkYoutube(streamer, channelId).map(Ok(_))
         .map(_.discardingCookies(oauth.cookie.unset("youtube")))
   }
