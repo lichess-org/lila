@@ -221,7 +221,15 @@ final class Streamer(env: Env, apiC: => Api) extends LilaController(env):
             page = Ok.snip(views.streamer.oauth("youtube", redirectUri, result))
           // oauth won't pick the channel, if there's more than one, leave the cookie to do that securely
           yield if result.isLeft then page.discardingCookies(oauth.cookie.unset("youtube")) else page
-      case _ => fuccess(BadRequest)
+      case (code, state, cookie) =>
+        val reason = get("error") match
+          case Some(err) => s"Google returned error=${err.take(100)}"
+          case None if code.isEmpty => "no code in the URL"
+          case None if state.isEmpty => "no state in the URL"
+          case None if cookie.isEmpty => s"no ${oauth.cookie.name("youtube")} cookie"
+          case None => "state does not match the cookie"
+        lila.log("streamer.youtube").info(s"oauth redirect 400 for ${me.username}: $reason")
+        fuccess(BadRequest(s"Could not link your YouTube channel: $reason. Close this window and try again."))
   }
 
   def oauthYoutubeChannel(channelId: String) = AuthBody { _ ?=> me ?=>
