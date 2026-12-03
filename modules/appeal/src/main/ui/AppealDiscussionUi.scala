@@ -68,7 +68,7 @@ final class AppealDiscussionUi(helpers: Helpers, ui: AppealUi)(using NetDomain):
         userInactiveAppeals(appeals.filter(_ != appeal))
       )
 
-  private val withdrawPhrase = "I wish to permanently withdraw this appeal."
+  private val withdrawPhrase = "I understand that by withdrawing my appeal, I cannot appeal again."
 
   private def userWithdraw(appeal: Appeal) =
     postForm(cls := "appeal__withdraw", action := routes.Appeal.withdraw(appeal.topic))(
