@@ -63,17 +63,39 @@ final class AppealDiscussionUi(helpers: Helpers, ui: AppealUi)(using NetDomain):
                 userForm(appeal.topic, form, isNew = false)
               )
           ),
-          appeal.isOpen.option:
-            postForm(cls := "appeal__withdraw", action := routes.Appeal.withdraw(appeal.topic))(
-              submitButton(
-                cls := "button button-red button-empty yes-no-confirm",
-                title :=
-                  "Withdrawing this appeal will close this request. You will not be able to appeal this restriction, and we will consider this case closed.\n\nAre you sure you want to withdraw your appeal?"
-              )("Withdraw appeal")
-            )
+          appeal.isOpen.option(userWithdraw(appeal))
         ),
         userInactiveAppeals(appeals.filter(_ != appeal))
       )
+
+  private val withdrawPhrase = "I wish to permanently withdraw this appeal."
+
+  private def userWithdraw(appeal: Appeal) =
+    postForm(cls := "appeal__withdraw", action := routes.Appeal.withdraw(appeal.topic))(
+      submitButton(cls := "button button-red button-empty")("Withdraw appeal"),
+      div(cls := "appeal-withdraw none", attrData("withdraw-phrase") := withdrawPhrase)(
+        p(
+          "Withdrawing this appeal will close this request. You will not be able to appeal this restriction again, and we will consider this case closed."
+        ),
+        p("To withdraw, type the following message:"),
+        div(cls := "appeal-withdraw__phrase")(withdrawPhrase),
+        input(
+          tpe := "text",
+          cls := "form-control",
+          autocomplete := "off",
+          spellcheck := "false",
+          attr("autocapitalize") := "off",
+          attr("autocorrect") := "off",
+          attr("aria-label") := "Type the message above to confirm"
+        ),
+        span(
+          button(tpe := "button", cls := "button button-empty cancel")("Cancel"),
+          button(tpe := "button", cls := "button button-red withdraw-button disabled", disabled)(
+            "Withdraw appeal"
+          )
+        )
+      )
+    )
 
   private def appealIsClosed(appeal: Appeal)(using Translate) = p(cls := "line-center-text")(
     appeal.closedUntil.fold(frag("This appeal is now closed")): until =>

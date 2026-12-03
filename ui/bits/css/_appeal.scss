@@ -70,6 +70,9 @@
   }
 
   &__withdraw {
+    margin-top: 2em;
+    padding-top: 1.5em;
+    border-top: $border;
     text-align: end;
   }
 
@@ -242,6 +245,32 @@
 
   .warning-closure {
     color: $c-bad;
+  }
+}
+
+.dialog-content.alert:has(.appeal-withdraw) {
+  .appeal-withdraw {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    text-align: start;
+
+    > p {
+      margin: 0;
+    }
+  }
+
+  .appeal-withdraw__phrase {
+    @extend %box-radius;
+
+    padding: 0.6em 0.8em;
+    background: $c-bg-zebra;
+    font-weight: bold;
+  }
+
+  input {
+    width: 100%;
+    align-self: stretch;
   }
 }
 

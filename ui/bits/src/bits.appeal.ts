@@ -1,3 +1,5 @@
+import { isComposing } from 'lib';
+import { domDialog, type Dialog } from 'lib/view';
 import { formToXhr } from 'lib/xhr';
 
 export function initModule(): void {
@@ -23,6 +25,69 @@ export function initModule(): void {
 
   initInfoStep();
   initAccountsStep();
+  initWithdraw();
+}
+
+function initWithdraw(): void {
+  document.querySelectorAll<HTMLFormElement>('form.appeal__withdraw').forEach(form => {
+    const template = form.querySelector<HTMLElement>('.appeal-withdraw');
+    const expected = template?.dataset.withdrawPhrase;
+    if (!template || expected === undefined) return;
+
+    let busy = false;
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (busy) return;
+      busy = true;
+      try {
+        const dlg = await domDialog({
+          cash: $(template),
+          class: 'alert',
+          modal: true,
+          show: true,
+          focus: 'input',
+          actions: [
+            { selector: '.cancel', result: 'cancel' },
+            {
+              selector: '.withdraw-button',
+              listener: (_, dialog) => {
+                if (withdrawValue(dialog) === expected) dialog.close('ok');
+              },
+            },
+            {
+              selector: 'input',
+              event: 'input',
+              listener: (_, dialog) => syncWithdrawButton(dialog, expected),
+            },
+            {
+              selector: 'input',
+              event: 'keydown',
+              listener: (ev: KeyboardEvent, dialog) => {
+                if (isComposing(ev) || ev.key !== 'Enter') return;
+                ev.preventDefault();
+                if (withdrawValue(dialog) === expected) dialog.close('ok');
+              },
+            },
+          ],
+        });
+        if (dlg.returnValue === 'ok') form.submit();
+      } finally {
+        busy = false;
+      }
+    });
+  });
+}
+
+function withdrawValue(dialog: Dialog): string {
+  return dialog.view.querySelector<HTMLInputElement>('input')?.value.trim() ?? '';
+}
+
+function syncWithdrawButton(dialog: Dialog, expected: string): void {
+  const button = dialog.view.querySelector<HTMLButtonElement>('button.withdraw-button');
+  if (!button) return;
+  const matches = withdrawValue(dialog) === expected;
+  button.disabled = !matches;
+  button.classList.toggle('disabled', !matches);
 }
 
 function initInfoStep(): void {
