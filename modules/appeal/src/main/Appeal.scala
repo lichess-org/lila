@@ -92,6 +92,7 @@ case class Appeal(
   def nextNode: Option[AppealNode] = AppealFlow.nextNode(this)
 
   def awaitingUser = nextNode match
+    case Some(rn: FreeResponseNode) if rn.optional => false
     case Some(q: QuestionNode) if q.answerer == Answerer.User => true
     case _ => false
 

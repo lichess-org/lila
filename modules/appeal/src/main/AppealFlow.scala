@@ -35,7 +35,8 @@ case class FreeResponseNode(
     id: NodeId,
     answerer: Answerer,
     question: String,
-    nextNodeId: NodeId
+    nextNodeId: NodeId,
+    optional: Boolean = false
 ) extends QuestionNode
 
 case class ActionNode(
@@ -71,6 +72,13 @@ object AppealFlow:
       .flatMap: flow =>
         if appeal.msgs.isEmpty then flow.root.some
         else appeal.msgs.lastOption.flatMap(nextNodeId(flow, _)).flatMap(flow.nodes.get)
+
+  // The other side (user vs mod) may move past an optional node
+  def nextNodeFor(appeal: Appeal, answerer: Answerer): Option[AppealNode] =
+    nextNode(appeal).flatMap:
+      case rn: FreeResponseNode if rn.optional && rn.answerer != answerer =>
+        findNodeById(appeal.topic, rn.nextNodeId)
+      case node => node.some
 
   private def nextNodeId(flow: AppealFlow, msg: AppealMsg): Option[NodeId] = msg match
     case event: ChoiceEvent =>
@@ -125,13 +133,15 @@ Did you ever get help from a chess engine during a game?""",
           NodeId("yes-additional-context"),
           Answerer.User,
           "Optionally, you may provide additional context.",
-          NodeId("many-infractions")
+          NodeId("many-infractions"),
+          optional = true
         ),
         FreeResponseNode(
           NodeId("additional-context"),
           Answerer.User,
           "Optionally, you may provide additional context.",
-          NodeId("is-mark-valid")
+          NodeId("is-mark-valid"),
+          optional = true
         ),
         ChoiceNode(
           NodeId("is-mark-valid"),

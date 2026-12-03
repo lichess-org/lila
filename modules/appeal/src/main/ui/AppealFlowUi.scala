@@ -106,15 +106,25 @@ final class AppealFlowUi(helpers: Helpers, ui: AppealUi)(using NetDomain):
       case _ => appeal.canAddMsg.so(userMessageForm(appeal))
 
   private def modNextNode(appeal: Appeal, modData: ModData)(using ctx: Context, me: Me) =
-    AppealFlow.nextNode(appeal) match
+    val optionalNote = AppealFlow
+      .nextNode(appeal)
+      .collect:
+        case rn: FreeResponseNode if rn.optional && rn.answerer == Answerer.User =>
+          p(cls := "appeal__free-response__waiting"):
+            "The user can still add optional context until you respond."
+    AppealFlow.nextNodeFor(appeal, Answerer.Mod) match
       case Some(cn: ChoiceNode) =>
-        div(cls := "appeal__next"):
+        div(cls := "appeal__next")(
+          optionalNote,
           if cn.answerer == Answerer.User then pendingUserChoice(appeal, cn)
           else choiceForm(appeal, cn, enabled = me.is(modData.inquiryBy), preview = true)
+        )
       case Some(rn: FreeResponseNode) =>
-        div(cls := "appeal__next"):
+        div(cls := "appeal__next")(
+          optionalNote,
           if rn.answerer == Answerer.User then pendingUserFreeResponse(rn)
           else freeResponseForm(appeal, rn, enabled = me.is(modData.inquiryBy))
+        )
       case _ => emptyFrag
 
   private def userMessageForm(appeal: Appeal)(using Context): Frag =
@@ -277,7 +287,8 @@ final class AppealFlowUi(helpers: Helpers, ui: AppealUi)(using NetDomain):
         )
       case rn: FreeResponseNode =>
         val (modifier, who) = rn.answerer match
-          case Answerer.User => ("user", "User will write a response")
+          case Answerer.User =>
+            ("user", if rn.optional then "User may write a response" else "User will write a response")
           case Answerer.Mod => ("mod", "Moderator will write a response")
         div(cls := "appeal__choice__followup")(
           previewBox(modifier, who, rn.question),

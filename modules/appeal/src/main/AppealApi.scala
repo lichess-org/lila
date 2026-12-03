@@ -45,12 +45,15 @@ final class AppealApi(
       postEvent(appeal, event).map(_.some)
 
   private def validateChoiceEvent(appeal: Appeal, data: ChoiceData)(using me: MyId): Option[ChoiceEvent] =
-    appeal.nextNode.so:
-      case cn: ChoiceNode if cn.id == data.nodeId && cn.answerer == answererOf(appeal) =>
-        cn.getAnswerBranch(data.answerId)
-          .map: b =>
-            ChoiceEvent(me, cn.id, cn.question, data.answerId, b.answer, nowInstant)
-      case _ => none
+    val answerer = answererOf(appeal)
+    AppealFlow
+      .nextNodeFor(appeal, answerer)
+      .so:
+        case cn: ChoiceNode if cn.id == data.nodeId && cn.answerer == answerer =>
+          cn.getAnswerBranch(data.answerId)
+            .map: b =>
+              ChoiceEvent(me, cn.id, cn.question, data.answerId, b.answer, nowInstant)
+        case _ => none
 
   def postFreeResponseEvent(appeal: Appeal, data: FreeResponseData)(using me: MyId): Fu[Option[Appeal]] =
     validateFreeResponseEvent(appeal, data).so: event =>
@@ -59,10 +62,13 @@ final class AppealApi(
   private def validateFreeResponseEvent(appeal: Appeal, data: FreeResponseData)(using
       me: MyId
   ): Option[FreeResponseEvent] =
-    appeal.nextNode.so:
-      case node: FreeResponseNode if node.id == data.nodeId && node.answerer == answererOf(appeal) =>
-        FreeResponseEvent(me, node.id, node.question, data.text, nowInstant).some
-      case _ => none
+    val answerer = answererOf(appeal)
+    AppealFlow
+      .nextNodeFor(appeal, answerer)
+      .so:
+        case node: FreeResponseNode if node.id == data.nodeId && node.answerer == answerer =>
+          FreeResponseEvent(me, node.id, node.question, data.text, nowInstant).some
+        case _ => none
 
   private def answererOf(appeal: Appeal)(using me: MyId) =
     if appeal.user.is(me) then Answerer.User else Answerer.Mod
