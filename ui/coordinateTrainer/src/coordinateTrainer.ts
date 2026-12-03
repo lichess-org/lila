@@ -20,7 +20,7 @@ export async function initModule(config: CoordinateTrainerConfig): Promise<void>
   await initChessgroundFactory();
   const ctrl = new CoordinateTrainerCtrl(config, redraw);
   const element = document.getElementById('trainer')!;
-  element.innerHTML = '';
+  element.replaceChildren();
   const inner = document.createElement('div');
   element.appendChild(inner);
   let vnode = patch(inner, view(ctrl));

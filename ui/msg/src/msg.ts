@@ -14,7 +14,7 @@ export function initModule(opts: MsgOpts) {
   const ctrl = new MsgCtrl(upgradeData(opts.data), redraw);
 
   const blueprint = view(ctrl);
-  element.innerHTML = '';
+  element.replaceChildren();
   let vnode = patch(element, blueprint);
 
   function redraw() {

@@ -14,7 +14,7 @@ export function mountApp<C>({ el, makeCtrl, view, patch }: MountApp<C>): C {
   let vnode: VNode | Element = el;
   const ctrl = makeCtrl(redraw);
   const blueprint = view(ctrl);
-  el.innerHTML = '';
+  el.replaceChildren();
   vnode = applyPatch(vnode, blueprint);
   return ctrl;
 

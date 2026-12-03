@@ -26,7 +26,7 @@ export function renderContextMenu(e: MouseEvent, ctrl: AnalyseCtrl, path: TreePa
     ctrl.redraw();
   }
   document.addEventListener('click', close, false);
-  el.innerHTML = '';
+  el.replaceChildren();
   patch(el, view(ctrl, path, pos));
 }
 

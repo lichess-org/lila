@@ -19,6 +19,9 @@ inputs:
   lila-ws:
     url: github:lichess-org/lila-ws
     flake: false
+  lila-docker:
+    url: github:lichess-org/lila-docker
+    flake: false
 imports:
   - lila-db-seed
   - lila-fishnet

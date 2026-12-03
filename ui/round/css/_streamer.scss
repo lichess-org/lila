@@ -11,11 +11,27 @@ main.round--streamer {
             100vh * var(---board-scale) - calc(var(---site-header-height) + var(---site-header-margin)) - 3rem
           )
         ) minmax(240px, 400px);
-      grid-template-rows: 30px 1fr auto min-content auto auto min-content auto 1fr 30px;
-      grid-template-areas: 'user-top .' 'board .' 'board mat-top' 'board expi-top' 'board moves' 'board controls' 'board expi-bot' 'board mat-bot' 'board .' 'user-bot .' 'kb-move .';
+      grid-template-rows: 35px 1fr auto min-content auto auto min-content auto 1fr 35px;
+      grid-template-areas:
+        'user-top voice'
+        'board .'
+        'board mat-top'
+        'board expi-top'
+        'board moves'
+        'board controls'
+        'board expi-bot'
+        'board mat-bot'
+        'board .'
+        'user-bot .'
+        'kb-move .';
 
       &__board {
         z-index: 2;
+
+        // outer file coordinates hang 15px below the board, see lib/css/theme/board/_coords.scss
+        body.coords-out & {
+          margin-bottom: 15px;
+        }
       }
 
       &__table {
@@ -28,13 +44,14 @@ main.round--streamer {
       justify-self: flex-end;
       z-index: 1;
 
-      &-top,
-      &-bottom {
-        grid-area: 1 / 1 / 2 / 2;
+      &-top {
+        grid-area: user-top;
+        margin-bottom: 5px;
       }
 
       &-bottom {
-        transform: translateY(calc(var(---cg-height) + 30px));
+        grid-area: user-bot;
+        margin-top: 5px;
       }
 
       .tour-rank,
@@ -50,13 +67,14 @@ main.round--streamer {
       .time {
         font-size: 1.7em !important;
         line-height: 30px;
+        border-radius: $box-radius-size;
       }
     }
 
     .ruser {
       font-size: 1.4em;
       padding: 0 0.3em;
-      line-height: 30px;
+      line-height: 35px;
 
       a {
         flex: none;
@@ -74,10 +92,10 @@ main.round--streamer {
 
     /* Layout to re-align board */
     .round {
-      --chat-top-margin: calc(30px - 0.5rem);
+      --chat-top-margin: calc(35px - 0.5rem);
 
       grid-template-areas: 'side app app' 'uchat app app';
-      grid-template-rows: calc(var(--chat-top-margin) + var(---cg-height)) 30px;
+      grid-template-rows: calc(var(--chat-top-margin) + var(---cg-height)) 35px;
       row-gap: 0;
 
       /* Re-align left sidebar to top of board */

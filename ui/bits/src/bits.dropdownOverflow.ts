@@ -68,7 +68,7 @@ function replaceMenuItems(container: HTMLElement, items: MenuItem[]): void {
 
 function renderMenu(container: HTMLElement): void {
   // Remove all children
-  container.innerHTML = '';
+  container.replaceChildren();
 
   const { items, moreLabel } = getMenuFromDataAttr(container);
   const initialWidth = container.offsetWidth;

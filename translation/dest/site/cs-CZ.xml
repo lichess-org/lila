@@ -191,6 +191,7 @@
   <string name="drawByMutualAgreement">Remíza po vzájemné dohodě</string>
   <string name="fiftyMovesWithoutProgress">Padesát tahů bez progresu</string>
   <string name="currentGames">Právě probíhající partie</string>
+  <string name="joined">Připojil se</string>
   <string name="joinedX">Zaregistrován %s</string>
   <plurals name="nbGames">
     <item quantity="one">%s partie</item>
@@ -198,6 +199,7 @@
     <item quantity="many">%s partií</item>
     <item quantity="other">%s partií</item>
   </plurals>
+  <string name="xGamesXRated">%1$s her (%2$s hodnocených)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="one">%1$s hodnocení po %2$s partii</item>
     <item quantity="few">%1$s hodnocení po %2$s partiích</item>
@@ -309,6 +311,7 @@
     <item quantity="other">%s taktických úloh</item>
   </plurals>
   <string name="gamesPlayed">Odehraných partií</string>
+  <string name="timeSpentPlaying">Čas strávený hraním</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">%s partie s Vámi</item>
     <item quantity="few">%s partie s Vámi</item>
@@ -906,6 +909,7 @@ Přátelé ve hře: %2$s</string>
   <string name="quickPairing">Rychlá hra</string>
   <string name="lobby">Výzvy</string>
   <string name="anonymous">Anonymní</string>
+  <string name="yourScoreLabel">Vaše skóre</string>
   <string name="yourScore">Vaše skóre: %s</string>
   <string name="language">Jazyk</string>
   <string name="allLanguages">Všechny jazyky</string>

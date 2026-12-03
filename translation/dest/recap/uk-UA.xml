@@ -155,5 +155,6 @@
 	<string name="donateNoWorries">Не переймайтеся! Будь-яка підтримка від спільноти для нас украй важлива, навіть якщо ви просто тут є.</string>
 	<string name="donateReplay">Переглянути мій підсумок</string>
 	<string name="donateChangedMyMind">Змінити рішення</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Ваші підсумки року на Lichess</string>
 	<string name="recapReady" comment="%s is the year of the recap">Ваш підсумок %s-го готовий!</string>
 </resources>

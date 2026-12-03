@@ -20,7 +20,7 @@ export function initModule(opts: ChallengeOpts) {
     if (ctrl) ctrl.update(d);
     else {
       ctrl = new ChallengeCtrl(opts, d, redraw);
-      opts.el.innerHTML = '';
+      opts.el.replaceChildren();
     }
     redraw();
   }

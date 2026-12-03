@@ -36,6 +36,7 @@
   <string name="searchByUsername">Buscar por nome de usuário</string>
   <string name="spectator">Espectador</string>
   <string name="contributor">Colaborador</string>
+  <string name="remove">Remover</string>
   <string name="leaveTheStudy">Sair deste estudo</string>
   <string name="youAreNowAContributor">Agora você é um(a) colaborador(a)</string>
   <string name="youAreNowASpectator">Você agora é um(a) espectador(a)</string>
@@ -195,4 +196,5 @@
   <string name="requestAServerAnalysis">Solicitar uma análise do computador</string>
   <string name="analyzeOnYourDevice">Analise no seu dispositivo</string>
   <string name="searchChapters">Buscar capítulos</string>
+  <string name="searchGames">Buscar partidas</string>
 </resources>

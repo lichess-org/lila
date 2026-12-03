@@ -17,7 +17,7 @@ export async function initModule(opts: PuzzleOpts): Promise<void> {
   const render = nvui ? nvui.render : () => view(ctrl);
 
   const blueprint = render();
-  element.innerHTML = '';
+  element.replaceChildren();
   let vnode = patch(element, blueprint);
 
   function redraw() {

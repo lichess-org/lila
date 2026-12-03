@@ -17,7 +17,7 @@ export async function initModule(config: Config): Promise<LichessEditor> {
 
   const el = config.el || document.getElementById('board-editor')!;
 
-  el.innerHTML = '';
+  el.replaceChildren();
 
   const inner = document.createElement('div');
   el.appendChild(inner);
