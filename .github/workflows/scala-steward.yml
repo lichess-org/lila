@@ -13,10 +13,10 @@ jobs:
     runs-on: depot-ubuntu-24.04
     name: Scala Steward
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-java@v6.3.0
         with:
           distribution: temurin
           java-version: 21
       - name: Scala Steward
-        uses: scala-steward-org/scala-steward-action@3e5cae868160200afda12b57c150e56cede989ab # v2.97.0
+        uses: scala-steward-org/scala-steward-action@v2.97.0
