@@ -1,0 +1,15 @@
+Тактикон
+========
+
+This project is a modified fork of the Lichess chess server ("lila").
+
+Original project:  https://github.com/lichess-org/lila
+Upstream license:  GNU Affero General Public License v3.0 (AGPL-3.0)
+Base commit:       7170e95cab984e2f91b3a439463797754fe1a515
+Fork:              https://github.com/Daler-sys/chess_tournament
+
+Changes made by the Taktikon team are also licensed under AGPL-3.0.
+The original copyright notices and license files are kept in this repository.
+
+"Taktikon" is an independent educational project. It is not affiliated with,
+endorsed by, or sponsored by Lichess. The Lichess name and logo are not used.
