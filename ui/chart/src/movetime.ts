@@ -147,30 +147,26 @@ export default async function (
       datalabels: { display: false },
     }));
 
-  const moveSeriesSet: MovetimeDataset[] = showTotal
-    ? COLORS.map(color => ({
-        type: 'bar',
-        data: moveSeries[color].map(point => ({ x: point.x, y: point.y / moveSeriesMax })),
-        backgroundColor: color,
-        grouped: false,
-        categoryPercentage: 2,
-        barPercentage: 1,
-        order: 2,
-        borderColor: color === 'white' ? '#838383' : '#616161',
-        borderWidth: 1,
-        datalabels: { display: false },
-      }))
-    : lineBuilder(moveSeries, true);
+  const moveSeriesSet: MovetimeDataset[] = COLORS.map(color => ({
+    type: 'bar',
+    data: moveSeries[color].map(point => ({ x: point.x, y: point.y / moveSeriesMax })),
+    backgroundColor: color,
+    hoverBackgroundColor: color === 'black' ? '#222' : undefined,
+    grouped: false,
+    categoryPercentage: 2,
+    barPercentage: 1,
+    order: 2,
+    borderColor: color === 'white' ? '#838383' : '#616161',
+    borderWidth: 0.5,
+    datalabels: { display: false },
+  }));
   const divisionLines = division(data.game.division);
   const datasets: MovetimeDataset[] = [...moveSeriesSet];
   if (showTotal) datasets.push(...lineBuilder(totalSeries, false));
   datasets.push(plyLine(firstPly), ...divisionLines);
 
   const config: ChartConfiguration<'line' | 'bar'> = {
-    type: 'line' /* Needed for compat. with plyline and divisionlines.
-     * Makes the x-axis 'linear' instead of 'category'.
-     * Side effect: makes the chart smaller than the canvas area.
-     */,
+    type: 'bar',
     data: {
       labels,
       datasets: datasets as ChartDataset<'line' | 'bar'>[],
@@ -186,7 +182,7 @@ export default async function (
       ),
       plugins: {
         tooltip: {
-          borderColor: fontColor,
+          borderColor: getComputedStyle(el).getPropertyValue('--c-border').trim(),
           borderWidth: 1,
           backgroundColor: tooltipBgColor,
           caretPadding: 15,
