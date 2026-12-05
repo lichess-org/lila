@@ -19,7 +19,7 @@ export class Notify {
     this.text = msg + (this.text === msg ? '\u00A0' : '');
     if (useAriaNotify) {
       console.log('Using ariaNotify with text:', this.text);
-      'ariaNotify' in document && (document as any).ariaNotify(this.text);
+      (document as any).ariaNotify(this.text);
     } else {
       this.date = new Date();
 
