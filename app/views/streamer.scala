@@ -30,21 +30,20 @@ def create(using Context) =
     )
     .css("bits.streamer.form")(bits.create)
 
-object oauth:
-  def apply(platform: Platform, href: Url, result: Either[String, Map[String, String]]) =
-    val assetUrl = staticCompiledPath(~assetHelper.manifest.js("bits.oauthPopup"))
-    val jsonResult = Json.obj(
-      "platform" -> platform,
-      "href" -> href,
-      "result" -> result.fold(identity, Json.toJsObject)
-    )
-    frag(
-      views.base.page.ui.doctype,
-      html:
-        st.body:
-          script(tpe := "text/javascript"):
-            raw(s"import('$assetUrl').then(m => m.initModule(${safeJsonValue(jsonResult).value}));")
-    )
+def oauth(platform: Platform, href: Url, result: Either[Url, Map[String, String]]) =
+  val assetUrl = staticCompiledPath(~assetHelper.manifest.js("bits.oauthPopup"))
+  val jsonResult = Json.obj(
+    "platform" -> platform,
+    "href" -> href,
+    "result" -> result.fold(identity, Json.toJsObject)
+  )
+  frag(
+    views.base.page.ui.doctype,
+    html:
+      st.body:
+        script(tpe := "text/javascript"):
+          raw(s"import('$assetUrl').then(m => m.initModule(${safeJsonValue(jsonResult).value}));")
+  )
 
 object edit:
 
