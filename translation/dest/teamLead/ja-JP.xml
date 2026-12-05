@@ -41,6 +41,9 @@
   <string name="listTheTeamsThatWillCompete">このバトルに参加するチームをリストしてください。</string>
   <string name="thisTeamBattleIsOver">このトーナメントは終了しており、チームの更新はできません。</string>
   <string name="oneTeamPerLine">1 行に 1 チームです。オートコンプリートを使用します。</string>
+  <string name="oneTeamPerLineHelp">このリストは別のトーナメントへコピー＆ペーストできます！
+
+プレイヤーがすでに参加しているチームは削除できません。</string>
   <string name="numberOfLeadsPerTeam">各チームのリーダー数。上位この人数のスコアの合計がチームのスコアです。</string>
   <string name="numberOfLeadsPerTeamHelp">トーナメント開始後はこの値を変更しないように！</string>
   <string name="teamIntroPrompt">自分のチームを宣伝しよう！</string>

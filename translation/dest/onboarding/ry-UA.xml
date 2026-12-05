@@ -13,5 +13,7 @@
   <string name="playOpponentsFromAroundTheWorld">Бавте з противниками из усього світа.</string>
   <string name="followYourFriendsOnLichess">Пудписуйте ся на цімбору в Lichess.</string>
   <string name="playInTournaments">Бавте в турнірах.</string>
+  <string name="learnFromXAndY">Учіт ся з помучов %1$s и %2$s.</string>
   <string name="configureLichess">Штімуйте Lichess як вам ся любит.</string>
+  <string name="exploreTheSiteAndHaveFun">Досліджуйте сайт и веселіт ся :)</string>
 </resources>

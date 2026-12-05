@@ -17,4 +17,10 @@
   <string name="playPreferredMoveOrConfirmSomething">Potiahne požadovaný ťah alebo niečo potvrdí</string>
   <string name="sleep">Uspí (ak je povolené zobúdzacie slovo)</string>
   <string name="showPuzzleSolution">Zobrazí riešenie úlohy</string>
+  <string name="voiceHelp">Hlasová pomoc</string>
+  <string name="voiceSettings">Nastavenia hlasu</string>
+  <string name="pushShiftKeyToTalk">Stlačte tlačítko %s na hovorenie</string>
+  <string name="holdShiftKeyWhileSpeaking">Kým hovoríte, držte tlačítko shift</string>
+  <string name="microphone">Mikrofón</string>
+  <string name="noneSelected">Nič nie je označené</string>
 </resources>

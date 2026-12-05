@@ -21,7 +21,7 @@
   <string name="ongoing">Në zhvillim</string>
   <string name="upcoming">I ardhshëm</string>
   <string name="roundName">Emër raundi</string>
-  <string name="tournamentName">Emër turneu</string>
+  <string name="tournamentName">Emër veprimtarie</string>
   <string name="tournamentDescription">Përshkrim i shkurtër i turneut</string>
   <string name="fullDescription">Përshkrim i plotë i turneut</string>
   <string name="fullDescriptionHelp">Përshkrim i gjatë opsional i turneut. %1$s është e disponueshme. Gjatësia duhet të jetë më pak se %2$s shenja.</string>
@@ -34,9 +34,11 @@
   <string name="downloadAllRounds">Shkarko krejt raundet</string>
   <string name="downloadPgn">Shkarkoni PGN</string>
   <string name="deleteRound">Fshije këtë raund</string>
+  <string name="permanentlyDeleteRound" comment="Refers to live tournaments being broadcast on Lichess (https://lichess.org/broadcast).&#10;&#10;Description (also translateable): Delete all games of this round. The source will need to be active in order to re-create them. This string has been amended since its initial publication; it didn't say &quot;all its games&quot; at the time.">Të fshihen përgjithnjë ky raund dhe krejt lojërat e tij?</string>
   <string name="deleteAllGamesOfThisRound">Fshi krejt lojërat e këtij raundi. Burimi do të duhet të jetë aktiv, që të mund të rikrijohen ato.</string>
   <string name="editRoundStudy">Përpunoni analizë raundi</string>
   <string name="deleteTournament">Fshije këtë turne</string>
+  <string name="permanentlyDeleteTournament" comment="definitivelyDeleteTournament&#10;&#10;Confirmation prompt, when attempting to delete a broadcast on https://lichess.org/broadcast">Të fshihet përgjithnjë ky turne, përfshi krejt raundet dhe lojërat?</string>
   <string name="showScores">Shfaq pikë lojtatësh bazuar në përfundime lojërash</string>
   <string name="replacePlayerTags">Opsionale: zëvendësoni emra lojëtarësh, vlerësime dhe tituj</string>
   <string name="fideFederations">Federata FIDE</string>
