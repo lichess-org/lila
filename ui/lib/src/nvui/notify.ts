@@ -15,11 +15,15 @@ export class Notify {
     });
   }
 
-  set = (msg: string): void => {
-    this.text = msg + (this.text === msg ? '\u00A0' : '');
-    this.date = new Date();
+  set = (msg: string, useAriaNotify: boolean = true): void => {
+    if (useAriaNotify) {
+      'ariaNotify' in document && (document as any).ariaNotify(msg);
+    } else {
+      this.text = msg + (this.text === msg ? '\u00A0' : '');
+      this.date = new Date();
 
-    requestIdleCallbackSafe(() => this.redraw?.(), 500);
+      requestIdleCallbackSafe(() => this.redraw?.(), 500);
+    }
   };
 
   render = (): VNode => liveText(this.text, 'assertive', 'div.notify', this.date);
