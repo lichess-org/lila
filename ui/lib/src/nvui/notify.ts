@@ -16,10 +16,11 @@ export class Notify {
   }
 
   set = (msg: string, useAriaNotify = true): void => {
+    this.text = msg + (this.text === msg ? '\u00A0' : '');
     if (useAriaNotify) {
-      'ariaNotify' in document && (document as any).ariaNotify(msg);
+      console.log('Using ariaNotify with text:', this.text);
+      'ariaNotify' in document && (document as any).ariaNotify(this.text);
     } else {
-      this.text = msg + (this.text === msg ? '\u00A0' : '');
       this.date = new Date();
 
       requestIdleCallbackSafe(() => this.redraw?.(), 500);
