@@ -8,6 +8,7 @@ packages:
 allowBuilds:
   esbuild: true
   protobufjs: false
+  chessground3D@https://codeload.github.com/yafred/chessground3D/tar.gz/5200076f0e00dd7862dfdbfb18da927630c869a8: true
 overrides:
   fast-uri: ^3.1.7
   undici: ^8.10.2

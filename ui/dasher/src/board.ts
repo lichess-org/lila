@@ -35,10 +35,15 @@ export class BoardCtrl extends PaneCtrl {
       header(i18n.site.board, this.close),
       radioGroup({
         name: 'board-dimension',
-        active: this.is3d ? '3d' : '2d',
-        onChange: key => this.set3d(key === '3d'),
+        active: this.isReal3D ? '3d' : this.is3d ? '25d' : '2d',
+        onChange: key => {
+          const reload = this.isReal3D !== (key === '3d');
+          this.setReal3D(key === '3d');
+          this.set3d(key === '25d', reload);
+        },
         buttons: [
           { key: '2d', content: '2D' },
+          { key: '25d', content: '2.5D' },
           { key: '3d', content: '3D' },
         ],
       }),
@@ -111,12 +116,17 @@ export class BoardCtrl extends PaneCtrl {
     if (prop === 'zoom') window.dispatchEvent(new Event('resize'));
   };
 
-  private readonly set3d = async (v: boolean) => {
-    if (this.is3d === v) return;
+  private readonly set3d = async (v: boolean, reload = false) => {
+    if (this.is3d === v) {
+      if (reload) location.reload();
+      else return;
+    }
     this.data.is3d = v;
-    xhrText('/pref/is3d', { body: xhrForm({ is3d: v }), method: 'post' }).catch(() =>
-      site.announce({ msg: 'Failed to save preference' }),
-    );
+    xhrText('/pref/is3d', { body: xhrForm({ is3d: v }), method: 'post' })
+      .catch(() => site.announce({ msg: 'Failed to save preference' }))
+      .then(() => {
+        if (reload) location.reload();
+      });
 
     if (v) await site.asset.loadCss({ key: 'lib.board-3d' });
     else site.asset.removeCss({ key: 'lib.board-3d' });
@@ -125,6 +135,11 @@ export class BoardCtrl extends PaneCtrl {
       .addClass(v ? 'is3d' : 'is2d');
     this.apply();
     this.redraw();
+  };
+
+  private readonly setReal3D = async (v: boolean) => {
+    if (this.isReal3D === v) return;
+    localStorage.setItem('chessground3d', v ? 'true' : 'false');
   };
 
   private readonly apply = (t: string = this.current) => {
