@@ -310,20 +310,19 @@ final class Puzzle(env: Env, apiC: => Api) extends LilaController(env):
 
   def apiNext = AnonOrScoped(_.Puzzle.Read):
     fetchRateLimit(rateLimited, cost = if ctx.isAuth then 1 else 5):
-      invalidPuzzleParams match
-        case Nil =>
+      puzzleParams.fold(
+        JsonBadRequest,
+        (angle, difficulty, color) =>
           WithPuzzlePerf:
-            Found(get("angle").fold(PuzzleAngle.mix.some)(PuzzleAngle.find)): angle =>
-              val settings = reqSettings
-              FoundOk(selector.nextPuzzleFor(angle, settings.color.map(some), settings.difficulty.some)):
-                env.puzzle.jsonView(_, none, none, true)
-        case errors => BadRequest(jsonError(errors.mkString(", "))).toFuccess
+            FoundOk(selector.nextPuzzleFor(angle, color.map(some), difficulty.some)):
+              env.puzzle.jsonView(_, none, none, true)
+      )
 
-  private def invalidPuzzleParams(using Req): List[String] = List(
-    get("angle").filter(PuzzleAngle.find(_).isEmpty).map(v => s"Unknown angle: $v"),
-    get("difficulty").filter(PuzzleDifficulty.find(_).isEmpty).map(v => s"Unknown difficulty: $v"),
-    get("color").filter(Color.fromName(_).isEmpty).map(v => s"Unknown color: $v")
-  ).flatten
+  private def puzzleParams(using Req): Either[String, (PuzzleAngle, PuzzleDifficulty, Option[Color])] = for
+    angle <- PuzzleAngle.findOrMix(get("angle")).toRight("Invalid puzzle angle")
+    difficulty <- PuzzleDifficulty.orDefault(get("difficulty")).toRight("Invalid puzzle difficulty")
+    color <- validColor()
+  yield (angle, difficulty, color)
 
   def frame = Anon:
     InEmbedContext:
