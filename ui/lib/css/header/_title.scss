@@ -35,6 +35,8 @@
   .site-icon {
     display: none;
     font-size: 24px;
+    width: 1em;
+    height: 1em;
 
     @media (min-height: at-least($tall)) {
       font-size: 36px;

@@ -4117,7 +4117,7 @@ interface I18n {
     forgotPassword: string;
     /** Forum */
     forum: string;
-    /** Free Online Chess */
+    /** Online Chess */
     freeOnlineChess: string;
     /** Friends */
     friends: string;
@@ -4311,7 +4311,7 @@ interface I18n {
     lichessPatronInfo: string;
     /** Lichess tournaments */
     lichessTournaments: string;
-    /** Lichess feed */
+    /** Taktikon feed */
     lichessUpdates: string;
     /** Lifetime score */
     lifetimeScore: string;
@@ -4939,7 +4939,7 @@ interface I18n {
     simulVariantsHint: string;
     /** Since */
     since: string;
-    /** Free online chess server. Play chess in a clean interface. No registration, no ads, no plugin required. Play chess with the computer, friends or random opponents. */
+    /** Taktikon is a free online chess server. Play chess in a clean interface with friends, random opponents or the computer. Train with puzzles and analyse your games. */
     siteDescription: string;
     /** Size */
     size: string;

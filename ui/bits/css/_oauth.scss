@@ -25,6 +25,14 @@
     margin-bottom: 1em;
   }
 
+  &__logo {
+    display: block;
+    width: 8em;
+    height: 8em;
+    margin: 0 auto 1rem;
+    border-radius: 14px;
+  }
+
   &__logo--font {
     display: block;
     font-size: 8em;

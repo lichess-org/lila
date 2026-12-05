@@ -27,7 +27,7 @@ import { countAll, countUp, typeText } from './scope';
 import { formatDuration, perfLabel } from './util';
 import { galaxy, layoutBubbles, pilePieces } from './visuals';
 
-const logo = () => site.asset.url('logo/lichess-white.svg');
+const logo = () => site.asset.url('logo/taktikon-white.svg');
 
 const perfIcon = (key: Perf) => `<i class="perf-icon" data-icon="${perfIcons[key]}"></i>`;
 
@@ -64,7 +64,7 @@ export function buildSlides(ctx: SlideCtx): SlideDef[] {
         <div class="intro__orbit"><div class="intro__ring">
           ${kinds.map(k => `<img src="${pieceSrc(k[0] as 'w' | 'b', k[1])}" alt="">`).join('')}
         </div></div>
-        <img class="intro__logo reveal" src="${logo()}" alt="Lichess">
+        <img class="intro__logo reveal" src="${logo()}" alt="Тактикон">
         <p class="kicker reveal" style="--d:.25s">${trHtml(i18n.recap.hiUser.asArray(raw(userLabel(U))))}</p>
         <h1 class="intro__year">${String(R.year)
           .split('')

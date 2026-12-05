@@ -364,7 +364,7 @@
   <string name="subject">Тема</string>
   <string name="send">Отправить</string>
   <string name="incrementInSeconds">Добавление секунд на ход</string>
-  <string name="freeOnlineChess">Бесплатные шахматы онлайн</string>
+  <string name="freeOnlineChess">Шахматы онлайн</string>
   <plurals name="nbRated">
     <item quantity="one">%s рейтинговая</item>
     <item quantity="few">%s рейтинговые</item>
@@ -478,7 +478,7 @@
   <string name="mustBeInTeam">Вы должны быть членом клуба %s</string>
   <string name="youAreNotInTeam">Вы не член клуба %s</string>
   <string name="backToGame">Вернуться к игре</string>
-  <string name="siteDescription">Бесплатный шахматный сервер. Сыграйте в шахматы прямо сейчас в простом интерфейсе без рекламы. Не требует регистрации и скачивания программы. Играйте в шахматы с компьютером, друзьями или случайными соперниками.</string>
+  <string name="siteDescription">Тактикон — бесплатный шахматный сервер. Играйте в шахматы с компьютером, друзьями или случайными соперниками, решайте задачи и разбирайте партии.</string>
   <string name="xJoinedTeamY">%1$s вступил в клуб %2$s</string>
   <string name="xCreatedTeamY">%1$s организовал клуб %2$s</string>
   <string name="startedStreaming">начал трансляцию</string>
@@ -778,7 +778,7 @@
   <string name="aboutX">О %s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s — бесплатный (%2$s) шахматный сервер с открытым исходным кодом без рекламы.</string>
   <string name="really">именно так</string>
-  <string name="lichessUpdates">Обновления Lichess</string>
+  <string name="lichessUpdates">Новости Тактикона</string>
   <string name="contribute">Внести вклад в развитие</string>
   <string name="changelog">Список изменений</string>
   <string name="termsOfService">Пользовательское соглашение</string>

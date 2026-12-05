@@ -334,7 +334,7 @@
   <string name="subject">Subject</string>
   <string name="send">Send</string>
   <string name="incrementInSeconds">Increment in seconds</string>
-  <string name="freeOnlineChess">Free Online Chess</string>
+  <string name="freeOnlineChess">Online Chess</string>
   <plurals name="nbRated">
     <item quantity="one">%s rated</item>
     <item quantity="other">%s rated</item>
@@ -422,7 +422,7 @@ Playing rated games will increase stability.</string>
   <string name="mustBeInTeam">Must be in team %s</string>
   <string name="youAreNotInTeam">You are not in the team %s</string>
   <string name="backToGame">Back to game</string>
-  <string name="siteDescription">Free online chess server. Play chess in a clean interface. No registration, no ads, no plugin required. Play chess with the computer, friends or random opponents.</string>
+  <string name="siteDescription">Taktikon is a free online chess server. Play chess in a clean interface with friends, random opponents or the computer. Train with puzzles and analyse your games.</string>
   <string name="xJoinedTeamY">%1$s joined team %2$s</string>
   <string name="xCreatedTeamY">%1$s created team %2$s</string>
   <string name="startedStreaming">started streaming</string>
@@ -706,7 +706,7 @@ Friends playing: %2$s</string>
   <string name="aboutX">About %s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s is a free (%2$s), libre, no-ads, open source chess server.</string>
   <string name="really">really</string>
-  <string name="lichessUpdates">Lichess feed</string>
+  <string name="lichessUpdates">Taktikon feed</string>
   <string name="contribute">Contribute</string>
   <string name="changelog">Changelog</string>
   <string name="termsOfService">Terms of Service</string>

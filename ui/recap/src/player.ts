@@ -16,7 +16,7 @@ export const skeleton = (): string => `
   <header class="hud">
     <div class="progress"></div>
     <div class="hud__bar">
-      <a href="/" class="hud__home"><img class="hud__logo" src="${site.asset.url('logo/lichess-white.svg')}" alt="Lichess"></a>
+      <a href="/" class="hud__home"><img class="hud__logo" src="${site.asset.url('logo/taktikon-white.svg')}" alt="Тактикон"></a>
       <span class="hud__title"></span>
       <button class="hud__btn hud__pause" aria-label="${esc(i18n.site.pause)}">
         <svg viewBox="0 0 24 24"><path class="i-pause" d="M7 5h3v14H7zM14 5h3v14h-3z" /><path class="i-play" d="M8 5l11 7-11 7z" /></svg>
