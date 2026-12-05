@@ -20,6 +20,7 @@ import {
   span,
   input,
 } from '@/view';
+import { cmnToggle } from '@/view/cmn-toggle';
 
 import type { CevalCtrl } from '../ctrl';
 
@@ -157,6 +158,19 @@ export function renderCevalSettings(ctrl: CevalHandler): VNode | null {
           ctrl.startCevalIfEnabled();
           ceval.opts.redraw();
         }),
+        engine.tech !== 'EXTERNAL' &&
+          div('.setting', { title: 'Show Win/Draw/Loss probabilities' }, [
+            label({ for: 'cmn-tg-analyse-show-wdl' }, 'Show Win/Draw/Loss'),
+            cmnToggle({
+              id: 'analyse-show-wdl',
+              checked: ceval.storedShowWdl(),
+              change: v => {
+                ceval.storedShowWdl(v);
+                ctrl.clearCeval?.();
+                ceval.opts.redraw();
+              },
+            }),
+          ]),
       ],
     ),
   );

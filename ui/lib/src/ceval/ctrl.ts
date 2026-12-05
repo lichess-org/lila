@@ -10,7 +10,7 @@ import { clamp } from '@/algo';
 import { throttleWithFlush } from '@/async';
 import { isTouchDevice } from '@/device';
 import { pubsub } from '@/pubsub';
-import { storedIntProp, storedStringProp, storage, storedMap } from '@/storage';
+import { storedBooleanProp, storedIntProp, storedStringProp, storage, storedMap } from '@/storage';
 import type { ClientEval, LocalEval, TreePath } from '@/tree/types';
 
 import { prop, type Prop, type Toggle, toggle } from '../index';
@@ -66,6 +66,7 @@ export class CevalCtrl {
   storedEngine: Prop<string>;
   storedPv: Prop<number> = storedIntProp('ceval.multipv', 1);
   storedMovetime: Prop<number> = storedIntProp('ceval.search-ms', 8000); // may be 'Infinity'
+  storedShowWdl: Prop<boolean> = storedBooleanProp('ceval.show-wdl', false);
   download?: { bytes: number; total: number };
   hovering: Prop<Hovering | null> = prop<Hovering | null>(null);
   pvBoard: Prop<PvBoard | null> = prop<PvBoard | null>(null);
@@ -362,6 +363,7 @@ export class CevalCtrl {
       ply: step.ply,
       search: search.by,
       multiPv: search.multiPv,
+      showWdl: this.storedShowWdl(),
       threatMode: s.threatMode,
       emit: this.makeThrottledEmitter(),
     };

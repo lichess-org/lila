@@ -4,6 +4,18 @@
   initial-value: 50%;
 }
 
+@property --wdl-black-end {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 50%;
+}
+
+@property --wdl-draw-end {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 50%;
+}
+
 .eval-gauge {
   @extend %box-radius;
 
@@ -20,6 +32,29 @@
 
   @include mq-is-col1 {
     display: none;
+  }
+
+  &.wdl {
+    background: linear-gradient(
+      to bottom,
+      #444 var(--wdl-black-end),
+      #888 var(--wdl-black-end),
+      #888 var(--wdl-draw-end),
+      #c0c0c0 var(--wdl-draw-end)
+    );
+    transition:
+      --wdl-black-end 1s ease,
+      --wdl-draw-end 1s ease;
+
+    @include if-light {
+      background: linear-gradient(
+        to bottom,
+        #606060 var(--wdl-black-end),
+        #b0b0b0 var(--wdl-black-end),
+        #b0b0b0 var(--wdl-draw-end),
+        #fff var(--wdl-draw-end)
+      );
+    }
   }
 
   &.empty {
