@@ -49,6 +49,22 @@
         "type": "github"
       }
     },
+    "lila-docker": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795789841,
+        "narHash": "sha256-0xVn6YERx7TxJv+BXOdRB35uhHthyGtSbdAJ7ciFva8=",
+        "owner": "lichess-org",
+        "repo": "lila-docker",
+        "rev": "1e4583563e88285f7206a9dbdd13505a7c595ad6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "lichess-org",
+        "repo": "lila-docker",
+        "type": "github"
+      }
+    },
     "lila-fishnet": {
       "flake": false,
       "locked": {
@@ -170,6 +186,7 @@
         "devenv": "devenv",
         "fishnet": "fishnet",
         "lila-db-seed": "lila-db-seed",
+        "lila-docker": "lila-docker",
         "lila-fishnet": "lila-fishnet",
         "lila-ws": "lila-ws",
         "nixpkgs": "nixpkgs",

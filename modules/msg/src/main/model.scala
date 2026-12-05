@@ -3,6 +3,7 @@ package lila.msg
 import lila.core.LightUser
 import lila.core.relation.Relations
 import lila.core.user.KidMode
+import lila.core.security.IsProxy
 
 case class MsgConvo(
     contact: LightUser,
@@ -20,3 +21,6 @@ case class ModMsgConvo(
 )
 
 case class ContactDetailsForMods(kid: KidMode, openInbox: Boolean)
+
+case class MsgCtx(contacts: Contacts, newThread: Boolean, hasDestBearer: Boolean, apiProxy: Option[IsProxy]):
+  export contacts.*

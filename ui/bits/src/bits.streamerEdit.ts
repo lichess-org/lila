@@ -82,12 +82,7 @@ export function initModule(): void {
     },
   });
 
-  $('.youtube-link-box button')
-    .prop('disabled', true)
-    .addClass('disabled')
-    .attr('title', 'Not yet available, please try again soon!'); // until google validates our token
-
-  window.addEventListener('message', async ev => {
+  const onOauthResult = async (ev: MessageEvent) => {
     if (ev.origin !== location.origin || !ev.data?.ok) return;
     try {
       const box = oauths[ev.data.platform as Platform];
@@ -106,7 +101,10 @@ export function initModule(): void {
       }
     }
     setSubmitEnabled();
-  });
+  };
+  window.addEventListener('message', onOauthResult);
+  // google's Cross-Origin-Opener-Policy severs window.opener, so the popup falls back to this channel
+  new BroadcastChannel('streamer-oauth').onmessage = onOauthResult;
 
   function clickLink(platform: Platform) {
     const [width, height] = platform === 'twitch' ? [520, 496] : [832, 720];

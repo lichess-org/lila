@@ -239,8 +239,8 @@ export default class LobbyController {
     this.redraw();
   };
 
-  onHookCreate = (hook: Hook) => {
-    this.hooks.onCreate({ hook });
+  onHookCreate = (data: { hook: Hook }) => {
+    this.hooks.onCreate(data);
     this.flushHooks(true);
   };
 

@@ -1,2 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<resources>
+  <string name="whatIsTheMatter">Co je za problém?</string>
+  <string name="cheat">Podvádění</string>
+  <string name="troll">Troll</string>
+  <string name="reportStall">Zdržování / Opouštění her</string>
+  <string name="reportBoost">Snižování hodnocení / Boosting / Fixování partií</string>
+  <string name="reportVerbalAbuse">Verbální násilí / Nadávání / Trollení</string>
+  <string name="reportViolence">Násilí / Vyhrožování</string>
+  <string name="reportHarass">Obtěžování / Šikana / Stalkování</string>
+  <string name="reportSelfHarm">Sebevražda / Sebepoškozování</string>
+  <string name="reportHate">Nenávistné projevy / Sexismus</string>
+  <string name="reportSpam">Spam</string>
+  <string name="readMoreAboutLichessReports">Přečtěte si více o nahlašování na Lichess</string>
+  <string name="reportMaximumCharacters">Nanejvýš 3000 znaků.</string>
+  <string name="reportCheatBoostHelp">Vložte odkaz na hru (nebo hry) a vysvětlete, co je s chováním uživatele špatně. Nepište jen výroky ve smyslu „podvádí,“ ale napište nám, jak jste k tomuto závěru došli.</string>
+  <string name="reportUsernameHelp">Vysvětlete, proč je toto uživatelské jménu urážlivé. Nepište jen výroky ve smyslu „je urážlivé/nevhodné;“ místo toho napište, jak jste k tomuto závěru přišli, zejména v případě, že podstata problému je poněkud obskurní, není v angličtině, je slangová, nebo je historickou/kulturní narážkou.</string>
+  <string name="processReportFasterInEnglish" comment="Appears on the &quot;Report a user&quot; page https://lichess.org/report, to encourage users to write in English, so any Lichess moderator can process it.">Vaše nahlášení můžeme odbavit rychleji, pokud ho napíšete v angličtině.</string>
+  <string name="provideOneCheatedGameLink">Uveďte prosím alespoň jeden odkaz na hru pro kontrolu.</string>
+  <string name="thanksForTheReport">Děkujeme za nahlášení</string>
+  <string name="moderatorsWillReviewSoon">Moderátoři se na něj velice brzy podívají a udělají, co bude potřeba.</string>
+  <string name="blockUserInMeantime">Mezitím si můžete tohoto uživatele zablokovat:</string>
+</resources>

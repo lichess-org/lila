@@ -4,7 +4,7 @@ import { licon } from 'lib/licon';
 
 import { formatMoney, hasStripe, renderPayPal, stripeCheckout } from './checkout';
 import { fiveMinutes } from './constants';
-import { countSpan, esc, pluralLabel, raw, trHtml } from './html';
+import { countSpan, esc, pluralLabel, raw, type Raw, trHtml } from './html';
 import type { Freq, SlideCtx } from './interfaces';
 import { countAll, type Scope } from './scope';
 
@@ -47,7 +47,16 @@ export function renderDonate(el: HTMLElement, sc: Scope, { opts, bg, restart }: 
   const isPatron = !!(opts.user.patron || opts.user.patronColor);
   const state: { freq: Freq; tier: number } = { freq: isPatron ? 'onetime' : 'monthly', tier: 1 };
   const example = checkout.example;
-  const exampleMins = i18n.site.nbMinutes(example.minutes, numberFormat(example.minutes));
+  // "5 minutes" stays on one line: no break between the number and its unit
+  const nbMinutes = (m: number) => i18n.site.nbMinutes(m, numberFormat(m)).replace(/ /g, '\u00a0');
+  // the same, inside a longer sentence: only the space right after the number is joined
+  const glueAfter = (text: string, num: string) => text.replace(`${num} `, `${num}\u00a0`);
+  // and when the number is a raw fragment, it's the text that follows it
+  const glueAfterRaw = (parts: (string | Raw)[]) =>
+    parts.map((p, i) =>
+      typeof p === 'string' && i > 0 && typeof parts[i - 1] !== 'string' ? p.replace(/^ /, '\u00a0') : p,
+    );
+  const exampleMins = nbMinutes(example.minutes);
   const impact = (n: number, plural: I18nPlural) =>
     `<div><b class="num" data-count="${n}" data-delay="2.3">0</b><small>${esc(pluralLabel(plural, n))}</small></div>`;
 
@@ -56,7 +65,9 @@ export function renderDonate(el: HTMLElement, sc: Scope, { opts, bg, restart }: 
     <p class="headline donate__hook reveal" style="--d:.15s">${
       minutes
         ? trHtml(
-            i18n.recap.donateYouPlayedMinutes.asArray(minutes, countSpan(minutes, 0.3, 'span', 'hl num')),
+            glueAfterRaw(
+              i18n.recap.donateYouPlayedMinutes.asArray(minutes, countSpan(minutes, 0.3, 'span', 'hl num')),
+            ),
           )
         : esc(i18n.patron.freeChess)
     }</p>
@@ -126,12 +137,12 @@ export function renderDonate(el: HTMLElement, sc: Scope, { opts, bg, restart }: 
         const uptime = monthly ? i18n.recap.donateMinutesOfUptimePerMonth : i18n.recap.donateMinutesOfUptime;
         return `<button role="radio" aria-checked="${on}" class="tier${on ? ' tier--on' : ''}" data-tier="${i}">
           <b>${esc(money(amount))}</b>
-          <small>${esc(uptime(m, numberFormat(m)))}</small>
+          <small>${esc(glueAfter(uptime(m, numberFormat(m)), numberFormat(m)))}</small>
         </button>`;
       })
       .join('');
     const { minutes: m } = tiers[state.tier];
-    const pitch = raw(`<strong>${esc(i18n.site.nbMinutes(m, numberFormat(m)))}</strong>`);
+    const pitch = raw(`<strong>${esc(nbMinutes(m))}</strong>`);
     $in('.donate__pitch').innerHTML = trHtml(
       (minutes
         ? monthly

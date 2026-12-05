@@ -18,7 +18,7 @@ const patch = init([classModule, attributesModule, propsModule, eventListenersMo
 export function initModule(config: CoordinateTrainerConfig) {
   const ctrl = new CoordinateTrainerCtrl(config, redraw);
   const element = document.getElementById('trainer')!;
-  element.innerHTML = '';
+  element.replaceChildren();
   const inner = document.createElement('div');
   element.appendChild(inner);
   let vnode = patch(inner, view(ctrl));

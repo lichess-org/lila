@@ -5,6 +5,7 @@ import { setupPosition } from 'chessops/variant';
 import { randomId } from 'lib/algo';
 import type { CustomCeval } from 'lib/ceval/types';
 import { mainlineNodeList, structuredCloneLite } from 'lib/tree/ops';
+import * as treePath from 'lib/tree/path';
 import type { ClientEval, Glyph, TreeNodeLite, TreePath } from 'lib/tree/types';
 
 import AnalyseCtrl from '../ctrl';
@@ -37,7 +38,10 @@ export class LocalAnalysisEngine {
   private finishNode: (error?: 'cancelled') => void = () => {};
 
   constructor(private readonly ctrl: AnalyseCtrl) {
-    this.nodes = mainlineNodeList(structuredCloneLite(this.ctrl.tree.root));
+    const mainline = mainlineNodeList(structuredCloneLite(this.ctrl.tree.root));
+    // moves added after the end of the game are not part of it
+    const gamePath = this.ctrl.gamePath;
+    this.nodes = gamePath === undefined ? mainline : mainline.slice(0, treePath.size(gamePath) + 1);
     this.nodeIndex = this.nodes.length - 1;
     for (const [i, node] of this.nodes.entries()) {
       node.eval = node.ceval = undefined;
@@ -207,7 +211,7 @@ export class LocalAnalysisEngine {
           engine,
         },
       },
-      serverDocument,
+      serverDocument: withServerEngine,
     };
   }
 

@@ -143,7 +143,7 @@ final class StreamerEdit(helpers: Helpers, bits: StreamerBits):
                     import routes.Streamer.*
                     val isUser = ctx.is(s.user)
 
-                    def box(platformLabel: String, urls: Option[(String, String)], call: Call) =
+                    def box(platformLabel: String, urls: Option[(String, Url)], call: Call) =
                       val platform = platformLabel.toLowerCase()
                       val linked = urls.nonEmpty
                       def btn(clas: String, href: Call) =
@@ -152,14 +152,14 @@ final class StreamerEdit(helpers: Helpers, bits: StreamerBits):
                       div(cls := s"form-group form-half ${platform}-link-box${~linked.option(" linked")}")(
                         platformLabel,
                         isUser.option(btn("link", call)(trs.connect())),
-                        btn("unlink", oauthUnlink(platform, (!isUser).option(s.user.username)))(
+                        btn("unlink", oauthUnlink(platform, isUser.not.option(s.user.username)))(
                           trs.disconnect()
                         ),
                         urls.map((full, text) => a(href := full)(text))
                       )
                     form3.split(
-                      box("Twitch", s.streamer.twitch.map(t => (t.fullUrl, t.minUrl)), oauthLinkTwitch),
-                      box("YouTube", s.streamer.youtube.map(y => (y.fullUrl, y.minUrl)), oauthLinkYoutube)
+                      box("Twitch", s.streamer.twitch.map(_.urls), oauthLinkTwitch),
+                      box("YouTube", s.streamer.youtube.map(_.urls), oauthLinkYoutube)
                     )
 
                   },

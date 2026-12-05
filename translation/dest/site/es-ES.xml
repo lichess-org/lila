@@ -185,7 +185,7 @@
     <item quantity="one">%s Partida</item>
     <item quantity="other">%s Partidas</item>
   </plurals>
-  <string name="xGamesXRated">%1$s (%2$s valorado)</string>
+  <string name="xGamesXRated">%1$s (%2$s por puntos)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="one">Puntuación de %1$s en %2$s partida</item>
     <item quantity="other">Puntuación de %1$s en %2$s partidas</item>

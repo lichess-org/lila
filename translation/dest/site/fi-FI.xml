@@ -179,11 +179,13 @@
   <string name="drawByMutualAgreement">Ehdotettu ja hyväksytty tasapeli</string>
   <string name="fiftyMovesWithoutProgress">Viidenkymmenen siirron sääntö</string>
   <string name="currentGames">Meneillään olevat pelit</string>
+  <string name="joined">Liittyi</string>
   <string name="joinedX">Liittyi %s</string>
   <plurals name="nbGames">
     <item quantity="one">%s peliä pelattu</item>
     <item quantity="other">%s peliä pelattu</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (%2$s pisteytettyä)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="one">%1$s-vahvuusluku %2$s pelistä</item>
     <item quantity="other">%1$s-vahvuusluku %2$s pelistä</item>
@@ -281,6 +283,7 @@
     <item quantity="other">%s tehtävää</item>
   </plurals>
   <string name="gamesPlayed">Pelattuja pelejä</string>
+  <string name="timeSpentPlaying">Pelaamiseen käytetty aika</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">%s pelejä kanssasi</item>
     <item quantity="other">%s pelejä kanssasi</item>
@@ -830,6 +833,7 @@ Kavereita pelaamassa: %2$s</string>
   <string name="quickPairing">Nopeasti peliin</string>
   <string name="lobby">Aula</string>
   <string name="anonymous">Nimetön</string>
+  <string name="yourScoreLabel">Tuloksesi</string>
   <string name="yourScore">Pisteesi: %s</string>
   <string name="language">Kieli</string>
   <string name="allLanguages">Kaikki kielet</string>

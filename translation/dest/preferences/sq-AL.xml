@@ -50,8 +50,12 @@
   <string name="yourPreferencesHaveBeenSaved">Parapëlqimet tuaja u ruajtën.</string>
   <string name="scrollOnTheBoardToReplayMoves">Rrëshqitni nëpër tabelë që të riluhen lëvizje</string>
   <string name="correspondenceEmailNotification">Njoftim i përditshëm me email, që paraqet lojërat tuaja me korrespondencë</string>
+  <string name="notifyDirectMessage" comment="notifyInboxMsg&#10;&#10;A notification setting - notifies players when they receive a new message in their Lichess inbox">Mesazh i ri i drejtpërdrejtë</string>
+  <string name="notifyForumMentions" comment="notifyForumMention&#10;&#10; A notification setting - notifies players when someone has @mentioned their name in the Lichess Forum (https://lichess.org/forum)">Përmendje në forum</string>
+  <string name="notifyStudyInvites" comment="notifyInvitedStudy&#10;&#10; A notification setting - notifies players about invites to studies (https://lichess.org/study/)">Ftesa për studim</string>
   <string name="notifyGameEvent">Përditësime loje me korrespondencë</string>
   <string name="notifyChallenge">Sfida</string>
+  <string name="notifyTournamentStartReminders" comment="notifyTournamentSoon&#10;&#10;A notification setting - notifies players if a tournament is starting soon.">Kujtues fillimi turnesh</string>
   <string name="notifyBroadcasts">Transmetime</string>
   <string name="notifyBell">Njoftim zileje brenda Lichess-it</string>
   <string name="notifyPush">Njoftim pajisjeje kur s’gjendeni në Lichess</string>
@@ -68,11 +72,13 @@
   <string name="showUndefendedPieces">Shfaq gurë të pambrojtur</string>
   <string name="showPinnedPieces">Shfaq gurë të fiksuar</string>
   <string name="showCheckableKing">Shfaq mbret të cilit mund t’i jepet shah</string>
+  <string name="showTrappedPieces">Shfaq gurët e rënë në kurth</string>
   <string name="disclosureMode">Aktivizo fshehje variantesh</string>
   <string name="generalSettings">Të përgjithshme</string>
   <string name="moveListSettings">Listë lëvizjesh</string>
   <string name="boardSettings">Fushë</string>
   <string name="analysisSettings">Rregullime analize</string>
+  <string name="maneuverArrowsHelp">Varg lëvizjesh nga mekanizimi për një gur</string>
   <string name="hoverOverSettingLabelsForHelp">Për ndihmë, kalojeni kursorin sipër etiketave të rregullimeve</string>
   <string name="network">Rrjet</string>
   <string name="youAreCurrentlyUsingDirectRouting">Aktualisht po përdorni rrugëzim të drejtpërdrejtë.</string>

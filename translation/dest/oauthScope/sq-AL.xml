@@ -26,6 +26,7 @@
   <string name="tournamentWrite">Krijoni, përditësoni dhe bashkohuni në turne</string>
   <string name="racerWrite">Krijoni dhe bashkohuni me garat e enigmës</string>
   <string name="puzzleRead">Lexoni aktivitetin e enigmës</string>
+  <string name="puzzleWrite">Zgjidhni ushtrime</string>
   <string name="teamRead">Lexoni informacionin e ekipit privat</string>
   <string name="teamWrite">Bashkohuni dhe largohuni nga ekipet</string>
   <string name="manageTeamsYouLead">Administroni ekipet që udhëhiqni: dërgoni mesazhe të drejtpërdrejtë, hiqni anëtarë</string>

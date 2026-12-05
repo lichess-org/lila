@@ -66,6 +66,7 @@ Braní mimochodem je také popsáno v článcích 3.7.3.1 a 3.7.3.2 z %2$s:
 Pro procvičení můžete použít %3$s.</string>
   <string name="goodIntroduction">dobré zahájení</string>
   <string name="lichessTraining">tuto interaktivní lekci</string>
+  <string name="watchIMRosenCheckmate">Sledujte mezinárodního mistra Erica Rosena zahrát šach mat &lt;a href=\'%s\' target=\'_blank\'&gt;tahem en passant&lt;/a&gt;</string>
   <string name="threefoldRepetition">Trojí opakování pozice</string>
   <string name="threefoldRepetitionExplanation">Pokud se jakákoliv pozice zopakuje třikrát, hráči mohou vynutit remízu podle pravidla %1$s. Lichess se řídí příslušným článek 9.2 pravidel FIDE, viz %2$s.</string>
   <string name="threefoldRepetitionLowerCase">trojí opakování pozice</string>
@@ -135,6 +136,11 @@ Je nejlepší myslet na hodnocení jako \"relativní\" údaje (na rozdíl od \"a
   <string name="lichessCanOptionnalySendPopUps">Lichess vám také může posílat oznámení, například když jste na tahu či po obdržení soukromé zprávy. 
 Klikněte na ikonu zámku vedle URL adresy ve Vašem prohlížeči, a poté vyberte zda zablokovat či povolit oznámení.</string>
   <string name="enableAutoplayForSoundsQ">Povolit automatické přehrávání zvuků?</string>
+  <string name="mostBrowsersPreventSoundAutoplay">Většina prohlížečů stránkám při první návštěvě nepovoluje přehrávat zvuk za účelem ochrany uživatelů.
+
+Tlačítko ztlumení se objeví, když Váš prohlížeč zabrání lichess.org v přehrání zvuku. Tato ochrana se většinou vypne, když na něco kliknete. V některých mobilních prohlížečích se přetažení figurky nebere jako kliknutí. V takovém případě musíte ťuknout na šachovnici, abyste povolili stránce přehrávat zvuk před začátkem každé partie.
+
+Když se tohle stane, zobrazíme Vám červenou ikonu ztlumení. Ve většině prohlížečů můžete výslovně povolit lichess.org přehrávat zvuky. Zde jsou pokyny pro povolení přehrávání zvuků v nedávných verzích některých oblíbených prohlížečů:</string>
   <string name="desktop">počítač</string>
   <string name="enableAutoplayForSoundsFirefox">1. Jděte na lichess.org
 2. Stiskněte klávesu Ctrl-i v systému Linux/Windows nebo cmd-i v systému MacOS.
@@ -153,6 +159,8 @@ Klikněte na ikonu zámku vedle URL adresy ve Vašem prohlížeči, a poté vybe
 3. Klikněte na položku Cookies a oprávnění webu
 4. Přejděte dolů a klikněte na možnost Automatické přehrávání médií
 5. Přidejte lichess.org do Povolit</string>
+  <string name="makeBotTitle">Jak vytvořit bota na Lichess?</string>
+  <string name="makeBotDescription">Abyste se naučili, jak si postavit &lt;a href=\'%1$s\'&gt;vlastního šachového bota&lt;/a&gt;, který bude moct hrát na Lichess, přečtěte si prosím &lt;a href=\'%2$s\'&gt; tento příspěvek na blogu o vytváření botů&lt;/a&gt;.</string>
   <string name="stopMyselfFromPlaying">Jak se donutit přestat hrát?</string>
   <string name="mentalHealthCondition">samostatný mentální problém</string>
   <string name="lichessUserstyles">Lichess uživatelské styly</string>

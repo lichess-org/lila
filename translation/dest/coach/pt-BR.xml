@@ -24,6 +24,7 @@
   <string name="teachingMethod">Metologia de ensino</string>
   <string name="publicStudies">Estudos públicos</string>
   <string name="youtubeVideos">Vídeos do YouTube</string>
+  <string name="allRegions">Todas as regiões</string>
   <string name="lastLogin">Último acesso</string>
   <string name="lichessRating">Classificação do Lichess</string>
 </resources>

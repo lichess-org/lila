@@ -413,7 +413,7 @@ export const playerLinkHook = (ctrl: RelayPlayers, player: RelayPlayer, withTip:
             tipEl.style.visibility = 'hidden';
             return ctrl.loadPlayerWithGames(id).then(p => {
               const vdom = renderPlayerTipWithGames(ctrl, p);
-              tipEl.innerHTML = '';
+              tipEl.replaceChildren();
               patch(tipEl, hl(`div#${playerTipId}`, vdom));
               $.powerTip.reposition(el);
             });

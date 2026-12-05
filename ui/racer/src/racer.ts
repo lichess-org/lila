@@ -12,7 +12,7 @@ import view from './view/main';
 
 export async function initModule(opts: RacerOpts) {
   await site.asset.loadPieces;
-  const element = document.querySelector('.racer-app') as HTMLElement;
+  const element = document.querySelector<HTMLElement>('.racer-app')!;
 
   mountApp({
     el: element,

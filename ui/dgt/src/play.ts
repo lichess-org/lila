@@ -114,7 +114,7 @@ export default function (token: string): void {
     autoScroll: boolean,
   ) {
     //Clear the console
-    eleLocator.innerHTML = '';
+    eleLocator.replaceChildren();
     //Bind to all types of console messages
     fixLoggingFunc('log');
     fixLoggingFunc('debug');
@@ -615,7 +615,7 @@ export default function (token: string): void {
    */
   function attachCurrentGameIdToDGTBoard() {
     //Every times a new game is connected clear the console except on verbose
-    if (!verbose) consoleOutput.innerHTML = '';
+    if (!verbose) consoleOutput.replaceChildren();
     //
     if (me.id === gameInfoMap.get(currentGameId).white.id) currentGameColor = 'white';
     else currentGameColor = 'black';
