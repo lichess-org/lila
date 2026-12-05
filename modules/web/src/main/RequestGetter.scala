@@ -41,6 +41,3 @@ trait RequestGetter:
 
   protected def getColor(name: String = "color")(using Req): Option[Color] =
     get(name).flatMap(Color.fromName)
-
-  protected def validColor(name: String = "color")(using Req): Either[String, Option[Color]] =
-    get(name).fold(Right(none))(n => Color.fromName(n).toRight("Invalid color").map(_.some))
