@@ -1,13 +1,12 @@
 package lila.streamer
 package ui
 
-import play.api.Mode
 import play.api.data.Form
 
 import lila.ui.*
 import lila.ui.ScalatagsTemplate.{ *, given }
 
-final class StreamerEdit(helpers: Helpers, bits: StreamerBits, mode: Mode):
+final class StreamerEdit(helpers: Helpers, bits: StreamerBits):
   import helpers.{ *, given }
   import trans.streamer as trs
 
@@ -144,12 +143,7 @@ final class StreamerEdit(helpers: Helpers, bits: StreamerBits, mode: Mode):
                     import routes.Streamer.*
                     val isUser = ctx.is(s.user)
 
-                    def box(
-                        platformLabel: String,
-                        urls: Option[(String, String)],
-                        call: Call,
-                        canLink: Boolean = true
-                    ) =
+                    def box(platformLabel: String, urls: Option[(String, String)], call: Call) =
                       val platform = platformLabel.toLowerCase()
                       val linked = urls.nonEmpty
                       def btn(clas: String, href: Call) =
@@ -157,14 +151,7 @@ final class StreamerEdit(helpers: Helpers, bits: StreamerBits, mode: Mode):
 
                       div(cls := s"form-group form-half ${platform}-link-box${~linked.option(" linked")}")(
                         platformLabel,
-                        isUser.option:
-                          if canLink then btn("link", call)(trs.connect())
-                          else
-                            btn("link disabled", call)(
-                              disabled,
-                              title := "Not yet available, please try again soon!"
-                            )(trs.connect())
-                        ,
+                        isUser.option(btn("link", call)(trs.connect())),
                         btn("unlink", oauthUnlink(platform, (!isUser).option(s.user.username)))(
                           trs.disconnect()
                         ),
@@ -172,12 +159,7 @@ final class StreamerEdit(helpers: Helpers, bits: StreamerBits, mode: Mode):
                       )
                     form3.split(
                       box("Twitch", s.streamer.twitch.map(t => (t.fullUrl, t.minUrl)), oauthLinkTwitch),
-                      box(
-                        "YouTube",
-                        s.streamer.youtube.map(y => (y.fullUrl, y.minUrl)),
-                        oauthLinkYoutube,
-                        canLink = mode.notProd
-                      )
+                      box("YouTube", s.streamer.youtube.map(y => (y.fullUrl, y.minUrl)), oauthLinkYoutube)
                     )
 
                   },
