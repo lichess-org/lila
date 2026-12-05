@@ -109,6 +109,8 @@ Gjëja më e afërt e një Round Robin-i në internet është të luhet një tur
   <string name="streaksAndBerserk">Vijimësi dhe Berserk</string>
   <string name="similarToOTB">I ngjashëm me turne OTB</string>
   <string name="unlimitedAndFree">I pakufizuar dhe i lirë</string>
+  <string name="predefinedUsers">Lejo vetëm lojtarë specifikë të marrin pjesë</string>
+  <string name="predefinedUsersHelp">Jepni një emër përdorues për rresht. Vetëm këta lojtarë do të lejohen të marrin pjesë. Që të lejoni krejt lojtarët e kualifikueshëm, lëreni të zbrazët.</string>
   <string name="playYourGames">Luani lojërat tuaja</string>
   <string name="absences">Mungesa</string>
 </resources>
