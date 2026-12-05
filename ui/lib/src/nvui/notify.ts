@@ -15,7 +15,7 @@ export class Notify {
     });
   }
 
-  set = (msg: string, useAriaNotify: boolean = true): void => {
+  set = (msg: string, useAriaNotify = true): void => {
     if (useAriaNotify) {
       'ariaNotify' in document && (document as any).ariaNotify(msg);
     } else {
