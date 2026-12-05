@@ -193,7 +193,7 @@ final class Streamer(env: Env, apiC: => Api) extends LilaController(env):
             twitchUser <- oauth.twitchUser(code, redirectUri)
             result <- env.streamer.repo.oauth.linkTwitch(streamer, twitchUser)
           yield Ok
-            .snip(views.streamer.oauth("twitch", routeUrl(routes.Streamer.edit), Left(result)))
+            .snip(views.streamer.oauth(oauth.popupJson("twitch", Left(result))))
             .discardingCookies(oauth.cookie.unset("twitch"))
       case _ => fuccess(BadRequest)
   }
@@ -218,7 +218,7 @@ final class Streamer(env: Env, apiC: => Api) extends LilaController(env):
               case _ =>
                 oauth.youtubeChannelCache.put(state, idsMap)
                 fuccess(Right(idsMap))
-            page = Ok.snip(views.streamer.oauth("youtube", routeUrl(routes.Streamer.edit), result))
+            page = Ok.snip(views.streamer.oauth(oauth.popupJson("youtube", result)))
           // oauth won't pick the channel, if there's more than one, leave the cookie to do that securely
           yield if result.isLeft then page.discardingCookies(oauth.cookie.unset("youtube")) else page
       case (code, state, cookie) =>

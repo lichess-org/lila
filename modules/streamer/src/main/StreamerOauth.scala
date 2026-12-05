@@ -7,10 +7,16 @@ import play.api.libs.ws.JsonBodyReadables.*
 import play.api.libs.ws.StandaloneWSClient
 import play.api.mvc.DiscardingCookie
 
+import lila.core.config.RouteUrl
+import lila.common.Json.given
+
 /* let lichess users associate their twitch/youtube accounts */
-final class StreamerOauth(ws: StandaloneWSClient, youtubeCfg: YoutubeConfig, twitchCfg: TwitchConfig)(using
-    Executor
-):
+final class StreamerOauth(
+    ws: StandaloneWSClient,
+    youtubeCfg: YoutubeConfig,
+    twitchCfg: TwitchConfig,
+    routeUrl: RouteUrl
+)(using Executor):
 
   type State = String
 
@@ -37,6 +43,12 @@ final class StreamerOauth(ws: StandaloneWSClient, youtubeCfg: YoutubeConfig, twi
         .get("youtube")
         .flatMap(cache.getIfPresent)
         .filter((userId, idsMap) => me.is(userId) && idsMap.contains(channelId))
+
+  def popupJson(platform: Platform, result: Either[Url, Map[String, String]]) = Json.obj(
+    "platform" -> platform,
+    "href" -> routeUrl(routes.Streamer.edit),
+    "result" -> result.fold(identity, Json.toJsObject)
+  )
 
   object authorizeUrl:
 
