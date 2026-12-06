@@ -8,6 +8,7 @@
 .expiration {
   @extend %flex-center-center;
 
+  gap: 1ch;
   font-size: 0.9rem;
   line-height: 2;
   background: $c-good;
@@ -27,6 +28,5 @@
 
   strong {
     font-size: 1rem;
-    margin-inline-end: 0.3em;
   }
 }
