@@ -136,6 +136,7 @@
   <string name="pinnedPieces">Зязані фіґуры</string>
   <string name="checkableKing">Король, котрого мож шаховати</string>
   <string name="multipleLines">Множество стрілок</string>
+  <string name="multipleLinesDescription">Покладіт число ліній аналіза тай стрілок ходу на дощці</string>
   <string name="searchTime">Час гляданя</string>
   <string name="searchTimeDescription">Покласти час на аналіз новых позіцій</string>
   <string name="threads">Потокы</string>
@@ -184,12 +185,14 @@
   <string name="drawByMutualAgreement">Реміза по дорозуміню</string>
   <string name="fiftyMovesWithoutProgress">Пятдисят ходу без проґреса</string>
   <string name="currentGames">Типирішні партії</string>
+  <string name="joined">Прикапчав ся</string>
   <string name="joinedX">Прикапчав ся %s</string>
   <plurals name="nbGames">
     <item quantity="one">%s бавка</item>
     <item quantity="few">%s бавкы</item>
     <item quantity="other">%s бавок</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (%2$s рейтінґовых)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="one">Рейтінґ %1$s за %2$s партію</item>
     <item quantity="few">Рейтінґ %1$s за %2$s партії</item>
@@ -274,7 +277,7 @@
   <string name="emailSent">Мы загнали уповістку на %s.</string>
   <string name="emailCanTakeSomeTime">Письмо прийде через даякый час.</string>
   <string name="refreshInboxAfterFiveMinutes">Почекайте 5 минут тай обновіт свою почту.</string>
-  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">Кідь исьте не дустали потверджіня по електроннуй почті, провірьте папкы «Спам» вадь «Смітя». Пересвідчіт ся, ож позначили сьте уповісткы уд lichess.org ги безпечні тай «не спам», убы сьте знали за важні обвіщіня.</string>
+  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">Кідь исьте не дустали потверджіня по електроннуй почті, провірьте вкладкы «Спам» вадь «Смітя». Пересвідчіт ся, ож позначили сьте уповісткы уд lichess.org ги безпечні тай «не спам», убы сьте знали за важні обвіщіня.</string>
   <string name="sendEmailForAccountVerification">Кідь исьте не годні найти уповістку за потверджіня, заженіт письмо на адрес %s и мы потведиме вам акаунт.</string>
   <string name="accountConfirmed">Хосновач %s успішно потвердженый.</string>
   <string name="accountCanLogin">Можете зайти такой типирь, ги %s.</string>
@@ -294,6 +297,7 @@
     <item quantity="other">%s задач</item>
   </plurals>
   <string name="gamesPlayed">Бавок зограто</string>
+  <string name="timeSpentPlaying">Часу за бавков</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">%s бавка из вами</item>
     <item quantity="few">%s бавкы из вами</item>
@@ -782,6 +786,12 @@
   <string name="keyEnterOrExitVariation">зайти/вуйти из варіанта</string>
   <string name="keyPreviousBranch">Минула голуза</string>
   <string name="keyNextBranch">Слідуча голуза</string>
+  <string name="toggleVariationArrows">Перекапчати стрілкы варіанту</string>
+  <string name="cyclePreviousOrNextVariation">Прокрутити минулый/слідучый варіант</string>
+  <string name="toggleGlyphAnnotations">Прокрутити нотації ходу</string>
+  <string name="togglePositionAnnotations">Прокрутити нотації позіції</string>
+  <string name="toggleObservationAnnotations">Прокрутити анотації обсервації</string>
+  <string name="variationArrowsInfo">Варіантові стрілкы позволявут ся лізати не хоснувучи список ходу.</string>
   <string name="playSelectedMove">забавити вубраный ход</string>
   <string name="newTournament">Новый турнір</string>
   <string name="tournamentHomeTitle">Шахматні турніры из другым контролом часу ай варіантами</string>
@@ -790,12 +800,38 @@
   <string name="tournamentDoesNotExist">Сись турнір не еґзістує</string>
   <string name="tournamentMayHaveBeenCanceled">Турнір може быти удміненый, кідь вшиткі бавлячі лишили го перед стартом.</string>
   <string name="returnToTournamentsHomepage">Головный бук турніру</string>
+  <string name="weeklyPerfTypeRatingDistribution">Тыждньовоє діленя за рейтінґом %s</string>
+  <plurals name="nbPerfTypePlayersThisWeek">
+    <item quantity="one">%1$s бавляч у %2$s сього тыждня.</item>
+    <item quantity="few">%1$s бавлячі у %2$s сього тыждня.</item>
+    <item quantity="other">%1$s бавлячі у %2$s сього тыждня.</item>
+  </plurals>
+  <string name="yourPerfTypeRatingIsRating">Ваш %1$s рейтінґ — %2$s.</string>
+  <string name="youAreBetterThanPercentOfPerfTypePlayers">Ліпші сьте за %1$s из %2$s бавлячу.</string>
+  <string name="userIsBetterThanPercentOfPerfTypePlayers">%1$s ліпше ги %2$s %3$s бавлячу.</string>
+  <string name="betterThanPercentPlayers">Ліпше ги %1$s %2$s бавлячу</string>
+  <string name="youDoNotHaveAnEstablishedPerfTypeRating">Не маєте усталеного %s рейтінґа.</string>
   <string name="yourRating">Ваш рейтінґ</string>
+  <string name="cumulative">Кумулятівный</string>
+  <string name="glicko2Rating">Glicko-2 рейтінґ</string>
   <string name="checkYourEmail">Провірьте си електронну почту</string>
   <string name="weHaveSentYouAnEmailClickTheLink">Мы загнали письмо вам. Клопкніт на одкликованя бы актівовати акаунт.</string>
-  <string name="ifYouDoNotSeeTheEmailCheckOtherPlaces">Кідь нич не прийшло, перевірте фасціклы для спама, ай другі міста, де могло бы быти письмо.</string>
+  <string name="ifYouDoNotSeeTheEmailCheckOtherPlaces">Кідь нич не прийшло, перевірте вкладкы для спама, ай другі міста, де могло бы быти письмо.</string>
+  <string name="ifYouDoNotGetTheEmail">Аж исьте не дустали письмо за 5 мінут:</string>
+  <string name="checkAllEmailFolders">Кукніт у усі вкладкы, в тум числі тай из спамом и смітьом</string>
+  <string name="verifyYourAddress">Перевірьте ци %s ваша почта</string>
   <string name="weHaveSentYouAnEmailTo">Мы загнали письмо по %s. Клопкніт на одкликованя бы зверичи паролу.</string>
+  <string name="byRegisteringYouAgreeToBeBoundByOur">Реґістрованьом ся соглашаєте из %s.</string>
+  <string name="readAboutOur">Почитайте за наш %s.</string>
+  <string name="networkLagBetweenYouAndLichess">Перебої сіті межи вами тай Lichess</string>
+  <string name="timeToProcessAMoveOnLichessServer">Обрабляєме ход на серверови Lichess</string>
+  <string name="downloadAnnotated">Стьогнути из коментарьома</string>
+  <string name="downloadRaw">Стьогнути чисту</string>
   <string name="downloadImported">Стерьхати перенесеноє</string>
+  <string name="downloadMyGames">Стьогнути свої бавкы</string>
+  <string name="downloadAllGames">Стьогнути ушыткі бавкы</string>
+  <string name="downloadResults">Стьогнути результаты</string>
+  <string name="crosstable">Скор</string>
   <string name="scrollOverComputerVariationsToPreviewThem">Пролистуйте варіанты обы побзерати їх.</string>
   <string name="receiveForumNotifications">Доставати увідоменя коли вас споминавут на форумови</string>
   <string name="withNobody">Ни з кым</string>
