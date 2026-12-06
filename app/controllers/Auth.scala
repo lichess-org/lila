@@ -557,16 +557,15 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
             views.site.message("This token has expired.")("Please go back and try again.")
         case Some(user) => f(user)
 
-  private[controllers] object LoginRateLimit:
-    def apply(id: UserIdOrEmail, req: Req)(run: RateLimit.Charge => Fu[Result])(using
-        Context
-    ): Fu[Result] =
-      passwordCost(req).flatMap: cost =>
-        env.security.passwordHasher.rateLimit[Result](
-          rateLimited,
-          enforce = env.net.rateLimit,
-          ipCost = cost.toInt
-        )(id, req)(run)
+  private def LoginRateLimit(id: UserIdOrEmail, req: Req)(
+      run: RateLimit.Charge => Fu[Result]
+  )(using Context): Fu[Result] =
+    passwordCost(req).flatMap: cost =>
+      env.security.passwordHasher.rateLimit[Result](
+        rateLimited,
+        enforce = env.net.rateLimit,
+        ipCost = cost.toInt
+      )(id, req)(run)
 
   private[controllers] def HasherRateLimit(run: => Fu[Result])(using me: Me, ctx: Context): Fu[Result] =
     passwordCost(req).flatMap: cost =>
