@@ -2,6 +2,7 @@ import { h } from 'snabbdom';
 
 import { abortable, playable, drawableSwiss, resignable, takebackable, type TopOrBottom } from 'lib/game';
 import { licon, type LiconValue } from 'lib/licon';
+import { taktikonBotName } from 'lib/taktikonBots';
 import { type LooseVNodes, hl, bind, toggleButton as boardMenuToggleButton, dataIcon } from 'lib/view';
 
 import type RoundController from '../ctrl';
@@ -17,7 +18,7 @@ function renderPlayer(ctrl: RoundController, position: TopOrBottom) {
   return player.ai
     ? h('div.user-link.online.ruser.ruser-' + position, [
         h('icon.line'),
-        h('name', i18n.site.aiNameLevelAiLevel('Stockfish', player.ai)),
+        h('name', taktikonBotName(player.ai)),
       ])
     : userHtml(ctrl, player, position);
 }

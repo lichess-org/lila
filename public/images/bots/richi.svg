@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Сфинкс Ричи">
+  <circle cx="64" cy="64" r="64" fill="#f7e3dc"/>
+  <path d="M14 128c0-21 22-31 50-31s50 10 50 31z" fill="#2d2a3d" stroke="#2b2b33" stroke-width="3"/>
+  <path d="M50 102h28l-6 26H56z" fill="#f4efe6"/>
+  <path d="M62 104h4v24h-4z" fill="#c9a227"/>
+  <path d="M52 104l-8 6 7 6zM76 104l8 6-7 6z" fill="#7d2f3c" stroke="#2b2b33" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="64" cy="108" r="4" fill="#7d2f3c" stroke="#2b2b33" stroke-width="2.5"/>
+  <path d="M19 62 6 14l48 27z" fill="#e8b9a8" stroke="#2b2b33" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M109 62l13-48-48 27z" fill="#e8b9a8" stroke="#2b2b33" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M21 51 13 23l27 15z" fill="#d9958a"/>
+  <path d="M107 51l8-28-27 15z" fill="#d9958a"/>
+  <ellipse cx="64" cy="77" rx="44" ry="39" fill="#e8b9a8" stroke="#2b2b33" stroke-width="3.5"/>
+  <path d="M45 48q19 9 38 0M48 57q16 7 32 0M53 65q11 4 22 0" fill="none" stroke="#c98d80" stroke-width="2.5" stroke-linecap="round"/>
+  <ellipse cx="46" cy="77" rx="11" ry="8" fill="#fff"/>
+  <ellipse cx="82" cy="77" rx="11" ry="8" fill="#fff"/>
+  <circle cx="47" cy="77" r="4.5" fill="#6e8f6b"/>
+  <circle cx="81" cy="77" r="4.5" fill="#6e8f6b"/>
+  <circle cx="47" cy="77" r="2.2" fill="#1f1f24"/>
+  <circle cx="81" cy="77" r="2.2" fill="#1f1f24"/>
+  <circle cx="82" cy="77" r="16" fill="none" stroke="#c9a227" stroke-width="3.5"/>
+  <path d="M95 88q8 8 7 16" fill="none" stroke="#c9a227" stroke-width="2.5"/>
+  <path d="M57 88h8l-4 5z" fill="#a85f61"/>
+  <path d="M57 95q7 4 14 0" fill="none" stroke="#2b2b33" stroke-width="2.3" stroke-linecap="round"/>
+  <path d="M23 88l-13-2m13 7-13 2M105 88l13-2m-13 7 13 2" stroke="#2b2b33" stroke-width="2" stroke-linecap="round"/>
+</svg>

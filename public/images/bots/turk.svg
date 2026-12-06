@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Механический Турок">
+  <circle cx="64" cy="64" r="64" fill="#f0e2c4"/>
+  <defs>
+    <radialGradient id="brass" cx="40%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#e3bd70"/>
+      <stop offset="1" stop-color="#a9772f"/>
+    </radialGradient>
+  </defs>
+  <path d="M12 128c0-21 23-31 52-31s52 10 52 31z" fill="#3d3328" stroke="#2b2b33" stroke-width="3"/>
+  <path d="M38 101h52v6H38z" fill="#c9a227" stroke="#2b2b33" stroke-width="2"/>
+  <ellipse cx="64" cy="79" rx="43" ry="38" fill="url(#brass)" stroke="#2b2b33" stroke-width="3.5"/>
+  <path d="M23 68h82v20H23z" fill="#d8ad5c" opacity=".35"/>
+  <path d="M34 47q30-18 60 0-8 10-30 10t-30-10z" fill="#8f3b3b" stroke="#2b2b33" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M41 41q23-14 46 0-7 8-23 8t-23-8z" fill="#a84b4b"/>
+  <path d="M33 51q31 12 62 0" fill="none" stroke="#c9a227" stroke-width="4"/>
+  <circle cx="64" cy="38" r="7" fill="#5fcfc7" stroke="#2b2b33" stroke-width="2.5"/>
+  <circle cx="62" cy="36" r="2" fill="#d9fffb"/>
+  <circle cx="46" cy="74" r="13" fill="#2b2b33"/>
+  <circle cx="46" cy="74" r="9" fill="#5fcfc7"/>
+  <circle cx="46" cy="74" r="4.5" fill="#173c3a"/>
+  <circle cx="43" cy="71" r="2" fill="#d9fffb"/>
+  <circle cx="82" cy="74" r="13" fill="#2b2b33"/>
+  <circle cx="82" cy="74" r="9" fill="#d8ad5c"/>
+  <path d="M76 74h12M82 68v12" stroke="#6b4a1e" stroke-width="2"/>
+  <path d="M56 90h16l-3 7H59z" fill="#6b4a1e"/>
+  <path d="M50 98h28" stroke="#2b2b33" stroke-width="3" stroke-linecap="round"/>
+  <path d="M56 104v8m8-8v8m8-8v8" stroke="#c9a227" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="26" cy="86" r="3.5" fill="#c9a227" stroke="#2b2b33" stroke-width="1.5"/>
+  <circle cx="102" cy="86" r="3.5" fill="#c9a227" stroke="#2b2b33" stroke-width="1.5"/>
+  <circle cx="26" cy="62" r="3.5" fill="#c9a227" stroke="#2b2b33" stroke-width="1.5"/>
+  <circle cx="102" cy="62" r="3.5" fill="#c9a227" stroke="#2b2b33" stroke-width="1.5"/>
+</svg>

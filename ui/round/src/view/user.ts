@@ -2,6 +2,7 @@ import { defined } from 'lib';
 import type { Player, TopOrBottom } from 'lib/game';
 import { licon } from 'lib/licon';
 import { wsAverageLag } from 'lib/socket';
+import { taktikonBotName } from 'lib/taktikonBots';
 import { dataIcon, hl, type VNode } from 'lib/view';
 import { ratingDiff, userLink } from 'lib/view/userLink';
 
@@ -96,5 +97,5 @@ export const userTxt = (player: Player): string =>
   player.user
     ? (player.user.title ? player.user.title + ' ' : '') + player.user.username
     : player.ai
-      ? i18n.site.aiNameLevelAiLevel('Stockfish', player.ai)
+      ? taktikonBotName(player.ai)
       : i18n.site.anonymous;

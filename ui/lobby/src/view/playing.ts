@@ -1,4 +1,5 @@
 import { timeago } from 'lib/i18n';
+import { taktikonBotName } from 'lib/taktikonBots';
 import { onInsert, initMiniBoard, div, time, a, span } from 'lib/view';
 
 import type LobbyController from '@/ctrl';
@@ -20,7 +21,7 @@ export default function ({ data }: LobbyController) {
         }),
         span('.meta', [
           pov.opponent.ai
-            ? i18n.site.aiNameLevelAiLevel('Stockfish', pov.opponent.ai)
+            ? taktikonBotName(pov.opponent.ai)
             : pov.opponent.username,
           span(
             '.indicator',

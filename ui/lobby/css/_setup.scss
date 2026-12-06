@@ -150,6 +150,78 @@ $c-setup: $c-secondary;
     }
   }
 
+  .bot-picker {
+    .bot-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.45rem;
+      padding: 0.45rem;
+      background: $c-bg-low;
+      overflow: visible;
+
+      > div {
+        flex: initial;
+      }
+
+      label {
+        @extend %flex-column;
+
+        gap: 0.15rem;
+        min-height: 9.4rem;
+        padding: 0.5rem 0.35rem;
+        line-height: 1.15;
+        text-align: center;
+        border: 1px solid transparent;
+      }
+
+      .bot-card {
+        @extend %flex-column;
+
+        align-items: center;
+        gap: 0.15rem;
+      }
+
+      .bot-avatar {
+        width: 3.4rem;
+        height: 3.4rem;
+        margin-bottom: 0.15rem;
+        border-radius: 50%;
+        object-fit: cover;
+        background: $c-bg-zebra;
+      }
+
+      .bot-name {
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+
+      .bot-strength {
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: $c-secondary;
+      }
+
+      .bot-desc {
+        font-size: 0.66rem;
+        color: $c-font-dim;
+      }
+
+      input:checked + label,
+      input:checked + label:hover {
+        background: color-mix(in oklab, $c-secondary 18%, $c-bg-low);
+        border-color: $c-secondary;
+        color: $c-font;
+        text-shadow: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .bot-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  }
+
   .game-mode {
     margin: auto;
 

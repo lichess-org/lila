@@ -3,6 +3,7 @@ package lila.ui
 import chess.{ Clock, Color, Outcome, Rated }
 
 import lila.core.LightUser
+import lila.core.TaktikonBots
 import lila.core.game.{ Game, LightPlayer, Namer, Player }
 import lila.ui.ScalatagsTemplate.{ *, given }
 
@@ -132,11 +133,9 @@ trait GameHelper:
         routes.Round.player(game.fullIdOf(o.color))
   }.toString
 
-  def aiName(level: Int)(using Translate): String =
-    trans.site.aiNameLevelAiLevel.txt("Stockfish", level)
+  def aiName(level: Int): String = TaktikonBots.name(level)
 
-  def aiNameFrag(level: Int)(using Translate) =
-    raw(aiName(level).replace(" ", "&nbsp;"))
+  def aiNameFrag(level: Int) = raw(aiName(level).replace(" ", "&nbsp;"))
 
   def variantLink(
       variant: chess.variant.Variant,

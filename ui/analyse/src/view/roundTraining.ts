@@ -2,6 +2,7 @@ import { h, thunk, type VNode } from 'snabbdom';
 
 import { getPlayer } from 'lib/game';
 import { licon } from 'lib/licon';
+import { taktikonBotName } from 'lib/taktikonBots';
 import { bind, dataIcon, onInsert } from 'lib/view';
 import { userLink } from 'lib/view/userLink';
 
@@ -25,7 +26,7 @@ const renderPlayer = ({ data, study }: AnalyseCtrl, color: Color): VNode => {
     : h(
         'span',
         name ||
-          (ai && 'Stockfish level ' + ai) ||
+          (ai && taktikonBotName(ai)) ||
           (study && findTag(study.data.chapter.tags, color)) ||
           'Anonymous',
       );

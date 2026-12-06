@@ -1,6 +1,7 @@
 package lila.game
 
 import lila.core.LightUser
+import lila.core.TaktikonBots
 import lila.core.game.{ Game, Player }
 
 object Namer extends lila.core.game.Namer:
@@ -18,7 +19,7 @@ object Namer extends lila.core.game.Namer:
 
   private def playerTextUser(player: Player, user: Option[LightUser], withRating: Boolean): String =
     player.aiLevel match
-      case Some(level) => s"Stockfish level $level"
+      case Some(level) => TaktikonBots.name(level)
       case None =>
         user.fold(player.name.fold("Anon.")(_.value)): u =>
           ratingString(player)

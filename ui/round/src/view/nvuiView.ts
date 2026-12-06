@@ -11,6 +11,7 @@ import { commands, ARROW_KEYS_MULTIJUMP, boardCommands } from 'lib/nvui/command'
 import { scanDirectionsHandler } from 'lib/nvui/directionScan';
 import { buildBoardHelpString, buildInputHelpString } from 'lib/nvui/helpText';
 import { renderAdvancedSettings } from 'lib/nvui/renderAdvancedSettings';
+import { taktikonBotName } from 'lib/taktikonBots';
 import { type LooseVNodes, type VNode, bind, hl, onInsert } from 'lib/view';
 import { profileUrl } from 'lib/view/userLink';
 
@@ -567,7 +568,7 @@ const renderMoves = (steps: Step[], style: nv.MoveStyle) =>
   });
 
 function playerHtml(ctrl: RoundController, player: Player) {
-  if (player.ai) return i18n.site.aiNameLevelAiLevel('Stockfish', player.ai);
+  if (player.ai) return taktikonBotName(player.ai);
   const perf = ctrl.data.game.perf;
   const user = player.user;
   const rating = user?.perfs[perf]?.rating;
@@ -588,7 +589,7 @@ function playerHtml(ctrl: RoundController, player: Player) {
 
 function playerText(ctrl: RoundController) {
   const player = ctrl.data.opponent;
-  if (player.ai) return i18n.site.aiNameLevelAiLevel('Stockfish', player.ai);
+  if (player.ai) return taktikonBotName(player.ai);
   const user = player.user;
   const rating = player?.rating ?? user?.perfs[ctrl.data.game.perf]?.rating ?? i18n.site.unknown;
   return !user ? i18n.site.anonymous : `${user.title || ''} ${user.username}. ${i18n.site.rating} ${rating}`;
