@@ -10,4 +10,14 @@
   <string name="downloadOnGooglePlay">ดาวน์โหลดบน Google Play</string>
   <string name="downloadOnFdroid">ดาวน์โหลดบน F-Droid</string>
   <string name="lichessMobileScreen" comment="Alt text for screenshot of the Lichess mobile app">หน้าจอมือถือ Lichess</string>
+  <string name="asFreeAsLichess">อิสระเหมือนดั่ง lichess</string>
+  <string name="builtForTheLoveOfChessNotMoney">สรรสร้างเพื่อคนรักหมากรุก ไม่ใช่เพื่อเงินตรา</string>
+  <string name="noAdsNoTracking">ไม่มีโฆษณา ไม่มีการติดตาม</string>
+  <string name="entirelyOpenSource" comment="Link to the mobile app source code">เป็นโอเพนซอร์สโดยสมบูรณ์</string>
+  <string name="fullyFeatured">มีฟีเจอร์ครบครัน</string>
+  <string name="phoneAndTablet">โทรศัพท์และแท็บเล็ต</string>
+  <string name="bulletBlitzClassicalVariants">บูลเล็ต, บลิตซ์, คลาสสิก, ตัวแปรกติกา</string>
+  <string name="correspondenceChess">หมากรุกแบบยาวนาน</string>
+  <string name="unlimitedPuzzles">ปริศนาหมากรุกแบบไม่จำกัด</string>
+  <string name="gameAnalysis">วิเคราะห์เกม</string>
 </resources>
