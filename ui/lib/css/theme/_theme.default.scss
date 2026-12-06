@@ -3,21 +3,21 @@
 
 :root {
   ---site-hue: 37deg;
-  --c-bg: hsl(var(---site-hue) 7% 14%);
+  --c-bg: hsl(var(---site-hue) 7% 10%);
   --c-bg-box: var(--c-bg);
   --c-bg-high: var(--c-bg);
   --c-page-input: var(--c-bg);
-  --c-bg-mid: hsl(var(---site-hue) 7% 16%);
-  --c-bg-low: hsl(var(---site-hue) 7% 22%);
-  --c-bg-popup: var(--c-bg-low);
-  --c-bg-page: hsl(var(---site-hue) 10% 8%);
-  --c-bg-zebra: hsl(var(---site-hue) 5% 19%);
-  --c-bg-zebra2: hsl(var(---site-hue) 5% 24%);
-  --c-bg-header-dropdown: var(--c-bg-popup);
-  --c-bg-input: hsl(from var(--c-bg-page) h s 12%);
-  --c-bg-variation: hsl(var(---site-hue) 5% 15%);
+  --c-bg-mid: hsl(var(---site-hue) 7% 13%);
+  --c-bg-low: hsl(var(---site-hue) 7% 19%);
+  --c-bg-popup: hsl(var(---site-hue) 7% 11%);
+  --c-bg-page: hsl(var(---site-hue) 9% 6%);
+  --c-bg-zebra: hsl(var(---site-hue) 5% 14%);
+  --c-bg-zebra2: hsl(var(---site-hue) 5% 19%);
+  --c-bg-header-dropdown: hsl(var(---site-hue) 7% 13%);
+  --c-bg-input: hsl(from var(--c-bg-page) h s 7.5%);
+  --c-bg-variation: hsl(var(---site-hue) 5% 12%);
   --c-bg-opaque: var(--c-bg);
-  --c-body-gradient: hsl(var(---site-hue) 12% 16%);
+  --c-body-gradient: hsl(var(---site-hue) 10% 13%);
   --c-font: hsl(0 0% 73%);
   --c-header-dropdown: var(--c-font);
   --c-shade: hsl(0 0% 30%);
@@ -27,10 +27,10 @@
   --c-clas: rgb(88 28 135);
   --c-future: hsl(274 48% 60%);
   --c-page-mask: hsl(0 0% 0% / 0.6);
-  --c-metal-top: hsl(var(---site-hue) 7% 22%);
-  --c-metal-bottom: hsl(var(---site-hue) 5% 19%);
-  --c-metal-top-hover: hsl(var(---site-hue) 7% 25%);
-  --c-metal-bottom-hover: hsl(var(---site-hue) 5% 22%);
+  --c-metal-top: hsl(var(---site-hue) 7% 18%);
+  --c-metal-bottom: hsl(var(---site-hue) 5% 15%);
+  --c-metal-top-hover: hsl(var(---site-hue) 7% 21%);
+  --c-metal-bottom-hover: hsl(var(---site-hue) 5% 18%);
   --c-font-dim: hsl(0 0% 58%);
   --c-font-dimmer: hsl(from var(--c-font) h s 42%);
   --c-font-clear: hsl(from var(--c-font) h s 80%);
@@ -42,8 +42,8 @@
   --c-chat-host-bg: rgb(78 122 29 / 0.4);
   --c-chat-mention-bg: rgb(59 92 22 / 0.4);
   --c-fancy: hsl(294 62% 48%);
-  --c-border: hsl(0 0% 25%);
-  --c-border-page: hsl(0 0% 22%);
+  --c-border: hsl(0 0% 21%);
+  --c-border-page: hsl(0 0% 18%);
   --c-border-tour: color-mix(in oklab, var(--c-border-page) 50%, var(--c-bg-page));
   --c-border-light: hsl(0 0% 40%);
   --c-primary: hsl(209 79% 56%);
@@ -84,7 +84,7 @@
   --c-interesting: hsl(307 80% 70%);
   --c-mv-branch-white: white;
   --c-mv-branch-black: black;
-  --c-pool-button: #{hsl(var(---site-hue) 7% 19% / 0.66)};
+  --c-pool-button: #{hsl(var(---site-hue) 7% 17% / 0.66)};
   --c-paper: hsl(60 56% 91%);
   --c-patron-1: hsl(90 52% 57%);
   --c-patron-2: hsl(120 32% 62%);
