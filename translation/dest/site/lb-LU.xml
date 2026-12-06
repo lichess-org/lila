@@ -44,8 +44,8 @@
     <item quantity="one">Däi Géigner huet d\'Partie verlooss. Du kanns an %s Sekonn op Gewënn reklaméieren.</item>
     <item quantity="other">Däi Géigner huet d\'Partie verlooss. Du kanns an %s Sekonnen op Gewënn reklaméieren.</item>
   </plurals>
-  <string name="opponentLeftChoices">Däin Géigner huet d\'Partie verlooss. Du kanns d\'Victoire reklaméieren, Remis erklären, oder waarden.</string>
-  <string name="forceResignation">Victoire reklaméieren</string>
+  <string name="opponentLeftChoices">Däi Géigner huet d\'Partie verlooss. Du kanns op Gewënn reklaméieren, Remis erklären oder weider waarden.</string>
+  <string name="forceResignation">Gewënn reklaméieren</string>
   <string name="forceDraw">Remis erklären</string>
   <string name="talkInChat">Sief wgl. fein am Chat!</string>
   <string name="theFirstPersonToComeOnThisUrlWillPlayWithYou">Di éischt Persoun déi dëst URL oprifft wäert däin Géigner sinn.</string>
@@ -112,9 +112,9 @@
   <string name="openingEndgameExplorer">Erëffnungs-/Endspilldatebank</string>
   <string name="xOpeningExplorer">%s -Erëffnungsdatebank</string>
   <string name="playFirstOpeningEndgameExplorerMove">Spill den éischten Zuch vun der Erëffnungs-/Endspill-Datebank</string>
-  <string name="winPreventedBy50MoveRule">Victoire verhënnert duerch 50-Zich-Reegel</string>
+  <string name="winPreventedBy50MoveRule">Gewënn verhënnert duerch d\'50-Zich-Reegel</string>
   <string name="lossSavedBy50MoveRule">Defaite verhënnert duerch 50-Zich-Reegel</string>
-  <string name="winOr50MovesByPriorMistake">Victoire oder 50 Zich duerch fréiere Feeler</string>
+  <string name="winOr50MovesByPriorMistake">Gewënn oder 50 Zich duerch fréiere Feeler</string>
   <string name="lossOr50MovesByPriorMistake">Defaite oder 50 Zich duerch fréiere Feeler</string>
   <string name="unknownDueToRounding">Victoire/Defaite just garantéiert wann Tablebase Variant säit leschtem Schlag- oder Bauerenzuch gespillt gouf, wéinst méiglechem Ronnungsfeeler.</string>
   <string name="allSet">Prett!</string>

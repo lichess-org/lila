@@ -173,10 +173,12 @@
   <string name="drawByMutualAgreement">เสมอด้วยการตกลงกัน</string>
   <string name="fiftyMovesWithoutProgress">ห้าสิบตาเดินที่ไร้ความคืบหน้า</string>
   <string name="currentGames">เกมในขณะนี้</string>
+  <string name="joined">เข้าร่วมแล้ว</string>
   <string name="joinedX">เข้าร่วม %s</string>
   <plurals name="nbGames">
     <item quantity="other">%s เกม</item>
   </plurals>
+  <string name="xGamesXRated">%1$s(%2$s คิดแต้ม)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="other">%1$s คะแนน จากกว่า %2$s เกม</item>
   </plurals>
@@ -267,6 +269,7 @@
     <item quantity="other">%s ปริศนา</item>
   </plurals>
   <string name="gamesPlayed">เกมที่ได้เล่น</string>
+  <string name="timeSpentPlaying">เวลาที่ใช้เล่น</string>
   <plurals name="nbGamesWithYou">
     <item quantity="other">%s เกมเล่นกับคุณ</item>
   </plurals>
@@ -793,6 +796,7 @@
   <string name="quickPairing">จับคู่ด่วน</string>
   <string name="lobby">ล็อบบี้</string>
   <string name="anonymous">นิรนาม</string>
+  <string name="yourScoreLabel">คะแนนของคุณ</string>
   <string name="yourScore">สกอร์ของคุณ: %s</string>
   <string name="language">ภาษา</string>
   <string name="allLanguages">ภาษาทั้งหมด</string>
@@ -814,6 +818,8 @@
   <string name="hue">เฉดสี</string>
   <string name="boardReset">เปลี่ยนสีเป็นค่าตั้งต้น</string>
   <string name="pieceSet">ชุดหมาก</string>
+  <string name="showLess">แสดงน้อยลง</string>
+  <string name="showMore">แสดงเพิ่มเติม</string>
   <string name="embedInYourWebsite">ฝังในเว็บไซต์ของคุณ</string>
   <string name="usernameAlreadyUsed">ชื่อผู้ใช้นี้ถูกใช้ไปแล้ว, โปรดตั้งชื่อใหม่</string>
   <string name="usernamePrefixInvalid">ชื่อผู้ใช้ต้องขึ้นต้นด้วยตัวอักษร</string>
