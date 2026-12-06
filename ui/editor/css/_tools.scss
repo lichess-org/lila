@@ -73,8 +73,8 @@
         margin-top: 0.2rem;
 
         .castling-check {
-          display: flex;
-          align-items: center;
+          @extend %flex-center;
+
           gap: 0.3rem;
 
           &:has(.castling-label:hover) .form-check__label {
