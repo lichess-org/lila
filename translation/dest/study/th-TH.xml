@@ -99,6 +99,9 @@
   <plurals name="pasteYourPgnTextHereUpToNbGames" comment="It is possible to create multiple chapters in one go. Please try to convey this using a short translation.">
     <item quantity="other">วางข้อความ PGN ของคุณที่นี่ โดยรองรับสูงสุด %s เกม</item>
   </plurals>
+  <plurals name="onlyFirstNbGamesCanBeImported">
+    <item quantity="other">สามารถนำเข้าได้เฉพาะ %s เกมแรกเท่านั้น โปรดสร้างการศึกษาใหม่เพื่อนำเข้าเกมที่เหลือ</item>
+  </plurals>
   <string name="urlOfTheGame">URL ของเกม</string>
   <string name="createChapter">สร้างบท</string>
   <string name="createStudy">สร้างกรณีศึกษา</string>

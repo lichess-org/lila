@@ -141,7 +141,7 @@ final class StreamerRepo(
     def unlink(streamer: Streamer, platform: Platform): Funit =
       coll.update.one(bid(streamer.id), unset(dbKey(platform)) ++ set("updatedAt" -> nowInstant)).void
 
-    def linkTwitch(streamer: Streamer, tu: Streamer.Twitch): Fu[String] =
+    def linkTwitch(streamer: Streamer, tu: Streamer.Twitch): Fu[Url] =
       val clearQuery = or(bdoc("twitch.id" -> tu.id), bdoc("twitch.login" -> tu.login))
       for
         _ <- coll
@@ -154,7 +154,7 @@ final class StreamerRepo(
           )
       yield tu.fullUrl
 
-    def linkYoutube(streamer: Streamer, channelId: String): Fu[String] =
+    def linkYoutube(streamer: Streamer, channelId: String): Fu[Url] =
       val newYoutube =
         streamer.youtube.fold(Streamer.Youtube(channelId, none, none))(_.copy(channelId = channelId))
       for

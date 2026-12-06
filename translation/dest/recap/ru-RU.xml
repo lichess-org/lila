@@ -155,5 +155,6 @@
 	<string name="donateNoWorries">Не беспокойтесь! Для нас жизненно важна любая поддержка со стороны сообщества, в том числе просто присутствие здесь.</string>
 	<string name="donateReplay">Переиграть мой сборник</string>
 	<string name="donateChangedMyMind">Передумал</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Ваш сборник Lichess</string>
 	<string name="recapReady" comment="%s is the year of the recap">Ваши итоги %s года готовы!</string>
 </resources>

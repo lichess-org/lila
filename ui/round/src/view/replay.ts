@@ -1,3 +1,5 @@
+import { h } from 'snabbdom';
+
 import { blurIfPrimaryClick, repeater } from 'lib';
 import { throttle } from 'lib/async';
 import { displayColumns } from 'lib/device';
@@ -22,12 +24,12 @@ import * as util from '../util';
 import boardMenu from './boardMenu';
 
 const scrollMax = 99999;
-const moveTag = 'Z7yx';
-const indexTag = 'qZM';
+const moveTag = 'aux8';
+const indexTag = 'UkxZ';
 const indexTagUC = indexTag.toUpperCase();
-const movesTag = 'aPp';
-const rmovesTag = 'i5d';
-const rbuttonsTag = 'bo3';
+const movesTag = 'DV2X';
+const rmovesTag = 'r7lV';
+const rbuttonsTag = 'MaXN';
 
 const autoScroll = throttle(100, (movesEl: HTMLElement, ctrl: RoundController) =>
   window.requestAnimationFrame(() => {
@@ -36,7 +38,7 @@ const autoScroll = throttle(100, (movesEl: HTMLElement, ctrl: RoundController) =
     if (ctrl.ply < 3) st = 0;
     else if (ctrl.ply === util.lastPly(ctrl.data)) st = scrollMax;
     else {
-      const plyEl = movesEl.querySelector<HTMLElement>('.a1t');
+      const plyEl = movesEl.querySelector<HTMLElement>('.bfCf');
       if (plyEl)
         st =
           displayColumns() === 1
@@ -55,11 +57,11 @@ const renderDrawOffer = () => hl('draw', { attrs: { title: 'Draw offer' } }, '½
 
 const renderMove = (step: Step, curPly: number, orEmpty: boolean, drawOffers: Set<number>) =>
   step
-    ? hl(moveTag, { class: { a1t: step.ply === curPly } }, [
+    ? h(moveTag, { class: { bfCf: step.ply === curPly } }, [
         step.san.startsWith('P') ? step.san.slice(1) : step.san,
         drawOffers.has(step.ply) ? renderDrawOffer() : undefined,
       ])
-    : orEmpty && hl(moveTag, '…');
+    : orEmpty && h(moveTag, '…');
 
 export function renderResult(ctrl: RoundController): VNode | undefined {
   let result: string | undefined;
@@ -114,7 +116,7 @@ function renderMoves(ctrl: RoundController): LooseVNodes {
   const curPly = pending ? pending.ply : ctrl.ply;
   for (let i = 0; i < pairs.length; i++) {
     els.push(
-      hl(indexTag, i + indexOffset),
+      h(indexTag, i + indexOffset),
       renderMove(pairs[i][0], curPly, true, drawPlies),
       renderMove(pairs[i][1], curPly, false, drawPlies),
     );

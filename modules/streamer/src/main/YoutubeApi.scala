@@ -8,7 +8,7 @@ import play.api.libs.ws.JsonBodyReadables.*
 import play.api.libs.ws.StandaloneWSClient
 
 import lila.common.autoconfig.ConfigName
-import lila.core.config.{ NetConfig, Secret }
+import lila.core.config.{ RouteUrl, Secret }
 
 private class YoutubeConfig(
     @ConfigName("api_key") val apiKey: Secret,
@@ -66,7 +66,7 @@ final private class YoutubeApi(
     repo: StreamerRepo,
     keyword: Stream.Keyword,
     cfg: YoutubeConfig,
-    net: NetConfig
+    routeUrl: RouteUrl
 )(using Executor):
 
   private lazy val logger = lila.log("streamer.youtube")
@@ -126,7 +126,7 @@ final private class YoutubeApi(
     .addHttpHeaders("content-type" -> "application/x-www-form-urlencoded")
     .post(
       asFormBody(
-        "hub.callback" -> s"https://${net.domain}/api/x/streamer/youtube-pubsub",
+        "hub.callback" -> routeUrl(routes.Streamer.youtubePubSubChallenge).value,
         "hub.topic" -> s"https://www.youtube.com/xml/feeds/videos.xml?channel_id=$channelId",
         "hub.verify" -> "async",
         "hub.mode" -> (if subscribe then "subscribe" else "unsubscribe"),
