@@ -2,10 +2,10 @@
 <resources>
   <string name="donate">Поддержать проект</string>
   <string name="donateAsX">Пожертвовать как %s</string>
-  <string name="lichessPatron">Lichess-спонсор</string>
+  <string name="lichessPatron">Спонсор</string>
   <string name="patronSince" comment="string is a date">Покровитель с %s</string>
   <string name="freeAccount">Бесплатный аккаунт</string>
-  <string name="becomePatron">Стать спонсором Lichess</string>
+  <string name="becomePatron">Стать спонсором</string>
   <string name="xBecamePatron">%s стал спонсором Lichess</string>
   <plurals name="xIsPatronForNbMonths">
     <item quantity="one">%1$s продлил спонсорство Lichess на %2$s месяц</item>

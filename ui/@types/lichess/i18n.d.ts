@@ -633,7 +633,7 @@ interface I18n {
     lichessClasses: string;
     /** Lichess profile %1$s created for %2$s. */
     lichessProfileXCreatedForY: I18nFormat;
-    /** Lichess username */
+    /** Username */
     lichessUsername: string;
     /** Make sure you copy or write down the password now. You will never be able to see it again! */
     makeSureToCopy: string;
@@ -2241,7 +2241,7 @@ interface I18n {
     amount: string;
     /** We also accept bank transfers */
     bankTransfers: string;
-    /** Become a Lichess Patron */
+    /** Become a Patron */
     becomePatron: string;
     /** Cancel your support */
     cancelSupport: string;
@@ -2289,7 +2289,7 @@ interface I18n {
     ifNotRenewedThenAccountWillRevert: string;
     /** Lichess is registered with %s. */
     lichessIsRegisteredWith: I18nFormat;
-    /** Lichess Patron */
+    /** Patron */
     lichessPatron: string;
     /** Lifetime */
     lifetime: string;
@@ -2819,7 +2819,7 @@ interface I18n {
     fromGameLink: I18nFormat;
     /** From my games */
     fromMyGames: string;
-    /** You have no puzzles in the database, but Lichess still loves you very much. */
+    /** You have no puzzles in the database yet. */
     fromMyGamesNone: string;
     /** Goals */
     goals: string;
@@ -3539,7 +3539,7 @@ interface I18n {
     abortTheGame: string;
     /** About */
     about: string;
-    /** About bots on Lichess */
+    /** About bots */
     aboutBotsOnLichess: string;
     /** Simuls involve a single player facing several players at once. */
     aboutSimul: string;
@@ -4305,11 +4305,11 @@ interface I18n {
     letOtherPlayersMessageYou: string;
     /** Level */
     level: string;
-    /** Rated games played on Lichess */
+    /** Rated games played on Taktikon */
     lichessDbExplanation: string;
     /** Lichess is a charity and entirely free/libre open source software. We depend on user donations to support our operating costs, development, and content. Without our generous community, we would not be able to keep the site running. Thank you for joining us! */
     lichessPatronInfo: string;
-    /** Lichess tournaments */
+    /** Taktikon tournaments */
     lichessTournaments: string;
     /** Taktikon feed */
     lichessUpdates: string;
@@ -4405,7 +4405,7 @@ interface I18n {
     mode: string;
     /** More */
     more: string;
-    /** More chess engines created by the Lichess community. They are hosted by their creators, and might not always be online. */
+    /** More chess engines created by the community. They are hosted by their creators, and might not always be online. */
     moreChessEnginesCreatedByTheLichessCommunity: string;
     /** ≥ %1$s rated %2$s games */
     moreThanNbPerfRatedGames: I18nPlural;
@@ -4485,7 +4485,7 @@ interface I18n {
     needNbMoreGames: I18nPlural;
     /** You need to play %1$s more %2$s rated games */
     needNbMorePerfGames: I18nPlural;
-    /** Network lag between you and Lichess */
+    /** Network lag between you and Taktikon */
     networkLagBetweenYouAndLichess: string;
     /** Never */
     never: string;
@@ -4899,7 +4899,7 @@ interface I18n {
     showPassword: string;
     /** Show threat */
     showThreat: string;
-    /** You have received a private message from Lichess. */
+    /** You have received a private message from Taktikon. */
     showUnreadLichessMessage: string;
     /** Show variation arrows */
     showVariationArrows: string;
@@ -5057,7 +5057,7 @@ interface I18n {
     timeline: string;
     /** Time spent playing */
     timeSpentPlaying: string;
-    /** Time to process a move on Lichess's server */
+    /** Time to process a move on the server */
     timeToProcessAMoveOnLichessServer: string;
     /** Titled players bypass this restriction. */
     titledPlayersBypassRestriction: string;
@@ -5307,7 +5307,7 @@ interface I18n {
     winRate: string;
     /** Wins */
     wins: string;
-    /** and wish you great games on lichess.org. */
+    /** and wish you great games on Taktikon. */
     wishYouGreatGames: string;
     /** Withdraw */
     withdraw: string;

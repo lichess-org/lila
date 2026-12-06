@@ -565,11 +565,11 @@ Friends playing: %2$s</string>
   <string name="autoSwitch">Auto switch</string>
   <string name="puzzles">Puzzles</string>
   <string name="onlineBots">Online bots</string>
-  <string name="aboutBotsOnLichess">About bots on Lichess</string>
+  <string name="aboutBotsOnLichess">About bots</string>
   <string name="featuredBots">Featured bots</string>
   <string name="tryPlayingTheseInnovativeChessEngines">Try playing these innovative chess engines! They are our favourites.</string>
   <string name="communityBots">Community bots</string>
-  <string name="moreChessEnginesCreatedByTheLichessCommunity">More chess engines created by the Lichess community. They are hosted by their creators, and might not always be online.</string>
+  <string name="moreChessEnginesCreatedByTheLichessCommunity">More chess engines created by the community. They are hosted by their creators, and might not always be online.</string>
   <string name="name">Name</string>
   <string name="description">Description</string>
   <string name="descPrivate">Private description</string>
@@ -736,7 +736,7 @@ Friends playing: %2$s</string>
   <string name="extraClockTimeForHost" comment="Appears on: https://lichess.org/simul/new&#10;&#10;Allows a simul host to select extra time for the simul.&#10;&#10;Please note this string used to state &quot;Host extra clock time&quot;, without the word &quot;initial&quot;">Extra clock time for the host:</string>
   <string name="simulAddExtraTimePerPlayer">Add initial time to your clock for each player joining the simul.</string>
   <string name="simulHostExtraTimePerPlayer">Host extra clock time per player</string>
-  <string name="lichessTournaments">Lichess tournaments</string>
+  <string name="lichessTournaments">Taktikon tournaments</string>
   <string name="tournamentFAQ">Arena tournament FAQ</string>
   <string name="timeBeforeTournamentStarts">Time before tournament starts</string>
   <string name="averageCentipawnLoss">Average centipawn loss</string>
@@ -787,8 +787,8 @@ Friends playing: %2$s</string>
   <string name="weHaveSentYouAnEmailTo">We've sent an email to %s. Click the link in the email to reset your password.</string>
   <string name="byRegisteringYouAgreeToBeBoundByOur">By registering, you agree to the %s.</string>
   <string name="readAboutOur">Read about our %s.</string>
-  <string name="networkLagBetweenYouAndLichess">Network lag between you and Lichess</string>
-  <string name="timeToProcessAMoveOnLichessServer">Time to process a move on Lichess's server</string>
+  <string name="networkLagBetweenYouAndLichess">Network lag between you and Taktikon</string>
+  <string name="timeToProcessAMoveOnLichessServer">Time to process a move on the server</string>
   <string name="downloadAnnotated">Download annotated</string>
   <string name="downloadRaw">Download raw</string>
   <string name="downloadImported">Download imported</string>
@@ -930,7 +930,7 @@ Friends playing: %2$s</string>
     <item quantity="one">and save %s premove line</item>
     <item quantity="other">and save %s premove lines</item>
   </plurals>
-  <string name="showUnreadLichessMessage">You have received a private message from Lichess.</string>
+  <string name="showUnreadLichessMessage">You have received a private message from Taktikon.</string>
   <string name="readTheMessage" comment="'It' refers to a private message. This text follows after a different string which advises players they have received a private message from Lichess. For users, this is appears as a regular private message from the Lichess account: https://lichess.org/@/Lichess">Read the message</string>
   <string name="sorry">Sorry :(</string>
   <string name="weHadToTimeYouOutForAWhile">We had to time you out for a while.</string>
@@ -943,7 +943,7 @@ Friends playing: %2$s</string>
   <string name="tryToWin">Try to win (or at least draw) every game you play.</string>
   <string name="resignLostGames">Resign lost games (don't let the clock run down).</string>
   <string name="temporaryInconvenience">We apologise for the temporary inconvenience,</string>
-  <string name="wishYouGreatGames">and wish you great games on lichess.org.</string>
+  <string name="wishYouGreatGames">and wish you great games on Taktikon.</string>
   <string name="thankYouForReading">Thank you for reading!</string>
   <string name="lifetimeScore">Lifetime score</string>
   <string name="currentMatchScore">Current match score</string>
@@ -1045,7 +1045,7 @@ Leave empty to start games from the normal initial position.</string>
   <string name="youCantStartNewGame">You can't start a new game while it's your turn.</string>
   <string name="since">Since</string>
   <string name="until">Until</string>
-  <string name="lichessDbExplanation">Rated games played on Lichess</string>
+  <string name="lichessDbExplanation">Rated games played on Taktikon</string>
   <string name="switchSides">Switch sides</string>
   <string name="closingAccountWithdrawAppeal">Closing your account will withdraw your appeal</string>
   <string name="ourEventTips">Our tips for organising events</string>

@@ -631,11 +631,11 @@
   <string name="autoSwitch">Автосмена</string>
   <string name="puzzles">Задачи</string>
   <string name="onlineBots">Онлайн боты</string>
-  <string name="aboutBotsOnLichess">О ботах на Lichess</string>
+  <string name="aboutBotsOnLichess">О ботах</string>
   <string name="featuredBots">Рекомендуемые боты</string>
   <string name="tryPlayingTheseInnovativeChessEngines">Попробуйте сыграть с этими инновационными шахматными движками! Они наши фавориты.</string>
   <string name="communityBots">Боты сообщества</string>
-  <string name="moreChessEnginesCreatedByTheLichessCommunity">Другие шахматные движки, созданные сообществом Lichess. Они размещаются своими создателями и не всегда могут быть в сети.</string>
+  <string name="moreChessEnginesCreatedByTheLichessCommunity">Другие шахматные движки, созданные сообществом. Они размещаются своими создателями и не всегда могут быть в сети.</string>
   <string name="name">Имя</string>
   <string name="description">Описание</string>
   <string name="descPrivate">Описание для членов команды</string>
@@ -808,7 +808,7 @@
   <string name="extraClockTimeForHost" comment="Appears on: https://lichess.org/simul/new&#10;&#10;Allows a simul host to select extra time for the simul.&#10;&#10;Please note this string used to state &quot;Host extra clock time&quot;, without the word &quot;initial&quot;">Дополнительное время сеансёра:</string>
   <string name="simulAddExtraTimePerPlayer">Добавьте начальное время на ваших часах для каждого игрока, вошедшего в ваш сеанс одновременной игры.</string>
   <string name="simulHostExtraTimePerPlayer">Добавка времени сеансёра для каждого игрока</string>
-  <string name="lichessTournaments">Турниры Lichess</string>
+  <string name="lichessTournaments">Турниры Тактикон</string>
   <string name="tournamentFAQ">Вопросы и ответы про Арену</string>
   <string name="timeBeforeTournamentStarts">Время до начала турнира</string>
   <string name="averageCentipawnLoss">Потери сантипешек в среднем</string>
@@ -861,7 +861,7 @@
   <string name="weHaveSentYouAnEmailTo">Мы отправили письмо по адресу %s. Нажмите на ссылку в нём для сброса пароля.</string>
   <string name="byRegisteringYouAgreeToBeBoundByOur">Регистрируясь, вы берёте на себя обязанность соблюдать наше %s</string>
   <string name="readAboutOur">Ознакомьтесь с нашей %s.</string>
-  <string name="networkLagBetweenYouAndLichess">Задержки передачи данных между вами и серверами lichess</string>
+  <string name="networkLagBetweenYouAndLichess">Задержки передачи данных между вами и серверами Тактикона</string>
   <string name="timeToProcessAMoveOnLichessServer">Время обработки хода на сервере</string>
   <string name="downloadAnnotated">Скачать с аннотациями</string>
   <string name="downloadRaw">Скачать в исходном виде</string>
@@ -1012,7 +1012,7 @@
     <item quantity="many">и сохранить %s последовательностей</item>
     <item quantity="other">и сохранить %s последовательностей</item>
   </plurals>
-  <string name="showUnreadLichessMessage">Вы получили личное сообщение от Lichess.</string>
+  <string name="showUnreadLichessMessage">Вы получили личное сообщение от Тактикон.</string>
   <string name="readTheMessage" comment="'It' refers to a private message. This text follows after a different string which advises players they have received a private message from Lichess. For users, this is appears as a regular private message from the Lichess account: https://lichess.org/@/Lichess">Прочитать сообщение</string>
   <string name="sorry">Извините :(</string>
   <string name="weHadToTimeYouOutForAWhile">Мы вынуждены прервать вас на время.</string>
@@ -1025,7 +1025,7 @@
   <string name="tryToWin">Попытайтесь выиграть (или хотя бы свести вничью) каждую свою партию.</string>
   <string name="resignLostGames">Сдавайтесь в безнадёжной позиции (а не ждите, когда время закончится).</string>
   <string name="temporaryInconvenience">Приносим извинения за временные неудобства,</string>
-  <string name="wishYouGreatGames">и желаем вам отличной игры на lichess.org.</string>
+  <string name="wishYouGreatGames">и желаем вам отличной игры на Тактиконе.</string>
   <string name="thankYouForReading">Спасибо за внимание!</string>
   <string name="lifetimeScore">Счёт за всё время</string>
   <string name="currentMatchScore">Счёт в текущем матче</string>
@@ -1128,7 +1128,7 @@
   <string name="youCantStartNewGame">Вы не можете начать новую партию если сейчас ваш ход.</string>
   <string name="since">С</string>
   <string name="until">До</string>
-  <string name="lichessDbExplanation">Рейтинговые игры по всем игрокам Lichess</string>
+  <string name="lichessDbExplanation">Рейтинговые игры по всем игрокам Тактикона</string>
   <string name="switchSides">Сменить сторону</string>
   <string name="closingAccountWithdrawAppeal">Закрытие вашего аккаунта отменит ваше обращение</string>
   <string name="ourEventTips">Наши советы по организации мероприятий</string>
