@@ -82,7 +82,7 @@ object AiConfig extends BaseConfig:
     color = TriColor.default
   )
 
-  val levels = (1 to 8).toList
+  val levels = lila.core.TaktikonBots.levels
 
   val levelChoices = levels.map { l =>
     (l.toString, l.toString, none)

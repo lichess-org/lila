@@ -17,13 +17,14 @@ final class FishnetPlayer(
     game.aiLevel
       .so: level =>
         LilaFuture.delay(delayFor(game) | 0.millis):
-          openingBook(game, level).flatMap:
+          val engineLevel = lila.core.TaktikonBots.engineLevel(level)
+          openingBook(game, engineLevel).flatMap:
             case Some(move) =>
               uciMemo
                 .sign(game)
                 .map: sign =>
                   Bus.pub(Tell(game.id, RoundBus.FishnetPlay(move, sign)))
-            case None => makeWork(game, level).addEffect(redis.request).void
+            case None => makeWork(game, engineLevel).addEffect(redis.request).void
       .recover { case e: Exception =>
         logger.info(e.getMessage)
       }

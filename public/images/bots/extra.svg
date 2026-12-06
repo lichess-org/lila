@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Бот">
+  <circle cx="64" cy="64" r="64" fill="#e8edf3"/>
+  <path d="M28 118c0-20 16-30 36-30s36 10 36 30z" fill="#aeb8c4" stroke="#2b2b33" stroke-width="3"/>
+  <rect x="44" y="30" width="40" height="44" rx="12" fill="#c4cdd6" stroke="#2b2b33" stroke-width="3.5"/>
+  <line x1="64" y1="22" x2="64" y2="30" stroke="#2b2b33" stroke-width="3"/>
+  <circle cx="64" cy="18" r="4" fill="#8a97a6" stroke="#2b2b33" stroke-width="2"/>
+  <circle cx="53" cy="48" r="5" fill="#fff"/>
+  <circle cx="75" cy="48" r="5" fill="#fff"/>
+  <circle cx="53" cy="49" r="2.4" fill="#2b2b33"/>
+  <circle cx="75" cy="49" r="2.4" fill="#2b2b33"/>
+  <path d="M55 62h18" stroke="#2b2b33" stroke-width="3" stroke-linecap="round"/>
+  <!-- question badge -->
+  <circle cx="94" cy="94" r="16" fill="#fff7d6" stroke="#2b2b33" stroke-width="2.5"/>
+  <text x="94" y="101" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#3a2c00">?</text>
+</svg>

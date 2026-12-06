@@ -4,6 +4,8 @@ export interface TaktikonBot {
   name: string;
   strength: string;
   desc: string;
+  /** Name/art not final yet; extra level shares the strongest engine for now. */
+  provisional?: boolean;
 }
 
 export const taktikonBots: TaktikonBot[] = [
@@ -61,9 +63,16 @@ export const taktikonBots: TaktikonBot[] = [
     id: 'meow',
     name: 'Мяу-Тьюринг',
     strength: '1 Эло',
-    desc: 'Показывает 1 Эло. Это ловушка.',
+    desc: 'Показывает 1 Эло. Но машинка.',
   },
+  // Extra levels. Names and art are provisional; engine currently shares the strongest level for now.
+  { level: 9, id: 'extra', name: 'Бот 9', strength: 'Временно как ур. 8', desc: 'Имя временное.', provisional: true },
+  { level: 10, id: 'extra', name: 'Бот 10', strength: 'Временно как ур. 8', desc: 'Имя временное.', provisional: true },
+  { level: 11, id: 'extra', name: 'Бот 11', strength: 'Временно как ур. 8', desc: 'Имя временное.', provisional: true },
+  { level: 12, id: 'extra', name: 'Бот 12', strength: 'Временно как ур. 8', desc: 'Имя временное.', provisional: true },
 ];
+
+export const taktikonMaxLevel: number = taktikonBots[taktikonBots.length - 1].level;
 
 export const taktikonBot = (level: number): TaktikonBot | undefined =>
   taktikonBots.find(bot => bot.level === level);
