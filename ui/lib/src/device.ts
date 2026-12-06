@@ -14,6 +14,11 @@ export const currentTheme = (): 'light' | 'dark' => {
   return dataTheme.includes('light') ? 'light' : 'dark';
 };
 
+export const currentThemeVariant = (): 'regular' | 'transparent' => {
+  const dataTheme = document.body.dataset.theme!;
+  return dataTheme.includes('transp') ? 'transparent' : 'regular';
+};
+
 let colCache: number | undefined;
 window.addEventListener('resize', () => (colCache = undefined));
 
