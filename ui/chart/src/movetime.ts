@@ -29,6 +29,7 @@ import {
   tooltipBgColor,
   whiteFill,
   axisOpts,
+  orangeAccent,
   glyphProperties,
   nodesWithGlyphByColor,
   analysisIsPartial,
@@ -108,7 +109,11 @@ export default async function (
       pointStyles[colorName].push('circle');
       pointRadius[colorName].push(0);
     }
-    adviceHoverColors[colorName].push(glyphProperties(node).color ?? orangeAccent);
+
+    const properties = glyphProperties(node);
+    if (properties.color) {
+      adviceHoverColors[colorName].push(properties.color);
+    }
 
     const seconds = (centis / 100).toFixed(centis >= 200 ? 1 : 2);
     const label = [i18n.site.nbSeconds(Number(seconds))];
