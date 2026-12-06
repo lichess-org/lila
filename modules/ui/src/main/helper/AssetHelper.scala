@@ -51,8 +51,8 @@ trait AssetHelper:
     esmInitObj(key, Json.obj(args*))
   def esmInitBit(fn: String, args: (String, Json.JsValueWrapper)*): Esm =
     esmInit("bits", safeJsonValue(Json.obj(args*) + ("fn" -> JsString(fn))))
-  def esmPage(key: String): Esm =
-    Esm(key, embedJsUnsafeLoadThen(s"site.asset.loadEsmPage('$key')"))
+  def esmPage(key: String)(using ctx: Context): Esm =
+    Esm(key, embedJsUnsafeLoadThen(s"site.asset.loadEsmPage('$key', '${ctx.seed}')"))
 
   val infiniteScrollEsmInit: Esm = esmInit("bits.infiniteScroll")
   val captchaEsm: Esm = Esm("bits.captcha")

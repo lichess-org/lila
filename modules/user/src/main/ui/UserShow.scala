@@ -14,7 +14,7 @@ final class UserShow(helpers: Helpers, bits: UserBits):
       playing: Option[Frag],
       blocked: Boolean,
       ping: Option[Int],
-      relation: Frag,
+      relation: Option[Frag],
       crosstable: Option[Frag],
       realName: Option[Frag],
       best8Perfs: List[PerfKey],
@@ -47,7 +47,12 @@ final class UserShow(helpers: Helpers, bits: UserBits):
       ctx.userId.map: myId =>
         frag(
           (myId.isnt(u.id) && u.enabled.yes).option(
-            div(cls := "upt__actions btn-rack")(
+            div(
+              cls := List(
+                "upt__actions btn-rack" -> true,
+                "upt__actions--no-follow" -> (!blocked && relation.isEmpty)
+              )
+            )(
               a(
                 dataIcon := Icon.AnalogTv,
                 cls := "btn-rack__btn",
@@ -91,7 +96,7 @@ final class UserShow(helpers: Helpers, bits: UserBits):
           span(momentFromNow(u.createdAt, once = true))
         ),
         (Granter.opt(_.AccountInfo) && (u.lameOrTroll || u.enabled.no || u.marks.rankban))
-          .option(span(cls := "upt__details__marks")(userMarks))
+          .option(span(cls := "upt__details__marks")(span("User marks"), userMarks))
       ),
       playing
     )

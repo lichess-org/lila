@@ -1,5 +1,7 @@
 package lila.streamer
 
+import scala.collection.concurrent.TrieMap
+
 import org.apache.pekko.stream.scaladsl.*
 import play.api.i18n.Lang
 import play.api.libs.json.*
@@ -9,10 +11,8 @@ import play.api.libs.ws.JsonBodyWritables.*
 import play.api.libs.ws.{ StandaloneWSClient, StandaloneWSResponse }
 import play.api.mvc.Headers
 
-import scala.collection.concurrent.TrieMap
-
 import lila.common.Json.given
-import lila.core.config.{ NetConfig, Secret }
+import lila.core.config.{ RouteUrl, Secret }
 
 private object Twitch:
 
@@ -57,14 +57,14 @@ final private class TwitchApi(
     ws: StandaloneWSClient,
     repo: StreamerRepo,
     cfg: TwitchConfig,
-    net: NetConfig,
+    routeUrl: RouteUrl,
     cacheApi: lila.memo.CacheApi
 )(using Executor, org.apache.pekko.stream.Materializer):
 
   import Twitch.{ given, * }
 
   private lazy val logger = lila.log("streamer.twitch")
-  private val webhook = net.routeUrl(routes.Streamer.onTwitchEventSub)
+  private val webhook = routeUrl(routes.Streamer.onTwitchEventSub)
   private val eventSubEndpoint = s"${cfg.helixEndpoint}/eventsub/subscriptions"
   private val eventVersions = Map("stream.online" -> "1", "stream.offline" -> "1", "channel.update" -> "2")
   private val reqsPerMinute = 30

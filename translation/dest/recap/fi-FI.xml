@@ -121,8 +121,10 @@
 	<string name="donateAnchorSaoPaulo">lautasellinen papupataa São Paulossa</string>
 	<string name="donateAnchorCapeTown">elokuvalippu Kapkaupungissa</string>
 	<string name="donateAnchorMelbourne">maitokahvi ja leivonnainen Melbournessa</string>
+	<string name="donateInThoseMinutes" comment="%s is a duration e.g. '5 minutes'. Followed by numbers of moves, games, players and games analysed by Stockfish">Kun %s kuluu, on Lichessissä</string>
 	<string name="donateNoWorries">Ei huolta! Kaikenlainen yhteisön tuki on meille elintärkeää, sisältäen myös olemisen täällä.</string>
 	<string name="donateReplay">Toista kertaus</string>
 	<string name="donateChangedMyMind">Muutin mieleni</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Lichess-vuosikertauksesi</string>
 	<string name="recapReady" comment="%s is the year of the recap">Yhteenvetosi vuodesta %s on valmis!</string>
 </resources>

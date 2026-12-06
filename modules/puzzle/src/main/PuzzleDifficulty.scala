@@ -16,6 +16,7 @@ object PuzzleDifficulty:
   def isExtreme(d: PuzzleDifficulty) = d == Easiest || d == Hardest
   def find(str: String) = all.find(_.key == str)
   def orDefault(str: String) = find(str) | default
+  def orDefault(str: Option[String]) = str.fold(default.some)(find)
 
   def fromReqSession(req: Req): Option[PuzzleDifficulty] =
     req.session.get(difficultyCookie).flatMap(PuzzleDifficulty.find)

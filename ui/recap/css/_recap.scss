@@ -247,6 +247,10 @@ body {
     right: 24px;
   }
 
+  .nav--off {
+    visibility: hidden;
+  }
+
   @media (hover: hover) and (min-width: 900px) {
     .nav {
       display: grid;
@@ -293,6 +297,11 @@ body {
 
   .slide--back {
     animation-name: recap-slide-in-back;
+  }
+
+  // the previous slide is leaving: see slide--leaving
+  .slide--after {
+    animation-delay: 0.22s;
   }
 
   @keyframes recap-slide-in {
@@ -946,11 +955,6 @@ body {
       linear-gradient(135deg, var(--c2), var(--c1));
   }
 
-  .avatar--you span {
-    font-size: clamp(40px, 10vw, 64px);
-    font-weight: 900;
-  }
-
   .vs {
     font-size: clamp(42px, 10vw, 80px);
     font-weight: 900;
@@ -1361,6 +1365,7 @@ body {
   .card__grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    grid-auto-flow: dense; // a tile widened to fit a long name leaves no gap
     gap: 10px;
   }
 
@@ -1390,6 +1395,20 @@ body {
 
   .card__stat--wide {
     grid-column: span 2;
+  }
+
+  // long opening names wrap rather than being cut off
+  .card__stat--wide b {
+    font-size: 19px;
+    white-space: normal;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  // a name widened to fit, see the share slide: one line, shrunk if needed
+  .card__stat--name b {
+    font-size: 22px;
+    white-space: nowrap;
   }
 
   /* ---------- donate ---------- */

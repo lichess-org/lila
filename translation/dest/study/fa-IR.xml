@@ -103,6 +103,10 @@
     <item quantity="one">متنِ PGN-تان را اینجا جایگذارید، حداکثر %s بازی.</item>
     <item quantity="other">متن بازی‌ها را در قالبِ PGN اینجا جایگذارید. برای هر بازی، بخش جدیدی ایجاد می‌شود. این مطالعه می‌تواند حداکثر %s بخش داشته باشد.</item>
   </plurals>
+  <plurals name="onlyFirstNbGamesCanBeImported">
+    <item quantity="one">فقط بازی نخست می‌تواند درونبُرده شود. برای درونبُردِ بقیه، مطالعهٔ جدیدی ایجاد کنید.</item>
+    <item quantity="other">فقط %s بازی نخست می‌تواند درونبُرده شود. برای درونبردِ بقیه، مطالعهٔ جدیدی ایجاد کنید.</item>
+  </plurals>
   <string name="urlOfTheGame">وب‌نشانی بازی‌ها، یکی در هر خط</string>
   <string name="createChapter">ساخت بخش</string>
   <string name="createStudy">ساخت مطالعه</string>

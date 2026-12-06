@@ -191,6 +191,7 @@
   <string name="drawByMutualAgreement">Remis za obopólną zgodą</string>
   <string name="fiftyMovesWithoutProgress">50 posunięć bez bicia i ruchu pionem</string>
   <string name="currentGames">Partie w toku</string>
+  <string name="joined">Dołączył</string>
   <string name="joinedX">Dołączono %s</string>
   <plurals name="nbGames">
     <item quantity="one">%s partia</item>
@@ -198,6 +199,7 @@
     <item quantity="many">%s partii</item>
     <item quantity="other">%s partii</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (%2$s rankingowych)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="one">Ranking %1$s na podstawie %2$s partii</item>
     <item quantity="few">Ranking %1$s na podstawie %2$s partii</item>
@@ -309,6 +311,7 @@
     <item quantity="other">%s zadań</item>
   </plurals>
   <string name="gamesPlayed">Rozegranych partii</string>
+  <string name="timeSpentPlaying">Czas spędzony na grze</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">%s partia z Tobą</item>
     <item quantity="few">%s partie z Tobą</item>
@@ -907,6 +910,7 @@ Znajomi grający: %2$s</string>
   <string name="quickPairing">Szybkie parowanie</string>
   <string name="lobby">Poczekalnia</string>
   <string name="anonymous">Anonimowy</string>
+  <string name="yourScoreLabel">Twój wynik</string>
   <string name="yourScore">Twój wynik: %s</string>
   <string name="language">Język</string>
   <string name="allLanguages">Wszystkie języki</string>

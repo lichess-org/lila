@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="community">Komunita</string>
+  <string name="communityBlogs">Komunitní blogy</string>
+  <string name="best">Nejlepší</string>
+  <string name="all">Vše</string>
   <string name="byMonth">Podle měsíce</string>
   <string name="byTopic">Podle tématu</string>
   <string name="byLichess">Od Lichessu</string>
@@ -8,6 +11,7 @@
   <string name="myLikes">Líbí se mi</string>
   <string name="myBlog">Můj blog</string>
   <string name="likedBlogs">Oblíbené příspěvky blogu</string>
+  <string name="blogPostsByFriends">Příspěvky blogu od přátel</string>
   <plurals name="blogPosts">
     <item quantity="one">%s blogový příspěvek</item>
     <item quantity="few">%s blogových příspěvků</item>
@@ -30,6 +34,9 @@
   <string name="createBlogDiscussionHelp">Bude vytvořeno téma fóra, aby lidé mohli komentovat váš příspěvek</string>
   <string name="publishOnYourBlog">Publikovat na vašem blogu</string>
   <string name="publishHelp">Je-li zaškrtnuto, příspěvek bude zobrazen na vašem blogu. Pokud ne, bude soukromý, ve vašich konceptech</string>
+  <string name="includesPromotedContent">Zahrnuje propagovaný/sponzorovaný obsah nebo partnerké odkazy</string>
+  <string name="mandatoryForSponsoredContent">Povinné pro sponzorovaný obsah, partnerské odkazy nebo komerční reklamu</string>
+  <string name="containsSponsoredContent">Obsahuje sponzorovaný obsah, partnerské odkazy nebo komerční reklamu</string>
   <string name="stickyPost" comment="Label for the toggle that can make this blog post sticky.">Důležitý příspěvek</string>
   <string name="stickyPostHelp">Je-li zaškrtnuto, tento příspěvek bude nejprve uveden ve vašem profilu poslední příspěvky a na vašem blogu.</string>
   <plurals name="publishedNbBlogPosts">
@@ -50,6 +57,7 @@
   <string name="noPostsInThisBlogYet">Zatím v tomto blogu nejsou žádné příspěvky.</string>
   <string name="noDrafts">Žádné koncepty k zobrazení.</string>
   <string name="latestBlogPosts">Poslední příspěvky na blogu</string>
+  <string name="recentPosts">Nedávné příspěvky</string>
   <plurals name="viewAllNbPosts">
     <item quantity="one">Zobrazit jeden příspěvek</item>
     <item quantity="few">Zobrazit %s příspěvky</item>
@@ -58,11 +66,28 @@
   </plurals>
   <string name="imageAlt">Alternativní text obrázku</string>
   <string name="imageCredit">Zdroj obrázku</string>
+  <string name="coverImage">Titulní obrázek</string>
   <string name="deleteBlog">Definitivně smazat tento blogový příspěvek</string>
+  <string name="freeImagesComplyWithLicensing" comment="safeToUseImages&#10;&#10;This is mentioned because the images there are royalty-free, so there is no risk of copyright infringement.">Následující webové stránky poskytují obrázky zdarma. Ujistěte se, že splňujete licenční podmínky pro obrázek, který používáte.</string>
   <string name="selectPostTopics">Zvolte témata vašeho příspěvku</string>
+  <string name="topicChess">Šachy</string>
+  <string name="topicPuzzle">Úloha</string>
+  <string name="topicTactics">Taktiky</string>
+  <string name="topicStrategy">Strategie</string>
+  <string name="topicChessEngine">Šachový engine</string>
+  <string name="topicChessBot">Šachový bot</string>
+  <string name="topicChessPersonalities">Šachové osobnosti</string>
+  <string name="topicOverTheBoard">Na šachovnici</string>
+  <string name="topicSoftwareDevelopment">Vývoj softwaru</string>
+  <string name="topicOffTopic">Mimo téma</string>
+  <string name="topicPosts">%s příspěvků</string>
+  <string name="etiquette">Etiketa</string>
   <string name="safeAndRespectfulContent">Publikuje prosím jenom svůj vlastní a bezpečný obsah. Nekopírujte obsah někoho jiného.</string>
+  <string name="noCopyrightedImages">Používejte pouze obrázky, které nespadají pod ochranu autorským právem.</string>
   <string name="inappropriateContentAccountClosed">Cokoliv nevhodného může způsobit smazání vašeho účtu.</string>
   <string name="blogTips">Naše jednoduché rady, jak psát skvělé příspěvky do blogu</string>
   <string name="discussThisBlogPostInTheForum">Diskutujte o tomto příspěvku blogu ve fóru</string>
+  <string name="opinionsExpressedByContributorsAreTheirOwn">Názory zastávané přispěvateli Lichess jsou jejich vlastní.</string>
+  <string name="youMayAlsoLike">Také by se Vám mohlo líbit</string>
   <string name="youBlockedByBlogAuthor">Jste zablokováni autorem blogu.</string>
 </resources>

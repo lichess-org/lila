@@ -64,6 +64,7 @@
   <string name="falsePositives">ผลบวกลวงเกิดขึ้นได้ในบางครั้ง และเราขออภัยสำหรับเรื่องนั้น</string>
   <string name="ifLegit">หากคำยื่นอุทธรณ์มีความถูกทำนองคลองธรรม เราจะเอาแบนออกโดยเร็ว</string>
   <string name="accountLost">อย่างไรก็ตามหากคุณใช้เครื่องจักรช่วยคริงๆ แม้ครั้งเดียวก็ตาม บัญชีคุณจะหายไปแบบยับย่อย</string>
+  <string name="admitMistakeForNewAccount">ถ้าคุณอยากได้รับการอนุญาตให้สร้างบัญชีใหม่ อย่าปฏิเสธว่าโกง แต่จงยอมรับในสิ่งที่ตัวเองทำ และจงเข้าใจว่ามันคือความผิดพลาดของคุณ</string>
   <string name="otherRestriction">ข้อจำกัดอื่นๆ</string>
   <string name="collaboration">การทำงานร่วมกัน ถูกกฏ ทางการค้า</string>
   <string name="monetizing">สร้างรายได้ใน Lichess</string>

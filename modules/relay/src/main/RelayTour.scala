@@ -66,13 +66,16 @@ case class RelayTour(
   def tierIs(selector: RelayTour.Tier.Selector) = tier.has(selector(RelayTour.Tier))
 
   def isPublic = visibility == Visibility.public
-  def isPrivate = visibility == Visibility.`private`
+  def isPrivate = visibility.isPrivate
 
   def canView(using me: Option[Me]) = !isPrivate || me.so(isOwnedBy)
 
   def daysSinceFinished =
     import java.time.temporal.ChronoUnit
     dates.flatMap(_.end).map(ChronoUnit.DAYS.between(_, nowInstant))
+
+  def maxChaptersToShow = Max:
+    if visibility.isPrivate then 200 else 100
 
 object RelayTour:
 

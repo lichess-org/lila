@@ -125,5 +125,6 @@
 	<string name="donateNoWorries">Kei Panik! Jedi Form vu Underschtützig dur d\'Gmeinschaft, isch für eus unverzichtbar – und da dezue g\'hört au eifach nur, dass ihr da sind.</string>
 	<string name="donateReplay">Zeig min Rückblick nomal</string>
 	<string name="donateChangedMyMind">Ich hamers andersch überleit</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Din Lichess Jahresrückblick</string>
 	<string name="recapReady" comment="%s is the year of the recap">Dini Zämefassig für %s isch parat!</string>
 </resources>

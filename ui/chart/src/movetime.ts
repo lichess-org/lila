@@ -13,6 +13,7 @@ import {
 } from 'chart.js';
 import { COLORS } from 'chessops';
 
+import { currentTheme, currentThemeVariant } from 'lib/device';
 import { pubsub } from 'lib/pubsub';
 import type { TreeNodeBase } from 'lib/tree/types';
 
@@ -23,7 +24,6 @@ import {
   fontColor,
   fontFamily,
   maybeChart,
-  orangeAccent,
   plyLine,
   selectPly,
   tooltipBgColor,
@@ -37,6 +37,11 @@ import type { AnalyseData, Player, PlyChart } from './interface';
 
 Chart.register(LineController, LinearScale, PointElement, LineElement, Tooltip, BarElement, BarController);
 
+type PlotSeries = ByColor<MovePoint[]>;
+type MovetimeDataset = ChartDataset<'line'> | ChartDataset<'bar', MovePoint[]>;
+
+const logC = Math.pow(Math.log(3), 2);
+
 export default async function (
   el: HTMLCanvasElement,
   data: AnalyseData,
@@ -44,10 +49,10 @@ export default async function (
 ): Promise<PlyChart | undefined> {
   const possibleChart = maybeChart(el);
   if (possibleChart) return possibleChart as PlyChart;
+
   const moveCentis = data.game.moveCentis;
   if (!moveCentis) return undefined; // imported games
-  type PlotSeries = ByColor<MovePoint[]>;
-  type MovetimeDataset = ChartDataset<'line'> | ChartDataset<'bar', MovePoint[]>;
+
   const moveSeries: PlotSeries = {
     white: [],
     black: [],
@@ -56,18 +61,21 @@ export default async function (
     white: [],
     black: [],
   };
-  const labels: { title: string; label: string[] }[] = [];
+  const tree = data.treeParts;
+  const firstPly = tree[0].ply;
+
+  const labels: { title: string; label: string[] }[] = Array.from({ length: firstPly + 1 }, () => ({
+    title: '',
+    label: [''],
+  }));
   const blueLineColor = '#3893e8';
   const pointStyles: ByColor<PointStyle[]> = { white: [], black: [] };
   const pointRadius: ByColor<number[]> = { white: [], black: [] };
   const adviceHoverColors: ByColor<string[]> = { white: [], black: [] };
 
-  const tree = data.treeParts;
-  const firstPly = tree[0].ply;
-  for (let i = 0; i <= firstPly; i++) labels.push({ title: '', label: [''] });
   const showTotal = !hunter;
-
-  const logC = Math.pow(Math.log(3), 2);
+  const isLightTheme = currentTheme() === 'light';
+  const isTransparentTheme = currentThemeVariant() === 'transparent';
 
   const blurs = [toBlurArray(data.player), toBlurArray(data.opponent)];
   if (data.player.color === 'white') blurs.reverse();
@@ -140,7 +148,7 @@ export default async function (
       borderColor: moveSeries && showTotal ? (color === 'white' ? '#838383' : '#3d3d3d') : blueLineColor,
       borderWidth: moveSeries && showTotal ? 1 : 1.5,
       pointHitRadius: moveSeries && showTotal ? 0 : 200,
-      pointHoverBorderColor: moveSeries && !showTotal ? orangeAccent : blueLineColor,
+      pointHoverBorderColor: blueLineColor,
       pointRadius: moveSeries && !showTotal ? pointRadius[color] : 0,
       pointHoverRadius: 5,
       pointStyle: moveSeries && !showTotal ? pointStyles[color] : undefined,
@@ -157,13 +165,15 @@ export default async function (
     ? COLORS.map(color => ({
         type: 'bar',
         data: moveSeries[color].map(point => ({ x: point.x, y: point.y / moveSeriesMax })),
-        backgroundColor: color,
+        backgroundColor: color === 'black' ? (isLightTheme || !isTransparentTheme ? '#111' : '#333') : '#fff',
+        hoverBackgroundColor:
+          color === 'black' ? (isLightTheme || !isTransparentTheme ? '#222' : '#444') : undefined,
         grouped: false,
         categoryPercentage: 2,
         barPercentage: 1,
         order: 2,
-        borderColor: color === 'white' ? '#838383' : '#616161',
-        borderWidth: 1,
+        borderColor: color === 'white' ? '#838383' : isLightTheme ? '#616161' : '#888',
+        borderWidth: 0.5,
         datalabels: { display: false },
       }))
     : lineBuilder(moveSeries, true);
@@ -173,10 +183,7 @@ export default async function (
   datasets.push(plyLine(firstPly), ...divisionLines);
 
   const config: ChartConfiguration<'line' | 'bar'> = {
-    type: 'line' /* Needed for compat. with plyline and divisionlines.
-     * Makes the x-axis 'linear' instead of 'category'.
-     * Side effect: makes the chart smaller than the canvas area.
-     */,
+    type: 'bar',
     data: {
       labels,
       datasets: datasets as ChartDataset<'line' | 'bar'>[],
@@ -192,7 +199,7 @@ export default async function (
       ),
       plugins: {
         tooltip: {
-          borderColor: fontColor,
+          borderColor: getComputedStyle(el).getPropertyValue('--c-border').trim(),
           borderWidth: 1,
           backgroundColor: tooltipBgColor,
           caretPadding: 15,

@@ -7,10 +7,17 @@ import play.api.libs.ws.JsonBodyReadables.*
 import play.api.libs.ws.StandaloneWSClient
 import play.api.mvc.DiscardingCookie
 
+import lila.core.config.RouteUrl
+import lila.common.Json.given
+import lila.common.HTTPRequest.queryStringGet
+
 /* let lichess users associate their twitch/youtube accounts */
-final class StreamerOauth(ws: StandaloneWSClient, youtubeCfg: YoutubeConfig, twitchCfg: TwitchConfig)(using
-    Executor
-):
+final class StreamerOauth(
+    ws: StandaloneWSClient,
+    youtubeCfg: YoutubeConfig,
+    twitchCfg: TwitchConfig,
+    routeUrl: RouteUrl
+)(using Executor):
 
   type State = String
 
@@ -38,6 +45,25 @@ final class StreamerOauth(ws: StandaloneWSClient, youtubeCfg: YoutubeConfig, twi
         .flatMap(cache.getIfPresent)
         .filter((userId, idsMap) => me.is(userId) && idsMap.contains(channelId))
 
+  def popupJson(platform: Platform, result: Either[Url, Map[String, String]]) = Json.obj(
+    "platform" -> platform,
+    "href" -> routeUrl(routes.Streamer.edit),
+    "result" -> result.fold(identity, Json.toJsObject)
+  )
+
+  def youtubeRedirect(using Req)(using me: Me): Either[String, (String, State)] =
+    (queryStringGet("code"), queryStringGet("state"), cookie.get("youtube")) match
+      case (Some(code), Some(state), Some(expected)) if expected == state => Right(code -> state)
+      case (code, state, cookie) =>
+        val reason = queryStringGet("error") match
+          case Some(err) => s"Google returned error=${err.take(100)}"
+          case None if code.isEmpty => "no code in the URL"
+          case None if state.isEmpty => "no state in the URL"
+          case None if cookie.isEmpty => s"no ${this.cookie.name("youtube")} cookie"
+          case None => "state does not match the cookie"
+        lila.log("streamer.youtube").info(s"oauth redirect 400 for ${me.username}: $reason")
+        Left(s"Could not link your YouTube channel: $reason. Close this window and try again.")
+
   object authorizeUrl:
 
     def twitch(redirectUri: Url, state: String, forceVerify: Boolean): String =
@@ -57,8 +83,6 @@ final class StreamerOauth(ws: StandaloneWSClient, youtubeCfg: YoutubeConfig, twi
         "redirect_uri" -> redirectUri.value,
         "response_type" -> "code",
         "scope" -> "https://www.googleapis.com/auth/youtube.readonly",
-        "access_type" -> "offline",
-        "include_granted_scopes" -> "true",
         "state" -> state
       ) ++ forceVerify.option("prompt" -> "consent")
       "https://accounts.google.com/o/oauth2/v2/auth?" + lila.common.url.queryString(params)

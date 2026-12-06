@@ -64,7 +64,7 @@ final class ForumPostApi(
             blockingUsers <- relationApi.filterBlocking(recentUsers, me.userId)
           yield recentUsers.filterNot(blockingUsers.contains)
           if anonMod then logAnonPost(post, edit = false)
-          ForumPostApi.onCreate(mentionNotifier)(post, topic, categ, interestedUsers)
+          else ForumPostApi.onCreate(mentionNotifier)(post, topic, categ, interestedUsers)
           post
   yield post
 

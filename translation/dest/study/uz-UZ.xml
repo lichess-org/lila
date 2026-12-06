@@ -36,6 +36,7 @@
   <string name="searchByUsername">Foydalanuvçi nomi böyiça qidiriş</string>
   <string name="spectator">Kuzatuvçi</string>
   <string name="contributor">Hammuallif</string>
+  <string name="remove">Çiqarib yuboriş</string>
   <string name="leaveTheStudy">Saboqni tark etiş</string>
   <string name="youAreNowAContributor">Siz endi hammuallifsiz</string>
   <string name="youAreNowASpectator">Siz endi kuzatuvçisiz</string>
@@ -98,6 +99,14 @@
   <string name="loadAPositionFromFen">FEN orqali öyinni yuklaş</string>
   <string name="loadAGameFromPgn">PGN orqali öyinni yuklaş</string>
   <string name="automatic">Avtomatik</string>
+  <plurals name="pasteYourPgnTextHereUpToNbGames" comment="It is possible to create multiple chapters in one go. Please try to convey this using a short translation.">
+    <item quantity="one">PGN matningizni şu yerga joylang (köpi bilan %s ta öyin).</item>
+    <item quantity="other">Öyinlarni bu yerga PGN matni körinişida joylang. Har bir öyin uçun yangi bob yaratiladi. Saboqda köpi bilan %s ta bob bölişi mumkin.</item>
+  </plurals>
+  <plurals name="onlyFirstNbGamesCanBeImported">
+    <item quantity="one">Faqat birinçi öyinni import qiliş mumkin. Qolganlarini import qiliş uçun yangi saboq yarating.</item>
+    <item quantity="other">Faqat dastlabki %s ta öyinni import qiliş mumkin. Qolganlarini import qiliş uçun yangi saboq yarating.</item>
+  </plurals>
   <string name="urlOfTheGame">Öyinlar havolasi (har bir qatorda bittadan)</string>
   <string name="createChapter">Bob yaratiş</string>
   <string name="createStudy">Saboq yaratiş</string>
@@ -179,6 +188,7 @@
   <string name="customPositionTitle">Maxsus pozitsiya</string>
   <string name="customPositionText">Pozitsiyani özingiz xohlagança tering.&lt;br&gt;Endşpillarni örganiş uçun qulay.</string>
   <string name="loadGameFromTheWebTitle">Vebdan öyinni yuklaş</string>
+  <string name="loadGameFromTheWebText" comment="The special text tags must be retained in exact order, for example &amp;lt;br&amp;gt; must stay exactly as-is. You do not need to add spaces or new lines before or after them.&#10;&#10;Note that &quot;br&quot; in particular means &quot;line break&quot;. In other words, it will start a new line in the final text.">Öyin yurişlarini bobga yuklaş uçun&lt;br&gt;öyin URL manzilini joylang&lt;br&gt;(masalan, lichess.org/game/7fHIU0XI).</string>
   <string name="fromFenStringTitle">FEN satridan</string>
   <string name="fromFenStringText">Bobni maʼlum bir pozitsiyadan boşlaş uçun&lt;br&gt;FEN formatidagi pozitsiyani kiriting:&lt;br&gt;&lt;i&gt;4k3/4rb2/8/7p/8/5Q2/1PP5/1K6 w&lt;/i&gt;</string>
   <string name="fromPgnGameTitle">PGN öyinidan</string>

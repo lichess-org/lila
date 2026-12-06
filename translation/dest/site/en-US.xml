@@ -179,11 +179,13 @@
   <string name="drawByMutualAgreement">Draw by agreement</string>
   <string name="fiftyMovesWithoutProgress">Fifty moves without progress</string>
   <string name="currentGames">Current games</string>
+  <string name="joined">Joined</string>
   <string name="joinedX">Joined %s</string>
   <plurals name="nbGames">
     <item quantity="one">%s game</item>
     <item quantity="other">%s games</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (%2$s rated)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="one">%1$s rating over %2$s game</item>
     <item quantity="other">%1$s rating over %2$s games</item>
@@ -281,6 +283,7 @@
     <item quantity="other">%s puzzles</item>
   </plurals>
   <string name="gamesPlayed">Games played</string>
+  <string name="timeSpentPlaying">Time Spent Playing</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">%s game with you</item>
     <item quantity="other">%s games with you</item>
@@ -831,6 +834,7 @@ Friends playing: %2$s</string>
   <string name="quickPairing">Quick pairing</string>
   <string name="lobby">Lobby</string>
   <string name="anonymous">Anonymous</string>
+  <string name="yourScoreLabel">Your Score</string>
   <string name="yourScore">Your score: %s</string>
   <string name="language">Language</string>
   <string name="allLanguages">All languages</string>

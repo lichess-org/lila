@@ -185,5 +185,6 @@
 	<string name="donateNoWorries">لا داعي للقلق! فكل أشكال دعم المجتمع مهمة جدًا بالنسبة إلينا، ويشمل ذلك مجرد وجودك معنا.</string>
 	<string name="donateReplay">إعادة عرض ملخّصي</string>
 	<string name="donateChangedMyMind">غيّرت رأيي</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Lichess ملخّصك السنوي على</string>
 	<string name="recapReady" comment="%s is the year of the recap">موجز %s الخاص بك مُعَدّ!</string>
 </resources>

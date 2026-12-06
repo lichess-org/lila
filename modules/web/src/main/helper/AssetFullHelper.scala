@@ -36,8 +36,8 @@ trait AssetFullHelper:
       rel := "stylesheet"
     )
 
-  def jsonScript(json: JsValue | SafeJsonStr) =
-    script(tpe := "application/json", id := "page-init-data"):
+  def jsonScript(json: JsValue | SafeJsonStr)(using ctx: Context) =
+    script(tpe := "application/json", id := ctx.seed):
       raw:
         json match
           case json: JsValue => safeJsonValue(json).value

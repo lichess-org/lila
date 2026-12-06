@@ -43,7 +43,19 @@
 		<item quantity="one">%s kilogram</item>
 		<item quantity="other">%s kilogramë</item>
 	</plurals>
+	<plurals name="nbOunces">
+		<item quantity="one">%s onc</item>
+		<item quantity="other">%s onc</item>
+	</plurals>
+	<plurals name="nbPounds">
+		<item quantity="one">%s paund</item>
+		<item quantity="other">%s paunde</item>
+	</plurals>
 	<string name="firstMoveStats" comment="Subtitle to your most played move e.g. '1. e4'. %s is the number of games played and its percentage in parentheses. e.g. '50 (67%)'">është si filluat %s të lojërave tuaja si i bardhi</string>
+	<plurals name="puzzlesThanksVoting" comment="%s is the number of puzzles. It is also translated.">
+		<item quantity="one">Faleminderit që votoni për %s ushtrim.</item>
+		<item quantity="other">Faleminderit që votoni për %s ushtrime.</item>
+	</plurals>
 	<string name="puzzlesHelpedTagging" comment="%s is a number e.g. 5">Ndihmuat gjithashtu të etiketohen %s prej tyre.</string>
 	<string name="sourcesTitle">Ku i gjetët lojërat?</string>
 	<string name="perfsTitle">Ç’kontrolle kohe dhe variante luajtët?</string>
@@ -82,5 +94,6 @@
 	<string name="donateAnchorCapeTown">një biletë kinemaje në Kejp Taun</string>
 	<string name="donateNoWorries">Mos u bëni merak! Tërë format e përkrahjes nga bashkësia janë jetike për ne dhe kjo përfshin edhe thjesht të qenët këtu.</string>
 	<string name="donateChangedMyMind">Ndërrova mendje</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Përmbledhja Juaj Lichess</string>
 	<string name="recapReady" comment="%s is the year of the recap">Përmbledhja juaj për %s është gati!</string>
 </resources>

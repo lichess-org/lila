@@ -59,7 +59,10 @@ final class OAuthServer(
     _ <- raiseIf(auth1.user.is(auth2.user))(OneUserWithTwoTokens)
   yield auth1.user -> auth2.user
 
-  val UaUserRegex = """(?:user|as):\s?([\w\-]{3,31})""".r
+  def isBearerOf(bearer: Bearer, user: UserId): Fu[Boolean] =
+    tokenApi.get(bearer).map(_.exists(_.userId == user))
+
+  private val UaUserRegex = """(?:user|as):\s?([\w\-]{3,31})""".r
   private def checkOauthUaUser(access: OAuthScope.Access, ua: UserAgent): Option[AuthError] =
     ua.value match
       case UaUserRegex(u) if access.me.isnt(UserStr(u)) => UserAgentMismatch.some

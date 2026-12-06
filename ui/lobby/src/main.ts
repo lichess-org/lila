@@ -12,9 +12,9 @@ export default function main(opts: LobbyOpts) {
   let appVNode: VNode;
   const ctrl = new makeCtrl(opts, redraw);
 
-  opts.appElement.innerHTML = '';
+  opts.appElement.replaceChildren();
   appVNode = patch(opts.appElement, appView(ctrl));
-  opts.tableElement.innerHTML = '';
+  opts.tableElement.replaceChildren();
   let tableVNode = patch(opts.tableElement, tableView(ctrl));
 
   function redraw() {

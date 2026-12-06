@@ -75,11 +75,10 @@ export default class SwissCtrl {
     }
   };
 
-  toggleFocusOnMe = () => {
-    if (this.data.me) {
-      this.focusOnMe = !this.focusOnMe;
-      if (this.focusOnMe) this.scrollToMe();
-    }
+  userScrollToMe = () => {
+    if (!this.data.me) return;
+    this.focusOnMe = true;
+    this.scrollToMe();
   };
 
   toggleSearch = () => (this.searching = !this.searching);

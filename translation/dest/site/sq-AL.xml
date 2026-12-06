@@ -57,6 +57,8 @@
   <string name="blackLeftTheGame">I ziu e la lojën</string>
   <string name="whiteDidntMove">I bardhi s’bëri lëvizje</string>
   <string name="blackDidntMove">I ziu s’bëri lëvizje</string>
+  <string name="whiteAborted">I bardhi e braktisi lojën</string>
+  <string name="blackAborted">I ziu e braktisi lojën</string>
   <string name="requestAComputerAnalysis">Kërko analizë kompjuterike</string>
   <string name="computerAnalysis">Analizë kompjuterike</string>
   <string name="computerAnalysisAvailable">Analiza kompjuterike është gati</string>
@@ -160,7 +162,9 @@
   </plurals>
   <string name="moveTimes">Koha e lëvizjeve</string>
   <string name="flipBoard">Kthe fushën</string>
+  <string name="engineSettings">Rregullime mekanizimi</string>
   <string name="engine">Mekanizëm</string>
+  <string name="enginesFromStrongestToWeakest">Mekanizma, nga më i forti te më i dobëti</string>
   <string name="illegalPosition">Pozicion i paligjshëm</string>
   <string name="threefoldRepetition">Përsëritje trefishe</string>
   <string name="claimADraw">Kërko barazim</string>
@@ -174,6 +178,7 @@
   <string name="drawByMutualAgreement">Barazim me marrëveshje</string>
   <string name="fiftyMovesWithoutProgress">Pesëdhjetë lëvizje pa përparim</string>
   <string name="currentGames">Lojëra tani</string>
+  <string name="joined">Ardhur</string>
   <string name="joinedX">Erdhi %s</string>
   <plurals name="nbGames">
     <item quantity="one">%s lojë</item>
@@ -236,6 +241,7 @@
   <string name="signupUsernameHint">Sigurohuni se zgjidhni një emër përdoruesi të përshtatshëm për familje. S’mund ta ndryshoni më vonë dhe cilado llogari me emra përdoruesish të papërshtatshëm do të mbyllet!</string>
   <string name="signupEmailPromise">Do t’ju dërgojmë email-e vetëm rreth llogarisë tuaj dhe s’do ta japim kurrë email-in tuaj gjetkë.</string>
   <string name="password">Fjalëkalim</string>
+  <string name="showPassword">Shfaqe fjalëkalimin</string>
   <string name="changePassword">Ndryshoni fjalëkalimin</string>
   <string name="changeEmail">Ndryshoni email-in</string>
   <string name="email">Email</string>
@@ -257,6 +263,7 @@
   <string name="emailSent">Kemi dërguar një email te %s.</string>
   <string name="emailCanTakeSomeTime">Mund të duhet pak kohë që të mbërrijë.</string>
   <string name="refreshInboxAfterFiveMinutes">Pritni 5 minuta dhe rifreksoni “Të marrët” tuaj</string>
+  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">Nëse s’merrni një email ripohimi, shihni te dosjet tuaja “Të padëshiruar”, ose “Të pavlerë”. Sigurohuni që mesazhet nga lichess.org t’i tregoni si të parrezik dhe “jo të padëshiruar”, që të mund të mbeteni të informuar me komunikime të rëndësishme.</string>
   <string name="sendEmailForAccountVerification">Nëse s’gjeni dot email-in e ripohimit, dërgoni një email te %s dhe do të miratojmë llogarinë tuaj për ju.</string>
   <string name="accountConfirmed">Përdoruesi %s u ripohua me sukses.</string>
   <string name="accountCanLogin">Mund të bëni hyrjen mu tani si %s.</string>
@@ -274,12 +281,15 @@
     <item quantity="other">%s ushtrime</item>
   </plurals>
   <string name="gamesPlayed">Lojëra të luajtura</string>
+  <string name="timeSpentPlaying">Kohë e shpenzuar në lojë</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">%s lojë me ju</item>
     <item quantity="other">%s lojëra me ju</item>
   </plurals>
   <string name="ok">OK</string>
   <string name="cancel">Anuloje</string>
+  <string name="whiteRanOutOfTime" comment="whiteTimeOut&#10;&#10;Shows when White's time has run out. Is followed by the end condition, for example&#10;'White ran out of time · Draw'">Të bardhit i mbaroi koha</string>
+  <string name="blackRanOutOfTime" comment="blackTimeOut&#10;&#10;Shows when Black's time has run out. Is followed by the end condition, for example&#10;'Black ran out of time · Draw'">Të ziut i mbaroi koha</string>
   <string name="drawOfferSent">U dërgua ofertë për barazim</string>
   <string name="drawOfferAccepted">Oferta për barazim u pranua</string>
   <string name="whiteOffersDraw">I bardhi ofron barazim</string>
@@ -420,6 +430,7 @@
   <string name="apply">Parashtroje</string>
   <string name="save">Ruaje</string>
   <string name="leaderboard">Tabelë klasifikimi</string>
+  <string name="positionAsImage" comment="screenshotCurrentPosition&#10;&#10;Screenshot is used as a verb here.&#10;Download/share a picture of the current position.">Pozicion si figurë</string>
   <string name="gameAsGIF">GIF i lojës</string>
   <string name="playerNames">Emra lojtarësh</string>
   <string name="moveAnnotations">Shënime lëvizjesh</string>
@@ -538,6 +549,7 @@ Shokë që po luajnë: %2$s</string>
   <string name="oneUrlPerLine">Një URL për rresht.</string>
   <string name="inlineNotation">Shënim brendazi</string>
   <string name="makeAStudy">Për ruajtje të sigurt dhe për ndarje me të tjerët, shihni mundësinë e krijimit të një studimi.</string>
+  <string name="clearLocalData">Spastro të dhëna vendore</string>
   <string name="previouslyOnLichessTV">Herën e fundit në Lichess TV</string>
   <string name="onlinePlayers">Lojtarë në linjë</string>
   <string name="activePlayers">Lojëtarë aktivë</string>
@@ -586,6 +598,7 @@ Shokë që po luajnë: %2$s</string>
   <string name="other">Tjetër</string>
   <string name="reportCheatBoostHelp">Ngjitni lidhjen për te loja(rat) dhe shpjegoni se ç’nuk shkon me sjelljen e këtij përdoruesi. Mos thoni thjesht “bën me hile”, por na tregoni se si arritët në këtë konkluzion.</string>
   <string name="reportUsernameHelp">Shpjegoni pse ky emër përdoruesi është fyes. Mos thoni thjesht “është fyes/i papërshtatshëm”, por na tregoni se si arritët në këtë konkluzion, veçanërisht nëse fyerja është e hollë, jo në anglisht, është në një slang, ose është një referencë historike/kulturore.</string>
+  <string name="processReportFasterInEnglish" comment="Appears on the &quot;Report a user&quot; page https://lichess.org/report, to encourage users to write in English, so any Lichess moderator can process it.">Mund ta shqyrtojmë më shpejt raportimin tuaj, nëse shkruani në anglisht.</string>
   <string name="by">nga %s</string>
   <string name="importedByX">Importuar nga %s</string>
   <string name="thisTopicIsNowClosed">Kjo temë është e mbyllur tani.</string>
@@ -727,6 +740,7 @@ Shokë që po luajnë: %2$s</string>
   <string name="keyboardShortcuts">Shkurtore tastiere</string>
   <string name="keyMoveBackwardOrForward">lëviz mbrapa/para</string>
   <string name="keyGoToStartOrEnd">shko në fillim/fund</string>
+  <string name="keyGoToPreviousOrNextLine">kalo te rreshti i mëparshëm/pasues</string>
   <string name="keyShowOrHideComments">shfaq/fshih komentet</string>
   <string name="keyEnterOrExitVariation">hyr/dil nga varianti</string>
   <string name="keyPreviousBranch">Dega e mëparshme</string>
@@ -808,6 +822,7 @@ Shokë që po luajnë: %2$s</string>
   <string name="quickPairing">Çiftim i shpejtë</string>
   <string name="lobby">Holli</string>
   <string name="anonymous">Anonim</string>
+  <string name="yourScoreLabel">Pikët tuaja</string>
   <string name="yourScore">Rezultati juaj: %s</string>
   <string name="language">Gjuha</string>
   <string name="allLanguages">Krejt gjuhët</string>
@@ -818,7 +833,9 @@ Shokë që po luajnë: %2$s</string>
   <string name="picture">Foto</string>
   <string name="deviceTheme">Temën e pajisjes</string>
   <string name="roundness">Rrumbullakësi</string>
+  <string name="backgroundImage">Figurë sfond</string>
   <string name="backgroundImageUrl">URL figure sfondi:</string>
+  <string name="imageOpacity">Patejdukshmëri figure</string>
   <string name="board">Fushë</string>
   <string name="size">Madhësi</string>
   <string name="opacity">Patejdukshmëri</string>
@@ -843,6 +860,7 @@ Shokë që po luajnë: %2$s</string>
   <string name="custom">Vetjake</string>
   <string name="notifications">Njoftime</string>
   <string name="notificationsX">Njoftime: %1$s</string>
+  <string name="perfRatingLabel">Vlerësim: %s.</string>
   <string name="yourRatingIsX">Vlerësimi juaj është %s</string>
   <plurals name="nbSecondsToPlayTheFirstMove">
     <item quantity="one">%s sekondë për kryerjen e lëvizjes së parë</item>
@@ -901,6 +919,7 @@ Shokë që po luajnë: %2$s</string>
     <item quantity="other">edhe ruaj %s linja premove</item>
   </plurals>
   <string name="showUnreadLichessMessage">Morët një mesazh privat nga Lichess.</string>
+  <string name="readTheMessage" comment="'It' refers to a private message. This text follows after a different string which advises players they have received a private message from Lichess. For users, this is appears as a regular private message from the Lichess account: https://lichess.org/@/Lichess">Lexojeni mesazhin</string>
   <string name="sorry">Na ndjeni :(</string>
   <string name="weHadToTimeYouOutForAWhile">Na u desh t’ju ndalnim për ca kohë.</string>
   <string name="why">Pse?</string>
@@ -984,6 +1003,7 @@ Që lojërat të fillojnë nga pozicioni fillestar normal, lëreni të zbrazët.
   <string name="simulFeaturedHelp">Shfaqeni simultanen tuaj për këdo, në %s. Për simultane private, çaktivizojeni.</string>
   <string name="simulDescription">Përshkrim simultaneje</string>
   <string name="simulDescriptionHelp">Ndonjë gjë që doni t’u thoni pjesëmarrësve?</string>
+  <string name="youCanFormatTextUsing" comment="%s is &quot;Markdown&quot;, a proper noun. As such, the word is intentionally kept as a variable.&#10;&#10;Markdown is a markup language - a type of code that lets you format text (e.g. to create bold text).&#10;&#10;The text links to a reference guide for using Markdown to format text.">Tekstin mund ta formatoni duke përdorur %s.</string>
   <string name="embedsAvailable">Ngjitni një URL loje ose URL kapitulli mësimi, për ta trupëzuar.</string>
   <string name="inYourLocalTimezone">Në zonën tuaj kohore vendore</string>
   <string name="tournChat">Fjalosje turneu</string>
@@ -1029,6 +1049,9 @@ Që lojërat të fillojnë nga pozicioni fillestar normal, lëreni të zbrazët.
   <string name="thereAreNoResultsForX">S’ka përfundime për “%s”</string>
   <string name="tags">Etiketa</string>
   <string name="settings">Rregullime</string>
+  <string name="verifyingYourDevice">Po verifikohet pajisja juaj…</string>
+  <string name="chessOpenings">Hapje shahu</string>
+  <string name="boards">Fusha</string>
   <string name="write">Shkruani</string>
   <string name="preview">Paraparje</string>
   <string name="done">U bë</string>

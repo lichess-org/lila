@@ -245,6 +245,8 @@ enum InsightDimension[A](
 
 object InsightDimension:
 
+  val requiresViewBlurs: Set[InsightDimension[?]] = Set(Blur, TimeVariance)
+
   def requiresStableRating(d: InsightDimension[?]) = d match
     case OpponentStrength => true
     case _ => false

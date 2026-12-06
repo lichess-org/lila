@@ -125,5 +125,6 @@
 	<string name="donateNoWorries">Non te preocupes! Calquera forma de apoio dende a comunidade é vital pra nós, e iso inclúe o simple feito de estares aquí.</string>
 	<string name="donateReplay">Volver reproducir o meu resumo</string>
 	<string name="donateChangedMyMind">Cambiei de idea</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">O teu Resumo Anual de Lichess</string>
 	<string name="recapReady" comment="%s is the year of the recap">O teu resumo do %s está listo!</string>
 </resources>

@@ -21,7 +21,7 @@ export function renderInlineView(ctrl: AnalyseCtrl): VNode {
     'div.tview2.tview2-inline',
     { class: { hidden: ctrl.treeView.hidden, anchor: !!parentDisclose } },
     [
-      renderer.commentNodes(parentNode),
+      renderer.commentNodes(parentNode, parentNode.comments),
       renderer.renderNodes(ctrl.visibleChildren(parentNode), {
         parentPath: '',
         parentNode,
@@ -53,21 +53,17 @@ export class InlineView {
     return child.forceVariation && isMainline
       ? hl('interrupt', this.lines([child, ...siblings], args))
       : [
-          parentDisclose !== 'collapsed' && this.commentNodes(child, {}, child.startingComments),
+          parentDisclose !== 'collapsed' && this.commentNodes(child, child.startingComments, {}),
           this.moveNode(child, args),
           parentDisclose !== 'collapsed' && [
-            this.commentNodes(child),
+            this.commentNodes(child, child.comments),
             siblings[0] && hl('interrupt', this.lines(siblings, args)),
           ],
           this.renderNodes(this.ctrl.visibleChildren(child), this.childArgs(child, args, true)),
         ];
   }
 
-  commentNodes(
-    node: TreeNode,
-    classes: Classes = {},
-    comments: TreeComment[] | undefined = node.comments,
-  ): LooseVNodes[] {
+  commentNodes(node: TreeNode, comments: TreeComment[] | undefined, classes: Classes = {}): LooseVNodes[] {
     if (!this.ctrl.showComments || !comments) return [];
     return comments
       .map(comment =>
@@ -116,9 +112,9 @@ export class InlineView {
     const childArgs = this.childArgs(child, args, false);
     const children = this.ctrl.visibleChildren(child);
     const sideline = [
-      this.commentNodes(child, {}, child.startingComments),
+      this.commentNodes(child, child.startingComments, {}),
       this.moveNode(child, args),
-      this.commentNodes(child),
+      this.commentNodes(child, child.comments),
       args.parenthetical && this.lines(siblings, args),
       this.ctrl.settings.disclosureMode || children.length < 2 || childArgs.parenthetical
         ? this.sidelineNodes(children, childArgs)

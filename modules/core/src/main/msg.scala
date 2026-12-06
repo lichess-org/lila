@@ -34,6 +34,8 @@ trait MsgApi:
       multi: Boolean = false,
       date: Instant = nowInstant,
       ignoreSecurity: Boolean = false,
-      mustRead: Boolean = false
+      mustRead: Boolean = false,
+      apiProxy: Option[lila.core.security.IsProxy] = None,
+      hasDestBearer: Boolean = false
   ): Fu[PostResult]
   def systemPost(msg: SystemMsg): Fu[PostResult]

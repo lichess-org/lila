@@ -24,6 +24,7 @@ trait Context:
   def blind: Boolean
   def isBot: Boolean
   def kid: KidMode
+  def seed: String
 
   def is[U: UserIdOf](u: U): Boolean = me.exists(_.is(u))
   def isnt[U: UserIdOf](u: U): Boolean = !is(u)

@@ -21,7 +21,7 @@
 	</plurals>
 	<string name="movesOfWoodPushed" comment="%s is a weight in grams, kilograms, ounces or pounds">Vous avez déplacé l\'équivalent de %s!</string>
 	<string name="movesStandardPiecesWeight">Les pièces standard pèsent environ 40 g chacune.</string>
-	<string name="movesStandardPiecesWeightImperial">Une pièce d\'échecs standard pèse environ 40 g.</string>
+	<string name="movesStandardPiecesWeightImperial">Une pièce d\'échecs standard pèse environ 1,4 oz</string>
 	<plurals name="movesGrandPianos" comment="%s is a number of grand pianos weighing about 450kg each">
 		<item quantity="one">C\'est environ le poids de %s piano de concert.</item>
 		<item quantity="other">C\'est environ le poids de %s pianos de concert.</item>
@@ -125,5 +125,6 @@
 	<string name="donateNoWorries">Pas de soucis ! Toutes les formes de soutien de la communauté sont vitales pour nous, y compris simplement être ici.</string>
 	<string name="donateReplay">Revoir mon récapitulatif</string>
 	<string name="donateChangedMyMind">J\'ai changé d\'avis</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Votre récapitulatif Lichess</string>
 	<string name="recapReady" comment="%s is the year of the recap">Votre récapitulatif %s est prêt!</string>
 </resources>

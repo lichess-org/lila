@@ -180,11 +180,13 @@
   <string name="drawByMutualAgreement">تساوی با توافق طرفین</string>
   <string name="fiftyMovesWithoutProgress">قانون ۵۰ حرکت</string>
   <string name="currentGames">بازی‌های جاری</string>
-  <string name="joinedX">عضو شده در %s</string>
+  <string name="joined">پیوست</string>
+  <string name="joinedX">پیوسته در %s</string>
   <plurals name="nbGames">
     <item quantity="one">%s بازی</item>
     <item quantity="other">%s بازی</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (%2$s رسمی)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="one">درجه‌بندی %1$s در %2$s بازی</item>
     <item quantity="other">درجه‌بندی %1$s در %2$s بازی</item>
@@ -282,6 +284,7 @@
     <item quantity="other">%s معما</item>
   </plurals>
   <string name="gamesPlayed">بازی‌های انجامیده</string>
+  <string name="timeSpentPlaying">مدتِ صرفیدهٔ بازی</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">%s بازی با شما</item>
     <item quantity="other">%s بازی با شما</item>
@@ -692,7 +695,7 @@
     <item quantity="one">%s فرسته در انجمن</item>
     <item quantity="other">%s فرسته در انجمن</item>
   </plurals>
-  <string name="tpTimeSpentPlaying">زمان بازی کردن: %s</string>
+  <string name="tpTimeSpentPlaying">مدتِ صرفیدهٔ بازی: %s</string>
   <string name="watchGames">تماشای بازی‌ها</string>
   <string name="tpTimeSpentOnTV">مدت آرنگیده در تلویزیون: %s</string>
   <string name="watch">تماشا</string>
@@ -833,6 +836,7 @@
   <string name="quickPairing">رویارویی سریع</string>
   <string name="lobby">سَرسَرا</string>
   <string name="anonymous">ناشناس</string>
+  <string name="yourScoreLabel">امتیازتان</string>
   <string name="yourScore">امتیازتان: %s</string>
   <string name="language">زبان</string>
   <string name="allLanguages">تمام زبان ها</string>

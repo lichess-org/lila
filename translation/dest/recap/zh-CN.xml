@@ -110,5 +110,6 @@
 	<string name="donateNoWorries">没关系！来自社区的每一种支持对我们都至关重要，哪怕只是在这里。</string>
 	<string name="donateReplay">重播我的回顾</string>
 	<string name="donateChangedMyMind">我改变主意啦</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">您的 Lichess 回顾</string>
 	<string name="recapReady" comment="%s is the year of the recap">您的 %s 年度回顾已就绪！</string>
 </resources>

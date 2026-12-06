@@ -56,23 +56,26 @@ final class Msg(env: Env) extends LilaController(env):
   }
 
   def apiPost(username: UserStr) = AuthOrScopedBody(_.Msg.Write) { ctx ?=> me ?=>
-    val userId = username.id
-    if ctx.isWebAuth then // compat: reply
-      env.msg.compat
-        .reply(userId)
-        .fold(doubleJsonFormError, _.inject(Ok(Json.obj("ok" -> true, "id" -> userId))))
-    else // new API: create/reply
-      (ctx.kid.no && me.isnt(userId)).so:
-        bindForm(env.msg.textForm)(
-          doubleJsonFormError,
-          text =>
-            env.msg.api
-              .post(me, userId, text)
-              .flatMap:
-                case lila.core.msg.PostResult.Success => jsonOkResult
-                case lila.core.msg.PostResult.Limited => rateLimited
-                case _ => BadRequest(jsonError("The message was rejected"))
-        )
+    WithProxy: proxy ?=>
+      val userId = username.id
+      if ctx.isWebAuth then // compat: reply
+        env.msg.compat
+          .reply(userId, apiProxy = proxy.some)
+          .fold(doubleJsonFormError, _.inject(Ok(Json.obj("ok" -> true, "id" -> userId))))
+      else // new API: create/reply
+        (ctx.kid.no && me.isnt(userId)).so:
+          bindForm(env.msg.textForm)(
+            doubleJsonFormError,
+            (text, destBearer) =>
+              for
+                hasBearer <- destBearer.so(env.oAuth.server.isBearerOf(_, userId))
+                result <- env.msg.api.post(me, userId, text, apiProxy = proxy.some, hasDestBearer = hasBearer)
+                response <- result match
+                  case lila.core.msg.PostResult.Success => jsonOkResult.toFuccess
+                  case lila.core.msg.PostResult.Limited => rateLimited
+                  case _ => BadRequest(jsonError("The message was rejected")).toFuccess
+              yield response
+          )
   }
 
   private def inboxJson(withConvo: Option[UserId])(using me: Me) =

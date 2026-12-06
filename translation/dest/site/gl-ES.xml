@@ -179,11 +179,13 @@
   <string name="drawByMutualAgreement">Táboas de mutuo acordo</string>
   <string name="fiftyMovesWithoutProgress">Cincuenta movementos sen progreso</string>
   <string name="currentGames">Partidas en curso</string>
+  <string name="joined">Uniuse</string>
   <string name="joinedX">Uniuse %s</string>
   <plurals name="nbGames">
     <item quantity="one">%s partida</item>
     <item quantity="other">%s partidas</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (%2$s puntuadas)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="one">Puntuación %1$s en %2$s partida</item>
     <item quantity="other">Puntuación %1$s en %2$s partidas</item>
@@ -280,7 +282,8 @@
     <item quantity="one">%s problema</item>
     <item quantity="other">%s problemas</item>
   </plurals>
-  <string name="gamesPlayed">Partidas xogadas</string>
+  <string name="gamesPlayed">Partidas</string>
+  <string name="timeSpentPlaying">Tempo xogando</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">%s partida contigo</item>
     <item quantity="other">%s partidas contigo</item>
@@ -515,7 +518,7 @@ Amizades xogando: %2$s</string>
   <string name="winRate">Porcentaxe de vitorias</string>
   <string name="performance">Rendemento</string>
   <string name="tournamentComplete">Torneo rematado</string>
-  <string name="movesPlayed">Movementos xogados</string>
+  <string name="movesPlayed">Movementos</string>
   <string name="whiteWins">Vitorias das brancas</string>
   <string name="blackWins">Vitorias das negras</string>
   <string name="drawRate">Taxa de táboas</string>
@@ -831,6 +834,7 @@ Amizades xogando: %2$s</string>
   <string name="quickPairing">Emparellamento rápido</string>
   <string name="lobby">Retos</string>
   <string name="anonymous">Anónimo</string>
+  <string name="yourScoreLabel">Resultados</string>
   <string name="yourScore">Os teus resultados: %s</string>
   <string name="language">Idioma</string>
   <string name="allLanguages">Todos os idiomas</string>

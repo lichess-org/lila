@@ -203,6 +203,7 @@
   <string name="drawByMutualAgreement">التعادل بالاتفاق المتبادل</string>
   <string name="fiftyMovesWithoutProgress">خمسون حركة دون</string>
   <string name="currentGames">المباريات الحالية</string>
+  <string name="joined">انضمّ</string>
   <string name="joinedX">منضم من %s</string>
   <plurals name="nbGames">
     <item quantity="zero">%s مباراة</item>
@@ -212,6 +213,7 @@
     <item quantity="many">%s مباراة</item>
     <item quantity="other">%s مباراة</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (تصنيفه %2$s)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="zero">تصنيف %1$s خلال %2$s مباراة</item>
     <item quantity="one">تصنيف %1$s خلال %2$s مباراة</item>
@@ -339,6 +341,7 @@
     <item quantity="other">%s لغز</item>
   </plurals>
   <string name="gamesPlayed">المباريات الملعوبة</string>
+  <string name="timeSpentPlaying">الوقت المستغرق في اللعب</string>
   <plurals name="nbGamesWithYou">
     <item quantity="zero">%s مباراة معك</item>
     <item quantity="one">%s مباراة معك</item>
@@ -987,6 +990,7 @@ https://lichess. org/report.</string>
   <string name="quickPairing">مزاوجة سريعة</string>
   <string name="lobby">الصالة</string>
   <string name="anonymous">مجهول</string>
+  <string name="yourScoreLabel">نتيجتك</string>
   <string name="yourScore">نقاطك: %s</string>
   <string name="language">اللغة</string>
   <string name="allLanguages">كل اللغات</string>

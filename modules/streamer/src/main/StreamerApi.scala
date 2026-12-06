@@ -86,7 +86,21 @@ final class StreamerApi(
 
   def oauthUnlink(streamer: Streamer, platform: Platform): Funit =
     for _ <- repo.oauth.unlink(streamer, platform)
-    yield cache.listedIds.invalidateUnit()
+    yield
+      cache.listedIds.invalidateUnit()
+      if platform == "youtube" then streamer.youtube.foreach(tuber => ytSubscribe(tuber.channelId, false))
+
+  def oauthLinkYoutube(streamer: Streamer, channelId: String): Fu[Url] =
+    for url <- repo.oauth.linkYoutube(streamer, channelId)
+    yield
+      cache.listedIds.invalidateUnit()
+      streamer.youtube.map(_.channelId).filter(_ != channelId).foreach(ytSubscribe(_, false))
+      // approved streamers need the websub subscription now, not at the next periodic subscribeAll
+      if streamer.approval.granted then ytSubscribe(channelId, true)
+      url
+
+  private def ytSubscribe(channelId: String, subscribe: Boolean): Unit =
+    ytApi.channelSubscribe(channelId, subscribe).logFailure(lila.log("streamer.youtube"))
 
   def isPotentialStreamer(user: User): Fu[Boolean] =
     cache.listedIds.getUnit.dmap(_ contains user.id.into(Streamer.Id))

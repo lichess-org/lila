@@ -83,10 +83,6 @@ $tip-border: 1px solid color-mix(in oklab, var(--c-border) 65%, transparent);
         &.unknown {
           opacity: 0.5;
         }
-
-        &::before {
-          color: $c-font-dimmer;
-        }
       }
 
       body.no-rating & {
@@ -139,6 +135,10 @@ $tip-border: 1px solid color-mix(in oklab, var(--c-border) 65%, transparent);
     }
   }
 
+  &__actions--no-follow.btn-rack a {
+    flex: 1 1 0;
+  }
+
   &__details {
     @extend %flex-column;
 
@@ -162,9 +162,33 @@ $tip-border: 1px solid color-mix(in oklab, var(--c-border) 65%, transparent);
     }
 
     &__marks {
-      padding: 3px 5px;
-      background: $c-bad;
-      color: #fff;
+      @extend %flex-between;
+
+      width: 100%;
+      padding: 2px 4px 1px 0 !important;
+      background: $c-bg-zebra;
+
+      span:first-child {
+        color: $c-font-dim;
+        opacity: 0.9;
+      }
+
+      .user_marks {
+        @extend %flex-center-center;
+
+        gap: 4px;
+      }
+
+      icon {
+        padding: 2px 4px 0;
+        background: $c-bad;
+        border-radius: $small-box-radius-size;
+        color: #fff;
+
+        &::before {
+          vertical-align: unset;
+        }
+      }
     }
 
     span {

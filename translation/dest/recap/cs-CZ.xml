@@ -3,29 +3,59 @@
 	<string name="hiUser" comment="%s is the title+username e.g. 'GM ABC' or simply ABC if there is no title">Ahoj, %s</string>
 	<string name="awaitQuestion" comment="Displayed while waiting for results">Co jste dělali tento rok?</string>
 	<string name="initTitle">Měli jste rok plný šachů!</string>
-	<string name="noGamesText">Letos jsi nehrál jsi žádnou šachovou hru.</string>
-	<string name="gamesYouWon" comment="%s is the number of games won">A vyhrál jsi %s!</string>
+	<string name="noGamesText">Letos jste neodehráli žádnou partii.</string>
+	<string name="gamesYouWon" comment="%s is the number of games won">A vyhráli jste %s!</string>
 	<string name="gamesNextQuestion">Jak jste toho dosáhli?</string>
-	<string name="timeHowManyMoves">Kolik tahů jste za celou tuhle dobu hráli?</string>
+	<string name="timeSpentPlaying" comment="Title above a clock and the time the user spent playing chess this year">Čas strávený hraním</string>
+	<string name="timeDedication" comment="Shown to players who played more than 10 days of chess this year">To už je pořádná oddanost!</string>
+	<string name="timeEveryMinuteCounted" comment="Shown to players who played between 5 and 10 days of chess this year">Každá minuta se počítala.</string>
+	<string name="timeWellSpent" comment="Shown to players who played less than 5 days of chess this year">Dobře strávený čas, tah za tahem.</string>
+	<plurals name="timeLordOfTheRings" comment="%s is a number. The Lord of the Rings extended trilogy lasts about 11 hours and 26 minutes">
+		<item quantity="one">Mohli jste %s zhlédnout rozšířenou trilogii Pána prstenů</item>
+		<item quantity="few">Mohli jste %skrát zhlédnout rozšířenou trilogii Pána prstenů</item>
+		<item quantity="many">Mohli jste %skrát zhlédnout rozšířenou trilogii Pána prstenů</item>
+		<item quantity="other">Mohli jste %skrát zhlédnout rozšířenou trilogii Pána prstenů</item>
+	</plurals>
+	<string name="timeHowManyMoves">Kolik tahů jste za celou tu dobu zahráli?</string>
 	<plurals name="nbMovesPlayed">
 		<item quantity="one">%s zahraný tah</item>
 		<item quantity="few">%s zahraných tahů</item>
 		<item quantity="many">%s zahraných tahů</item>
 		<item quantity="other">%s zahraných tahů</item>
 	</plurals>
-	<string name="movesOfWoodPushed" comment="%s is a weight in grams, kilograms, ounces or pounds">To je, jakoby jste táhli %s dřeva!</string>
+	<string name="movesOfWoodPushed" comment="%s is a weight in grams, kilograms, ounces or pounds">To je, jako kdybyste popostrkali %s dřeva!</string>
 	<string name="movesStandardPiecesWeight">Běžné figurky váží asi 40g každá</string>
+	<string name="movesStandardPiecesWeightImperial">Běžné figurky váží asi 40g každá</string>
+	<plurals name="movesGrandPianos" comment="%s is a number of grand pianos weighing about 450kg each">
+		<item quantity="one">Přibližně stejná váha, jako %s velké piano</item>
+		<item quantity="few">Přibližně stejná váha, jako %s velkých pian</item>
+		<item quantity="many">Přibližně stejná váha, jako %s velkých pian</item>
+		<item quantity="other">Přibližně stejná váha, jako %s velkých pian</item>
+	</plurals>
 	<plurals name="nbMoves">
 		<item quantity="one">%s tah</item>
 		<item quantity="few">%s tahy</item>
 		<item quantity="many">%s tahů</item>
 		<item quantity="other">%s tahy</item>
 	</plurals>
+	<plurals name="nbGamesAnalysedByStockfish" comment="%s is a number of games that got a computer analysis, shown with how many moves, games and players Lichess sees in a few minutes">
+		<item quantity="one">%s hra analyzovaná Stockfish</item>
+		<item quantity="few">%s her analyzovaných Stockfish</item>
+		<item quantity="many">%s her analyzovaných Stockfish</item>
+		<item quantity="other">%s her analyzovaných Stockfish</item>
+	</plurals>
+	<plurals name="nbNewGames" comment="%s is a number of games started, shown with how many moves, players and students Lichess sees in a few minutes">
+		<item quantity="one">%s nová hra</item>
+		<item quantity="few">%s nových her</item>
+		<item quantity="many">%s nových her</item>
+		<item quantity="other">%s nových her</item>
+	</plurals>
+	<string name="mostFrequentOpponents">Vaši nejčastější protivníci</string>
 	<plurals name="nbGrams">
 		<item quantity="one">%s gram</item>
 		<item quantity="few">%s gramů</item>
-		<item quantity="many">%s gram</item>
-		<item quantity="other">%s gram</item>
+		<item quantity="many">%s gramů</item>
+		<item quantity="other">%s gramů</item>
 	</plurals>
 	<plurals name="nbKilograms">
 		<item quantity="one">%s kilogram</item>
@@ -33,6 +63,19 @@
 		<item quantity="many">%s kilogramů</item>
 		<item quantity="other">%s kilogramů</item>
 	</plurals>
+	<plurals name="nbOunces">
+		<item quantity="one">%s unce</item>
+		<item quantity="few">%s uncí</item>
+		<item quantity="many">%s uncí</item>
+		<item quantity="other">%s uncí</item>
+	</plurals>
+	<plurals name="nbPounds">
+		<item quantity="one">%s libra</item>
+		<item quantity="few">%s liber</item>
+		<item quantity="many">%s liber</item>
+		<item quantity="other">%s liber</item>
+	</plurals>
+	<string name="firstMoveTitle" comment="Title above the first move the user played most often as white, e.g. '1. e4'">Váš typický první tah</string>
 	<string name="firstMoveStats" comment="Subtitle to your most played move e.g. '1. e4'. %s is the number of games played and its percentage in parentheses. e.g. '50 (67%)'">takto jste začali %s her jako bílý</string>
 	<plurals name="puzzlesThanksVoting" comment="%s is the number of puzzles. It is also translated.">
 		<item quantity="one">Děkujeme za hlasování o %s úloze.</item>
@@ -40,25 +83,78 @@
 		<item quantity="many">Děkujeme za hlasování o %s úlohách.</item>
 		<item quantity="other">Děkujeme za hlasování o %s úlohách.</item>
 	</plurals>
-	<string name="puzzlesHelpedTagging" comment="%s is a number e.g. 5">Také jste pomohli oštítkovat %s z nich.</string>
+	<string name="puzzlesHelpedTagging" comment="%s is a number e.g. 5">Také jste jich %s pomohli oštítkovat.</string>
+	<string name="puzzlesYouSolvedOnFirstTry" comment="%s is a number of puzzles">Vyřešili jste z nich %s na první pokus!</string>
+	<string name="puzzlesFirstTry" comment="Legend of a chart: puzzles solved on the first try">První pokus</string>
+	<string name="puzzlesAnotherGo" comment="Legend of a chart: puzzles that were not solved on the first try">Potřebovali jste další pokus</string>
 	<string name="sourcesTitle">Kde jste hledali hry?</string>
 	<string name="perfsTitle">Jaké časové tempo a varianty jste hráli?</string>
 	<string name="malwareNoneLoaded" comment="%s is 0">%s reklam a trackerů načteno</string>
+	<string name="malwareAds" comment="Label of something Lichess blocks or doesn't do">Reklamy</string>
+	<string name="malwareTrackers" comment="Label of something Lichess blocks or doesn't do">Trackery</string>
+	<string name="malwareDataBrokers" comment="Label of something Lichess blocks or doesn't do">Zprostředkovatelé dat</string>
+	<string name="malwarePopups" comment="Label of something Lichess blocks or doesn't do">Vyskakovací okna</string>
+	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">Platební zdi</string>
 	<string name="malwareNoSell">Neprodávali jsme vaše osobní údaje</string>
 	<string name="malwareNoAbuse">Nepoužili jsme vaše zařízení proti vám</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s her zahraných na Lichessu v roce %2$s</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s her zahraných na Lichess v roce %2$s</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s z nich bylo vašich.</string>
-	<string name="thanksTitle">Děkujeme za hraní na Lichess!</string>
-	<string name="thanksHaveAGreat" comment="%s is the next year">Jsme moc rádi, že jste tady. Mějte krásný %s!</string>
+	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">vy</string>
+	<string name="thanksTitle">Děkujeme, že jste hráli na Lichess!</string>
+	<string name="thanksHaveAGreat" comment="%s is the next year">Jsme moc rádi, že jste tady. Přejeme všechno nejlepší do roku %s!</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">Moje %s shrnutí Lichess</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">tráveno hraním</string>
 	<string name="shareableMostPlayedOpponent">nejhranější soupeř</string>
 	<string name="shareableFavouriteVariant">oblíbená varianta</string>
 	<string name="shareableFavouriteTimeControl">oblíbené časové tempo</string>
+	<string name="shareableFavouriteFirstMove">oblíbený první tah</string>
 	<plurals name="shareableNbPuzzlesSolved">
 		<item quantity="one">%s úloha vyřešena</item>
 		<item quantity="few">%s úloh vyřešeno</item>
 		<item quantity="many">%s úloh vyřešeno</item>
 		<item quantity="other">%s úloh vyřešeno</item>
 	</plurals>
+	<string name="donateOneMoreThing">Ještě jedna věc…</string>
+	<string name="donateAlreadyPatron">Už jste Patronem, děkujeme! Ještě jedna věc...</string>
+	<plurals name="donateYouPlayedMinutes" comment="%s is the number of minutes the user played this year">
+		<item quantity="one">Tento rok jste hrál/a %s minutu na Lichess!</item>
+		<item quantity="few">Tento rok jste hrál/a okolo %s minut na Lichess!</item>
+		<item quantity="many">Tento rok jste hrál/a okolo %s minut na Lichess!</item>
+		<item quantity="other">Tento rok jste hrál/a okolo %s minut na Lichess!</item>
+	</plurals>
+	<string name="donateConsiderMonthly" comment="%s is a duration e.g. '5 minutes'">Pokud jste si je užili, zvažte darování %s celosvětové doby provozu, každý měsíc:</string>
+	<string name="donateConsiderOnce" comment="%s is a duration e.g. '60 minutes'">Pokud jste si je užili, zvažte darování %s celosvětové doby provozu:</string>
+	<string name="donateConsiderMonthlyNoGames" comment="For players who did not play this year. %s is a duration e.g. '5 minutes'">Zvažte darování %s celosvětové doby provozu, každý měsíc:</string>
+	<string name="donateConsiderOnceNoGames" comment="For players who did not play this year. %s is a duration e.g. '60 minutes'">Pokud jste si je užili, zvažte darování %s celosvětové doby provozu:</string>
+	<plurals name="donateMinutesOfUptimePerMonth" comment="%s is a number of minutes, possibly with decimals e.g. 2.5">
+		<item quantity="one">%s minuta doby provozu měsíčně</item>
+		<item quantity="few">%s minut doby provozu měsíčně</item>
+		<item quantity="many">%s minut doby provozu měsíčně</item>
+		<item quantity="other">%s minut doby provozu měsíčně</item>
+	</plurals>
+	<plurals name="donateMinutesOfUptime" comment="%s is a number of minutes">
+		<item quantity="one">%s minuta doby provozu</item>
+		<item quantity="few">%s minut doby provozu</item>
+		<item quantity="many">%s minut doby provozu</item>
+		<item quantity="other">%s minut doby provozu</item>
+	</plurals>
+	<string name="donateNotToday">Dneska ne</string>
+	<string name="donateAnotherAmount" comment="Link to the donation page, where any amount can be chosen">Darovat jiný obnos</string>
+	<string name="donateCharity">Lichess je charita.</string>
+	<string name="donateUptimeCosts" comment="%1$s is a duration e.g. '5 minutes'. %2$s is an amount of money e.g. '$7.50'">Udržování Lichess v běhu pro %1$s, po celém světě, nás stojí %2$s.</string>
+	<string name="donateSameAs" comment="%s is something that costs about the same, e.g. 'a Starbucks coffee in New York'">To je asi totéž jako %s</string>
+	<string name="donateAnchorNewYork">latte v New Yorku</string>
+	<string name="donateAnchorLondon">pinta piva v centru Londýna</string>
+	<string name="donateAnchorParis">sklenice rozlévaného vína v Paříži</string>
+	<string name="donateAnchorBerlin">döner kebab v Berlíně</string>
+	<string name="donateAnchorTokyo">miska ramenu v Tokyu</string>
+	<string name="donateAnchorSaoPaulo">talíř feijoady v São Paulo</string>
+	<string name="donateAnchorCapeTown">lístek do kina v Kapském Městě</string>
+	<string name="donateAnchorMelbourne">Flatwhite se zákuskem v Melbourne</string>
+	<string name="donateInThoseMinutes" comment="%s is a duration e.g. '5 minutes'. Followed by numbers of moves, games, players and games analysed by Stockfish">Za těch %s se na Lichess odehraje</string>
+	<string name="donateNoWorries">Bez obav! Veškerá komunitní podpora je pro nás nesmírně důležitá, včetně toho, že tu vůbec jste.</string>
+	<string name="donateReplay">Zobrazit shrnutí znovu</string>
+	<string name="donateChangedMyMind">Změnil/a jsem názor</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Vaše shrnutí Lichess</string>
 	<string name="recapReady" comment="%s is the year of the recap">Váš recap %s je připraven!</string>
 </resources>
