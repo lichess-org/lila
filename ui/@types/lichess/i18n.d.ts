@@ -2345,7 +2345,7 @@ interface I18n {
     pleaseEnterAmountInX: I18nFormat;
     /** Recurring billing, renewing your Patron wings every month. */
     recurringBilling: string;
-    /** First of all, powerful servers.\nThen we pay a full-time developer. */
+    /** First of all, powerful servers. */
     serversAndDeveloper: string;
     /** A single donation that grants you the Patron wings for one month. */
     singleDonation: string;

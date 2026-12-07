@@ -36,7 +36,8 @@
   <string name="weAreSmallTeam">Мы небольшая команда, поэтому ваша поддержка имеет огромное значение!</string>
   <string name="celebratedPatrons">Выдающиеся спонсоры, благодаря которым существует Тактикон</string>
   <string name="whereMoneyGoes">Куда пойдут деньги от поддержки?</string>
-  <string name="serversAndDeveloper">Прежде всего, мощные серверы.\nЗатем мы оплачиваем работу разработчика на полную ставку.</string>
+  <string name="serversAndDeveloper">Прежде всего, мощные серверы.
+Затем мы оплачиваем работу разработчика на полную ставку.</string>
   <string name="costBreakdown">Посмотрите детальную калькуляцию расходов</string>
   <string name="officialNonProfit">Тактикон — официальная некоммерческая организация?</string>
   <string name="actOfCreation">Нет, Тактикон — независимый проект.</string>
