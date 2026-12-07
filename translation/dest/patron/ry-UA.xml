@@ -5,6 +5,9 @@
   <string name="lichessPatron">Lichess-поддержовач</string>
   <string name="weAreNonProfit">Мы незыскова орґанізація, бо поважуєме 
 же, вшыткі мавут мати приступ задарьный ай слободный од шахматнув платформі світового класу.</string>
+  <string name="otherAmount">Другі</string>
   <string name="logInToDonate">Зайдіт, обы поддержати</string>
+  <string name="update">Убновити</string>
   <string name="date">Дата</string>
+  <string name="amount">Число</string>
 </resources>

@@ -4,5 +4,8 @@
   <string name="loser">Пругравшый</string>
   <string name="from">Из</string>
   <string name="to">До</string>
+  <string name="source">Жерело</string>
+  <string name="result">Результат</string>
   <string name="date">Дата</string>
+  <string name="color">Цвіт</string>
 </resources>
