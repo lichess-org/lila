@@ -13,3 +13,10 @@ The original copyright notices and license files are kept in this repository.
 
 "Taktikon" is an independent educational project. It is not affiliated with,
 endorsed by, or sponsored by Lichess. The Lichess name and logo are not used.
+
+Third-party assets
+------------------
+The Mechanical Turk avatar at public/images/bots/turk-photo.jpg is a cropped and
+resized photograph by Marcin Wichary of a reconstruction, licensed under CC BY 2.0:
+https://commons.wikimedia.org/wiki/File:The_Turk.jpg
+https://creativecommons.org/licenses/by/2.0/

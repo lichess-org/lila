@@ -1,11 +1,10 @@
 export interface TaktikonBot {
   level: number;
   id: string;
+  avatar?: string;
   name: string;
   strength: string;
   desc: string;
-  /** Name/art not final yet; extra level shares the strongest engine for now. */
-  provisional?: boolean;
 }
 
 export const taktikonBots: TaktikonBot[] = [
@@ -54,6 +53,7 @@ export const taktikonBots: TaktikonBot[] = [
   {
     level: 7,
     id: 'turk',
+    avatar: 'turk-photo.jpg',
     name: 'Механический Турок',
     strength: 'Уровень ?',
     desc: 'Уровень скрыт. Внутри что-то жужжит.',
@@ -65,11 +65,21 @@ export const taktikonBots: TaktikonBot[] = [
     strength: '1 Эло',
     desc: 'Показывает 1 Эло. Но машинка.',
   },
-  // Extra levels. Names and art are provisional; engine currently shares the strongest level for now.
-  { level: 9, id: 'extra', name: 'Бот 9', strength: 'Временно как ур. 8', desc: 'Имя временное.', provisional: true },
-  { level: 10, id: 'extra', name: 'Бот 10', strength: 'Временно как ур. 8', desc: 'Имя временное.', provisional: true },
-  { level: 11, id: 'extra', name: 'Бот 11', strength: 'Временно как ур. 8', desc: 'Имя временное.', provisional: true },
-  { level: 12, id: 'extra', name: 'Бот 12', strength: 'Временно как ур. 8', desc: 'Имя временное.', provisional: true },
+  // These names are new, but Fishnet v2.12 currently caps actual strength at engine level 8.
+  {
+    level: 9,
+    id: 'extra',
+    name: 'EL BULLET',
+    strength: 'Максимум (как ур. 8)',
+    desc: 'Сила пока ограничена максимальным уровнем движка.',
+  },
+  {
+    level: 10,
+    id: 'extra',
+    name: 'EL DRIFTO',
+    strength: 'Максимум (как ур. 8)',
+    desc: 'Сила пока ограничена максимальным уровнем движка.',
+  },
 ];
 
 export const taktikonMaxLevel: number = taktikonBots[taktikonBots.length - 1].level;

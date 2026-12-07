@@ -9,7 +9,7 @@ const botCard = (bot: (typeof taktikonBots)[number]) =>
   h('div.bot-card', [
     h('img.bot-avatar', {
       attrs: {
-        src: site.asset.url(`images/bots/${bot.id}.svg`),
+        src: site.asset.url(`images/bots/${bot.avatar ?? `${bot.id}.svg`}`),
         alt: '',
         loading: 'lazy',
       },

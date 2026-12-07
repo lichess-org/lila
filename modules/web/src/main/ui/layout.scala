@@ -83,19 +83,6 @@ final class layout(helpers: Helpers, assetHelper: lila.web.ui.AssetFullHelper)(
       )
     )
 
-  def clinput(using ctx: Context) =
-    val label = trans.search.search.txt()
-    div(id := "clinput")(
-      a(cls := "link", dataIcon := Icon.Search),
-      input(
-        spellcheck := "false",
-        autocomplete := ctx.blind.toString,
-        aria.label := label,
-        placeholder := label,
-        enterkeyhint := "search"
-      )
-    )
-
   val warnNoAutoplay =
     div(id := "warn-no-autoplay")(
       a(dataIcon := Icon.Mute, targetBlank, href := s"${routes.Main.faq}#autoplay")
@@ -283,20 +270,9 @@ final class layout(helpers: Helpers, assetHelper: lila.web.ui.AssetFullHelper)(
           )
         )
 
-    private def teamRequests(nb: Int)(using Translate) =
-      Option.when(nb > 0):
-        a(
-          cls := "link data-count link-center",
-          href := routes.Team.requests,
-          dataCount := nb,
-          dataIcon := Icon.Group,
-          title := trans.team.teams.txt()
-        )
-
     private val siteNameFrag: Frag = frag(siteName)
 
     def apply(
-        zenable: Boolean,
         isAppealUser: Boolean,
         challenges: Int,
         notifications: Int,
@@ -313,20 +289,13 @@ final class layout(helpers: Helpers, assetHelper: lila.web.ui.AssetFullHelper)(
             div(cls := "site-name")(siteNameFrag)
           ),
           (!isAppealUser).option(
-            frag(
-              topnav,
-              (ctx.kid.no && !ctx.me.exists(_.isPatron) && !zenable).option(
-                a(cls := "site-title-nav__donate")(href := routes.Plan.index())(trans.patron.donate())
-              )
-            )
+            topnav
           ),
           ctx.blind.option(h2("Navigation"))
         ),
         div(cls := "site-buttons")(
           warnNoAutoplay,
-          (!isAppealUser).option(clinput),
           privileges,
-          teamRequests(ctx.teamNbRequests),
           if isAppealUser then
             postForm(action := routes.Auth.logout):
               submitButton(cls := "button button-red link")(trans.site.logOut())

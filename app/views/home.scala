@@ -39,31 +39,13 @@ def home(homepage: Homepage)(using ctx: Context) =
         )
       )(
         div(cls := "lobby__side")(
-          ctx.blind.option(h2(trans.nvui.featuredEvents())),
-          ctx.kid.no.option(views.streamer.bits.liveStreams(streams)),
+          ctx.blind.option(h2(trans.site.tournaments())),
           div(cls := "lobby__spotlights"):
-            val eventTags = events.map(views.event.spotlight)
-            val relayTags = views.relay.ui.spotlight(relays)
-            frag(
-              eventTags,
-              relayTags,
-              ctx.noBot.option:
-                val nbManual = eventTags.size + relayTags.size
-                val simulBBB = simuls.find(isFeaturable(_) && nbManual < 4)
-                val nbForced = nbManual + simulBBB.size.toInt
-                val tourBBBs = if nbForced > 3 then 0 else if nbForced == 3 then 1 else 3 - nbForced
-                frag(
-                  lila.tournament.Spotlight.select(tours, tourBBBs).map {
-                    views.tournament.list.homepageSpotlight(_)
-                  },
-                  swiss.ifTrue(nbForced < 3).map(views.swiss.ui.homepageSpotlight),
-                  simulBBB.map(views.simul.ui.homepageSpotlight)
-                )
-            )
-          ,
-          views.clas.ui.lobby(classes),
-          if userTimeline.nonEmpty then views.timeline.lobby(userTimeline)
-          else lobby.about
+            ctx.noBot.option:
+              frag(
+                lila.tournament.Spotlight.select(tours, 3).map(views.tournament.list.homepageSpotlight(_)),
+                swiss.map(views.swiss.ui.homepageSpotlight)
+              )
         ),
         currentGame
           .map(c => lobby.currentGameInfo(c.pov, c.opponent))
@@ -75,17 +57,9 @@ def home(homepage: Homepage)(using ctx: Context) =
             if ctx.blind then views.round.ui.blindLobby(blindGames) else lobby.app
         ,
         lobby.table,
-        div(cls := "lobby__tv")(
-          featured.map(g => views.game.mini(Pov.naturalOrientation(g), tv = true))
-        ),
         div(cls := "lobby__puzzle")(
           puzzle.map(p => views.puzzle.bits.dailyLink(p)())
         ),
-        views.ublog.ui.homeCarousel(ublogPosts),
-        views.feed.lobbyUpdates(lastUpdates),
-        lobby.toursAndSimuls(
-          views.tournament.ui.enterable(tours),
-          simuls.nonEmpty.option(views.simul.ui.allCreated(simuls, withName = false))
-        ),
-        lobby.aboutLinks
+        lobby.tournaments(views.tournament.ui.enterable(tours)),
+        lobby.legalLinks
       )

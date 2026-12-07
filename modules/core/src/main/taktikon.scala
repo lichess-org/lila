@@ -14,10 +14,10 @@ object TaktikonBots:
   /** Fishnet/Stockfish currently only understands engine levels 1..maxEngineLevel. */
   val maxEngineLevel = 8
 
-  /** Total number of selectable opponents. Levels above maxEngineLevel are provisional. */
-  val maxLevel = 12
+  /** Total number of selectable opponents. Levels above maxEngineLevel share the strongest engine. */
+  val maxLevel = 10
 
-  case class Bot(level: Int, name: String, id: String, provisional: Boolean = false)
+  case class Bot(level: Int, name: String, id: String)
 
   val all: List[Bot] = List(
     Bot(1, "Ярик", "yarik"),
@@ -28,11 +28,9 @@ object TaktikonBots:
     Bot(6, "Максим", "maksim"),
     Bot(7, "Механический Турок", "turk"),
     Bot(8, "Мяу-Тьюринг", "meow"),
-    // Provisional opponents for the extra levels; names/art are not final yet.
-    Bot(9, "Бот 9", "extra", provisional = true),
-    Bot(10, "Бот 10", "extra", provisional = true),
-    Bot(11, "Бот 11", "extra", provisional = true),
-    Bot(12, "Бот 12", "extra", provisional = true)
+    // Fishnet currently maps both new names to its strongest supported level, 8.
+    Bot(9, "EL BULLET", "extra"),
+    Bot(10, "EL DRIFTO", "extra")
   )
 
   val levels: List[Int] = all.map(_.level)

@@ -84,6 +84,7 @@ final class LilaComponents(
     c.result
 
   val httpFilters = Seq(
+    new lila.web.TaktikonScopeFilter,
     new lila.web.HttpFilter(env.net, env.mode, lila.security.Mobile.LichessMobileUa.parse)
   )
 

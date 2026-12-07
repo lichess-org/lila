@@ -149,15 +149,11 @@ object page:
           zenable.option(zenZone),
           Option.unless(p.flags(PageFlags.noHeader)):
             ui.siteHeader(
-              zenable = zenable,
               isAppealUser = ctx.isAppealUser,
               challenges = ctx.nbChallenges,
               notifications = ctx.nbNotifications.value,
               error = ctx.data.error,
-              topnav = topnav(
-                seesClassMenu = ctx.seesClassMenu,
-                hasDgt = ctx.pref.hasDgt
-              )
+              topnav = topnav()
             )
           ,
           div(

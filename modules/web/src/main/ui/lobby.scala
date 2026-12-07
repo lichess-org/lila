@@ -15,30 +15,6 @@ object lobby:
       .css("lobby")
       .hrefLangs(lila.ui.LangPath("/"))
 
-  def about(using ctx: Context)(using Translate) =
-    div(cls := "about-side")(
-      ctx.blind.option(h2(trans.site.about())),
-      trans.site.xIsAFreeYLibreOpenSourceChessServer(
-        "Тактикон",
-        a(cls := "blue", href := routes.Plan.features)(trans.site.really.txt())
-      ),
-      " ",
-      a(href := "/about")(trans.site.aboutX("Тактикон"), "...")
-    )
-
-  def aboutLinks(using ctx: Context)(using Translate) =
-    div(cls := "lobby__about")(
-      ctx.blind.option(h2(trans.site.about())),
-      a(href := "/about")(trans.site.aboutX("Тактикон")),
-      a(href := "/faq")(trans.faq.faqAbbreviation()),
-      a(href := "/contact")(trans.contact.contact()),
-      a(href := "/app")(trans.site.mobileApp()),
-      a(href := "/terms-of-service")(trans.site.termsOfService()),
-      a(href := "/privacy")(trans.site.privacy()),
-      a(href := "/source")(trans.site.sourceCode()),
-      a(href := "/ads")(trans.site.blockAds())
-    )
-
   val app = div(cls := "lobby__app")(
     div(cls := "tabs-horiz")(span(nbsp)),
     div(cls := "lobby__app__content lpools")
@@ -117,9 +93,6 @@ object lobby:
   def table(using Translate) =
     div(cls := "lobby__table")(
       div(cls := "lobby__start")(
-        button(cls := "button button-metal lobby__start__button lobby__start__button--hook")(
-          trans.site.createLobbyGame()
-        ),
         button(cls := "button button-metal lobby__start__button lobby__start__button--friend")(
           trans.site.challengeAFriend()
         ),
@@ -129,49 +102,24 @@ object lobby:
       )
     )
 
-  def toursAndSimuls(tours: Frag, simuls: Option[Frag])(using ctx: Context)(using Translate) =
+  def legalLinks(using Translate) =
+    div(cls := "lobby__legal")(
+      a(href := "/terms-of-service")(trans.site.termsOfService()),
+      a(href := "/privacy")(trans.site.privacy()),
+      a(href := "/source")(trans.site.sourceCode())
+    )
+
+  def tournaments(tours: Frag)(using ctx: Context)(using Translate) =
     ctx.noBot.option:
-      div(cls := "lobby__tournaments-simuls")(
+      div(cls := "lobby__tournaments")(
         div(cls := "lobby__tournaments lobby__box")(
           a(cls := "lobby__box__top", href := routes.Tournament.home)(
             h2(cls := "title text", dataIcon := Icon.Trophy)(trans.site.openTournaments()),
             span(cls := "more")(trans.site.more(), " »")
           ),
           div(cls := "lobby__box__content")(tours)
-        ),
-        simuls.map: simuls =>
-          div(cls := "lobby__simuls lobby__box")(
-            a(cls := "lobby__box__top", href := routes.Simul.home)(
-              h2(cls := "title text", dataIcon := Icon.Group)(trans.site.simultaneousExhibitions()),
-              span(cls := "more")(trans.site.more(), " »")
-            ),
-            div(cls := "lobby__box__content")(simuls)
-          )
-      )
-
-  def donateLink(using me: Option[Me])(using Translate) =
-    a(cls := "lobby__support-link", href := routes.Plan.index())(
-      iconTag(Icon.Wings),
-      span(cls := "lobby__support-link__text")(
-        strong:
-          if me.exists(_.isPatron) then trans.patron.lichessPatron()
-          else trans.patron.donate()
-        ,
-        span(
-          if me.exists(_.isPatron) then trans.patron.thankYou()
-          else trans.patron.becomePatron()
         )
       )
-    )
-
-  def swagLink(using Translate) =
-    a(cls := "lobby__support-link", href := "/swag")(
-      iconTag(Icon.Tshirt),
-      span(cls := "lobby__support-link__text")(
-        strong("Swag Store"),
-        span(trans.site.playChessInStyle())
-      )
-    )
 
   private val sparkle = raw:
     """<svg class="lobby__support-link__sparkle" viewBox="0 0 48 48" aria-hidden="true"><path d="M20 10Q23.06 23.94 37 27Q23.06 30.06 20 44Q16.94 30.06 3 27Q16.94 23.94 20 10ZM39 2.5Q40.35 8.65 46.5 10Q40.35 11.35 39 17.5Q37.65 11.35 31.5 10Q37.65 8.65 39 2.5ZM39 35Q39.9 39.1 44 40Q39.9 40.9 39 45Q38.1 40.9 34 40Q38.1 39.1 39 35Z" fill="currentColor"/></svg>"""
