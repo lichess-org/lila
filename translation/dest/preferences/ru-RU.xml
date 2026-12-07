@@ -64,8 +64,8 @@
   <string name="notifyTournamentStartReminders" comment="notifyTournamentSoon&#10;&#10;A notification setting - notifies players if a tournament is starting soon.">Напоминания о начале турниров</string>
   <string name="notifyBroadcasts">Трансляции</string>
   <string name="notifyTimeAlarm">В игре по переписке скоро упадёт флажок</string>
-  <string name="notifyBell">Звуковое оповещение на Личесс</string>
-  <string name="notifyPush">Оповещение на устройстве, когда вы не находитесь на сайте Lichess</string>
+  <string name="notifyBell">Уведомление внутри Тактикона</string>
+  <string name="notifyPush">Оповещение на устройстве, когда вы не находитесь на сайте Тактикона</string>
   <string name="notifyWeb">Браузер</string>
   <string name="notifyDevice">Устройство</string>
   <string name="bellNotificationSound">Звук колокольчика уведомлений</string>

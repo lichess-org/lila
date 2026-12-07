@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources>
   <string name="lichessClasses">Classes</string>
-  <string name="teachClassesOfChessStudents">Teach classes of chess students with the Lichess Classes tool suite.</string>
+  <string name="teachClassesOfChessStudents">Teach classes of chess students with the Taktikon Classes tool suite.</string>
   <string name="features">Features</string>
   <string name="quicklyGenerateSafeUsernames">Quickly generate safe usernames and passwords for students</string>
   <string name="trackStudentProgress">Track student progress in games and puzzles</string>
   <string name="messageAllStudents">Message all students about new class material</string>
   <string name="freeForAllForever">100% free for all, forever, with no ads or trackers</string>
-  <string name="applyToBeLichessTeacher">Apply to be a Lichess Teacher</string>
+  <string name="applyToBeLichessTeacher">Apply to be a Taktikon Teacher</string>
   <string name="noClassesYet">No classes yet.</string>
   <string name="teachersX">Teachers: %s</string>
   <string name="newClass">New class</string>
@@ -23,7 +23,7 @@
   <string name="classDescription">Class description</string>
   <string name="visibleByBothStudentsAndTeachers">Visible by both teachers and students of the class</string>
   <string name="teachersOfTheClass">Teachers of the class</string>
-  <string name="addLichessUsernames">Add Lichess usernames to invite them as teachers. One per line.</string>
+  <string name="addLichessUsernames">Add Taktikon usernames to invite them as teachers. One per line.</string>
   <string name="resetPassword">Reset password</string>
   <string name="makeSureToCopy">Make sure you copy or write down the password now. You will never be able to see it again!</string>
   <string name="passwordX">Password: %s</string>
@@ -32,17 +32,17 @@
   <string name="realName">Real name</string>
   <string name="privateWillNeverBeShown">Private. Will never be shown outside the class. Helps you remember who the student is.</string>
   <string name="addStudent">Add student</string>
-  <string name="lichessProfileXCreatedForY">Lichess profile %1$s created for %2$s.</string>
+  <string name="lichessProfileXCreatedForY">Taktikon profile %1$s created for %2$s.</string>
   <string name="studentCredentials">Student: %1$s
 Username: %2$s
 Password: %3$s</string>
-  <string name="inviteALichessAccount">Invite a Lichess account</string>
-  <string name="inviteDesc1">If the student already has a Lichess account, you can invite them to the class.</string>
-  <string name="inviteDesc2">They will receive a message on Lichess with a link to join the class.</string>
+  <string name="inviteALichessAccount">Invite a Taktikon account</string>
+  <string name="inviteDesc1">If the student already has a Taktikon account, you can invite them to the class.</string>
+  <string name="inviteDesc2">They will receive a message on Taktikon with a link to join the class.</string>
   <string name="inviteDesc3">Important: only invite students you know, and who actively want to join the class.</string>
   <string name="inviteDesc4">Never send unsolicited invites to arbitrary players.</string>
-  <string name="createANewLichessAccount">Create a new Lichess account</string>
-  <string name="createDesc1">If the student doesn't have a Lichess account yet, you can create one for them here.</string>
+  <string name="createANewLichessAccount">Create a new Taktikon account</string>
+  <string name="createDesc1">If the student doesn't have a Taktikon account yet, you can create one for them here.</string>
   <string name="createDesc2">No email address is required. A password will be generated, and you will have to give it to the student so they can sign in.</string>
   <string name="createDesc3">Important: a student must not have multiple accounts.</string>
   <string name="createDesc4">If they already have one, use the invite form instead.</string>
@@ -106,8 +106,8 @@ It will display a horizontal line.</string>
   <string name="youAcceptedThisInvitation">You accepted this invitation.</string>
   <string name="youDeclinedThisInvitation">You declined this invitation.</string>
   <string name="orSeparator" comment="Used as separator between invite sections. Shown as large '~ or ~'.">or</string>
-  <string name="createMultipleAccounts">Create multiple Lichess accounts at once</string>
-  <string name="multipleAccsFormDescription" comment="%s is a link and will be replaced with the translation of useThisForm. Make sure both strings fit together.">You can also %s to create multiple Lichess accounts from a list of student names.</string>
+  <string name="createMultipleAccounts">Create multiple Taktikon accounts at once</string>
+  <string name="multipleAccsFormDescription" comment="%s is a link and will be replaced with the translation of useThisForm. Make sure both strings fit together.">You can also %s to create multiple Taktikon accounts from a list of student names.</string>
   <string name="useThisForm" comment="Link text in multipleAccsFromDescription">use this form</string>
   <string name="maxStudentsNote" comment="%1$s will be replaced with a large number (currently 100).\n%2$s is a link and will be replaced with the translation of createMoreClasses. Make sure both strings fit together.">Note that a class can have up to %1$s students. To manage more students, %2$s.</string>
   <string name="createMoreClasses" comment="Link text in maxStudentsNote">create more classes</string>
@@ -122,7 +122,7 @@ It will display a horizontal line.</string>
   <string name="allowMessagingBetweenStudentsDesc">This only applies to the accounts you have created for your students.</string>
   <string name="quickLoginCode">Quick login code</string>
   <string name="quickLoginCodes">Quick login codes</string>
-  <string name="quickLoginCodesDesc1" comment="String is a URL">Use these codes on %s to log your students into Lichess.</string>
+  <string name="quickLoginCodesDesc1" comment="String is a URL">Use these codes on %s to log your students into Taktikon.</string>
   <string name="quickLoginCodesDesc2">When the codes expire, your students will remain logged in, until they manually log out.</string>
   <string name="expirationInMomentFromNow" comment="String is the translation of, for example, 'in 2 hours'">Expiration %s</string>
 </resources>

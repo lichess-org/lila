@@ -106,4 +106,5 @@
   <string name="noPuzzlesToShow">Ничего нет, решите для начала несколько задач!</string>
   <string name="improvementAreasDescription">Потренируйте эти темы, чтобы улучшить свой прогресс!</string>
   <string name="strengthDescription">Вы показываете лучшие результаты в этих темах</string>
+<string name="tacticTrainerDescription">Тренажёр шахматной тактики: %1$s. Сыграно партий: %2$s.</string>
 </resources>

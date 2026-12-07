@@ -75,12 +75,12 @@
 	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">Paywalls</string>
 	<string name="malwareNoSell">We didn't sell your personal data</string>
 	<string name="malwareNoAbuse">We didn't use your device against you</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s games played on Lichess in %2$s</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s games played on Taktikon in %2$s</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s of them were yours.</string>
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">you</string>
-	<string name="thanksTitle">Thank you for playing on Lichess!</string>
+	<string name="thanksTitle">Thank you for playing on Taktikon!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">We're glad you're here. Have a great %s!</string>
-	<string name="shareableTitleLichess" comment="%s is the current year">My %s Lichess Recap</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">My %s Taktikon Recap</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">spent playing</string>
 	<string name="shareableMostPlayedOpponent">most played opponent</string>
 	<string name="shareableFavouriteVariant">favourite variant</string>
@@ -93,8 +93,8 @@
 	<string name="donateOneMoreThing">One more thing…</string>
 	<string name="donateAlreadyPatron">You are already a Patron, thank you! One more thing…</string>
 	<plurals name="donateYouPlayedMinutes" comment="%s is the number of minutes the user played this year">
-		<item quantity="one">This year, you played around %s minute on Lichess!</item>
-		<item quantity="other">This year, you played around %s minutes on Lichess!</item>
+		<item quantity="one">This year, you played around %s minute on Taktikon!</item>
+		<item quantity="other">This year, you played around %s minutes on Taktikon!</item>
 	</plurals>
 	<string name="donateConsiderMonthly" comment="%s is a duration e.g. '5 minutes'">If you've enjoyed them, consider donating %s of global uptime, every month:</string>
 	<string name="donateConsiderOnce" comment="%s is a duration e.g. '60 minutes'">If you've enjoyed them, consider donating %s of global uptime:</string>
@@ -110,8 +110,8 @@
 	</plurals>
 	<string name="donateNotToday">Not today</string>
 	<string name="donateAnotherAmount" comment="Link to the donation page, where any amount can be chosen">Donate other amount</string>
-	<string name="donateCharity">Lichess is a charity.</string>
-	<string name="donateUptimeCosts" comment="%1$s is a duration e.g. '5 minutes'. %2$s is an amount of money e.g. '$7.50'">Keeping Lichess running for %1$s, worldwide, costs us %2$s.</string>
+	<string name="donateCharity">Taktikon is free, forever.</string>
+	<string name="donateUptimeCosts" comment="%1$s is a duration e.g. '5 minutes'. %2$s is an amount of money e.g. '$7.50'">Keeping Taktikon running for %1$s, worldwide, costs us %2$s.</string>
 	<string name="donateSameAs" comment="%s is something that costs about the same, e.g. 'a Starbucks coffee in New York'">That's about the same as %s</string>
 	<string name="donateAnchorNewYork">a latte in New York City</string>
 	<string name="donateAnchorLondon">a pint of beer in central London</string>
@@ -121,10 +121,10 @@
 	<string name="donateAnchorSaoPaulo">a plate of feijoada in São Paulo</string>
 	<string name="donateAnchorCapeTown">a cinema ticket in Cape Town</string>
 	<string name="donateAnchorMelbourne">a flat white and a pastry in Melbourne</string>
-	<string name="donateInThoseMinutes" comment="%s is a duration e.g. '5 minutes'. Followed by numbers of moves, games, players and games analysed by Stockfish">In those %s, Lichess will see</string>
+	<string name="donateInThoseMinutes" comment="%s is a duration e.g. '5 minutes'. Followed by numbers of moves, games, players and games analysed by Stockfish">In those %s, Taktikon will see</string>
 	<string name="donateNoWorries">No worries! All forms of support from the community are vital for us, and that includes just being here.</string>
 	<string name="donateReplay">Replay my recap</string>
 	<string name="donateChangedMyMind">Changed my mind</string>
-	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Your Lichess Recap</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Your Taktikon Recap</string>
 	<string name="recapReady" comment="%s is the year of the recap">Your %s recap is ready!</string>
 </resources>
