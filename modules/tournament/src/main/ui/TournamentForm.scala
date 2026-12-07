@@ -41,7 +41,7 @@ final class TournamentForm(val helpers: Helpers, showUi: TournamentShow)(
           div(cls := "tour__form box box-pad")(
             h1(cls := "box__top")(
               if fields.isTeamBattle then trans.arena.newTeamBattle()
-              else trans.site.createANewTournament()
+              else trans.site.newTournament()
             ),
             postForm(cls := "form3", action := routes.Tournament.webCreate)(
               div(cls := "form-group")(
@@ -54,7 +54,7 @@ final class TournamentForm(val helpers: Helpers, showUi: TournamentShow)(
               setupCreate(form, leaderTeams),
               form3.actions(
                 a(href := routes.Tournament.home)(trans.site.cancel()),
-                form3.submit(trans.site.createANewTournament(), icon = Icon.Trophy.some)
+                form3.submit(trans.site.create(), icon = Icon.Trophy.some)
               )
             )
           ),
