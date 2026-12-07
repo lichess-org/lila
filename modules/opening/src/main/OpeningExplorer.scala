@@ -30,8 +30,8 @@ final private class OpeningExplorer(
       .withQueryStringParameters(
         "since" -> OpeningQuery.firstMonth,
         "play" -> play.map(_.uci).mkString(","),
-        "ratings" -> config.ratings.mkString(","),
-        "speeds" -> config.speeds.map(_.key).mkString(","),
+        "ratings" -> config.ratings.toList.sorted.mkString(","),
+        "speeds" -> config.speeds.toList.sorted.map(_.key).mkString(","),
         "history" -> "yes",
         "source" -> (if client.isCrawler then "openingCrawler" else "opening")
       )
