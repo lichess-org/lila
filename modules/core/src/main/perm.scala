@@ -100,7 +100,7 @@ enum Permission(val key: String, val alsoGrants: List[Permission], val name: Str
       extends Permission("SETTINGS", "Settings base permission") // tho most settings require SUPER_ADMIN
   case Streamers extends Permission("STREAMERS", "Manage streamers")
   case Verified extends Permission("VERIFIED", "Verified badge")
-  case Pages extends Permission("PAGES", "Lichess pages")
+  case Pages extends Permission("PAGES", "Taktikon pages")
   case Feed extends Permission("DAILY_FEED", "Feed updates")
   case MonitoredCheatMod extends Permission("MONITORED_MOD_CHEAT", "Monitored mod: cheat")
   case MonitoredBoostMod extends Permission("MONITORED_MOD_BOOST", "Monitored mod: boost")
@@ -108,7 +108,7 @@ enum Permission(val key: String, val alsoGrants: List[Permission], val name: Str
   case StudyAdmin extends Permission("STUDY_ADMIN", List(Relay, RelayStream), "Study/Broadcast admin")
   case ApiHog extends Permission("API_HOG", "API hog")
   case ApiChallengeAdmin extends Permission("API_CHALLENGE_ADMIN", "API Challenge admin")
-  case LichessTeam extends Permission("LICHESS_TEAM", List(Beta), "Lichess team")
+  case LichessTeam extends Permission("LICHESS_TEAM", List(Beta), "Taktikon team")
   case BotEditor extends Permission("BOT_EDITOR", "Bot editor")
   case Diagnostics extends Permission("DIAGNOSTICS", "Diagnostics")
   case NotifyMany extends Permission("NOTIFY_MANY", "Notify many users with CLI")

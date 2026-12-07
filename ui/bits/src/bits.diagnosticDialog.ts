@@ -43,7 +43,7 @@ export async function initModule(opts?: DiagnosticOpts): Promise<void> {
       <form method="post" action="/diagnostic">
         <input type="hidden" name="text" value="${escaped}"/>
         <input type="hidden" name="plaintext" value="${opts?.plaintext ?? false}"/>
-        <button type="submit" class="button">${opts?.submit ?? 'send to lichess'}</button>
+        <button type="submit" class="button">${opts?.submit ?? 'send to taktikon'}</button>
       </form>`
     : '';
   const clear = logs ? `<button class="button button-empty button-red clear">clear logs</button>` : '';

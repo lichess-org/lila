@@ -87,8 +87,8 @@ object Team:
   import chess.variant.Variant
   val variants: Map[Variant.LilaKey, LightTeam] = Variant.list.all.view.collect {
     case v if v.exotic =>
-      val name = s"Lichess ${v.name}"
-      v.key -> LightTeam(nameToId(name), name, none)
+      // the id is derived from the historic name: it points at existing team documents
+      v.key -> LightTeam(nameToId(s"Lichess ${v.name}"), s"Taktikon ${v.name}", none)
   }.toMap
 
   val maxLeaders = Max(10)

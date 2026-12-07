@@ -19,7 +19,9 @@ final class layout(helpers: Helpers, assetHelper: lila.web.ui.AssetFullHelper)(
 
   val doctype = raw("<!DOCTYPE html>")
   def htmlTag(using lang: Lang) = html(st.lang := lang.code, dir := isRTL(lang).option("rtl"))
-  val topComment = raw("""<!-- Тактикон — свободное ПО. Исходный код: https://github.com/Daler-sys/chess_tournament -->""")
+  val topComment = raw(
+    """<!-- Тактикон — свободное ПО. Исходный код: https://github.com/Daler-sys/chess_tournament -->"""
+  )
   val charset = raw("""<meta charset="utf-8">""")
   val viewport = raw:
     """<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">"""

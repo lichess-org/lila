@@ -19,13 +19,13 @@ final class PlanPages(helpers: Helpers)(fishnetPerDay: Int):
     val check = custom(trans.site.yes())
     def all(content: Frag) = frag(td(content), td(content))
     def tr(value: Frag)(text: Frag*) = st.tr(th(text), all(value))
-    val title = "Lichess features"
+    val title = "Taktikon features"
     Page(title)
       .css("bits.feature")
       .graph(
         title = title,
         url = routeUrl(routes.Plan.features),
-        description = "All of Lichess features are free for all and forever. We do it for the chess!"
+        description = "All of Taktikon features are free for all and forever. We do it for the chess!"
       ):
         main(cls := "box box-pad features")(
           table(
@@ -182,8 +182,8 @@ final class PlanPages(helpers: Helpers)(fishnetPerDay: Int):
               p(
                 lightUserLink(receiver),
                 " ",
-                if receiver.isPatronLifetime then "is now a lifetime Lichess Patron"
-                else "is now a Lichess Patron for one month",
+                if receiver.isPatronLifetime then "is now a lifetime Taktikon Patron"
+                else "is now a Taktikon Patron for one month",
                 ", thanks to you!"
               )
             case (_, Some(pat)) =>

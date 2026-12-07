@@ -13,7 +13,7 @@ object MsgPreset:
   def maxFollow(username: UserName, max: Max) =
     Msg(
       name = "Follow limit reached!",
-      text = s"""Sorry, you can't follow more than $max players on Lichess.
+      text = s"""Sorry, you can't follow more than $max players on Taktikon.
 To follow new players, you must first unfollow some on $baseUrl/@/$username/following.
 
 Thank you for your understanding.""",
@@ -41,7 +41,7 @@ Thank you for your understanding.""",
     def byBlogAuthor(user: UserName) = compose(by = s"The community blog author $user")
 
     private def compose(by: String)(reason: String, forumPost: String) =
-      s"""$by deleted the following of your posts for this reason: $reason. Please read Lichess' Forum-Etiquette: $baseUrl/page/forum-etiquette
+      s"""$by deleted the following of your posts for this reason: $reason. Please read Taktikon's Forum-Etiquette: $baseUrl/page/forum-etiquette
 ----
 $forumPost
     """
@@ -58,14 +58,14 @@ ${teamUrl}"""
       name = "Prize payout",
       text = s"""Congratulations on your finish in $tourName! $tourUrl
 
-Lichess is offering prizes to top finishers in this tournament, and your performance means you may be eligible for a prize.
+Taktikon is offering prizes to top finishers in this tournament, and your performance means you may be eligible for a prize.
 
 Please visit $payoutsUrl to provide the necessary information for payout. The deadline for claiming prizes is $deadline.""",
       mustRead = true
     )
 
   def apiTokenRevoked(url: String) =
-    s"""Your Lichess API token has been found on GitHub
+    s"""Your Taktikon API token has been found on GitHub
 
 We detected one of your API tokens in a public code repository on GitHub at the following URL:
 

@@ -34,7 +34,7 @@ final class FaqUi(helpers: Helpers, sitePages: SitePages)(
       .css("bits.faq"):
         div(cls := "faq box box-pad")(
           h1(cls := "box__top")(trf.frequentlyAskedQuestions()),
-          h2("Lichess"),
+          h2("Taktikon"),
           question(
             "name",
             trf.whyIsLichessCalledLichess.txt(),
@@ -224,7 +224,7 @@ final class FaqUi(helpers: Helpers, sitePages: SitePages)(
             p(
               trf.showYourTitle(
                 a(href := routes.TitleVerify.index)(trf.verificationForm()),
-                a(href := "#lm")("Lichess Master (LM)")
+                a(href := "#lm")("Taktikon Master (LM)")
               )
             )
           ),

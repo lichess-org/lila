@@ -336,7 +336,7 @@ final private class RoundAsyncActor(
     case WsBoot =>
       handle: game =>
         game.playable.so:
-          messenger.volatile(game, "Lichess has been updated! Sorry for the inconvenience.", reboot = true)
+          messenger.volatile(game, "Taktikon has been updated! Sorry for the inconvenience.", reboot = true)
           val progress = moretimer.give(game, Color.all, 20.seconds, reboot = true)
           proxy.save(progress).inject(progress.events)
 

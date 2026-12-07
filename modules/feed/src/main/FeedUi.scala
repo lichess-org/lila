@@ -91,7 +91,7 @@ final class FeedUi(helpers: Helpers, atomUi: AtomUi, feedMarkdown: FeedMarkdown)
       )
 
   def edit(editForm: Form[?], update: Feed.Update)(using Context) =
-    page(s"Lichess update ${update.id}", true):
+    page(s"Taktikon update ${update.id}", true):
       main(cls := "daily-feed page-small box box-pad")(
         boxTop(
           h1(
@@ -124,7 +124,7 @@ final class FeedUi(helpers: Helpers, atomUi: AtomUi, feedMarkdown: FeedMarkdown)
       val url = s"${routeUrl(routes.Feed.index(1))}#${up.id}"
       frag(
         tag("id")(url),
-        tag("author")(tag("name")("Lichess")),
+        tag("author")(tag("name")("Taktikon")),
         tag("published")(atomUi.atomDate(up.at)),
         tag("updated")(atomUi.atomDate(up.at)),
         link(

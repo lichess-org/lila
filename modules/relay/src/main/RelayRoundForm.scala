@@ -127,8 +127,8 @@ object RelayRoundForm:
     "push" -> "Broadcaster App",
     "url" -> "Single PGN URL",
     "urls" -> "Combine several PGN URLs",
-    "ids" -> "Lichess game IDs",
-    "users" -> "Lichess usernames"
+    "ids" -> "Taktikon game IDs",
+    "users" -> "Taktikon usernames"
   )
 
   type Move = Boolean // up: true, down: false

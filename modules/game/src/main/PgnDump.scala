@@ -66,7 +66,7 @@ final class PgnDump(
   def player(p: Player, u: Option[LightUser]): String | UserName =
     p.aiLevel.fold(
       u.fold(p.nameSplit.map(_._1.value).orElse(p.name.map(_.value)) | UserName.anonymous)(_.name)
-    )("lichess AI level " + _)
+    )("Taktikon AI level " + _)
 
   private val customStartPosition: Set[chess.variant.Variant] =
     Set(chess.variant.Chess960, chess.variant.FromPosition, chess.variant.Horde, chess.variant.RacingKings)

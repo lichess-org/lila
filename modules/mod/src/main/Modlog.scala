@@ -46,8 +46,8 @@ case class Modlog(
     case Modlog.hideTopic => "unfeature topic" // BC
     case Modlog.stickyTopic => "sticky topic"
     case Modlog.unstickyTopic => "un-sticky topic"
-    case Modlog.postAsAnonMod => "post as a lichess moderator"
-    case Modlog.editAsAnonMod => "edit a lichess moderator post"
+    case Modlog.postAsAnonMod => "post as a taktikon moderator"
+    case Modlog.editAsAnonMod => "edit a taktikon moderator post"
     case Modlog.setTitle => "set FIDE title"
     case Modlog.removeTitle => "remove FIDE title"
     case Modlog.setEmail => "set email address"

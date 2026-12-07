@@ -21,7 +21,7 @@ final class AutomaticEmail(
 
   val regards = """Regards,
 
-The Lichess team"""
+The Taktikon team"""
 
   def welcomeEmail(user: User, email: EmailAddress)(using Lang): Funit =
     mailer.canSend.so:
@@ -52,7 +52,7 @@ The Lichess team"""
   If you already have an account linked to this email, you can try to log in with it, or reset your password if you forgot it."""
         Mailer.Message(
           to = email,
-          subject = "Could not verify your new Lichess account",
+          subject = "Could not verify your new Taktikon account",
           text = text,
           htmlBody = standardEmail(text).some
         )
@@ -62,7 +62,7 @@ The Lichess team"""
     mailer.canSend.so:
       mailer.sendOrSkip:
         val text =
-          """Your new Lichess account has already been verified, so you can log in and start playing right away."""
+          """Your new Taktikon account has already been verified, so you can log in and start playing right away."""
         Mailer.Message(
           to = email,
           subject = "Your account is verified and ready to use",
@@ -77,7 +77,7 @@ The Lichess team"""
       body = alsoSendAsPrivateMessage(user): _ =>
         s"""Hello,
 
-Thank you for confirming your $title title on Lichess.
+Thank you for confirming your $title title on Taktikon.
 It is now visible on your profile page: ${routeUrl(routes.User.show(user.username))}.
 
 $regards
@@ -102,7 +102,7 @@ $regards
       subject = _ => "Coach profile unlocked on lichess.org",
       body = _ => s"""Hello,
 
-It is our pleasure to welcome you as a Lichess coach.
+It is our pleasure to welcome you as a Taktikon coach.
 Your coach profile awaits you on ${routeUrl(routes.Coach.edit)}.
 
 $regards
@@ -143,7 +143,7 @@ $regards
     val body =
       s"""Hello,
 
-Following your request, the Lichess account "${user.username}" will be deleted in 7 days from now.
+Following your request, the Taktikon account "${user.username}" will be deleted in 7 days from now.
 
 $regards
 """
@@ -165,10 +165,10 @@ $regards
         _.foreach: user =>
           alsoSendAsPrivateMessage(user)(
             body = _ =>
-              s"""Thank you for supporting Lichess!
+              s"""Thank you for supporting Taktikon!
 
-Thank you for your donation to Lichess - your patronage directly goes to keeping the site running and new features coming.
-Lichess is entirely funded by user's donations like yours, and we truly appreciate the help we're getting.
+Thank you for your donation to Taktikon - your patronage directly goes to keeping the site running and new features coming.
+Taktikon is entirely funded by user's donations like yours, and we truly appreciate the help we're getting.
 As a small token of our thanks, your account now has the awesome Patron wings!"""
           )
 
@@ -180,7 +180,7 @@ As a small token of our thanks, your account now has the awesome Patron wings!""
           alsoSendAsPrivateMessage(user)(
             body = _ =>
               val helpUrl = routeUrl(routes.Cms.help)
-              s"""End of Lichess Patron subscription
+              s"""End of Taktikon Patron subscription
 
 Thank you for your support over the last month.
 We appreciate all donations, being a small team relying entirely on generous donors like you!
@@ -219,7 +219,7 @@ ${routeUrl(routes.Plan.index())}"""
           .so: email =>
             given Lang = userLang(userWithEmail.user)
             val hello =
-              "Hello and thank you for playing correspondence chess on Lichess!"
+              "Hello and thank you for playing correspondence chess on Taktikon!"
             val disableSettingNotice =
               "You are receiving this email because you have correspondence email notification turned on. You can turn it off in your settings:"
             val disableLink =
