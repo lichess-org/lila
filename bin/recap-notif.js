@@ -6,7 +6,7 @@ import { randomInt } from 'node:crypto';
 const year = 2026;
 const activityDayThousand = 6;
 const batchSize = 500;
-const dry = true;
+const dry = false;
 
 const oauthToken = process.env.OAUTH_TOKEN;
 if (!dry && !oauthToken) {
@@ -57,7 +57,7 @@ const unifiedPushIds = new Set(await colls.unifiedpush.distinct('userId', {}));
 console.log('Found ' + unifiedPushIds.size + ' unified push users');
 
 const hasActivity = async userIds => {
-  // _id: 'thibault:6183' activity ID is <username>:<day since lichess epoch> (2020-01-01)
+  // `_id: 'thibault:6183'` activity ID is <username>:<day since lichess epoch> (2020-01-01)
   const regexes = userIds.map(uid => new RegExp(`^${uid}:${activityDayThousand}`));
   const found = await colls.activity
     .aggregate([
@@ -174,7 +174,7 @@ async function sendToRandomOfflinePlayers() {
     createdAt: { $lt: new Date(year, 9, 1) },
     seenAt: {
       $gt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 30 * 6),
-      $lt: new Date(Date.now() - 1000 * 60 * 20), // avoid the lila notif cache!
+      // $lt: new Date(Date.now() - 1000 * 60 * 20), // avoid the lila notif cache!
     },
     marks: { $nin: ['boost', 'engine', 'troll'] },
   });
