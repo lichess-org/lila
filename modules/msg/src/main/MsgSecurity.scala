@@ -153,12 +153,12 @@ final private class MsgSecurity(
       ).so:
         fuccess(contacts.orig.isGranted(_.PublicMod)) >>| {
           relationApi.fetchBlocks(contacts.dest.id, contacts.orig.id).not >>&
-            (fuccess(ctx.hasDestBearer) >>| create(ctx) >>| reply(contacts)) >>&
+            (fuccess(ctx.hasDestBearer) >>| reply(contacts) >>| create(ctx)) >>&
             kidCheck(ctx) >>&
             userCache.getBotIds.map(botIds => !contacts.userIds.exists(botIds.contains))
         }
 
-    private def create(ctx: MsgCtx): Fu[Boolean] = ctx.newThread.so:
+    private def create(ctx: MsgCtx): Fu[Boolean] = // or reply to deleted thread
       prefApi
         .getMessage(ctx.contacts.dest.id)
         .flatMap:
