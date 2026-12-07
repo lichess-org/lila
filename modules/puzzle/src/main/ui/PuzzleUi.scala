@@ -63,7 +63,7 @@ final class PuzzleUi(helpers: Helpers, val bits: PuzzleBits)(
                 trans.puzzle.findTheBestMoveForWhite.txt(),
                 trans.puzzle.findTheBestMoveForBlack.txt()
               )
-              s"Taktikon tactic trainer: $findMove. Played by ${puzzle.plays} players."
+              trans.puzzle.tacticTrainerDescription.txt(findMove, puzzle.plays)
         )
       )
       .hrefLangs(langPath)

@@ -1,5 +1,14 @@
 package lila.core
 
+object Taktikon:
+
+  private val upstreamBrand = "(?i)lichess(?:\\.org)?".r
+
+  /** Remove legacy upstream brand mentions from text stored before the rebrand (tournament names). Only use
+    * on our own content, never on text authored by users.
+    */
+  def cleanText(text: String): String = upstreamBrand.replaceAllIn(text, "Taktikon")
+
 object TaktikonBots:
 
   case class Bot(level: Int, name: String)

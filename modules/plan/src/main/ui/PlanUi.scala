@@ -273,16 +273,14 @@ final class PlanUi(helpers: Helpers)(style: PlanStyle, contactEmail: EmailAddres
       dl(
         dt(trp.whereMoneyGoes()),
         dd(
-          trp.serversAndDeveloper(userIdLink(UserId("thibault").some)),
+          trp.serversAndDeveloper(),
           br,
           a(href := routes.Main.costs, targetBlank)(trp.costBreakdown()),
           "."
         ),
         dt(trp.officialNonProfit()),
         dd(
-          a(
-            href := "https://www.journal-officiel.gouv.fr/associations/detail-annonce/associations_b/20160025/818"
-          )(trp.actOfCreation()),
+          trp.actOfCreation(),
           "."
         )
       ),

@@ -9,8 +9,7 @@ import lila.rating.PerfType
 private object TournamentName:
 
   def apply(tour: Tournament, full: Boolean)(using Translate): String =
-    val storedName = tour.name.replace("Lichess", "Taktikon")
-    tour.scheduleData.fold(if full then s"$storedName Arena" else storedName): (freq, speed) =>
+    tour.scheduleData.fold(if full then s"${tour.name} Arena" else tour.name): (freq, speed) =>
       TournamentName(tour, freq, speed, full)
 
   def apply(tour: Tournament, freq: Schedule.Freq, speed: Schedule.Speed, full: Boolean)(using
