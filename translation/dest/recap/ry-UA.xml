@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+	<string name="hiUser" comment="%s is the title+username e.g. 'GM ABC' or simply ABC if there is no title">Оля, %s</string>
+	<string name="malwareAds" comment="Label of something Lichess blocks or doesn't do">Реклама</string>
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">ты</string>
 </resources>

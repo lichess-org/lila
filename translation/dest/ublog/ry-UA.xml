@@ -40,6 +40,8 @@
   <string name="imageCredit">Права на образчик</string>
   <string name="deleteBlog">Докус стерти сю публікацію</string>
   <string name="selectPostTopics">Уберіт тему свої публікації</string>
+  <string name="topicChess">Шахматы</string>
+  <string name="topicPuzzle">Задача</string>
   <string name="safeAndRespectfulContent">Указуйте лем безопасный контент и контент, што честує вшыткых. Не копіруйте чужоє.</string>
   <string name="inappropriateContentAccountClosed">Через нелагодный контент можут закрыти вам акаунт.</string>
   <string name="blogTips">Наші прості тіпы, як писати добрі публікації</string>

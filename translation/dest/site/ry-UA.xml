@@ -363,7 +363,7 @@
   <plurals name="nbLosses">
     <item quantity="one">%s пруйгра</item>
     <item quantity="few">%s пруйгы</item>
-    <item quantity="other">%s пруйг</item>
+    <item quantity="other">%s пруйгрань</item>
   </plurals>
   <plurals name="nbDraws">
     <item quantity="one">%s реміза</item>
@@ -832,21 +832,34 @@
   <string name="downloadAllGames">Стьогнути ушыткі бавкы</string>
   <string name="downloadResults">Стьогнути результаты</string>
   <string name="crosstable">Скор</string>
+  <string name="youCanAlsoScrollOverTheBoardToMoveInTheGame">Покрутіт колесо мыші на дощці убы полистати ходы у бавці.</string>
   <string name="scrollOverComputerVariationsToPreviewThem">Пролистуйте варіанты обы побзерати їх.</string>
+  <string name="letOtherPlayersMessageYou">Позволити другым бавлячам писати вам</string>
   <string name="receiveForumNotifications">Доставати увідоменя коли вас споминавут на форумови</string>
+  <string name="shareYourInsightsData">Ділити ся свойов аналітіков</string>
   <string name="withNobody">Ни з кым</string>
   <string name="withFriends">З цімборами</string>
+  <string name="withEverybody">Из ушыткыма</string>
   <string name="kidMode">Дїтськый режім</string>
-  <string name="kidModeExplanation">Се про безопасность. У дїтському режімови вшыткі комунікації выключені. Уключіт їх для своїх дїтий вадь студентув, обы защитити їх од другых інтернет хосновачув.</string>
+  <string name="kidModeIsEnabled">Дітськый режім запаленый.</string>
+  <string name="kidModeExplanation">Се про безопасность. У дітському режімови ушиткі комунікації выключені. Уключіт їх для своих дітий вадь студенту, обы щитити їх од другых інтернет хосновачу.</string>
   <string name="inKidModeTheLichessLogoGetsIconX">У дїтському режімови од лоґо ся придає %s, бы сьте знали ож ваші дїти у безопасности.</string>
   <string name="askYourChessTeacherAboutLiftingKidMode">Ваш акаунт корманованый. Попросіт выключити вашого учителя вам дїтськый режім.</string>
+  <string name="enableKidMode">Запалити дітськый режім</string>
+  <string name="disableKidMode">Загасити дітськый режім</string>
   <string name="security">Безопасность</string>
   <string name="sessions">Сесії</string>
+  <string name="revokeAllSessions">збити усі сесії</string>
+  <string name="playChessEverywhere">Бавте шахматы усяде</string>
+  <string name="viewTheSolution">Побзирати рішіня</string>
+  <string name="noChallenges">Ноль кликань.</string>
   <plurals name="availableInNbLanguages">
     <item quantity="one">Приступно на %s бисїді!</item>
     <item quantity="few">Приступно на %s бисїдох!</item>
     <item quantity="other">Приступно на %s бисїдох!</item>
   </plurals>
+  <string name="like">Любить ся</string>
+  <string name="liked">Ублюблено</string>
   <string name="quickPairing">Шіковна партія</string>
   <string name="lobby">Чекарня</string>
   <string name="anonymous">Анонім</string>
@@ -855,6 +868,7 @@
   <string name="theme">Тема</string>
   <string name="light">Світлый</string>
   <string name="dark">Темный</string>
+  <string name="deviceTheme">Сістемна тема</string>
   <string name="board">Дощка</string>
   <string name="size">Розмір</string>
   <string name="hue">Тон</string>
@@ -878,6 +892,7 @@
   <string name="opening">Дебют</string>
   <string name="endgame">Ендшпіль</string>
   <string name="playX">Зограти %s</string>
+  <string name="challengeX">Вузвати %s</string>
   <string name="sorry">Перебачте :(</string>
   <string name="why">Зашто?</string>
   <string name="pleasantChessExperience">Мы хочеме бы вшыткым было приятно бавити у шахматы.</string>
@@ -888,6 +903,8 @@
   <string name="agreementNice">Потверждаву, ож буду из честованьом ся односити од другым бавлячам.</string>
   <string name="agreementMultipleAccounts" comment="%s will be replaced with the translation of 'termsOfService'">Я согласный, не чинити повно акаунтув (кроме, трафункув описаных у %s).</string>
   <string name="edit">Перемінити</string>
+  <string name="bullet" comment="Probably best left untranslated. Leave it as 'Bullet' unless your language has a better word for it.">Кулька</string>
+  <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Блітц</string>
   <string name="rapid">Рапід</string>
   <string name="classical">Простый</string>
   <string name="important">Важно</string>
@@ -935,4 +952,11 @@
   <string name="until">До</string>
   <string name="lichessDbExplanation">Рейтінґові партії вшыткых бавлячув Lichess</string>
   <string name="switchSides">Перемінити бук</string>
+  <string name="stats">Стата</string>
+  <string name="online" comment="status of a user">у сіті</string>
+  <string name="search">Гляданя</string>
+  <string name="tags">Міткы</string>
+  <string name="boards">Дощкы</string>
+  <string name="write">Написати</string>
+  <string name="done">Готово</string>
 </resources>

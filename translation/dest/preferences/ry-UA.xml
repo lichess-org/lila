@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="showPlayerRatings">Указовати рейтінґ бавляча</string>
+  <string name="bothClicksAndDrag">Авадь</string>
+  <string name="notifyDevice">Девайс</string>
+  <string name="boardSettings">Дощка</string>
 </resources>
