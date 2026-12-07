@@ -3879,8 +3879,6 @@ interface I18n {
     createAGame: string;
     /** Create a new topic */
     createANewTopic: string;
-    /** Create a new tournament */
-    createANewTournament: string;
     /** Newly created simuls */
     createdSimuls: string;
     /** Create lobby game */
@@ -4157,8 +4155,6 @@ interface I18n {
     hideBestMove: string;
     /** Host */
     host: string;
-    /** Host a new simul */
-    hostANewSimul: string;
     /** Host colour: %s */
     hostColorX: I18nFormat;
     /** How to avoid this? */
@@ -4499,6 +4495,8 @@ interface I18n {
     newPasswordsDontMatch: string;
     /** Password strength */
     newPasswordStrength: string;
+    /** New simul */
+    newSimul: string;
     /** New tournament */
     newTournament: string;
     /** Next */

@@ -17,11 +17,11 @@ final class SimulFormUi(helpers: Helpers)(
   import SimulForm.EitherForm
 
   def create(form: Form[SimulForm.Setup], teams: List[LightTeam])(using Context) =
-    Page(trans.site.hostANewSimul.txt())
+    Page(trans.site.newSimul.txt())
       .css("simul.form")
       .js(Esm("bits.flatpickr")):
         main(cls := "box box-pad page-small simul-form")(
-          h1(cls := "box__top")(trans.site.hostANewSimul()),
+          h1(cls := "box__top")(trans.site.newSimul()),
           postForm(cls := "form3", action := routes.Simul.create)(
             br,
             p(trans.site.creatingASimul()),
@@ -30,7 +30,7 @@ final class SimulFormUi(helpers: Helpers)(
             formContent(Right(form), teams, none),
             form3.actions(
               a(href := routes.Simul.home)(trans.site.cancel()),
-              form3.submit(trans.site.hostANewSimul(), icon = Icon.Trophy.some)
+              form3.submit(trans.site.create(), icon = Icon.Trophy.some)
             )
           )
         )

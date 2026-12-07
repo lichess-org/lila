@@ -84,7 +84,7 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
                     href := routes.Tournament.form,
                     cls := "button button-green text",
                     dataIcon := Icon.PlusButton
-                  )(trans.site.createANewTournament())
+                  )(trans.site.newTournament())
                 )
               )
             ),
