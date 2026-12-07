@@ -4,10 +4,9 @@ import play.api.libs.json.*
 import scalalib.paginator.Paginator
 
 import lila.app.UiEnv.{ *, given }
-import lila.common.Json.given
 import lila.core.perf.{ UserPerfs, UserWithPerfs }
 import lila.rating.UserPerfsExt.best6Perfs
-import lila.streamer.{ Platform, Streamer }
+import lila.streamer.Streamer
 
 lazy val bits = lila.streamer.ui.StreamerBits(helpers)(picfitUrl)
 private lazy val ui = lila.streamer.ui.StreamerUi(helpers, bits, env.mode)
@@ -30,25 +29,14 @@ def create(using Context) =
     )
     .css("bits.streamer.form")(bits.create)
 
-object oauth:
-  def apply(platform: Platform, href: Url, result: Either[String, Map[String, String]]) =
-    val assetUrl = staticCompiledPath(~assetHelper.manifest.js("bits.oauthPopup"))
-    val jsonResult = Json.obj(
-      "platform" -> platform,
-      "href" -> href,
-      "result" -> result.fold(identity, Json.toJsObject)
-    )
-    frag(
-      views.base.page.ui.doctype,
-      html:
-        st.body:
-          script(tpe := "text/javascript"):
-            raw(s"import('$assetUrl').then(m => m.initModule(${safeJsonValue(jsonResult).value}));")
-    )
+def oauth(json: JsObject) =
+  val assetUrl = staticCompiledPath(~assetHelper.manifest.js("bits.oauthPopup"))
+  views.base.page.ui.justRunJs:
+    raw(s"import('$assetUrl').then(m => m.initModule(${safeJsonValue(json).value}));")
 
 object edit:
 
-  private val ui = lila.streamer.ui.StreamerEdit(helpers, bits, env.mode)
+  private val ui = lila.streamer.ui.StreamerEdit(helpers, bits)
 
   def apply(
       s: Streamer.WithUserAndStream,

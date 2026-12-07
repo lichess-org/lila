@@ -3,7 +3,7 @@ function gatherRecentUsers() {
     {
       $match: {
         enabled: true,
-        seenAt: { $gt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 60) },
+        seenAt: { $gt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 30) },
       },
     },
     { $project: { lang: 1 } },

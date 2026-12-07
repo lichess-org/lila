@@ -138,7 +138,7 @@ export default async function (
       responsive: true,
       plugins: {
         tooltip: {
-          borderColor: fontColor,
+          borderColor: getComputedStyle(el).getPropertyValue('--c-border').trim(),
           borderWidth: 1,
           backgroundColor: tooltipBgColor,
           bodyColor: fontColor,
