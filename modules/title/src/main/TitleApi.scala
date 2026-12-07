@@ -142,7 +142,7 @@ final class TitleApi(
 
   private def sendFeedback(to: UserId, feedback: String): Unit =
     val pm = s"""
-Your title request has been reviewed by the Lichess team.
+Your title request has been reviewed by the Taktikon team.
 Here is the feedback provided:
 
 $feedback

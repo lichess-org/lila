@@ -46,7 +46,7 @@ final class RecapUi(helpers: Helpers):
   def notAvailable(year: Int) =
     Page("Recap not available yet"):
       main(cls := "page-small box box-pad page")(
-        h1(cls := "box__top")(s"Your $year Lichess Recap"),
+        h1(cls := "box__top")(s"Your $year Taktikon Recap"),
         div(
           p("Your recap will be available at the end of the year. Check back then!")
         )

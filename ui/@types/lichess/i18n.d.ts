@@ -51,17 +51,17 @@ interface I18n {
     rankedInSwissTournament: I18nFormat;
     /** Ranked #%1$s (top %2$s%%) with %3$s games in %4$s */
     rankedInTournament: I18nPlural;
-    /** Signed up to lichess.org */
+    /** Signed up to Taktikon */
     signedUp: string;
     /** Solved %s training puzzles */
     solvedNbPuzzles: I18nPlural;
-    /** Supported lichess.org for %1$s months as a %2$s */
+    /** Supported Taktikon for %1$s months as a %2$s */
     supportedNbMonths: I18nPlural;
   };
   app: {
     /** all releases */
     allReleases: string;
-    /** As free as Lichess */
+    /** As free as Taktikon */
     asFreeAsLichess: string;
     /** Built for the love of chess, not money */
     builtForTheLoveOfChessNotMoney: string;
@@ -83,17 +83,17 @@ interface I18n {
     gameAnalysis: string;
     /** If the app does not open automatically, tap the "%s" button. */
     ifAppDoesNotOpenAutomatically: I18nFormat;
-    /** Lichess Mobile App */
+    /** Taktikon Mobile App */
     lichessMobileApp: string;
-    /** Lichess mobile screen */
+    /** Taktikon mobile screen */
     lichessMobileScreen: string;
     /** No ads, no tracking */
     noAdsNoTracking: string;
-    /** Open the Lichess app */
+    /** Open the Taktikon app */
     openTheApp: string;
     /** Phone and tablet */
     phoneAndTablet: string;
-    /** Returning to the Lichess app */
+    /** Returning to the Taktikon app */
     returningToApp: string;
     /** Unlimited puzzles */
     unlimitedPuzzles: string;
@@ -355,7 +355,7 @@ interface I18n {
     girlsTournament: string;
     /** Girls U%s */
     girlsUnderXAgeTournament: I18nFormat;
-    /** How to use Lichess Broadcasts. */
+    /** How to use Taktikon Broadcasts. */
     howToUseLichessBroadcasts: string;
     /** Find more options on the %s. */
     iframeHelp: I18nFormat;
@@ -395,7 +395,7 @@ interface I18n {
     officialWebsite: string;
     /** Ongoing */
     ongoing: string;
-    /** Open in Lichess */
+    /** Open in Taktikon */
     openLichess: string;
     /** Open */
     openTournament: string;
@@ -439,11 +439,11 @@ interface I18n {
     showScores: string;
     /** Since you chose to hide the results, all the preview boards are empty to avoid spoilers. */
     sinceHideResults: string;
-    /** Up to 64 Lichess game IDs, separated by spaces. */
+    /** Up to 64 Taktikon game IDs, separated by spaces. */
     sourceGameIds: string;
     /** PGN Source URL */
     sourceSingleUrl: string;
-    /** URL that Lichess will check to get PGN updates. It must be publicly accessible from the Internet. */
+    /** URL that Taktikon will check to get PGN updates. It must be publicly accessible from the Internet. */
     sourceUrlHelp: string;
     /** Standings are calculated using broadcasted games and may differ from official results. */
     standingsDisclaimer: string;
@@ -533,7 +533,7 @@ interface I18n {
     declineTooSlow: string;
     /** I'm not willing to play this variant right now. */
     declineVariant: string;
-    /** Or invite a Lichess user: */
+    /** Or invite a Taktikon user: */
     inviteLichessUser: string;
     /** Please register to send challenges to this user. */
     registerToSendChallenges: string;
@@ -547,7 +547,7 @@ interface I18n {
     yourXRatingIsTooFarFromY: I18nFormat;
   };
   class: {
-    /** Add Lichess usernames to invite them as teachers. One per line. */
+    /** Add Taktikon usernames to invite them as teachers. One per line. */
     addLichessUsernames: string;
     /** Add student */
     addStudent: string;
@@ -559,7 +559,7 @@ interface I18n {
     allowMessagingBetweenStudentsDesc: string;
     /** An invitation has been sent to %s */
     anInvitationHasBeenSentToX: I18nFormat;
-    /** Apply to be a Lichess Teacher */
+    /** Apply to be a Taktikon Teacher */
     applyToBeLichessTeacher: string;
     /** Class description */
     classDescription: string;
@@ -579,9 +579,9 @@ interface I18n {
     closeStudent: string;
     /** Close the student account permanently. */
     closeTheAccount: string;
-    /** Create a new Lichess account */
+    /** Create a new Taktikon account */
     createANewLichessAccount: string;
-    /** If the student doesn't have a Lichess account yet, you can create one for them here. */
+    /** If the student doesn't have a Taktikon account yet, you can create one for them here. */
     createDesc1: string;
     /** No email address is required. A password will be generated, and you will have to give it to the student so they can sign in. */
     createDesc2: string;
@@ -591,7 +591,7 @@ interface I18n {
     createDesc4: string;
     /** create more classes */
     createMoreClasses: string;
-    /** Create multiple Lichess accounts at once */
+    /** Create multiple Taktikon accounts at once */
     createMultipleAccounts: string;
     /** Only create accounts for real students. Do not use this to make multiple accounts for yourself. You would get banned. */
     createStudentWarning: string;
@@ -613,11 +613,11 @@ interface I18n {
     invitationToClass: I18nFormat;
     /** Invite */
     invite: string;
-    /** Invite a Lichess account */
+    /** Invite a Taktikon account */
     inviteALichessAccount: string;
-    /** If the student already has a Lichess account, you can invite them to the class. */
+    /** If the student already has a Taktikon account, you can invite them to the class. */
     inviteDesc1: string;
-    /** They will receive a message on Lichess with a link to join the class. */
+    /** They will receive a message on Taktikon with a link to join the class. */
     inviteDesc2: string;
     /** Important: only invite students you know, and who actively want to join the class. */
     inviteDesc3: string;
@@ -631,9 +631,9 @@ interface I18n {
     lastActiveDate: string;
     /** Classes */
     lichessClasses: string;
-    /** Lichess profile %1$s created for %2$s. */
+    /** Taktikon profile %1$s created for %2$s. */
     lichessProfileXCreatedForY: I18nFormat;
-    /** Lichess username */
+    /** Username */
     lichessUsername: string;
     /** Make sure you copy or write down the password now. You will never be able to see it again! */
     makeSureToCopy: string;
@@ -647,7 +647,7 @@ interface I18n {
     moveToAnotherClass: string;
     /** Move to %s */
     moveToClass: I18nFormat;
-    /** You can also %s to create multiple Lichess accounts from a list of student names. */
+    /** You can also %s to create multiple Taktikon accounts from a list of student names. */
     multipleAccsFormDescription: I18nFormat;
     /** N/A */
     na: string;
@@ -697,7 +697,7 @@ interface I18n {
     quickLoginCode: string;
     /** Quick login codes */
     quickLoginCodes: string;
-    /** Use these codes on %s to log your students into Lichess. */
+    /** Use these codes on %s to log your students into Taktikon. */
     quickLoginCodesDesc1: I18nFormat;
     /** When the codes expire, your students will remain logged in, until they manually log out. */
     quickLoginCodesDesc2: string;
@@ -733,7 +733,7 @@ interface I18n {
     students: string;
     /** Real names of students, one per line */
     studentsRealNamesOnePerLine: string;
-    /** Teach classes of chess students with the Lichess Classes tool suite. */
+    /** Teach classes of chess students with the Taktikon Classes tool suite. */
     teachClassesOfChessStudents: string;
     /** Teachers */
     teachers: string;
@@ -793,11 +793,11 @@ interface I18n {
     languages: string;
     /** Last login */
     lastLogin: string;
-    /** Lichess coach */
+    /** Taktikon coach */
     lichessCoach: string;
-    /** Lichess coaches */
+    /** Taktikon coaches */
     lichessCoaches: string;
-    /** Lichess rating */
+    /** Taktikon rating */
     lichessRating: string;
     /** Location */
     location: string;
@@ -821,7 +821,7 @@ interface I18n {
     teachingExperience: string;
     /** Teaching methodology */
     teachingMethod: string;
-    /** View %s Lichess profile */
+    /** View %s Taktikon profile */
     viewXProfile: I18nFormat;
     /** %s coaches chess students */
     xCoachesStudents: I18nFormat;
@@ -835,15 +835,15 @@ interface I18n {
     accountSupport: string;
     /** If you want to be allowed to create a new account, then do not deny having cheated. Instead, admit to what you did and show that you understand that it was a mistake. */
     admitMistakeForNewAccount: string;
-    /** Authorisation to use Lichess */
+    /** Authorisation to use Taktikon */
     authorizationToUse: string;
     /** Appeal for a ban or IP restriction */
     banAppeal: string;
     /** In certain circumstances when playing against a bot account, a rated game may not award points if we determine that the player is abusing the bot for rating points. */
     botRatingAbuse: string;
-    /** Broadcast a tournament on Lichess */
+    /** Broadcast a tournament on Taktikon */
     broadcastTournamentOnLichess: string;
-    /** Buying Lichess */
+    /** Buying Taktikon */
     buyingLichess: string;
     /** It is called "en passant" and is one of the rules of chess. */
     calledEnPassant: string;
@@ -865,7 +865,7 @@ interface I18n {
     collaboration: string;
     /** Contact */
     contact: string;
-    /** Contact Lichess */
+    /** Contact Taktikon */
     contactLichess: string;
     /** Credit is appreciated but not required. */
     creditAppreciated: string;
@@ -885,7 +885,7 @@ interface I18n {
     engineAppeal: string;
     /** Error page */
     errorPage: string;
-    /** Please explain your request clearly and thoroughly. State your Lichess username, and any information that could help us help you. */
+    /** Please explain your request clearly and thoroughly. State your Taktikon username, and any information that could help us help you. */
     explainYourRequest: string;
     /** False positives do happen sometimes, and we're sorry about that. */
     falsePositives: string;
@@ -901,7 +901,7 @@ interface I18n {
     iCantLogIn: string;
     /** If your appeal is legitimate, we will lift the ban ASAP. */
     ifLegit: string;
-    /** If you want to officially broadcast a tournament on Lichess, or have any questions about our broadcasts: */
+    /** If you want to officially broadcast a tournament on Taktikon, or have any questions about our broadcasts: */
     ifYouWantToBroadcastClause1: string;
     /** Please contact our Broadcast Team at %1$s or on %2$s. */
     ifYouWantToBroadcastClause2: I18nFormat;
@@ -913,7 +913,7 @@ interface I18n {
     insufficientMaterial: string;
     /** It is possible to checkmate with only a knight or a bishop, if the opponent has more than a king on the board. */
     knightMate: string;
-    /** Learn how to make your own broadcasts on Lichess */
+    /** Learn how to make your own broadcasts on Taktikon */
     learnHowToMakeBroadcasts: string;
     /** I lost access to my two-factor authentication codes */
     lost2FA: string;
@@ -925,9 +925,9 @@ interface I18n {
     monetiseNoAdsTrackingOrTraffic: string;
     /** Please do not email us about marketing, tracking, or advertising. */
     monetiseNoMarketingEmail: string;
-    /** We are not interested in any way of monetising Lichess. */
+    /** We are not interested in any way of monetising Taktikon. */
     monetiseNotInterested: string;
-    /** Monetising Lichess */
+    /** Monetising Taktikon */
     monetizing: string;
     /** I didn't receive my confirmation email */
     noConfirmationEmail: string;
@@ -949,15 +949,15 @@ interface I18n {
     ratedGame: string;
     /** You can reopen your account on this page. */
     reopenOnThisPage: string;
-    /** In the Lichess Discord server */
+    /** In the Taktikon Discord server */
     reportBugInDiscord: string;
-    /** In the Lichess Feedback section of the forum */
+    /** In the Taktikon feedback section of the forum */
     reportBugInForum: string;
-    /** As a Lichess mobile app issue on GitHub */
+    /** As a Taktikon mobile app issue on GitHub */
     reportMobileIssue: string;
     /** You may report it: */
     reportTheBug: string;
-    /** As a Lichess website issue on GitHub */
+    /** As a Taktikon website issue on GitHub */
     reportWebsiteIssue: string;
     /** Security vulnerability */
     securityVulnerability: string;
@@ -971,11 +971,11 @@ interface I18n {
     tryCastling: string;
     /** Try this little interactive game to learn more about "en passant". */
     tryEnPassant: string;
-    /** You can show it in your videos, and you can print screenshots of Lichess in your books. */
+    /** You can show it in your videos, and you can print screenshots of Taktikon in your books. */
     videosAndBooks: string;
     /** Visit this page to solve the issue */
     visitThisPage: string;
-    /** To show your title on your Lichess profile, and participate in Titled Arenas, visit the title confirmation page */
+    /** To show your title on your Taktikon profile, and participate in Titled Arenas, visit the title confirmation page */
     visitTitleConfirmation: string;
     /** I want to change my username */
     wantChangeUsername: string;
@@ -989,9 +989,9 @@ interface I18n {
     wantReport: string;
     /** I want to report a bug */
     wantReportBug: string;
-    /** I want my title displayed on Lichess */
+    /** I want my title displayed on Taktikon */
     wantTitle: string;
-    /** You are welcome to use Lichess for your activity, even commercial. */
+    /** You are welcome to use Taktikon for your activity, even commercial. */
     welcomeToUse: string;
     /** What can we help you with? */
     whatCanWeHelpYouWith: string;
@@ -1049,7 +1049,7 @@ interface I18n {
     announceAllMoves: string;
     /** Announce Move Format */
     announceMoveFormat: string;
-    /** As a last resort: Set up the board identically to Lichess, then %s */
+    /** As a last resort: Set up the board identically to Taktikon, then %s */
     asALastResort: I18nFormat;
     /** The board will auto connect to any game that is already on course or any new game that starts. Ability to choose which game to play is coming soon. */
     boardWillAutoConnect: string;
@@ -1087,17 +1087,17 @@ interface I18n {
     ifLiveChessRunningOnThisComputer: I18nFormat;
     /** If a move is not detected */
     ifMoveNotDetected: string;
-    /** The play page needs to remain open on your browser. It does not need to be visible, you can minimize it or set it side to side with the Lichess game page, but don't close it or the board will stop working. */
+    /** The play page needs to remain open on your browser. It does not need to be visible, you can minimize it or set it side to side with the Taktikon game page, but don't close it or the board will stop working. */
     keepPlayPageOpen: string;
     /** Keywords are in JSON format. They are used to translate moves and results into your language. Default is English, but feel free to change it. */
     keywordFormatDescription: string;
     /** Keywords */
     keywords: string;
-    /** Lichess & DGT */
+    /** Taktikon & DGT */
     lichessAndDgt: string;
-    /** Lichess connectivity */
+    /** Taktikon connectivity */
     lichessConnectivity: string;
-    /** SAN is the standard on Lichess, for example "Nf6". UCI is common for engines, for example "g8f6". */
+    /** SAN is the standard on Taktikon, for example "Nf6". UCI is common for engines, for example "g8f6". */
     moveFormatDescription: string;
     /** No suitable OAuth token has been created. */
     noSuitableOauthToken: string;
@@ -1113,7 +1113,7 @@ interface I18n {
     speechSynthesisVoice: string;
     /** Text to speech */
     textToSpeech: string;
-    /** This page allows you to connect your DGT board to Lichess and use it for playing games. */
+    /** This page allows you to connect your DGT board to Taktikon and use it for playing games. */
     thisPageAllowsConnectingDgtBoard: string;
     /** Time controls for casual games: Classical, Correspondence and Rapid only. */
     timeControlsForCasualGames: string;
@@ -1147,25 +1147,25 @@ interface I18n {
     emailChange_intro: string;
     /** Confirm new email address, %s */
     emailChange_subject: I18nFormat;
-    /** Click the link to enable your Lichess account: */
+    /** Click the link to enable your Taktikon account: */
     emailConfirm_click: string;
-    /** Thanks for registering with Lichess! */
+    /** Thanks for registering with Taktikon! */
     emailConfirm_intro: string;
-    /** If you did not register with Lichess, you can safely ignore this message. The unconfirmed account and all traces of your email address will be deleted from our system after 48 hours. */
+    /** If you did not register with Taktikon, you can safely ignore this message. The unconfirmed account and all traces of your email address will be deleted from our system after 48 hours. */
     emailConfirm_justIgnore: string;
-    /** Confirm your lichess.org account, %s */
+    /** Confirm your Taktikon account, %s */
     emailConfirm_subject: I18nFormat;
-    /** Log in to lichess.org, %s */
+    /** Log in to Taktikon, %s */
     logInToLichess: I18nFormat;
     /** If you made this request, click the link below. If not, you can ignore this email. */
     passwordReset_clickOrIgnore: string;
     /** We received a request to reset the password for your account. */
     passwordReset_intro: string;
-    /** Reset your lichess.org password, %s */
+    /** Reset your Taktikon password, %s */
     passwordReset_subject: I18nFormat;
-    /** Welcome to lichess.org, %s */
+    /** Welcome to Taktikon, %s */
     welcome_subject: I18nFormat;
-    /** You have successfully created your account on https://lichess.org. */
+    /** You have successfully created your Taktikon account. */
     welcome_text: I18nFormat;
   };
   faq: {
@@ -1177,11 +1177,11 @@ interface I18n {
     adviceOnMitigatingAddiction: I18nFormat;
     /** an hourly Bullet tournament */
     aHourlyBulletTournament: string;
-    /** Are there websites based on Lichess? */
+    /** Are there other websites based on the same software? */
     areThereWebsitesBasedOnLichess: string;
     /** many national master titles */
     asWellAsManyNMtitles: string;
-    /** Lichess time controls are based on estimated game duration = %1$s. */
+    /** Taktikon time controls are based on estimated game duration = %1$s. */
     basedOnGameDuration: I18nFormat;
     /** being a patron */
     beingAPatron: string;
@@ -1189,7 +1189,7 @@ interface I18n {
     beInTopTen: string;
     /** breakdown of our costs */
     breakdownOfOurCosts: string;
-    /** Can I get the Lichess Master (LM) title? */
+    /** Can I get the Taktikon Master (LM) title? */
     canIbecomeLM: string;
     /** Can I change my username? */
     canIChangeMyUsername: string;
@@ -1207,15 +1207,15 @@ interface I18n {
     durationFormula: string;
     /** 8 chess variants */
     eightVariants: string;
-    /** 1. Go to lichess.org */
+    /** 1. Go to Taktikon */
     enableAutoplayForSoundsChromeSiteInformation: string;
-    /** 1. Go to lichess.org */
+    /** 1. Go to Taktikon */
     enableAutoplayForSoundsFirefox: string;
     /** 1. Click the three dots in the top right corner */
     enableAutoplayForSoundsMicrosoftEdge: string;
     /** Enable autoplay for sounds? */
     enableAutoplayForSoundsQ: string;
-    /** 1. Go to lichess.org */
+    /** 1. Go to Taktikon */
     enableAutoplayForSoundsSafari: string;
     /** Enable or disable notification popups? */
     enableDisableNotificationPopUps: string;
@@ -1235,7 +1235,7 @@ interface I18n {
     fideHandbook: string;
     /** FIDE handbook %s */
     fideHandbookX: I18nFormat;
-    /** You can find out more about %1$s (including a %2$s). If you want to help Lichess by volunteering your time and skills, there are many %3$s. */
+    /** You can find out more about %1$s (including a %2$s). If you want to help Taktikon by volunteering your time and skills, there are many %3$s. */
     findMoreAndSeeHowHelp: I18nFormat;
     /** Frequently Asked Questions */
     frequentlyAskedQuestions: string;
@@ -1257,7 +1257,7 @@ interface I18n {
     howBulletBlitzEtcDecided: string;
     /** How can I become a moderator? */
     howCanIBecomeModerator: string;
-    /** How can I contribute to Lichess? */
+    /** How can I contribute to Taktikon? */
     howCanIContributeToLichess: string;
     /** How do ranks and leaderboards work? */
     howDoLeaderoardsWork: string;
@@ -1275,35 +1275,35 @@ interface I18n {
     isCorrespondenceDifferent: string;
     /** What keyboard shortcuts are there? */
     keyboardShortcuts: string;
-    /** Some Lichess pages have keyboard shortcuts you can use. Try pressing the '?' key on a study, analysis, puzzle, or game page to list available keyboard shortcuts. */
+    /** Some Taktikon pages have keyboard shortcuts you can use. Try pressing the '?' key on a study, analysis, puzzle, or game page to list available keyboard shortcuts. */
     keyboardShortcutsExplanation: string;
     /** If your opponent frequently aborts/leaves games, they get "play banned", which means they're temporarily banned from playing games. This is not publicly indicated on their profile. If this behaviour continues, the length of the playban increases - and prolonged behaviour of this nature may lead to account closure. */
     leavingGameWithoutResigningExplanation: string;
     /** lee-chess */
     leechess: string;
-    /** Lichess can optionally send popup notifications, for example when it is your turn or you received a private message. */
+    /** Taktikon can optionally send popup notifications, for example when it is your turn or you received a private message. */
     lichessCanOptionnalySendPopUps: string;
-    /** Lichess is a combination of live/light/libre and chess. It is pronounced %1$s. */
+    /** The open-source chess server this site runs on has a name built from live/light/libre and chess. It is pronounced %1$s. */
     lichessCombinationLiveLightLibrePronounced: I18nFormat;
     /** In the event of one player running out of time, that player will usually lose the game. However, the game is drawn if the position is such that the opponent cannot checkmate the player's king by any possible series of legal moves (%1$s). */
     lichessFollowFIDErules: I18nFormat;
-    /** Lichess is powered by donations from patrons and the efforts of a team of volunteers. */
+    /** Taktikon is powered by donations from patrons and the efforts of a team of volunteers. */
     lichessPoweredByDonationsAndVolunteers: string;
-    /** Lichess ratings */
+    /** Taktikon ratings */
     lichessRatings: string;
-    /** Lichess recognises all FIDE titles gained from OTB (over the board) play, as well as %1$s. Here is a list of FIDE titles: */
+    /** Taktikon recognises all FIDE titles gained from OTB (over the board) play, as well as %1$s. Here is a list of FIDE titles: */
     lichessRecognizeAllOTBtitles: I18nFormat;
-    /** Lichess supports standard chess and %1$s. */
+    /** Taktikon supports standard chess and %1$s. */
     lichessSupportChessAnd: I18nFormat;
-    /** Lichess training */
+    /** Taktikon training */
     lichessTraining: string;
-    /** Lichess userstyles */
+    /** Taktikon userstyles */
     lichessUserstyles: string;
-    /** This honorific title is unofficial and only exists on Lichess. */
+    /** This honorific title is unofficial and only exists on Taktikon. */
     lMtitleComesToYouDoNotRequestIt: string;
-    /** To learn how to build a <a href='%1$s'>custom chess bot</a> to play on Lichess, please read <a href='%2$s'>this blog post about creating bots</a>. */
+    /** To learn how to build a <a href='%1$s'>custom chess bot</a> to play on Taktikon, please read <a href='%2$s'>this blog post about creating bots</a>. */
     makeBotDescription: I18nFormat;
-    /** Make a bot on Lichess? */
+    /** Make a bot on Taktikon? */
     makeBotTitle: string;
     /** stand-alone mental health condition */
     mentalHealthCondition: string;
@@ -1319,7 +1319,7 @@ interface I18n {
     noUpperCaseDot: string;
     /** other ways to help */
     otherWaysToHelp: string;
-    /** That trophy is unique in the history of Lichess; nobody other than %1$s will ever have it. */
+    /** That trophy is unique in the history of Taktikon; nobody other than %1$s will ever have it. */
     ownerUniqueTrophies: I18nFormat;
     /** For more information, please read our %s */
     pleaseReadFairPlayPage: I18nFormat;
@@ -1351,15 +1351,15 @@ interface I18n {
     stopMyselfFromPlaying: string;
     /** ≥ %1$ss = %2$s */
     superiorThanXsEqualYtimeControl: I18nFormat;
-    /** Repetition needs to be claimed by one of the players. You can claim a draw by pressing the button when it is shown, or by offering a draw before your final repeating move. It won't matter if your opponent rejects the draw offer; the draw by threefold repetition will be claimed anyway. You can also %1$s Lichess to automatically claim repetitions for you. Additionally, fivefold repetition always immediately ends the game. */
+    /** Repetition needs to be claimed by one of the players. You can claim a draw by pressing the button when it is shown, or by offering a draw before your final repeating move. It won't matter if your opponent rejects the draw offer; the draw by threefold repetition will be claimed anyway. You can also %1$s Taktikon to automatically claim repetitions for you. Additionally, fivefold repetition always immediately ends the game. */
     threeFoldHasToBeClaimed: I18nFormat;
     /** Threefold repetition */
     threefoldRepetition: string;
-    /** If a position occurs three times, players can claim a draw by %1$s. Lichess implements the official FIDE rules, as described in Article 9.2 of the %2$s. */
+    /** If a position occurs three times, players can claim a draw by %1$s. Taktikon implements the official FIDE rules, as described in Article 9.2 of the %2$s. */
     threefoldRepetitionExplanation: I18nFormat;
     /** threefold repetition */
     threefoldRepetitionLowerCase: string;
-    /** What titles are there on Lichess? */
+    /** What titles are there on Taktikon? */
     titlesAvailableOnLichess: string;
     /** Unique trophies */
     uniqueTrophies: string;
@@ -1373,7 +1373,7 @@ interface I18n {
     viewSiteInformationPopUp: string;
     /** Watch International Master Eric Rosen checkmate <a href='%s' target='_blank'>en passant</a>. */
     watchIMRosenCheckmate: I18nFormat;
-    /** Unfortunately, we cannot give back rating points for games lost due to lag or disconnection, regardless of whether the problem was at your end or our end. The latter is very rare though. Also note that when Lichess restarts and you lose on time because of that, we abort the game to prevent an unfair loss. */
+    /** Unfortunately, we cannot give back rating points for games lost due to lag or disconnection, regardless of whether the problem was at your end or our end. The latter is very rare though. Also note that when Taktikon restarts and you lose on time because of that, we abort the game to prevent an unfair loss. */
     weCannotDoThatEvenIfItIsServerSideButThatsRare: string;
     /** We repeated a position three times. Why was the game not drawn? */
     weRepeatedthreeTimesPosButNoDraw: string;
@@ -1383,27 +1383,27 @@ interface I18n {
     whatIsProvisionalRating: string;
     /** What can my username be? */
     whatUsernameCanIchoose: string;
-    /** What variants can I play on Lichess? */
+    /** What variants can I play on Taktikon? */
     whatVariantsCanIplay: string;
     /** When am I eligible for the automatic rating refund from cheaters? */
     whenAmIEligibleRatinRefund: string;
-    /** What rating system does Lichess use? */
+    /** What rating system does Taktikon use? */
     whichRatingSystemUsedByLichess: string;
     /** Why are ratings higher compared to other sites and organisations such as FIDE, USCF and the ICC? */
     whyAreRatingHigher: string;
     /** It is best not to think of ratings as absolute numbers, or compare them against other organisations. Different organisations have different levels of players, different rating systems (Elo, Glicko, Glicko-2, or a modified version of the aforementioned). These factors can drastically affect the absolute numbers (ratings). */
     whyAreRatingHigherExplanation: string;
-    /** Why is Lichess called Lichess? */
+    /** Where does the software name come from? */
     whyIsLichessCalledLichess: string;
-    /** Similarly, the source code for Lichess, %1$s, stands for li[chess in sca]la, seeing as the bulk of Lichess is written in %2$s, an intuitive programming language. */
+    /** Similarly, the source code name, %1$s, stands for li[chess in sca]la, seeing as the bulk of the server is written in %2$s, an intuitive programming language. */
     whyIsLilaCalledLila: I18nFormat;
-    /** Live, because games are played and watched in real-time 24/7; light and libre for the fact that Lichess is open-source and unencumbered by proprietary junk that plagues other websites. */
+    /** Live, because games are played and watched in real-time 24/7; light and libre for the fact that the software is open-source and unencumbered by proprietary junk that plagues other websites. */
     whyLiveLightLibre: string;
-    /** Yes. Lichess has indeed inspired other open-source sites that use our %1$s, %2$s, or %3$s. */
+    /** Yes. The open-source project has indeed inspired other sites that use our %1$s, %2$s, or %3$s. */
     yesLichessInspiredOtherOpenSourceWebsites: I18nFormat;
     /** It is not possible to apply to become a moderator. If we see someone who we think would be good as a moderator, we will contact them directly. */
     youCannotApply: string;
-    /** On Lichess, the main difference in rules for correspondence chess is that an opening book is allowed. The use of engines is still prohibited and will result in being flagged for engine assistance. Although ICCF allows engine use in correspondence, Lichess does not. */
+    /** On Taktikon, the main difference in rules for correspondence chess is that an opening book is allowed. The use of engines is still prohibited and will result in being flagged for engine assistance. Although ICCF allows engine use in correspondence, Taktikon does not. */
     youCanUseOpeningBookNoEngine: string;
   };
   features: {
@@ -1433,7 +1433,7 @@ interface I18n {
     gamesPerDay: I18nPlural;
     /** Global opening explorer (%s games!) */
     globalOpeningExplorerInNbGames: I18nFormat;
-    /** If you love Lichess, */
+    /** If you love Taktikon, */
     ifYouLoveLichess: string;
     /** iPhone & Android phones and tablets, landscape support */
     landscapeSupportOnApp: string;
@@ -1521,19 +1521,19 @@ interface I18n {
   lag: {
     /** And now, the long answer! Game lag is composed of two unrelated values (lower is better): */
     andNowTheLongAnswerLagComposedOfTwoValues: string;
-    /** Is Lichess lagging? */
+    /** Is Taktikon lagging? */
     isLichessLagging: string;
     /** Lag compensation */
     lagCompensation: string;
-    /** Lichess compensates for network lag. This includes sustained lag and occasional lag spikes. Compensation limits and rules are based on time control and already-compensated lag, ensuring the game stays fair for both players. As a result, having a higher network lag than your opponent is not a handicap! */
+    /** Taktikon compensates for network lag. This includes sustained lag and occasional lag spikes. Compensation limits and rules are based on time control and already-compensated lag, ensuring the game stays fair for both players. As a result, having a higher network lag than your opponent is not a handicap! */
     lagCompensationExplanation: string;
-    /** Lichess server latency */
+    /** Taktikon server latency */
     lichessServerLatency: string;
     /** Measurements in progress... */
     measurementInProgressThreeDot: string;
-    /** Network between Lichess and you */
+    /** Network between Taktikon and you */
     networkBetweenLichessAndYou: string;
-    /** The time it takes to send a move from your computer to Lichess's server, and get a response back. The ping depends on your distance to Lichess (France) as well as the quality of your Internet connection. Lichess developers cannot fix your Wi-Fi or make light go faster. */
+    /** The time it takes to send a move from your computer to our server, and get a response back. The ping depends on your distance to the server as well as the quality of your Internet connection. Our developers cannot fix your Wi-Fi or make light go faster. */
     networkBetweenLichessAndYouExplanation: string;
     /** No. And your network is bad. */
     noAndYourNetworkIsBad: string;
@@ -1657,7 +1657,7 @@ interface I18n {
     firstPlaceTheRooks: string;
     /** Fundamentals */
     fundamentals: string;
-    /** Get a free Lichess account */
+    /** Get a free Taktikon account */
     getAFreeLichessAccount: string;
     /** Grab all the stars! */
     grabAllTheStars: string;
@@ -1945,13 +1945,13 @@ interface I18n {
     youCanPublish: string;
   };
   msg: {
-    /** There is a new Lichess mobile app available! */
+    /** There is a new Taktikon mobile app available! */
     lichobileNewAppAvailable: string;
-    /** Please download the new official Lichess app at %s. */
+    /** Please download the new official Taktikon app at %s. */
     lichobileNewAppDownload: I18nFormat;
     /** Hello, */
     modActionFeedback: string;
-    /** The old app no longer supports puzzles. Please install the new Lichess app: %s */
+    /** The old app no longer supports puzzles. Please install the new Taktikon app: %s */
     oldAppNoLongerSupportsPuzzles: I18nFormat;
     /** %s doesn't accept new messages. */
     xDoesntAcceptNewMessages: I18nFormat;
@@ -2199,13 +2199,13 @@ interface I18n {
     whatTheTokenCanDo: string;
   };
   onboarding: {
-    /** Configure Lichess to your liking. */
+    /** Configure Taktikon to your liking. */
     configureLichess: string;
     /** Will a child use this account? You might want to enable %s. */
     enabledKidModeSuggestion: I18nFormat;
     /** Explore the site and have fun :) */
     exploreTheSiteAndHaveFun: string;
-    /** Follow your friends on Lichess. */
+    /** Follow your friends on Taktikon. */
     followYourFriendsOnLichess: string;
     /** Improve with chess tactics puzzles. */
     improveWithChessTacticsPuzzles: string;
@@ -2227,25 +2227,25 @@ interface I18n {
     verifyYourAccount: string;
     /** Welcome! */
     welcome: string;
-    /** Welcome to Lichess! */
+    /** Welcome to Taktikon! */
     welcomeToLichess: string;
-    /** Welcome to Lichess, %s! */
+    /** Welcome to Taktikon, %s! */
     welcomeToLichessX: I18nFormat;
     /** What now? Here are a few suggestions: */
     whatNowSuggestions: string;
   };
   patron: {
-    /** Yes, here's the act of creation (in French) */
+    /** No, Taktikon is an independent project. */
     actOfCreation: string;
     /** Amount */
     amount: string;
     /** We also accept bank transfers */
     bankTransfers: string;
-    /** Become a Lichess Patron */
+    /** Become a Patron */
     becomePatron: string;
     /** Cancel your support */
     cancelSupport: string;
-    /** The celebrated Patrons who make Lichess possible */
+    /** The celebrated Patrons who make Taktikon possible */
     celebratedPatrons: string;
     /** Change currency */
     changeCurrency: string;
@@ -2257,7 +2257,7 @@ interface I18n {
     changeSupport: I18nFormat;
     /** Check out your profile page! */
     checkOutProfile: string;
-    /** contact Lichess support */
+    /** contact Taktikon support */
     contactSupport: string;
     /** See the detailed cost breakdown */
     costBreakdown: string;
@@ -2267,13 +2267,13 @@ interface I18n {
     currentStatus: string;
     /** Date */
     date: string;
-    /** Decide what Lichess is worth to you: */
+    /** Decide what Taktikon is worth to you: */
     decideHowMuch: string;
     /** Donate */
     donate: string;
     /** Donate as %s */
     donateAsX: I18nFormat;
-    /** In one month, you will NOT be charged again, and your Lichess account will revert to a regular account. */
+    /** In one month, you will NOT be charged again, and your Taktikon account will revert to a regular account. */
     downgradeNextMonth: string;
     /** See the detailed feature comparison */
     featuresComparison: string;
@@ -2287,13 +2287,13 @@ interface I18n {
     giftPatronWingsShort: string;
     /** If not renewed, your account will then revert to a regular account. */
     ifNotRenewedThenAccountWillRevert: string;
-    /** Lichess is registered with %s. */
+    /** Donations can also be made through %s. */
     lichessIsRegisteredWith: I18nFormat;
-    /** Lichess Patron */
+    /** Patron */
     lichessPatron: string;
     /** Lifetime */
     lifetime: string;
-    /** Lifetime Lichess Patron */
+    /** Lifetime Taktikon Patron */
     lifetimePatron: string;
     /** Sign in to donate */
     logInToDonate: string;
@@ -2307,15 +2307,15 @@ interface I18n {
     nextPayment: string;
     /** No ads, no subscriptions; but open-source and passion. */
     noAdsNoSubs: string;
-    /** No longer support Lichess */
+    /** No longer support Taktikon */
     noLongerSupport: string;
-    /** No, because Lichess is entirely free, forever, and for everyone. That's a promise. */
+    /** No, because Taktikon is entirely free, forever, and for everyone. That's a promise. */
     noPatronFeatures: string;
-    /** You are now a lifetime Lichess Patron! */
+    /** You are now a lifetime Taktikon Patron! */
     nowLifetime: string;
-    /** You are now a Lichess Patron for one month! */
+    /** You are now a Taktikon Patron for one month! */
     nowOneMonth: string;
-    /** Is Lichess an official non-profit? */
+    /** Is Taktikon an official non-profit? */
     officialNonProfit: string;
     /** One-time */
     onetime: string;
@@ -2327,7 +2327,7 @@ interface I18n {
     otherMethods: string;
     /** Are some features reserved to Patrons? */
     patronFeatures: string;
-    /** Lichess Patron for %s months */
+    /** Taktikon Patron for %s months */
     patronForMonths: I18nPlural;
     /** the patron page */
     patronPage: string;
@@ -2335,7 +2335,7 @@ interface I18n {
     patronSince: I18nFormat;
     /** You have a Patron account until %s. */
     patronUntil: I18nFormat;
-    /** Pay %s once. Be a Lichess Patron forever! */
+    /** Pay %s once. Be a Taktikon Patron forever! */
     payLifetimeOnce: I18nFormat;
     /** Payment details */
     paymentDetails: string;
@@ -2346,7 +2346,7 @@ interface I18n {
     /** Recurring billing, renewing your Patron wings every month. */
     recurringBilling: string;
     /** First of all, powerful servers. */
-    serversAndDeveloper: I18nFormat;
+    serversAndDeveloper: string;
     /** A single donation that grants you the Patron wings for one month. */
     singleDonation: string;
     /** Withdraw your credit card and stop payments: */
@@ -2365,27 +2365,27 @@ interface I18n {
     update: string;
     /** Update payment method */
     updatePaymentMethod: string;
-    /** View other Lichess Patrons */
+    /** View other Taktikon Patrons */
     viewOthers: string;
     /** We are a non‑profit association because we believe everyone should have access to a free, world-class chess platform. */
     weAreNonProfit: string;
     /** We are a small team, so your support makes a huge difference! */
     weAreSmallTeam: string;
-    /** We rely on support from people like you to make it possible. If you enjoy using Lichess, please consider supporting us by donating and becoming a Patron! */
+    /** We rely on support from people like you to make it possible. If you enjoy using Taktikon, please consider supporting us by donating and becoming a Patron! */
     weRelyOnSupport: string;
     /** Where does the money go? */
     whereMoneyGoes: string;
     /** Credit Card */
     withCreditCard: string;
-    /** %s became a Lichess Patron */
+    /** %s became a Taktikon Patron */
     xBecamePatron: I18nFormat;
-    /** %1$s is a Lichess Patron for %2$s months */
+    /** %1$s is a Taktikon Patron for %2$s months */
     xIsPatronForNbMonths: I18nPlural;
     /** %1$s or %2$s */
     xOrY: I18nFormat;
     /** You have a Lifetime Patron account. That's pretty awesome! */
     youHaveLifetime: string;
-    /** You support lichess.org with %s per month. */
+    /** You support Taktikon with %s per month. */
     youSupportWith: I18nFormat;
     /** You will be charged %1$s on %2$s. */
     youWillBeChargedXOnY: I18nFormat;
@@ -2635,7 +2635,7 @@ interface I18n {
     explainCanThenBeTemporarilyDisabled: string;
     /** Hold the ctrl key while promoting to temporarily disable auto-promotion */
     explainPromoteToQueenAutomatically: string;
-    /** Hides all ratings from Lichess, to help you focus on the game. */
+    /** Hides all ratings on Taktikon, to help you focus on the game. */
     explainShowPlayerRatings: string;
     /** If you have frequent disconnects, try changing the routing. */
     frequentDisconnectsAdvice: string;
@@ -2677,7 +2677,7 @@ interface I18n {
     network: string;
     /** Notifications */
     notifications: string;
-    /** Notification within Lichess */
+    /** Notification within Taktikon */
     notifyBell: string;
     /** Broadcasts */
     notifyBroadcasts: string;
@@ -2691,7 +2691,7 @@ interface I18n {
     notifyForumMentions: string;
     /** Correspondence game updates */
     notifyGameEvent: string;
-    /** Device notification when you're not on Lichess */
+    /** Device notification when you're not on Taktikon */
     notifyPush: string;
     /** Streamer goes live */
     notifyStreamStart: string;
@@ -2819,7 +2819,7 @@ interface I18n {
     fromGameLink: I18nFormat;
     /** From my games */
     fromMyGames: string;
-    /** You have no puzzles in the database, but Lichess still loves you very much. */
+    /** You have no puzzles in the database yet. */
     fromMyGamesNone: string;
     /** Goals */
     goals: string;
@@ -2917,6 +2917,8 @@ interface I18n {
     strengthDescription: string;
     /** Strengths */
     strengths: string;
+    /** Chess tactic trainer: %1$s. Played by %2$s players. */
+    tacticTrainerDescription: I18nFormat;
     /** To get personalised puzzles: */
     toGetPersonalizedPuzzles: string;
     /** Try something else. */
@@ -3261,7 +3263,7 @@ interface I18n {
     donateAnotherAmount: string;
     /** Changed my mind */
     donateChangedMyMind: string;
-    /** Lichess is a charity. */
+    /** Taktikon is free, forever. */
     donateCharity: string;
     /** If you've enjoyed them, consider donating %s of global uptime, every month: */
     donateConsiderMonthly: I18nFormat;
@@ -3271,7 +3273,7 @@ interface I18n {
     donateConsiderOnce: I18nFormat;
     /** Please consider donating %s of global uptime: */
     donateConsiderOnceNoGames: I18nFormat;
-    /** In those %s, Lichess will see */
+    /** In those %s, Taktikon will see */
     donateInThoseMinutes: I18nFormat;
     /** %s minutes of uptime */
     donateMinutesOfUptime: I18nPlural;
@@ -3287,9 +3289,9 @@ interface I18n {
     donateReplay: string;
     /** That's about the same as %s */
     donateSameAs: I18nFormat;
-    /** Keeping Lichess running for %1$s, worldwide, costs us %2$s. */
+    /** Keeping Taktikon running for %1$s, worldwide, costs us %2$s. */
     donateUptimeCosts: I18nFormat;
-    /** This year, you played around %s minutes on Lichess! */
+    /** This year, you played around %s minutes on Taktikon! */
     donateYouPlayedMinutes: I18nPlural;
     /** is how you started %s of your games as white */
     firstMoveStats: I18nFormat;
@@ -3301,13 +3303,13 @@ interface I18n {
     gamesYouWon: I18nFormat;
     /** Hi, %s */
     hiUser: I18nFormat;
-    /** Your Lichess Recap */
+    /** Your Taktikon Recap */
     homepageTitle: string;
     /** What a chess year you've had! */
     initTitle: string;
     /** %s of them were yours. */
     lichessGamesOfThemYours: I18nFormat;
-    /** %1$s games played on Lichess in %2$s */
+    /** %1$s games played on Taktikon in %2$s */
     lichessGamesPlayedIn: I18nFormat;
     /** you */
     lichessGamesYou: string;
@@ -3381,13 +3383,13 @@ interface I18n {
     shareableNbPuzzlesSolved: I18nPlural;
     /** spent playing */
     shareableSpentPlaying: string;
-    /** My %s Lichess Recap */
+    /** My %s Taktikon Recap */
     shareableTitleLichess: I18nFormat;
     /** Where did you find games? */
     sourcesTitle: string;
     /** We're glad you're here. Have a great %s! */
     thanksHaveAGreat: I18nFormat;
-    /** Thank you for playing on Lichess! */
+    /** Thank you for playing on Taktikon! */
     thanksTitle: string;
     /** Now that is some serious dedication! */
     timeDedication: string;
@@ -3413,7 +3415,7 @@ interface I18n {
     processReportFasterInEnglish: string;
     /** Please provide at least one link to a game for review. */
     provideOneCheatedGameLink: string;
-    /** Read more about Lichess reports */
+    /** Read more about Taktikon reports */
     readMoreAboutLichessReports: string;
     /** Sandbagging / Boosting / Match fixing */
     reportBoost: string;
@@ -3517,7 +3519,7 @@ interface I18n {
     closeYourAccount: string;
     /** I understand that deleted accounts aren't recoverable */
     deleteAccountConfirmText: string;
-    /** Once you delete your account, it's removed from Lichess and our administrators won't be able to bring it back for you. */
+    /** Once you delete your account, it's removed from Taktikon and our administrators won't be able to bring it back for you. */
     deleteAccountWarning: string;
     /** Delete your account */
     deleteYourAccount: string;
@@ -3539,7 +3541,7 @@ interface I18n {
     abortTheGame: string;
     /** About */
     about: string;
-    /** About bots on Lichess */
+    /** About bots */
     aboutBotsOnLichess: string;
     /** Simuls involve a single player facing several players at once. */
     aboutSimul: string;
@@ -3689,7 +3691,7 @@ interface I18n {
     blackWins: string;
     /** Black wins */
     blackWinsGame: string;
-    /** You have used the same password on another site, and that site has been compromised. To ensure the safety of your Lichess account, we need you to set a new password. Thank you for your understanding. */
+    /** You have used the same password on another site, and that site has been compromised. To ensure the safety of your Taktikon account, we need you to set a new password. Thank you for your understanding. */
     blankedPassword: string;
     /** Blitz */
     blitz: string;
@@ -3783,7 +3785,7 @@ interface I18n {
     checkAllEmailFolders: string;
     /** Checkmate */
     checkmate: string;
-    /** If you do not receive a confirmation email, check your Spam or Junk folder. Be sure to indicate messages from lichess.org as safe and "not spam", so you can stay informed of important communications. */
+    /** If you do not receive a confirmation email, check your Spam or Junk folder. Be sure to indicate messages from Taktikon as safe and "not spam", so you can stay informed of important communications. */
     checkSpamOrJunkFolder: string;
     /** Check your Email */
     checkYourEmail: string;
@@ -4209,7 +4211,7 @@ interface I18n {
     incrementInSeconds: string;
     /** Infinite analysis */
     infiniteAnalysis: string;
-    /** In kid mode, the Lichess logo gets a %s icon, so you know your kids are safe. */
+    /** In kid mode, the Taktikon logo gets a %s icon, so you know your kids are safe. */
     inKidModeTheLichessLogoGetsIconX: I18nFormat;
     /** Inline notation */
     inlineNotation: string;
@@ -4305,11 +4307,11 @@ interface I18n {
     letOtherPlayersMessageYou: string;
     /** Level */
     level: string;
-    /** Rated games played on Lichess */
+    /** Rated games played on Taktikon */
     lichessDbExplanation: string;
-    /** Lichess is a charity and entirely free/libre open source software. We depend on user donations to support our operating costs, development, and content. Without our generous community, we would not be able to keep the site running. Thank you for joining us! */
+    /** Taktikon is free/libre open source software. We depend on user donations to support our operating costs, development, and content. Without our generous community, we would not be able to keep the site running. Thank you for joining us! */
     lichessPatronInfo: string;
-    /** Lichess tournaments */
+    /** Taktikon tournaments */
     lichessTournaments: string;
     /** Taktikon feed */
     lichessUpdates: string;
@@ -4347,7 +4349,7 @@ interface I18n {
     lossOr50MovesByPriorMistake: string;
     /** Loss prevented by 50-move rule */
     lossSavedBy50MoveRule: string;
-    /** You lost rating points to someone who violated the Lichess TOS */
+    /** You lost rating points to someone who violated the Taktikon TOS */
     lostAgainstTOSViolator: string;
     /** For safekeeping and sharing, consider making a study. */
     makeAStudy: string;
@@ -4405,7 +4407,7 @@ interface I18n {
     mode: string;
     /** More */
     more: string;
-    /** More chess engines created by the Lichess community. They are hosted by their creators, and might not always be online. */
+    /** More chess engines created by the community. They are hosted by their creators, and might not always be online. */
     moreChessEnginesCreatedByTheLichessCommunity: string;
     /** ≥ %1$s rated %2$s games */
     moreThanNbPerfRatedGames: I18nPlural;
@@ -4485,11 +4487,11 @@ interface I18n {
     needNbMoreGames: I18nPlural;
     /** You need to play %1$s more %2$s rated games */
     needNbMorePerfGames: I18nPlural;
-    /** Network lag between you and Lichess */
+    /** Network lag between you and Taktikon */
     networkLagBetweenYouAndLichess: string;
     /** Never */
     never: string;
-    /** Never type your Lichess password on another site! */
+    /** Never type your Taktikon password on another site! */
     neverTypeYourPassword: string;
     /** New opponent */
     newOpponent: string;
@@ -4691,7 +4693,7 @@ interface I18n {
     practiceWithComputer: string;
     /** Preview */
     preview: string;
-    /** Previously on Lichess TV */
+    /** Previously on Taktikon TV */
     previouslyOnLichessTV: string;
     /** Ctrl or shift = red; command, alt, or meta = blue; a key from each = yellow. */
     primaryColorArrowsHowTo: string;
@@ -4869,6 +4871,8 @@ interface I18n {
     security: string;
     /** See best move */
     seeBestMove: string;
+    /** Select a player */
+    selectAPlayer: string;
     /** Select image */
     selectImage: string;
     /** Send */
@@ -4899,7 +4903,7 @@ interface I18n {
     showPassword: string;
     /** Show threat */
     showThreat: string;
-    /** You have received a private message from Lichess. */
+    /** You have received a private message from Taktikon. */
     showUnreadLichessMessage: string;
     /** Show variation arrows */
     showVariationArrows: string;
@@ -5025,7 +5029,7 @@ interface I18n {
     theme: string;
     /** No results for "%s" */
     thereAreNoResultsForX: I18nFormat;
-    /** The Lichess Terms of Service were violated on this account */
+    /** The Taktikon Terms of Service were violated on this account */
     thisAccountViolatedTos: string;
     /** This game is rated */
     thisGameIsRated: string;
@@ -5057,7 +5061,7 @@ interface I18n {
     timeline: string;
     /** Time spent playing */
     timeSpentPlaying: string;
-    /** Time to process a move on Lichess's server */
+    /** Time to process a move on the server */
     timeToProcessAMoveOnLichessServer: string;
     /** Titled players bypass this restriction. */
     titledPlayersBypassRestriction: string;
@@ -5307,7 +5311,7 @@ interface I18n {
     winRate: string;
     /** Wins */
     wins: string;
-    /** and wish you great games on lichess.org. */
+    /** and wish you great games on Taktikon. */
     wishYouGreatGames: string;
     /** Withdraw */
     withdraw: string;
@@ -5359,7 +5363,7 @@ interface I18n {
     yesterday: string;
     /** You are better than %1$s of %2$s players. */
     youAreBetterThanPercentOfPerfTypePlayers: I18nFormat;
-    /** You are leaving Lichess */
+    /** You are leaving Taktikon */
     youAreLeavingLichess: string;
     /** You are not in the team %s */
     youAreNotInTeam: I18nFormat;
@@ -5537,11 +5541,11 @@ interface I18n {
     allStreamers: string;
     /** Your stream is approved. */
     approved: string;
-    /** Become a Lichess streamer */
+    /** Become a Taktikon streamer */
     becomeStreamer: string;
     /** Change/delete your picture */
     changePicture: string;
-    /** Choose the YouTube channel you will use on Lichess. */
+    /** Choose the YouTube channel you will use on Taktikon. */
     chooseYoutubeChannel: string;
     /** Connect */
     connect: string;
@@ -5563,9 +5567,9 @@ interface I18n {
     keepItShort: I18nPlural;
     /** Last stream %s */
     lastStream: I18nFormat;
-    /** Lichess streamer */
+    /** Taktikon streamer */
     lichessStreamer: string;
-    /** Lichess streamers */
+    /** Taktikon streamers */
     lichessStreamers: string;
     /** LIVE! */
     live: string;
@@ -5577,11 +5581,11 @@ interface I18n {
     offline: string;
     /** Your stream is being reviewed by moderators. */
     pendingReview: string;
-    /** Get a flaming streamer icon on your Lichess profile. */
+    /** Get a flaming streamer icon on your Taktikon profile. */
     perk1: string;
     /** Get bumped up to the top of the streamers list. */
     perk2: string;
-    /** Notify your Lichess followers. */
+    /** Notify your Taktikon followers. */
     perk3: string;
     /** Show your stream in your games, tournaments and studies. */
     perk4: string;
@@ -5591,19 +5595,19 @@ interface I18n {
     pleaseAllow: string;
     /** Please fill in your streamer information, and upload a picture. */
     pleaseFillIn: string;
-    /** Include the keyword "lichess.org" in your stream title and use the category "Chess" when you stream on Lichess. */
+    /** Include the keyword "taktikon" in your stream title and use the category "Chess" when you stream on Taktikon. */
     rule1: string;
-    /** Remove the keyword when you stream non-Lichess stuff. */
+    /** Remove the keyword when you stream non-Taktikon stuff. */
     rule2: string;
-    /** Lichess will detect your stream automatically and enable the following perks: */
+    /** Taktikon will detect your stream automatically and enable the following perks: */
     rule3: string;
     /** Read our %s to ensure fair play for everyone during your stream. */
     rule4: I18nFormat;
     /** Streaming rules */
     rules: string;
-    /** The Lichess streamer page targets your audience with the language provided by your streaming platform. Set the correct default language for your chess streams in the app or service you use to broadcast. */
+    /** The Taktikon streamer page targets your audience with the language provided by your streaming platform. Set the correct default language for your chess streams in the app or service you use to broadcast. */
     streamerLanguageSettings: string;
-    /** Your streamer name on Lichess */
+    /** Your streamer name on Taktikon */
     streamerName: string;
     /** streaming Fairplay FAQ */
     streamingFairplayFAQ: string;
@@ -5617,7 +5621,7 @@ interface I18n {
     visibility: string;
     /** When approved by moderators */
     whenApproved: string;
-    /** When you are ready to be listed as a Lichess streamer, %s. */
+    /** When you are ready to be listed as a Taktikon streamer, %s. */
     whenReadyToBeListedAsStreamer: I18nFormat;
     /** %s is streaming */
     xIsStreaming: I18nFormat;
@@ -5805,7 +5809,7 @@ interface I18n {
     loadAGameFromPgn: string;
     /** Load a position from FEN */
     loadAPositionFromFen: string;
-    /** Paste a game URL<br>(like lichess.org/game/7fHIU0XI)<br>to load game moves in the chapter. */
+    /** Paste a game URL<br>(like /game/7fHIU0XI)<br>to load game moves in the chapter. */
     loadGameFromTheWebText: string;
     /** Load a game from the web */
     loadGameFromTheWebTitle: string;
@@ -5867,7 +5871,7 @@ interface I18n {
     open: string;
     /** Orientation */
     orientation: string;
-    /** You can paste this in the forum or your Lichess blog to embed the chapter. */
+    /** You can paste this in the forum or your Taktikon blog to embed the chapter. */
     pasteToEmbedChapterInForumOrBlog: string;
     /** Paste games as PGN text here. For each game, a new chapter is created. The study can have up to %s chapters. */
     pasteYourPgnTextHereUpToNbGames: I18nPlural;
@@ -5969,7 +5973,7 @@ interface I18n {
     unlisted: string;
     /** URL of the games, one per line */
     urlOfTheGame: string;
-    /** Yes, you can study crazyhouse<br>and all lichess variants! */
+    /** Yes, you can study crazyhouse<br>and all Taktikon variants! */
     variantsAreSupportedText: string;
     /** Studies support variants */
     variantsAreSupportedTitle: string;
@@ -5977,7 +5981,7 @@ interface I18n {
     visibility: string;
     /** This is a shared analysis board.<br><br>Use it to analyse and annotate games,<br>to discuss positions with friends,<br>and of course for chess lessons!<br><br>It's a powerful tool. Let's take some time to see how it works. */
     welcomeToLichessStudyText: string;
-    /** Welcome to Lichess Study! */
+    /** Welcome to Taktikon Study! */
     welcomeToLichessStudyTitle: string;
     /** What are studies? */
     whatAreStudies: string;
@@ -6015,7 +6019,7 @@ interface I18n {
     absences: string;
     /** Byes */
     byes: string;
-    /** Can I play round-robin tournaments on Lichess? */
+    /** Can I play round-robin tournaments on Taktikon? */
     canPlayRoundRobinTournaments: string;
     /** Comparison */
     comparison: string;
@@ -6087,7 +6091,7 @@ interface I18n {
     oneRoundEveryXDays: I18nPlural;
     /** Ongoing games */
     ongoingGames: I18nPlural;
-    /** We don't plan to add more tournament systems to Lichess at the moment. */
+    /** We don't plan to add more tournament systems to Taktikon at the moment. */
     otherSystemsA: string;
     /** What about other tournament systems? */
     otherSystemsQ: string;
@@ -6371,7 +6375,7 @@ interface I18n {
     openTwoFactorApp: string;
     /** Scan the QR code with the app. */
     scanTheCode: string;
-    /** Please enable two-factor authentication to secure your account at https://lichess.org/account/twofactor. */
+    /** Please enable two-factor authentication to secure your account at /account/twofactor. */
     setupReminder: string;
     /** Get an app for two-factor authentication. We recommend the following apps: */
     twoFactorAppRecommend: string;
@@ -6523,7 +6527,7 @@ interface I18n {
     blogPostsByFriends: string;
     /** Our simple tips to write great blog posts */
     blogTips: string;
-    /** By Lichess */
+    /** By Taktikon */
     byLichess: string;
     /** By month */
     byMonth: string;
@@ -6565,7 +6569,7 @@ interface I18n {
     includesPromotedContent: string;
     /** Latest blog posts */
     latestBlogPosts: string;
-    /** Lichess blog posts in %s */
+    /** Taktikon blog posts in %s */
     lichessBlogPostsFromXYear: I18nFormat;
     /** Liked blog posts */
     likedBlogs: string;
@@ -6587,7 +6591,7 @@ interface I18n {
     noDrafts: string;
     /** No posts in this blog, yet. */
     noPostsInThisBlogYet: string;
-    /** Opinions expressed by Lichess contributors are their own. */
+    /** Opinions expressed by Taktikon contributors are their own. */
     opinionsExpressedByContributorsAreTheirOwn: string;
     /** Post body */
     postBody: string;

@@ -48,7 +48,7 @@ object UblogTopic extends OpaqueString[UblogTopic]:
         case "Opening" => I18nKey.site.opening
         case "Endgame" => I18nKey.site.endgame
         case "Tournament" => I18nKey.site.tournament
-        case "Lichess" => I18nKey.unchecked("Lichess")
+        case "Lichess" => I18nKey.unchecked("Taktikon")
         case "Chess variant" => I18nKey.site.variants
         case t => I18nKey.unchecked(s"ublog:topic${t.split(" ").map(_.capitalize).mkString}")
     .toMap

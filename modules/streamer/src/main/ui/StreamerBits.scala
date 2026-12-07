@@ -94,7 +94,7 @@ final class StreamerBits(helpers: Helpers)(picfitUrl: lila.memo.PicfitUrl):
         heightA := dims.height,
         cls := "picture",
         src := url(s, dimensions),
-        alt := s"${u.titleUsername} Lichess streamer picture"
+        alt := s"${u.titleUsername} Taktikon streamer picture"
       )
     def url(s: Streamer, dimensions: Streamer.imageDimensions.type => Dimensions): Url =
       s.picture match

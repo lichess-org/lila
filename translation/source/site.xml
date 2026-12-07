@@ -251,9 +251,9 @@
   <string name="forgotPassword">Forgot password?</string>
   <string name="error.weakPassword">This password is extremely common and too easy to guess.</string>
   <string name="error.namePassword">Please don't use your username as your password.</string>
-  <string name="blankedPassword">You have used the same password on another site, and that site has been compromised. To ensure the safety of your Lichess account, we need you to set a new password. Thank you for your understanding.</string>
-  <string name="youAreLeavingLichess">You are leaving Lichess</string>
-  <string name="neverTypeYourPassword">Never type your Lichess password on another site!</string>
+  <string name="blankedPassword">You have used the same password on another site, and that site has been compromised. To ensure the safety of your Taktikon account, we need you to set a new password. Thank you for your understanding.</string>
+  <string name="youAreLeavingLichess">You are leaving Taktikon</string>
+  <string name="neverTypeYourPassword">Never type your Taktikon password on another site!</string>
   <string name="proceedToX">Proceed to %s</string>
   <string name="passwordSuggestion">Do not set a password suggested by someone else. They can use it to steal your account.</string>
   <string name="emailSuggestion">Do not set an email address suggested by someone else. They can use it to steal your account.</string>
@@ -265,7 +265,7 @@
   <string name="emailSent">We have sent an email to %s.</string>
   <string name="emailCanTakeSomeTime">It can take some time to arrive.</string>
   <string name="refreshInboxAfterFiveMinutes">Wait 5 minutes and refresh your email inbox.</string>
-  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">If you do not receive a confirmation email, check your Spam or Junk folder. Be sure to indicate messages from lichess.org as safe and "not spam", so you can stay informed of important communications.</string>
+  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">If you do not receive a confirmation email, check your Spam or Junk folder. Be sure to indicate messages from Taktikon as safe and "not spam", so you can stay informed of important communications.</string>
   <string name="sendEmailForAccountVerification">If you can't find your confirmation email, send an email to %s and we'll confirm your account for you.</string>
   <string name="accountConfirmed">The user %s is successfully confirmed.</string>
   <string name="accountCanLogin">You can login right now as %s.</string>
@@ -361,7 +361,7 @@
     <item quantity="one">Give %s second</item>
     <item quantity="other">Give %s seconds</item>
   </plurals>
-  <string name="thisAccountViolatedTos">The Lichess Terms of Service were violated on this account</string>
+  <string name="thisAccountViolatedTos">The Taktikon Terms of Service were violated on this account</string>
   <string name="openingExplorerAndTablebase">Opening explorer &amp; tablebase</string>
   <string name="takeback">Takeback</string>
   <string name="proposeATakeback">Propose a takeback</string>
@@ -442,6 +442,7 @@ Playing rated games will increase stability.</string>
   <string name="pasteThePgnStringHere">Paste the PGN text here</string>
   <string name="orUploadPgnFile">Or upload a PGN file</string>
   <string name="selectImage">Select image</string>
+<string name="selectAPlayer">Select a player</string>
   <string name="continueFromHere">Continue from here</string>
   <string name="toStudy">Study</string>
   <string name="importGame">Import game</string>
@@ -552,7 +553,7 @@ Friends playing: %2$s</string>
   <string name="inlineNotation">Inline notation</string>
   <string name="makeAStudy">For safekeeping and sharing, consider making a study.</string>
   <string name="clearLocalData">Clear local data</string>
-  <string name="previouslyOnLichessTV">Previously on Lichess TV</string>
+  <string name="previouslyOnLichessTV">Previously on Taktikon TV</string>
   <string name="onlinePlayers">Online players</string>
   <string name="activePlayers">Active players</string>
   <string name="bewareTheGameIsRatedButHasNoClock">Beware, the game is rated but has no clock!</string>
@@ -565,11 +566,11 @@ Friends playing: %2$s</string>
   <string name="autoSwitch">Auto switch</string>
   <string name="puzzles">Puzzles</string>
   <string name="onlineBots">Online bots</string>
-  <string name="aboutBotsOnLichess">About bots on Lichess</string>
+  <string name="aboutBotsOnLichess">About bots</string>
   <string name="featuredBots">Featured bots</string>
   <string name="tryPlayingTheseInnovativeChessEngines">Try playing these innovative chess engines! They are our favourites.</string>
   <string name="communityBots">Community bots</string>
-  <string name="moreChessEnginesCreatedByTheLichessCommunity">More chess engines created by the Lichess community. They are hosted by their creators, and might not always be online.</string>
+  <string name="moreChessEnginesCreatedByTheLichessCommunity">More chess engines created by the community. They are hosted by their creators, and might not always be online.</string>
   <string name="name">Name</string>
   <string name="description">Description</string>
   <string name="descPrivate">Private description</string>
@@ -736,7 +737,7 @@ Friends playing: %2$s</string>
   <string name="extraClockTimeForHost" comment="Appears on: https://lichess.org/simul/new&#10;&#10;Allows a simul host to select extra time for the simul.&#10;&#10;Please note this string used to state &quot;Host extra clock time&quot;, without the word &quot;initial&quot;">Extra clock time for the host:</string>
   <string name="simulAddExtraTimePerPlayer">Add initial time to your clock for each player joining the simul.</string>
   <string name="simulHostExtraTimePerPlayer">Host extra clock time per player</string>
-  <string name="lichessTournaments">Lichess tournaments</string>
+  <string name="lichessTournaments">Taktikon tournaments</string>
   <string name="tournamentFAQ">Arena tournament FAQ</string>
   <string name="timeBeforeTournamentStarts">Time before tournament starts</string>
   <string name="averageCentipawnLoss">Average centipawn loss</string>
@@ -787,8 +788,8 @@ Friends playing: %2$s</string>
   <string name="weHaveSentYouAnEmailTo">We've sent an email to %s. Click the link in the email to reset your password.</string>
   <string name="byRegisteringYouAgreeToBeBoundByOur">By registering, you agree to the %s.</string>
   <string name="readAboutOur">Read about our %s.</string>
-  <string name="networkLagBetweenYouAndLichess">Network lag between you and Lichess</string>
-  <string name="timeToProcessAMoveOnLichessServer">Time to process a move on Lichess's server</string>
+  <string name="networkLagBetweenYouAndLichess">Network lag between you and Taktikon</string>
+  <string name="timeToProcessAMoveOnLichessServer">Time to process a move on the server</string>
   <string name="downloadAnnotated">Download annotated</string>
   <string name="downloadRaw">Download raw</string>
   <string name="downloadImported">Download imported</string>
@@ -809,7 +810,7 @@ Friends playing: %2$s</string>
   <string name="kidMode">Kid mode</string>
   <string name="kidModeIsEnabled">Kid mode is enabled.</string>
   <string name="kidModeExplanation">This is about safety. In kid mode, all site communications are disabled. Enable this for your children and school students, to protect them from other internet users.</string>
-  <string name="inKidModeTheLichessLogoGetsIconX">In kid mode, the Lichess logo gets a %s icon, so you know your kids are safe.</string>
+  <string name="inKidModeTheLichessLogoGetsIconX">In kid mode, the Taktikon logo gets a %s icon, so you know your kids are safe.</string>
   <string name="askYourChessTeacherAboutLiftingKidMode">Your account is managed. Ask your chess teacher about removing kid mode.</string>
   <string name="enableKidMode">Enable Kid mode</string>
   <string name="disableKidMode">Disable Kid mode</string>
@@ -930,7 +931,7 @@ Friends playing: %2$s</string>
     <item quantity="one">and save %s premove line</item>
     <item quantity="other">and save %s premove lines</item>
   </plurals>
-  <string name="showUnreadLichessMessage">You have received a private message from Lichess.</string>
+  <string name="showUnreadLichessMessage">You have received a private message from Taktikon.</string>
   <string name="readTheMessage" comment="'It' refers to a private message. This text follows after a different string which advises players they have received a private message from Lichess. For users, this is appears as a regular private message from the Lichess account: https://lichess.org/@/Lichess">Read the message</string>
   <string name="sorry">Sorry :(</string>
   <string name="weHadToTimeYouOutForAWhile">We had to time you out for a while.</string>
@@ -943,7 +944,7 @@ Friends playing: %2$s</string>
   <string name="tryToWin">Try to win (or at least draw) every game you play.</string>
   <string name="resignLostGames">Resign lost games (don't let the clock run down).</string>
   <string name="temporaryInconvenience">We apologise for the temporary inconvenience,</string>
-  <string name="wishYouGreatGames">and wish you great games on lichess.org.</string>
+  <string name="wishYouGreatGames">and wish you great games on Taktikon.</string>
   <string name="thankYouForReading">Thank you for reading!</string>
   <string name="lifetimeScore">Lifetime score</string>
   <string name="currentMatchScore">Current match score</string>
@@ -989,7 +990,7 @@ Friends playing: %2$s</string>
   <string name="congratsYouWon">Congratulations, you won!</string>
   <string name="gameVsX">Game vs %1$s</string>
   <string name="resVsX">%1$s vs %2$s</string>
-  <string name="lostAgainstTOSViolator">You lost rating points to someone who violated the Lichess TOS</string>
+  <string name="lostAgainstTOSViolator">You lost rating points to someone who violated the Taktikon TOS</string>
   <string name="refundXpointsTimeControlY">Refund: %1$s %2$s rating points.</string>
   <string name="timeAlmostUp">Time is almost up!</string>
   <string name="clickToRevealEmailAddress">[Click to reveal email address]</string>
@@ -1045,13 +1046,13 @@ Leave empty to start games from the normal initial position.</string>
   <string name="youCantStartNewGame">You can't start a new game while it's your turn.</string>
   <string name="since">Since</string>
   <string name="until">Until</string>
-  <string name="lichessDbExplanation">Rated games played on Lichess</string>
+  <string name="lichessDbExplanation">Rated games played on Taktikon</string>
   <string name="switchSides">Switch sides</string>
   <string name="closingAccountWithdrawAppeal">Closing your account will withdraw your appeal</string>
   <string name="ourEventTips">Our tips for organising events</string>
   <string name="instructions">Instructions</string>
   <string name="showMeEverything">Show me everything</string>
-  <string name="lichessPatronInfo">Lichess is a charity and entirely free/libre open source software. We depend on user donations to support our operating costs, development, and content. Without our generous community, we would not be able to keep the site running. Thank you for joining us!</string>
+  <string name="lichessPatronInfo">Taktikon is free/libre open source software. We depend on user donations to support our operating costs, development, and content. Without our generous community, we would not be able to keep the site running. Thank you for joining us!</string>
   <string name="nothingToSeeHere">Nothing to see here at the moment.</string>
   <string name="stats">Stats</string>
   <string name="accessibility">Accessibility</string>

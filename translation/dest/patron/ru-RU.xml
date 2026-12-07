@@ -2,16 +2,16 @@
 <resources>
   <string name="donate">Поддержать проект</string>
   <string name="donateAsX">Пожертвовать как %s</string>
-  <string name="lichessPatron">Lichess-спонсор</string>
+  <string name="lichessPatron">Спонсор</string>
   <string name="patronSince" comment="string is a date">Покровитель с %s</string>
   <string name="freeAccount">Бесплатный аккаунт</string>
-  <string name="becomePatron">Стать спонсором Lichess</string>
-  <string name="xBecamePatron">%s стал спонсором Lichess</string>
+  <string name="becomePatron">Стать спонсором</string>
+  <string name="xBecamePatron">%s стал спонсором Тактикона</string>
   <plurals name="xIsPatronForNbMonths">
-    <item quantity="one">%1$s продлил спонсорство Lichess на %2$s месяц</item>
-    <item quantity="few">%1$s продлил спонсорство Lichess на %2$s месяца</item>
-    <item quantity="many">%1$s продлил спонсорство Lichess на %2$s месяцев</item>
-    <item quantity="other">%1$s продлил спонсорство Lichess на %2$s месяцев</item>
+    <item quantity="one">%1$s продлил спонсорство Тактикона на %2$s месяц</item>
+    <item quantity="few">%1$s продлил спонсорство Тактикона на %2$s месяца</item>
+    <item quantity="many">%1$s продлил спонсорство Тактикона на %2$s месяцев</item>
+    <item quantity="other">%1$s продлил спонсорство Тактикона на %2$s месяцев</item>
   </plurals>
   <string name="newPatrons">Новые спонсоры</string>
   <string name="freeChess">Бесплатные шахматы для всех, навсегда!</string>
@@ -21,10 +21,10 @@
   <string name="patronUntil">Ваш аккаунт спонсора действует до %s.</string>
   <string name="ifNotRenewedThenAccountWillRevert">Если не будет обновляться, то аккаунт опять станет обычным.</string>
   <string name="weAreNonProfit">Мы некоммерческая ассоциация, потому что мы считаем, что все должны иметь бесплатный и свободный доступ к шахматной платформе мирового класса.</string>
-  <string name="weRelyOnSupport">Мы полагаемся на поддержку таких людей как вы. Если вам нравится Lichess, пожалуйста, поддержите нас, сделав пожертвование и став его спонсором!</string>
+  <string name="weRelyOnSupport">Мы полагаемся на поддержку таких людей как вы. Если вам нравится Тактикон, пожалуйста, поддержите нас, сделав пожертвование и став его спонсором!</string>
   <string name="lifetime">Пожизненная</string>
   <string name="payLifetimeOnce">Заплатите %s один раз. Станьте спонсором навсегда!</string>
-  <string name="lifetimePatron">Пожизненный покровитель Lichess</string>
+  <string name="lifetimePatron">Пожизненный покровитель Тактикона</string>
   <string name="monthly">Ежемесячно</string>
   <string name="recurringBilling">Регулярные платежи продлевают ваше \"крыло спонсора\" каждый месяц.</string>
   <string name="onetime">Однократно</string>
@@ -34,32 +34,32 @@
   <string name="withCreditCard">Кредитная карта</string>
   <string name="logInToDonate">Войдите, чтобы внести пожертвование</string>
   <string name="weAreSmallTeam">Мы небольшая команда, поэтому ваша поддержка имеет огромное значение!</string>
-  <string name="celebratedPatrons">Выдающиеся спонсоры, благодаря которым существует Lichess</string>
+  <string name="celebratedPatrons">Выдающиеся спонсоры, благодаря которым существует Тактикон</string>
   <string name="whereMoneyGoes">Куда пойдут деньги от поддержки?</string>
   <string name="serversAndDeveloper">Прежде всего, мощные серверы.
-Затем мы платим разработчику, работающему полный рабочий день: %s, основателю Lichess.</string>
+Затем мы оплачиваем работу разработчика на полную ставку.</string>
   <string name="costBreakdown">Посмотрите детальную калькуляцию расходов</string>
-  <string name="officialNonProfit">Правда, что Lichess официально некоммерческий?</string>
-  <string name="actOfCreation">Да, вот документ (на французском языке)</string>
+  <string name="officialNonProfit">Тактикон — официальная некоммерческая организация?</string>
+  <string name="actOfCreation">Нет, Тактикон — независимый проект.</string>
   <string name="changeMonthlySupport">Могу ли я изменить или отменить мою ежемесячную поддержку?</string>
   <string name="changeSupport">Если ваши платежи обрабатываются PayPal, вы можете отменить или изменить поддержку через аккаунт PayPal, или вы можете %1$s и мы сделаем это для вас. Если вы использовали не PayPal, то ваши платежи проводятся через Stripe, и вы можете отменить пожертвование или изменить его сумму на %2$s.</string>
   <string name="patronPage">странице поддержки</string>
-  <string name="contactSupport">связаться со службой поддержки Lichess</string>
+  <string name="contactSupport">связаться со службой поддержки Тактикона</string>
   <string name="otherMethods">Есть ли другие способы сделать пожертвование?</string>
-  <string name="lichessIsRegisteredWith">Lichess зарегистрирован на %s.</string>
+  <string name="lichessIsRegisteredWith">Пожертвования также можно сделать через %s.</string>
   <string name="bankTransfers">Мы также принимаем банковские переводы</string>
   <string name="onlyDonationFromAbove">Пожалуйста, обратите внимание, что только форма пожертвования выше предоставит статус Покровителя.</string>
   <string name="patronFeatures">Есть ли возможности только для Покровителей?</string>
-  <string name="noPatronFeatures">Нет, потому что Lichess абсолютно бесплатен, навсегда и для всех. Обещаем.
+  <string name="noPatronFeatures">Нет, потому что Тактикон абсолютно бесплатен, навсегда и для всех. Обещаем.
 Однако, спонсор получает новую классную иконку профиля.</string>
   <string name="featuresComparison">Смотрите подробное сравнение возможностей</string>
   <plurals name="patronForMonths">
-    <item quantity="one">Спонсор Lichess на месяц</item>
-    <item quantity="few">Покровитель Lichess на %s месяца</item>
-    <item quantity="many">Покровитель Lichess на %s месяцев</item>
-    <item quantity="other">Покровитель Lichess на %s месяцев</item>
+    <item quantity="one">Спонсор Тактикона на месяц</item>
+    <item quantity="few">Покровитель Тактикона на %s месяца</item>
+    <item quantity="many">Покровитель Тактикона на %s месяцев</item>
+    <item quantity="other">Покровитель Тактикона на %s месяцев</item>
   </plurals>
-  <string name="youSupportWith">Вы поддерживаете lichess.org суммой %s в месяц.</string>
+  <string name="youSupportWith">Вы поддерживаете Тактикон суммой %s в месяц.</string>
   <string name="tyvm">Большое спасибо за вашу помощь. Это круто!</string>
   <string name="currentStatus">Текущее состояние</string>
   <string name="nextPayment">Следующий платёж</string>
@@ -71,19 +71,19 @@
   <string name="changeMonthlyAmount">Изменить ежемесячную сумму (%s)</string>
   <string name="cancelSupport">отменить поддержку</string>
   <string name="xOrY">%1$s или %2$s</string>
-  <string name="decideHowMuch">Решите, что для вас значит Lichess:</string>
+  <string name="decideHowMuch">Решите, что для вас значит Тактикон:</string>
   <string name="stopPayments">Отзовите кредитную карту и прекратите платежи:</string>
   <string name="stopPaymentsPayPal">Отменить подписку PayPal и остановить платежи:</string>
-  <string name="noLongerSupport">Больше не поддерживать Lichess</string>
-  <string name="viewOthers">Посмотреть других покровителей Lichess</string>
+  <string name="noLongerSupport">Больше не поддерживать Тактикон</string>
+  <string name="viewOthers">Посмотреть других покровителей Тактикона</string>
   <string name="date">Дата</string>
   <string name="amount">Сумма</string>
   <string name="transactionCompleted">Ваша транзакция завершена, и вам на почту отправлена квитанция о пожертвовании.</string>
   <string name="permanentPatron">Теперь у вас аккаунт спонсора пожизненно.</string>
   <string name="checkOutProfile">Посмотрите свою страницу профиля!</string>
-  <string name="nowLifetime">Теперь вы пожизненный покровитель Lichess!</string>
-  <string name="nowOneMonth">Теперь вы покровитель Lichess на один месяц!</string>
-  <string name="downgradeNextMonth">В следующем месяце сумма НЕ будет списана с вашего счёта и ваш аккаунт Lichess будет изменён на бесплатный.</string>
+  <string name="nowLifetime">Теперь вы пожизненный покровитель Тактикона!</string>
+  <string name="nowOneMonth">Теперь вы покровитель Тактикона на один месяц!</string>
+  <string name="downgradeNextMonth">В следующем месяце сумма НЕ будет списана с вашего счёта и ваш аккаунт на Тактиконе будет изменён на бесплатный.</string>
   <string name="changeCurrency">Изменить валюту</string>
   <string name="paymentDetails">Детали платежа</string>
   <string name="updatePaymentMethod">Обновить способ оплаты</string>

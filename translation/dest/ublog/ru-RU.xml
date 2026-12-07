@@ -6,7 +6,7 @@
   <string name="all">Все</string>
   <string name="byMonth">По месяцам</string>
   <string name="byTopic">По темам</string>
-  <string name="byLichess">От Lichess</string>
+  <string name="byLichess">От Тактикона</string>
   <string name="myFriends">Мои друзья</string>
   <string name="myLikes">Отмеченные мной</string>
   <string name="myBlog">Мой блог</string>
@@ -19,7 +19,7 @@
     <item quantity="other">Записи в блоге %s</item>
   </plurals>
   <string name="continueReadingPost">Продолжить чтение этой публикации</string>
-  <string name="lichessBlogPostsFromXYear">Записи в блоге Lichess за %s</string>
+  <string name="lichessBlogPostsFromXYear">Записи в блоге Тактикона за %s</string>
   <string name="previousBlogPosts">Предыдущие записи блога</string>
   <string name="xBlog">Блог %s</string>
   <string name="newPost">Новая запись</string>
@@ -87,7 +87,7 @@
   <string name="inappropriateContentAccountClosed">Неуместное содержание может стать причиной закрытия вашего аккаунта.</string>
   <string name="blogTips">Наши простые советы по написанию отличных записей в блоге</string>
   <string name="discussThisBlogPostInTheForum">Обсудить эту запись в блоге на форуме</string>
-  <string name="opinionsExpressedByContributorsAreTheirOwn">Мнения участников проекта Lichess отражают их личную позицию.</string>
+  <string name="opinionsExpressedByContributorsAreTheirOwn">Мнения авторов Тактикона отражают их личную позицию.</string>
   <string name="youMayAlsoLike">Вам также может понравиться</string>
   <string name="youBlockedByBlogAuthor">Вы заблокированы автором блога.</string>
 </resources>

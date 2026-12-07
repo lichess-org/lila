@@ -6,7 +6,7 @@
   <string name="all">All</string>
   <string name="byMonth">By month</string>
   <string name="byTopic">By topic</string>
-  <string name="byLichess">By Lichess</string>
+  <string name="byLichess">By Taktikon</string>
   <string name="myFriends">My friends</string>
   <string name="myLikes">My likes</string>
   <string name="myBlog">My blog</string>
@@ -17,7 +17,7 @@
     <item quantity="other">%s blog posts</item>
   </plurals>
   <string name="continueReadingPost">Continue reading this post</string>
-  <string name="lichessBlogPostsFromXYear">Lichess blog posts in %s</string>
+  <string name="lichessBlogPostsFromXYear">Taktikon blog posts in %s</string>
   <string name="previousBlogPosts">Previous blog posts</string>
   <string name="xBlog">%s's Blog</string>
   <string name="newPost">New post</string>
@@ -79,7 +79,7 @@
   <string name="inappropriateContentAccountClosed">Anything inappropriate could get your account closed.</string>
   <string name="blogTips">Our simple tips to write great blog posts</string>
   <string name="discussThisBlogPostInTheForum">Discuss this blog post in the forum</string>
-  <string name="opinionsExpressedByContributorsAreTheirOwn">Opinions expressed by Lichess contributors are their own.</string>
+  <string name="opinionsExpressedByContributorsAreTheirOwn">Opinions expressed by Taktikon contributors are their own.</string>
   <string name="youMayAlsoLike">You may also like</string>
   <string name="youBlockedByBlogAuthor">You are blocked by the blog author.</string>
 </resources>

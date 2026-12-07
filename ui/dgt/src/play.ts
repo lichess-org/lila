@@ -903,7 +903,7 @@ export default function (token: string): void {
               if (JSON.stringify(lastLegalParam.san) !== JSON.stringify(quarantinedlastLegalParam.san)) {
                 //lastLegalParam was altered, this mean a new move was received from LiveChess during quarantine
                 console.warn(
-                  'onmessage - Invalid moved quarantined and not sent to lichess. Newer move interpretation received.',
+                  'onmessage - Invalid moved quarantined and not sent to Taktikon. Newer move interpretation received.',
                 );
                 return;
               }
@@ -1230,7 +1230,7 @@ export default function (token: string): void {
   }
 
   function start() {
-    console.log('Lichess.org - DGT Electronic Board Connector');
+    console.log('Taktikon - DGT Electronic Board Connector');
   }
 
   /**

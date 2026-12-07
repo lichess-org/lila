@@ -65,8 +65,8 @@ final class TitleUi(helpers: Helpers)(picfitUrl: lila.memo.PicfitUrl):
           name = "Your picture",
           help = div(
             p("""A picture of yourself holding up a piece of paper, with the required text:"""),
-            pre("""Official Lichess verification
-My Lichess account is [your username]
+            pre("""Official Taktikon verification
+My Taktikon account is [your username]
 Today's date is [current date]""")
           )
         )
@@ -95,7 +95,7 @@ Today's date is [current date]""")
           case Status.pending(_) =>
             frag(
               h2("All set! Your request is pending."),
-              "A moderator will review it shortly. You will receive a Lichess message once it is processed."
+              "A moderator will review it shortly. You will receive a Taktikon message once it is processed."
             )
           case Status.approved =>
             h2("Your ", nbsp, userTitleTag(req.data.title), nbsp, " title has been confirmed!")

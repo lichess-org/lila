@@ -115,7 +115,7 @@ final class Analyse(
                   views.analyse.embed.lpv(
                     pgn,
                     getPgn = true,
-                    title = "Lichess PGN viewer",
+                    title = "Taktikon PGN viewer",
                     Json.obj("orientation" -> color.name)
                   )
           case _ =>

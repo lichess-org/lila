@@ -2,8 +2,8 @@
 <resources>
   <string name="logInAsUsername">Войти как %s</string>
   <string name="welcome">Добро пожаловать!</string>
-  <string name="welcomeToLichess">Добро пожаловать на lichess.org!</string>
-  <string name="welcomeToLichessX">Добро пожаловать в Lichess, %s!</string>
+  <string name="welcomeToLichess">Добро пожаловать на Тактикон!</string>
+  <string name="welcomeToLichessX">Добро пожаловать в Тактикон, %s!</string>
   <string name="verifyYourAccount">Подтвердите свой аккаунт</string>
   <string name="thisIsYourProfilePage">Это страница вашего профиля.</string>
   <string name="enabledKidModeSuggestion">Будет ли этим аккаунтом пользоваться ребёнок? Возможно, вы захотите включить %s.</string>
@@ -12,9 +12,9 @@
   <string name="improveWithChessTacticsPuzzles">Улучшайте свой уровень решая шахматные задачи.</string>
   <string name="playTheArtificialIntelligence">Играйте против искусственного интеллекта.</string>
   <string name="playOpponentsFromAroundTheWorld">Играйте с соперниками со всего мира.</string>
-  <string name="followYourFriendsOnLichess">Следите за друзьями на Lichess.</string>
+  <string name="followYourFriendsOnLichess">Следите за друзьями на Тактиконе.</string>
   <string name="playInTournaments">Играйте в турнирах.</string>
   <string name="learnFromXAndY">Учитесь с помощью %1$s и %2$s.</string>
-  <string name="configureLichess">Настройте Lichess как вам захочется.</string>
+  <string name="configureLichess">Настройте Тактикон как вам захочется.</string>
   <string name="exploreTheSiteAndHaveFun">Исследуйте сайт и веселитесь! :)</string>
 </resources>

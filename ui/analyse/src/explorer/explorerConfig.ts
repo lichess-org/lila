@@ -156,8 +156,6 @@ export const view = (ctrl: ExplorerConfigCtrl): VNode[] => [
   ),
 ];
 
-const selectText = 'Select a Lichess player';
-
 const playerDb = (ctrl: ExplorerConfigCtrl) => {
   const name = ctrl.data.playerName.value();
   return h('div.player-db', [
@@ -170,9 +168,9 @@ const playerDb = (ctrl: ExplorerConfigCtrl) => {
             `button.player-name${name ? '.active' : ''}`,
             {
               hook: bind('click', () => playerModal(ctrl)),
-              attrs: name ? { title: selectText } : undefined,
+              attrs: name ? { title: i18n.site.selectAPlayer } : undefined,
             },
-            name || selectText,
+            name || i18n.site.selectAPlayer,
           ),
         ),
         h(

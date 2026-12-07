@@ -54,7 +54,7 @@ case class Tournament(
     case None => teamBattle.flatMap(_.teams.intersect(myTeams).headOption)
 
   def name(full: Boolean = true)(using Translate): String =
-    if isMarathon || isUnique then name
+    if isMarathon || isUnique then lila.core.Taktikon.cleanText(this.name)
     else if isTeamBattle && full then lila.core.i18n.I18nKey.tourname.xTeamBattle.txt(name)
     else if isTeamBattle then name
     else TournamentName(this, full)

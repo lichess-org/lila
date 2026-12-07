@@ -76,7 +76,7 @@
   <string name="fromMyGames">From my games</string>
   <string name="lookupOfPlayer">View puzzles from a player's games</string>
   <string name="searchPuzzles">Search puzzles</string>
-  <string name="fromMyGamesNone">You have no puzzles in the database, but Lichess still loves you very much.
+  <string name="fromMyGamesNone">You have no puzzles in the database yet.
 
 Play rapid and classical games to increase your chances of having a puzzle added from your games!</string>
   <plurals name="puzzlesFoundInUserGames">
@@ -94,4 +94,5 @@ Play rapid and classical games to increase your chances of having a puzzle added
   <string name="noPuzzlesToShow">Nothing to show, go play some puzzles first!</string>
   <string name="improvementAreasDescription">Train these to optimise your progress!</string>
   <string name="strengthDescription">You perform the best in these themes</string>
+<string name="tacticTrainerDescription">Chess tactic trainer: %1$s. Played by %2$s players.</string>
 </resources>
