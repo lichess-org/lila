@@ -180,6 +180,8 @@ final class Env(
 
   lazy val ipTiers = wire[IpTiers]
 
+  lazy val passwordLimit = wire[PasswordLimit]
+
   wire[Cli]
 
   lazy val coreApi = new lila.core.security.SecurityApi:

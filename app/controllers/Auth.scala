@@ -8,7 +8,7 @@ import scalalib.net.Bearer
 import lila.app.{ *, given }
 import lila.common.HTTPRequest
 import lila.common.Json.given
-import lila.core.email.{ UserIdOrEmail, UserStrOrEmail }
+import lila.core.email.UserStrOrEmail
 import lila.core.id.SessionId
 import lila.core.misc.AuthCustomUi
 import lila.core.net.ValidReferrer
@@ -118,7 +118,7 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
                 env.security.turnstile.verify()
               turnstileResult.flatMap:
                 if _ then
-                  LoginRateLimit(loginData.username.normalize, ctx.req): chargeLimiters =>
+                  env.security.passwordLimit.login(loginData, rateLimited): chargeLimiters =>
                     env.security.pwned
                       .isPwned(loginData.password)
                       .flatMap: pwned =>
@@ -176,23 +176,19 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
   private def t3Counter(counter: lila.web.T3AuthMonitor => String => Unit)(using Option[ValidReferrer]) =
     simpleSignup.map(_.client.clientId.value).foreach(counter(env.web.t3AuthMonitor))
 
-  private val clasLoginRateLimit =
-    env.security.ipTrust.rateLimit(300, 1.hour, "clas.login")
-
   def clasLogin = OpenBody:
     Firewall:
       val failRedir = Redirect(routes.Clas.index).flashFailure("Invalid or expired login code")
       bindForm(lila.clas.ClasForm.login)(
         _ => failRedir,
         code =>
-          clasLoginRateLimit(rateLimited):
-            for
-              found <- env.clas.login.login(code)
-              res <- found.fold(failRedir.toFuccess): (user, clsId) =>
-                val redir = Redirect(routes.Clas.show(clsId)).flashSuccess:
-                  lila.core.i18n.I18nKey.emails.welcome_subject.txt(user.username)
-                authenticateUser(user, IsPwned.No, false, redir.some)
-            yield res
+          for
+            found <- env.clas.login.login(code)
+            res <- found.fold(failRedir.toFuccess): (user, clsId) =>
+              val redir = Redirect(routes.Clas.show(clsId)).flashSuccess:
+                lila.core.i18n.I18nKey.emails.welcome_subject.txt(user.username)
+              authenticateUser(user, IsPwned.No, false, redir.some)
+          yield res
       )
 
   def logout = Open:
@@ -445,7 +441,7 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
           FormFuResult(forms.passwdResetForMe) { err =>
             renderPage(views.auth.passwordResetConfirm(token, err, false.some))
           } { data =>
-            HasherRateLimit:
+            env.security.passwordLimit.hasher(rateLimited):
               for
                 _ <- env.security.authenticator.setPassword(user.id, ClearPassword(data.newPasswd1))
                 _ <- env.mod.logApi.setPassword
@@ -556,28 +552,6 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
             import scalatags.Text.all.stringFrag
             views.site.message("This token has expired.")("Please go back and try again.")
         case Some(user) => f(user)
-
-  private def LoginRateLimit(id: UserIdOrEmail, req: Req)(
-      run: RateLimit.Charge => Fu[Result]
-  )(using Context): Fu[Result] =
-    passwordCost(req).flatMap: cost =>
-      env.security.passwordHasher.rateLimit[Result](
-        rateLimited,
-        enforce = env.net.rateLimit,
-        ipCost = cost.toInt
-      )(id, req)(run)
-
-  private[controllers] def HasherRateLimit(run: => Fu[Result])(using me: Me, ctx: Context): Fu[Result] =
-    passwordCost(req).flatMap: cost =>
-      env.security.passwordHasher.rateLimit[Result](
-        rateLimited,
-        enforce = env.net.rateLimit,
-        ipCost = cost.toInt
-      )(me.userId.into(UserIdOrEmail), req)(_ => run)
-
-  private def passwordCost(req: Req): Fu[Float] =
-    env.security.ipTrust
-      .rateLimitCostFactor(req, _.proxyMultiplier(if HTTPRequest.ipTier(req).yes then 1 else 2))
 
   private[controllers] def EmailConfirmRateLimit = EmailConfirm.rateLimit[Result]
 
