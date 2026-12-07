@@ -28,6 +28,7 @@ const colls = {
   user4: sec.db().collection('user4'),
   device: sec.db().collection('push_device'),
   unifiedpush: sec.db().collection('push_unifiedpush'),
+  config: sec.db().collection('tmp_stuff'),
 };
 
 let countAll = 0;
@@ -44,6 +45,9 @@ async function reloadHasRecap() {
 }
 await reloadHasRecap();
 setInterval(reloadHasRecap, 1000 * 60 * 10);
+
+const unifiedPushIds = new Set(await colls.unifiedpush.distinct('userId', {}));
+console.log('Found ' + unifiedPushIds.size + ' unified push users');
 
 const hasPuzzles = async userId =>
   await colls.user_perf.countDocuments({ _id: userId, 'puzzle.nb': { $gt: 0 } }, { limit: 1 });
@@ -62,9 +66,10 @@ const filterNewUsers = async users => {
   return noRecap.filter(u => !hasNotif.has(u._id));
 };
 
-const hasPushDevice = async userId =>
-  (await colls.device.countDocuments({ userId, platform: 'firebase' }, 1)) ||
-  (await colls.unifiedpush.countDocuments({ userId }, 1));
+const hasPushDevice = async userIds => {
+  const firebase = await colls.device.distinct('userId', { userId: { $in: userIds }, platform: 'firebase' });
+  return new Set(firebase).union(unifiedPushIds);
+};
 
 const idChars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 const newNotifId = () => Array.from({ length: 8 }, () => idChars[randomInt(idChars.length)]).join('');
@@ -85,22 +90,20 @@ function* group(size) {
   }
 }
 
-async function sendToUser(user) {
+async function sendToUser(user, andPush) {
   if (!user.count?.game && !(await hasPuzzles(user._id))) {
     return;
   }
-  if (await hasPushDevice(user._id)) {
-    if (!dry) {
-      const command = `push recap ${user._id} ${year}`;
-      const res = await fetch(`https://lichess.org/run/cli`, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${oauthToken}` },
-        body: command,
-      });
-      if (!res.ok) {
-        console.error(`Failed to notify "${command}" ${res.status} ${res.statusText}`);
-        return;
-      }
+  if (andPush && !dry) {
+    const command = `push recap ${user._id} ${year}`;
+    const res = await fetch(`https://lichess.org/run/cli`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${oauthToken}` },
+      body: command,
+    });
+    if (!res.ok) {
+      console.error(`Failed to notify "${command}" ${res.status} ${res.statusText}`);
+      return;
     }
     countPush++;
   }
@@ -119,21 +122,23 @@ async function sendToUser(user) {
 }
 
 async function sendToRandomOfflinePlayers() {
-  const grouper = group(100);
+  const grouper = group(200);
   grouper.next();
   const process = async user => {
     if (user) countAll++;
     const batch = grouper.next(user).value;
     if (batch) {
       const newUsers = await filterNewUsers(batch);
-      for (const u of newUsers) await sendToUser(u);
-      if (user && countAll % 1000 === 0) {
+      const pushIds = await hasPushDevice(newUsers.map(u => u._id));
+      for (const u of newUsers) await sendToUser(u, pushIds.has(u._id));
+      const delay = (await colls.config.findOne({ _id: 'recap-notif-delay' })).v;
+      if (user && countAll % 100 === 0) {
         console.log(
-          `${user.createdAt.toLocaleDateString('fr')} + ${countSent - lastPrinted} = S:${countSent},P:${countPush} / ${countAll}`,
+          `${user.createdAt.toLocaleDateString('fr')} + ${countSent - lastPrinted} = S:${countSent},P:${countPush} / ${countAll} (d:${delay}) https://lichess.org/@/${user._id}`,
         );
         lastPrinted = countSent;
       }
-      await new Promise(r => setTimeout(r, 10 * newUsers.length));
+      if (delay) await new Promise(r => setTimeout(r, Math.round(delay * newUsers.length)));
     }
   };
   const userCursor = colls.user4.find({
@@ -141,7 +146,7 @@ async function sendToRandomOfflinePlayers() {
     enabled: true,
     createdAt: { $lt: new Date(year, 9, 1) },
     seenAt: {
-      $gt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 30 * 3),
+      $gt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 30 * 6),
       $lt: new Date(Date.now() - 1000 * 60 * 20), // avoid the lila notif cache!
     },
     marks: { $nin: ['boost', 'engine', 'troll'] },
