@@ -6,7 +6,7 @@ import { randomInt } from 'node:crypto';
 const year = 2026;
 const activityDayThousand = 6;
 const batchSize = 500;
-const createdSince = new Date(2021, 1, 5);
+const createdSince = new Date(2021, 2, 6);
 const dry = false;
 
 const oauthToken = process.env.OAUTH_TOKEN;
@@ -119,6 +119,10 @@ function* group(size) {
   }
 }
 
+async function sleep(ms) {
+  return ms && new Promise(r => setTimeout(r, ms));
+}
+
 async function push(user) {
   const command = `push recap ${user._id} ${year}`;
   if (!dry) {
@@ -136,20 +140,15 @@ async function sendToUser(user, andPush, delay) {
   if (andPush) {
     // don't await on lila and firebase.
     push(user);
-    if (delay) await new Promise(r => setTimeout(r, delay));
+    await sleep(delay);
   }
-  if (!dry)
-    await colls.notifyPri.insertOne({
-      _id: newNotifId(),
-      notifies: user._id,
-      content: {
-        type: 'recap',
-        year,
-      },
-      read: false,
-      createdAt: new Date(),
-    });
-  countSent++;
+  return {
+    _id: newNotifId(),
+    notifies: user._id,
+    content: { type: 'recap', year },
+    read: false,
+    createdAt: new Date(),
+  };
 }
 
 async function sendToRandomOfflinePlayers() {
@@ -162,7 +161,11 @@ async function sendToRandomOfflinePlayers() {
       const newUsers = await filterNewUsers(batch);
       const pushIds = await hasPushDevice(newUsers.map(u => u._id));
       const delay = (await colls.config.findOne({ _id: 'recap-notif-delay' })).v;
-      for (const u of newUsers) await sendToUser(u, pushIds.has(u._id), delay);
+      const notifs = [];
+      for (const u of newUsers) notifs.push(await sendToUser(u, pushIds.has(u._id), delay));
+      if (notifs.length > 0 && !dry) await colls.notifyPri.insertMany(notifs);
+      await sleep(delay * notifs.length);
+      countSent += notifs.length;
       if (user && countAll % 100 === 0) {
         console.log(
           `${user.createdAt.toLocaleDateString('fr')} + ${countSent - lastPrinted} = S:${countSent},P:${countPush} / ${countAll} (d:${delay}) https://lichess.org/@/${user._id}`,
