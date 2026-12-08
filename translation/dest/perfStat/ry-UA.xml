@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="perfStats">%s стата</string>
+  <string name="defeats">Пруйграші</string>
   <string name="now">типирь</string>
 </resources>

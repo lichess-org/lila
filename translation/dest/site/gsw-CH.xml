@@ -729,11 +729,11 @@ Fründe am Schpille: %2$s</string>
 glichzitig gäge beliebig vill Simultangägner*ine.</string>
   <string name="aboutSimulImage">Hät de Bobby Fischer, a 50 Brätter 47 Sieg und 
 2 Remis g\'schafft - nur 1 Schpil hät er verlore!</string>
-  <string name="aboutSimulRealLife">De/d\'Simultanschpiler*i gaht von Tisch zu Tisch und 
-schpillt a jedem Brätt jeweils ein einzigen Zug.</string>
-  <string name="aboutSimulRules">Wänn das Simultan afangt, schtartet jede/i 
-Gägner*i es Schpil gäge de/d\'Simultanschpiler*i. 
-De Event ändet, wenn alli Schpil beändet sind.</string>
+  <string name="aboutSimulRealLife">De/d\'Simultanschpiler*i gaht jewils vu eim Brätt 
+zum Nächschte und macht immer nu ein Zug.</string>
+  <string name="aboutSimulRules">Bi Simultanschach schpillt jede/i Gägner*i 
+sini Partie gäge de/d\'Simultanschpiler*i 
+und es ändet, wän alli Schpil fertig sind.</string>
   <string name="aboutSimulSettings">Zugsrücknahme, zuesätzlichi Zit oder Revanche 
 gits nöd und es isch nie g\'wertet.</string>
   <string name="create">Erschtelle</string>

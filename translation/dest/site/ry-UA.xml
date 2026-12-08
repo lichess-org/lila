@@ -868,9 +868,12 @@
   <string name="theme">Тема</string>
   <string name="light">Світлый</string>
   <string name="dark">Темный</string>
+  <string name="picture">Фотька</string>
   <string name="deviceTheme">Сістемна тема</string>
   <string name="board">Дощка</string>
   <string name="size">Розмір</string>
+  <string name="opacity">Прозрачность</string>
+  <string name="contrast">Контраст</string>
   <string name="hue">Тон</string>
   <string name="pieceSet">Тема фіґур</string>
   <string name="usernameAlreadyUsed">Сисе имня уже занято, попробуйте другоє.</string>
@@ -954,9 +957,12 @@
   <string name="switchSides">Перемінити бук</string>
   <string name="stats">Стата</string>
   <string name="online" comment="status of a user">у сіті</string>
+  <string name="offline" comment="status of a user">не у сіті</string>
   <string name="search">Гляданя</string>
   <string name="tags">Міткы</string>
+  <string name="settings">Штімованя</string>
   <string name="boards">Дощкы</string>
   <string name="write">Написати</string>
+  <string name="preview">Передвид</string>
   <string name="done">Готово</string>
 </resources>
