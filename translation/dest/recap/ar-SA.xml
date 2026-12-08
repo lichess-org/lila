@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 	<string name="hiUser" comment="%s is the title+username e.g. 'GM ABC' or simply ABC if there is no title">أهلاً, %s</string>
-	<string name="awaitQuestion" comment="Displayed while waiting for results">ماذا كنت حتى تفعل في هذا العام؟</string>
-	<string name="initTitle">يا لها من سنة الشطرنج التي قمتي بها!</string>
-	<string name="noGamesText">لم تلعب أي ألعاب هذا العام.</string>
+	<string name="awaitQuestion" comment="Displayed while waiting for results">ما الذي أنجزته خلال هذا العام؟</string>
+	<string name="initTitle">يا له من عام حافل بالشطرنج!</string>
+	<string name="noGamesText">لم تلعب أي مباريات هذا العام.</string>
 	<string name="gamesYouWon" comment="%s is the number of games won">وفزت بـ %s!</string>
-	<string name="gamesNextQuestion">ماذا تطلب الوصول إلى هنا؟</string>
+	<string name="gamesNextQuestion">كم استغرق منك تحقيق ذلك؟</string>
 	<string name="timeSpentPlaying" comment="Title above a clock and the time the user spent playing chess this year">الوقت المستغرق في اللعب</string>
 	<string name="timeDedication" comment="Shown to players who played more than 10 days of chess this year">هذا هو التفاني الحقيقي!</string>
 	<string name="timeEveryMinuteCounted" comment="Shown to players who played between 5 and 10 days of chess this year">كل دقيقة من تلك الدقائق كانت محسوبة.</string>
@@ -20,15 +20,15 @@
 	</plurals>
 	<string name="timeHowManyMoves">كم عدد التحركات التي لعبتها في كل ذلك الوقت؟</string>
 	<plurals name="nbMovesPlayed">
-		<item quantity="zero">%s حركة لُعِبَةْ</item>
-		<item quantity="one">%s حركة لُعِبَةْ</item>
-		<item quantity="two">%s حركتين لُعِبَةْ</item>
-		<item quantity="few">%s حركات لُعِبَةْ</item>
-		<item quantity="many">%s حركات لُعِبَةْ</item>
-		<item quantity="other">%s حركات لُعِبَةْ</item>
+		<item quantity="zero">%s نقلة لعبت</item>
+		<item quantity="one">%s نقلة لعبت</item>
+		<item quantity="two">%s نقلة لعبت</item>
+		<item quantity="few">%s نقلات لعبت</item>
+		<item quantity="many">%s نقلات لعبت</item>
+		<item quantity="other">%s نقلة لعبت</item>
 	</plurals>
-	<string name="movesOfWoodPushed" comment="%s is a weight in grams, kilograms, ounces or pounds">هذا %s جراما من الخشب حركته!</string>
-	<string name="movesStandardPiecesWeight">وزن القطع الطبيعي حوالي 40 غرام لكل</string>
+	<string name="movesOfWoodPushed" comment="%s is a weight in grams, kilograms, ounces or pounds">هذا يعادل وزن %s حركته من الخشب!</string>
+	<string name="movesStandardPiecesWeight">تزن قطع الشطرنج القياسية نحو 40 غرامًا لكل قطعة</string>
 	<string name="movesStandardPiecesWeightImperial">يزن كلٌّ من قطع الشطرنج القياسية نحو 1.4 أونصة</string>
 	<plurals name="movesGrandPianos" comment="%s is a number of grand pianos weighing about 450kg each">
 		<item quantity="zero">ما يعادل تقريبًا وزن %s من آلة البيانو الكبيرة</item>
@@ -39,27 +39,27 @@
 		<item quantity="other">ما يعادل تقريبًا وزن %s من آلات البيانو الكبيرة</item>
 	</plurals>
 	<plurals name="nbMoves">
-		<item quantity="zero">%s حركة</item>
-		<item quantity="one">%s حركة</item>
-		<item quantity="two">%s حركتين</item>
-		<item quantity="few">%s حركات</item>
-		<item quantity="many">%s حركات</item>
-		<item quantity="other">%s حركات</item>
+		<item quantity="zero">%s نقلة</item>
+		<item quantity="one">%s نقلة</item>
+		<item quantity="two">%s نقلة</item>
+		<item quantity="few">%s نقلات</item>
+		<item quantity="many">%s نقلة</item>
+		<item quantity="other">%s نقلة</item>
 	</plurals>
 	<plurals name="nbGamesAnalysedByStockfish" comment="%s is a number of games that got a computer analysis, shown with how many moves, games and players Lichess sees in a few minutes">
 		<item quantity="zero">%s مباراة حلّلها محرّك ستوكفيش</item>
 		<item quantity="one">%s مباراة حلّلها محرّك ستوكفيش</item>
 		<item quantity="two">%s مباراة حلّلها محرّك ستوكفيش</item>
 		<item quantity="few">%s مباريات حلّلها محرّك ستوكفيش</item>
-		<item quantity="many">%s مباريات حلّلها محرّك ستوكفيش</item>
+		<item quantity="many">%s مباراة حلّلها محرّك ستوكفيش</item>
 		<item quantity="other">%s مباريات حلّلها محرّك ستوكفيش</item>
 	</plurals>
 	<plurals name="nbNewGames" comment="%s is a number of games started, shown with how many moves, players and students Lichess sees in a few minutes">
-		<item quantity="zero">%s مباريات جديدة</item>
+		<item quantity="zero">%s مباراة جديدة</item>
 		<item quantity="one">%s مباراة جديدة</item>
 		<item quantity="two">%s مباريات جديدة</item>
 		<item quantity="few">%s مباريات جديدة</item>
-		<item quantity="many">%s مباريات جديدة</item>
+		<item quantity="many">%s مباراة جديدة</item>
 		<item quantity="other">%s مباريات جديدة</item>
 	</plurals>
 	<string name="mostFrequentOpponents">أكثر خصومك تكرارًا</string>
@@ -109,9 +109,9 @@
 	<string name="puzzlesYouSolvedOnFirstTry" comment="%s is a number of puzzles">حللتَ %s منها من المحاولة الأولى!</string>
 	<string name="puzzlesFirstTry" comment="Legend of a chart: puzzles solved on the first try">المحاولة الأولى</string>
 	<string name="puzzlesAnotherGo" comment="Legend of a chart: puzzles that were not solved on the first try">احتجت إلى محاولة أخرى</string>
-	<string name="sourcesTitle">أين وجدت الألعاب؟</string>
-	<string name="perfsTitle">ما هي تحكمات الوقت والمتغيرات التي لعبت بها؟</string>
-	<string name="malwareNoneLoaded" comment="%s is 0">تم تحميل %s من الإعلانات و التتبع</string>
+	<string name="sourcesTitle">أين كنت تبحث عن مبارياتك؟</string>
+	<string name="perfsTitle">ما أنظمة الوقت وأنواع الشطرنج التي لعبتها؟</string>
+	<string name="malwareNoneLoaded" comment="%s is 0">%s تم تحميلها من الإعلانات وأدوات التتبّع</string>
 	<string name="malwareAds" comment="Label of something Lichess blocks or doesn't do">الإعلانات</string>
 	<string name="malwareTrackers" comment="Label of something Lichess blocks or doesn't do">المتتبعون</string>
 	<string name="malwareDataBrokers" comment="Label of something Lichess blocks or doesn't do">وسطاء البيانات</string>
@@ -119,7 +119,7 @@
 	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">الحواجز المدفوعة</string>
 	<string name="malwareNoSell">لم نبع بياناتك الشخصية</string>
 	<string name="malwareNoAbuse">لم نستخدم جهازك ضدك</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s لُعْبَة لعبت على Lichess في %2$s</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s مباراة لُعبت على ليشيس في %2$s</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s منهم كانوا لك.</string>
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">أنت</string>
 	<string name="thanksTitle">شكرا لك على اللعب على Lichess!</string>
@@ -127,7 +127,7 @@
 	<string name="shareableTitleLichess" comment="%s is the current year">ملخّصي السنوي على Lichess لعام %s</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">الوقت المقضي في اللعب</string>
 	<string name="shareableMostPlayedOpponent">الخَصْم الأكثر لعبا</string>
-	<string name="shareableFavouriteVariant">البديل المفضل</string>
+	<string name="shareableFavouriteVariant">نوع الشطرنج المفضّل</string>
 	<string name="shareableFavouriteTimeControl">تحكم الوقت المفضل</string>
 	<string name="shareableFavouriteFirstMove">نقلتك الافتتاحية المفضّلة</string>
 	<plurals name="shareableNbPuzzlesSolved">
@@ -170,7 +170,7 @@
 	</plurals>
 	<string name="donateNotToday">ليس اليوم</string>
 	<string name="donateAnotherAmount" comment="Link to the donation page, where any amount can be chosen">التبرع بمبلغ آخر</string>
-	<string name="donateCharity">مؤسسة خيرية. Lichess.</string>
+	<string name="donateCharity">ليشيس مؤسسة خيرية.</string>
 	<string name="donateUptimeCosts" comment="%1$s is a duration e.g. '5 minutes'. %2$s is an amount of money e.g. '$7.50'">يكلّفنا إبقاء Lichess قيد التشغيل لمدة %1$s، في جميع أنحاء العالم، مبلغ %2$s.</string>
 	<string name="donateSameAs" comment="%s is something that costs about the same, e.g. 'a Starbucks coffee in New York'">هذا يعادل تقريبًا %s</string>
 	<string name="donateAnchorNewYork">كوب لاتيه في مدينة نيويورك</string>
@@ -186,5 +186,5 @@
 	<string name="donateReplay">إعادة عرض ملخّصي</string>
 	<string name="donateChangedMyMind">غيّرت رأيي</string>
 	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Lichess ملخّصك السنوي على</string>
-	<string name="recapReady" comment="%s is the year of the recap">موجز %s الخاص بك مُعَدّ!</string>
+	<string name="recapReady" comment="%s is the year of the recap">ملخّصك السنوي لعام %s جاهز!</string>
 </resources>
