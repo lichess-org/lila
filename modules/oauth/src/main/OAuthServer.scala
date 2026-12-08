@@ -4,7 +4,7 @@ import com.softwaremill.tagging.*
 import play.api.mvc.Result
 import scalalib.net.{ Bearer, UserAgent }
 
-import lila.common.{ ClientName, HTTPRequest }
+import lila.common.HTTPRequest
 import lila.memo.SettingStore
 
 final class OAuthServer(
@@ -18,10 +18,10 @@ final class OAuthServer(
 
   private type Signature = Option[String]
 
-  def authReq(accepted: EndpointScopes)(using req: Req)(using ClientName): AccessFu =
+  def authReq(accepted: EndpointScopes)(using req: Req): AccessFu =
     val res = for
       bearer <- HTTPRequest.bearer.raiseIfNone(MissingAuthorizationHeader)
-      res <- auth(bearer, accepted, req.some)
+      res <- auth(bearer, accepted)
       _ <- checkOauthUaUser(res, HTTPRequest.userAgent(req)).raiseIfSome(funit)
     yield res
     res.onComplete(x => monitorAuth(x.isSuccess))
@@ -29,9 +29,8 @@ final class OAuthServer(
 
   def auth(
       bearer: (Bearer, Signature),
-      accepted: EndpointScopes,
-      andLogReq: Option[Req]
-  )(using client: ClientName): AccessFu = for
+      accepted: EndpointScopes
+  ): AccessFu = for
     at <- getTokenFromSignedBearer(bearer)
     at <- at.raiseIfNone(NoSuchToken)
     _ <- raiseIf(!accepted.isEmpty && !accepted.compatible(at.scopes)):
@@ -40,22 +39,15 @@ final class OAuthServer(
     u <- u.raiseIfNone(NoSuchUser)
     u <- u.left.map(_ => EmailUnconfirmed).raiseIfLeft
     blocked = at.clientOrigin.exists(origin => originBlocklist.get().value.exists(origin.value.contains))
-    _ =
-      for
-        req <- andLogReq
-        if blocked || (u.isnt(UserId.explorer) && !client.isPlaybot)
-        verb = if blocked then "block" else "auth"
-        msg = s"$verb ${at.clientOrigin | "-"} as ${u.username} ${HTTPRequest.print(using req).take(200)}"
-      do logger.info(msg)
     _ <- raiseIf(blocked)(OriginBlocked)
   yield OAuthScope.Access(OAuthScope.Scoped(u, at.scopes), at.tokenId)
 
-  def authBoth(scopes: EndpointScopes, req: Req)(
+  def authBoth(scopes: EndpointScopes)(
       token1: Bearer,
       token2: Bearer
-  )(using ClientName): FuRaise[AuthError, (User, User)] = for
-    auth1 <- auth(token1 -> none, scopes, req.some)
-    auth2 <- auth(token2 -> none, scopes, req.some)
+  ): FuRaise[AuthError, (User, User)] = for
+    auth1 <- auth(token1 -> none, scopes)
+    auth2 <- auth(token2 -> none, scopes)
     _ <- raiseIf(auth1.user.is(auth2.user))(OneUserWithTwoTokens)
   yield auth1.user -> auth2.user
 

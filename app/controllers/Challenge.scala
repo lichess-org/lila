@@ -227,7 +227,7 @@ final class Challenge(env: Env) extends LilaController(env):
                               val required = OAuthScope.select(_.Challenge.Write).into(EndpointScopes)
                               allow:
                                 for
-                                  access <- env.oAuth.server.auth(bearer -> none, required, ctx.req.some)
+                                  access <- env.oAuth.server.auth(bearer -> none, required)
                                   _ <- raiseIf(!pov.opponent.isUser(access.me)):
                                     OAuthServer.AuthError("Not the opponent token")
                                 yield
@@ -255,12 +255,12 @@ final class Challenge(env: Env) extends LilaController(env):
             then
               getAs[Bearer]("token1")
                 .map(_ -> none)
-                .traverse(env.oAuth.server.auth(_, accepted, req.some))
+                .traverse(env.oAuth.server.auth(_, accepted))
                 .map:
                   _.exists(a => game.hasUserId(a.scoped.user.id)).option(startNow)
             else
               (getAs[Bearer]("token1"), getAs[Bearer]("token2"))
-                .mapN(env.oAuth.server.authBoth(accepted, req))
+                .mapN(env.oAuth.server.authBoth(accepted))
                 .so:
                   _.map: (u1, u2) =>
                     game.hasUserIds(u1.id, u2.id).option(startNow)

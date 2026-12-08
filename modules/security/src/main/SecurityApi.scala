@@ -9,7 +9,7 @@ import reactivemongo.api.bson.*
 import scalalib.SecureRandom
 
 import lila.common.Form.into
-import lila.common.{ ClientName, HTTPRequest }
+import lila.common.HTTPRequest
 import lila.core.email.UserStrOrEmail
 import lila.core.id.SessionId
 import lila.core.misc.oauth.AccessTokenId
@@ -193,7 +193,7 @@ final class SecurityApi(
   private def isXhrFromEmbed(using req: Req) =
     HTTPRequest.isXhr(req) && HTTPRequest.referer.exists(_.contains(s"${req.host}/embed/"))
 
-  def oauthScoped(required: lila.oauth.EndpointScopes)(using Req, ClientName): OAuthServer.AuthFu =
+  def oauthScoped(required: lila.oauth.EndpointScopes)(using Req): OAuthServer.AuthFu =
     oAuthServer
       .authReq(required)
       .map: access =>
