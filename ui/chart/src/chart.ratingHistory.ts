@@ -4,6 +4,7 @@ import {
   type Point,
   type ChartConfiguration,
   type PointStyle,
+  type Plugin,
   Chart,
   PointElement,
   LinearScale,
@@ -17,11 +18,9 @@ import dayjs from 'dayjs';
 import dayOfYear from 'dayjs/plugin/dayOfYear';
 import duration from 'dayjs/plugin/duration';
 import utc from 'dayjs/plugin/utc';
-import { create as createSlider, type Options, PipsMode } from 'nouislider';
 
 import { memoize } from 'lib';
 import { perfName } from 'lib/game/perf';
-import { pubsub } from 'lib/pubsub';
 
 import { fontColor, fontFamily, gridColor, hoverBorderColor, tooltipBgColor } from './index';
 import type { PerfRatingHistory, PerfOrPuzzle } from './interface';
@@ -39,7 +38,9 @@ type ChartPerf = {
   symbol: PointStyle;
 };
 
-type TimeButton = 'all' | '1y' | 'YTD' | '6m' | '3m' | '1m';
+type TimeButtonRanges = 'all' | '1y' | 'YTD' | '6m' | '3m' | '1m';
+type TimeButton = { t: TimeButtonRanges; duration: duration.Duration };
+type Drag = { kind: 'create' | 'move' | 'start' | 'end'; x: number; range: [number, number] };
 
 Chart.register(PointElement, LinearScale, TimeScale, Tooltip, LineController, LineElement, zoomPlugin);
 Chart.defaults.font = fontFamily();
@@ -105,6 +106,41 @@ function renderChart({ data, singlePerfName }: Opts) {
   const threeMonthsAgo = endDate.subtract(3, 'M');
   const initial = startDate < threeMonthsAgo ? threeMonthsAgo : startDate;
   let zoomedOut = initial.isSame(threeMonthsAgo);
+  let brushRange: [number, number] = [initial.valueOf(), endDate.valueOf()];
+  const brushCanvas = document.querySelector<HTMLCanvasElement>('canvas.rating-history-brush');
+  if (!brushCanvas) return;
+
+  const brushPlugin: Plugin<'line'> = {
+    id: 'rating-history-brush',
+    beforeDatasetsDraw(chart) {
+      const { ctx, chartArea, scales } = chart;
+      const left = Math.max(chartArea.left, scales.x.getPixelForValue(brushRange[0]));
+      const right = Math.min(chartArea.right, scales.x.getPixelForValue(brushRange[1]));
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(chartArea.left, chartArea.top, chartArea.width, chartArea.height);
+      ctx.clip();
+      ctx.fillStyle = 'rgba(127, 127, 127, 0.24)';
+      ctx.fillRect(chartArea.left, chartArea.top, Math.max(0, left - chartArea.left), chartArea.height);
+      ctx.fillRect(right, chartArea.top, Math.max(0, chartArea.right - right), chartArea.height);
+      ctx.strokeStyle = gridColor;
+      ctx.lineWidth = 1;
+      ctx.strokeRect(chartArea.left + 0.5, chartArea.top + 0.5, chartArea.width - 1, chartArea.height - 1);
+      ctx.strokeStyle = 'rgba(127, 127, 127, 0.8)';
+      ctx.beginPath();
+      ctx.moveTo(left, chartArea.top);
+      ctx.lineTo(left, chartArea.bottom);
+      ctx.moveTo(right, chartArea.top);
+      ctx.lineTo(right, chartArea.bottom);
+      ctx.stroke();
+      ctx.restore();
+    },
+  };
+
+  const syncBrush = (min: number, max: number) => {
+    brushRange = [min, max];
+    Chart.getChart(brushCanvas)?.update('none');
+  };
 
   const config: ChartConfiguration<'line'> = {
     type: 'line',
@@ -171,11 +207,14 @@ function renderChart({ data, singlePerfName }: Opts) {
               $el.addClass('panning');
               return true; // why
             },
-            onPan: () => pubsub.emit('chart.panning'),
+            onPan: ctx => syncBrush(ctx.chart.scales.x.min, ctx.chart.scales.x.max),
             onPanComplete: ctx => {
               toggleEvents(ctx.chart as Chart<'line'>, false);
               $el.removeClass('panning');
             },
+          },
+          zoom: {
+            onZoom: ctx => syncBrush(ctx.chart.scales.x.min, ctx.chart.scales.x.max),
           },
           limits: {
             x: {
@@ -210,89 +249,166 @@ function renderChart({ data, singlePerfName }: Opts) {
   };
 
   const chart = new Chart($el[0] as HTMLCanvasElement, config);
-  const handlesSlider = $('#time-range-slider')[0];
-  let yearPips = [];
-  for (let i = startDate; i.isBefore(endDate); i = i.add(1, 'd')) {
-    if (i.date() === 1 && i.month() === 0) yearPips.push(i);
-  }
-  if (yearPips.length >= 7) yearPips = yearPips.filter((_, i) => i % 2 === 0);
-  const opts: Options = {
-    start: [initial.valueOf(), endDate.valueOf()],
-    connect: true,
-    margin: 1000 * 60 * 60 * 24 * 7,
-    direction: 'ltr',
-    behaviour: 'drag',
-    step: oneDay * 7,
-    range: {
-      min: startDate.valueOf(),
-      max: endDate.valueOf(),
+  const brushChart = new Chart(brushCanvas, {
+    type: 'line',
+    data: {
+      datasets: weeklyData.ds.map(ds => ({
+        ...ds,
+        pointRadius: 0,
+        pointHoverRadius: 0,
+        borderWidth: 0.6,
+      })),
     },
-    pips: {
-      mode: PipsMode.Values,
-      values: yearPips.map(y => y.valueOf()),
-      filter: (val, tpe) => (tpe === 1 ? val : -1),
-      format: {
-        to: val => dayjs.utc(val).format('YYYY'),
+    options: {
+      animation: false,
+      maintainAspectRatio: false,
+      responsive: true,
+      parsing: false,
+      normalized: true,
+      interaction: { mode: 'nearest', axis: 'x', intersect: false },
+      scales: {
+        x: {
+          type: 'time',
+          min: startDate.valueOf(),
+          max: endDate.valueOf(),
+          grid: { display: false },
+          border: { display: false },
+          ticks: { color: fontColor, maxTicksLimit: 6, maxRotation: 0, minRotation: 0 },
+        },
+        y: { display: false },
+      },
+      plugins: {
+        legend: { display: false },
+        tooltip: { enabled: false },
       },
     },
-  };
-  if (handlesSlider) {
-    const slider = createSlider(handlesSlider, opts);
-    const slide = (values: (number | string)[]) => {
-      $('.time-selector-buttons button').removeClass('active');
-      if ($el.hasClass('panning')) return;
-      const [min, max] = values.map(Number);
-      // Downsample data for ranges > 2 years. For performance as well as aesthetics.
-      const yearDiff = (max: number, min: number) => dayjs.utc(max).diff(min, 'year');
-      const chartYear = yearDiff(chart.scales.x.max, chart.scales.x.min);
-      const sliderYear = yearDiff(max, min);
-      if (Math.abs(chartYear - sliderYear) >= 1) {
-        zoomedOut = sliderYear >= 2;
-        const newDs = zoomedOut ? (sliderYear >= 4 ? biweeklyData.ds : weeklyData.ds) : allData.ds;
-        if (newDs !== chart.data.datasets) chart.data.datasets = newDs;
-        chart.update('none');
-      }
-      if (chart.scales.x.min !== min || chart.scales.x.max !== max) chart.zoomScale('x', { min, max });
-    };
-    slider.on('update', slide);
-    // Disable events while dragging for a slight performance boost
-    slider.on('start', () => toggleEvents(chart, true));
-    slider.on('end', () => toggleEvents(chart, false));
-    pubsub.on('chart.panning', () => {
-      slider.set([chart.scales.x.min, chart.scales.x.max], false, true);
-    });
-    $el[0]!.style.touchAction = 'pan-y';
-    const activeIfDuration = (d: duration.Duration) => (initial.isSame(endDate.subtract(d)) ? 'active' : '');
-    const timeBtn = (b: { t: TimeButton; duration: duration.Duration }) =>
-      `<button class = "btn-rack__btn ${activeIfDuration(b.duration)}">${b.t}</button>`;
+    plugins: [brushPlugin],
+  });
 
-    const buttons: { t: TimeButton; duration: duration.Duration }[] = [
-      { t: '1m', duration: dayjs.duration(1, 'months') },
-      { t: '3m', duration: dayjs.duration(3, 'months') },
-      { t: '6m', duration: dayjs.duration(6, 'months') },
-      { t: 'YTD', duration: dayjs.duration(endDate.dayOfYear(), 'd') },
-      { t: '1y', duration: dayjs.duration(1, 'y') },
-      { t: 'all', duration: dayjs.duration(endDate.diff(startDate, 'd'), 'd') },
-    ];
-    const btnClick = (min: number) => {
-      $('.time-selector-buttons .button').removeClass('active');
-      slider.set([min, endDate.valueOf()]);
-      chart.zoomScale('x', { min, max: endDate.valueOf() });
-    };
-    $('.time-selector-buttons')
-      .html(
-        buttons
-          .filter(b => startDate.isBefore(endDate.subtract(b.duration)) || b.t === 'all')
-          .map(b => timeBtn(b))
-          .join(''),
-      )
-      .on('mousedown', 'button', function (this: HTMLButtonElement) {
-        const min = buttons.find(b => b.t === this.textContent);
-        if (min) btnClick(Math.max(startDate.valueOf(), endDate.subtract(min.duration).valueOf()));
+  const domainMin = startDate.valueOf();
+  const domainMax = endDate.valueOf();
+  const minRange = Math.min(oneDay * 7, domainMax - domainMin);
+  const clampRange = (min: number, max: number): [number, number] => {
+    min = Math.max(domainMin, Math.min(min, domainMax - minRange));
+    max = Math.max(min + minRange, Math.min(max, domainMax));
+    return [min, max];
+  };
+
+  const updateRange = (min: number, max: number) => {
+    [min, max] = clampRange(min, max);
+    $('.time-selector-buttons button').removeClass('active');
+    const yearDiff = (later: number, earlier: number) => dayjs.utc(later).diff(earlier, 'year');
+    const chartYear = yearDiff(chart.scales.x.max, chart.scales.x.min);
+    const selectedYear = yearDiff(max, min);
+    if (Math.abs(chartYear - selectedYear) >= 1) {
+      zoomedOut = selectedYear >= 2;
+      const newDs = zoomedOut ? (selectedYear >= 4 ? biweeklyData.ds : weeklyData.ds) : allData.ds;
+      if (newDs !== chart.data.datasets) chart.data.datasets = newDs;
+      chart.update('none');
+    }
+    syncBrush(min, max);
+    if (chart.scales.x.min !== min || chart.scales.x.max !== max) chart.zoomScale('x', { min, max });
+  };
+
+  let drag: Drag | undefined;
+
+  const pixelX = (event: PointerEvent) => {
+    const rect = brushCanvas.getBoundingClientRect();
+    return ((event.clientX - rect.left) / rect.width) * brushChart.width;
+  };
+  const brushValue = (event: PointerEvent) => brushChart.scales.x.getValueForPixel(pixelX(event));
+  const onPointerDown = (event: PointerEvent) => {
+    const x = pixelX(event);
+    const area = brushChart.chartArea;
+    if (x < area.left || x > area.right) return;
+    const value = brushValue(event);
+    if (value === undefined) return;
+    const left = brushChart.scales.x.getPixelForValue(brushRange[0]);
+    const right = brushChart.scales.x.getPixelForValue(brushRange[1]);
+    const kind =
+      Math.abs(x - left) <= 8
+        ? 'start'
+        : Math.abs(x - right) <= 8
+          ? 'end'
+          : x > left && x < right
+            ? 'move'
+            : 'create';
+    drag = { kind, x: value, range: [...brushRange] };
+    brushCanvas.setPointerCapture(event.pointerId);
+    brushCanvas.classList.add('dragging');
+    toggleEvents(chart, true);
+    event.preventDefault();
+  };
+  const onPointerMove = (event: PointerEvent) => {
+    if (!drag) {
+      const x = pixelX(event);
+      const left = brushChart.scales.x.getPixelForValue(brushRange[0]);
+      const right = brushChart.scales.x.getPixelForValue(brushRange[1]);
+      brushCanvas.style.cursor =
+        Math.abs(x - left) <= 8 || Math.abs(x - right) <= 8
+          ? 'ew-resize'
+          : x > left && x < right
+            ? 'grab'
+            : 'crosshair';
+      return;
+    }
+
+    const value = brushValue(event);
+    if (value === undefined) return;
+
+    const delta = value - drag.x;
+    const [start, end] = drag.range;
+
+    if (drag.kind === 'move') updateRange(start + delta, end + delta);
+    else if (drag.kind === 'start') updateRange(value, end);
+    else if (drag.kind === 'end') updateRange(start, value);
+    else if (value >= drag.x) updateRange(drag.x, Math.max(value, drag.x + minRange));
+    else updateRange(Math.min(value, drag.x - minRange), drag.x);
+  };
+
+  const onPointerUp = (event: PointerEvent) => {
+    if (!drag) return;
+    drag = undefined;
+    brushCanvas.classList.remove('dragging');
+    toggleEvents(chart, false);
+    if (brushCanvas.hasPointerCapture(event.pointerId)) brushCanvas.releasePointerCapture(event.pointerId);
+  };
+
+  brushCanvas.addEventListener('pointerdown', onPointerDown);
+  brushCanvas.addEventListener('pointermove', onPointerMove);
+  brushCanvas.addEventListener('pointerup', onPointerUp);
+  brushCanvas.addEventListener('pointercancel', onPointerUp);
+  brushCanvas.style.touchAction = 'none';
+  $el[0]!.style.touchAction = 'pan-y';
+
+  const activeIfDuration = (d: duration.Duration) => (initial.isSame(endDate.subtract(d)) ? 'active' : '');
+  const timeBtn = (b: TimeButton) =>
+    `<button class = "btn-rack__btn ${activeIfDuration(b.duration)}">${b.t}</button>`;
+  const buttons: TimeButton[] = [
+    { t: '1m', duration: dayjs.duration(1, 'months') },
+    { t: '3m', duration: dayjs.duration(3, 'months') },
+    { t: '6m', duration: dayjs.duration(6, 'months') },
+    { t: 'YTD', duration: dayjs.duration(endDate.dayOfYear(), 'd') },
+    { t: '1y', duration: dayjs.duration(1, 'y') },
+    { t: 'all', duration: dayjs.duration(endDate.diff(startDate, 'd'), 'd') },
+  ];
+
+  $('.time-selector-buttons')
+    .html(
+      buttons
+        .filter(b => startDate.isBefore(endDate.subtract(b.duration)) || b.t === 'all')
+        .map(b => timeBtn(b))
+        .join(''),
+    )
+    .on('mousedown', 'button', function (this: HTMLButtonElement) {
+      const selected = buttons.find(b => b.t === this.textContent);
+      if (selected) {
+        const min = Math.max(startDate.valueOf(), endDate.subtract(selected.duration).valueOf());
+        updateRange(min, endDate.valueOf());
         this.classList.add('active');
-      });
-    chart.zoomScale('x', { min: initial.valueOf(), max: endDate.valueOf() });
-  }
+      }
+    });
+  chart.zoomScale('x', { min: initial.valueOf(), max: endDate.valueOf() });
 }
 
 function makeDatasets(step: number, { data, singlePerfName }: Opts, singlePerfIndex: number) {

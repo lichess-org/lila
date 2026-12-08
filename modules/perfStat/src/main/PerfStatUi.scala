@@ -73,7 +73,7 @@ final class PerfStatUi(helpers: Helpers)(communityMenu: Context ?=> Frag):
       div(cls := "time-selector-buttons"),
       spinner,
       div(cls := "chart-container")(canvas(cls := "rating-history")),
-      div(id := "time-range-slider")
+      div(cls := "rating-history-brush-container")(canvas(cls := "rating-history-brush"))
     )
   )
 

@@ -8,8 +8,7 @@
     "chartjs-plugin-datalabels": "^2.2.0",
     "chartjs-plugin-zoom": "^2.2.0",
     "dayjs": "^1.11.19",
-    "lib": "workspace:*",
-    "nouislider": "^15.8.1"
+    "lib": "workspace:*"
   },
   "build": {
     "bundle": "src/chart.*ts"
