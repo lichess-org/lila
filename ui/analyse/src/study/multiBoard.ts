@@ -134,7 +134,7 @@ export function view(ctrl: MultiBoardCtrl, study: StudyCtrl): MaybeVNode {
         ctrl.relay &&
           cmnToggleWrapProp({
             id: 'multiboard-pinned',
-            name: 'Pinned',
+            name: i18n.broadcast.pinned,
             prop: ctrl.pinned,
             redraw: ctrl.redraw,
           }),
@@ -185,7 +185,7 @@ export function view(ctrl: MultiBoardCtrl, study: StudyCtrl): MaybeVNode {
                 click: () => ctrl.relay?.openTab('players'),
               },
             },
-            'Pin broadcast players to show only their games here',
+            i18n.broadcast.pinPlayersHint,
           ),
         )
       : undefined,

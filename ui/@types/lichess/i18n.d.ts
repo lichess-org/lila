@@ -411,8 +411,12 @@ interface I18n {
     permanentlyDeleteRound: string;
     /** Permanently delete this tournament, including all rounds and games? */
     permanentlyDeleteTournament: string;
+    /** Pinned */
+    pinned: string;
     /** Pin player */
     pinPlayer: string;
+    /** Pin broadcast players to show only their games here */
+    pinPlayersHint: string;
     /** Quarterfinals */
     quarterfinals: string;
     /** Rating diff */
