@@ -249,7 +249,7 @@ interface I18nFormat {
   asArray: <T>(...args: T[]) => (T | string)[]; // vdom
 }
 interface I18nPlural {
-  (quantity: number, ...args: (string | number)[]): string; // pluralSame
+  (quantity: number | string, ...args: (string | number)[]): string; // pluralSame
   asArray: <T>(quantity: number, ...args: T[]) => (T | string)[]; // vdomPlural / plural
 }
 interface I18n {
