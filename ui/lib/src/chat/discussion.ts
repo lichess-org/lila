@@ -1,5 +1,7 @@
 import { blurIfEscape } from '@/common';
+import { licon } from '@/licon';
 import { pubsub } from '@/pubsub';
+import * as enhance from '@/richText';
 import { tempStorage } from '@/storage';
 import {
   type VNode,
@@ -15,11 +17,11 @@ import {
   div,
   li,
   span,
+  type MaybeVNode,
+  type MaybeVNodes,
 } from '@/view';
 import { userLink } from '@/view/userLink';
 
-import { licon } from '../licon';
-import * as enhance from '../richText';
 import type { ChatCtrl } from './chatCtrl';
 import type { Line, PositionRef } from './interfaces';
 import { lineAction as modLineAction, flagReport } from './moderation';
@@ -30,14 +32,7 @@ const whisperRegex = /^\/[wW](?:hisper)?\s/;
 const scrollState = { pinToBottom: true, lastScrollTop: 0 };
 let resizeObserver: ResizeObserver | null = null;
 
-const scrollToBottom = (el: HTMLElement, smooth: boolean): void => {
-  if (document.hidden || !smooth) el.scrollTop = el.scrollHeight;
-  else if (el.scrollTop + el.clientHeight < el.scrollHeight)
-    el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
-  scrollState.lastScrollTop = el.scrollTop;
-};
-
-export default function (ctrl: ChatCtrl): Array<VNode | undefined> {
+export default function (ctrl: ChatCtrl): MaybeVNodes {
   if (!ctrl.chatEnabled()) return [];
   const hasMod = !!ctrl.moderation;
   const vnodes = [
@@ -101,19 +96,28 @@ export default function (ctrl: ChatCtrl): Array<VNode | undefined> {
   return vnodes;
 }
 
-function renderInput(ctrl: ChatCtrl): VNode | undefined {
+const scrollToBottom = (el: HTMLElement, smooth: boolean): void => {
+  if (document.hidden || !smooth) el.scrollTop = el.scrollHeight;
+  else if (el.scrollTop + el.clientHeight < el.scrollHeight)
+    el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
+  scrollState.lastScrollTop = el.scrollTop;
+};
+
+function getInputPlaceholder(ctrl: ChatCtrl): string {
+  if (ctrl.vm.timeout) return i18n.site.youHaveBeenTimedOut;
+  if (ctrl.opts.blind) return 'Chat';
+  return i18n.site.talkInChat;
+}
+
+function renderInput(ctrl: ChatCtrl): MaybeVNode {
   if (!ctrl.vm.writeable) return undefined;
   if ((ctrl.data.loginRequired && !ctrl.data.userId) || ctrl.data.restricted)
     return input('text')('.mchat__say', {
       placeholder: i18n.site.loginToChat,
       disabled: true,
     });
-  let placeholder: string;
-  if (ctrl.vm.timeout) placeholder = i18n.site.youHaveBeenTimedOut;
-  else if (ctrl.opts.blind) placeholder = 'Chat';
-  else placeholder = i18n.site.talkInChat;
   const say = input('text')('.mchat__say', {
-    placeholder,
+    placeholder: getInputPlaceholder(ctrl),
     autocomplete: 'off',
     enterkeyhint: 'send',
     maxlength: 140,
