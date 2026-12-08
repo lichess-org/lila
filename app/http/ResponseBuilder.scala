@@ -73,7 +73,7 @@ trait ResponseBuilder(using Executor)
         case None => negotiate(html, api(ApiVersion.mobile))
 
   def negotiate(html: => Fu[Result], json: => Fu[Result])(using ctx: Context): Fu[Result] = {
-    if HTTPRequest.acceptsJson(ctx.req) then json
+    if HTTPRequest.acceptsJson(ctx.req) || HTTPRequest.acceptsNdJson(ctx.req) then json
     else if ctx.isOAuth then
       if HTTPRequest.accepts(ctx.req).forall(_ == "*/*") then json
       else
