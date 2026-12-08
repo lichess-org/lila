@@ -226,13 +226,13 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
         h2(cls := "text", dataIcon := perfType.icon)(name),
         ul(
           fws.yearly.map: w =>
-            freqWinner(w, "Yearly"),
+            freqWinner(w, trans.arena.yearly.txt()),
           fws.monthly.map: w =>
-            freqWinner(w, "Monthly"),
+            freqWinner(w, trans.arena.monthly.txt()),
           fws.weekly.map: w =>
-            freqWinner(w, "Weekly"),
+            freqWinner(w, trans.arena.weekly.txt()),
           fws.daily.map: w =>
-            freqWinner(w, "Daily")
+            freqWinner(w, trans.arena.daily.txt())
         )
       )
 
@@ -248,7 +248,7 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
         )
       )
       def marathonWinners = section(
-        h2(cls := "text", dataIcon := Icon.Globe)("Marathon"),
+        h2(cls := "text", dataIcon := Icon.Globe)(trans.arena.marathon()),
         ul(
           winners.marathon.map { w =>
             li(

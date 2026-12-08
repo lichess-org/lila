@@ -179,6 +179,8 @@ interface I18n {
     customStartDate: string;
     /** In your own local timezone. This overrides the "Time before tournament starts" setting */
     customStartDateHelp: string;
+    /** Daily */
+    daily: string;
     /** Defender: */
     defenderLabel: string;
     /** Drawing the game within the first %s moves will earn neither player any points. */
@@ -219,10 +221,14 @@ interface I18n {
     isRated: string;
     /** Leagues & Streamer Battles */
     leaguesAndStreamerBattles: string;
+    /** Marathon */
+    marathon: string;
     /** medians */
     medians: string;
     /** Minimum game length */
     minimumGameLength: string;
+    /** Monthly */
+    monthly: string;
     /** My tournaments */
     myTournaments: string;
     /** New Team Battle */
@@ -273,10 +279,14 @@ interface I18n {
     variant: string;
     /** View all %s teams */
     viewAllXTeams: I18nPlural;
+    /** Weekly */
+    weekly: string;
     /** Which team will you represent in this battle? */
     whichTeamWillYouRepresentInThisBattle: string;
     /** You will be notified when the tournament starts, so feel free to leave this tab idle. */
     willBeNotified: string;
+    /** Yearly */
+    yearly: string;
     /** You must join one of these teams to participate! */
     youMustJoinOneOfTheseTeamsToParticipate: string;
   };
