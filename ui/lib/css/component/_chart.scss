@@ -3,7 +3,8 @@
   height: 350px;
 
   .chart-container {
-    height: 80%;
+    height: 78.5%;
+    margin-bottom: 1.5%;
 
     .panning {
       cursor: move;
@@ -17,7 +18,7 @@
   }
 
   .time-selector-buttons {
-    margin: 4px 0 -4px 4px;
+    margin: 8px 0 -8px 12px;
 
     button {
       display: inline-flex;
