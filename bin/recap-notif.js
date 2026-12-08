@@ -6,6 +6,7 @@ import { randomInt } from 'node:crypto';
 const year = 2026;
 const activityDayThousand = 6;
 const batchSize = 500;
+const createdSince = new Date(2021, 1, 5);
 const dry = false;
 
 const oauthToken = process.env.OAUTH_TOKEN;
@@ -118,21 +119,24 @@ function* group(size) {
   }
 }
 
-async function sendToUser(user, andPush) {
+async function push(user) {
+  const command = `push recap ${user._id} ${year}`;
+  if (!dry) {
+    const res = await fetch(`https://lichess.org/run/cli`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${oauthToken}` },
+      body: command,
+    });
+    if (!res.ok) console.error(`Failed to notify "${command}" ${res.status} ${res.statusText}`);
+  }
+  countPush++;
+}
+
+async function sendToUser(user, andPush, delay) {
   if (andPush) {
-    const command = `push recap ${user._id} ${year}`;
-    if (!dry) {
-      const res = await fetch(`https://lichess.org/run/cli`, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${oauthToken}` },
-        body: command,
-      });
-      if (!res.ok) {
-        console.error(`Failed to notify "${command}" ${res.status} ${res.statusText}`);
-        return;
-      }
-    }
-    countPush++;
+    // don't await on lila and firebase.
+    push(user);
+    if (delay) await new Promise(r => setTimeout(r, delay));
   }
   if (!dry)
     await colls.notifyPri.insertOne({
@@ -157,21 +161,20 @@ async function sendToRandomOfflinePlayers() {
     if (batch) {
       const newUsers = await filterNewUsers(batch);
       const pushIds = await hasPushDevice(newUsers.map(u => u._id));
-      for (const u of newUsers) await sendToUser(u, pushIds.has(u._id));
       const delay = (await colls.config.findOne({ _id: 'recap-notif-delay' })).v;
+      for (const u of newUsers) await sendToUser(u, pushIds.has(u._id), delay);
       if (user && countAll % 100 === 0) {
         console.log(
           `${user.createdAt.toLocaleDateString('fr')} + ${countSent - lastPrinted} = S:${countSent},P:${countPush} / ${countAll} (d:${delay}) https://lichess.org/@/${user._id}`,
         );
         lastPrinted = countSent;
       }
-      if (delay) await new Promise(r => setTimeout(r, Math.round(delay * newUsers.length)));
     }
   };
   const userCursor = colls.user4.find({
     // _id: { $in: ['thibault'] },
     enabled: true,
-    createdAt: { $lt: new Date(year, 9, 1) },
+    createdAt: { $lt: new Date(year, 9, 1), $gte: createdSince },
     seenAt: {
       $gt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 30 * 6),
       // $lt: new Date(Date.now() - 1000 * 60 * 20), // avoid the lila notif cache!
