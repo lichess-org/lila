@@ -123,12 +123,11 @@
 
   &__say {
     @include padding-direction(3px, 20px, 3px, 4px);
-    @extend %box-radius-bottom;
 
     flex: 0 0 auto;
-    border: 0;
     padding-inline: 6px;
-    border-top: $border;
+    border: $border;
+    border-radius: $small-box-radius-size;
 
     &:focus {
       outline: 1px solid $c-primary;
@@ -144,21 +143,27 @@
   &__say-wrap {
     display: flex;
     flex: 0 0 auto;
+    padding: 5px;
 
     .mchat__say {
       flex: 1 1 auto;
       min-width: 0;
+
+      &::placeholder {
+        color: $c-font-dimmer;
+      }
     }
   }
 
   &__position-ref {
     flex: 0 0 auto;
-    border: 0;
-    border-top: $border;
-    padding: 0 0.6em;
-    background: $c-bg-input;
+    border: $border;
+    padding: 0 0.5em;
+    background: $c-bg-high;
     color: $c-font-dim;
     cursor: pointer;
+    margin-inline-start: 5px;
+    border-radius: $small-box-radius-size;
 
     &:hover {
       color: $c-link;
