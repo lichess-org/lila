@@ -10,10 +10,11 @@
     color: $c-font;
     text-align: center;
     line-height: 1.4em;
-    padding: 0.5em 5px;
+    padding: 0.5em 8px;
     text-transform: capitalize;
     white-space: normal;
     font-size: 0.9em;
+    min-width: max-content;
 
     &:hover {
       color: $c-link;
