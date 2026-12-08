@@ -264,6 +264,8 @@ object I18nKey:
     val `gameX`: I18nKey = "broadcast:gameX"
     val `knockouts`: I18nKey = "broadcast:knockouts"
     val `pinPlayer`: I18nKey = "broadcast:pinPlayer"
+    val `pinned`: I18nKey = "broadcast:pinned"
+    val `pinPlayersHint`: I18nKey = "broadcast:pinPlayersHint"
     val `underXAgeTournament`: I18nKey = "broadcast:underXAgeTournament"
     val `underXEloTournament`: I18nKey = "broadcast:underXEloTournament"
     val `mentionPositionInChat`: I18nKey = "broadcast:mentionPositionInChat"
