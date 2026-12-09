@@ -20,9 +20,7 @@ export default function ({ data }: LobbyController) {
           hook: onInsert(initMiniBoard),
         }),
         span('.meta', [
-          pov.opponent.ai
-            ? taktikonBotName(pov.opponent.ai)
-            : pov.opponent.username,
+          pov.opponent.ai ? taktikonBotName(pov.opponent.ai) : pov.opponent.username,
           span(
             '.indicator',
             pov.isMyTurn
