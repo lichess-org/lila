@@ -20,7 +20,7 @@ export function positionMarkers(pos: Position): DrawShape[] {
       orig,
       below: true,
       customSvg: {
-        html: `<circle cx="13" cy="13" r="5" fill="${fill}" stroke="${stroke}" stroke-width="1" opacity=".85"/>`,
+        html: `<circle cx="13" cy="13" r="7" fill="${fill}" stroke="${stroke}" stroke-width="1" opacity=".6"/>`,
       },
     };
   });
