@@ -34,13 +34,15 @@ object AppealTopicApi:
   def select(u: UserStatus, appeals: UserAppeals): Option[AppealTopic] =
     candidatesFor(u)
       .pipe: topics =>
-        if u.user.enabled.no && appeals.get(AppealTopic.close).exists(_.isClosed)
+        if u.user.enabled.no && appeals.get(AppealTopic.close).exists(a => a.isClosed && !a.isWithdrawn)
         then Nil
         else topics
-      .find: topic =>
-        appeals.get(topic).forall(_.isOpen)
+      .pipe: topics =>
+        topics
+          .find(t => appeals.get(t).forall(_.isOpen))
+          .orElse(topics.find(t => appeals.get(t).exists(_.isWithdrawn)))
       .orElse:
-        List(AppealTopic.warning).find(t => appeals.get(t).exists(_.isOpen))
+        List(AppealTopic.warning).find(t => appeals.get(t).exists(a => a.isOpen || a.isWithdrawn))
 
   def unmark(user: UserStatus, topic: AppealTopic): Option[(String, Call)] =
     candidatesFor(user)

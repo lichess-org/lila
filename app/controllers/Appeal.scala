@@ -56,7 +56,8 @@ final class Appeal(env: Env, reportC: => report.Report, userC: => User) extends 
       appeals <- env.appeal.api.byTopic(me)
       status <- makeStatus(me)
       res <-
-        if AppealTopicApi.select(status, appeals).exists(_ == topic) then
+        if AppealTopicApi.select(status, appeals).exists(_ == topic) && appeals.get(topic).forall(_.isOpen)
+        then
           bindForm(userForm)(
             err => BadRequest.async(renderAppealOrTree(err.some)),
             data =>
@@ -72,6 +73,14 @@ final class Appeal(env: Env, reportC: => report.Report, userC: => User) extends 
       if !appeal.isOpen then Redirect(routes.Appeal.home)
       else
         for _ <- env.appeal.api.withdraw(appeal)
+        yield Redirect(routes.Appeal.home).flashSuccess
+  }
+
+  def unwithdraw(topic: AppealTopic) = Auth { _ ?=> me ?=>
+    Found(env.appeal.api.find(me, topic)): appeal =>
+      if !appeal.isWithdrawn then Redirect(routes.Appeal.home)
+      else
+        for _ <- env.appeal.api.unwithdraw(appeal)
         yield Redirect(routes.Appeal.home).flashSuccess
   }
 

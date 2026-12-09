@@ -30,10 +30,22 @@ case class Appeal(
 
   def withdraw =
     copy(
-      msgs = msgs :+ AppealMsg(UserId.lichess, "This appeal was withdrawn by the user.", nowInstant),
+      msgs = msgs :+ AppealMsg(UserId.lichess, Appeal.withdrawnByUser, nowInstant),
       updatedAt = nowInstant,
       status = Appeal.Status.closed,
       closedUntil = none
+    )
+
+  def isWithdrawn =
+    isClosed && closedUntil.isEmpty && msgs.lastOption.exists: msg =>
+      msg.by.is(UserId.lichess) && msg.text == Appeal.withdrawnByUser
+
+  def unwithdraw =
+    copy(
+      msgs = msgs :+ AppealMsg(UserId.lichess, Appeal.reopenedByUser, nowInstant),
+      updatedAt = nowInstant,
+      status = if muted then Appeal.Status.read else Appeal.Status.unread,
+      firstUnrepliedAt = nowInstant
     )
 
   def toggleRead(v: Boolean) =
@@ -85,6 +97,9 @@ object UserAppeals extends TotalWrapper[UserAppeals, Map[AppealTopic, Appeal]]:
     def get = appeals.get
 
 object Appeal:
+
+  private[appeal] val withdrawnByUser = "This appeal was withdrawn by the user."
+  private[appeal] val reopenedByUser = "This appeal was reopened by the user."
 
   opaque type Id = String
   object Id extends OpaqueString[Id]

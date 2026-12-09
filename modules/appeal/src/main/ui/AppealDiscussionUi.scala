@@ -45,7 +45,10 @@ final class AppealDiscussionUi(helpers: Helpers, ui: AppealUi)(using NetDomain):
       main(cls := "page-small appeal")(
         div(cls := "box box-pad")(
           h1(cls := "box__top")(
-            div(cls := "title")(span(cls := "appeal-topic")(appeal.topic.key), " Appeal in progress")
+            div(cls := "title")(
+              span(cls := "appeal-topic")(appeal.topic.key),
+              if appeal.isWithdrawn then " Appeal withdrawn" else " Appeal in progress"
+            )
           ),
           AppealTopicApi
             .markMsg(status, appeal.topic)
@@ -54,7 +57,8 @@ final class AppealDiscussionUi(helpers: Helpers, ui: AppealUi)(using NetDomain):
           standardFlash,
           div(cls := "body")(
             userAppealMessages(appeal),
-            if appeal.isClosed then appealIsClosed(appeal)
+            if appeal.isWithdrawn then p(cls := "line-center-text")("You withdrew this appeal.")
+            else if appeal.isClosed then appealIsClosed(appeal)
             else if !appeal.canAddMsg then
               p(cls := "line-center-text")("You can't add messages to this appeal at the moment.")
             else
@@ -63,17 +67,27 @@ final class AppealDiscussionUi(helpers: Helpers, ui: AppealUi)(using NetDomain):
                 userForm(appeal.topic, form, isNew = false)
               )
           ),
-          appeal.isOpen.option:
-            postForm(cls := "appeal__withdraw", action := routes.Appeal.withdraw(appeal.topic))(
-              submitButton(
-                cls := "button button-red button-empty yes-no-confirm",
-                title :=
-                  "Withdrawing this appeal will close this request. You will not be able to appeal this restriction, and we will consider this case closed.\n\nAre you sure you want to withdraw your appeal?"
-              )("Withdraw appeal")
-            )
+          if appeal.isWithdrawn then unwithdrawButton(appeal)
+          else
+            appeal.isOpen.option:
+              postForm(cls := "appeal__withdraw", action := routes.Appeal.withdraw(appeal.topic))(
+                submitButton(
+                  cls := "button button-red button-empty yes-no-confirm",
+                  title :=
+                    "Withdrawing this appeal will close this request.\n\nAre you sure you want to withdraw your appeal?"
+                )("Withdraw appeal")
+              )
         ),
         userInactiveAppeals(appeals.filter(_ != appeal))
       )
+
+  private def unwithdrawButton(appeal: Appeal) =
+    postForm(cls := "appeal__withdraw", action := routes.Appeal.unwithdraw(appeal.topic))(
+      submitButton(
+        cls := "button button-green button-empty yes-no-confirm",
+        title := "Reopen this appeal?"
+      )("Reopen appeal")
+    )
 
   private def appealIsClosed(appeal: Appeal)(using Translate) = p(cls := "line-center-text")(
     appeal.closedUntil.fold(frag("This appeal is now closed")): until =>
@@ -112,7 +126,7 @@ final class AppealDiscussionUi(helpers: Helpers, ui: AppealUi)(using NetDomain):
         div(cls := "appeal__msg__text")(richText(msg.text, expandImg = false))
       )
 
-  def userInactiveAppeals(appeals: List[Appeal])(using Context, Me) =
+  def userInactiveAppeals(appeals: List[Appeal])(using ctx: Context, me: Me) =
     appeals
       .sortBy(_.updatedAt)
       .reverse
@@ -124,13 +138,15 @@ final class AppealDiscussionUi(helpers: Helpers, ui: AppealUi)(using NetDomain):
               span(cls := "appeal-topic")(appeal.topic.key),
               nbsp,
               titleTag:
-                if appeal.isClosed then
+                if appeal.isWithdrawn then "Appeal withdrawn"
+                else if appeal.isClosed then
                   appeal.closedUntil.fold[Frag]("Appeal closed"): until =>
                     frag("Appeal paused until ", showDate(until))
                 else "Appeal on hold"
             )
           ),
-          userAppealMessages(appeal)
+          userAppealMessages(appeal),
+          (me.is(appeal.user) && appeal.isWithdrawn).option(unwithdrawButton(appeal))
         )
 
   def modShow(appeal: Appeal, form: Form[?], modData: ModData)(using ctx: Context, me: Me) =
