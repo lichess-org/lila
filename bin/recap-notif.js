@@ -6,7 +6,7 @@ import { randomInt } from 'node:crypto';
 const year = 2026;
 const activityDayThousand = 6;
 const batchSize = 500;
-const createdSince = new Date(2021, 2, 6);
+const createdSince = new Date(2010, 0, 1);
 const dry = false;
 
 const oauthToken = process.env.OAUTH_TOKEN;
@@ -31,7 +31,6 @@ const colls = {
   recap_report: sec.db().collection('recap_report'),
   notify: sec.db().collection('notify'),
   notifyPri: pri.db().collection('notify'),
-  user_perf: sec.db().collection('user_perf'),
   user4: sec.db().collection('user4'),
   device: sec.db().collection('push_device'),
   unifiedpush: sec.db().collection('push_unifiedpush'),
@@ -58,7 +57,7 @@ const unifiedPushIds = new Set(await colls.unifiedpush.distinct('userId', {}));
 console.log('Found ' + unifiedPushIds.size + ' unified push users');
 
 const hasActivity = async userIds => {
-  // `_id: 'thibault:6183'` activity ID is <username>:<day since lichess epoch> (2020-01-01)
+  // `_id: 'thibault:6183'` activity ID is <username>:<day since lichess epoch>
   const regexes = userIds.map(uid => new RegExp(`^${uid}:${activityDayThousand}`));
   const found = await colls.activity
     .aggregate([
@@ -177,12 +176,12 @@ async function sendToRandomOfflinePlayers() {
   const userCursor = colls.user4.find({
     // _id: { $in: ['thibault'] },
     enabled: true,
-    createdAt: { $lt: new Date(year, 9, 1), $gte: createdSince },
+    createdAt: { $lt: new Date(year, 10, 1), $gte: createdSince },
     seenAt: {
       $gt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 30 * 6),
       // $lt: new Date(Date.now() - 1000 * 60 * 20), // avoid the lila notif cache!
     },
-    marks: { $nin: ['boost', 'engine', 'troll'] },
+    marks: { $nin: ['boost', 'engine'] },
   });
   for await (const user of userCursor) await process(user);
   await process(); // flush the generator
