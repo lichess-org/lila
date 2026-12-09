@@ -40,6 +40,8 @@ jobs:
 
       - name: Compile server
         run: sbt compile
+        env:
+          SBT_OPTS: -Dsbt.banner=false -Xmx2G
 
   frontend:
     name: Frontend — lint, format and build
