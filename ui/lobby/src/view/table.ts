@@ -30,13 +30,7 @@ export default function table(ctrl: LobbyController) {
       {
         class: { disabled: !!disabled },
         attrs: { type: 'button', 'aria-disabled': disabled ? 'true' : 'false' },
-        hook: disabled
-          ? {}
-          : bind(
-              'click',
-              () => ctrl.setupCtrl.openModal(gameType),
-              ctrl.redraw,
-            ),
+        hook: disabled ? {} : bind('click', () => ctrl.setupCtrl.openModal(gameType), ctrl.redraw),
       },
       label,
     );
