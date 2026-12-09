@@ -32,7 +32,6 @@ private object TaktikonScopeFilter:
     "streak",
     "storm",
     "racer",
-    "analysis",
     "opening",
     "editor",
     "import",

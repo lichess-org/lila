@@ -5,7 +5,6 @@ import type LobbyController from '@/ctrl';
 
 import { colorButtons } from './components/colorButtons';
 import { fenInput } from './components/fenInput';
-import { gameModeButtons } from './components/gameModeButtons';
 import { levelButtons } from './components/levelButtons';
 import { ratingDifferenceSliders } from './components/ratingDifferenceSliders';
 import { ratingView } from './components/ratingView';
@@ -60,7 +59,6 @@ const views = {
   hook: (ctrl: LobbyController): LooseVNodes => [
     variantPicker(ctrl.setupCtrl),
     timePickerAndSliders(ctrl.setupCtrl.timeControl, 0),
-    gameModeButtons(ctrl),
     ratingView(ctrl),
     ratingDifferenceSliders(ctrl),
     colorButtons(ctrl.setupCtrl),
@@ -69,7 +67,6 @@ const views = {
     variantPicker(ctrl.setupCtrl),
     fenInput(ctrl.setupCtrl),
     timePickerAndSliders(ctrl.setupCtrl.timeControl, 0),
-    gameModeButtons(ctrl),
     colorButtons(ctrl.setupCtrl),
   ],
   ai: ({ setupCtrl }: LobbyController): LooseVNodes => [
