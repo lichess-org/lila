@@ -36,8 +36,11 @@ case class Appeal(
       closedUntil = none
     )
 
+  def reopenedOnce = msgs.exists: msg =>
+    msg.by.is(UserId.lichess) && msg.text == Appeal.reopenedByUser
+
   def isWithdrawn =
-    isClosed && closedUntil.isEmpty && msgs.lastOption.exists: msg =>
+    isClosed && closedUntil.isEmpty && !reopenedOnce && msgs.lastOption.exists: msg =>
       msg.by.is(UserId.lichess) && msg.text == Appeal.withdrawnByUser
 
   def unwithdraw =

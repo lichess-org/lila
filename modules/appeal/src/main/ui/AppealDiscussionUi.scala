@@ -70,11 +70,15 @@ final class AppealDiscussionUi(helpers: Helpers, ui: AppealUi)(using NetDomain):
           if appeal.isWithdrawn then unwithdrawButton(appeal)
           else
             appeal.isOpen.option:
+              val withdrawTitle =
+                if appeal.reopenedOnce then
+                  "Because you have already withdrawn once, withdrawing this appeal will close this request permanently.\n\nAre you sure you want to withdraw your appeal?"
+                else
+                  "Withdrawing this appeal will close this request.\n\nAre you sure you want to withdraw your appeal?"
               postForm(cls := "appeal__withdraw", action := routes.Appeal.withdraw(appeal.topic))(
                 submitButton(
                   cls := "button button-red button-empty yes-no-confirm",
-                  title :=
-                    "Withdrawing this appeal will close this request.\n\nAre you sure you want to withdraw your appeal?"
+                  title := withdrawTitle
                 )("Withdraw appeal")
               )
         ),
@@ -85,7 +89,7 @@ final class AppealDiscussionUi(helpers: Helpers, ui: AppealUi)(using NetDomain):
     postForm(cls := "appeal__withdraw", action := routes.Appeal.unwithdraw(appeal.topic))(
       submitButton(
         cls := "button button-green button-empty yes-no-confirm",
-        title := "Reopen this appeal?"
+        title := "Reopen this appeal? You can only do this once."
       )("Reopen appeal")
     )
 
