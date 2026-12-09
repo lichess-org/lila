@@ -45,7 +45,10 @@ final class AppealDiscussionUi(helpers: Helpers, ui: AppealUi)(using NetDomain):
       main(cls := "page-small appeal")(
         div(cls := "box box-pad")(
           h1(cls := "box__top")(
-            div(cls := "title")(span(cls := "appeal-topic")(appeal.topic.key), " Appeal in progress")
+            div(cls := "title")(
+              span(cls := "appeal-topic")(topicLabel(appeal.topic)),
+              " Appeal in progress"
+            )
           ),
           AppealTopicApi
             .markMsg(status, appeal.topic)
@@ -112,6 +115,9 @@ final class AppealDiscussionUi(helpers: Helpers, ui: AppealUi)(using NetDomain):
         div(cls := "appeal__msg__text")(richText(msg.text, expandImg = false))
       )
 
+  private def topicLabel(topic: AppealTopic)(using Me): String =
+    if Granter(_.Appeals) then topic.key else AppealTopicApi.userLabel(topic)
+
   def userInactiveAppeals(appeals: List[Appeal])(using Context, Me) =
     appeals
       .sortBy(_.updatedAt)
@@ -121,7 +127,7 @@ final class AppealDiscussionUi(helpers: Helpers, ui: AppealUi)(using NetDomain):
         div(cls := "box box-pad appeal-closed")(
           div(cls := "box__top")(
             h1(
-              span(cls := "appeal-topic")(appeal.topic.key),
+              span(cls := "appeal-topic")(topicLabel(appeal.topic)),
               nbsp,
               titleTag:
                 if appeal.isClosed then

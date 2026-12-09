@@ -11,6 +11,26 @@ object AppealTopicApi:
   val irrelevant = Set(AppealTopic.play, AppealTopic.chat, AppealTopic.legacy)
   val relevant = AppealTopic.values.filterNot(irrelevant).toList
 
+  // User-facing appeal topic names
+  val userLabels: Map[AppealTopic, String] = Map(
+    AppealTopic.cheat -> "Fair play",
+    AppealTopic.boost -> "Rating manipulation",
+    AppealTopic.close -> "Account closure",
+    AppealTopic.comm -> "Communication",
+    AppealTopic.rank -> "Rank",
+    AppealTopic.arena -> "Arena tournaments",
+    AppealTopic.prize -> "Prize tournaments",
+    AppealTopic.report -> "Reporting",
+    AppealTopic.play -> "Play restriction",
+    AppealTopic.chat -> "Chat timeout",
+    AppealTopic.blog -> "Blog",
+    AppealTopic.streamer -> "Streamer",
+    AppealTopic.warning -> "Warning",
+    AppealTopic.legacy -> "Legacy"
+  )
+
+  def userLabel(topic: AppealTopic): String = userLabels.getOrElse(topic, topic.key)
+
   private val exemptFromAccountsQuestion =
     Set(AppealTopic.warning, AppealTopic.blog, AppealTopic.arena, AppealTopic.report)
   def requiresAccounts(topic: AppealTopic): Boolean = !exemptFromAccountsQuestion(topic)
