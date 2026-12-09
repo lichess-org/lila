@@ -167,4 +167,4 @@ object Gamify:
 
   case class ModCount(modId: UserId, count: Int)
   case class ModMixed(modId: UserId, action: Int, report: Int):
-    def score = (action + report).atMost(report * 2)
+    def score = report + modId.isnt(UserId("thibault")).so(action)
