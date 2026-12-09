@@ -312,8 +312,10 @@ export default class AnalyseCtrl implements CevalHandler {
     this.chessground?.set({
       orientation: this.bottomColor(),
     });
-    if (this.retro && this.data.game.variant.key !== 'racingKings')
+    if (this.retro && this.data.game.variant.key !== 'racingKings') {
       this.retro = makeRetro(this, this.bottomColor());
+      this.setAutoShapes();
+    }
     if (this.practice) {
       this.practice.onFlip();
       this.startCevalIfEnabled();
