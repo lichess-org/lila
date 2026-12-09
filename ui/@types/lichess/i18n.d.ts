@@ -2713,6 +2713,8 @@ interface I18n {
     pieceAnimation: string;
     /** Piece destinations (valid moves and premoves) */
     pieceDestinations: string;
+    /** Dots on c1, g1, c8 and g8 show castling rights, even when castling is not currently legal. A dot on another square shows a legal en passant capture. */
+    positionMarkersHelp: string;
     /** Preferences */
     preferences: string;
     /** Premoves (playing during opponent turn) */
@@ -2747,6 +2749,8 @@ interface I18n {
     showPinnedPieces: string;
     /** Show player ratings */
     showPlayerRatings: string;
+    /** Show castling and en passant markers */
+    showPositionMarkers: string;
     /** Show trapped pieces */
     showTrappedPieces: string;
     /** Show undefended pieces */
