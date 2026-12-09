@@ -222,6 +222,12 @@ We are continuously improving our cheat detection so that we can efficiently pre
     ),
     AppealTopic.boost -> AppealFlow.make(
       NonEmptyList.of(
+        FreeResponseNode(
+          NodeId("context"),
+          Answerer.User,
+          "Please provide any context you would like us to consider.",
+          NodeId("select-outcome")
+        ),
         ChoiceNode(
           NodeId("select-outcome"),
           Answerer.Mod,
