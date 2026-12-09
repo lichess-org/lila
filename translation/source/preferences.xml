@@ -78,6 +78,8 @@ This setting only affects what you see. Rated games will still impact your ratin
   <string name="showManeuverArrows">Show maneuver arrows</string>
   <string name="showGauge">Show evaluation gauge</string>
   <string name="showMoveAnnotationsOnBoard">Show move annotations</string>
+  <string name="showPositionMarkers">Show castling and en passant markers</string>
+  <string name="positionMarkersHelp">Dots on c1, g1, c8 and g8 show castling rights, even when castling is not currently legal. A dot on another square shows a legal en passant capture.</string>
   <string name="showVariationArrows">Show variation arrows</string>
   <string name="showLiveGlyphs">Live engine annotations</string>
   <string name="showUndefendedPieces">Show undefended pieces</string>

@@ -72,6 +72,11 @@ const settings: Record<SettingKey, Setting> = {
     group: i18n.preferences.boardSettings,
     helpHtml: videoHtml('info-move-annotations-on-board'),
   },
+  showPositionMarkers: {
+    label: i18n.preferences.showPositionMarkers,
+    group: i18n.preferences.boardSettings,
+    helpHtml: `<span>${i18n.preferences.positionMarkersHelp}</span>`,
+  },
   showUndefendedPieces: {
     label: i18n.preferences.showUndefendedPieces,
     group: i18n.preferences.boardSettings,
