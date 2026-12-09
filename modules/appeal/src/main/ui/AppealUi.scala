@@ -165,7 +165,8 @@ final class AppealUi(helpers: Helpers)(using NetDomain):
                 else "Appeal on hold"
             )
           ),
-          userAppealEvents(appeal)
+          userAppealEvents(appeal),
+          appeal.closedUntil.map(_ => appealIsClosed(appeal))
         )
 
   def appealIsClosed(appeal: Appeal)(using Translate) = p(cls := "line-center-text")(
