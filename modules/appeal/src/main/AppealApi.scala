@@ -37,8 +37,6 @@ final class AppealApi(
         val appeal = prev.post(data.text, me, appeals.muted)
         coll.update.one(bid(appeal.id), appeal).inject(appeal)
 
-  def withdraw(appeal: Appeal): Funit = update(appeal.withdraw).void
-
   def modReply(text: String, prev: Appeal)(using me: MyId) =
     val appeal = prev.post(text, me, muted = false)
     for _ <- coll.update.one(bid(appeal.id), appeal) yield appeal

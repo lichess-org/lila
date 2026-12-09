@@ -65,15 +65,7 @@ final class AppealDiscussionUi(helpers: Helpers, ui: AppealUi)(using NetDomain):
                 appeal.isUnread.option(p(cls := "line-center-text")("Please wait for a moderator to reply.")),
                 userForm(appeal.topic, form, isNew = false)
               )
-          ),
-          appeal.isOpen.option:
-            postForm(cls := "appeal__withdraw", action := routes.Appeal.withdraw(appeal.topic))(
-              submitButton(
-                cls := "button button-red button-empty yes-no-confirm",
-                title :=
-                  "Withdrawing this appeal will close this request. You will not be able to appeal this restriction, and we will consider this case closed.\n\nAre you sure you want to withdraw your appeal?"
-              )("Withdraw appeal")
-            )
+          )
         ),
         userInactiveAppeals(appeals.filter(_ != appeal))
       )
