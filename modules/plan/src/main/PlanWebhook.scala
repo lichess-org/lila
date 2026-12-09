@@ -48,7 +48,7 @@ final class PlanWebhook(api: PlanApi)(using Executor):
         case Some(event) =>
           lila.mon.plan.webhook("payPal", event.tpe).increment()
           payPalLogger.info:
-            s"${event.tpe}: ${event.id} / ${event.resourceTpe}: ${event.resourceId} / ${Json.stringify(event.resource).take(2000)}"
+            s"${event.tpe}: ${event.id} / ${event.resourceTpe}: ${event.resourceId} / ${event.showResource}"
           event.tpe match
             case "PAYMENT.CAPTURE.COMPLETED" =>
               Json
@@ -56,7 +56,7 @@ final class PlanWebhook(api: PlanApi)(using Executor):
                 .fold(
                   _ =>
                     payPalLogger.error:
-                      s"Unreadable PayPalCapture ${Json.stringify(event.resource).take(2000)}"
+                      s"Unreadable PayPalCapture ${event.showResource}"
                     funit
                   ,
                   capture =>
@@ -68,7 +68,7 @@ final class PlanWebhook(api: PlanApi)(using Executor):
                 .fromJson[PayPalSale](event.resource)
                 .fold(
                   _ =>
-                    payPalLogger.error(s"Unreadable PayPalSale ${Json.stringify(event.resource).take(2000)}")
+                    payPalLogger.error(s"Unreadable PayPalSale ${event.showResource}")
                     funit
                   ,
                   sale =>

@@ -221,6 +221,7 @@ case class PayPalEvent(id: PayPalEventId, event_type: String, resource_type: Str
   def tpe = event_type
   def resourceTpe = resource_type
   def resourceId = resource.str("id")
+  def showResource = play.api.libs.json.Json.stringify(resource).take(2000)
 
 case class PayPalPlanId(value: String) extends AnyVal with StringValue
 case class PayPalPlan(id: PayPalPlanId, name: String, status: String, billing_cycles: JsArray):
