@@ -116,7 +116,7 @@ final class PuzzleApi(
                   F.vote -> ((up - down).toFloat / (up + down)).atLeast(0).atMost(1)
                 ) ++ {
                   newVote <= -100 &&
-                  doc.getAsOpt[Instant](F.day).exists(_.isAfter(nowInstant.minusDays(1)))
+                  doc.getAsOpt[Instant](F.day).exists(DailyPuzzle.isSameDay(_, nowInstant))
                 }.so(unset(F.day))
               )
               .void

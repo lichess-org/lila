@@ -1,6 +1,9 @@
 package lila.puzzle
 import scalalib.ThreadLocalRandom.odds
 
+import java.time.Instant
+import java.time.temporal.ChronoUnit
+
 import lila.core.misc.puzzle.DailyChange
 import lila.db.dsl.{ *, given }
 import lila.memo.CacheApi.*
@@ -16,42 +19,54 @@ final private[puzzle] class DailyPuzzle(
   import BsonHandlers.given
 
   private val cache =
-    cacheApi.unit[Option[DailyPuzzle.WithHtml]]("puzzle.daily"):
-      _.refreshAfterWrite(1.minutes).buildAsyncTimeoutZero()(_ => find)
+    cacheApi[Instant, Option[DailyPuzzle.WithHtml]](4, "puzzle.daily"):
+      _.expireAfterWrite(2.days).buildAsyncTimeoutZero()(find)
 
-  def get: Fu[Option[DailyPuzzle.WithHtml]] = cache.getUnit
+  def get: Fu[Option[DailyPuzzle.WithHtml]] = cache.get(DailyPuzzle.startOfDay(nowInstant))
 
-  private def find: Fu[Option[DailyPuzzle.WithHtml]] =
-    findCurrent
-      .orElse(findNewBiased())
-      .recover { case e: Exception =>
-        logger.error("find daily", e)
-        none
-      }
+  private def find(startOfDay: Instant): Fu[Option[DailyPuzzle.WithHtml]] =
+    DailyPuzzle
+      .resolve(
+        current = findCurrent(startOfDay),
+        pickNew = findNewBiased(startOfDay),
+        latest = findLatest
+      )
+      .recoverWith:
+        case e: Exception =>
+          logger.error(s"daily puzzle: selection failed for $startOfDay", e)
+          findLatest
+      .addEffect:
+        case None => logger.error(s"daily puzzle: no candidate for $startOfDay")
+        case _ => ()
       .map2: puzzle =>
         import lila.ui.ChessHelper.*
         import scalatags.Text.all.span
         val ui = chessgroundMini(puzzle.fenAfterInitialMove.board, puzzle.color, puzzle.line.head.some)(span)
         DailyPuzzle.WithHtml(puzzle, Html(ui))
 
-  private def findCurrent = colls.puzzle:
-    _.find(bdoc(F.day.gt(nowInstant.minusDays(1))))
+  private def findCurrent(startOfDay: Instant) = colls.puzzle:
+    _.find(F.day.gte(startOfDay).lt(startOfDay.plus(1, ChronoUnit.DAYS)))
+      .sort(sort.desc(F.day))
+      .one[Puzzle]
+
+  private def findLatest = colls.puzzle:
+    _.find(F.day.exists(true))
       .sort(sort.desc(F.day))
       .one[Puzzle]
 
   private val maxTries = 10
   private val minPlaysBase = 9000
-  private def findNewBiased(tries: Int = 0): Fu[Option[Puzzle]] =
-    def tryAgainMaybe = (tries < maxTries).so(findNewBiased(tries + 1))
+  private def findNewBiased(startOfDay: Instant, tries: Int = 0): Fu[Option[Puzzle]] =
+    def tryAgainMaybe = (tries < maxTries).so(findNewBiased(startOfDay, tries + 1))
     import PuzzleTheme.*
     val minPlays = minPlaysBase * (maxTries - tries) / maxTries
-    findNew(minPlays).flatMap:
+    findNew(startOfDay, minPlays).flatMap:
       case None => tryAgainMaybe
       case Some(p) if p.hasTheme(anastasiaMate, arabianMate) && !odds(3) =>
         tryAgainMaybe.dmap(_.orElse(p.some))
       case p => fuccess(p)
 
-  private def findNew(minPlays: Int): Fu[Option[Puzzle]] =
+  private def findNew(startOfDay: Instant, minPlays: Int): Fu[Option[Puzzle]] =
     colls
       .path:
         _.aggregateOne(): framework =>
@@ -89,12 +104,33 @@ final private[puzzle] class DailyPuzzle(
       .flatMap:
         _.flatMap(puzzleReader.readOpt).so { puzzle =>
           colls
-            .puzzle(_.updateField(bid(puzzle.id), F.day, nowInstant))
+            .puzzle(_.updateField(bid(puzzle.id), F.day, startOfDay))
             .inject(puzzle.some)
-            .addEffect(_ => lila.common.Bus.pub(DailyChange(puzzle.id)))
+            .addEffect: _ =>
+              logger.info(s"Daily puzzle ${puzzle.id} for $startOfDay")
+              lila.common.Bus.pub(DailyChange(puzzle.id))
         }
 
 object DailyPuzzle:
   type Try = () => Fu[Option[DailyPuzzle.WithHtml]]
 
   case class WithHtml(puzzle: Puzzle, html: Html)
+
+  def startOfDay(at: Instant): Instant = at.truncatedTo(ChronoUnit.DAYS)
+
+  def isSameDay(day: Instant, at: Instant): Boolean =
+    val start = startOfDay(at)
+    !day.isBefore(start) && day.isBefore(start.plus(1, ChronoUnit.DAYS))
+
+  private[puzzle] def resolve[A](
+      current: Fu[Option[A]],
+      pickNew: => Fu[Option[A]],
+      latest: => Fu[Option[A]]
+  )(using Executor): Fu[Option[A]] =
+    current
+      .flatMap:
+        case some @ Some(_) => fuccess(some)
+        case None => pickNew
+      .flatMap:
+        case some @ Some(_) => fuccess(some)
+        case None => latest
