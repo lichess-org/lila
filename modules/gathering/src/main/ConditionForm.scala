@@ -14,9 +14,10 @@ object ConditionForm:
 
   val nbRatedGames = Seq(0, 5, 10, 15, 20, 30, 40, 50, 75, 100, 150, 200)
   def nbRatedGameChoices(using Translate) =
-    options(nbRatedGames, i => trans.site.nbRatedGames.pluralSameTxt(i)).map:
-      case (0, _) => (0, trans.site.noRestriction.txt())
-      case x => x
+    val label: Int => String =
+      case 0 => trans.site.noRestriction.txt()
+      case nb => trans.site.nbRatedGames.pluralSameTxt(nb)
+    options(nbRatedGames, label)
 
   val nbRatedGame: Mapping[Option[NbRatedGame]] = optional(
     mapping(
