@@ -725,8 +725,6 @@
   <string name="onlyFriends">Iba priatelia</string>
   <string name="menu">Menu</string>
   <string name="castling">Rošáda</string>
-  <string name="whiteCastlingKingside">Biely O-O</string>
-  <string name="blackCastlingKingside">Čierny O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s príspevok vo fóre</item>
     <item quantity="few">%s príspevky vo fóre</item>

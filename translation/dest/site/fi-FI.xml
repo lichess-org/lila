@@ -687,8 +687,6 @@ Kavereita pelaamassa: %2$s</string>
   <string name="onlyFriends">Vain kaverit</string>
   <string name="menu">Valikko</string>
   <string name="castling">Linnoitus</string>
-  <string name="whiteCastlingKingside">Valkea O-O</string>
-  <string name="blackCastlingKingside">Musta O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s foorumiviesti</item>
     <item quantity="other">%s foorumiviestiä</item>

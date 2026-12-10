@@ -687,8 +687,6 @@ Amis jouant : %2$s</string>
   <string name="onlyFriends">Seulement les amis</string>
   <string name="menu">Menu</string>
   <string name="castling">Roque</string>
-  <string name="whiteCastlingKingside">Blancs O-O</string>
-  <string name="blackCastlingKingside">Noirs O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s message posté</item>
     <item quantity="other">%s messages postés</item>

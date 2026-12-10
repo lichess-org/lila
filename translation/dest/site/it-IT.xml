@@ -664,8 +664,6 @@ analizzarla con il computer, commentarla in chat, e condividerla tramite un indi
   <string name="onlyFriends">Solo amici</string>
   <string name="menu">Menù</string>
   <string name="castling">Arrocco</string>
-  <string name="whiteCastlingKingside">Bianco O-O</string>
-  <string name="blackCastlingKingside">Nero O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s post nel forum</item>
     <item quantity="other">%s post nel forum</item>

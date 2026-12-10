@@ -589,8 +589,6 @@
   <string name="onlyFriends">მხოლოდ მეგობრები</string>
   <string name="menu">მენიუ</string>
   <string name="castling">როქი</string>
-  <string name="whiteCastlingKingside">თეთრების O-O</string>
-  <string name="blackCastlingKingside">შავების O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s გამოხმაურება ფორუმზე</item>
     <item quantity="other">%s გამოხმაურება ფორუმზე</item>

@@ -607,8 +607,6 @@
   <string name="onlyFriends">Միայն ընկերները</string>
   <string name="menu">Մենյու</string>
   <string name="castling">Փոխատեղում</string>
-  <string name="whiteCastlingKingside">Սպիտակները O-O</string>
-  <string name="blackCastlingKingside">Սևերը O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s հաղորդագրություն ֆորումում</item>
     <item quantity="other">%s հաղորդագրություն ֆորումում</item>

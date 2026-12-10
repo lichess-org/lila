@@ -670,8 +670,6 @@
   <string name="onlyFriends">শুধু বন্ধুরা</string>
   <string name="menu">মেনু</string>
   <string name="castling">কাস্টেলিং</string>
-  <string name="whiteCastlingKingside">সাদা O-O</string>
-  <string name="blackCastlingKingside">কালো O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s ফোরাম পোষ্ট</item>
     <item quantity="other">%s ফোরাম পোষ্ট</item>

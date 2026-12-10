@@ -688,8 +688,6 @@ Oynayan arkadaşlar: %2$s</string>
   <string name="onlyFriends">Sadece arkadaşlar</string>
   <string name="menu">Menü</string>
   <string name="castling">Rok Atma</string>
-  <string name="whiteCastlingKingside">Beyaz O-O</string>
-  <string name="blackCastlingKingside">Siyah O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s Forum Mesajı</item>
     <item quantity="other">%s Forum Mesajı</item>

@@ -9,7 +9,7 @@
   <string name="waitingForOpponent">正在等待對手</string>
   <string name="orLetYourOpponentScanQrCode">或是讓對手掃描這個 QR code</string>
   <string name="reusableChallengeUrl">可重複使用的挑戰連結</string>
-  <string name="permanentLinkForAnyoneToChallengeYou">任何人都可以此設定挑戰你的永久連結。</string>
+  <string name="permanentLinkForAnyoneToChallengeYou">任何人都可以透過這個永久鏈接，使用這些設定來挑戰你。</string>
   <string name="waiting">等待對手確認中</string>
   <string name="yourTurn">該您走</string>
   <string name="aiNameLevelAiLevel">%1$s等級 %2$s</string>
@@ -159,6 +159,7 @@
   <string name="flipBoard">翻轉棋盤</string>
   <string name="toggleLocalEngine">啟用本地引擎</string>
   <string name="engineSettings">引擎設定</string>
+  <string name="engine">引擎</string>
   <string name="enginesFromStrongestToWeakest">從最強排到最弱的引擎</string>
   <string name="illegalPosition">違規的棋步</string>
   <string name="threefoldRepetition">三次重複局面</string>
@@ -172,10 +173,12 @@
   <string name="drawByMutualAgreement">雙方同意和局</string>
   <string name="fiftyMovesWithoutProgress">50步規則和局</string>
   <string name="currentGames">當前對局</string>
+  <string name="joined">加入時間</string>
   <string name="joinedX">於 %s 加入</string>
   <plurals name="nbGames">
     <item quantity="other">查看所有%s盤棋</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (%2$s 排位賽)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="other">積分 %1$s ( %2$s 場對局)</item>
   </plurals>
@@ -266,6 +269,7 @@
     <item quantity="other">%s個題目</item>
   </plurals>
   <string name="gamesPlayed">下過局數</string>
+  <string name="timeSpentPlaying">總下棋時間</string>
   <plurals name="nbGamesWithYou">
     <item quantity="other">與您下過%s盤棋</item>
   </plurals>
@@ -380,6 +384,8 @@
     <item quantity="other">您需要再完成 %s 場排位賽</item>
   </plurals>
   <string name="yourPerfRatingIsProvisional">您目前的評分%s為臨時評分</string>
+  <string name="cannotFilterByUnstableRating" comment="Tooltip to explain why the control for filtering by rating is disabled">暫時無法依據評分進行篩選，因為您的評分尚不穩定。
+進行排位對局可提升評分穩定度。</string>
   <string name="yourPerfRatingIsTooHigh">您的 %1$s 積分 (%2$s) 過高</string>
   <string name="yourTopWeeklyPerfRatingIsTooHigh">您本週最高 %1$s 積分 (%2$s) 過高</string>
   <string name="yourPerfRatingIsTooLow">您的 %1$s 積分 (%2$s) 過低</string>
@@ -400,12 +406,14 @@
   <string name="apply">套用</string>
   <string name="save">儲存</string>
   <string name="leaderboard">排行榜</string>
+  <string name="positionAsImage" comment="screenshotCurrentPosition&#10;&#10;Screenshot is used as a verb here.&#10;Download/share a picture of the current position.">將局面匯出為圖片</string>
   <string name="gameAsGIF">保存棋局為 GIF</string>
   <string name="playerNames">對手名字</string>
   <string name="moveAnnotations">着法評註</string>
   <string name="pasteTheFenStringHere">在此處貼上 FEN 棋譜</string>
   <string name="pasteThePgnStringHere">在此處貼上 PGN 棋譜</string>
   <string name="orUploadPgnFile">或者上傳一個PGN文件</string>
+  <string name="selectImage">選擇圖片</string>
   <string name="continueFromHere">從此處繼續</string>
   <string name="toStudy">研究</string>
   <string name="importGame">導入棋局</string>
@@ -426,6 +434,8 @@
   <plurals name="nbFriendsOnline">
     <item quantity="other">%s 位好友在線</item>
   </plurals>
+  <string name="friendsOnlineAndPlaying">在線好友：%1$s
+對局中：%2$s</string>
   <string name="favoriteOpponents">最喜歡的對手</string>
   <string name="follow">關注</string>
   <string name="following">已關注</string>
@@ -471,6 +481,7 @@
   <string name="standByX">%s準備好，你馬上要開始對棋了！</string>
   <string name="pause">暫停</string>
   <string name="resume">繼續</string>
+  <string name="stop">停止</string>
   <string name="youArePlaying">等待對手中</string>
   <string name="winRate">勝率</string>
   <string name="performance">表現</string>
@@ -508,6 +519,7 @@
   <string name="oneUrlPerLine">每行一個網址</string>
   <string name="inlineNotation">棋譜集中顯示</string>
   <string name="makeAStudy">為了安全保管和分享，考慮創建一項研討.</string>
+  <string name="clearLocalData">清除本地資料</string>
   <string name="previouslyOnLichessTV">過去的Lichess TV直播</string>
   <string name="onlinePlayers">在線棋手</string>
   <string name="activePlayers">活躍棋手</string>
@@ -520,6 +532,11 @@
   <string name="autoSwitch">自动更换</string>
   <string name="puzzles">謎題</string>
   <string name="onlineBots">線上機器人</string>
+  <string name="aboutBotsOnLichess">關於Lichess中的機器人</string>
+  <string name="featuredBots">精選機器人</string>
+  <string name="tryPlayingTheseInnovativeChessEngines">試試這些創新的西洋棋引擎吧！它們是我們的最愛。</string>
+  <string name="communityBots">社群機器人</string>
+  <string name="moreChessEnginesCreatedByTheLichessCommunity">由 Lichess 社群開發的更多西洋棋引擎。這些引擎由開發者自行架設，因此未必隨時保持在線。</string>
   <string name="name">名稱</string>
   <string name="description">描述</string>
   <string name="descPrivate">內部簡介</string>
@@ -565,6 +582,7 @@
   <string name="clearField">清除字段</string>
   <string name="orSeparator">或</string>
   <string name="logInByEmail">用電子郵件登錄</string>
+  <string name="emailLoginInstructions">我們將向您發送一封包含登入連結的郵件。</string>
   <string name="emailMeALink">通過電郵發送連結給我</string>
   <string name="currentPassword">目前密碼</string>
   <string name="newPassword">新密碼</string>
@@ -589,6 +607,8 @@
   <string name="onSlowGames">慢棋時</string>
   <string name="always">總是</string>
   <string name="never">永不</string>
+  <string name="defeatOnly">僅輸棋時</string>
+  <string name="drawAndDefeat">和棋與輸棋時</string>
   <string name="xCompetesInY">%1$s在%2$s參加</string>
   <string name="victory">勝利</string>
   <string name="defeat">戰敗</string>
@@ -633,8 +653,6 @@
   <string name="onlyFriends">只允許好友</string>
   <string name="menu">選單</string>
   <string name="castling">王車易位</string>
-  <string name="whiteCastlingKingside">白方短易位</string>
-  <string name="blackCastlingKingside">黑方短易位</string>
   <plurals name="nbForumPosts">
     <item quantity="other">%s個論壇貼文</item>
   </plurals>
@@ -650,10 +668,13 @@
   <string name="aboutX">關於 %s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s是一個完全免費(%2$s)、開放性、無廣告、並且開源的網站</string>
   <string name="really">真的</string>
+  <string name="lichessUpdates">Lichess 動態</string>
   <string name="contribute">協助</string>
+  <string name="changelog">更新日誌</string>
   <string name="termsOfService">服務條款</string>
   <string name="titleVerification">認證頭銜</string>
   <string name="sourceCode">原始碼</string>
+  <string name="blockAds">攔截廣告</string>
   <string name="simultaneousExhibitions">車輪戰</string>
   <string name="host">主持</string>
   <string name="hostColorX">主持人所使用旗子顏色：%s</string>
@@ -674,6 +695,7 @@
   <string name="simulVariantsHint">如果您選擇多個變體，每個玩家可以選擇自己所好的變體。</string>
   <string name="simulClockHint">費雪棋鐘設定。棋手越多，您所需的時間可能就越多。</string>
   <string name="simulAddExtraTime">您可以給您的時鍾多加點時間以幫助您應對車輪戰。</string>
+  <string name="extraClockTimeForHost" comment="Appears on: https://lichess.org/simul/new&#10;&#10;Allows a simul host to select extra time for the simul.&#10;&#10;Please note this string used to state &quot;Host extra clock time&quot;, without the word &quot;initial&quot;">主持人額外時間：</string>
   <string name="simulAddExtraTimePerPlayer">每有一個玩家加入車輪戰，您棋鐘的初始時間都將增加。</string>
   <string name="simulHostExtraTimePerPlayer">於每位玩家加入後棋鐘增加的額外時間</string>
   <string name="lichessTournaments">Lichess 錦標賽</string>
@@ -684,8 +706,10 @@
   <string name="keyboardShortcuts">快捷鍵</string>
   <string name="keyMoveBackwardOrForward">後退/前進</string>
   <string name="keyGoToStartOrEnd">跳轉到開始/結束</string>
+  <string name="keyGoToPreviousOrNextLine">前往上一行/下一行</string>
   <string name="keyCycleSelectedVariation">循環已選取的變體</string>
   <string name="keyShowOrHideComments">顯示/隱藏評論</string>
+  <string name="keyShowOrHideCurrentVariation">顯示/隱藏目前變著</string>
   <string name="keyEnterOrExitVariation">進入/退出變體</string>
   <string name="keyPreviousBranch">上一個分支</string>
   <string name="keyNextBranch">下一個分支</string>
@@ -729,7 +753,9 @@
   <string name="downloadAnnotated">下載含有棋子走動方向的棋局</string>
   <string name="downloadRaw">下載純文字</string>
   <string name="downloadImported">下載導入的棋局</string>
+  <string name="downloadMyGames">下載所有棋局</string>
   <string name="downloadAllGames">下載所有棋局</string>
+  <string name="downloadResults">下載結果</string>
   <string name="crosstable">歷程表</string>
   <string name="youCanAlsoScrollOverTheBoardToMoveInTheGame">您也可以捲動棋盤以移動。</string>
   <string name="scrollOverComputerVariationsToPreviewThem">將鼠標移到電腦分析變種上進行預覽</string>
@@ -749,12 +775,14 @@
   <string name="enableKidMode">啟用兒童模式</string>
   <string name="disableKidMode">停用兒童模式</string>
   <string name="security">資訊安全相關設定</string>
+  <string name="activeSessionsDescription">這是目前已登入您帳戶的裝置與應用程式清單。如果您發現任何可疑活動，請務必&lt;a href=\'%1$s\'&gt;檢查您的備援電子郵件地址&lt;/a&gt;並&lt;a href=\'%2$s\'&gt;變更密碼&lt;/a&gt;。</string>
   <string name="sessions">裝置</string>
   <string name="revokeAllSessions">登出所有裝置</string>
   <string name="playChessEverywhere">隨處下棋！</string>
   <string name="everybodyGetsAllFeaturesForFree">每個人都能免費使用所有功能</string>
   <string name="viewTheSolution">看解答</string>
   <string name="noChallenges">沒有挑戰。</string>
+  <string name="browserNotificationsDenied">瀏覽器設定已禁用彈出式視窗</string>
   <plurals name="availableInNbLanguages">
     <item quantity="other">支援%s種語言！</item>
   </plurals>
@@ -766,6 +794,7 @@
   <string name="quickPairing">快速配對</string>
   <string name="lobby">大廳</string>
   <string name="anonymous">匿名用户</string>
+  <string name="yourScoreLabel">您的得分</string>
   <string name="yourScore">您的分數:%s</string>
   <string name="language">語言</string>
   <string name="allLanguages">所有語言</string>
@@ -776,7 +805,9 @@
   <string name="picture">圖片</string>
   <string name="deviceTheme">設備主題</string>
   <string name="roundness">弧度</string>
+  <string name="backgroundImage">背景圖片</string>
   <string name="backgroundImageUrl">背景圖片網址：</string>
+  <string name="imageOpacity">圖片不透明度</string>
   <string name="board">棋盤外觀</string>
   <string name="size">大小</string>
   <string name="opacity">透明度</string>
@@ -785,6 +816,8 @@
   <string name="hue">色調</string>
   <string name="boardReset">回復預設顏色設定</string>
   <string name="pieceSet">棋子外觀設定</string>
+  <string name="showLess">收起</string>
+  <string name="showMore">展開</string>
   <string name="embedInYourWebsite">嵌入您的網站</string>
   <string name="usernameAlreadyUsed">該使用者名稱已被使用，請換一個試試！</string>
   <string name="usernamePrefixInvalid">使用者名稱必須以字母開頭</string>
@@ -799,6 +832,7 @@
   <string name="custom">自訂設定</string>
   <string name="notifications">通知</string>
   <string name="notificationsX">通知：%1$s</string>
+  <string name="perfRatingLabel">等級分：%s。</string>
   <string name="yourRatingIsX">你的分數是%s</string>
   <plurals name="nbSecondsToPlayTheFirstMove">
     <item quantity="other">在%s秒前須下出第一步</item>
@@ -854,6 +888,7 @@
     <item quantity="other">以省略%s個預走的棋步</item>
   </plurals>
   <string name="showUnreadLichessMessage">你收到一個來自 Lichess 的私訊。</string>
+  <string name="readTheMessage" comment="'It' refers to a private message. This text follows after a different string which advises players they have received a private message from Lichess. For users, this is appears as a regular private message from the Lichess account: https://lichess.org/@/Lichess">閱讀訊息</string>
   <string name="sorry">抱歉：（</string>
   <string name="weHadToTimeYouOutForAWhile">我們必須將您暫時封鎖</string>
   <string name="why">為什麼？</string>
@@ -926,6 +961,7 @@
   <string name="onlyMembersOfTeam">只限隊員</string>
   <string name="noRestriction">沒有限制</string>
   <string name="minimumRatedGames">評分局遊玩次數下限</string>
+  <string name="minimumAccountAge">最短帳號註冊時長</string>
   <string name="minimumRating">評分下限</string>
   <string name="maximumWeeklyRating">每週最高評分</string>
   <string name="positionInputHelp">將一個有效的 FEN 貼上於此作為所有對局的起始位置。

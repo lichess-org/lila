@@ -350,8 +350,6 @@
   <string name="onlyFriends">Тус кӑна</string>
   <string name="menu">Менӳ</string>
   <string name="castling">Роикровка</string>
-  <string name="whiteCastlingKingside">Шурӑ O-O</string>
-  <string name="blackCastlingKingside">Хура O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="other">%s Форумра ҫырни</item>
   </plurals>

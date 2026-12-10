@@ -593,8 +593,6 @@
   <string name="onlyFriends">ສະເພາະໝູ່ເພື່ອນ</string>
   <string name="menu">ເມນູ</string>
   <string name="castling">ການເຂົ້າປ້ອມ (Castling)</string>
-  <string name="whiteCastlingKingside">ຂາວ O-O</string>
-  <string name="blackCastlingKingside">ດຳ O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="other">%s ໂພສໃນຟໍຣຳ</item>
   </plurals>

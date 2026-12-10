@@ -660,8 +660,6 @@
   <string name="onlyFriends">స్నేహితులు మాత్రమే</string>
   <string name="menu">మెనూ</string>
   <string name="castling">కాస్లింగ్</string>
-  <string name="whiteCastlingKingside">తెలుపు O-O</string>
-  <string name="blackCastlingKingside">నలుపు O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s ఫోరమ్ పోస్ట్</item>
     <item quantity="other">%s ఫోరమ్ పోస్ట్‌లు</item>

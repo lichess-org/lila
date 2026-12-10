@@ -454,8 +454,6 @@
   <string name="onlyFriends">lo pendo ku po\'o</string>
   <string name="menu">cuxna uidje</string>
   <string name="castling">nolraitru joi sonci kelka\'u</string>
-  <string name="whiteCastlingKingside">lo se caxmati ka\'e pei nolraitru joi sonci cmalu bo kelka\'u muvgau</string>
-  <string name="blackCastlingKingside">lo te caxmati ka\'e pei nolraitru joi sonci cmalu bo kelka\'u muvgau</string>
   <plurals name="nbForumPosts">
     <item quantity="other">%s lo snustu selsku</item>
   </plurals>

@@ -571,8 +571,6 @@ analisis komputer, perbualan dalam permainan dan URL kongsi bersama.</string>
   <string name="onlyFriends">Hanya rakan-rakan</string>
   <string name="menu">Menu</string>
   <string name="castling">Castling</string>
-  <string name="whiteCastlingKingside">Putih O-O</string>
-  <string name="blackCastlingKingside">Hitam O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="other">%s pos forum</item>
   </plurals>

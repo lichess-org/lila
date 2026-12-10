@@ -686,8 +686,6 @@ Shokë që po luajnë: %2$s</string>
   <string name="onlyFriends">Vetëm shokë</string>
   <string name="menu">Menu</string>
   <string name="castling">Rokadë</string>
-  <string name="whiteCastlingKingside">I bardhi O-O</string>
-  <string name="blackCastlingKingside">I ziu O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s postim forumi</item>
     <item quantity="other">%s postime forumi</item>

@@ -653,8 +653,6 @@
   <string name="onlyFriends">仅限好友</string>
   <string name="menu">菜单</string>
   <string name="castling">王车易位</string>
-  <string name="whiteCastlingKingside">白方 O-O</string>
-  <string name="blackCastlingKingside">黑方 O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="other">%s 论坛帖子</item>
   </plurals>
@@ -722,7 +720,7 @@
   <string name="toggleObservationAnnotations">切换观战评注</string>
   <string name="variationArrowsInfo">变着箭头让您无需使用着法列表即可导航</string>
   <string name="playSelectedMove">走选定的着法</string>
-  <string name="newTournament">新锦标赛</string>
+  <string name="newTournament">新建锦标赛</string>
   <string name="tournamentHomeTitle">提供多种时间限制和变体的国际象棋锦标赛</string>
   <string name="tournamentHomeDescription">参加快节奏的国际象棋锦标赛！加入官方安排的锦标赛，或创建您自己的。子弹棋、超快棋、慢棋、Chess960、山丘之王、三次将军等等选项可供选择，带来无尽的国象乐趣。</string>
   <string name="tournamentNotFound">未找到锦标赛</string>

@@ -674,8 +674,6 @@
   <string name="onlyFriends">Толькі сябрам</string>
   <string name="menu">Меню</string>
   <string name="castling">Ракіроўка</string>
-  <string name="whiteCastlingKingside">Белыя O-O</string>
-  <string name="blackCastlingKingside">Чорныя O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s допіс на форуме</item>
     <item quantity="few">%s допісы на форуме</item>

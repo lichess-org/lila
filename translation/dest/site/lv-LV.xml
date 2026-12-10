@@ -643,8 +643,6 @@
   <string name="onlyFriends">Tikai draugi</string>
   <string name="menu">Izvēlne</string>
   <string name="castling">Rokāde</string>
-  <string name="whiteCastlingKingside">Baltajiem O-O</string>
-  <string name="blackCastlingKingside">Melnajiem O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="zero">%s foruma ieraksti</item>
     <item quantity="one">%s foruma ieraksts</item>

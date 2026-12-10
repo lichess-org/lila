@@ -678,8 +678,6 @@ anailís ríomhaire, comhrá cluiche agus URL inroinnte.</string>
   <string name="onlyFriends">Cairde amháin</string>
   <string name="menu">Roghchlár</string>
   <string name="castling">Caisleáil</string>
-  <string name="whiteCastlingKingside">O-O Bán</string>
-  <string name="blackCastlingKingside">O-O Dubh</string>
   <plurals name="nbForumPosts">
     <item quantity="one">post fóraim amháin</item>
     <item quantity="two">post fóraim %s</item>

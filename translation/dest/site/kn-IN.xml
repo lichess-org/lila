@@ -612,8 +612,6 @@
   <string name="onlyFriends">ಗೆಳೆಯ/ತಿಯರು ಮಾತ್ರ</string>
   <string name="menu">ಮೆನು</string>
   <string name="castling">ಕ್ಯಾಸಲಿಂಗ್</string>
-  <string name="whiteCastlingKingside">ಬಿಳಿ ದಳ O-O</string>
-  <string name="blackCastlingKingside">ಕಪ್ಪು ದಳ O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s ಚರ್ಚೆಮನೆ ಪ್ರಕಟಣೆ</item>
     <item quantity="other">%s ಚರ್ಚೆಮನೆ ಪ್ರಕಟಣೆಗಳು</item>

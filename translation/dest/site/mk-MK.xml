@@ -589,8 +589,6 @@
   <string name="onlyFriends">Пријатели кои се онлајн</string>
   <string name="menu">Мени</string>
   <string name="castling">Рокада</string>
-  <string name="whiteCastlingKingside">Белиот мала рокада</string>
-  <string name="blackCastlingKingside">Црниот мала рокада</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s објава на форумот</item>
     <item quantity="other">%s објави на форумот</item>

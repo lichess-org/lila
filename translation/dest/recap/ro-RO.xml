@@ -109,6 +109,20 @@
 		<item quantity="few">În acest an, ai jucat aproximativ %s minute pe Lichess!</item>
 		<item quantity="other">În acest an, ai jucat aproximativ %s de minute pe Lichess!</item>
 	</plurals>
+	<string name="donateConsiderMonthly" comment="%s is a duration e.g. '5 minutes'">Dacă v-ați bucurat de ele, luați în considerare donarea %s de timp global, în fiecare lună:</string>
+	<string name="donateConsiderOnce" comment="%s is a duration e.g. '60 minutes'">Dacă v-ați bucurat de ele, luați în considerare donarea %s de uptime global:</string>
+	<string name="donateConsiderMonthlyNoGames" comment="For players who did not play this year. %s is a duration e.g. '5 minutes'">Te rugăm să iei în considerare donarea de %s de timp global, în fiecare lună:</string>
+	<string name="donateConsiderOnceNoGames" comment="For players who did not play this year. %s is a duration e.g. '60 minutes'">Te rugăm să iei în considerare donarea %s de uptime global:</string>
+	<plurals name="donateMinutesOfUptimePerMonth" comment="%s is a number of minutes, possibly with decimals e.g. 2.5">
+		<item quantity="one">un minut de uptime pe lună</item>
+		<item quantity="few">%s minute de uptime pe lună</item>
+		<item quantity="other">%s de minute de uptime pe lună</item>
+	</plurals>
+	<plurals name="donateMinutesOfUptime" comment="%s is a number of minutes">
+		<item quantity="one">un minut de uptime</item>
+		<item quantity="few">%s minute de uptime</item>
+		<item quantity="other">%s de minute de uptime</item>
+	</plurals>
 	<string name="donateNotToday">Nu astăzi</string>
 	<string name="donateAnotherAmount" comment="Link to the donation page, where any amount can be chosen">Donează altă sumă</string>
 	<string name="donateCharity">Lichess este o societate caritabilă.</string>
@@ -126,5 +140,6 @@
 	<string name="donateNoWorries">Nu vă faceți griji! Toate formele de sprijin din partea comunității sunt vitale pentru noi, iar acest lucru include doar a fi aici.</string>
 	<string name="donateReplay">Reia recapitularea mea</string>
 	<string name="donateChangedMyMind">M-am răzgândit</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Recapitularea ta Lichess</string>
 	<string name="recapReady" comment="%s is the year of the recap">Recapitularea ta pentru %s este gata!</string>
 </resources>

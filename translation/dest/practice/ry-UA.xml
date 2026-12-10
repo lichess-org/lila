@@ -1,5 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="makesPerfect">выліпшує ваші шахматні навыкы</string>
+  <string name="signUpToSaveYourProgress">Зайдіт, убы усокотити проґрес</string>
+  <string name="secHeadCheckmates">Мат</string>
+  <string name="secHeadFundamentalTactics">Основні тактікы</string>
+  <string name="secHeadAdvancedTactics">Просунуті тактикы</string>
+  <string name="secHeadPawnEndgames">Пішакові ендшпілі</string>
+  <string name="secHeadRookEndgames">Турові ендшпілі</string>
+  <string name="stNamPieceCheckmatesI">Маты фіґурами I</string>
+  <string name="stNamCheckmatePatternsI">Шаблоны мату I</string>
+  <string name="stNamCheckmatePatternsII">Шаблоны мату II</string>
+  <string name="stNamCheckmatePatternsIII">Шаблоны мату III</string>
+  <string name="stNamCheckmatePatternsIV">Шаблоны мату IV</string>
+  <string name="stNamPieceCheckmatesII">Маты фіґурами II</string>
+  <string name="stNamKnightAndBishopMate">Мат коньом и слоном</string>
   <string name="stNamThePin">Зязка</string>
+  <string name="stNamTheSkewer">Лінійный удар</string>
+  <string name="stNamTheFork">Вилка</string>
+  <string name="stNamDoubleCheck">Двойный шах</string>
+  <string name="stNamOverloadedPieces">Перетирьхані фіґуры</string>
   <string name="stNamXRay">X-Ray</string>
+  <string name="stNamZugzwang">Цуґцванґ</string>
 </resources>

@@ -17,7 +17,7 @@
   <string name="mostPopular">Am Beléiftsten</string>
   <string name="alphabetical">Alphabetesch</string>
   <string name="relevant">Relevant</string>
-  <string name="addNewChapter">Neit Kapitel bäifügen</string>
+  <string name="addNewChapter">Neit Kapitel bäisetzen</string>
   <plurals name="nbChapters">
     <item quantity="one">%s Kapitel</item>
     <item quantity="other">%s Kapitel</item>
@@ -26,7 +26,7 @@
     <item quantity="one">%s Partie</item>
     <item quantity="other">%s Partien</item>
   </plurals>
-  <string name="addMembers">Memberen hinzufügen</string>
+  <string name="addMembers">Membere bäisetzen</string>
   <plurals name="nbMembers">
     <item quantity="one">%s Member</item>
     <item quantity="other">%s Memberen</item>

@@ -464,8 +464,6 @@ kompýuter derňewi, oýun çäti we paýlaşmaga URL alýaňyz.</string>
   <string name="onlyFriends">Diňe dostlar</string>
   <string name="menu">Menýu</string>
   <string name="castling">Rakirowka</string>
-  <string name="whiteCastlingKingside">Aklar O-O</string>
-  <string name="blackCastlingKingside">Garalar O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s forum neşiri</item>
     <item quantity="other">%s forum neşiri</item>

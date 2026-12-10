@@ -610,8 +610,6 @@ rekenaar analise, kletskamer en deelbare URL te kry.</string>
   <string name="onlyFriends">Slegs vriende</string>
   <string name="menu">Kieslys</string>
   <string name="castling">Kastelering</string>
-  <string name="whiteCastlingKingside">Wit O-O</string>
-  <string name="blackCastlingKingside">Swart O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s forum plasing</item>
     <item quantity="other">%s forum plasings</item>

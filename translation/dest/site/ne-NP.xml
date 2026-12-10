@@ -550,8 +550,6 @@
   <string name="onlyFriends">मित्रहरु मात्र</string>
   <string name="menu">सुची</string>
   <string name="castling">क्यस्लिंग</string>
-  <string name="whiteCastlingKingside">सेतो O-O</string>
-  <string name="blackCastlingKingside">कालो O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s फोरम पोष्ट</item>
     <item quantity="other">%s फोरम पोष्टहरु</item>

@@ -687,8 +687,6 @@ Venner der spiller: %2$s</string>
   <string name="onlyFriends">Kun venner</string>
   <string name="menu">Menu</string>
   <string name="castling">Rokade</string>
-  <string name="whiteCastlingKingside">Hvid O-O</string>
-  <string name="blackCastlingKingside">Sort O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s forum-opslag</item>
     <item quantity="other">%s forum-opslag</item>

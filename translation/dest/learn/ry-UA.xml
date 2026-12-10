@@ -170,7 +170,7 @@
   <string name="playPeople">Бавте против людий</string>
   <string name="opponentsFromAroundTheWorld">Противникы з усього світа</string>
   <string name="playMachine">Бавте против компютора</string>
-  <string name="testYourSkillsWithTheComputer">Провірьте свої навыкы з робленым розумом</string>
+  <string name="testYourSkillsWithTheComputer">Провірьте свої навыкы против AI</string>
   <string name="letsGo">Пушли сьме!</string>
   <string name="stageX">Урок %s</string>
   <string name="awesome">Фосо!</string>
@@ -179,6 +179,7 @@
   <string name="perfect">Муцно!</string>
   <string name="outstanding">Добре!</string>
   <string name="wayToGo">Вперед!</string>
+  <string name="yesYesYes">Айно, айно, айно!</string>
   <string name="youreGoodAtThis">Битярь єсьте!</string>
   <string name="nailedIt">Дало ся!</string>
   <string name="rightOn">Ипен сяк!</string>

@@ -686,8 +686,6 @@ Sõbrad mängimas: %2$s</string>
   <string name="onlyFriends">Ainult sõbrad</string>
   <string name="menu">Menüü</string>
   <string name="castling">Vangerdus</string>
-  <string name="whiteCastlingKingside">Valge O-O</string>
-  <string name="blackCastlingKingside">Must O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s foorumipostitus</item>
     <item quantity="other">%s foorumipostitust</item>

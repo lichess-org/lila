@@ -596,8 +596,6 @@
   <string name="onlyFriends">මිතුරන් පමණි</string>
   <string name="menu">මෙනු</string>
   <string name="castling">කාසල් කිරීම​</string>
-  <string name="whiteCastlingKingside">සුදු O-O</string>
-  <string name="blackCastlingKingside">කළු O-O</string>
   <string name="watch">නරඹන්න</string>
   <string name="videoLibrary">වීඩියෝ පුස්තකාලය</string>
   <string name="streamersMenu">ප්‍රවාහකයන්</string>

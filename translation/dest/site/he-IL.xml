@@ -663,8 +663,6 @@
   <string name="onlyFriends">חברים בלבד</string>
   <string name="menu">תפריט</string>
   <string name="castling">הצרחה</string>
-  <string name="whiteCastlingKingside">O-O ללבן</string>
-  <string name="blackCastlingKingside">O-O לשחור</string>
   <plurals name="nbForumPosts">
     <item quantity="one">פוסט %s בפורום</item>
     <item quantity="two">%s פוסטים בפורום</item>

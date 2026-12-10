@@ -680,8 +680,6 @@
   <string name="onlyFriends">Само пријатељи</string>
   <string name="menu">Мени</string>
   <string name="castling">Рокада</string>
-  <string name="whiteCastlingKingside">Бели O-O</string>
-  <string name="blackCastlingKingside">Црни O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s објава на форуму</item>
     <item quantity="few">%s објаве на форуму</item>

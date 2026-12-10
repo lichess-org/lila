@@ -673,8 +673,6 @@
   <string name="onlyFriends">Mignoned hepken</string>
   <string name="menu">Lañser</string>
   <string name="castling">Rokañ</string>
-  <string name="whiteCastlingKingside">Gwenn O-O</string>
-  <string name="blackCastlingKingside">Du O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s gemennadenn er forom</item>
     <item quantity="two">%s gemennadenn er forom</item>

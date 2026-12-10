@@ -685,8 +685,6 @@ Jokatzen ari diren lagunak: %2$s</string>
   <string name="onlyFriends">Lagunak soilik</string>
   <string name="menu">Menua</string>
   <string name="castling">Endrokea</string>
-  <string name="whiteCastlingKingside">Zuriak O-O</string>
-  <string name="blackCastlingKingside">Beltzak O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">Foroko mezu %s</item>
     <item quantity="other">Foroko %s mezu</item>

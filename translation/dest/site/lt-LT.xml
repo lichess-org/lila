@@ -709,8 +709,6 @@ kompiuterinę analizę, partijos pokalbį bei URL dalinimuisi.</string>
   <string name="onlyFriends">Tik draugai</string>
   <string name="menu">Meniu</string>
   <string name="castling">Rokiruotė</string>
-  <string name="whiteCastlingKingside">Baltieji O-O</string>
-  <string name="blackCastlingKingside">Juodieji O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s forumo pranešimas</item>
     <item quantity="few">%s forumo pranešimai</item>
