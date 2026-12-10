@@ -651,7 +651,6 @@ POST  /mod/email-confirm               controllers.Mod.emailConfirmApi
 GET   /mod/print/:fh                   controllers.Mod.print(fh)
 POST  /mod/print/ban/:v/:fh            controllers.Mod.printBan(v: Boolean, fh)
 GET   /mod/ip/:ip                      controllers.Mod.singleIp(ip)
-POST  /mod/ip/ban/:v/:ip               controllers.Mod.singleIpBan(v: Boolean, ip)
 GET   /mod/presets/:group              controllers.Mod.presets(group)
 POST  /mod/presets/:group              controllers.Mod.presetsUpdate(group)
 GET   /api/stream/mod                  controllers.Mod.eventStream

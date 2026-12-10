@@ -90,20 +90,7 @@ object search:
           div(cls := "mod-search page-menu__content box")(
             boxTop(
               h1("IP address: ", renderIp(address)),
-              if isGranted(_.Admin) then
-                postForm(
-                  cls := "box__top__actions",
-                  action := routes.Mod.singleIpBan(!blocked, address.value)
-                )(
-                  submitButton(
-                    cls := List(
-                      "button text" -> true,
-                      "active" -> blocked
-                    )
-                  )(if blocked then "Banned" else "Ban this IP")
-                )
-              else if blocked then div(cls := "banned")("BANNED")
-              else emptyFrag
+              blocked.option(div(cls := "banned")("BLOCKED"))
             ),
             div(cls := "mod-search__ip-data box__pad")(
               p(

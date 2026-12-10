@@ -47,12 +47,7 @@ final class Env(
 
   val lilaCookie = wire[LilaCookie]
 
-  lazy val firewall = Firewall(
-    coll = db(config.collection.firewall),
-    config = config,
-    scheduler = scheduler,
-    ws = ws
-  )
+  lazy val firewall = wire[Firewall]
 
   lazy val flood = new Flood
 

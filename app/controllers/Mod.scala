@@ -412,16 +412,6 @@ final class Mod(
     }
   }
 
-  def singleIpBan(v: Boolean, ip: String) = Secure(_.IpBan) { ctx ?=> me ?=>
-    val op =
-      if v then env.security.firewall.blockIps
-      else env.security.firewall.unblockIps
-    val ipAddr = lila.core.net.ipAddress.from(ip)
-    op(ipAddr.toList).inject:
-      if HTTPRequest.isXhr(ctx.req) then jsonOkResult
-      else Redirect(routes.Mod.singleIp(ip))
-  }
-
   def blankPassword(username: UserStr) = SecureOrScoped(_.SetEmail) { _ ?=> _ ?=>
     for
       _ <- env.mod.api.blankPassword(username)
