@@ -3203,6 +3203,7 @@ object I18nKey:
     val `permAdminName`: I18nKey = "teamLead:permAdminName"
     val `permAdminDesc`: I18nKey = "teamLead:permAdminDesc"
     val `demoteLeaderNote`: I18nKey = "teamLead:demoteLeaderNote"
+    val `editTeam`: I18nKey = "teamLead:editTeam"
     val `manuallyReviewAdmissionRequests`: I18nKey = "teamLead:manuallyReviewAdmissionRequests"
     val `manuallyReviewAdmissionRequestsHelp`: I18nKey = "teamLead:manuallyReviewAdmissionRequestsHelp"
     val `hideMembersDesc`: I18nKey = "teamLead:hideMembersDesc"

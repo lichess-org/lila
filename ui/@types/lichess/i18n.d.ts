@@ -6273,6 +6273,8 @@ interface I18n {
     declinedRequests: string;
     /** To demote a leader, revoke all their permissions. */
     demoteLeaderNote: string;
+    /** Edit team */
+    editTeam: string;
     /** Who can see the team forum on the team page?<br>Only team members can post in the team forum. */
     forumVisibilityHelp: string;
     /** Hide the forum */
