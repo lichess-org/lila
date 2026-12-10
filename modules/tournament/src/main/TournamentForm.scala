@@ -9,6 +9,7 @@ import play.api.libs.json.JsValue
 
 import lila.common.Form.{ *, given }
 import lila.common.Json.given
+import lila.core.i18n.{ I18nKey as trans, Translate }
 import lila.core.perm.Granter
 import lila.core.team.LightTeam
 import lila.gathering.GatheringClock
@@ -100,13 +101,13 @@ final class TournamentForm:
     val nameMaxLength = if me.isVerified || manager then 35 else 30
     mapping(
       "name" -> optional(eventName(2, nameMaxLength, manager || me.isVerified)),
-      "clockTime" -> numberInDouble(timeChoices),
-      "clockIncrement" -> numberIn(incrementChoices).into[IncrementSeconds],
+      "clockTime" -> numberInDouble(times),
+      "clockIncrement" -> numberIn(IncrementSeconds.raw(increments)).into[IncrementSeconds],
       "minutes" -> {
         if manager then number
-        else numberIn(minuteChoicesKeepingCustom(prev))
+        else numberIn(minuteValues(prev))
       },
-      "waitMinutes" -> optional(numberIn(waitMinuteChoices)),
+      "waitMinutes" -> optional(numberIn(waitMinutes)),
       "startDate" -> optional(inTheFuture(ISOInstantOrTimestamp.mapping)),
       "variant" -> optional(text.verifying(v => guessVariant(v).isDefined)),
       "position" -> optional(lila.common.Form.fen.playableStrict),
@@ -132,13 +133,18 @@ object TournamentForm:
 
   val minutes = (20 to 60 by 5) ++ (70 to 120 by 10) ++ (150 to 360 by 30) ++ (420 to 600 by 60) :+ 720
   val minuteDefault = 45
-  val minuteChoices = options(minutes, "%d minute{s}")
-  def minuteChoicesKeepingCustom(prev: Option[Tournament]) = prev.fold(minuteChoices): tour =>
-    if minuteChoices.exists(_._1 == tour.minutes) then minuteChoices
-    else minuteChoices ++ List(tour.minutes -> s"${tour.minutes} minutes")
+  def minuteChoices(using Translate) =
+    options(minutes, i => trans.site.nbMinutes.pluralSameTxt(i))
+  def minuteChoicesKeepingCustom(prev: Option[Tournament])(using Translate) =
+    prev.fold(minuteChoices): tour =>
+      if minutes.contains(tour.minutes) then minuteChoices
+      else minuteChoices ++ List(tour.minutes -> trans.site.nbMinutes.pluralSameTxt(tour.minutes))
+  def minuteValues(prev: Option[Tournament]): Seq[Int] =
+    minutes ++ prev.map(_.minutes).filterNot(m => minutes.contains(m))
 
   val waitMinutes = Seq(1, 2, 3, 5, 10, 15, 20, 30, 45, 60)
-  val waitMinuteChoices = options(waitMinutes, "%d minute{s}")
+  def waitMinuteChoices(using Translate) =
+    options(waitMinutes, i => trans.site.nbMinutes.pluralSameTxt(i))
   val waitMinuteDefault = 5
 
   val validVariants =

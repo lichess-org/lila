@@ -4453,6 +4453,8 @@ interface I18n {
     nbLosses: I18nPlural;
     /** %s minutes */
     nbMinutes: I18nPlural;
+    /** %s months */
+    nbMonths: I18nPlural;
     /** %1$s %2$s players this week. */
     nbPerfTypePlayersThisWeek: I18nPlural;
     /** %s players */
@@ -4463,6 +4465,8 @@ interface I18n {
     nbPuzzles: I18nPlural;
     /** %s rated */
     nbRated: I18nPlural;
+    /** %s rated games */
+    nbRatedGames: I18nPlural;
     /** %s seconds */
     nbSeconds: I18nPlural;
     /** %s seconds to play the first move */
@@ -4475,6 +4479,8 @@ interface I18n {
     nbTournamentPoints: I18nPlural;
     /** %s wins */
     nbWins: I18nPlural;
+    /** %s years */
+    nbYears: I18nPlural;
     /** You need to play %s more rated games */
     needNbMoreGames: I18nPlural;
     /** You need to play %1$s more %2$s rated games */

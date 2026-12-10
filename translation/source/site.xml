@@ -220,17 +220,29 @@
   <string name="correspondence">Correspondence</string>
   <string name="daysPerTurn">Days per turn</string>
   <string name="oneDay">One day</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s day</item>
-    <item quantity="other">%s days</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s second</item>
+    <item quantity="other">%s seconds</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s minute</item>
+    <item quantity="other">%s minutes</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s hour</item>
     <item quantity="other">%s hours</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minute</item>
-    <item quantity="other">%s minutes</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s day</item>
+    <item quantity="other">%s days</item>
+  </plurals>
+  <plurals name="nbMonths">
+    <item quantity="one">%s month</item>
+    <item quantity="other">%s months</item>
+  </plurals>
+  <plurals name="nbYears">
+    <item quantity="one">%s year</item>
+    <item quantity="other">%s years</item>
   </plurals>
   <string name="time">Time</string>
   <string name="rating">Rating</string>
@@ -338,6 +350,10 @@
   <plurals name="nbRated">
     <item quantity="one">%s rated</item>
     <item quantity="other">%s rated</item>
+  </plurals>
+  <plurals name="nbRatedGames">
+    <item quantity="one">%s rated game</item>
+    <item quantity="other">%s rated games</item>
   </plurals>
   <plurals name="nbWins">
     <item quantity="one">%s win</item>
@@ -910,10 +926,6 @@ Friends playing: %2$s</string>
   <string name="reviewWhiteMistakes">Review white's mistakes</string>
   <string name="reviewBlackMistakes">Review black's mistakes</string>
   <string name="advantage">Advantage</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s second</item>
-    <item quantity="other">%s seconds</item>
-  </plurals>
   <string name="opening">Opening</string>
   <string name="middlegame">Middlegame</string>
   <string name="endgame">Endgame</string>
