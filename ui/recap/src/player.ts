@@ -27,7 +27,6 @@ export const skeleton = (): string => `
       <button class="hud__btn hud__pause" aria-label="${esc(i18n.site.pause)}">
         <svg viewBox="0 0 24 24"><path class="i-pause" d="M7 5h3v14H7zM14 5h3v14h-3z" /><path class="i-play" d="M8 5l11 7-11 7z" /></svg>
       </button>
-      ${exitLink('hud__exit')}
     </div>
   </header>
   <main class="stage" aria-live="polite"></main>
@@ -71,8 +70,6 @@ export function play(root: HTMLElement, opts: Opts): void {
     elapsed = 0;
     prev.classList.toggle('nav--off', i === 0);
     next.classList.toggle('nav--off', i === slides.length - 1);
-    // nothing left to play or pause: the way out takes the pause button's place
-    root.classList.toggle('recap--end', i === slides.length - 1);
     const def = slides[i];
     setTheme(def.theme);
     bg.warp(back ? 0.4 : 1);

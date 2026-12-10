@@ -1738,20 +1738,6 @@ body {
     background: rgb(255 255 255 / 0.16);
   }
 
-  // after .recap__exit, so this one starts hidden
-
-  .hud__exit,
-  &.recap--end .hud__pause {
-    display: none;
-  }
-
-  &.recap--end .hud__exit {
-    display: inline-flex;
-    margin: 0;
-    padding: 6px 14px;
-    font-size: 14px;
-  }
-
   .anchor {
     font-size: clamp(15px, 2.6vw, 18px);
     line-height: 1.5;
