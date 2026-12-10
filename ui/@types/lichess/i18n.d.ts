@@ -4453,8 +4453,6 @@ interface I18n {
     nbLosses: I18nPlural;
     /** %s minutes */
     nbMinutes: I18nPlural;
-    /** %s months */
-    nbMonths: I18nPlural;
     /** %1$s %2$s players this week. */
     nbPerfTypePlayersThisWeek: I18nPlural;
     /** %s players */

@@ -56,10 +56,7 @@ object ConditionForm:
   val accountAges = List(1, 3, 7, 14, 30, 60, 90, 180, 365, 365 * 2)
 
   def accountAgeChoices(using Translate) =
-    def label(days: Int) =
-      if days < 30 then trans.site.nbDays.pluralSameTxt(days)
-      else trans.site.nbMonths.pluralSameTxt(days / 30)
-    ("", trans.site.noRestriction.txt()) :: options(accountAges, label).toList
+    ("", trans.site.noRestriction.txt()) :: options(accountAges, trans.site.nbDays.pluralSameTxt(_)).toList
 
   val accountAge: Mapping[Option[AccountAge]] = optional:
     numberIn(accountAges).into[Days].transform(AccountAge.apply, _.days)

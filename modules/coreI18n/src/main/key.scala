@@ -2730,7 +2730,6 @@ object I18nKey:
     val `nbMinutes`: I18nKey = "nbMinutes"
     val `nbHours`: I18nKey = "nbHours"
     val `nbDays`: I18nKey = "nbDays"
-    val `nbMonths`: I18nKey = "nbMonths"
     val `rankIsUpdatedEveryNbMinutes`: I18nKey = "rankIsUpdatedEveryNbMinutes"
     val `nbPuzzles`: I18nKey = "nbPuzzles"
     val `nbGamesWithYou`: I18nKey = "nbGamesWithYou"
