@@ -4493,8 +4493,6 @@ interface I18n {
     nbTournamentPoints: I18nPlural;
     /** %s wins */
     nbWins: I18nPlural;
-    /** %s years */
-    nbYears: I18nPlural;
     /** You need to play %s more rated games */
     needNbMoreGames: I18nPlural;
     /** You need to play %1$s more %2$s rated games */
