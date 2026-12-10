@@ -38,7 +38,7 @@ private final class BoardReport(settingStore: SettingStore.Builder)(using
       else if rating > IntRating(2000) then 6
       else if rating > IntRating(1800) then 12
       else 24
-    val minutes = (2 + delayBase + ThreadLocalRandom.nextInt(delayBase * 60))
+    val minutes = 2 + delayBase + (if delayBase == 0 then 0 else ThreadLocalRandom.nextInt(delayBase * 60))
     lila.log.system.warn:
       s"Marking https://lichess.org/@/${me.username} for https://lichess.org/${game.id} with $ref in $minutes minutes"
     scheduler.scheduleOnce(minutes.minutes):
