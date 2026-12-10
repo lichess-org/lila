@@ -127,7 +127,6 @@ object perf:
 
   case class Perf(glicko: Glicko, nb: Int, recent: List[IntRating], latest: Option[Instant]):
     export glicko.{ intRating, intDeviation, provisional }
-    export latest.{ isEmpty, nonEmpty }
 
     def keyed(key: PerfKey) = KeyedPerf(key, this)
 

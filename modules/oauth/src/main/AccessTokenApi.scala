@@ -267,6 +267,12 @@ final class AccessTokenApi(
           bearers.zip(openTokens).toMap
         }
 
+  private def hasTakex3Token(userId: UserId) =
+    coll.exists(bdoc(F.userId -> userId, F.scopes -> OAuthScope.Web.Takex3.key))
+
+  def canSetRating(userId: UserId)(using me: Me) =
+    me.is(UserId.t3).so(hasTakex3Token(userId))
+
   def secretScanning(scans: List[AccessTokenApi.GithubSecretScan]): Fu[List[(AccessToken, String)]] = for
     found <- test(scans.map(_.token))
     res <- scans.sequentially: scan =>

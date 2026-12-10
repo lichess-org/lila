@@ -643,6 +643,20 @@ final class User(
                       Ok.page(views.user.perfStat.ratingDistribution(perfKey, data, u.some))
               case _ => Ok.page(views.user.perfStat.ratingDistribution(perfKey, data, none))
 
+  def setInitialRating(user: UserStr) = ScopedBody() { _ ?=> me ?=>
+    Found(getIntAs[chess.IntRating]("rating")): rating =>
+      env.oAuth.tokenApi
+        .canSetRating(user.id)
+        .flatMap:
+          if _ then
+            env.user.api
+              .setInitialRating(user.id, rating)
+              .inject(jsonOkResult)
+              .recover:
+                case e: Exception => JsonBadRequest(e.getMessage)
+          else Unauthorized
+  }
+
   def redirect(path: String) = Open:
     staticRedirect(path) |
       env.round

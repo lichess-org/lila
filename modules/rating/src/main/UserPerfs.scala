@@ -2,7 +2,7 @@ package lila.rating
 
 import chess.IntRating
 import scalalib.HeapSort
-
+import monocle.syntax.all.*
 import scala.collection.View
 
 import lila.core.perf.{ KeyedPerf, Perf, PuzPerf, UserPerfs }
@@ -137,6 +137,21 @@ object UserPerfs:
       chess960 = bot
     )
 
+  def setInitialRating(perfs: UserPerfs, rating: IntRating) =
+    def update(p: Perf) =
+      if p.nb == 0 then p.focus(_.glicko.rating).replace(rating.value)
+      else p
+    perfs.copy(
+      standard = update(perfs.standard),
+      bullet = update(perfs.bullet),
+      blitz = update(perfs.blitz),
+      rapid = update(perfs.rapid),
+      classical = update(perfs.classical),
+      correspondence = update(perfs.correspondence),
+      chess960 = update(perfs.chess960),
+      puzzle = update(perfs.puzzle)
+    )
+
   import lila.db.BSON
   import lila.db.dsl.given
   import reactivemongo.api.bson.*
@@ -178,11 +193,12 @@ object UserPerfs:
         streak = r.getD[PuzPerf]("streak", puzPerfDefault)
       )
 
-    private inline def notNew(p: Perf): Option[Perf] = p.nonEmpty.option(p)
+    private def notNew(p: Perf): Option[Perf] =
+      Option.when(p.latest.nonEmpty || p.glicko != Glicko.default)(p)
 
     def writes(w: BSON.Writer, o: UserPerfs) =
       BSONDocument(
-        "id" -> o.id,
+        "_id" -> o.id,
         "standard" -> notNew(o.standard),
         "chess960" -> notNew(o.chess960),
         "kingOfTheHill" -> notNew(o.kingOfTheHill),

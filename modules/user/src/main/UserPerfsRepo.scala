@@ -70,6 +70,9 @@ final class UserPerfsRepo(c: Coll)(using Executor) extends lila.core.user.PerfsR
   def setBotInitialPerfs(id: UserId) =
     coll.update.one(bid(id), defaults.defaultBot(id), upsert = true).void
 
+  def setInitialPerfs(u: UserWithPerfs, rating: IntRating) =
+    coll.update.one(bid(u.id), lila.rating.UserPerfs.setInitialRating(u.perfs, rating), upsert = true).void
+
   def setPerf(userId: UserId, pk: PerfKey, perf: Perf): Funit =
     coll.update.one(bid(userId), set(pk.value -> perf), upsert = true).void
 

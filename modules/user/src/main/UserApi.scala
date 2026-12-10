@@ -237,6 +237,16 @@ final class UserApi(userRepo: UserRepo, perfsRepo: UserPerfsRepo, cacheApi: Cach
         _ = lila.common.Bus.pub(SetKidMode(user.copy(kid = v)))
       yield v.some
 
+  def setInitialRating(userId: UserId, rating: IntRating): Funit =
+    if !Range.inclusive(800, 2000).contains(rating.value)
+    then fufail("Rating must be between 800 and 2000")
+    else
+      withPerfs(userId).flatMap:
+        _.fold(fufail("User not found")): user =>
+          if user.perfs.standard.nb > 0
+          then fufail("User already has standard rated games")
+          else perfsRepo.setInitialPerfs(user, rating)
+
   def visibleBotsByIds(ids: Iterable[UserId]): Fu[List[UserWithPerfs]] =
     val max = 512
     userRepo.coll
