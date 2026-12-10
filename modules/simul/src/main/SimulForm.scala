@@ -18,13 +18,13 @@ object SimulForm:
 
   val clockTimes = (5 to 15 by 5) ++ (20 to 90 by 10) ++ (120 to 180 by 20)
   def clockTimeChoices(using Translate) =
-    options(clockTimes, i => trans.site.nbMinutes.pluralSameTxt(i))
+    options(clockTimes, trans.site.nbMinutes.pluralSameTxt(_))
   val clockTimeDefault = LimitMinutes(20)
 
   val clockIncrements =
     (0 to 2 by 1) ++ (3 to 7) ++ (10 to 30 by 5) ++ (40 to 60 by 10) ++ (90 to 180 by 30)
   def clockIncrementChoices(using Translate) =
-    options(clockIncrements, i => trans.site.nbSeconds.pluralSameTxt(i))
+    options(clockIncrements, trans.site.nbSeconds.pluralSameTxt(_))
   val clockIncrementDefault = IncrementSeconds(60)
 
   val clockExtrasPositive = (0 to 15 by 5) ++ (20 to 60 by 10) ++ (90 to 120 by 30)
@@ -53,7 +53,7 @@ object SimulForm:
 
   private def nameType(using host: Me) =
     eventName(2, 40, host.isVerifiedOrAdmin).verifying(
-      Constraint[String]: (t: String) =>
+      Constraint[String]: t =>
         if t.toUpperCase.split(' ').exists { word =>
             chess.PlayerTitle.all.exists: (title, name) =>
               !host.title.contains(title) && (title.value == word || name.toUpperCase == word)

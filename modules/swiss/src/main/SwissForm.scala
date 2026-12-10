@@ -115,8 +115,7 @@ object SwissForm:
     options(
       LimitSeconds.raw(clockLimits),
       l =>
-        if l > 0 && l < 60 then trans.site.nbSeconds.pluralSameTxt(l)
-        else if l % 60 == 0 then trans.site.nbMinutes.pluralSameTxt(l / 60)
+        if l % 60 == 0 then trans.site.nbMinutes.pluralSameTxt(l / 60)
         else trans.site.nbSeconds.pluralSameTxt(l)
     )
 

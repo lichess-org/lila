@@ -134,17 +134,17 @@ object TournamentForm:
   val minutes = (20 to 60 by 5) ++ (70 to 120 by 10) ++ (150 to 360 by 30) ++ (420 to 600 by 60) :+ 720
   val minuteDefault = 45
   def minuteChoices(using Translate) =
-    options(minutes, i => trans.site.nbMinutes.pluralSameTxt(i))
+    options(minutes, trans.site.nbMinutes.pluralSameTxt(_))
   def minuteChoicesKeepingCustom(prev: Option[Tournament])(using Translate) =
     prev.fold(minuteChoices): tour =>
       if minutes.contains(tour.minutes) then minuteChoices
       else minuteChoices ++ List(tour.minutes -> trans.site.nbMinutes.pluralSameTxt(tour.minutes))
   def minuteValues(prev: Option[Tournament]): Seq[Int] =
-    minutes ++ prev.map(_.minutes).filterNot(m => minutes.contains(m))
+    minutes ++ prev.map(_.minutes).filterNot(minutes.contains)
 
   val waitMinutes = Seq(1, 2, 3, 5, 10, 15, 20, 30, 45, 60)
   def waitMinuteChoices(using Translate) =
-    options(waitMinutes, i => trans.site.nbMinutes.pluralSameTxt(i))
+    options(waitMinutes, trans.site.nbMinutes.pluralSameTxt(_))
   val waitMinuteDefault = 5
 
   val validVariants =
