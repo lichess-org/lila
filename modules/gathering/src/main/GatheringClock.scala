@@ -12,14 +12,14 @@ object GatheringClock:
   }.map(_.toDouble)
   val timeDefault = 2d
   def timeChoices(using Translate): Options[Double] = optionsDouble(times, formatLimit)
-  private def formatLimit(l: Double)(using Translate): String =
-    if l <= 0 then trans.site.nbMinutes.pluralSameTxt(0)
-    else if l < 1 then trans.site.nbSeconds.pluralSameTxt((l * 60).toInt)
-    else if l % 1 == 0 then trans.site.nbMinutes.pluralSameTxt(l.toInt)
-    else trans.site.nbSeconds.pluralSameTxt((l * 60).toInt)
+  private def formatLimit(minutes: Double)(using Translate): String =
+    if minutes <= 0 then trans.site.nbMinutes.pluralSameTxt(0)
+    else if minutes < 1 then trans.site.nbSeconds.pluralSameTxt((minutes * 60).toInt)
+    else if minutes % 1 == 0 then trans.site.nbMinutes.pluralSameTxt(minutes.toInt)
+    else trans.site.nbSeconds.pluralSameTxt((minutes * 60).toInt)
 
   val increments = IncrementSeconds.from:
     (0 to 2 by 1) ++ (3 to 7) ++ (10 to 30 by 5) ++ (40 to 60 by 10)
   val incrementDefault = IncrementSeconds(0)
   def incrementChoices(using Translate): Options[Int] =
-    options(IncrementSeconds.raw(increments), i => trans.site.nbSeconds.pluralSameTxt(i))
+    options(IncrementSeconds.raw(increments), trans.site.nbSeconds.pluralSameTxt(_))
