@@ -240,10 +240,6 @@
     <item quantity="one">%s month</item>
     <item quantity="other">%s months</item>
   </plurals>
-  <plurals name="nbYears">
-    <item quantity="one">%s year</item>
-    <item quantity="other">%s years</item>
-  </plurals>
   <string name="time">Time</string>
   <string name="rating">Rating</string>
   <string name="ratingStats">Rating stats</string>

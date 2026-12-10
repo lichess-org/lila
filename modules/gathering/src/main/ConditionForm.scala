@@ -53,13 +53,12 @@ object ConditionForm:
   val bots: Mapping[Option[Bots]] =
     optional(boolean).transform(_.contains(true).option(Bots(true)), _.exists(_.allowed).option(true))
 
-  val accountAges = List(1, 3, 7, 14, 30, 60, 90, 180, 365, 365 * 2, 365 * 3)
+  val accountAges = List(1, 3, 7, 14, 30, 60, 90, 180, 365, 365 * 2)
 
   def accountAgeChoices(using Translate) =
     def label(days: Int) =
       if days < 30 then trans.site.nbDays.pluralSameTxt(days)
-      else if days < 365 then trans.site.nbMonths.pluralSameTxt(days / 30)
-      else trans.site.nbYears.pluralSameTxt(days / 365)
+      else trans.site.nbMonths.pluralSameTxt(days / 30)
     ("", trans.site.noRestriction.txt()) :: options(accountAges, label).toList
 
   val accountAge: Mapping[Option[AccountAge]] = optional:
