@@ -1625,6 +1625,60 @@ body {
     text-decoration: underline;
   }
 
+  .recap__exit {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+    margin-top: 8px;
+    padding: 10px 22px;
+    white-space: nowrap;
+    border-radius: 999px;
+    border: 1px solid var(--glass-edge);
+    background: var(--glass);
+    color: var(--fg);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .recap__exit svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    // "back" points the other way in right-to-left languages
+    [dir='rtl'] & {
+      transform: scaleX(-1);
+    }
+  }
+
+  .recap__exit img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .recap__exit:hover {
+    background: rgb(255 255 255 / 0.16);
+  }
+
+  // after .recap__exit, so this one starts hidden
+
+  .hud__exit,
+  &.recap--end .hud__pause {
+    display: none;
+  }
+
+  &.recap--end .hud__exit {
+    display: inline-flex;
+    margin: 0;
+    padding: 6px 14px;
+    font-size: 14px;
+  }
+
   .anchor {
     font-size: clamp(15px, 2.6vw, 18px);
     line-height: 1.5;
