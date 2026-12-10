@@ -757,8 +757,6 @@ Přátelé ve hře: %2$s</string>
   <string name="onlyFriends">Jenom přátelé</string>
   <string name="menu">Menu</string>
   <string name="castling">Rošáda</string>
-  <string name="whiteCastlingKingside">Bílá O-O</string>
-  <string name="blackCastlingKingside">Černá O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s příspěvek na fóru</item>
     <item quantity="few">%s příspěvky na fóru</item>

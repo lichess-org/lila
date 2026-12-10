@@ -685,8 +685,6 @@ Vener som spelar: %2$s</string>
   <string name="onlyFriends">Berre vener</string>
   <string name="menu">Meny</string>
   <string name="castling">Rokade</string>
-  <string name="whiteCastlingKingside">Kvit O-O</string>
-  <string name="blackCastlingKingside">Svart O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s foruminnlegg</item>
     <item quantity="other">%s foruminnlegg</item>

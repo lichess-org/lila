@@ -625,8 +625,6 @@
   <string name="onlyFriends">تەنها هاوڕێکانم</string>
   <string name="menu">پێڕست</string>
   <string name="castling">کاستڵینگ</string>
-  <string name="whiteCastlingKingside">سپی O-O</string>
-  <string name="blackCastlingKingside">رەش O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s بڵاوکراوەی یانە</item>
     <item quantity="other">%s بڵاوکراوەکانی یانە</item>

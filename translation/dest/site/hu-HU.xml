@@ -649,8 +649,6 @@
   <string name="onlyFriends">Csak ismerősöktől</string>
   <string name="menu">Menü</string>
   <string name="castling">Sáncolás</string>
-  <string name="whiteCastlingKingside">Világos rövidre sáncolhat</string>
-  <string name="blackCastlingKingside">Sötét rövidre sáncolhat</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s fórumbejegyzés</item>
     <item quantity="other">%s fórumbejegyzés</item>

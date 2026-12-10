@@ -552,8 +552,6 @@
   <string name="onlyFriends">Soltantu amichi</string>
   <string name="menu">Listinu</string>
   <string name="castling">Arruccamentu</string>
-  <string name="whiteCastlingKingside">Bianchi 0-0</string>
-  <string name="blackCastlingKingside">Neri 0-0</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s messaghju nantu à u foru</item>
     <item quantity="other">%s messaghji nantu à u foru</item>

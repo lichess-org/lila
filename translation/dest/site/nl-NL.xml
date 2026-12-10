@@ -688,8 +688,6 @@ Vrienden die spelen: %2$s</string>
   <string name="onlyFriends">Alleen vrienden</string>
   <string name="menu">Menu</string>
   <string name="castling">Rokeren</string>
-  <string name="whiteCastlingKingside">Wit O-O</string>
-  <string name="blackCastlingKingside">Zwart O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s Forumbericht</item>
     <item quantity="other">%s Forumberichten</item>

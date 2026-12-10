@@ -24,7 +24,7 @@
 		<item quantity="other">%s wykonanych posunięć</item>
 	</plurals>
 	<string name="movesOfWoodPushed" comment="%s is a weight in grams, kilograms, ounces or pounds">To %s podniesionego drewna!</string>
-	<string name="movesStandardPiecesWeight">Przeciętna waga bierki szachowej to około 40 gram</string>
+	<string name="movesStandardPiecesWeight">Przeciętna waga bierki szachowej to około 40 gramów</string>
 	<string name="movesStandardPiecesWeightImperial">Przeciętna waga bierki szachowej to około 1,4 uncji</string>
 	<plurals name="movesGrandPianos" comment="%s is a number of grand pianos weighing about 450kg each">
 		<item quantity="one">Mniej więcej tyle, ile waży %s fortepian</item>

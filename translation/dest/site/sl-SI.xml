@@ -738,8 +738,6 @@ Igranje rangiranih iger bo povečalo stabilnost.</string>
   <string name="onlyFriends">Samo prijatelji</string>
   <string name="menu">Meni</string>
   <string name="castling">Rokada</string>
-  <string name="whiteCastlingKingside">Beli O-O</string>
-  <string name="blackCastlingKingside">Črni O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s zapis na forumu</item>
     <item quantity="two">%s zapisa na forumu</item>

@@ -615,8 +615,6 @@
   <string name="onlyFriends">தோழர்கள் மட்டுமே</string>
   <string name="menu">பட்டியல்</string>
   <string name="castling">கோட்டை கட்டுதல்</string>
-  <string name="whiteCastlingKingside">வெள்ளை O-O</string>
-  <string name="blackCastlingKingside">கருப்பு O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s மன்ற இடுகை</item>
     <item quantity="other">%s மன்ற இடுகைகள்</item>

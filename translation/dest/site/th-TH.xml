@@ -653,8 +653,6 @@
   <string name="onlyFriends">เฉพาะเพื่อน</string>
   <string name="menu">เมนู</string>
   <string name="castling">การเข้าป้อม</string>
-  <string name="whiteCastlingKingside">ขาว O-O</string>
-  <string name="blackCastlingKingside">ดำ O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="other">%s โพสต์อภิปราย</item>
   </plurals>

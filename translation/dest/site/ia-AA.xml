@@ -497,8 +497,6 @@
   <string name="onlyFriends">Solmente amicos</string>
   <string name="menu">Menu</string>
   <string name="castling">Roc</string>
-  <string name="whiteCastlingKingside">Blanco O-O</string>
-  <string name="blackCastlingKingside">Nigro O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s Messages in le Foro</item>
     <item quantity="other">%s messages in le foro</item>

@@ -643,8 +643,6 @@
   <string name="onlyFriends">Bara vänner</string>
   <string name="menu">Meny</string>
   <string name="castling">Rockad</string>
-  <string name="whiteCastlingKingside">Vit O-O</string>
-  <string name="blackCastlingKingside">Svart O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s foruminlägg</item>
     <item quantity="other">%s foruminlägg</item>

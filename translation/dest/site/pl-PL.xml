@@ -758,8 +758,6 @@ Znajomi grający: %2$s</string>
   <string name="onlyFriends">Tylko znajomi</string>
   <string name="menu">Menu</string>
   <string name="castling">Roszada</string>
-  <string name="whiteCastlingKingside">Białe O-O</string>
-  <string name="blackCastlingKingside">Czarne O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s wpis na forum</item>
     <item quantity="few">%s wpisy na forum</item>

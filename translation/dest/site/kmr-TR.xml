@@ -653,8 +653,6 @@
   <string name="onlyFriends">Tenê hevalan</string>
   <string name="menu">Menu</string>
   <string name="castling">Rokkirin</string>
-  <string name="whiteCastlingKingside">Spî O-O</string>
-  <string name="blackCastlingKingside">Reş O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s şandiya forumê</item>
     <item quantity="other">%s şandiyên forumê</item>

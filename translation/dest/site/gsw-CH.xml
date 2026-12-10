@@ -690,8 +690,6 @@ Fründe am Schpille: %2$s</string>
   <string name="onlyFriends">Nur Fründe</string>
   <string name="menu">Menü</string>
   <string name="castling">Rochier Rächt</string>
-  <string name="whiteCastlingKingside">Wiss 0-0</string>
-  <string name="blackCastlingKingside">Schwarz 0-0</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s Forum-Bitrag</item>
     <item quantity="other">%s Forum-Biträg</item>

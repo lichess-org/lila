@@ -688,8 +688,6 @@ Amics jugant: %2$s</string>
   <string name="onlyFriends">Només amics</string>
   <string name="menu">Menú</string>
   <string name="castling">Enroc</string>
-  <string name="whiteCastlingKingside">Blanques O-O</string>
-  <string name="blackCastlingKingside">Negres O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s Missatge al Fòrum</item>
     <item quantity="other">%s Missatges al Fòrum</item>

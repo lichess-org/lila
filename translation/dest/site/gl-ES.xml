@@ -688,8 +688,6 @@ Amizades xogando: %2$s</string>
   <string name="onlyFriends">Só amigos</string>
   <string name="menu">Menú</string>
   <string name="castling">Enroque</string>
-  <string name="whiteCastlingKingside">Brancas O-O</string>
-  <string name="blackCastlingKingside">Negras O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s Mensaxe no Foro</item>
     <item quantity="other">%s Mensaxes no Foro</item>

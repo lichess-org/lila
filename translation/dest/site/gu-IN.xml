@@ -636,8 +636,6 @@
   <string name="onlyFriends">ફક્ત મિત્રો</string>
   <string name="menu">મેનુ</string>
   <string name="castling">કેસલિંગ</string>
-  <string name="whiteCastlingKingside">સફેદ O-O</string>
-  <string name="blackCastlingKingside">કાળો O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">એક
 %s ફોરમ પોસ્ટ</item>

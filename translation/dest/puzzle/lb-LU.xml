@@ -57,7 +57,7 @@
     <item quantity="other">%s Punkten iwwer denger Aufgabebewärtung</item>
   </plurals>
   <string name="example">Beispill</string>
-  <string name="addAnotherTheme">E weidert Motiv bäifügen</string>
+  <string name="addAnotherTheme">E weidert Motiv bäisetzen</string>
   <string name="nextPuzzle">Nächsten Puzzle</string>
   <string name="jumpToNextPuzzleImmediately">Direkt zur nächster Aufgab sprangen</string>
   <string name="puzzleDashboard">Aufgabeniwwersiicht</string>

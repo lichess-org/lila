@@ -532,8 +532,6 @@
   <string name="onlyFriends">Soli amici</string>
   <string name="menu">Index</string>
   <string name="castling">Adroccare</string>
-  <string name="whiteCastlingKingside">Albus O-O</string>
-  <string name="blackCastlingKingside">Niger O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s Nuntii Fori</item>
     <item quantity="other">%s Nuntii Fori</item>

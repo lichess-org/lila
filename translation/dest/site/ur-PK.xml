@@ -512,8 +512,6 @@
   <string name="onlyFriends">صرف دوست</string>
   <string name="menu">فہرست</string>
   <string name="castling">قلعہ بندی</string>
-  <string name="whiteCastlingKingside">سفید O-O</string>
-  <string name="blackCastlingKingside">سیاه O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">فورم میں شمولیت کا شمار %s</item>
     <item quantity="other">فورم میں شمولیت کا شمار %s</item>

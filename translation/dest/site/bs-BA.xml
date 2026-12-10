@@ -702,8 +702,6 @@ računarsku analizu, mogućnost dopisivanja i link za slanje drugima.</string>
   <string name="onlyFriends">Samo prijatelji</string>
   <string name="menu">Meni</string>
   <string name="castling">Rokada</string>
-  <string name="whiteCastlingKingside">Bijeli O-O</string>
-  <string name="blackCastlingKingside">Crni O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s forumska poruka</item>
     <item quantity="few">%s forumskih poruka</item>

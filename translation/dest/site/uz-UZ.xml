@@ -688,8 +688,6 @@ Reytingli öyinlar öynasangiz reyting barqarorligi oşadi.</string>
   <string name="onlyFriends">Faqat döstlar</string>
   <string name="menu">Menyu</string>
   <string name="castling">Rokirovka</string>
-  <string name="whiteCastlingKingside">Oqlar O‑O</string>
-  <string name="blackCastlingKingside">Qoralar O‑O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s forum post</item>
     <item quantity="other">%s forum post</item>

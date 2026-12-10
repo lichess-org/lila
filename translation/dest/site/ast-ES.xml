@@ -628,8 +628,6 @@
   <string name="onlyFriends">Solo amigos</string>
   <string name="menu">Menú</string>
   <string name="castling">Enroque</string>
-  <string name="whiteCastlingKingside">Blanques O-O</string>
-  <string name="blackCastlingKingside">Prietes O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s Aporte nel foru</item>
     <item quantity="other">%s Aportes nos foros</item>

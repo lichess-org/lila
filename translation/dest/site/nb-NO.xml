@@ -685,8 +685,6 @@ Venner som spiller: %2$s</string>
   <string name="onlyFriends">Bare venner</string>
   <string name="menu">Meny</string>
   <string name="castling">Rokade</string>
-  <string name="whiteCastlingKingside">Hvit 0-0</string>
-  <string name="blackCastlingKingside">Svart O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s Foruminnlegg</item>
     <item quantity="other">%s Foruminnlegg</item>

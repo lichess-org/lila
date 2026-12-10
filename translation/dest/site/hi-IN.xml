@@ -601,8 +601,6 @@
   <string name="onlyFriends">केवल दोस्त</string>
   <string name="menu">मेनू</string>
   <string name="castling">केस्लिंग</string>
-  <string name="whiteCastlingKingside">सफ़ेद O-O</string>
-  <string name="blackCastlingKingside">काला O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s जनसभा (फोरम) ब्योरे (पोस्ट्स)</item>
     <item quantity="other">%s जनसभा (फोरम) ब्योरे (पोस्ट्स)</item>

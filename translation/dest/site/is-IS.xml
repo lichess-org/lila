@@ -628,8 +628,6 @@
   <string name="onlyFriends">Eingöngu vinir</string>
   <string name="menu">Valmynd</string>
   <string name="castling">Hrókering</string>
-  <string name="whiteCastlingKingside">Hvítur O-O</string>
-  <string name="blackCastlingKingside">Svartur O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s færsla á korkinum</item>
     <item quantity="other">%s færslur á korkinum</item>

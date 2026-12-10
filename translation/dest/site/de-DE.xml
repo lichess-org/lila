@@ -688,8 +688,6 @@ Freunde am Spielen: %2$s</string>
   <string name="onlyFriends">Nur Freunde</string>
   <string name="menu">Menü</string>
   <string name="castling">Rochade</string>
-  <string name="whiteCastlingKingside">Weiß O-O</string>
-  <string name="blackCastlingKingside">Schwarz O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s Forenbeitrag</item>
     <item quantity="other">%s Forenbeiträge</item>

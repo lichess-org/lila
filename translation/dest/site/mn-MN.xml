@@ -554,8 +554,6 @@
   <string name="onlyFriends">Зөвхөн найзууд</string>
   <string name="menu">Цэс</string>
   <string name="castling">Ноён тэргийн байр солилт</string>
-  <string name="whiteCastlingKingside">Цагаан O-O</string>
-  <string name="blackCastlingKingside">Хар O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s Бичлэгийн тоо</item>
     <item quantity="other">%s Бичлэгийн тоо</item>

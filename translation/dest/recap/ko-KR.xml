@@ -106,9 +106,10 @@
 	<string name="donateAnchorSaoPaulo">상파울루에서 산 페이조아다 한 그릇</string>
 	<string name="donateAnchorCapeTown">케이프타운에서 산 영화 티켓 한 장</string>
 	<string name="donateAnchorMelbourne">멜버른에서 산 플랫 화이트 한 잔과 페이스트리</string>
-	<string name="donateInThoseMinutes" comment="%s is a duration e.g. '5 minutes'. Followed by numbers of moves, games, players and games analysed by Stockfish">이 %s분 동안, Lichess에서는</string>
+	<string name="donateInThoseMinutes" comment="%s is a duration e.g. '5 minutes'. Followed by numbers of moves, games, players and games analysed by Stockfish">이 %s 동안, Lichess에서는</string>
 	<string name="donateNoWorries">걱정하지 마세요! 커뮤니티의 모든 형태의 지원은 저희에게 중요합니다. 단순히 Lichess를 이용해 주시는 것도 포함해서요.</string>
 	<string name="donateReplay">요약 다시 재생</string>
 	<string name="donateChangedMyMind">생각이 바뀌었습니다</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">나의 Lichess 요약</string>
 	<string name="recapReady" comment="%s is the year of the recap">당신의 %s년 요약이 준비되었습니다!</string>
 </resources>

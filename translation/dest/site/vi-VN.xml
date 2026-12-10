@@ -173,10 +173,12 @@
   <string name="drawByMutualAgreement">Hòa theo thỏa thuận hai bên</string>
   <string name="fiftyMovesWithoutProgress">50 nước không có tiến triển</string>
   <string name="currentGames">Các ván cờ đang diễn ra</string>
+  <string name="joined">Đã tham gia</string>
   <string name="joinedX">Đã tham gia %s</string>
   <plurals name="nbGames">
     <item quantity="other">%s ván cờ</item>
   </plurals>
+  <string name="xGamesXRated">%1$s ván (%2$s ván có xếp hạng)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="other">Hệ số Elo %1$s sau %2$s ván</item>
   </plurals>
@@ -267,6 +269,7 @@
     <item quantity="other">%s câu đố</item>
   </plurals>
   <string name="gamesPlayed">Số ván đã chơi</string>
+  <string name="timeSpentPlaying">Thời gian đã chơi</string>
   <plurals name="nbGamesWithYou">
     <item quantity="other">%s ván cờ với bạn</item>
   </plurals>
@@ -651,8 +654,6 @@ Bạn bè đang chơi: %2$s</string>
   <string name="onlyFriends">Chỉ bạn bè</string>
   <string name="menu">Mục lục</string>
   <string name="castling">Nhập thành</string>
-  <string name="whiteCastlingKingside">Trắng O-O</string>
-  <string name="blackCastlingKingside">Đen O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="other">%s Bài Viết Diễn Đàn</item>
   </plurals>

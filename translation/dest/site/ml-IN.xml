@@ -615,8 +615,6 @@
   <string name="onlyFriends">കൂട്ടുകാർ മാത്രം</string>
   <string name="menu">പട്ടിക</string>
   <string name="castling">കേസ്‌ലിങ്</string>
-  <string name="whiteCastlingKingside">വെള്ള O-O</string>
-  <string name="blackCastlingKingside">കറുപ്പ് O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">ഫോറം കുറിപ്പുകൾ %s</item>
     <item quantity="other">ഫോറം കുറിപ്പുകൾ %s</item>

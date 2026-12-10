@@ -658,8 +658,6 @@ računalnu analizu, chat partije i URL za dijeljenje.</string>
   <string name="onlyFriends">Samo prijatelji</string>
   <string name="menu">Izbornik</string>
   <string name="castling">Rokada</string>
-  <string name="whiteCastlingKingside">Bijeli O-O</string>
-  <string name="blackCastlingKingside">Crni O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s forumska poruka</item>
     <item quantity="few">%s forumske poruke</item>

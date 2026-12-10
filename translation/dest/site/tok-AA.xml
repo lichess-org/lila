@@ -662,8 +662,6 @@ o musi lon lipu pona. sina wile ala pana e nimi li wile ala e ilo. sitelen esun 
   <string name="onlyFriends">jan pona taso</string>
   <string name="menu">lipu open</string>
   <string name="castling">tawa pi tomo utala en lawa mije lon tenpo sama</string>
-  <string name="whiteCastlingKingside">walo O-O</string>
-  <string name="blackCastlingKingside">pimeja O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">sitelen %s lon tomo toki</item>
     <item quantity="other">sitelen %s lon tomo toki</item>

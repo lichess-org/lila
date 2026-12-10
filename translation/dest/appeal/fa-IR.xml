@@ -9,7 +9,7 @@
   <string name="accountMuted">حساب‌تان بی‌صداست.</string>
   <string name="accountMutedInfo">%s ما را بخوانید. پیروی نکردن از راهنمای ارتباطات، می‌تواند منجر به بی‌صدایی حساب‌ها شود.</string>
   <string name="excludedFromLeaderboards">جلوی ورودتان به جدول رده‌بندی گرفته شده است.</string>
-  <string name="onlyOneAccountOnLeaderboards">فقط یک حساب کاربری از هر شخص، می‌تواند در جدول‌های رده‌بندی ظاهر شود.</string>
+  <string name="onlyOneAccountOnLeaderboards">فقط یک حساب از هر نفر می‌تواند در جدول‌های رده‌بندی ظاهر شود.</string>
   <string name="closedByModerators">ناظران حساب‌تان را بسته‌اند.</string>
   <string name="blogRestriction">شما محدودیتِ وبنوشت دارید.</string>
   <string name="blogRestrictionInfo">%s ما را بخوانید، نقضِ این قاعده‌ها ممکن است منجر به اقدام‌های مختلفی شود.</string>

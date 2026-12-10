@@ -262,7 +262,7 @@
   <string name="emailConfirmNotReceived">آیا رایانامهٔ تاییدتان را پس از نام‌نویسی دریافت نکردید؟</string>
   <string name="whatSignupUsername">از چه نام کاربری برای ثبت نام استفاده کردید؟</string>
   <string name="usernameNotFound">ما هیچ کابری با این نام نیافتیم: %s.</string>
-  <string name="usernameCanBeUsedForNewAccount">شما می توانید از این نام کاربری برای ایجاد یک حساب کاربری جدید استفاده کنید</string>
+  <string name="usernameCanBeUsedForNewAccount">شما می‌توانید از این نام کاربری برای ایجاد حسابی جدید ببَهرید</string>
   <string name="emailSent">ما رایانامه‌ای به %s فرستاده‌ایم.</string>
   <string name="emailCanTakeSomeTime">ممکن است کمی طول بکشد تا برسد.</string>
   <string name="refreshInboxAfterFiveMinutes">۵ دقیقه بصبرید و صندوق رایانامه‌تان را تازه کنید.</string>
@@ -271,7 +271,7 @@
   <string name="accountConfirmed">کاربر با نام %s با موفقیت تایید شده است.</string>
   <string name="accountCanLogin">شما می توانید همین الان با نام %s وارد شوید.</string>
   <string name="accountConfirmationEmailNotNeeded">به رایانامهٔ تایید نیاز ندارید.</string>
-  <string name="accountClosed">حساب کاربری %s بسته شده است.</string>
+  <string name="accountClosed">حساب %s بسته شده است.</string>
   <string name="accountRegisteredWithoutEmail">حسابِ %s بدون رایانامه نام‌نویسی شده بود.</string>
   <string name="rank">رتبه</string>
   <string name="rankX">رتبه:%s</string>
@@ -502,7 +502,7 @@
   <string name="conditionOfEntry">شرایط ورود:</string>
   <string name="advancedSettings">تنظیمات پیشرفته</string>
   <string name="safeTournamentName">یک نام بسیار امن برای مسابقات انتخاب کنید.</string>
-  <string name="inappropriateNameWarning">هرچیز حتی کمی نامناسب ممکن است باعث بسته شدن حساب کاربری شما بشود.</string>
+  <string name="inappropriateNameWarning">هر چیزی، حتی کمی نامناسب، می‌تواند باعثِ بستنِ حساب‌تان شود.</string>
   <string name="emptyTournamentName">برای نامیدن مسابقات به نام یک شطرنج‌باز برجسته، خالی بگذارید.</string>
   <string name="makePrivateTournament">خصوصی کردن مسابقات و دسترسی تنها با گذرواژه</string>
   <string name="join">پیوستن</string>
@@ -536,7 +536,7 @@
   <string name="loadPosition">بارگذاری وضعیت</string>
   <string name="isPrivate">خصوصی</string>
   <string name="reportXToModerators">گزارش %s به ناظران</string>
-  <string name="profileCompletion">میزان تکمیل رُخ‌نما: %s</string>
+  <string name="profileCompletion">تکمیلِ رُخ‌نما: %s</string>
   <string name="xRating">درجه‌‏بندی %s</string>
   <string name="ifNoneLeaveEmpty">اگر ندارید، خالی گذارید</string>
   <string name="profile">رُخ‌نما</string>
@@ -588,7 +588,7 @@
   <string name="replies">پاسخ ها</string>
   <string name="replyToThisTopic">پاسخ به این موضوع</string>
   <string name="reply">پاسخ</string>
-  <string name="reopen">بازگشایی</string>
+  <string name="reopen">باز-گشایی</string>
   <string name="quote">نقل‌قول</string>
   <string name="postEdited">ویراسته</string>
   <string name="message">پیام</string>
@@ -689,8 +689,6 @@
   <string name="onlyFriends">فقط دوستان</string>
   <string name="menu">نام‌چین</string>
   <string name="castling">قلعه‌روی</string>
-  <string name="whiteCastlingKingside">O-O سفید</string>
-  <string name="blackCastlingKingside">O-O سیاه</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s فرسته در انجمن</item>
     <item quantity="other">%s فرسته در انجمن</item>
@@ -780,8 +778,7 @@
   <string name="cumulative">تجمعی</string>
   <string name="glicko2Rating">درجه‌بندی Glicko-2</string>
   <string name="checkYourEmail">به رایانامه‌تان سر زنید</string>
-  <string name="weHaveSentYouAnEmailClickTheLink">ما به شما ایمیل فرستادیم. روی لینکی که در ایمیل است کلیک کنید
-ما به شما یک رایانامه‌ای فرستاده‌ایم. برای فعال‌سازی حساب کاربری‌تان روی پیوند موجود در رایانامه بِتِلیکید.</string>
+  <string name="weHaveSentYouAnEmailClickTheLink">ما به شما رایانامه‌ای فرستاده‌ایم. برای فعالیدنِ حساب‌تان روی پیوند موجود در رایانامه بِتِلیکید.</string>
   <string name="ifYouDoNotSeeTheEmailCheckOtherPlaces">اگر رایانامه را نمی‌بینید، جاهای دیگری مانند پوشه‌های ناخواسته، هرزنامه، اجتماعی یا سایر موردها را بررسی کنید.</string>
   <string name="ifYouDoNotGetTheEmail">اگر ظرفِ ۵ دقیقه رایانامه را نگرفتید:</string>
   <string name="checkAllEmailFolders">پوشه‌های بُنجُل (junk)، هرزنامه (spam) و دیگر را بررسید</string>
@@ -1037,7 +1034,7 @@
   <string name="analysisOptions">امکاناتِ تحلیل</string>
   <string name="focusChat">به گپ برو</string>
   <string name="showHelpDialog">نمایش این پنجره راهنما</string>
-  <string name="reopenYourAccount">باز کردن مجدد حساب کاربری</string>
+  <string name="reopenYourAccount">باز-گشاییِ حساب‌تان</string>
   <string name="reopenYourAccountDescription">اگر حسابتان را بسته اید ولی نظرتان عوض شده، فرصت بازپس‌گیری آن را دارید.</string>
   <string name="emailAssociatedToaccount">نشانیِ رایانامهٔ مرتبط با حساب</string>
   <string name="sentEmailWithLink">ما رایانامه‌ای شامل یک پیوند را به شما فرستاده‌ایم.</string>

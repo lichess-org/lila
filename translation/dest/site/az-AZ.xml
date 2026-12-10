@@ -598,8 +598,6 @@
   <string name="onlyFriends">Yalnız dostlar</string>
   <string name="menu">Menyu</string>
   <string name="castling">Qalaqurma</string>
-  <string name="whiteCastlingKingside">Ağlar O-O</string>
-  <string name="blackCastlingKingside">Qaralar O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s forum mesajları</item>
     <item quantity="other">%s Forum Mesajları</item>

@@ -620,8 +620,6 @@
   <string name="onlyFriends">Достар ғана</string>
   <string name="menu">Мәзір</string>
   <string name="castling">Бекіну</string>
-  <string name="whiteCastlingKingside">Ақтар O-O</string>
-  <string name="blackCastlingKingside">Қаралар O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s форумдағы жазба</item>
     <item quantity="other">%s форумдағы жазба</item>

@@ -659,8 +659,6 @@ Kolleegen am Spillen: %2$s</string>
   <string name="onlyFriends">Just Kolleegen</string>
   <string name="menu">Menü</string>
   <string name="castling">Rochade</string>
-  <string name="whiteCastlingKingside">Wäiss O-O</string>
-  <string name="blackCastlingKingside">Schwaarz O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s Forumbäitrag</item>
     <item quantity="other">%s Forumbäiträg</item>
@@ -780,6 +778,8 @@ Kolleegen am Spillen: %2$s</string>
   <string name="xHostsY">%1$s huet %2$s kreéiert</string>
   <string name="xJoinsY">%1$s mëscht mat bäi %2$s</string>
   <string name="xLikesY">Dem %1$s gefält %2$s</string>
+  <string name="like">Gefällt mir</string>
+  <string name="liked">Gefällt mir</string>
   <string name="quickPairing">Schnellpaarung</string>
   <string name="lobby">Lobby</string>
   <string name="anonymous">Anonym</string>
@@ -803,6 +803,8 @@ Kolleegen am Spillen: %2$s</string>
   <string name="hue">Faarftoun</string>
   <string name="boardReset">Faarwen op de Standard zerécksetzen</string>
   <string name="pieceSet">Figurestil</string>
+  <string name="showLess">Manner weisen</string>
+  <string name="showMore">Méi weisen</string>
   <string name="embedInYourWebsite">An Websäit anbetten</string>
   <string name="usernameAlreadyUsed">Dëse Benotzernumm gëtt scho benotzt, wiel wgl. een aneren.</string>
   <string name="usernamePrefixInvalid">De Benotzernumm muss mat engem Buschtaf ufänken.</string>
@@ -866,7 +868,7 @@ Kolleegen am Spillen: %2$s</string>
   <string name="middlegame">Mëttelspill</string>
   <string name="endgame">Endspill</string>
   <string name="conditionalPremoves">Bedingt Virauszich</string>
-  <string name="addCurrentVariation">Aktuell Variant bäifügen</string>
+  <string name="addCurrentVariation">Aktuell Variant bäisetzen</string>
   <string name="playVariationToCreateConditionalPremoves">Variant spillen fir bedingt Virauszich ze kreéieren</string>
   <string name="noConditionalPremoves">Keng bedingt Virauszich</string>
   <string name="playX">Spill %s</string>
@@ -949,6 +951,7 @@ a verännere Spillerwäertungen</string>
   <string name="onlyMembersOfTeam">Just Memberen vun der Ekipp</string>
   <string name="noRestriction">Keng Aschränkungen</string>
   <string name="minimumRatedGames">Minimum gewäert Partien</string>
+  <string name="minimumAccountAge">Mindestalter vum Kont</string>
   <string name="minimumRating">Minimum Wäertung</string>
   <string name="maximumWeeklyRating">Maximal Wäertung dës Woch</string>
   <string name="positionInputHelp">Füg eng gülteg FEN an, fir all Partie aus enger bestëmmter Positioun ze starten.

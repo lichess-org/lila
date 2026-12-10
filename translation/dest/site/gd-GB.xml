@@ -250,8 +250,6 @@
   <string name="ifRatingIsPlusMinusX">Ma tha an rangachadh ± %s</string>
   <string name="onlyFriends">Caraidean a-mhàin</string>
   <string name="menu">Clàr-taice</string>
-  <string name="whiteCastlingKingside">Geal O-O</string>
-  <string name="blackCastlingKingside">Dubh O-O</string>
   <string name="tpTimeSpentPlaying">Ùine a\' cluich: %s</string>
   <string name="watchGames">Coimhead geamannan</string>
   <string name="tpTimeSpentOnTV">Ùine air tbh: %s</string>
