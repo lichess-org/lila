@@ -1,9 +1,9 @@
 package lila.gathering
 
-import chess.Clock
-import chess.Clock.{ IncrementSeconds, LimitSeconds }
+import chess.Clock.IncrementSeconds
 
 import lila.common.Form.*
+import lila.core.i18n.{ I18nKey as trans, Translate }
 
 object GatheringClock:
 
@@ -11,13 +11,15 @@ object GatheringClock:
     (2 to 8 by 1) ++ (10 to 45 by 5) ++ (50 to 60 by 10)
   }.map(_.toDouble)
   val timeDefault = 2d
-  private def formatLimit(l: Double) =
-    Clock.Config(LimitSeconds((l * 60).toInt), IncrementSeconds(0)).limitString + {
-      if l <= 1 then " minute" else " minutes"
-    }
-  val timeChoices = optionsDouble(times, formatLimit)
+  def timeChoices(using Translate): Options[Double] = optionsDouble(times, formatLimit)
+  private def formatLimit(l: Double)(using Translate): String =
+    if l <= 0 then trans.site.nbMinutes.pluralSameTxt(0)
+    else if l < 1 then trans.site.nbSeconds.pluralSameTxt((l * 60).toInt)
+    else if l % 1 == 0 then trans.site.nbMinutes.pluralSameTxt(l.toInt)
+    else trans.site.nbSeconds.pluralSameTxt((l * 60).toInt)
 
   val increments = IncrementSeconds.from:
     (0 to 2 by 1) ++ (3 to 7) ++ (10 to 30 by 5) ++ (40 to 60 by 10)
   val incrementDefault = IncrementSeconds(0)
-  val incrementChoices = options(IncrementSeconds.raw(increments), "%d second{s}")
+  def incrementChoices(using Translate): Options[Int] =
+    options(IncrementSeconds.raw(increments), i => trans.site.nbSeconds.pluralSameTxt(i))
