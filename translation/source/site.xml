@@ -236,10 +236,6 @@
     <item quantity="one">%s day</item>
     <item quantity="other">%s days</item>
   </plurals>
-  <plurals name="nbMonths">
-    <item quantity="one">%s month</item>
-    <item quantity="other">%s months</item>
-  </plurals>
   <string name="time">Time</string>
   <string name="rating">Rating</string>
   <string name="ratingStats">Rating stats</string>
