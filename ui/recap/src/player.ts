@@ -36,6 +36,8 @@ export const skeleton = (): string => `
 
 export function play(root: HTMLElement, opts: Opts): void {
   const $in = <E extends Element = HTMLElement>(s: string) => root.querySelector<E>(s)!;
+  // slides run right to left too: the progress bar, the arrows, taps and arrow keys
+  const rtl = document.documentElement.dir === 'rtl';
   const stage = $in('.stage');
   const progress = $in('.progress');
   const bg = makeBackground($in<HTMLCanvasElement>('.recap__bg'));
@@ -153,7 +155,9 @@ export function play(root: HTMLElement, opts: Opts): void {
     holding = false;
     pressed = false;
     if (wasHold || e.type === 'pointercancel' || hasArrows.matches) return;
-    go(e.clientX < innerWidth * 0.3 ? idx - 1 : idx + 1);
+    // the edge to tap to go back: left, or right in right-to-left languages
+    const backEdge = rtl ? e.clientX > innerWidth * 0.7 : e.clientX < innerWidth * 0.3;
+    go(backEdge ? idx - 1 : idx + 1);
   };
   stage.addEventListener('pointerup', release);
   stage.addEventListener('pointercancel', release);
@@ -164,8 +168,8 @@ export function play(root: HTMLElement, opts: Opts): void {
     // let focused controls handle their own keys: typing in fields, Space on a button or link
     const target = e.target as HTMLElement;
     if (target.closest?.('input,textarea,select')) return;
-    if (e.key === 'ArrowRight') go(idx + 1);
-    else if (e.key === 'ArrowLeft') go(idx - 1);
+    if (e.key === (rtl ? 'ArrowLeft' : 'ArrowRight')) go(idx + 1);
+    else if (e.key === (rtl ? 'ArrowRight' : 'ArrowLeft')) go(idx - 1);
     else if (e.key === ' ' && !target.closest?.('button,a')) {
       e.preventDefault();
       setPaused(!paused);
