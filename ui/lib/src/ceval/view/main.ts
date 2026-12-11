@@ -432,8 +432,10 @@ function renderPv(threat: boolean, multiPv: number, pv?: PvData, pos?: Position)
     if (multiPv > 1) children.push(hl('strong', defined(pv.mate) ? '#' + pv.mate : renderEval(pv.cp!)));
     if (pos) children.push(...renderPvMoves(pos.clone(), pv.moves.slice(0, 10)));
   }
-  return div('.pv.pv--nowrap', data, children);
+  return div('.pv', data, children);
 }
+
+const pvMoveCache = new Map<string, [San, FEN]>();
 
 function renderPvMoves(pos: Position, pv: Uci[]): VNode[] {
   const vnodes: VNode[] = [];
@@ -444,10 +446,19 @@ function renderPvMoves(pos: Position, pv: Uci[]): VNode[] {
     else if (i === 0) text = `${pos.fullmoves}...`;
     if (text) vnodes.push(span({ key: text }, text));
     const uci = pv[i];
-    const san = makeSanAndPlay(pos, parseUci(uci)!);
-    const fen = makeBoardFen(pos.board); // Chessground uses only board fen
-    if (san === '--') break;
     key += '|' + uci;
+    let san: San;
+    let fen: FEN;
+    const cached = pvMoveCache.get(key);
+    if (cached) {
+      [san, fen] = cached;
+      pos.play(parseUci(uci)!);
+    } else {
+      san = makeSanAndPlay(pos, parseUci(uci)!);
+      fen = makeBoardFen(pos.board); // Chessground uses only board fen
+      pvMoveCache.set(key, [san, fen]);
+    }
+    if (san === '--') break;
     vnodes.push(span('.pv-san', { key, 'data-move-index': i, 'data-board': `${fen}|${uci}` }, san));
   }
   return vnodes;
