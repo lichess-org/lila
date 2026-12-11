@@ -249,7 +249,7 @@ final class User(
       env.history
         .ratingChartApi(u, computeIfNeeded = ctx.isAuth)
         .dmap: // send an empty JSON array if no history JSON is available
-          _ | lila.core.data.SafeJsonStr("[]")
+          _ | scalalib.json.SafeJsonStr("[]")
         .dmap(jsonStr => Ok(jsonStr).as(JSON))
 
   private def userGames(

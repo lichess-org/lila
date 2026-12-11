@@ -1,7 +1,7 @@
 package views.user
 
 import lila.app.UiEnv.{ *, given }
-import lila.core.data.SafeJsonStr
+import scalalib.json.SafeJsonStr
 import lila.core.perf.UserWithPerfs
 import lila.core.user.RealName
 import lila.perfStat.PerfStatData

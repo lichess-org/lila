@@ -52,7 +52,7 @@ object Dependencies:
     def bundle = Seq(core, testKit, playJson, rating, tiebreak)
 
   object scalalib:
-    val version = "11.13.0"
+    val version = "11.13.2"
     val org = "com.github.lichess-org.scalalib"
     val core = org %% "scalalib-core" % version
     val model = org %% "scalalib-model" % version

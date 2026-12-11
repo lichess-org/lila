@@ -2,10 +2,10 @@ package views.user
 package show
 
 import play.api.data.Form
+import scalalib.json.SafeJsonStr
 
 import lila.app.UiEnv.{ *, given }
 import lila.app.mashup.UserInfo
-import lila.core.data.SafeJsonStr
 import lila.game.GameFilter
 import lila.rating.UserWithPerfs.titleUsernameWithBestRating
 

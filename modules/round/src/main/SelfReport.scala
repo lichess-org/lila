@@ -63,7 +63,7 @@ final class SelfReport(
                     else if rating > IntRating(2000) then 30
                     else if rating > IntRating(1800) then 60
                     else 120
-                  delayBase.minutes + ThreadLocalRandom.nextInt(delayBase * 60).seconds
+                  delayBase.minutes + ThreadLocalRandom.nextInt(delayBase * 60).orZero.seconds
               val msg = s"Self-report $name on $gameUrl, " +
                 banDelay.fold("no ban")(d => s"ban in ${d.toMinutes} minutes")
               noteApi.lichessWrite(u.user, msg)

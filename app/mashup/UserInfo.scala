@@ -3,9 +3,9 @@ package mashup
 
 import alleycats.Zero
 import play.api.data.Form
+import scalalib.json.SafeJsonStr
 
 import lila.bookmark.BookmarkApi
-import lila.core.data.SafeJsonStr
 import lila.core.perf.UserWithPerfs
 import lila.core.perm.Granter
 import lila.core.user.User

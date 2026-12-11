@@ -2,9 +2,10 @@ package lila.web
 package ui
 
 import play.api.libs.json.{ JsValue, JsObject }
+import scalalib.json.SafeJsonStr
+import scalalib.json.Json.safeStringify
 
 import lila.core.config.NetConfig
-import lila.core.data.SafeJsonStr
 import lila.ui.ScalatagsTemplate.{ *, given }
 import lila.ui.{ ContentSecurityPolicy, Context, Optionce }
 
@@ -14,8 +15,6 @@ trait AssetFullHelper:
   def webSocketConfig: WebSocketConfig
   def manifest: AssetManifest
   def analyseEndpoints: lila.ui.AnalyseEndpoints
-
-  export lila.common.String.html.safeJsonValue
 
   def siteName: String =
     if netConfig.siteName == "localhost:9663" then "lichess.dev"
@@ -40,7 +39,7 @@ trait AssetFullHelper:
     script(tpe := "application/json", id := ctx.seed):
       raw:
         json match
-          case json: JsValue => safeJsonValue(json).value
+          case json: JsValue => safeStringify(json).value
           case json => json.toString
 
   def roundNvuiTag(using ctx: Context) = ctx.blind.option(Esm("round.nvui"))
@@ -60,4 +59,4 @@ trait AssetFullHelper:
 
   def structuredData(json: JsObject): Frag =
     st.script(tpe := "application/ld+json"):
-      raw(lila.common.String.html.safeJsonValue(json).value)
+      raw(scalalib.json.Json.safeStringify(json).value)

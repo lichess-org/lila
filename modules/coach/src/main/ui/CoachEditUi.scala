@@ -3,6 +3,7 @@ package ui
 
 import play.api.data.Form
 import play.api.libs.json.Json
+import scalalib.json.Json.safeStringify
 
 import lila.ui.*
 import lila.ui.ScalatagsTemplate.{ *, given }
@@ -12,7 +13,7 @@ final class CoachEditUi(helpers: Helpers, ui: CoachUi):
 
   private val dataTab = attr("data-tab")
 
-  private lazy val jsonLanguages = safeJsonValue:
+  private lazy val jsonLanguages = safeStringify:
     Json.toJson(langList.popularNoRegion.map { l =>
       Json.obj(
         "code" -> l.code,

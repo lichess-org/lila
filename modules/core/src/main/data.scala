@@ -35,10 +35,6 @@ object data:
     import play.api.libs.json.{ Json, JsValue }
     def apply(js: JsValue): JsonStr = JsonStr(Json.stringify(js))
 
-  // JSON string that is safe to include in HTML
-  opaque type SafeJsonStr = String
-  object SafeJsonStr extends OpaqueString[SafeJsonStr]
-
   // path part of a URL, like /assets/images/logo.png
   opaque type Path = String
   object Path extends OpaqueString[Path]

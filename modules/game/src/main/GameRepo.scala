@@ -404,7 +404,7 @@ final class GameRepo(c: Coll)(using Executor) extends lila.core.game.GameRepo(c)
     coll
       .find(Query.mate ++ Query.variantStandard)
       .sort(Query.sortCreated)
-      .skip(ThreadLocalRandom.nextInt(distribution))
+      .skip(~ThreadLocalRandom.nextInt(distribution))
       .one[Game]
 
   def insertDenormalized(g: Game, initialFen: Option[Fen.Full] = None): Funit =
@@ -550,7 +550,7 @@ final class GameRepo(c: Coll)(using Executor) extends lila.core.game.GameRepo(c)
     coll
       .find(Query.variantStandard)
       .sort(Query.sortCreated)
-      .skip(ThreadLocalRandom.nextInt(1000))
+      .skip(~ThreadLocalRandom.nextInt(1000))
       .one[Game]
 
   def getOptionPgn(id: GameId): Fu[Option[Vector[SanStr]]] = game(id).dmap2(_.sans)

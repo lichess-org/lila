@@ -2,6 +2,7 @@ package views.streamer
 
 import play.api.libs.json.*
 import scalalib.paginator.Paginator
+import scalalib.json.Json.safeStringify
 
 import lila.app.UiEnv.{ *, given }
 import lila.core.perf.{ UserPerfs, UserWithPerfs }
@@ -32,7 +33,7 @@ def create(using Context) =
 def oauth(json: JsObject) =
   val assetUrl = staticCompiledPath(~assetHelper.manifest.js("bits.oauthPopup"))
   views.base.page.ui.justRunJs:
-    raw(s"import('$assetUrl').then(m => m.initModule(${safeJsonValue(json).value}));")
+    raw(s"import('$assetUrl').then(m => m.initModule(${safeStringify(json)}));")
 
 object edit:
 

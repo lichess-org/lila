@@ -84,7 +84,7 @@ final class GarbageCollector(
     justOnce(user.id).so:
       hasBeenCollectedBefore(user).not.mapz:
         val armed = isArmed()
-        val wait = if quickly then 3.seconds else (10 + ThreadLocalRandom.nextInt(30)).minutes
+        val wait = if quickly then 3.seconds else (10 + ThreadLocalRandom.nextInt(30).orZero).minutes
         logger.info:
           s"Will dispose of https://lichess.org/${user.username} in $wait. $msg${(!armed).so(" [DRY]")}"
         noteApi.lichessWrite(user, s"Garbage collection in $wait because of $msg")

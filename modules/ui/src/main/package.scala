@@ -2,8 +2,8 @@ package lila.ui
 
 import play.api.libs.json.{ Json, JsValue }
 import scalatags.Text.all.Frag
+import scalalib.json.SafeJsonStr
 
-import lila.core.data.SafeJsonStr
 import lila.core.i18n.I18nKey
 import lila.core.perf.{ KeyedPerf, UserPerfs }
 

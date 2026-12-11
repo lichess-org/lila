@@ -1,9 +1,9 @@
 package lila.perfStat
 
 import play.api.libs.json.Json
+import scalalib.json.SafeJsonStr
 
 import lila.common.Json.given
-import lila.core.data.SafeJsonStr
 import lila.core.perf.UserWithPerfs
 import lila.core.perm.Granter
 import lila.rating.PerfType

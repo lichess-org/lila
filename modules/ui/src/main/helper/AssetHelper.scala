@@ -1,9 +1,10 @@
 package lila.ui
 
 import play.api.libs.json.*
+import scalalib.json.SafeJsonStr
+import scalalib.json.Json.safeStringify
 
 import lila.core.config.{ BaseUrl, ImageGetOrigin, RouteUrl }
-import lila.core.data.SafeJsonStr
 import lila.ui.ScalatagsTemplate.{ *, given }
 
 trait AssetHelper:
@@ -14,7 +15,6 @@ trait AssetHelper:
   def routeUrl: RouteUrl
   def assetFullUrl(path: String): Url
   def assetPath(path: String): Path
-  def safeJsonValue(jsValue: JsValue): SafeJsonStr
   def imageGetOrigin: ImageGetOrigin
 
   given ImageGetOrigin = imageGetOrigin
@@ -44,13 +44,13 @@ trait AssetHelper:
   def esmInit(key: String, json: SafeJsonStr): Esm =
     Esm(key, embedJsUnsafeLoadThen(s"$load('$key',{init:$json})"))
   def esmInit[A: Writes](key: String, value: A): Esm =
-    esmInit(key, safeJsonValue(Json.toJson(value)))
+    esmInit(key, safeStringify(Json.toJson(value)))
   def esmInitObj(key: String, args: JsObject): Esm =
-    esmInit(key, safeJsonValue(args))
+    esmInit(key, safeStringify(args))
   def esmInitObj(key: String, args: (String, Json.JsValueWrapper)*): Esm =
     esmInitObj(key, Json.obj(args*))
   def esmInitBit(fn: String, args: (String, Json.JsValueWrapper)*): Esm =
-    esmInit("bits", safeJsonValue(Json.obj(args*) + ("fn" -> JsString(fn))))
+    esmInit("bits", safeStringify(Json.obj(args*) + ("fn" -> JsString(fn))))
   def esmPage(key: String)(using ctx: Context): Esm =
     Esm(key, embedJsUnsafeLoadThen(s"site.asset.loadEsmPage('$key', '${ctx.seed}')"))
 

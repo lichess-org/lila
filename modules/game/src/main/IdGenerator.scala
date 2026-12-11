@@ -49,5 +49,5 @@ object IdGenerator:
   def player(color: Color): GamePlayerId =
     // Trick to avoid collisions between player ids in the same game.
     val suffixChars = color.fold(whiteSuffixChars, blackSuffixChars)
-    val suffix = suffixChars(SecureRandom.nextInt(suffixChars.length))
+    val suffix = suffixChars(~SecureRandom.nextInt(suffixChars.length))
     GamePlayerId(SecureRandom.nextString(GamePlayerId.size - 1) + suffix)

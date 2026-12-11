@@ -1,9 +1,9 @@
 package views.base
 
 import scalalib.StringUtils.escapeHtmlRaw
+import scalalib.json.Json.safeStringify
 
 import lila.app.UiEnv.{ *, given }
-import lila.common.String.html.safeJsonValue
 import lila.mon.extensions.*
 import lila.ui.{ PageFlags, RenderedPage }
 
@@ -134,7 +134,7 @@ object page:
           dataPieceSet := pref.currentPieceSet.name,
           dataBoard3d := pref.is3d.option(pref.currentTheme3d.name),
           dataPieceSet3d := pref.is3d.option(pref.currentPieceSet3d.name),
-          dataAnnounce := lila.web.AnnounceApi.get.map(a => safeJsonValue(a.json)),
+          dataAnnounce := lila.web.AnnounceApi.get.map(a => safeStringify(a.json)),
           attr("data-i18n-catalog") := assetHelper.manifest
             .js(s"i18n/${ctx.lang.code}")
             .map(name => staticAssetPath(s"compiled/$name")),
