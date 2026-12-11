@@ -346,7 +346,6 @@ $disclosure-btn-size: calc(15px + var(---button-size-pointer-adjust, 0px));
   flex: 0 0 13%;
   display: flex;
   justify-content: center;
-  border-inline-end: $border;
   background: $c-bg-zebra;
   line-height: 2.07em;
   color: $c-font-dimmer;

@@ -316,7 +316,7 @@ function getElPvMoves(e: TouchEvent | MouseEvent): (string | null)[] {
   $(e.target as HTMLElement)
     .closest('div.pv')
     .children()
-    .filter('span.pv-san')
+    .filter('san')
     .each(function () {
       pvMoves.push($(this).attr('data-board'));
     });
@@ -444,7 +444,7 @@ function renderPvMoves(pos: Position, pv: Uci[]): VNode[] {
     let text;
     if (pos.turn === 'white') text = `${pos.fullmoves}.`;
     else if (i === 0) text = `${pos.fullmoves}...`;
-    if (text) vnodes.push(span({ key: text }, text));
+    if (text) vnodes.push(h('number', { key: text }, text));
     const uci = pv[i];
     key += '|' + uci;
     let san: San;
@@ -459,7 +459,8 @@ function renderPvMoves(pos: Position, pv: Uci[]): VNode[] {
       pvMoveCache.set(key, [san, fen]);
     }
     if (san === '--') break;
-    vnodes.push(span('.pv-san', { key, 'data-move-index': i, 'data-board': `${fen}|${uci}` }, san));
+    const vnode = h('san', { key, attrs: { 'data-move-index': i, 'data-board': `${fen}|${uci}` } }, san);
+    vnodes.push(vnode);
   }
   return vnodes;
 }

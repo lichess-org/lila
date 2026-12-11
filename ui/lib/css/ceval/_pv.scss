@@ -2,27 +2,33 @@
   position: relative;
   background: $c-bg-box;
   font-size: 13px;
+  border-bottom: $border;
 
   .pv {
-    @extend %nowrap-ellipsis;
+    @extend %flex-nowrap, %ellipsis;
 
     position: relative;
-    display: block;
     height: 2em;
     line-height: 2em;
-    border-top: $border;
-    padding-inline-end: 14px;
     min-height: 2em;
 
     strong {
-      display: inline-block;
-      width: 34px;
+      flex: 0 0 13%;
       text-align: center;
+      background: $c-bg-zebra;
     }
 
-    span {
+    number {
+      color: $c-font-dim;
+      font-size: 0.9em;
+      margin-inline-start: 5px;
+    }
+
+    san {
       @extend %san;
 
+      flex: 0 0 auto;
+      color: $c-font;
       margin-inline-start: 4px;
     }
   }
@@ -54,11 +60,15 @@
 
 @include mq-has-hover {
   .pv_box .pv[data-uci]:hover {
-    background: color-mix(in oklab, $c-secondary 20%, $c-bg);
+    background: $c-bg-zebra;
     cursor: pointer;
+
+    strong {
+      background: $c-bg-zebra2;
+    }
   }
 
-  .pv_box .pv[data-uci] .pv-san:hover {
+  .pv_box .pv[data-uci] san:hover {
     color: $c-primary;
   }
 }
