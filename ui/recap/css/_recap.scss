@@ -155,6 +155,11 @@ body {
     transform-origin: left;
     transform: scaleX(0);
     box-shadow: 0 0 8px rgb(255 255 255 / 0.8);
+
+    // the slides run right to left too, so each one fills from its right
+    @include if-rtl {
+      transform-origin: right;
+    }
   }
 
   .hud__bar {
@@ -245,6 +250,23 @@ body {
 
   .nav--next {
     right: 24px;
+  }
+
+  // right to left: next is on the left, pointing left
+  @include if-rtl {
+    .nav--prev {
+      left: auto;
+      right: 24px;
+    }
+
+    .nav--next {
+      right: auto;
+      left: 24px;
+    }
+
+    .nav svg {
+      transform: scaleX(-1);
+    }
   }
 
   .nav--off {
@@ -522,6 +544,7 @@ body {
   .count {
     display: inline-grid;
     justify-items: end;
+    direction: ltr; // digits run left to right, and the count grows from its right end
   }
 
   .count > * {
@@ -556,6 +579,21 @@ body {
     from {
       opacity: 0;
       transform: translateY(0.6em) rotate(6deg) scale(0.8);
+    }
+  }
+
+  // a box per word would put Latin words and numbers in a right-to-left sentence in the wrong order:
+  // left inline, the words keep their places, so they fade in rather than move
+  @include if-rtl {
+    .word {
+      display: inline;
+      animation-name: recap-word-fade;
+    }
+  }
+
+  @keyframes recap-word-fade {
+    from {
+      opacity: 0;
     }
   }
 
@@ -622,6 +660,9 @@ body {
     margin: 0;
     display: flex;
     justify-content: center;
+
+    // one box per digit: in a right-to-left page they would otherwise line up backwards
+    direction: ltr;
   }
 
   .intro__year span {
@@ -762,7 +803,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    text-align: left;
+    text-align: start;
   }
 
   .bars__row {
@@ -799,6 +840,11 @@ body {
     transition: transform 1.6s var(--ease-out);
     transition-delay: var(--d);
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.15);
+
+    // grows away from the icon, which is on the right in right-to-left languages
+    @include if-rtl {
+      transform-origin: right;
+    }
   }
 
   .bars__fill::after {
@@ -913,6 +959,17 @@ body {
 
   .fighter--r {
     animation: recap-from-right 0.9s var(--ease-spring) both 0.2s;
+  }
+
+  // right to left, the two swap sides, so each still comes in from its own edge
+  @include if-rtl {
+    .fighter--l {
+      animation-name: recap-from-right;
+    }
+
+    .fighter--r {
+      animation-name: recap-from-left;
+    }
   }
 
   @keyframes recap-from-left {
@@ -1257,6 +1314,10 @@ body {
     transform-origin: left;
     animation: recap-strike 0.4s ease forwards;
     animation-delay: calc(var(--d) + 0.6s);
+
+    @include if-rtl {
+      transform-origin: right;
+    }
   }
 
   @keyframes recap-strike {
@@ -1327,7 +1388,7 @@ body {
       0 40px 100px rgb(0 0 0 / 0.6),
       0 0 100px color-mix(in srgb, var(--c1) 35%, transparent);
     overflow: hidden;
-    text-align: left;
+    text-align: start;
     animation: recap-card-in 1.2s var(--ease-spring) both;
   }
 
@@ -1502,6 +1563,18 @@ body {
     transform: translateX(100%);
   }
 
+  // right to left, the first button is on the right
+  @include if-rtl {
+    .freq__pill {
+      left: auto;
+      right: 0;
+    }
+
+    .freq[data-freq='onetime'] .freq__pill {
+      transform: translateX(-100%);
+    }
+  }
+
   .tiers {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1623,6 +1696,46 @@ body {
 
   .donate__skip:hover {
     text-decoration: underline;
+  }
+
+  .recap__exit {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+    margin-top: 8px;
+    padding: 10px 22px;
+    white-space: nowrap;
+    border-radius: 999px;
+    border: 1px solid var(--glass-edge);
+    background: var(--glass);
+    color: var(--fg);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .recap__exit svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    // "back" points the other way in right-to-left languages
+    [dir='rtl'] & {
+      transform: scaleX(-1);
+    }
+  }
+
+  .recap__exit img {
+    width: 20px;
+    height: 20px;
+  }
+
+  .recap__exit:hover {
+    background: rgb(255 255 255 / 0.16);
   }
 
   .anchor {
