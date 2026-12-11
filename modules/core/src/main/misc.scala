@@ -77,4 +77,8 @@ enum AppealTopic:
 object AppealTopic:
   def byKey = values.mapBy(_.toString)
 
+type AppealCountType = (Set[UserId], Instant, Option[Instant]) => Fu[Map[UserId, Int]]
+opaque type AppealCount = AppealCountType
+object AppealCount extends FunctionWrapper[AppealCount, AppealCountType]
+
 type AppealPresetTag = AppealTopic | "any" | "none"

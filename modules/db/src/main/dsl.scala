@@ -230,6 +230,8 @@ trait dsl:
       CompositeExpression(field, bdoc("$lte" -> value))
     def inRange[T: BSONWriter](range: PairOf[T]): CompositeExpression =
       CompositeExpression(field, bdoc("$gte" -> range._1, "$lte" -> range._2))
+    def inRange[T: BSONWriter](from: T, to: Option[T]): CompositeExpression =
+      to.fold(CompositeExpression(field, bdoc("$gte" -> from)))(to => inRange(from -> to))
     def neq[T: BSONWriter](value: T): SimpleExpression[Bdoc] =
       SimpleExpression(field, bdoc("$ne" -> value))
     def in[T: BSONWriter](values: Iterable[T]): SimpleExpression[Bdoc] =

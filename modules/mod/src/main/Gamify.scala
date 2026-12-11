@@ -14,7 +14,8 @@ final class Gamify(
     reportApi: lila.report.ReportApi,
     modApi: lila.mod.ModApi,
     cacheApi: lila.memo.CacheApi,
-    historyRepo: HistoryRepo
+    historyRepo: HistoryRepo,
+    appealCount: lila.core.misc.AppealCount
 )(using Executor, Scheduler):
 
   import Gamify.*
@@ -35,17 +36,16 @@ final class Gamify(
       )
       .cursor[HistoryMonth]()
       .listAll()
-      .flatMap { months =>
+      .flatMap: months =>
         months.headOption match
           case Some(m) if m._id == lastId => fuccess(months)
           case _ if !orCompute => fuccess(months)
           case Some(m) => buildHistoryAfter(m.year, m.month, until) >> history(false)
           case _ => buildHistoryAfter(2017, 6, until) >> history(false)
-      }
 
   private def buildHistoryAfter(afterYear: Int, afterMonth: Int, until: LocalDateTime): Funit =
     (afterYear to until.getYear)
-      .flatMap { year =>
+      .flatMap: year =>
         ((if year == afterYear then afterMonth + 1 else 1) to
           (if year == until.getYear then until.getMonthValue else 12)).map { month =>
           mixedLeaderboard(
@@ -56,9 +56,8 @@ final class Gamify(
               HistoryMonth(HistoryMonth.makeId(year, month), year, month, champ)
             }
         }.toList
-      }
       .toList
-      .parallel
+      .sequence
       .map(_.flatten)
       .flatMap:
         _.parallelVoid: month =>
@@ -80,23 +79,19 @@ final class Gamify(
       actions <- actionLeaderboard(after, before)
       reports <- reportLeaderboard(after, before)
       modList <- modApi.allMods
+      appeals <- appealCount.exec(modList.map(_.id).toSet, after, before)
     yield actions
       .map(_.modId)
       .intersect(modList.map(_.id))
       .diff(hidden)
-      .map { modId =>
+      .map: modId =>
         ModMixed(
           modId,
           action = actions.find(_.modId == modId).so(_.count),
-          report = reports.find(_.modId == modId).so(_.count)
+          report = reports.find(_.modId == modId).so(_.count),
+          appeal = appeals.getOrElse(modId, 0)
         )
-      }
       .sortBy(-_.score)
-
-  private def dateRange(from: Instant, toOption: Option[Instant]) =
-    bdoc("$gte" -> from) ++ toOption.so { to =>
-      bdoc("$lt" -> to)
-    }
 
   private val hidden = List(UserId.lichess, UserId.irwin)
 
@@ -106,7 +101,7 @@ final class Gamify(
         import framework.*
         Match(
           bdoc(
-            "date" -> dateRange(after, before),
+            "date".inRange(after, before),
             "mod" -> nin(hidden)
           )
         ) -> List(
@@ -124,7 +119,7 @@ final class Gamify(
         import framework.*
         Match(
           bdoc(
-            "done.at" -> dateRange(after, before),
+            "date".inRange(after, before),
             "done.by" -> nin(hidden),
             "open" -> false
           )
@@ -166,5 +161,5 @@ object Gamify:
         case Period.Month => monthly
 
   case class ModCount(modId: UserId, count: Int)
-  case class ModMixed(modId: UserId, action: Int, report: Int):
-    def score = report + modId.isnt(UserId("thibault")).so(action)
+  case class ModMixed(modId: UserId, action: Int, report: Int, appeal: Int):
+    def score = report + appeal + modId.isnt(UserId("thibault")).so(action)

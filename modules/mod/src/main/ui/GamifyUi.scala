@@ -15,8 +15,9 @@ final class GamifyUi(helpers: Helpers)(modMenu: Context ?=> Frag):
         th(year),
         th("Champions of the past"),
         th("Score"),
-        th("Actions taken"),
-        th("Report points")
+        th("Actions"),
+        th("Reports"),
+        th("Appeals")
       )
 
     Page(title).css("mod.gamify"):
@@ -42,7 +43,8 @@ final class GamifyUi(helpers: Helpers)(modMenu: Context ?=> Frag):
                     th(userIdLink(h.champion.modId.some, withOnline = false)),
                     td(cls := "score")(h.champion.score.localize),
                     td(h.champion.action.localize),
-                    td(h.champion.report.localize)
+                    td(h.champion.report.localize),
+                    td(h.champion.appeal.localize)
                   )
                 )
               }
@@ -70,6 +72,7 @@ final class GamifyUi(helpers: Helpers)(modMenu: Context ?=> Frag):
                   th(colspan := "2"),
                   th("Actions"),
                   th("Reports"),
+                  th("Appeals"),
                   th("Score")
                 )
               ),
@@ -80,6 +83,7 @@ final class GamifyUi(helpers: Helpers)(modMenu: Context ?=> Frag):
                     th(userIdLink(m.modId.some, withOnline = false)),
                     td(m.action.localize),
                     td(m.report.localize),
+                    td(m.appeal.localize),
                     td(cls := "score")(m.score.localize)
                   )
               )
@@ -99,16 +103,20 @@ final class GamifyUi(helpers: Helpers)(modMenu: Context ?=> Frag):
             table(
               tbody(
                 tr(
-                  th("Total score"),
+                  th("Total"),
                   td(m.score)
                 ),
                 tr(
-                  th("Actions taken"),
+                  th("Actions"),
                   td(m.action)
                 ),
                 tr(
-                  th("Report points"),
+                  th("Reports"),
                   td(m.report)
+                ),
+                tr(
+                  th("Appeals"),
+                  td(m.appeal)
                 )
               )
             )

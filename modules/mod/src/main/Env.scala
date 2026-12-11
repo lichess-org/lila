@@ -39,7 +39,8 @@ final class Env(
     cacheApi: lila.memo.CacheApi,
     ircApi: lila.core.irc.IrcApi,
     msgApi: lila.core.msg.MsgApi,
-    langPicker: lila.core.i18n.LangPicker
+    langPicker: lila.core.i18n.LangPicker,
+    appealCount: lila.core.misc.AppealCount
 )(using Executor, Scheduler, lila.core.i18n.Translator, org.apache.pekko.stream.Materializer):
 
   val mailerEventsUrl = appConfig.get[Url]("mailer.events.url")
