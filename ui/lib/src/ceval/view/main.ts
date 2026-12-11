@@ -370,7 +370,6 @@ export function renderPvs(ctrl: CevalHandler): VNode | undefined {
         ...onInsert(el => {
           el.addEventListener('pointerdown', (e: PointerEvent) => {
             const uciList = getElUciList(e);
-            if ((e.target as HTMLElement).closest('.pv-wrap-toggle')) return;
             if (isTouchDevice()) pvIndex = getElPvIndex(e);
             if (uciList.length > (pvIndex ?? 0) && !ctrl.threatMode()) {
               try {
@@ -425,33 +424,15 @@ export function renderPvs(ctrl: CevalHandler): VNode | undefined {
   );
 }
 
-const MAX_NUM_MOVES = 16;
-
 function renderPv(threat: boolean, multiPv: number, pv?: PvData, pos?: Position): VNode {
   const data: any = {};
-  const children: VNode[] = [renderPvWrapToggle()];
+  const children: VNode[] = [];
   if (pv) {
     if (!threat) data.attrs = { 'data-uci': pv.moves[0] };
     if (multiPv > 1) children.push(hl('strong', defined(pv.mate) ? '#' + pv.mate : renderEval(pv.cp!)));
-    if (pos) children.push(...renderPvMoves(pos.clone(), pv.moves.slice(0, MAX_NUM_MOVES)));
+    if (pos) children.push(...renderPvMoves(pos.clone(), pv.moves.slice(0, 10)));
   }
   return div('.pv.pv--nowrap', data, children);
-}
-
-function renderPvWrapToggle(): VNode {
-  const toggle = (el: HTMLElement, e: Event) => {
-    e.stopPropagation();
-    $(el).closest('.pv').toggleClass('pv--nowrap');
-  };
-  return button('.pv-wrap-toggle', {
-    hook: onInsert(el => {
-      el.addEventListener('touchstart', e => {
-        e.preventDefault();
-        toggle(el, e);
-      });
-      el.addEventListener('mousedown', e => toggle(el, e));
-    }),
-  });
 }
 
 function renderPvMoves(pos: Position, pv: Uci[]): VNode[] {
