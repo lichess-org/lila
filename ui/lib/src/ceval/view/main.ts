@@ -11,7 +11,7 @@ import { h } from 'snabbdom';
 import { isTouchDevice } from '@/device';
 import { blurIfPrimaryClick, defined, notNull, requestIdleCallbackSafe } from '@/index';
 import { licon } from '@/licon';
-import type { ClientEval, LocalEval, PvData } from '@/tree/types';
+import type { ClientEval, LocalEval, PvData, Wdl } from '@/tree/types';
 import {
   type VNode,
   type LooseVNode,
@@ -76,6 +76,9 @@ function localEvalNodes(ctrl: CevalHandler, evs: NodeEvals): Array<VNode | strin
   if (npsText) t.push(' · ' + npsText);
   return t;
 }
+
+const renderWdl = (wdl: Wdl): VNode =>
+  span('.wdl', { title: 'Win / Draw / Loss probability' }, wdl.map(v => `${v / 10}%`).join(' / '));
 
 function threatInfo(ctrl: CevalHandler, threat?: LocalEval | false): string {
   const info = localInfo(ctrl, threat);
@@ -145,6 +148,7 @@ export const getBestEval = (ctrl: CevalHandler): EvalScore | undefined => {
 };
 
 let gaugeLast = 0;
+let gaugeLastWdl: Wdl | undefined;
 let gaugeTicks: VNode[];
 
 export function renderGauge(ctrl: CevalHandler): VNode | undefined {
@@ -155,20 +159,44 @@ export function renderGauge(ctrl: CevalHandler): VNode | undefined {
   const outcome = ctrl.getNode().outcome();
   const bestEv = outcome ? undefined : getBestEval(ctrl);
   let ev;
+  let wdl: Wdl | undefined;
   if (outcome) ev = outcome.winner === 'white' ? 1 : outcome.winner === 'black' ? -1 : 0;
   else if (bestEv) {
     ev = povChances('white', bestEv);
+    wdl = ctrl.ceval.storedShowWdl() ? ctrl.getNode().ceval?.wdl : undefined;
     gaugeLast = ev;
-  } else ev = gaugeLast;
+    gaugeLastWdl = wdl;
+  } else {
+    ev = gaugeLast;
+    wdl = ctrl.ceval.storedShowWdl() ? gaugeLastWdl : undefined;
+  }
+  const style = `--eval-percent: ${100 - (ev + 1) * 50}%` + (wdl ? `; ${wdlGaugeStyle(wdl)}` : '');
   return div(
     '.eval-gauge',
     {
-      class: { empty: !outcome && !defined(bestEv), reverse: ctrl.getOrientation() === 'black' },
-      attrs: { style: `--eval-percent: ${100 - (ev + 1) * 50}%` },
+      class: {
+        empty: !outcome && !defined(bestEv),
+        reverse: ctrl.getOrientation() === 'black',
+        wdl: !!wdl,
+      },
+      attrs: wdl ? { style, title: wdlTitle(wdl) } : { style },
     },
     gaugeTicks,
   );
 }
+
+// from top to bottom: black wins, draw, white wins
+function wdlGaugeStyle([win, draw, loss]: Wdl): string {
+  const total = win + draw + loss || 1;
+  const blackEnd = (100 * loss) / total;
+  const drawEnd = (100 * (loss + draw)) / total;
+  return `--wdl-black-end: ${blackEnd}%; --wdl-draw-end: ${drawEnd}%`;
+}
+
+const wdlTitle = (wdl: Wdl): string => {
+  const [w, d, l] = wdl.map(v => `${Math.round(v / 10)}%`);
+  return `White ${w} / Draw ${d} / Black ${l}`;
+};
 
 export function renderCeval(ctrl: CevalHandler): VNode[] {
   const ceval = ctrl.ceval;
@@ -220,6 +248,8 @@ export function renderCeval(ctrl: CevalHandler): VNode[] {
       }),
     );
 
+  const wdl = ceval.storedShowWdl() ? client?.wdl : undefined;
+
   const body: LooseVNodes = enabled
     ? [
         pearl,
@@ -235,6 +265,7 @@ export function renderCeval(ctrl: CevalHandler): VNode[] {
                   ? [threatInfo(ctrl, threat)]
                   : localEvalNodes(ctrl, { client, server }),
           ),
+          wdl && renderWdl(wdl),
         ]),
       ]
     : [
@@ -418,7 +449,7 @@ export function renderPvs(ctrl: CevalHandler): VNode | undefined {
     },
     [
       Array.from({ length: multiPv }, (_, i) =>
-        renderPv(threat, multiPv, pvs[i], pos.isOk ? pos.value : undefined),
+        renderPv(threat, multiPv, ceval.storedShowWdl(), pvs[i], pos.isOk ? pos.value : undefined),
       ),
       renderPvBoard(ctrl),
     ],
@@ -427,12 +458,13 @@ export function renderPvs(ctrl: CevalHandler): VNode | undefined {
 
 const MAX_NUM_MOVES = 16;
 
-function renderPv(threat: boolean, multiPv: number, pv?: PvData, pos?: Position): VNode {
+function renderPv(threat: boolean, multiPv: number, showWdl: boolean, pv?: PvData, pos?: Position): VNode {
   const data: any = {};
   const children: VNode[] = [renderPvWrapToggle()];
   if (pv) {
     if (!threat) data.attrs = { 'data-uci': pv.moves[0] };
     if (multiPv > 1) children.push(hl('strong', defined(pv.mate) ? '#' + pv.mate : renderEval(pv.cp!)));
+    if (multiPv > 1 && showWdl && pv.wdl) children.push(renderWdl(pv.wdl));
     if (pos) children.push(...renderPvMoves(pos.clone(), pv.moves.slice(0, MAX_NUM_MOVES)));
   }
   return div('.pv.pv--nowrap', data, children);

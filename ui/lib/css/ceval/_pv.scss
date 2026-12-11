@@ -32,6 +32,12 @@
       margin-inline-start: 4px;
     }
 
+    span.wdl {
+      color: $c-font-dim;
+      font-size: 0.9em;
+      margin-inline-end: 4px;
+    }
+
     .pv-wrap-toggle {
       @include inline-end(0);
 

@@ -1,6 +1,6 @@
 import { type Rules } from 'chessops/types';
 
-import type { LocalEval } from '@/tree/types';
+import type { LocalEval, Wdl } from '@/tree/types';
 
 import { defined } from '../index';
 import type { Work, EngineInfo } from './types';
@@ -15,6 +15,7 @@ export class Protocol {
   private nextWork?: Work;
   private send: ((cmd: string) => void) | undefined;
   private options: Map<string, string | number> = new Map<string, string>();
+  private supportsWdl = false;
 
   constructor(
     readonly info: EngineInfo,
@@ -23,6 +24,7 @@ export class Protocol {
 
   connected(send: (cmd: string) => void): void {
     this.send = send;
+    this.supportsWdl = false;
 
     // Get engine name, version and options.
     this.options = new Map([
@@ -66,7 +68,9 @@ export class Protocol {
       this.send?.('isready');
     } else if (parts[0] === 'readyok') this.swapWork();
     else if (parts[0] === 'id' && parts[1] === 'name') this.engineName = parts.slice(2).join(' ');
-    else if (parts[0] === 'bestmove') {
+    else if (parts[0] === 'option' && parts[1] === 'name' && parts[2] === 'UCI_ShowWDL') {
+      this.supportsWdl = true;
+    } else if (parts[0] === 'bestmove') {
       const work = this.work;
       this.work = undefined;
       if (work) {
@@ -92,6 +96,7 @@ export class Protocol {
       let evalType;
       let isMate = false;
       let povEv;
+      let povWdl: Wdl | undefined;
       let moves: string[] = [];
       for (let i = 1; i < parts.length; i++) {
         switch (parts[i]) {
@@ -112,6 +117,9 @@ export class Protocol {
             povEv = parseInt(parts[++i]);
             if (parts[i + 1] === 'lowerbound' || parts[i + 1] === 'upperbound') evalType = parts[++i];
             break;
+          case 'wdl':
+            povWdl = [parseInt(parts[++i]), parseInt(parts[++i]), parseInt(parts[++i])];
+            break;
           case 'pv':
             moves = parts.slice(++i);
             i = parts.length;
@@ -129,6 +137,9 @@ export class Protocol {
 
       const pivot = this.work.threatMode ? 0 : 1;
       const ev = this.work.ply % 2 === pivot ? -povEv : povEv;
+      const validWdl = povWdl?.every(Number.isFinite) ? povWdl : undefined;
+      const wdl: Wdl | undefined =
+        validWdl && this.work.ply % 2 === pivot ? [validWdl[2], validWdl[1], validWdl[0]] : validWdl;
 
       // For now, ignore most upperbound/lowerbound messages.
       // However non-primary pvs may only have an upperbound.
@@ -138,6 +149,7 @@ export class Protocol {
         moves,
         cp: isMate ? undefined : ev,
         mate: isMate ? ev : undefined,
+        wdl,
         depth,
       };
 
@@ -151,6 +163,7 @@ export class Protocol {
             millis,
             cp: isMate ? undefined : ev,
             mate: isMate ? ev : undefined,
+            wdl,
             pvs: [pvData],
             engineId: this.info.id,
           };
@@ -201,6 +214,7 @@ export class Protocol {
       this.setOption('Threads', this.work.threads);
       this.setOption('Hash', this.work.hashSize || 16);
       this.setOption('MultiPV', Math.max(1, this.work.multiPv));
+      if (this.supportsWdl) this.setOption('UCI_ShowWDL', String(this.work.showWdl));
 
       if (this.gameId && this.gameId !== this.work.gameId) this.send('ucinewgame');
       this.gameId = this.work.gameId;
