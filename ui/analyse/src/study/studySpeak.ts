@@ -98,10 +98,6 @@ const nodeText = (node: TreeNode): string =>
 // square names so that "f7" is not read as a word.
 export const cleanForSpeech = (text: string): string =>
   text
-    // protect move numbers ("1. e4", "5...Nxd5") from sentence splitting
-    // after squares/castling are expanded below; splitSpeechChunks restores
-    .replace(/\b(\d+)\.\.\./g, '$1\u0001')
-    .replace(/\b(\d+)\./g, '$1\u0002')
     .replace(/https?:\/\/\S+/g, '')
     .replace(/\[%[a-z]+\s[^\]]*\]/gi, '')
     .replace(/(^|[^\w@#/])@([a-z0-9_-]{2,30})/gi, '$1$2')
