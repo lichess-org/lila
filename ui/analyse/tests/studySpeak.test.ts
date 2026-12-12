@@ -84,7 +84,7 @@ function makeNode(id: string, ply: number, san?: string, comments?: string[], st
     comments: comments?.map((text, i) => ({ id: `c${i}`, by: 'u', text })),
     startingComments: starting?.map((text, i) => ({ id: `s${i}`, by: 'u', text })),
     children: [],
-  } as unknown as TreeNode;
+  };
 }
 
 function makeStudy(
