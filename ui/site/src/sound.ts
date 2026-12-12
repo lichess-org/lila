@@ -3,6 +3,7 @@ import { throttle } from 'lib/async';
 import { isIos } from 'lib/device';
 import { speakable } from 'lib/game/sanWriter';
 import { log } from 'lib/permalog';
+import { splitSpeechChunks } from 'lib/speech';
 import { storage } from 'lib/storage';
 
 type Name = string;
@@ -217,11 +218,13 @@ export default new (class implements SoundI {
 
   sayAsync = async (text: string, translated = false): Promise<boolean> => {
     if (typeof window.speechSynthesis === 'undefined') return false;
+    this.stopSaying(); // cancel any utterance already in flight
     const gen = ++sayGen;
     await this.nvuiReady();
     if (gen !== sayGen) return false;
-    for (const chunk of splitChunks(text)) {
+    for (const chunk of splitSpeechChunks(text)) {
       if (gen !== sayGen) return false;
+      let chunkStarted = false;
       const finished = await new Promise<boolean>(resolve => {
         const msg = this.makeUtterance(chunk, translated);
         // keep a reference so Chromium cannot GC the utterance mid-speech
@@ -244,6 +247,7 @@ export default new (class implements SoundI {
         // chunks are still queued or speaking.
         let timeout = setTimeout(() => settle(true), 20000);
         msg.onstart = () => {
+          chunkStarted = true;
           this.listeners.forEach(l => l('start', chunk));
           clearTimeout(timeout);
           timeout = setTimeout(() => settle(true), (chunk.length * 250 + 5000) / (msg.rate || 1));
@@ -252,7 +256,7 @@ export default new (class implements SoundI {
         msg.onerror = event => settle(event.error !== 'canceled' && event.error !== 'interrupted');
         window.speechSynthesis.speak(msg);
       });
-      this.listeners.forEach(l => l('stop'));
+      if (chunkStarted) this.listeners.forEach(l => l('stop'));
       if (!finished || gen !== sayGen) return false;
     }
     return gen === sayGen;
@@ -352,35 +356,3 @@ function makeAudioContext(): AudioContext | undefined {
 let sayGen = 0;
 let cancelSay: (() => void) | undefined;
 let sayUtterance: SpeechSynthesisUtterance | undefined;
-
-// Split text into sentence-sized chunks for speech synthesis, without
-// breaking inside move numbers ("5...Na5"), decimals, or ellipses, and
-// splitting over-long sentences at clause boundaries.
-const splitChunks = (text: string): string[] => {
-  // protect ellipses, decimals/move numbers, and abbreviations from splitting
-  const protectedText = text
-    .replace(/\b(e\.g|i\.e)\./g, m => m.replace(/\./g, '\u0002'))
-    .replace(/\.{3}/g, '\u0001')
-    .replace(/(\d)\.(\d)/g, '$1\u0002$2')
-    .replace(/\b(\d+)\. ?(?=(?:[KQRBN][a-h1-8x]|[a-h][1-8]|O-O))/g, '$1\u0002 ');
-  const sentences = protectedText.match(/[^.!?。！？]+[.!?。！？]+["'”)]?\s*|[^.!?。！？]+$/g) ?? [];
-  const chunks: string[] = [];
-  for (const sentence of sentences) {
-    let rest = sentence
-      .replace(/\u0001/g, '...')
-      .replace(/\u0002/g, '.')
-      .trim();
-    while (rest.length > 180) {
-      const cut = Math.max(
-        rest.lastIndexOf(',', 180),
-        rest.lastIndexOf(';', 180),
-        rest.lastIndexOf(' ', 180),
-      );
-      if (cut <= 0) break;
-      chunks.push(rest.slice(0, cut + 1).trim());
-      rest = rest.slice(cut + 1).trim();
-    }
-    if (rest) chunks.push(rest);
-  }
-  return chunks.filter(Boolean);
-};
