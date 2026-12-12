@@ -54,6 +54,7 @@ import studyKeyboard from './studyKeyboard';
 import { StudyMemberCtrl } from './studyMembers';
 import { SearchCtrl } from './studySearch';
 import { StudyShare } from './studyShare';
+import StudySpeakCtrl from './studySpeak';
 import { TagsForm } from './studyTags';
 import * as xhr from './studyXhr';
 import TopicsCtrl from './topics';
@@ -107,6 +108,7 @@ export default class StudyCtrl {
   topics: TopicsCtrl;
   serverEval: ServerEval;
   share: StudyShare;
+  speak: StudySpeakCtrl;
   tags: TagsForm;
   studyDesc: DescriptionCtrl;
   chapterDesc: DescriptionCtrl;
@@ -237,6 +239,8 @@ export default class StudyCtrl {
       this.redraw,
     );
 
+    this.speak = new StudySpeakCtrl(this);
+
     this.practice = practiceData && new StudyPracticeCtrl(ctrl, data, practiceData);
 
     if (this.vm.mode.sticky && !this.isGamebookPlay()) this.ctrl.userJump(this.data.position.path);
@@ -354,6 +358,7 @@ export default class StudyCtrl {
   };
 
   onReload = (d: ReloadData) => {
+    this.speak.stop();
     const s = d.study;
     const prevPath = this.ctrl.path;
     const sameChapter = this.data.chapter.id === s.chapter.id;
@@ -435,7 +440,8 @@ export default class StudyCtrl {
   );
 
   onSetPath = throttle(300, (path: TreePath, node: TreeNode) => {
-    if (this.vm.mode.sticky && !node.comp && path !== this.data.position.path)
+    // chapter narration is local: do not drag sync members along
+    if (this.vm.mode.sticky && !this.speak.active() && !node.comp && path !== this.data.position.path)
       this.makeChange('setPath', this.addChapterId({ path }));
   });
 
@@ -513,6 +519,7 @@ export default class StudyCtrl {
       this.redraw();
       return true;
     }
+    this.speak.stop();
     this.chapters.scroller.request('smooth');
     this.vm.nextChapterId = id;
     this.vm.justSetChapterId = id;

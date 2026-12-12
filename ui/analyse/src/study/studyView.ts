@@ -299,6 +299,15 @@ function buttons(root: AnalyseCtrl): VNode {
           icon: icon(shareIcon())(),
           shouldBlurIfPrimaryClick: true,
         }),
+      ctrl.speak.available() &&
+        hl('button.speak', {
+          class: { on: ctrl.speak.active() },
+          attrs: {
+            title: ctrl.speak.active() ? i18n.study.stopReadingAloud : i18n.study.readChapterAloud,
+            ...dataIcon(licon.Voice),
+          },
+          hook: bind('click', ctrl.speak.toggle),
+        }),
       !ctrl.relay &&
         !ctrl.data.chapter.gamebook &&
         hl('button.help', {

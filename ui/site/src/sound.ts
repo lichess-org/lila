@@ -179,22 +179,27 @@ export default new (class implements SoundI {
   say = (text: string, cut = false, force = false, translated = false) =>
     this.sayLazy(() => text, cut, force, translated);
 
+  makeUtterance(text: string, translated = false): SpeechSynthesisUtterance {
+    const msg = new SpeechSynthesisUtterance(text);
+    const selectedVoice = this.getVoice();
+    if (selectedVoice) {
+      msg.voice = selectedVoice;
+    } else {
+      msg.lang = translated ? document.documentElement.lang : 'en-GB';
+    }
+    msg.volume = this.getVolume();
+    const rate = Number(localStorage.getItem('speech.rate'));
+    if (rate >= this.voiceRateRange.min && rate <= this.voiceRateRange.max) msg.rate = rate;
+    return msg;
+  }
+
   sayLazy = (text: () => string, cut = false, force = false, translated = false): boolean => {
     if (typeof window.speechSynthesis === 'undefined') return false;
     if (!this.isSpeech() && !force) return false;
     this.nvuiReady()
       .then(() => {
         if (cut) speechSynthesis.cancel();
-        const msg = new SpeechSynthesisUtterance(text());
-        const selectedVoice = this.getVoice();
-        if (selectedVoice) {
-          msg.voice = selectedVoice;
-        } else {
-          msg.lang = translated ? document.documentElement.lang : 'en-GB';
-        }
-        msg.volume = this.getVolume();
-        const rate = Number(localStorage.getItem('speech.rate'));
-        if (rate >= this.voiceRateRange.min && rate <= this.voiceRateRange.max) msg.rate = rate;
+        const msg = this.makeUtterance(text(), translated);
         if (!isIos()) {
           // speech events are unreliable on iOS, but iphones do their own cancellation
           msg.onstart = () => this.listeners.forEach(l => l('start', text()));
@@ -205,6 +210,44 @@ export default new (class implements SoundI {
       .catch(log);
     return true;
   };
+
+  // Speak a (possibly long) text regardless of the sound theme, resolving
+  // when it has finished or been cancelled with stopSaying(). The text is
+  // split into sentence-sized chunks, as browsers stall on long utterances.
+  sayAsync = async (text: string, translated = false): Promise<boolean> => {
+    if (typeof window.speechSynthesis === 'undefined') return false;
+    await this.nvuiReady();
+    for (const chunk of text.match(/[^.!?]+[.!?]+["'”)]?\s*|[^.!?]+$/g) ?? []) {
+      const trimmed = chunk.trim();
+      if (!trimmed) continue;
+      const finished = await new Promise<boolean>(resolve => {
+        const msg = this.makeUtterance(trimmed, translated);
+        // Speech events are unreliable on iOS, so also resolve after a
+        // generous estimate of the speaking time. The estimate must start
+        // when speech actually starts and be far longer than the chunk
+        // takes: resolving early makes callers advance while earlier
+        // chunks are still queued or speaking.
+        let timeout = setTimeout(() => resolve(true), 20000);
+        msg.onstart = () => {
+          clearTimeout(timeout);
+          timeout = setTimeout(() => resolve(true), (trimmed.length * 250 + 5000) / (msg.rate || 1));
+        };
+        msg.onend = () => {
+          clearTimeout(timeout);
+          resolve(true);
+        };
+        msg.onerror = event => {
+          clearTimeout(timeout);
+          resolve(event.error !== 'canceled' && event.error !== 'interrupted');
+        };
+        window.speechSynthesis.speak(msg);
+      });
+      if (!finished) return false;
+    }
+    return true;
+  };
+
+  stopSaying = (): void => window.speechSynthesis?.cancel();
 
   saySan = (san?: San, cut?: boolean, force?: boolean) => this.sayLazy(() => speakable(san), cut, force);
 
