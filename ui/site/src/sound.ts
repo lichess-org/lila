@@ -179,7 +179,7 @@ export default new (class implements SoundI {
   say = (text: string, cut = false, force = false, translated = false) =>
     this.sayLazy(() => text, cut, force, translated);
 
-  private makeUtterance(text: string, translated = false): SpeechSynthesisUtterance {
+  makeUtterance(text: string, translated = false): SpeechSynthesisUtterance {
     const msg = new SpeechSynthesisUtterance(text);
     const selectedVoice = this.getVoice();
     if (selectedVoice) {
@@ -214,32 +214,29 @@ export default new (class implements SoundI {
   // Speak a (possibly long) text regardless of the sound theme, resolving
   // when it has finished or been cancelled with stopSaying(). The text is
   // split into sentence-sized chunks, as browsers stall on long utterances.
-  private sayGen = 0;
-  private cancelSay?: () => void;
-  private sayUtterance?: SpeechSynthesisUtterance;
 
   sayAsync = async (text: string, translated = false): Promise<boolean> => {
     if (typeof window.speechSynthesis === 'undefined') return false;
-    const gen = ++this.sayGen;
+    const gen = ++sayGen;
     await this.nvuiReady();
-    if (gen !== this.sayGen) return false;
+    if (gen !== sayGen) return false;
     for (const chunk of splitChunks(text)) {
-      if (gen !== this.sayGen) return false;
+      if (gen !== sayGen) return false;
       const finished = await new Promise<boolean>(resolve => {
         const msg = this.makeUtterance(chunk, translated);
         // keep a reference so Chromium cannot GC the utterance mid-speech
-        this.sayUtterance = msg;
+        sayUtterance = msg;
         let settled = false;
         const settle = (value: boolean) => {
           if (settled) return;
           settled = true;
           clearTimeout(timeout);
-          if (this.cancelSay === cancel) this.cancelSay = undefined;
-          if (this.sayUtterance === msg) this.sayUtterance = undefined;
+          if (cancelSay === cancel) cancelSay = undefined;
+          if (sayUtterance === msg) sayUtterance = undefined;
           resolve(value);
         };
         const cancel = () => settle(false);
-        this.cancelSay = cancel;
+        cancelSay = cancel;
         // Speech events are unreliable on iOS, so also resolve after a
         // generous estimate of the speaking time. The estimate must start
         // when speech actually starts and be far longer than the chunk
@@ -256,15 +253,15 @@ export default new (class implements SoundI {
         window.speechSynthesis.speak(msg);
       });
       this.listeners.forEach(l => l('stop'));
-      if (!finished || gen !== this.sayGen) return false;
+      if (!finished || gen !== sayGen) return false;
     }
-    return gen === this.sayGen;
+    return gen === sayGen;
   };
 
   stopSaying = (): void => {
-    this.sayGen++;
-    this.cancelSay?.();
-    this.cancelSay = undefined;
+    sayGen++;
+    cancelSay?.();
+    cancelSay = undefined;
     window.speechSynthesis?.cancel();
   };
 
@@ -349,6 +346,12 @@ function makeAudioContext(): AudioContext | undefined {
       ? new AudioContext({ latencyHint: 'interactive' })
       : undefined;
 }
+
+// sayAsync cancellation state (module-level: the exported anonymous
+// class may not have private members)
+let sayGen = 0;
+let cancelSay: (() => void) | undefined;
+let sayUtterance: SpeechSynthesisUtterance | undefined;
 
 // Split text into sentence-sized chunks for speech synthesis, without
 // breaking inside move numbers ("5...Na5"), decimals, or ellipses, and
