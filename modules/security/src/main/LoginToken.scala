@@ -2,6 +2,8 @@ package lila.security
 
 import play.api.i18n.Lang
 import scalalib.net.UserAgent
+import scalalib.SecureRandom
+import com.roundeights.hasher.Implicits.*
 
 import lila.common.HTTPRequest
 import lila.core.config.*
@@ -89,7 +91,7 @@ final class LoginToken(
     private val tokener = StringToken.withLifetimeAndFutureValue[UserId](
       tokenerSecret,
       10.minutes,
-      getCurrentValue = id => userRepo.getPasswordHash(id).orFail(s"User $id not found")
+      getCurrentValue = id => userRepo.getPasswordHash(id).map(_ | SecureRandom.nextBytes(16).sha512.hex)
     )
 
     def generate[U: UserIdOf](user: U): Fu[String] = tokener.make(user.id)
