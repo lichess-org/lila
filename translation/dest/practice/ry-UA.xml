@@ -17,8 +17,17 @@
   <string name="stNamThePin">Зязка</string>
   <string name="stNamTheSkewer">Лінійный удар</string>
   <string name="stNamTheFork">Вилка</string>
+  <string name="stNamDiscoveredAttacks">Проявлена атака</string>
   <string name="stNamDoubleCheck">Двойный шах</string>
   <string name="stNamOverloadedPieces">Перетирьхані фіґуры</string>
+  <string name="stNamZwischenzug">Межиход</string>
   <string name="stNamXRay">X-Ray</string>
   <string name="stNamZugzwang">Цуґцванґ</string>
+  <string name="stNamInterference">Перекрытя</string>
+  <string name="stNamGreekGift">Грецькый дарунок</string>
+  <string name="stNamDeflection">Удрыв</string>
+  <string name="stNamAttraction">Заманьованя</string>
+  <string name="stNamUnderpromotion">Некоролевська переміна</string>
+  <string name="stNamDesperado">Десперадо</string>
+  <string name="stNamCounterCheck">Контр-шах</string>
 </resources>

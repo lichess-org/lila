@@ -134,7 +134,7 @@
   <string name="undefendedPieces">مُهره‌های بی‌دفاع</string>
   <string name="pinnedPieces">مهره‌های آچمز</string>
   <string name="checkableKing">شاهِ کیش‌پذیر</string>
-  <string name="multipleLines">شاخه های متعدد</string>
+  <string name="multipleLines">تعداد شاخه</string>
   <string name="multipleLinesDescription">تعیینِ تعداد شاخه‌های ارزیابی و پیکان‌های حرکت روی تخته</string>
   <string name="searchTime">مدت جستجو</string>
   <string name="searchTimeDescription">تعیینِ مدت برای ارزیابی وضعیت‌های تازه</string>
@@ -162,7 +162,7 @@
     <item quantity="other">%s نادقیق</item>
   </plurals>
   <string name="moveTimes">مدت حركت‌ها</string>
-  <string name="flipBoard">چرخاندن میز</string>
+  <string name="flipBoard">چرخش میز</string>
   <string name="toggleLocalEngine">کلیدِ موتور محلی</string>
   <string name="engineSettings">تنظیماتِ موتور</string>
   <string name="engine">موتور</string>
