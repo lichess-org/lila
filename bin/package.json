@@ -5,7 +5,7 @@
     "@types/node": "^24.19.0",
     "cheerio": "^1.2.0",
     "fast-xml-parser": "^5.12.1",
-    "mongodb": "6.16.0"
+    "mongodb": "7.9.0"
   },
   "license": "ISC"
 }
