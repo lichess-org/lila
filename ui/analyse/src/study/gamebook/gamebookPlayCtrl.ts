@@ -1,7 +1,7 @@
 import { path as treePath } from 'lib/tree/tree';
 import type { Shape, TreePath } from 'lib/tree/types';
 
-import { makeShapesFromUci } from '@/autoShape';
+import { arrowUci, makeShapesFromUci } from '@/autoShape';
 import type AnalyseCtrl from '@/ctrl';
 
 export type Feedback = 'play' | 'good' | 'bad' | 'end';
@@ -99,7 +99,7 @@ export default class GamebookPlayCtrl {
 
   solution = () => {
     this.root.chessground.setShapes(
-      makeShapesFromUci(this.root.turnColor(), 'green', this.root.node.children[0].uci),
+      makeShapesFromUci(this.root.turnColor(), 'green', arrowUci(this.root, this.root.node.children[0].uci)),
     );
   };
 
