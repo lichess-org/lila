@@ -37,6 +37,14 @@ case class UserInfo(
 
 object UserInfo:
 
+  def indexable(u: User) = u.isVerified || u.count.game >= 10
+
+  case class ProfileStats(
+      followers: Option[Int],
+      forumPosts: Option[Int],
+      blog: Option[UblogPost.BlogPreview]
+  )
+
   enum Angle(val key: String):
     case Activity extends Angle("activity")
     case Games(searchForm: Option[Form[?]]) extends Angle("games")
@@ -105,6 +113,7 @@ object UserInfo:
 
   final class UserInfoApi(
       postApi: ForumPostApi,
+      relationApi: RelationApi,
       ublogApi: UblogApi,
       perfsRepo: lila.user.UserPerfsRepo,
       studyRepo: lila.study.StudyRepo,
@@ -146,5 +155,18 @@ object UserInfo:
         fideIdOf(user.light),
         fuccess(Granter.opt(_.SeeInsight)) >>| (user.count.rated >= 50).so(insightShare.grant(user))
       ).mapN(UserInfo(nbs, _, _, _, _, _, _, _, _, _, _, _, _, _, _))
+
+    def profileStats(info: UserInfo, restricted: Boolean)(using ctx: Context): Fu[Option[ProfileStats]] =
+      val u = info.user.user
+      (u.enabled.yes && ctx.kid.no && indexable(u)).so:
+        val forumPosts =
+          if restricted then fuccess(none[Int])
+          else if u.is(UserId.lichess) || u.isBot then postApi.nbByUser(u.id).map(some)
+          else fuccess(info.nbForumPosts.some)
+        (
+          relationApi.countFollowers(u.id).map(some).recoverDefault,
+          forumPosts,
+          ublogApi.profilePreview(u, info.ublog)
+        ).mapN(ProfileStats.apply).map(some).recoverDefault
 
     def preloadTeams(info: UserInfo) = teamCache.lightCache.preloadMany(info.teamIds)

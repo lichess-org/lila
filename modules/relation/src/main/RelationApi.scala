@@ -82,6 +82,12 @@ final class RelationApi(
     _.maximumSize(16_384).buildAsyncFuture: userId =>
       coll.countSel(bdoc("u1" -> userId, "r" -> Follow))
 
+  private val countFollowersCache = cacheApi[UserId, Int](16_384, "relation.count.followers"):
+    _.expireAfterWrite(10.minutes).buildAsyncFuture: userId =>
+      coll.secondary.countSel(bdoc("u2" -> userId, "r" -> Follow))
+
+  def countFollowers(userId: UserId) = countFollowersCache.get(userId)
+
   def countFollowing(userId: UserId) = countFollowingCache.get(userId)
 
   private val unfollowInactiveAccountsOnceEvery = scalalib.cache.OnceEvery[UserId](1.hour)

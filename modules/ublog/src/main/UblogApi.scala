@@ -102,6 +102,21 @@ final class UblogApi(
       .cursor[UblogPost.PreviewPost](ReadPref.sec)
       .list(nb)
 
+  def profilePreview(user: User, preview: Option[UblogPost.BlogPreview])(using
+      me: Option[Me]
+  ): Fu[Option[UblogPost.BlogPreview]] =
+    val blogId = UblogBlog.Id.User(user.id)
+    preview.so: blog =>
+      blog.forProfile(
+        isOwner = me.exists(_.is(user)),
+        publiclyVisible = publicBlog(blogId),
+        recent = colls.post
+          .find(bdoc("blog" -> blogId, "live" -> true), previewPostProjection.some)
+          .sort(sort.desc("lived.at"))
+          .cursor[UblogPost.PreviewPost](ReadPref.sec)
+          .list(3)
+      )
+
   def latestPostsWithContent(blogId: UblogBlog.Id, nb: Int): Fu[List[UblogPost]] =
     colls.post
       .find(bdoc("blog" -> blogId, "live" -> true), postProjection.some)
@@ -124,11 +139,13 @@ final class UblogApi(
 
   def userBlogPreviewFor(user: User, nb: Int)(using me: Option[Me]): Fu[Option[UblogPost.BlogPreview]] =
     val blogId = UblogBlog.Id.User(user.id)
-    val canView = fuccess(me.exists(_.is(user))) >>|
-      colls.blog.secondary
-        .primitiveOne[Tier](bid(blogId.full), "tier")
-        .dmap(_.exists(_ > Tier.HIDDEN))
+    val canView = fuccess(me.exists(_.is(user))) >>| publicBlog(blogId)
     canView.flatMapz(blogPreview(blogId, nb).dmap(some))
+
+  private def publicBlog(blogId: UblogBlog.Id): Fu[Boolean] =
+    colls.blog.secondary
+      .primitiveOne[Tier](bid(blogId.full), "tier")
+      .dmap(_.exists(_ > Tier.HIDDEN))
 
   def blogPreview(blogId: UblogBlog.Id, nb: Int): Fu[UblogPost.BlogPreview] =
     colls.post.secondary

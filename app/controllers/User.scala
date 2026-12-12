@@ -114,10 +114,10 @@ final class User(
               .soUse(env.userNbGames(u, withCrosstable = false, withPlaying = false))
             info <- env.userInfo.fetch(u, nbs, isRestricted)
             _ <- env.userInfo.preloadTeams(info)
-            social <- env.socialInfo(u)
+            (social, stats) <- env.socialInfo(u).zip(env.userInfo.profileStats(info, isRestricted))
             page <- renderPage:
               lila.mon.chronoSync(lila.mon.user.segment("renderSync")):
-                views.user.show.page.activity(as, info, social)
+                views.user.show.page.activity(as, info, social, stats)
           yield status(page).withCanonical(routes.User.show(u.username))
       else
         for
