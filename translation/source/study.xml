@@ -166,7 +166,7 @@
   <string name="youCompletedThisLesson">Congratulations! You completed this lesson.</string>
   <string name="perPage">%s per page</string>
   <string name="getTheTour">Need help? Get the tour!</string>
-  <string name="readChapterAloud">Read chapter aloud</string>
+  <string name="readChapterAloud" comment="Button that reads the current study step aloud">Read aloud</string>
   <string name="stopReadingAloud">Stop reading aloud</string>
   <string name="welcomeToLichessStudyTitle">Welcome to Lichess Study!</string>
   <string name="welcomeToLichessStudyText">This is a shared analysis board.&lt;br&gt;&lt;br&gt;Use it to analyse and annotate games,&lt;br&gt;to discuss positions with friends,&lt;br&gt;and of course for chess lessons!&lt;br&gt;&lt;br&gt;It's a powerful tool. Let's take some time to see how it works.</string>
