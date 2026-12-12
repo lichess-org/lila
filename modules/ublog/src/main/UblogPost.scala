@@ -159,7 +159,19 @@ object UblogPost:
     def has(id: UblogPostId): Boolean =
       pinned.exists(_.id == id) || queue.exists(_.id == id)
 
-  case class BlogPreview(nbPosts: Int, latests: List[PreviewPost])
+  case class BlogPreview(nbPosts: Int, latests: List[PreviewPost]):
+    def forProfile(
+        isOwner: Boolean,
+        publiclyVisible: => Fu[Boolean],
+        recent: => Fu[List[PreviewPost]]
+    ): Fu[Option[BlogPreview]] =
+      // A pinned post can displace one of the newest three from the visible cards.
+      val refresh = nbPosts > 3 && latests.exists(_.sticky.contains(true))
+      // Only a non-owner's existing cards have already passed the public visibility check.
+      val visible = if isOwner || refresh then publiclyVisible else fuTrue
+      visible.flatMapz:
+        if refresh then recent.dmap(posts => copy(latests = posts).some)
+        else fuccess(this.some)
 
   def randomId = UblogPostId(scalalib.ThreadLocalRandom.nextString(8))
 

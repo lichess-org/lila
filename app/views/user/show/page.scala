@@ -7,6 +7,8 @@ import scalalib.json.SafeJsonStr
 import lila.app.UiEnv.{ *, given }
 import lila.app.mashup.UserInfo
 import lila.game.GameFilter
+import lila.ublog.ui.UblogStructuredData
+import lila.user.Profile.actualLinks
 import lila.rating.UserWithPerfs.titleUsernameWithBestRating
 
 lazy val ui = lila.user.ui.UserShow(helpers, bits)
@@ -15,15 +17,24 @@ object page:
 
   lazy val side = lila.user.ui.UserShowSide(helpers)
 
-  private def indexable(u: User) = u.isVerified || u.count.game >= 10
-
   def activity(
       activities: Seq[lila.activity.ActivityView],
       info: UserInfo,
-      social: UserInfo.Social
+      social: UserInfo.Social,
+      stats: Option[UserInfo.ProfileStats]
   )(using Context) =
     val u = info.user
+    val profile = stats.flatMap: data =>
+      UblogStructuredData.profile(
+        u,
+        routeUrl,
+        u.profileOrDefault.actualLinks.map(_.url),
+        data.followers,
+        data.forumPosts,
+        data.blog
+      )
     Page(s"${u.username} : ${trans.activity.activity.txt()}")
+      .headAppend(profile.map(structuredData))
       .graph(
         OpenGraph(
           image = assetFullUrl("logo/lichess-tile-wide.png").some,
@@ -37,7 +48,7 @@ object page:
       .js(isGranted(_.AccountInfo).option(esmInit("mod.autolink")))
       .css("user.show")
       .css(isGranted(_.UserModView).option("mod.user"))
-      .flag(_.noRobots, !indexable(u)):
+      .flag(_.noRobots, !UserInfo.indexable(u)):
         main(cls := "page-menu", ui.dataUsername := u.username)(
           st.aside(cls := "page-menu__menu")(side(u, info.ranks, none)),
           div(cls := "page-menu__content box user-show")(
@@ -62,7 +73,7 @@ object page:
       .css("user.show")
       .css((filters.current.name == "search").option("user.show.search"))
       .css(isGranted(_.UserModView).option("mod.user"))
-      .flag(_.noRobots, !indexable(u)):
+      .flag(_.noRobots, !UserInfo.indexable(u)):
         main(cls := "page-menu", ui.dataUsername := u.username)(
           st.aside(cls := "page-menu__menu")(side(u, info.ranks, none)),
           div(cls := "page-menu__content box user-show")(
