@@ -179,7 +179,7 @@ export default new (class implements SoundI {
   say = (text: string, cut = false, force = false, translated = false) =>
     this.sayLazy(() => text, cut, force, translated);
 
-  makeUtterance(text: string, translated = false): SpeechSynthesisUtterance {
+  private makeUtterance(text: string, translated = false): SpeechSynthesisUtterance {
     const msg = new SpeechSynthesisUtterance(text);
     const selectedVoice = this.getVoice();
     if (selectedVoice) {
@@ -214,40 +214,58 @@ export default new (class implements SoundI {
   // Speak a (possibly long) text regardless of the sound theme, resolving
   // when it has finished or been cancelled with stopSaying(). The text is
   // split into sentence-sized chunks, as browsers stall on long utterances.
+  private sayGen = 0;
+  private cancelSay?: () => void;
+  private sayUtterance?: SpeechSynthesisUtterance;
+
   sayAsync = async (text: string, translated = false): Promise<boolean> => {
     if (typeof window.speechSynthesis === 'undefined') return false;
+    const gen = ++this.sayGen;
     await this.nvuiReady();
-    for (const chunk of text.match(/[^.!?]+[.!?]+["'”)]?\s*|[^.!?]+$/g) ?? []) {
-      const trimmed = chunk.trim();
-      if (!trimmed) continue;
+    if (gen !== this.sayGen) return false;
+    for (const chunk of splitChunks(text)) {
+      if (gen !== this.sayGen) return false;
       const finished = await new Promise<boolean>(resolve => {
-        const msg = this.makeUtterance(trimmed, translated);
+        const msg = this.makeUtterance(chunk, translated);
+        // keep a reference so Chromium cannot GC the utterance mid-speech
+        this.sayUtterance = msg;
+        let settled = false;
+        const settle = (value: boolean) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timeout);
+          if (this.cancelSay === cancel) this.cancelSay = undefined;
+          resolve(value);
+        };
+        const cancel = () => settle(false);
+        this.cancelSay = cancel;
         // Speech events are unreliable on iOS, so also resolve after a
         // generous estimate of the speaking time. The estimate must start
         // when speech actually starts and be far longer than the chunk
         // takes: resolving early makes callers advance while earlier
         // chunks are still queued or speaking.
-        let timeout = setTimeout(() => resolve(true), 20000);
+        let timeout = setTimeout(() => settle(true), 20000);
         msg.onstart = () => {
+          this.listeners.forEach(l => l('start', chunk));
           clearTimeout(timeout);
-          timeout = setTimeout(() => resolve(true), (trimmed.length * 250 + 5000) / (msg.rate || 1));
+          timeout = setTimeout(() => settle(true), (chunk.length * 250 + 5000) / (msg.rate || 1));
         };
-        msg.onend = () => {
-          clearTimeout(timeout);
-          resolve(true);
-        };
-        msg.onerror = event => {
-          clearTimeout(timeout);
-          resolve(event.error !== 'canceled' && event.error !== 'interrupted');
-        };
+        msg.onend = () => settle(true);
+        msg.onerror = event => settle(event.error !== 'canceled' && event.error !== 'interrupted');
         window.speechSynthesis.speak(msg);
       });
-      if (!finished) return false;
+      this.listeners.forEach(l => l('stop'));
+      if (!finished || gen !== this.sayGen) return false;
     }
-    return true;
+    return gen === this.sayGen;
   };
 
-  stopSaying = (): void => window.speechSynthesis?.cancel();
+  stopSaying = (): void => {
+    this.sayGen++;
+    this.cancelSay?.();
+    this.cancelSay = undefined;
+    window.speechSynthesis?.cancel();
+  };
 
   saySan = (san?: San, cut?: boolean, force?: boolean) => this.sayLazy(() => speakable(san), cut, force);
 
@@ -330,3 +348,35 @@ function makeAudioContext(): AudioContext | undefined {
       ? new AudioContext({ latencyHint: 'interactive' })
       : undefined;
 }
+
+// Split text into sentence-sized chunks for speech synthesis, without
+// breaking inside move numbers ("5...Na5"), decimals, or ellipses, and
+// splitting over-long sentences at clause boundaries.
+const splitChunks = (text: string): string[] => {
+  // protect ellipses, decimals/move numbers, and abbreviations from splitting
+  const protectedText = text
+    .replace(/\b(e\.g|i\.e)\./g, m => m.replace(/\./g, '\u0002'))
+    .replace(/\.{3}/g, '\u0001')
+    .replace(/(\d)\.(\d)/g, '$1\u0002$2')
+    .replace(/\b(\d+)\. ?(?=(?:[KQRBN][a-h1-8x]|[a-h][1-8]|O-O))/g, '$1\u0002 ');
+  const sentences = protectedText.match(/[^.!?。！？]+[.!?。！？]+["'”)]?\s*|[^.!?。！？]+$/g) ?? [];
+  const chunks: string[] = [];
+  for (const sentence of sentences) {
+    let rest = sentence
+      .replace(/\u0001/g, '...')
+      .replace(/\u0002/g, '.')
+      .trim();
+    while (rest.length > 180) {
+      const cut = Math.max(
+        rest.lastIndexOf(',', 180),
+        rest.lastIndexOf(';', 180),
+        rest.lastIndexOf(' ', 180),
+      );
+      if (cut <= 0) break;
+      chunks.push(rest.slice(0, cut + 1).trim());
+      rest = rest.slice(cut + 1).trim();
+    }
+    if (rest) chunks.push(rest);
+  }
+  return chunks.filter(Boolean);
+};

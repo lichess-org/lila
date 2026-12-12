@@ -440,8 +440,7 @@ export default class StudyCtrl {
   );
 
   onSetPath = throttle(300, (path: TreePath, node: TreeNode) => {
-    // chapter narration is local: do not drag sync members along
-    if (this.vm.mode.sticky && !this.speak.active() && !node.comp && path !== this.data.position.path)
+    if (this.vm.mode.sticky && !node.comp && path !== this.data.position.path)
       this.makeChange('setPath', this.addChapterId({ path }));
   });
 
@@ -577,6 +576,7 @@ export default class StudyCtrl {
     if (this.gamebookPlay) this.gamebookPlay.onJump();
     else this.chapters.localPaths[this.vm.chapterId] = this.ctrl.path; // don't remember position on gamebook
     this.practice?.onJump();
+    this.speak.onJump();
   };
   onFlip = (flipped: boolean) => {
     if (this.chapters.newForm.isOpen()) return false;
@@ -649,6 +649,7 @@ export default class StudyCtrl {
     if (chapter) this.setChapter(chapter.id);
   };
   setGamebookOverride = (o: GamebookOverride) => {
+    this.speak.stop();
     this.vm.gamebookOverride = o;
     this.instantiateGamebookPlay();
     this.configureAnalysis();

@@ -347,6 +347,7 @@ export default class AnalyseCtrl implements CevalHandler {
   }
 
   togglePlay(delay: AutoplayDelay): void {
+    this.study?.speak.stop();
     this.autoplay.toggle(delay);
     this.actionMenu(false);
   }
@@ -436,7 +437,7 @@ export default class AnalyseCtrl implements CevalHandler {
       this.threatMode(false);
       this.ceval?.reset();
       this.startCevalIfEnabled();
-      // chapter narration speaks the move itself; saySan would cut it off
+      // voice mode speaks the move itself; saySan would cut it off
       if (!this.study?.speak.active()) site.sound.saySan(this.node.san, true);
     }
     this.justPlayed = this.justDropped = this.justCaptured = undefined;
@@ -461,8 +462,6 @@ export default class AnalyseCtrl implements CevalHandler {
       this.withCg(cg => cg.cancelPremove());
       this.practice.postUserJump(prev, this.path);
     } else this.jump(path);
-    // restart chapter narration at the node the user moved to
-    this.study?.speak.onUserJump();
   };
 
   canJumpTo = (path: TreePath): boolean => !this.study || this.study.canJumpTo(path);
