@@ -59,6 +59,7 @@
   <string name="stDesRespondToACheckWithACheck">Đáp trả chiếu tướng bằng chiếu tướng</string>
   <string name="stDesRemoveTheDefendingPiece">Loại bỏ quân phòng thủ</string>
   <string name="stDesGetOutOfTheWay">Tránh ra cho ta!</string>
+  <string name="stDesReachAKeySquare">Chiếm một ô cờ trọng yếu</string>
   <string name="stDesTakeTheOpposition">Chiếm lợi thế đối đầu</string>
   <string name="stDesVersusAQueen">Đối đầu với quân Hậu</string>
   <string name="stDesAndPassiveRookVsRook">Và thế thụ động Xe đấu Xe</string>
