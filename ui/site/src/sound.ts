@@ -236,6 +236,7 @@ export default new (class implements SoundI {
           clearTimeout(timeout);
           if (cancelSay === cancel) cancelSay = undefined;
           if (sayUtterance === msg) sayUtterance = undefined;
+          if (chunkStarted) this.listeners.forEach(l => l('stop'));
           resolve(value);
         };
         const cancel = () => settle(false);
@@ -247,6 +248,7 @@ export default new (class implements SoundI {
         // chunks are still queued or speaking.
         let timeout = setTimeout(() => settle(true), 20000);
         msg.onstart = () => {
+          if (settled) return;
           chunkStarted = true;
           this.listeners.forEach(l => l('start', chunk));
           clearTimeout(timeout);
@@ -256,7 +258,6 @@ export default new (class implements SoundI {
         msg.onerror = event => settle(event.error !== 'canceled' && event.error !== 'interrupted');
         window.speechSynthesis.speak(msg);
       });
-      if (chunkStarted) this.listeners.forEach(l => l('stop'));
       if (!finished || gen !== sayGen) return false;
     }
     return gen === sayGen;
