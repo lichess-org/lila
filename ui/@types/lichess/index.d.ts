@@ -115,6 +115,8 @@ interface SoundI {
   isSpeech(): boolean;
   changeSet(s: string): void;
   say(text: string, cut?: boolean, force?: boolean, translated?: boolean): void;
+  sayAsync(text: string, translated?: boolean): Promise<boolean>;
+  stopSaying(): void;
   saySan(san?: San, cut?: boolean, force?: boolean): void;
   sayOrPlay(name: string, text: string, cut?: boolean): void;
   preloadBoardSounds(): void;
