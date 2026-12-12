@@ -1,8 +1,10 @@
-import { dragNewPiece } from '@lichess-org/chessground/drag';
-import { setDropMode, cancelDropMode } from '@lichess-org/chessground/drop';
+import { cancel as cancelDrag, dragNewPiece } from '@lichess-org/chessground/drag';
+import { cancelDropMode, drop, setDropMode } from '@lichess-org/chessground/drop';
 import type { MouchEvent } from '@lichess-org/chessground/types';
+import { eventPosition } from '@lichess-org/chessground/util';
 
 import { isPlayerTurn } from 'lib/game';
+import { MoveEvent } from 'lib/prefs';
 import { pubsub } from 'lib/pubsub';
 import { storage } from 'lib/storage';
 
@@ -11,17 +13,120 @@ import type { RoundData } from '../interfaces';
 
 export const pieceRoles: Exclude<Role, 'king'>[] = ['pawn', 'knight', 'bishop', 'rook', 'queen'];
 
-export function drag(ctrl: RoundController, e: MouchEvent): void {
-  if (e.button !== undefined && e.button !== 0) return; // only touch or left click
-  if (ctrl.replaying() || !ctrl.isPlaying()) return;
+export function pocketPress(ctrl: RoundController, e: MouchEvent): void {
+  if ((e.button !== undefined && e.button !== 0) || (e.touches && e.touches.length !== 1)) return;
+  if (ctrl.replaying() || !ctrl.isPlaying() || ctrl.toSubmit) return;
   const el = e.target as HTMLElement;
-  const role = el.getAttribute('data-role') as Role;
-  const color = el.getAttribute('data-color') as Color;
-  const number = el.getAttribute('data-nb');
-  if (!role || !color || number === '0') return;
+  const role = el.getAttribute('data-role') as (typeof pieceRoles)[number];
+  const color = ctrl.data.player.color;
+  const start = eventPosition(e);
+  if (!role || el.getAttribute('data-color') !== color || Number(el.getAttribute('data-nb')) < 1 || !start)
+    return;
+
   e.stopPropagation();
   e.preventDefault();
-  dragNewPiece(ctrl.chessground.state, { color, role }, e);
+  const ground = ctrl.chessground;
+  const state = ground.state;
+  dragNewPiece(state, { color, role }, e);
+  if (ctrl.data.pref.moveEvent === MoveEvent.Drag) return;
+
+  const selected = ctrl.selectedPocketPiece;
+  const touch = e.touches?.[0];
+  const gesture = new AbortController();
+  const options = { capture: true, signal: gesture.signal };
+  let dragged = false;
+  const track = (x: number, y: number) => {
+    dragged ||= Math.hypot(x - start[0], y - start[1]) >= state.draggable.distance;
+  };
+
+  ctrl.selectedPocketPiece = undefined;
+  ctrl.redraw();
+
+  function finish(x: number, y: number) {
+    gesture.abort();
+    track(x, y);
+    if (dragged || state.draggable.current?.originTarget !== el) return;
+    cancelDrag(state);
+    if (ctrl.replaying() || !ctrl.isPlaying() || ctrl.toSubmit) return;
+
+    const cancelQueuedDrop = state.predroppable.current?.role === role;
+    ground.cancelPremove();
+    ground.cancelPredrop();
+    if (selected !== role && !cancelQueuedDrop) ctrl.selectedPocketPiece = role;
+    ctrl.redraw();
+  }
+
+  if (touch) {
+    document.addEventListener(
+      'touchmove',
+      event => {
+        const current = Array.from(event.touches).find(t => t.identifier === touch.identifier);
+        if (current) track(current.clientX, current.clientY);
+      },
+      options,
+    );
+    document.addEventListener(
+      'touchend',
+      event => {
+        const ended = Array.from(event.changedTouches).find(t => t.identifier === touch.identifier);
+        if (ended) finish(ended.clientX, ended.clientY);
+      },
+      options,
+    );
+    document.addEventListener(
+      'touchcancel',
+      () => {
+        gesture.abort();
+        cancelDrag(state);
+      },
+      options,
+    );
+  } else {
+    document.addEventListener('mousemove', event => track(event.clientX, event.clientY), options);
+    document.addEventListener(
+      'mouseup',
+      event => {
+        if (event.button === 0) finish(event.clientX, event.clientY);
+      },
+      options,
+    );
+  }
+  window.addEventListener(
+    'blur',
+    () => {
+      gesture.abort();
+      cancelDrag(state);
+    },
+    options,
+  );
+}
+
+export function pocketDrop(ctrl: RoundController, e: MouchEvent): void {
+  const role = ctrl.selectedPocketPiece;
+  if (ctrl.data.pref.moveEvent === MoveEvent.Drag) return;
+  if (!role || crazyKeys.length || ctrl.replaying() || !ctrl.isPlaying() || ctrl.toSubmit) return;
+  if (e.shiftKey || (e.button !== undefined && e.button !== 0) || (e.touches && e.touches.length !== 1))
+    return;
+
+  const ground = ctrl.chessground;
+  const state = ground.state;
+  const color = ctrl.data.player.color;
+  const position = eventPosition(e);
+  const square = position && ground.getKeyAtDomPos(position);
+  const count = ctrl.stepAt(ctrl.ply).crazy?.pockets[color === 'white' ? 0 : 1][role];
+  if (!count || (square && state.pieces.get(square)?.color === color)) {
+    ctrl.selectedPocketPiece = undefined;
+    ctrl.redraw();
+    return;
+  }
+
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  ctrl.selectedPocketPiece = undefined;
+  setDropMode(state, { color, role });
+  drop(state, e);
+  cancelDropMode(state);
+  ctrl.redraw();
 }
 
 let dropWithKey = false;
@@ -99,6 +204,10 @@ export function init(ctrl: RoundController): void {
     k.bind(iStr, () => {
       if (!crazyKeys.includes(i)) {
         crazyKeys.push(i);
+        if (ctrl.selectedPocketPiece) {
+          ctrl.selectedPocketPiece = undefined;
+          ctrl.redraw();
+        }
         setDrop();
       }
     }).bind(

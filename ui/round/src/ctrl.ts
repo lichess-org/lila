@@ -92,6 +92,7 @@ export default class RoundController implements MoveRootCtrl {
   justCaptured?: Piece;
   shouldSendMoveTime = false;
   preDrop?: Role;
+  selectedPocketPiece?: Exclude<Role, 'king'>;
   sign: string = Math.random().toString(36);
   blindfoldStorage: LichessBooleanStorage;
   server: Server;
@@ -255,6 +256,7 @@ export default class RoundController implements MoveRootCtrl {
     ply = Math.max(util.firstPly(this.data), Math.min(this.lastPly(), ply));
     const isForwardStep = ply === this.ply + 1;
     this.ply = ply;
+    this.selectedPocketPiece = undefined;
     this.justDropped = undefined;
     this.preDrop = undefined;
     const s = this.stepAt(ply);

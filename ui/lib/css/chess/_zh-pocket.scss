@@ -64,7 +64,8 @@
     cursor: pointer;
     pointer-events: auto;
 
-    &:hover {
+    &:hover,
+    &.selected {
       background-color: #aaa;
     }
   }
