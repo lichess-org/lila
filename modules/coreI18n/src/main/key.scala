@@ -1420,6 +1420,8 @@ object I18nKey:
     val `showManeuverArrows`: I18nKey = "preferences:showManeuverArrows"
     val `showGauge`: I18nKey = "preferences:showGauge"
     val `showMoveAnnotationsOnBoard`: I18nKey = "preferences:showMoveAnnotationsOnBoard"
+    val `showPositionMarkers`: I18nKey = "preferences:showPositionMarkers"
+    val `positionMarkersHelp`: I18nKey = "preferences:positionMarkersHelp"
     val `showVariationArrows`: I18nKey = "preferences:showVariationArrows"
     val `showLiveGlyphs`: I18nKey = "preferences:showLiveGlyphs"
     val `showUndefendedPieces`: I18nKey = "preferences:showUndefendedPieces"

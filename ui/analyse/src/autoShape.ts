@@ -14,6 +14,7 @@ import { last } from 'lib/tree/ops';
 import type { ServerEval, TreeNode } from 'lib/tree/types';
 
 import type AnalyseCtrl from './ctrl';
+import { positionMarkers } from './positionMarkers';
 import { tagsResult } from './study/studyTags';
 
 const pieceDrop = (key: Key, role: Role, color: Color): DrawShape => ({
@@ -96,6 +97,26 @@ export function makeShapesFromUci(
 }
 
 export function compute(ctrl: AnalyseCtrl): DrawShape[] {
+  const shapes = computeShapes(ctrl);
+  if (
+    ctrl.settings.showPositionMarkers &&
+    !ctrl.ongoing &&
+    !ctrl.practice &&
+    !ctrl.study?.practice &&
+    !ctrl.gamebookPlay() &&
+    !ctrl.retro?.isSolving() &&
+    (ctrl.study?.isCevalAllowed() ?? true)
+  )
+    ctrl.node.pos().unwrap(
+      pos => {
+        shapes.push(...positionMarkers(pos));
+      },
+      err => console.error(err),
+    );
+  return shapes;
+}
+
+function computeShapes(ctrl: AnalyseCtrl): DrawShape[] {
   const { node } = ctrl;
   const color = fenColor(node.fen);
   const rcolor = opposite(color);

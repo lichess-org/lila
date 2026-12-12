@@ -12,6 +12,7 @@ export class Settings {
     public readonly showManeuverMoveArrows = false,
     public readonly showVariationArrows = true,
     public readonly showMoveAnnotationsOnBoard = true,
+    public readonly showPositionMarkers = false,
     public readonly showUndefendedPieces = false,
     public readonly showPinnedPieces = false,
     public readonly showCheckableKing = false,
