@@ -235,6 +235,7 @@ export default new (class implements SoundI {
           settled = true;
           clearTimeout(timeout);
           if (this.cancelSay === cancel) this.cancelSay = undefined;
+          if (this.sayUtterance === msg) this.sayUtterance = undefined;
           resolve(value);
         };
         const cancel = () => settle(false);
