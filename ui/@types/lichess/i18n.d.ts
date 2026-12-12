@@ -5911,7 +5911,7 @@ interface I18n {
     private: string;
     /** Public */
     public: string;
-    /** Read chapter aloud */
+    /** Read aloud */
     readChapterAloud: string;
     /** Read more about embedding */
     readMoreAboutEmbedding: string;
