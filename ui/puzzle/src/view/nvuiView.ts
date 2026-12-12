@@ -135,9 +135,9 @@ export function renderNvui(ctx: PuzzleNvuiContext): VNode {
       hl(
         'p',
         [
-          'Type these commands in the move input.',
+          i18n.nvui.inputFormCommandList,
           `v: ${i18n.site.viewTheSolution}`,
-          'l: Read last move.',
+          `l: ${i18n.nvui.announceLastMove}`,
           commands().piece.help,
           commands().scan.help,
         ].reduce(addBreaks, []),
