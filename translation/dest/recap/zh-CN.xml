@@ -15,7 +15,7 @@
 	</plurals>
 	<string name="timeHowManyMoves">这么多时间，您一共走了多少步棋？</string>
 	<plurals name="nbMovesPlayed">
-		<item quantity="other">共走了 %s 步棋</item>
+		<item quantity="other">%s 步棋</item>
 	</plurals>
 	<string name="movesOfWoodPushed" comment="%s is a weight in grams, kilograms, ounces or pounds">这相当于推动了 %s 的木头！</string>
 	<string name="movesStandardPiecesWeight">标准棋子的重量大约是每颗 40 克</string>
@@ -24,10 +24,10 @@
 		<item quantity="other">大约相当于 %s 架三角钢琴的重量</item>
 	</plurals>
 	<plurals name="nbMoves">
-		<item quantity="other">%s 步</item>
+		<item quantity="other">%s 步棋</item>
 	</plurals>
 	<plurals name="nbGamesAnalysedByStockfish" comment="%s is a number of games that got a computer analysis, shown with how many moves, games and players Lichess sees in a few minutes">
-		<item quantity="other">Stockfish 分析了 %s 场对局</item>
+		<item quantity="other">%s 场经 Stockfish 分析的对局</item>
 	</plurals>
 	<plurals name="nbNewGames" comment="%s is a number of games started, shown with how many moves, players and students Lichess sees in a few minutes">
 		<item quantity="other">%s 场新对局</item>
@@ -46,7 +46,7 @@
 		<item quantity="other">%s 磅</item>
 	</plurals>
 	<string name="firstMoveTitle" comment="Title above the first move the user played most often as white, e.g. '1. e4'">您的招牌首着</string>
-	<string name="firstMoveStats" comment="Subtitle to your most played move e.g. '1. e4'. %s is the number of games played and its percentage in parentheses. e.g. '50 (67%)'">这是您执白时，%s 对局的开局方式</string>
+	<string name="firstMoveStats" comment="Subtitle to your most played move e.g. '1. e4'. %s is the number of games played and its percentage in parentheses. e.g. '50 (67%)'">您执白时，%s 场对局都以这一步棋开局</string>
 	<plurals name="puzzlesThanksVoting" comment="%s is the number of puzzles. It is also translated.">
 		<item quantity="other">感谢您对 %s 道谜题进行了投票。</item>
 	</plurals>
@@ -64,8 +64,8 @@
 	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">付费墙</string>
 	<string name="malwareNoSell">我们没有出售您的个人数据</string>
 	<string name="malwareNoAbuse">我们没有利用您的设备攻击您</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%2$s 年，在 Lichess 上共进行了 %1$s 局对弈</string>
-	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">其中有 %s 局属于您。</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s 场对局，拼出了 Lichess 的 %2$s 年</string>
+	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">其中有 %s 场属于您。</string>
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">您</string>
 	<string name="thanksTitle">感谢您在 Lichess 上对弈！</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">我们很高兴您在这里。祝您 %s 愉快！</string>
@@ -76,7 +76,7 @@
 	<string name="shareableFavouriteTimeControl">最喜爱的时限</string>
 	<string name="shareableFavouriteFirstMove">最爱的首着</string>
 	<plurals name="shareableNbPuzzlesSolved">
-		<item quantity="other">已解决 %s 道谜题</item>
+		<item quantity="other">%s 道谜题已解决</item>
 	</plurals>
 	<string name="donateOneMoreThing">还有一件事…</string>
 	<string name="donateAlreadyPatron">感谢您已是我们的赞助者！还有一件事…</string>
@@ -106,7 +106,7 @@
 	<string name="donateAnchorSaoPaulo">圣保罗的一份巴西黑豆炖肉</string>
 	<string name="donateAnchorCapeTown">开普敦的一张电影票</string>
 	<string name="donateAnchorMelbourne">墨尔本的一杯澳白和一份糕点</string>
-	<string name="donateInThoseMinutes" comment="%s is a duration e.g. '5 minutes'. Followed by numbers of moves, games, players and games analysed by Stockfish">在这些 %s 里，Lichess 将迎来</string>
+	<string name="donateInThoseMinutes" comment="%s is a duration e.g. '5 minutes'. Followed by numbers of moves, games, players and games analysed by Stockfish">在这 %s 里，Lichess 将迎来</string>
 	<string name="donateNoWorries">没关系！来自社区的每一种支持对我们都至关重要，哪怕只是在这里。</string>
 	<string name="donateReplay">重播我的回顾</string>
 	<string name="donateChangedMyMind">我改变主意啦</string>

@@ -962,6 +962,7 @@
   <string name="noRestriction">沒有限制</string>
   <string name="minimumRatedGames">評分局遊玩次數下限</string>
   <string name="minimumAccountAge">最短帳號註冊時長</string>
+  <string name="titledPlayersBypassRestriction">有頭銜的棋手可繞過此限制。</string>
   <string name="minimumRating">評分下限</string>
   <string name="maximumWeeklyRating">每週最高評分</string>
   <string name="positionInputHelp">將一個有效的 FEN 貼上於此作為所有對局的起始位置。
@@ -975,6 +976,7 @@
   <string name="simulFeaturedHelp">在 %s 上向所有人展示您主持的車輪戰，對私人車輪戰無效。</string>
   <string name="simulDescription">車輪戰描述</string>
   <string name="simulDescriptionHelp">有甚麼要告訴參賽者的嗎？</string>
+  <string name="youCanFormatTextUsing" comment="%s is &quot;Markdown&quot;, a proper noun. As such, the word is intentionally kept as a variable.&#10;&#10;Markdown is a markup language - a type of code that lets you format text (e.g. to create bold text).&#10;&#10;The text links to a reference guide for using Markdown to format text.">您可以使用 %s 來設定文字格式。</string>
   <string name="embedsAvailable">貼上對局或學習章節網址來嵌入。</string>
   <string name="inYourLocalTimezone">在您的時區內</string>
   <string name="tournChat">錦標賽聊天室</string>
@@ -1007,6 +1009,7 @@
   <string name="ourEventTips">舉辦賽事的小建議</string>
   <string name="instructions">說明</string>
   <string name="showMeEverything">全部顯示</string>
+  <string name="lichessPatronInfo">Lichess 是一個慈善組織，其軟體完全免費且屬於自由開源軟體。我們仰賴使用者的捐款來支應營運成本、開發工作及內容維護。若沒有慷慨的社群支持，我們將無法維持網站的運作。感謝您的加入！</string>
   <string name="nothingToSeeHere">目前這裡沒有什麼好看的。</string>
   <string name="stats">統計</string>
   <string name="accessibility">無障礙模式</string>
@@ -1017,6 +1020,7 @@
   <string name="offline" comment="status of a user">離線</string>
   <string name="search">搜索</string>
   <string name="clearSearch">清除搜索</string>
+  <string name="searchInX">在 \"%s\" 中搜尋</string>
   <string name="thereAreNoResultsForX">找不到符合「%s」的結果</string>
   <string name="tags">標籤</string>
   <string name="enPassant">吃过路兵（是否開啟）</string>

@@ -19,4 +19,5 @@
   <string name="findSquare">尋找格子</string>
   <string name="nameSquare">說出格子的名字</string>
   <string name="practiceOnlySomeFilesAndRanks" comment="Label for a checkbox, keep it very short">只練習部分列與行</string>
+  <string name="pressEnterToStart">按 %s 開始</string>
 </resources>
