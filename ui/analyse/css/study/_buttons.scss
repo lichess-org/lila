@@ -17,6 +17,10 @@
     flex: 1 9 10%;
   }
 
+  .speak.on {
+    color: $c-good;
+  }
+
   .comp-off & .serverEval {
     opacity: 0.5;
 

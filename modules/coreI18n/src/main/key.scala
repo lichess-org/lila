@@ -3016,6 +3016,8 @@ object I18nKey:
     val `youCompletedThisLesson`: I18nKey = "study:youCompletedThisLesson"
     val `perPage`: I18nKey = "study:perPage"
     val `getTheTour`: I18nKey = "study:getTheTour"
+    val `readChapterAloud`: I18nKey = "study:readChapterAloud"
+    val `stopReadingAloud`: I18nKey = "study:stopReadingAloud"
     val `welcomeToLichessStudyTitle`: I18nKey = "study:welcomeToLichessStudyTitle"
     val `welcomeToLichessStudyText`: I18nKey = "study:welcomeToLichessStudyText"
     val `sharedAndSaveTitle`: I18nKey = "study:sharedAndSaveTitle"

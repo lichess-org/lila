@@ -5901,6 +5901,8 @@ interface I18n {
     private: string;
     /** Public */
     public: string;
+    /** Read aloud */
+    readChapterAloud: string;
     /** Read more about embedding */
     readMoreAboutEmbedding: string;
     /** Recently updated */
@@ -5945,6 +5947,8 @@ interface I18n {
     startFromCustomPosition: string;
     /** Start from initial position */
     startFromInitialPosition: string;
+    /** Stop reading aloud */
+    stopReadingAloud: string;
     /** Studies created by %s */
     studiesCreatedByX: I18nFormat;
     /** Studies I contribute to */

@@ -347,6 +347,7 @@ export default class AnalyseCtrl implements CevalHandler {
   }
 
   togglePlay(delay: AutoplayDelay): void {
+    this.study?.speak.stop();
     this.autoplay.toggle(delay);
     this.actionMenu(false);
   }
@@ -436,7 +437,8 @@ export default class AnalyseCtrl implements CevalHandler {
       this.threatMode(false);
       this.ceval?.reset();
       this.startCevalIfEnabled();
-      site.sound.saySan(this.node.san, true);
+      // voice mode speaks the move itself; saySan would cut it off
+      if (!this.study?.speak.active()) site.sound.saySan(this.node.san, true);
     }
     this.justPlayed = this.justDropped = this.justCaptured = undefined;
     this.explorer.setNode();
