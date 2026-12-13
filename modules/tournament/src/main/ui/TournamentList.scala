@@ -235,7 +235,7 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
 
     def apply(winners: AllWinners)(using Context) =
       def eliteWinners = section(
-        h2(cls := "text", dataIcon := Icon.CrownElite)("Elite Arena"),
+        h2(cls := "text", dataIcon := Icon.CrownElite)(trans.arena.eliteArena()),
         ul(
           winners.elite.map: w =>
             li(
@@ -266,9 +266,9 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
               h1(cls := "box__top")(trans.arena.tournamentWinners()),
               div(cls := "tournament-leaderboards")(
                 eliteWinners,
-                freqWinners(winners.hyperbullet, PerfType.Bullet, "HyperBullet"),
+                freqWinners(winners.hyperbullet, PerfType.Bullet, trans.site.hyperBullet.txt()),
                 freqWinners(winners.bullet, PerfType.Bullet, trans.site.bullet.txt()),
-                freqWinners(winners.superblitz, PerfType.Blitz, "SuperBlitz"),
+                freqWinners(winners.superblitz, PerfType.Blitz, trans.site.superBlitz.txt()),
                 freqWinners(winners.blitz, PerfType.Blitz, trans.site.blitz.txt()),
                 freqWinners(winners.rapid, PerfType.Rapid, trans.site.rapid.txt()),
                 marathonWinners,

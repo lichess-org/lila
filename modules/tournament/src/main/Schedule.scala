@@ -87,7 +87,10 @@ object Schedule:
     val name = Speed.this.toString
     val key = lila.common.String.lcfirst(name)
     def trans(using Translate): String = this match
+      case Speed.UltraBullet => I18nKey.site.ultraBullet.txt()
+      case Speed.HyperBullet => I18nKey.site.hyperBullet.txt()
       case Speed.Bullet => I18nKey.site.bullet.txt()
+      case Speed.SuperBlitz => I18nKey.site.superBlitz.txt()
       case Speed.Blitz => I18nKey.site.blitz.txt()
       case Speed.Rapid => I18nKey.site.rapid.txt()
       case Speed.Classical => I18nKey.site.classical.txt()

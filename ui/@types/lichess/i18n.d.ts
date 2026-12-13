@@ -193,6 +193,8 @@ interface I18n {
     editTeamBattle: string;
     /** Edit tournament */
     editTournament: string;
+    /** Elite Arena */
+    eliteArena: string;
     /** Entry conditions */
     entryConditions: string;
     /** Arena History */
@@ -4177,6 +4179,8 @@ interface I18n {
     hue: string;
     /** Human */
     human: string;
+    /** HyperBullet */
+    hyperBullet: string;
     /** If none, leave empty */
     ifNoneLeaveEmpty: string;
     /** If rating is ± %s */
@@ -5003,6 +5007,8 @@ interface I18n {
     subscribe: string;
     /** Success */
     success: string;
+    /** SuperBlitz */
+    superBlitz: string;
     /** Switch sides */
     switchSides: string;
     /** Tags */
