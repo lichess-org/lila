@@ -243,11 +243,15 @@ export default class RoundController implements MoveRootCtrl {
   replaying = (): boolean => this.ply !== this.lastPly() && !this.data.local;
 
   userJump = (ply: Ply): void => {
+    const submit = this.toSubmit;
     this.toSubmit = undefined;
-    this.promotion.dismiss();
+    const promoting = this.promotion.dismiss();
     this.chessground.selectSquare(null);
     if (ply !== this.ply && this.jump(ply)) site.sound.saySan(this.stepAt(this.ply).san, true);
-    else this.redraw();
+    else {
+      if (submit || promoting) this.jump(this.ply);
+      this.redraw();
+    }
   };
 
   userJumpPlyDelta = (plyDelta: Ply): void => this.userJump(this.ply + plyDelta);
