@@ -1,12 +1,13 @@
 import type { MouchEvent } from '@lichess-org/chessground/types';
 import { h } from 'snabbdom';
 
+import { pocketRoles } from 'lib/crazyhousePocket';
 import type { TopOrBottom } from 'lib/game';
 import { onInsert, type LooseVNode } from 'lib/view';
 
 import type RoundController from '../ctrl';
 import { plyStep } from '../util';
-import { crazyKeys, pieceRoles, pocketPress } from './crazyCtrl';
+import { crazyKeys, pocketPress } from './crazyCtrl';
 
 const eventNames = ['mousedown', 'touchstart'];
 
@@ -35,7 +36,7 @@ export default function pocket(ctrl: RoundController, color: Color, position: To
         ),
       ),
     },
-    pieceRoles.map(role => {
+    pocketRoles.map(role => {
       let nb = pocket[role] || 0;
       if (activeColor) {
         if (ctrl.justDropped === role) nb--;
