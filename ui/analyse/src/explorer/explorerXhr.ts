@@ -62,7 +62,7 @@ export async function opening(
   const res = await fetch(url.href, {
     cache: 'default',
     headers: {}, // avoid default headers for cors
-    credentials: 'include',
+    credentials: opts.db === 'masters' || opts.db === 'broadcasts' ? 'omit' : 'include',
     signal,
   });
 
