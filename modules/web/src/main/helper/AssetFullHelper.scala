@@ -1,9 +1,7 @@
 package lila.web
 package ui
 
-import play.api.libs.json.{ JsValue, JsObject }
 import scalalib.json.SafeJsonStr
-import scalalib.json.Json.safeStringify
 
 import lila.core.config.NetConfig
 import lila.ui.ScalatagsTemplate.{ *, given }
@@ -35,12 +33,8 @@ trait AssetFullHelper:
       rel := "stylesheet"
     )
 
-  def jsonScript(json: JsValue | SafeJsonStr)(using ctx: Context) =
-    script(tpe := "application/json", id := ctx.seed):
-      raw:
-        json match
-          case json: JsValue => safeStringify(json).value
-          case json => json.toString
+  def jsonScript(json: SafeJsonStr)(using ctx: Context) =
+    script(tpe := "application/json", id := ctx.seed)(json)
 
   def roundNvuiTag(using ctx: Context) = ctx.blind.option(Esm("round.nvui"))
   def cashTag: Frag = iifeModule("javascripts/vendor/cash.min.js")
@@ -56,7 +50,3 @@ trait AssetFullHelper:
 
   def defaultCsp(using nonce: Optionce)(using Context): ContentSecurityPolicy =
     nonce.foldLeft(basicCsp)(_.withNonce(_))
-
-  def structuredData(json: JsObject): Frag =
-    st.script(tpe := "application/ld+json"):
-      raw(scalalib.json.Json.safeStringify(json).value)

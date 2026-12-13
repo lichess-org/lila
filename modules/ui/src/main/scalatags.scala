@@ -134,6 +134,8 @@ trait ScalatagsExtensions:
 
   given Conversion[Html, Frag] = _.frag
 
+  given Conversion[scalalib.json.SafeJsonStr, Frag] = s => RawFrag(s.value) // safe directly in html
+
   given opaqueIntFrag[A](using r: IntRuntime[A]): Conversion[A, Frag] = a => intFrag(r(a))
 
   given [A](using Render[A]): AttrValue[A] with

@@ -3,6 +3,7 @@ package lila.ui
 import chess.format.Fen
 import play.api.i18n.Lang
 import play.api.libs.json.{ JsObject, Json }
+import scalalib.json.Json.safeStringify
 
 import java.time.YearMonth
 
@@ -145,12 +146,9 @@ object bits:
       )
     )
 
-  // does not contain user data, will not be escaped
-  def structuredDataTrusted(tpe: String)(json: JsObject) =
-    script(st.tpe := "application/ld+json")(raw(Json.stringify(structuredDataJson(tpe)(json))))
-
-  def structuredDataJson(tpe: String)(json: JsObject): JsObject =
-    Json.obj("@context" -> "https://schema.org", "@type" -> tpe) ++ json
+  def structuredData(tpe: String)(json: JsObject): Frag =
+    script(st.tpe := "application/ld+json"):
+      safeStringify(Json.obj("@context" -> "https://schema.org", "@type" -> tpe) ++ json)
 
   def organizationJson(net: NetConfig) = net.domain.isLichessProd.option:
     Json.obj(
