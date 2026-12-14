@@ -29,7 +29,6 @@ trait Pref:
   def hideRatingsInGame: Boolean
   def showRatings: Boolean
   def animationMillis: Int
-  def animationMillisForSpeedPuzzles: Int
   def pieceNotationIsLetter: Boolean
   def bgOpacity: Int
 

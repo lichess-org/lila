@@ -51,7 +51,7 @@ object StormJson:
     )
   }
 
-  given Writes[lila.core.pref.Pref] = Writes { p =>
+  given Writes[Pref] = Writes { p =>
     Json.obj(
       "coords" -> p.coords,
       "rookCastle" -> p.rookCastle,
@@ -60,7 +60,13 @@ object StormJson:
       "highlight" -> p.highlight,
       "keyboardMove" -> p.hasKeyboardMove,
       "is3d" -> p.is3d,
-      "animation" -> p.animationMillisForSpeedPuzzles,
+      "animation" -> animationMillis(p),
       "ratings" -> p.showRatings
     )
   }
+
+  private def animationMillis(p: Pref): Int =
+    p.animation match
+      case 0 => 0
+      case 3 => 120
+      case _ => 70

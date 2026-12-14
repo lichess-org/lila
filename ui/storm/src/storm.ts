@@ -1,3 +1,4 @@
+import { initChessgroundFactory } from 'lib/chessgroundFactory';
 import menuHover from 'lib/menuHover';
 import { mountApp } from 'lib/view';
 
@@ -6,8 +7,8 @@ import type { StormOpts } from './interfaces';
 import view from './view/main';
 
 export async function initModule(opts: StormOpts): Promise<void> {
-  await site.asset.loadPieces;
-  const element = document.querySelector<HTMLElement>('.storm-app')!;
+  await Promise.all([site.asset.loadPieces, initChessgroundFactory()]);
+  const element = document.querySelector('.storm-app') as HTMLElement;
 
   mountApp({
     el: element,

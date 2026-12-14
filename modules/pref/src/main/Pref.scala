@@ -58,14 +58,8 @@ case class Pref(
 
   def realTheme = Theme(theme)
   def realPieceSet = PieceSet.get(pieceSet)
-  def realTheme3d = Theme3d(theme3d)
-  def realPieceSet3d = PieceSet3d.get(pieceSet3d)
 
-  val themeColorLight = "#dbd7d1"
-  val themeColorDark = "#2e2a24"
-  def themeColor = if bg == Bg.LIGHT || bg == Bg.LIGHT_TRANSP then themeColorLight else themeColorDark
-
-  def realSoundSet = SoundSet(soundSet)
+  def themeColor = if bg == Bg.LIGHT || bg == Bg.LIGHT_TRANSP then "#dbd7d1" else "#2e2a24"
 
   def coordsClass = Coords.classOf(coords)
 
@@ -76,12 +70,6 @@ case class Pref(
       case Animation.NORMAL => 250
       case Animation.SLOW => 500
       case _ => 250
-
-  def animationMillisForSpeedPuzzles: Int =
-    animation match
-      case Animation.NONE => 0
-      case Animation.SLOW => 120
-      case _ => 70
 
   def bgImgUrlOpt = bgImg.map(_.takeWhile(_ != ' ')).filter(_.nonEmpty)
   def bgImgUrl = bgImgUrlOpt | defaultBgImgUrl
@@ -336,12 +324,11 @@ object Pref:
       ALL -> "Inside all squares of the board"
     )
 
-    def classOf(v: Int) =
-      v match
-        case INSIDE => "in"
-        case OUTSIDE => "out"
-        case ALL => "all"
-        case _ => "no"
+    val classOf: Int => String =
+      case INSIDE => "in"
+      case OUTSIDE => "out"
+      case ALL => "all"
+      case _ => "no"
 
   object Replay:
     val NEVER = 0

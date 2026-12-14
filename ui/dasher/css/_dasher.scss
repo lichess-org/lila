@@ -161,6 +161,36 @@
     padding: 0.5em 0;
     text-transform: none;
   }
+
+  .board {
+    .radio label {
+      font-weight: bold;
+
+      &[for='board-dimension-3d'] {
+        position: relative;
+
+        &::after {
+          @extend %box-neat;
+
+          border-radius: $small-box-radius-size;
+          position: absolute;
+          top: 2px;
+          right: 2px;
+          content: '!';
+          font-weight: bold;
+          font-size: 10px;
+          background: $c-bad;
+          color: $c-over;
+          padding: 2px 4px;
+          line-height: 10px;
+        }
+
+        &:hover::after {
+          content: 'BETA';
+        }
+      }
+    }
+  }
 }
 
 #dasher_app .selector,
