@@ -192,10 +192,7 @@
   .noUi-horizontal {
     flex: none;
     height: 9px;
-    margin-top: 3px;
-    margin-bottom: 28px; // room for the year labels below the slider
-    margin-left: 32px;
-    margin-right: 36px;
+    margin: 3px 36px 28px 32px; // the 28px bottom is room for the year labels below the slider
   }
 
   .noUi-horizontal .noUi-handle {
