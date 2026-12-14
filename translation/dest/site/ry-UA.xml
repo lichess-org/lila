@@ -527,7 +527,6 @@
   <string name="duration">Триманя</string>
   <string name="winner">Побідник</string>
   <string name="standings">Турнірна табула</string>
-  <string name="createANewTournament">Учинити турнір</string>
   <string name="tournamentCalendar">Турнірный календарь</string>
   <string name="conditionOfEntry">Мусайно:</string>
   <string name="advancedSettings">Доповнителні штімованя</string>
@@ -751,7 +750,6 @@
   <string name="hostColorX">Світ творитиля: %s</string>
   <string name="yourPendingSimuls">Чекавучі на вас сеансы</string>
   <string name="createdSimuls">Недавно учинені сеансы</string>
-  <string name="hostANewSimul">Учинити новый сеанс</string>
   <string name="signUpToHostOrJoinASimul">Зайдіт, убы учинити сеанс вадь прикапчати ся д ньому</string>
   <string name="noSimulFound">Сеанс не найденый</string>
   <string name="noSimulExplanation">Сього сеанса єдночасної бавкы ниє.</string>

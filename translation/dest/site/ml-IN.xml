@@ -442,7 +442,6 @@
   <string name="duration">ദൈര്‍ഘ്യം</string>
   <string name="winner">ജേതാവ്‌</string>
   <string name="standings">നിലപ്പട്ടിക</string>
-  <string name="createANewTournament">ഒരു പുതിയ മൽസര പരമ്പര തുടങ്ങാം</string>
   <string name="tournamentCalendar">ടൂർണമെൻറ് കലണ്ടർ</string>
   <string name="conditionOfEntry">പ്രവേശനത്തിനുള്ള നിബന്ധനം:</string>
   <string name="advancedSettings">നൂതനമായ ക്രമീകരണം</string>
@@ -640,7 +639,6 @@
   <string name="hostColorX">ഹോസ്റ്റ് നിറം: %s</string>
   <string name="yourPendingSimuls">താങ്ങളുടെ തൂങ്ങുന്ന ഒരേവേളകളികൾ</string>
   <string name="createdSimuls">പുതിയ സിമുൽ</string>
-  <string name="hostANewSimul">ഒരു പുതിയ സിമുലിന് ആതിഥ്യം നൽകൂ</string>
   <string name="signUpToHostOrJoinASimul">ഒരേവേളകളിയിൽ കളിക്കുകാൻ അതോ നടുത്താൻ Lichess-ലേക്കു പ്രവേശിക്കൽ ചെയ്യുക</string>
   <string name="noSimulFound">സിമുൽ കണ്ടെത്തിയില്ല</string>
   <string name="noSimulExplanation">ഈ ഒരേ സമയത്തുള്ള പ്രദര്ശനം നിലവിലില്ല.</string>

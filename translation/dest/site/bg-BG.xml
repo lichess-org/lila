@@ -476,7 +476,6 @@
   <string name="duration">Времетраене</string>
   <string name="winner">Победител</string>
   <string name="standings">Класиране</string>
-  <string name="createANewTournament">Създаване на нов турнир</string>
   <string name="tournamentCalendar">Календар с турнирите</string>
   <string name="conditionOfEntry">Условие за участие:</string>
   <string name="advancedSettings">Разширени настройки</string>
@@ -679,7 +678,6 @@
   <string name="hostColorX">Домакин: %s</string>
   <string name="yourPendingSimuls">Предстоящите ви сеанси</string>
   <string name="createdSimuls">Нови сеанси</string>
-  <string name="hostANewSimul">Бъди домакин на сеанс</string>
   <string name="signUpToHostOrJoinASimul">Регистрация за участие в сеанс</string>
   <string name="noSimulFound">Сеансът не е намерен</string>
   <string name="noSimulExplanation">Този сеанс не съществува.</string>

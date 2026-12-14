@@ -83,6 +83,11 @@ Igrajte hitro in se vrnite v čakalno vrsto v igralni dvorani, ter si tako zagot
   <string name="rankAvg">Povprečje uvrstitve</string>
   <string name="tournamentWinners">Zmagovalci turnirjev</string>
   <string name="tournamentShields">Turnirski ščiti</string>
+  <string name="yearly">Letna</string>
+  <string name="monthly">Mesečno</string>
+  <string name="weekly">Tedenski</string>
+  <string name="daily">Dnevni</string>
+  <string name="marathon">Maraton</string>
   <string name="onlyTitled">Samo igralci z nazivom</string>
   <string name="onlyTitledHelp">Za pridružitev turnirju zahtevajte uradni naziv</string>
   <string name="tournamentPairingsAreNowClosed">Pari turnirja so zaključeni.</string>

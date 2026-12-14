@@ -23,6 +23,8 @@
   <string name="onlyLeaderLeavesTeam">Gehitu taldeko lider berri bat utzi aurretik, edo bestela itxi taldea.</string>
   <string name="removeSomeone">Ezabatu norbait</string>
   <string name="whoToRemove">Nor nahi duzu taldetik kentzea?</string>
+  <string name="blockedUsers">Blokeatutako erabiltzaileak</string>
+  <string name="blockedUsersDesc">Idatzi erabiltzaile-izen bat lerro bakoitzean. Jokalari hauei taldean sartzea eragotziko zaie.</string>
   <plurals name="xJoinRequests">
     <item quantity="one">sartzeko eskaera %s</item>
     <item quantity="other">%s sartzeko eskaera</item>
@@ -45,4 +47,5 @@
 Ezin duzu talde bat kendu jokalari bat dagoeneko txapelketan sartu bada.</string>
   <string name="numberOfLeadsPerTeam">Talde bateko lider kopurua. Euren puntuazioen baturak taldearen puntuazioa emango du.</string>
   <string name="numberOfLeadsPerTeamHelp">Ez zenuke balio hau aldatu behar txapelketa bat hasi ostean!</string>
+  <string name="teamIntroPrompt">Kontatu besteei zure taldearen berri!</string>
 </resources>

@@ -477,7 +477,6 @@ Kolleegen am Spillen: %2$s</string>
   <string name="duration">Dauer</string>
   <string name="winner">Gewënner</string>
   <string name="standings">Stand</string>
-  <string name="createANewTournament">Neien Turnéier kreéieren</string>
   <string name="tournamentCalendar">Turnéierkalenner</string>
   <string name="conditionOfEntry">Teilnahmebedingung:</string>
   <string name="advancedSettings">Erweidert Astellungen</string>
@@ -684,7 +683,6 @@ Kolleegen am Spillen: %2$s</string>
   <string name="host">Host</string>
   <string name="hostColorX">Host Figuren: %s</string>
   <string name="createdSimuls">Nei kreéiert Simuls</string>
-  <string name="hostANewSimul">Eng nei Simul hosten</string>
   <string name="noSimulFound">Simul net fonnt</string>
   <string name="noSimulExplanation">Dës Simultanveranstaltung existéiert net.</string>
   <string name="returnToSimulHomepage">Zeréck op Simul Homepage</string>

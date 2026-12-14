@@ -188,7 +188,6 @@
   <string name="unfollowX">%sଙ୍କୁ ଅନୁସରଣ କରନାହିଁ</string>
   <string name="more">ଅଧିକ</string>
   <string name="player">ଖେଳାଳି</string>
-  <string name="createANewTournament">ଏକ ନୂଆ ଟୁର୍ନାମେଣ୍ଟ ସୃଷ୍ଟି କରନ୍ତୁ</string>
   <string name="advancedSettings">ଵିକଶିତ ସେଟିଂ</string>
   <string name="boardEditor">ବୋର୍ଡ ସମ୍ପାଦକ</string>
   <string name="isPrivate">ଘରୋଇ</string>
@@ -244,7 +243,6 @@
   <string name="onlyFriends">କେବଳ ବନ୍ଧୁଗଣ</string>
   <string name="termsOfService">ସେବାର ସର୍ତ୍ତାବଳୀ</string>
   <string name="createdSimuls">ନୂଆରେ ତିଆରି କରିଥିବା ସିମଲ୍</string>
-  <string name="hostANewSimul">ଏକ ନୂଆ ସିମଲ୍ ଆୟୋଜନ କରନ୍ତୁ</string>
   <string name="create">ସୃଷ୍ଟି କରନ୍ତୁ</string>
   <string name="accuracy">ସଠିକତା</string>
   <string name="newTournament">ନୂଆ ଟୁର୍ନାମେଣ୍ଟ</string>

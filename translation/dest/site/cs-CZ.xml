@@ -559,7 +559,6 @@ Přátelé ve hře: %2$s</string>
   <string name="duration">Trvání</string>
   <string name="winner">Vítěz</string>
   <string name="standings">Pořadí</string>
-  <string name="createANewTournament">Vytvořit turnaj</string>
   <string name="tournamentCalendar">Kalendář turnajů</string>
   <string name="conditionOfEntry">Podmínka vstupu:</string>
   <string name="advancedSettings">Pokročilá nastavení</string>
@@ -787,7 +786,6 @@ Přátelé ve hře: %2$s</string>
   <string name="hostColorX">Barva zakladatele: %s</string>
   <string name="yourPendingSimuls">Tvoje simulace ve frontě</string>
   <string name="createdSimuls">Nově vytvořené simultánky</string>
-  <string name="hostANewSimul">Vytvoř novou simultánku</string>
   <string name="signUpToHostOrJoinASimul">Zaregistruj se abys mohl založit nebo se připojit k simulaci</string>
   <string name="noSimulFound">Simultánka nenalezena</string>
   <string name="noSimulExplanation">Tato simultánka neexistuje</string>

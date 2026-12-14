@@ -490,7 +490,6 @@
   <string name="duration">Διάρκεια</string>
   <string name="winner">Νικητής</string>
   <string name="standings">Κατάταξη</string>
-  <string name="createANewTournament">Δημιουργία νέου τουρνουά</string>
   <string name="tournamentCalendar">Ημερολόγιο τουρνουά</string>
   <string name="conditionOfEntry">Προϋπόθεση εισόδου:</string>
   <string name="advancedSettings">Ρυθμίσεις για προχωρημένους</string>
@@ -708,7 +707,6 @@
   <string name="hostColorX">Χρώμα διοργανωτή: %s</string>
   <string name="yourPendingSimuls">Τα εκκρεμή σας σιμουλτανέ</string>
   <string name="createdSimuls">Πρόσφατα σιμουλτανέ</string>
-  <string name="hostANewSimul">Διοργάνωση νέου σιμουλτανέ</string>
   <string name="signUpToHostOrJoinASimul">Εγγραφείτε για να φιλοξενήσετε ή να συμμετάσχετε σε ένα σιμουλτανέ</string>
   <string name="noSimulFound">Το σιμουλτανέ δε βρέθηκε</string>
   <string name="noSimulExplanation">Αυτό το σιμουλτανέ δεν υπάρχει.</string>

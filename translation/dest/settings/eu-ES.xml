@@ -11,7 +11,7 @@
   <string name="closeAccountForeverLabel">Itxi betiko: berriz irekitzea ezinezko egin</string>
   <string name="closeAccountForeverWarning">Ez utzi kontua beranduago berriz zabaltzen. Aukera hau aktibatzen baduzu, kudeatzaileek ere ezingo dute zure kontua ireki zuk eskatzen duzunean.</string>
   <string name="deleteYourAccount">Ezabatu zure kontua</string>
-  <string name="deleteAccountWarning">Behin zure kontua ezabatzen duzunean, Lichessetik ezabatu eginte da eta gure kudeatzaileekin ezingo dute berrezarri.</string>
+  <string name="deleteAccountWarning">Behin zure kontua ezabatzen duzunean, Lichessetik ezabatua izango da eta gure kudeatzaileek ezingo dute berreskuratu.</string>
   <string name="wouldYouLikeToXInstead" comment="%s is close your account">Nahiago duzu %s egitea?</string>
   <string name="closeYourAccount">zure kontua ixtea</string>
   <string name="deleteAccountConfirmText">Ezabatutako kontuak ezin direla berreskuratu ulertzen dut</string>

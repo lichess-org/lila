@@ -6,7 +6,7 @@
   <string name="arenaBanned">Zure kontuak ezin ditu Arena txapelketak jokatu.</string>
   <string name="prizeBanned">Zure kontuak ezin ditu benetako sariak dituzten txapelketak jokatu.</string>
   <string name="boosterMarked">Zure kontuaren baimenak murriztu egin dira puntuazioa manipulatzeagatik/kontua partekatzeagatik.</string>
-  <string name="accountMuted">Zure kontua ixilduta dago.</string>
+  <string name="accountMuted">Zure kontua isilduta dago.</string>
   <string name="accountMutedInfo">Irakurri gure %s. Komunikaziorako gidalerroak ez betetzeak zure kontua mututzea ekar dezake.</string>
   <string name="excludedFromLeaderboards">Zure kontua liderren zerrendetatik baztertuta dago.</string>
   <string name="onlyOneAccountOnLeaderboards">Sailkapenetan pertsona bakoitzaren kontu bakarra ager daiteke.</string>
@@ -18,5 +18,5 @@
   <string name="temporarilyRestrictedFromPlaying" comment="play timeout = Lichess prevents you temporarily from playing any games">Zure kontuak ezin du aldi batez partidarik jokatu.</string>
   <string name="communicationGuidelines">komunikazio-gidalerroak</string>
   <string name="blogEtiquette">blogeko etiketa</string>
-  <string name="fairPlay">Joko garbia</string>
+  <string name="fairPlay">Joko Garbia</string>
 </resources>

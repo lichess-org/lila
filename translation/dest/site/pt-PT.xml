@@ -493,7 +493,6 @@ Amigos jogando: %2$s</string>
   <string name="duration">Duração</string>
   <string name="winner">Vencedor</string>
   <string name="standings">Classificações</string>
-  <string name="createANewTournament">Criar um torneio</string>
   <string name="tournamentCalendar">Calendário de torneios</string>
   <string name="conditionOfEntry">Condições de participação:</string>
   <string name="advancedSettings">Configurações avançadas</string>
@@ -713,7 +712,6 @@ Amigos jogando: %2$s</string>
   <string name="hostColorX">Cor do anfitrião: %s</string>
   <string name="yourPendingSimuls">Suas simultâneas pendentes</string>
   <string name="createdSimuls">Simultâneas criadas recentemente</string>
-  <string name="hostANewSimul">Iniciar uma simultânea</string>
   <string name="signUpToHostOrJoinASimul">Registra-te para hospedar ou juntar a uma simultânea</string>
   <string name="noSimulFound">Simultânea não encontrada</string>
   <string name="noSimulExplanation">Esta exibição simultânea não existe.</string>
