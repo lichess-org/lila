@@ -89,6 +89,18 @@
           opacity: 0.3;
         }
       }
+
+      &.reset {
+        color: $c-link;
+
+        &:hover {
+          color: $c-link-hover;
+        }
+      }
+
+      &[hidden] {
+        display: none;
+      }
     }
   }
 

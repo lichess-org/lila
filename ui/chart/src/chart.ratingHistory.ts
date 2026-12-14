@@ -297,23 +297,33 @@ function renderChart({ data, singlePerfName }: Opts) {
 }
 
 // Clickable legend: click toggles a perf, double-click shows only that perf (double-click it again to show all).
+// A reset button shows every perf again; it is only there while some perf is hidden.
 // Visibility is applied to every dataset group, since the chart swaps groups when zooming in or out.
 function renderLegend(chart: Chart<'line'>, groups: ChartDataset<'line'>[][]) {
   const chartContainer = chart.canvas.closest('.chart-container');
   const perfs = groups[0];
   if (!chartContainer || perfs.length < 2) return;
 
-  const hidden = new Set<string>();
+  const labels = perfs.map(ds => ds.label!);
+  let hidden = new Set<string>();
   const legend = document.createElement('div');
   legend.className = 'rating-history-legend';
 
-  const apply = () => {
+  const reset = document.createElement('button');
+  reset.type = 'button';
+  reset.className = 'reset';
+  reset.textContent = i18n.site.reset;
+  reset.hidden = true;
+
+  const apply = (next: Set<string>) => {
+    hidden = next;
     for (const group of groups) for (const ds of group) ds.hidden = hidden.has(ds.label!);
-    for (const btn of legend.querySelectorAll<HTMLButtonElement>('button')) {
+    for (const btn of legend.querySelectorAll<HTMLButtonElement>('button[data-label]')) {
       const off = hidden.has(btn.dataset.label!);
       btn.classList.toggle('off', off);
       btn.setAttribute('aria-pressed', String(!off));
     }
+    reset.hidden = !hidden.size;
     chart.update('none');
   };
 
@@ -325,22 +335,50 @@ function renderLegend(chart: Chart<'line'>, groups: ChartDataset<'line'>[][]) {
     btn.append(legendSwatch(ds), ds.label!);
     legend.append(btn);
   }
+  legend.append(reset);
 
-  const labelOf = (e: Event) => (e.target as HTMLElement).closest('button')?.dataset.label;
+  const toggled = (label: string) => {
+    const next = new Set(hidden);
+    if (!next.delete(label)) next.add(label);
+    return next;
+  };
+  const labelOf = (e: Event) =>
+    (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-label]')?.dataset.label;
+
+  // The browser sends two clicks before a dblclick. A mouse click's toggle waits a moment, so a double-click
+  // does not hide and show the perf before isolating it. A slow double-click, where that toggle already ran,
+  // is judged on the state from before the first click.
+  let pending: { label: string; timer: number } | undefined;
+  let beforeClick = hidden;
+  const cancelPending = () => {
+    if (pending) clearTimeout(pending.timer);
+    pending = undefined;
+  };
+  const flushPending = () => {
+    const label = pending?.label;
+    cancelPending();
+    if (label) apply(toggled(label));
+  };
+
+  reset.addEventListener('click', () => apply(new Set()));
   legend.addEventListener('click', e => {
     const label = labelOf(e);
     if (!label) return;
-    if (!hidden.delete(label)) hidden.add(label);
-    apply();
+    if (e.detail === 0) return apply(toggled(label)); // keyboard
+    if (e.detail > 1) {
+      if (pending?.label === label) cancelPending();
+      return;
+    }
+    flushPending();
+    beforeClick = hidden;
+    pending = { label, timer: window.setTimeout(flushPending, 250) };
   });
   legend.addEventListener('dblclick', e => {
     const label = labelOf(e);
     if (!label) return;
-    const labels = perfs.map(ds => ds.label!);
-    const isolated = labels.every(l => hidden.has(l) === (l !== label));
-    hidden.clear();
-    if (!isolated) for (const l of labels) if (l !== label) hidden.add(l);
-    apply();
+    cancelPending();
+    const isolated = labels.every(l => beforeClick.has(l) === (l !== label));
+    apply(new Set(isolated ? [] : labels.filter(l => l !== label)));
   });
 
   chartContainer.before(legend);
