@@ -22,7 +22,7 @@
   <string name="score">Puntuazioa</string>
   <string name="moves">Jokaldiak</string>
   <string name="accuracy">Zehaztasuna</string>
-  <string name="combo">Jarraiak</string>
+  <string name="combo">Bolada</string>
   <string name="time">Denbora</string>
   <string name="timePerMove">Jokaldiko denbora</string>
   <string name="highestSolved">Ebatzitako altuena</string>

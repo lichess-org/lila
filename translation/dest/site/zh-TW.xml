@@ -464,7 +464,6 @@
   <string name="duration">持續時間</string>
   <string name="winner">贏家</string>
   <string name="standings">排行榜</string>
-  <string name="createANewTournament">建立新的錦標賽</string>
   <string name="tournamentCalendar">錦標賽日程</string>
   <string name="conditionOfEntry">加入限制:</string>
   <string name="advancedSettings">進階設定</string>
@@ -680,7 +679,6 @@
   <string name="hostColorX">主持人所使用旗子顏色：%s</string>
   <string name="yourPendingSimuls">正在載入比賽</string>
   <string name="createdSimuls">觀看最近開始的車輪戰</string>
-  <string name="hostANewSimul">主持車輪戰</string>
   <string name="signUpToHostOrJoinASimul">註冊以舉辦或參與車輪戰</string>
   <string name="noSimulFound">找不到該車輪戰</string>
   <string name="noSimulExplanation">此車輪戰不存在。</string>

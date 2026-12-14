@@ -463,7 +463,6 @@
   <string name="duration">Varaktighet</string>
   <string name="winner">Vinnare</string>
   <string name="standings">Ställningar</string>
-  <string name="createANewTournament">Skapa en ny turnering</string>
   <string name="tournamentCalendar">Turneringskalender</string>
   <string name="conditionOfEntry">Inträdesvillkor:</string>
   <string name="advancedSettings">Avancerade inställningar</string>
@@ -668,7 +667,6 @@
   <string name="hostColorX">Värdens färg: %s</string>
   <string name="yourPendingSimuls">Dina väntande simuleringar</string>
   <string name="createdSimuls">Nyligen skapade simultanmatcher</string>
-  <string name="hostANewSimul">Skapa ny simultanmatch</string>
   <string name="signUpToHostOrJoinASimul">Registrera dig för att vara värd eller gå med i en simulation</string>
   <string name="noSimulFound">Denna simultanmatch hittades ej</string>
   <string name="noSimulExplanation">Denna simultanmatch existerar inte.</string>

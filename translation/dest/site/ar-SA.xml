@@ -625,7 +625,6 @@
   <string name="duration">المدة الزمنية</string>
   <string name="winner">الفائز</string>
   <string name="standings">الترتيب</string>
-  <string name="createANewTournament">ابدأ مسابقة جديدة</string>
   <string name="tournamentCalendar">جدول البطولات</string>
   <string name="conditionOfEntry">شروط المشاركة:</string>
   <string name="advancedSettings">الإعدادات المتقدمة</string>
@@ -864,7 +863,7 @@ https://lichess. org/report.</string>
   <string name="hostColorX">لون المضيف: %s</string>
   <string name="yourPendingSimuls">مبارياتك المعلقة</string>
   <string name="createdSimuls">تزامنيات مُنشأة حديثاً</string>
-  <string name="hostANewSimul">استضف تزامنية جديدة</string>
+  <string name="newSimul">مواجهة متزامنة جديدة</string>
   <string name="signUpToHostOrJoinASimul">سجل لاستضافة أو الانضمام إلى محاكاة</string>
   <string name="noSimulFound">التزامنية غير موجودة</string>
   <string name="noSimulExplanation">معرض هذه التزامنية غير موجود.</string>

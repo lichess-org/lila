@@ -464,7 +464,6 @@
   <string name="duration">ระยะเวลา</string>
   <string name="winner">ผู้ชนะ</string>
   <string name="standings">อันดับ</string>
-  <string name="createANewTournament">สร้างทัวร์นาเมนต์ใหม่</string>
   <string name="tournamentCalendar">ปฏิทินทัวร์นาเมนต์</string>
   <string name="conditionOfEntry">เงื่อนไขการเข้าร่วม:</string>
   <string name="advancedSettings">การตั้งค่าขั้นสูง</string>
@@ -680,7 +679,6 @@
   <string name="hostColorX">สีโฮสต์: %s</string>
   <string name="yourPendingSimuls">ไซมัลในการพิจารณาของคุณ</string>
   <string name="createdSimuls">ไซมัลที่สร้างใหม่</string>
-  <string name="hostANewSimul">เป็นโฮสต์ไซมัลใหม่</string>
   <string name="signUpToHostOrJoinASimul">สร้างบัญชีเมื่อสร้างหรือเข้าร่วมไซมัล</string>
   <string name="noSimulFound">ไม่พบไซมัล</string>
   <string name="noSimulExplanation">ไม่มีมหกรรมไซมัลเทเนียสนี้</string>

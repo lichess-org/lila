@@ -497,7 +497,6 @@
   <string name="duration">مدت</string>
   <string name="winner">برنده</string>
   <string name="standings">رده‌بندی</string>
-  <string name="createANewTournament">ایجاد یک مسابقهٔ نو</string>
   <string name="tournamentCalendar">گاهشمار مسابقات</string>
   <string name="conditionOfEntry">شرایط ورود:</string>
   <string name="advancedSettings">تنظیمات پیشرفته</string>
@@ -717,7 +716,7 @@
   <string name="hostColorX">رنگ میزبان: %s</string>
   <string name="yourPendingSimuls">هَمگاه‌های درانتظار</string>
   <string name="createdSimuls">هَمگاه‌های تازه‌ساخته</string>
-  <string name="hostANewSimul">میزبانیِ بازیِ هَمگاهِ جدید</string>
+  <string name="newSimul">هَمگاه جدید</string>
   <string name="signUpToHostOrJoinASimul">ثبت‌نام برای پیوستن یا میزبانیِ هَمگاه</string>
   <string name="noSimulFound">هَمگاه پیدا نشد</string>
   <string name="noSimulExplanation">این بازیِ هَمگاه وجود ندارد.</string>

@@ -385,7 +385,6 @@
   <string name="openTournaments">Opnar kappingar</string>
   <string name="duration">Longd</string>
   <string name="winner">Vinnari</string>
-  <string name="createANewTournament">Stovna eina nýggja kapping</string>
   <string name="tournamentCalendar">Kappingakalendari</string>
   <string name="conditionOfEntry">Luttøkutreytir:</string>
   <string name="advancedSettings">Framkomnar stillingar</string>
@@ -559,7 +558,6 @@
   <string name="host">Vertur</string>
   <string name="hostColorX">Litur hjá verti: %s</string>
   <string name="createdSimuls">Nýliga stovnað fjøltalv</string>
-  <string name="hostANewSimul">Stovna nýtt fjøltalv</string>
   <string name="noSimulFound">Fjøltalv ikki funnið</string>
   <string name="noSimulExplanation">Henda sýning við fjøltalvi er ikki til.</string>
   <string name="returnToSimulHomepage">Far aftur til fjøltelvingarheimasíðu</string>
