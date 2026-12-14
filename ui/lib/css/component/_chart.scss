@@ -1,9 +1,12 @@
 .rating-history-container {
   flex: 1 1 58%;
   height: 350px;
+  display: flex;
+  flex-direction: column;
 
   .chart-container {
-    height: 78.5%;
+    flex: 1 1 0;
+    min-height: 0;
     margin-bottom: 1.5%;
 
     .panning {
@@ -50,6 +53,40 @@
           @include if-light {
             background-color: #e6f1fb;
           }
+        }
+      }
+    }
+  }
+
+  .rating-history-legend {
+    @include prevent-select;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2em 1em;
+    margin: 14px 12px 0;
+    font-size: 0.9em;
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: $c-font;
+      cursor: pointer;
+
+      &:hover {
+        color: $c-font-clear;
+      }
+
+      &.off {
+        color: $c-font-dim;
+        text-decoration: line-through;
+
+        svg {
+          opacity: 0.3;
         }
       }
     }
@@ -141,8 +178,10 @@
   /* Slider size and handle placement;
      */
   .noUi-horizontal {
+    flex: none;
     height: 9px;
     margin-top: 3px;
+    margin-bottom: 24px; // room for the year labels below the slider
     margin-left: 32px;
     margin-right: 36px;
   }

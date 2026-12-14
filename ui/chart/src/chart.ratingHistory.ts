@@ -210,6 +210,7 @@ function renderChart({ data, singlePerfName }: Opts) {
   };
 
   const chart = new Chart($el[0] as HTMLCanvasElement, config);
+  if (!singlePerfName) renderLegend(chart, [allData.ds, weeklyData.ds, biweeklyData.ds]);
   const handlesSlider = $('#time-range-slider')[0];
   let yearPips = [];
   for (let i = startDate; i.isBefore(endDate); i = i.add(1, 'd')) {
@@ -293,6 +294,75 @@ function renderChart({ data, singlePerfName }: Opts) {
       });
     chart.zoomScale('x', { min: initial.valueOf(), max: endDate.valueOf() });
   }
+}
+
+// Clickable legend: click toggles a perf, double-click shows only that perf (double-click it again to show all).
+// Visibility is applied to every dataset group, since the chart swaps groups when zooming in or out.
+function renderLegend(chart: Chart<'line'>, groups: ChartDataset<'line'>[][]) {
+  const chartContainer = chart.canvas.closest('.chart-container');
+  const perfs = groups[0];
+  if (!chartContainer || perfs.length < 2) return;
+
+  const hidden = new Set<string>();
+  const legend = document.createElement('div');
+  legend.className = 'rating-history-legend';
+
+  const apply = () => {
+    for (const group of groups) for (const ds of group) ds.hidden = hidden.has(ds.label!);
+    for (const btn of legend.querySelectorAll<HTMLButtonElement>('button')) {
+      const off = hidden.has(btn.dataset.label!);
+      btn.classList.toggle('off', off);
+      btn.setAttribute('aria-pressed', String(!off));
+    }
+    chart.update('none');
+  };
+
+  for (const ds of perfs) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.dataset.label = ds.label!;
+    btn.setAttribute('aria-pressed', 'true');
+    btn.append(legendSwatch(ds), ds.label!);
+    legend.append(btn);
+  }
+
+  const labelOf = (e: Event) => (e.target as HTMLElement).closest('button')?.dataset.label;
+  legend.addEventListener('click', e => {
+    const label = labelOf(e);
+    if (!label) return;
+    if (!hidden.delete(label)) hidden.add(label);
+    apply();
+  });
+  legend.addEventListener('dblclick', e => {
+    const label = labelOf(e);
+    if (!label) return;
+    const labels = perfs.map(ds => ds.label!);
+    const isolated = labels.every(l => hidden.has(l) === (l !== label));
+    hidden.clear();
+    if (!isolated) for (const l of labels) if (l !== label) hidden.add(l);
+    apply();
+  });
+
+  chartContainer.before(legend);
+}
+
+function legendSwatch(ds: ChartDataset<'line'>): SVGSVGElement {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('width', '20');
+  svg.setAttribute('height', '6');
+  svg.setAttribute('aria-hidden', 'true');
+  const line = document.createElementNS(ns, 'line');
+  line.setAttribute('x1', '0');
+  line.setAttribute('y1', '3');
+  line.setAttribute('x2', '20');
+  line.setAttribute('y2', '3');
+  line.setAttribute('stroke', String(ds.borderColor));
+  line.setAttribute('stroke-width', '2');
+  const dash = ds.borderDash as number[] | undefined;
+  if (dash?.length) line.setAttribute('stroke-dasharray', dash.join(' '));
+  svg.append(line);
+  return svg;
 }
 
 function makeDatasets(step: number, { data, singlePerfName }: Opts, singlePerfIndex: number) {
