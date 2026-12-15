@@ -85,6 +85,11 @@ Z. B.: En Durschnittsrang vo 3% würd heisse, dass du\'s würsch id top 3% vum T
   <string name="rankAvg">Rang - Durchschnitt</string>
   <string name="tournamentWinners">Turnier - Sieger*ine</string>
   <string name="tournamentShields">Turnier - Schilder</string>
+  <string name="yearly">Jährlich</string>
+  <string name="monthly">Monetlich</string>
+  <string name="weekly">Wüchentlich</string>
+  <string name="daily">Täglich</string>
+  <string name="marathon">Marathon</string>
   <string name="onlyTitled">Nur Schpiller mit Titel</string>
   <string name="onlyTitledHelp">Für e Teilnahm a dem Turnier, isch en offizielle Titel erforderlich</string>
   <string name="tournamentPairingsAreNowClosed">Es werded kei Turnierschpiel meh gschpillt.</string>
