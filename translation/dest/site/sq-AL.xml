@@ -494,7 +494,6 @@ Shokë që po luajnë: %2$s</string>
   <string name="duration">Kohëzgjatja</string>
   <string name="winner">Fituesi</string>
   <string name="standings">Renditja</string>
-  <string name="createANewTournament">Krijoni një turne të ri</string>
   <string name="tournamentCalendar">Kalendari i turneut</string>
   <string name="conditionOfEntry">Domosdoshmëri Pjesëmarrjeje:</string>
   <string name="advancedSettings">Rregullime të thelluara</string>
@@ -714,7 +713,7 @@ Shokë që po luajnë: %2$s</string>
   <string name="hostColorX">Ngjyra e organizatorit: %s</string>
   <string name="yourPendingSimuls">Simulat tuaja në pritje</string>
   <string name="createdSimuls">Simultane të krijuara së fundi</string>
-  <string name="hostANewSimul">Organizoni një simultane të re</string>
+  <string name="newSimul">Simultane e re</string>
   <string name="signUpToHostOrJoinASimul">Regjistrohuni që të organizoni, ose të merrni pjesë, në një simultane</string>
   <string name="noSimulFound">S’u gjet simultane</string>
   <string name="noSimulExplanation">Kjo simultane s’ekziston.</string>

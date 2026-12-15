@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="lichessMobileApp">Aplicação de telemóvel do Lichess</string>
+  <string name="lichessMobileApp">Aplicação móvel do Lichess</string>
   <string name="returningToApp" comment="Displayed on interstitial page that automatically opens the Lichess app">Voltando à aplicação Lichess</string>
   <string name="ifAppDoesNotOpenAutomatically">Se a aplicação não abrir automaticamente, clique no botão \"%s\".</string>
   <string name="openTheApp" comment="Button text to open the Lichess app on the device">Abre a aplicação Lichess</string>
@@ -10,4 +10,11 @@
   <string name="downloadOnGooglePlay">Descarrega na Google Play</string>
   <string name="downloadOnFdroid">Descarrega na F-Droid</string>
   <string name="lichessMobileScreen" comment="Alt text for screenshot of the Lichess mobile app">Ecrã de telemóvel do Lichess</string>
+  <string name="asFreeAsLichess">Tão livre quanto o Lichess</string>
+  <string name="noAdsNoTracking">Sem anúncios, sem trackers</string>
+  <string name="entirelyOpenSource" comment="Link to the mobile app source code">Totalmente código aberto</string>
+  <string name="phoneAndTablet">Telefone e tablet</string>
+  <string name="correspondenceChess">Xadrez por correspondência</string>
+  <string name="unlimitedPuzzles">Desafios ilimitados</string>
+  <string name="gameAnalysis">Análise da partida</string>
 </resources>

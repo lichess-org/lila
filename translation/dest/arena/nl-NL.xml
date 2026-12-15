@@ -84,6 +84,11 @@ Bijvoorbeeld, een gemiddelde rang van 3% betekent dat je meestal in de top 3% ei
   <string name="rankAvg">Gemiddelde klassering</string>
   <string name="tournamentWinners">Toernooiwinnaars</string>
   <string name="tournamentShields">Toernooischilden</string>
+  <string name="yearly">Jaarlijks</string>
+  <string name="monthly">Maandelijks</string>
+  <string name="weekly">Wekelijks</string>
+  <string name="daily">Dagelijks</string>
+  <string name="marathon">Marathon</string>
   <string name="onlyTitled">Alleen titelhouders</string>
   <string name="onlyTitledHelp">Officiële titel vereist voor deelname aan het toernooi</string>
   <string name="tournamentPairingsAreNowClosed">De toernooikoppelingen zijn nu gesloten.</string>

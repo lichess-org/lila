@@ -6,6 +6,10 @@
 	<string name="noGamesText">Aurten ez duzu partidarik jokatu.</string>
 	<string name="gamesYouWon" comment="%s is the number of games won">Eta %s irabazi dituzu!</string>
 	<string name="gamesNextQuestion">Eta zer kostatu zaizu hona iristea?</string>
+	<string name="timeSpentPlaying" comment="Title above a clock and the time the user spent playing chess this year">Jokatzen emandako denbora</string>
+	<string name="timeDedication" comment="Shown to players who played more than 10 days of chess this year">Hau da benetako dedikazioa!</string>
+	<string name="timeEveryMinuteCounted" comment="Shown to players who played between 5 and 10 days of chess this year">Minutu horietako bakoitzak balioa zuen.</string>
+	<string name="timeWellSpent" comment="Shown to players who played less than 5 days of chess this year">Ondo emandako denbora, jokaldiz jokaldi.</string>
 	<string name="timeHowManyMoves">Zenbat jokaldi egin dituzu denbora guzti horretan?</string>
 	<plurals name="nbMovesPlayed">
 		<item quantity="one">Jokaldi %s mugitu duzu</item>
@@ -13,10 +17,12 @@
 	</plurals>
 	<string name="movesOfWoodPushed" comment="%s is a weight in grams, kilograms, ounces or pounds">Hori %s egun mugitzea da!</string>
 	<string name="movesStandardPiecesWeight">Pieza arruntek, bakoitzak 40g inguru pisatzen dute</string>
+	<string name="movesStandardPiecesWeightImperial">Pieza arruntek, bakoitzak 1,4 oz inguru pisatzen dute</string>
 	<plurals name="nbMoves">
 		<item quantity="one">Jokaldi %s</item>
 		<item quantity="other">%s jokaldi</item>
 	</plurals>
+	<string name="mostFrequentOpponents">Gehienetan jokatu dituzun aurkariak</string>
 	<plurals name="nbGrams">
 		<item quantity="one">Gramo %s</item>
 		<item quantity="other">%s gramo</item>
@@ -25,28 +31,64 @@
 		<item quantity="one">Kilogramo %s</item>
 		<item quantity="other">%s kilogramo</item>
 	</plurals>
+	<string name="firstMoveTitle" comment="Title above the first move the user played most often as white, e.g. '1. e4'">Zure lehen jokaldi bereizgarria</string>
 	<string name="firstMoveStats" comment="Subtitle to your most played move e.g. '1. e4'. %s is the number of games played and its percentage in parentheses. e.g. '50 (67%)'">eginez hasi dituzu zure %s partida</string>
 	<plurals name="puzzlesThanksVoting" comment="%s is the number of puzzles. It is also translated.">
 		<item quantity="one">Eskerrik asko ariketa %si emandako botoagatik.</item>
 		<item quantity="other">Eskerrik asko %s ariketari emandako botoengatik.</item>
 	</plurals>
 	<string name="puzzlesHelpedTagging" comment="%s is a number e.g. 5">Gainera %s etiketatzen lagundu diguzu.</string>
+	<string name="puzzlesYouSolvedOnFirstTry" comment="%s is a number of puzzles">%s lehen saiakeran ebatzi zenituen!</string>
+	<string name="puzzlesFirstTry" comment="Legend of a chart: puzzles solved on the first try">Lehen saiakera</string>
+	<string name="puzzlesAnotherGo" comment="Legend of a chart: puzzles that were not solved on the first try">Beste saiakera bat behar izan zuten</string>
 	<string name="sourcesTitle">Non aurkitu dituzu partidak?</string>
 	<string name="perfsTitle">Zein denbora-kontrol eta aldaeratan aritu zara?</string>
 	<string name="malwareNoneLoaded" comment="%s is 0">%s iragarki kargatu dira</string>
+	<string name="malwareAds" comment="Label of something Lichess blocks or doesn't do">Iragarkiak</string>
+	<string name="malwareTrackers" comment="Label of something Lichess blocks or doesn't do">Jarraipenak</string>
+	<string name="malwareDataBrokers" comment="Label of something Lichess blocks or doesn't do">Datu-artekariak</string>
+	<string name="malwarePopups" comment="Label of something Lichess blocks or doesn't do">Laster-leihoak</string>
+	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">Ordainketa-hormak</string>
 	<string name="malwareNoSell">Ez dugu zure datu-pertsonalik saldu</string>
 	<string name="malwareNoAbuse">Ez dugu zure gailua zure aurka erabili</string>
 	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s partida jokatu dira Lichessen %2$s urtean</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">Zureak %s izan dira.</string>
+	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">zu</string>
 	<string name="thanksTitle">Eskerrik asko Lichessen jokatzeagatik!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">Asko pozten gara zu gurekin izateaz. %s urte berri on!</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">Nire %s urteko Lichess laburpena</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">eman dituzu jokatzen</string>
-	<string name="shareableMostPlayedOpponent">da gehinetan jokatu duzun aurkaria</string>
-	<string name="shareableFavouriteVariant">aldaera gustokoena</string>
-	<string name="shareableFavouriteTimeControl">gustoko denbora-kontrola</string>
+	<string name="shareableMostPlayedOpponent">da gehienetan jokatu duzun aurkaria</string>
+	<string name="shareableFavouriteVariant">aldaera gustukoena</string>
+	<string name="shareableFavouriteTimeControl">gustuko denbora-kontrola</string>
+	<string name="shareableFavouriteFirstMove">lehen jokaldi gustukoena</string>
 	<plurals name="shareableNbPuzzlesSolved">
 		<item quantity="one">Ariketa %s ebatzi duzu</item>
 		<item quantity="other">%s ariketa ebatzi dituzu</item>
 	</plurals>
+	<string name="donateOneMoreThing">Gauza bat gehiago…</string>
+	<string name="donateAlreadyPatron">Jada Babesle zara, eskerrik asko! Gauza bat gehiago…</string>
+	<string name="donateConsiderMonthly" comment="%s is a duration e.g. '5 minutes'">Gustatu bazaizkizu, anima zaitez hilero %s ematera Lichess mundu osoan martxan mantentzeko:</string>
+	<string name="donateConsiderOnce" comment="%s is a duration e.g. '60 minutes'">Gustatu bazaizkizu, anima zaitez %s ematera Lichess mundu osoan martxan mantentzeko:</string>
+	<string name="donateConsiderMonthlyNoGames" comment="For players who did not play this year. %s is a duration e.g. '5 minutes'">Mesedez, anima zaitez hilero %s ematera Lichess mundu osoan martxan mantentzeko:</string>
+	<string name="donateConsiderOnceNoGames" comment="For players who did not play this year. %s is a duration e.g. '60 minutes'">Mesedez, anima zaitez %s ematera Lichess mundu osoan martxan mantentzeko:</string>
+	<string name="donateNotToday">Ez gaur</string>
+	<string name="donateAnotherAmount" comment="Link to the donation page, where any amount can be chosen">Eman beste zenbateko bat</string>
+	<string name="donateCharity">Lichess irabazi-asmorik gabeko erakundea da.</string>
+	<string name="donateUptimeCosts" comment="%1$s is a duration e.g. '5 minutes'. %2$s is an amount of money e.g. '$7.50'">Lichess mundu osoan %1$s martxan mantentzeak %2$s kostatzen zaigu.</string>
+	<string name="donateSameAs" comment="%s is something that costs about the same, e.g. 'a Starbucks coffee in New York'">Hori gutxi gorabehera %s bezalakoa da</string>
+	<string name="donateAnchorNewYork">New Yorkeko latte bat</string>
+	<string name="donateAnchorLondon">Londres erdialdeko garagardo pinta bat</string>
+	<string name="donateAnchorParis">Parisko etxe-ardo baso bat</string>
+	<string name="donateAnchorBerlin">Berlingo döner kebab bat</string>
+	<string name="donateAnchorTokyo">Tokioko ramen ontzi bat</string>
+	<string name="donateAnchorSaoPaulo">São Pauloko feijoada plater bat</string>
+	<string name="donateAnchorCapeTown">Lurmutur Hiriko zinema-sarrera bat</string>
+	<string name="donateAnchorMelbourne">Melbourneko flat white bat eta gozopil bat</string>
+	<string name="donateInThoseMinutes" comment="%s is a duration e.g. '5 minutes'. Followed by numbers of moves, games, players and games analysed by Stockfish">%s horietan, Lichessek hau ikusiko du:</string>
+	<string name="donateNoWorries">Lasai! Komunitatearen laguntza mota guztiak beharrezkoak dira guretzat, eta horren parte da hemen egotea soilik.</string>
+	<string name="donateReplay">Nire laburpena berriz ikusi</string>
+	<string name="donateChangedMyMind">Iritzia aldatu dut</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Zure Lichess laburpena</string>
 	<string name="recapReady" comment="%s is the year of the recap">Zure %s urteko laburpena prest dago!</string>
 </resources>

@@ -436,7 +436,6 @@
   <string name="openTournaments">खुली प्रतियोगिता</string>
   <string name="duration">अवधि</string>
   <string name="winner">विजयी</string>
-  <string name="createANewTournament">नयी प्रतियोगिता आरम्भ करें</string>
   <string name="tournamentCalendar">टूर्नामेंट कैलेंडर</string>
   <string name="conditionOfEntry">प्रवेश की शर्त:</string>
   <string name="advancedSettings">एडव्हान्स सेटिंग्ज</string>
@@ -624,7 +623,6 @@
   <string name="host">मेजबानी  करें</string>
   <string name="hostColorX">मेजबान रंग: %s</string>
   <string name="createdSimuls">नयें सिमुल</string>
-  <string name="hostANewSimul">एक नए सिमुल की मेजबानी  करें</string>
   <string name="noSimulFound">सिमुल नहीं मिला</string>
   <string name="noSimulExplanation">यह एकसमयी प्रदर्शनी मौजूद नहीं है</string>
   <string name="returnToSimulHomepage">सिमुल के मुख्य पृष्ठ पर जाए</string>

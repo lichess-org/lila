@@ -16,8 +16,8 @@
 	</plurals>
 	<string name="timeHowManyMoves">How many moves did you play in all that time?</string>
 	<plurals name="nbMovesPlayed">
-		<item quantity="one">%s move played</item>
-		<item quantity="other">%s moves played</item>
+		<item quantity="one">%s Move played</item>
+		<item quantity="other">%s Moves played</item>
 	</plurals>
 	<string name="movesOfWoodPushed" comment="%s is a weight in grams, kilograms, ounces or pounds">That\'s %s of wood pushed!</string>
 	<string name="movesStandardPiecesWeight">Standard pieces weigh about 40g each</string>
@@ -27,36 +27,36 @@
 		<item quantity="other">About the weight of %s grand pianos</item>
 	</plurals>
 	<plurals name="nbMoves">
-		<item quantity="one">%s move</item>
-		<item quantity="other">%s moves</item>
+		<item quantity="one">%s Move</item>
+		<item quantity="other">%s Moves</item>
 	</plurals>
 	<plurals name="nbGamesAnalysedByStockfish" comment="%s is a number of games that got a computer analysis, shown with how many moves, games and players Lichess sees in a few minutes">
-		<item quantity="one">%s game analyzed by Stockfish</item>
-		<item quantity="other">%s games analyzed by Stockfish</item>
+		<item quantity="one">%s Game analyzed by Stockfish</item>
+		<item quantity="other">%s Games analyzed by Stockfish</item>
 	</plurals>
 	<plurals name="nbNewGames" comment="%s is a number of games started, shown with how many moves, players and students Lichess sees in a few minutes">
-		<item quantity="one">%s new game</item>
-		<item quantity="other">%s new games</item>
+		<item quantity="one">%s New game</item>
+		<item quantity="other">%s New games</item>
 	</plurals>
 	<string name="mostFrequentOpponents">Your most frequent opponents</string>
 	<plurals name="nbGrams">
-		<item quantity="one">%s gram</item>
-		<item quantity="other">%s grams</item>
+		<item quantity="one">%s Gram</item>
+		<item quantity="other">%s Grams</item>
 	</plurals>
 	<plurals name="nbKilograms">
-		<item quantity="one">%s kilogram</item>
-		<item quantity="other">%s kilograms</item>
+		<item quantity="one">%s Kilogram</item>
+		<item quantity="other">%s Kilograms</item>
 	</plurals>
 	<plurals name="nbOunces">
-		<item quantity="one">%s ounce</item>
-		<item quantity="other">%s ounces</item>
+		<item quantity="one">%s Ounce</item>
+		<item quantity="other">%s Ounces</item>
 	</plurals>
 	<plurals name="nbPounds">
-		<item quantity="one">%s pound</item>
-		<item quantity="other">%s pounds</item>
+		<item quantity="one">%s Pound</item>
+		<item quantity="other">%s Pounds</item>
 	</plurals>
 	<string name="firstMoveTitle" comment="Title above the first move the user played most often as white, e.g. '1. e4'">Your signature opening move</string>
-	<string name="firstMoveStats" comment="Subtitle to your most played move e.g. '1. e4'. %s is the number of games played and its percentage in parentheses. e.g. '50 (67%)'">is how you started %s of your games as white</string>
+	<string name="firstMoveStats" comment="Subtitle to your most played move e.g. '1. e4'. %s is the number of games played and its percentage in parentheses. e.g. '50 (67%)'">Is how you started %s of your games as white</string>
 	<plurals name="puzzlesThanksVoting" comment="%s is the number of puzzles. It is also translated.">
 		<item quantity="one">Thank you for voting on %s puzzle.</item>
 		<item quantity="other">Thank you for voting on %s puzzles.</item>
@@ -67,7 +67,7 @@
 	<string name="puzzlesAnotherGo" comment="Legend of a chart: puzzles that were not solved on the first try">Needed another try</string>
 	<string name="sourcesTitle">Where did you find games?</string>
 	<string name="perfsTitle">What time controls and variants did you play?</string>
-	<string name="malwareNoneLoaded" comment="%s is 0">%s ads and trackers loaded</string>
+	<string name="malwareNoneLoaded" comment="%s is 0">%s Ads and trackers loaded</string>
 	<string name="malwareAds" comment="Label of something Lichess blocks or doesn't do">Ads</string>
 	<string name="malwareTrackers" comment="Label of something Lichess blocks or doesn't do">Trackers</string>
 	<string name="malwareDataBrokers" comment="Label of something Lichess blocks or doesn't do">Data brokers</string>
@@ -75,8 +75,8 @@
 	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">Paywalls</string>
 	<string name="malwareNoSell">We didn\'t sell your personal data</string>
 	<string name="malwareNoAbuse">We didn\'t use your device against you</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s games played on Lichess in %2$s</string>
-	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s of them were yours.</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s Games played on Lichess in %2$s</string>
+	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s Of them were yours.</string>
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">you</string>
 	<string name="thanksTitle">Thank you for playing on Lichess!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">We\'re glad you\'re here. Have a great %s!</string>

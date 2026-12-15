@@ -4,6 +4,7 @@
   <string name="cheat">Snyd</string>
   <string name="troll">Trold</string>
   <string name="reportStall">Trækker tiden / forlader partier</string>
+  <string name="reportBoost">Bevidst tab af rating / Kunstig ratingforøgelse / Matchfixing</string>
   <string name="reportVerbalAbuse">Tilsvining / bandeord / trolling</string>
   <string name="reportViolence">Vold / trusler</string>
   <string name="reportHarass">Chikane / Mobning / Stalking</string>

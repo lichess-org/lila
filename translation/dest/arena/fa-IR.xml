@@ -86,6 +86,11 @@
   <string name="rankAvg">میانگین رتبه</string>
   <string name="tournamentWinners">برندگان مسابقات</string>
   <string name="tournamentShields">مسابقات سپرها</string>
+  <string name="yearly">سالانه</string>
+  <string name="monthly">ماهانه</string>
+  <string name="weekly">هفتگی</string>
+  <string name="daily">روزانه</string>
+  <string name="marathon">دیریاز</string>
   <string name="onlyTitled">تنها بازیکنان عنوان دار</string>
   <string name="onlyTitledHelp">نیاز به یک عنوان رسمی برای پیوستن به مسابقه است</string>
   <string name="tournamentPairingsAreNowClosed">تعیین حریف به اتمام رسیده است.</string>

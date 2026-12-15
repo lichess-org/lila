@@ -18,6 +18,7 @@
         ]
       }
     ],
+    "selector-no-deprecated": [true, { "ignoreSelectors": ["center", "glyph"] }],
     "font-family-no-missing-generic-family-keyword": null,
     "hue-degree-notation": "number",
     "media-feature-range-notation": "prefix",

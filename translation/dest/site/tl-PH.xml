@@ -439,7 +439,6 @@
   <string name="duration">Tagal</string>
   <string name="winner">Nanalo</string>
   <string name="standings">Mga Standing</string>
-  <string name="createANewTournament">Gumawa ng baong torneo</string>
   <string name="tournamentCalendar">Kalendaryo ng mga paligsahan</string>
   <string name="conditionOfEntry">Kondisyon para makapasok:</string>
   <string name="advancedSettings">Masulong na mga setting</string>
@@ -634,7 +633,6 @@
   <string name="host">Host</string>
   <string name="hostColorX">Kulay ng Host: %s</string>
   <string name="createdSimuls">Bagong ginawang mga simul</string>
-  <string name="hostANewSimul">Maghost ng bagong simul</string>
   <string name="noSimulFound">Hindi makita ang simul</string>
   <string name="noSimulExplanation">Ang pagsasabay na eksibisyong ito ay hindi umiiral.</string>
   <string name="returnToSimulHomepage">Bumalik sa pahina ng home ng simul</string>

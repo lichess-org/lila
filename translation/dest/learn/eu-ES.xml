@@ -15,7 +15,7 @@
 izarrera eramateko!</string>
   <string name="grabAllTheStars">Hartu izar guztiak!</string>
   <string name="theFewerMoves">Zenbat eta jokaldi gutxiago egin,
-hainbat eta puntu gehiago lortuko duzu!</string>
+orduan eta puntu gehiago lortuko duzu!</string>
   <string name="useTwoRooks">Erabili bi gazteluak
 gauzak azkartzeko!</string>
   <string name="rookComplete">Zorionak! Gaztelua ondo menderatu duzu.</string>
@@ -228,7 +228,7 @@ bi jokalditan!</string>
   <string name="excellent">Bikain!</string>
   <string name="greatJob">Lan ona!</string>
   <string name="perfect">Ederto!</string>
-  <string name="outstanding">Ezinhobeto!</string>
+  <string name="outstanding">Ezin hobeto!</string>
   <string name="wayToGo">Hori da bidea!</string>
   <string name="yesYesYes">Bai, bai, bai!</string>
   <string name="youreGoodAtThis">Ona zara benetan!</string>

@@ -498,7 +498,6 @@ Fründe am Schpille: %2$s</string>
   <string name="duration">Dur</string>
   <string name="winner">Sieger</string>
   <string name="standings">Ranglischte</string>
-  <string name="createANewTournament">Erschtell es neus Turnier</string>
   <string name="tournamentCalendar">Turnier Kaländer</string>
   <string name="conditionOfEntry">Teilnahme Bedingige:</string>
   <string name="advancedSettings">Erwiterti Ischtellige</string>
@@ -718,7 +717,6 @@ Fründe am Schpille: %2$s</string>
   <string name="hostColorX">Farb Simultanschpiler*i: %s</string>
   <string name="yourPendingSimuls">Dini usstehende Simultanschachs</string>
   <string name="createdSimuls">Neu kreierts Simultanschach</string>
-  <string name="hostANewSimul">Mach dir es Simultanschach</string>
   <string name="signUpToHostOrJoinASimul">Mäld dich - als Simultanschpiler*i oder Simultangägner*i</string>
   <string name="noSimulFound">Simultan Event nöd g\'funde</string>
   <string name="noSimulExplanation">De Simultan Event exischtiert nöd.</string>

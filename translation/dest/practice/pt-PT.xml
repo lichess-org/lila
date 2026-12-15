@@ -15,6 +15,7 @@
   <string name="stNamPieceCheckmatesII">Xeque-mates de peças II</string>
   <string name="stNamKnightAndBishopMate">Xeque-mate de Cavalo e Bispo</string>
   <string name="stNamThePin">Cravada</string>
+  <string name="stNamTheSkewer">Raio-X</string>
   <string name="stNamTheFork">O garfo</string>
   <string name="stNamDiscoveredAttacks">Ataque descoberto</string>
   <string name="stNamDoubleCheck">Duplo Xeque</string>
@@ -33,6 +34,7 @@
   <string name="stNamClearance">Desobstrução</string>
   <string name="stNamKeySquares">Casas-chave</string>
   <string name="stNamOpposition">Oposição</string>
+  <string name="stNam7thRankRookPawn">Torre e peão na fila 7</string>
   <string name="stNamBasicRookEndgames">Finais básicos de Torre</string>
   <string name="stNamIntermediateRookEndings">Finais intermédios de Torre</string>
   <string name="stNamPracticalRookEndings">Finais práticos de Torre</string>
@@ -50,10 +52,13 @@
   <string name="stDesStudyTheGreekGiftSacrifice">Estude o sacrifício de presente grego</string>
   <string name="stDesDistractingADefender">Distraindo um defensor</string>
   <string name="stDesLureAPieceToABadSquare">Atrair uma peça para um quadrado mau</string>
+  <string name="stDesPromoteButNotToAQueen">Promoção, mas não para Dama!</string>
+  <string name="stDesRespondToACheckWithACheck">Responde a um lance de xeque com xeque</string>
   <string name="stDesRemoveTheDefendingPiece">Remova a peça defensora</string>
   <string name="stDesReachAKeySquare">Chegue a um quadrado chave</string>
   <string name="stDesTakeTheOpposition">Consiga a oposição</string>
   <string name="stDesVersusAQueen">Contra uma Dama</string>
+  <string name="stDesAndPassiveRookVsRook">E Torre passiva vs Torre passiva</string>
   <string name="stDesLucenaAndPhilidor">Lucena e Philidor</string>
   <string name="stDesBroadenYourKnowledge">Amplie o seu conhecimento</string>
   <string name="stDesRookEndingsWithSeveralPawns">Finais de torre com vários peões</string>

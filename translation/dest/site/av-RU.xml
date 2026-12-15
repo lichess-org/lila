@@ -443,7 +443,6 @@
   <string name="openTournaments">Рагьарал турнирал</string>
   <string name="duration">Халалъи</string>
   <string name="winner">Бергьарав</string>
-  <string name="createANewTournament">ЦӀияб турнир гьабизе</string>
   <string name="tournamentCalendar">Турниралъул рузнама</string>
   <string name="conditionOfEntry">ГӀахьаллъиялъул тӀалабал:</string>
   <string name="advancedSettings">Цере тӀурал рекъезариял</string>
@@ -632,7 +631,6 @@
   <string name="host">Хост</string>
   <string name="hostColorX">Хосталъул кьер: %s</string>
   <string name="createdSimuls">Дагьаб цебегӀан гьабураб сеанс</string>
-  <string name="hostANewSimul">ЦӀияб сеанс гьабизе</string>
   <string name="noSimulFound">Сеанс батичӀо</string>
   <string name="noSimulExplanation">Гьеб цого заманалда хӀай гьечӀо.</string>
   <string name="returnToSimulHomepage">Сеансазул гьумералде тӀадвуссине</string>
