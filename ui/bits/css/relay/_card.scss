@@ -63,6 +63,18 @@
     }
   }
 
+  &__official {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    padding: 0.25em 0.6em;
+    border-radius: $small-box-radius-size;
+    background: $c-bg;
+    color: color-mix(in oklab, $c-primary 75%, $c-font-clearer);
+    font-size: 0.9em;
+    font-weight: bold;
+  }
+
   &__body {
     @extend %flex-column;
 

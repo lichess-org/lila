@@ -2,7 +2,6 @@ package lila.relay
 package ui
 
 import scalalib.paginator.Paginator
-import scalatags.Text.TypedTag
 
 import java.time.YearMonth
 
@@ -116,7 +115,7 @@ final class RelayTourUi(helpers: Helpers, ui: RelayUi, card: RelayCardUi, pageMe
         h1(trc.liveBroadcasts()),
         searchForm(query)
       ),
-      renderPager(searchPager(pager), query)(cls := "relay-cards--search")
+      renderPager(searchPager(pager))(routes.RelayTour.index(_, query))(cls := "relay-cards--search")
     )
 
   def byOwner(pager: Paginator[RelayTour | WithLastRound], owner: LightUser)(using ctx: Context) =
@@ -134,7 +133,7 @@ final class RelayTourUi(helpers: Helpers, ui: RelayUi, card: RelayCardUi, pageMe
         )
       ),
       standardFlash,
-      renderPager(tourPager(pager), owner = owner.some)
+      renderPager(tourPager(pager), showOfficial = true)(routes.RelayTour.by(owner.name, _))
     )
 
   def subscribed(pager: Paginator[RelayTour | WithLastRound])(using Context) =
@@ -218,21 +217,16 @@ final class RelayTourUi(helpers: Helpers, ui: RelayUi, card: RelayCardUi, pageMe
 
   def renderPager(
       pager: Paginator[RelayTour | WithLastRound | RelayCard],
-      query: String = "",
-      owner: Option[LightUser] = None
-  )(using Context): Tag = renderPager(pager): page =>
-    owner match
-      case None => routes.RelayTour.index(page, query)
-      case Some(u) => routes.RelayTour.by(u.name, page)
+      showOfficial: Boolean = false
+  )(next: Int => Call)(using Context): Tag =
+    def officialBadge(tour: RelayTour) = (showOfficial && tour.official).option:
+      span(cls := "relay-card__official text", dataIcon := Icon.Checkmark)(trc.official())
 
-  def renderPager(pager: Paginator[RelayTour | WithLastRound | RelayCard])(next: Int => Call)(using
-      Context
-  ): Tag =
     st.section(cls := "infinite-scroll relay-cards")(
       pager.currentPageResults.map:
-        case w: WithLastRound => card.render(w, live = false, crowd = Crowd.zero)(cls := "paginated")
-        case t: RelayTour => card.empty(t)(cls := "paginated")
-        case c: RelayCard => card.render(c, live = false, crowd = Crowd.zero)(cls := "paginated")
+        case t: RelayTour => card.empty(t)(cls := "paginated", officialBadge(t))
+        case tr: RelayRound.AndTourAndGroup =>
+          card.render(tr, live = false, crowd = Crowd.zero)(cls := "paginated", officialBadge(tr.tour))
       ,
       pagerNext(pager, next(_).url)
     )
