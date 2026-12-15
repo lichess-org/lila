@@ -525,7 +525,9 @@ final class Clas(env: Env, authC: Auth) extends LilaController(env):
         yield Redirect(routes.Clas.index)
       else
         Redirect(routes.Clas.index)
-          .flashFailure("Your account is not eligible to become a teacher. Possible reasons are: BOT account, kid mode, permissions revoked.")
+          .flashFailure(
+            "Your account is not eligible to become a teacher. Possible reasons are: BOT account, kid mode, permissions revoked."
+          )
           .toFuccess
   }
 
