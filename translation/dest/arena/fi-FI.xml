@@ -84,6 +84,11 @@ Esimerkiksi 3%:n sijoituskeskiarvo merkitsee sitä, että sijoitut tavallisesti 
   <string name="rankAvg">Sijoitusten keskiarvo</string>
   <string name="tournamentWinners">Turnausten voittajat</string>
   <string name="tournamentShields">Turnauskilvet</string>
+  <string name="yearly">Vuotuinen</string>
+  <string name="monthly">Kuukausittainen</string>
+  <string name="weekly">Viikoittainen</string>
+  <string name="daily">Päivittäinen</string>
+  <string name="marathon">Maraton</string>
   <string name="onlyTitled">Vain arvonimen saaneet pelaajat</string>
   <string name="onlyTitledHelp">Edellytä turnauksen osallistujilta virallista arvonimeä</string>
   <string name="tournamentPairingsAreNowClosed">Turnauksen peliparien määritys on nyt päättynyt.</string>

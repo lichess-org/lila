@@ -83,6 +83,11 @@ Per exemple, una mitjana de rang del 3% significa que normalment finalitzes al t
   <string name="rankAvg">Rànquing mitjà</string>
   <string name="tournamentWinners">Guanyadors de tornejos</string>
   <string name="tournamentShields">Insígnies de tornejos</string>
+  <string name="yearly">Anual</string>
+  <string name="monthly">Mensual</string>
+  <string name="weekly">Setmanal</string>
+  <string name="daily">Diària</string>
+  <string name="marathon">Marató</string>
   <string name="onlyTitled">Només jugadors titulats</string>
   <string name="onlyTitledHelp">Demana un títol oficial per entrar al torneig</string>
   <string name="tournamentPairingsAreNowClosed">Els emparellaments del torneig ja estan tancats.</string>
