@@ -715,7 +715,6 @@ Amics jugant: %2$s</string>
   <string name="hostColorX">Color d\'amfitrió: %s</string>
   <string name="yourPendingSimuls">Les teves simultànies pendents</string>
   <string name="createdSimuls">Últimes simultànies creades</string>
-  <string name="newSimul">Nova simultània</string>
   <string name="signUpToHostOrJoinASimul">Registra\'t per a organitzar o unir-se a una simultània</string>
   <string name="noSimulFound">Simultània no trobada</string>
   <string name="noSimulExplanation">Aquesta simultània no existeix.</string>

@@ -2,14 +2,12 @@ package lila.ublog
 package ui
 
 import play.api.libs.json.*
-import scalalib.StringUtils.escapeHtmlRaw
 
 import lila.common.Json.given
 import lila.core.config.NetConfig
 import lila.ui.{ Helpers, OpenGraph }
-import lila.ui.ScalatagsTemplate.*
 
-final class UblogStructuredData(helpers: Helpers, net: NetConfig, untrustedFrag: JsObject => Frag):
+final class UblogStructuredData(helpers: Helpers, net: NetConfig):
   import helpers.*
 
   private given Writes[Instant] = Writes: d =>
@@ -17,24 +15,22 @@ final class UblogStructuredData(helpers: Helpers, net: NetConfig, untrustedFrag:
 
   def apply(user: User, post: UblogPost, image: Option[Url]) =
     post.lived.map: live =>
-      val json = Json.obj(
-        "@context" -> "https://schema.org",
-        "@type" -> "BlogPosting",
-        "headline" -> escapeHtmlRaw(post.title),
-        "description" -> escapeHtmlRaw(post.intro),
-        "inLanguage" -> post.language,
-        "image" -> image.toList,
-        "keywords" -> post.topics,
-        "datePublished" -> live.at,
-        "dateModified" -> post.updated.map(_.at).getOrElse(live.at),
-        "discussionUrl" -> Option.when(~post.discuss)(routeUrl(routes.Ublog.discuss(post.id))),
-        "author" -> user
-          .is(UserId.lichess)
-          .so(lila.ui.bits.organizationJson(net))
-          .getOrElse(authorJson(user)),
-        "publisher" -> lila.ui.bits.organizationJson(net)
-      )
-      untrustedFrag(json)
+      lila.ui.bits.structuredData("BlogPosting"):
+        Json.obj(
+          "headline" -> post.title,
+          "description" -> post.intro,
+          "inLanguage" -> post.language,
+          "image" -> image.toList,
+          "keywords" -> post.topics,
+          "datePublished" -> live.at,
+          "dateModified" -> post.updated.map(_.at).getOrElse(live.at),
+          "discussionUrl" -> Option.when(~post.discuss)(routeUrl(routes.Ublog.discuss(post.id))),
+          "author" -> user
+            .is(UserId.lichess)
+            .so(lila.ui.bits.organizationJson(net))
+            .getOrElse(authorJson(user)),
+          "publisher" -> lila.ui.bits.organizationJson(net)
+        )
 
   private def authorJson(user: User) =
     Json

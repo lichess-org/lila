@@ -223,6 +223,7 @@ enum Permission(val key: String, val alsoGrants: List[Permission], val name: Str
           Shusher,
           Appeals,
           IpTiers,
+          ViewIP,
           PrintBan,
           CloseAccount,
           SetTitle,
