@@ -419,12 +419,12 @@ final class PlanApi(
     def subscriptionUser(id: PayPalSubscriptionId): Fu[Option[User]] =
       subscriptionIdPatron(id).flatMap(_.map(_.id).so(userApi.byId))
 
-    // Records a subscription payment that nothing else recorded, from the PayPal webhook:
-    // - the first payment, when the browser's call to captureSubscription failed or never happened
-    //   (tab closed, network error)
-    // - a later payment of such a subscription, which onCaptureCompleted can't renew
-    //   since it copies the previous charge, and there is none.
-    // Once the subscription has a charge, onCaptureCompleted renews it and this does nothing.
+    // Records a subscription payment if it didn't get run in the happy path:
+    // - if the browser's call to captureSubscription fails or never happens (tab closed, network error)
+    // - then a later payment won't renew because onCaptureCompleted tries to copy the previous charge,
+    //   and there isn't one to copy. This records that payment too.
+    // Once this succeeds, or if the original captureSubscription succeeded, then this method does nothing
+    // and onCaptureCompleted will renew it.
     // Waits first, to give captureSubscription and onCaptureCompleted time to record it.
     def recordMissingSubscriptionPayment(capture: PayPalCapture): Funit =
       capture.subscriptionId.so: subId =>
