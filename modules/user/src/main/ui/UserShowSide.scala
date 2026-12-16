@@ -24,6 +24,7 @@ final class UserShowSide(helpers: Helpers):
       val isPuzzle = pk == PerfKey.puzzle
       a(
         dataIcon := pk.perfIcon,
+        attr("data-perf") := pk.toString,
         title := pk.perfDesc.txt(),
         cls := List(
           "empty" -> perf.latest.isEmpty,
