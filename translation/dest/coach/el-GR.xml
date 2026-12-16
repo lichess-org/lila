@@ -24,6 +24,7 @@
   <string name="teachingMethod">Μέθοδοι διδασκαλίας</string>
   <string name="publicStudies">Δημόσιες μελέτες</string>
   <string name="youtubeVideos">Βίντεο στο YouTube</string>
+  <string name="allRegions">Όλες οι περιοχές</string>
   <string name="lastLogin">Τελευταία σύνδεση</string>
   <string name="lichessRating">Βαθμολογία στο Lichess</string>
 </resources>
