@@ -49,6 +49,7 @@ final class PlanWebhook(api: PlanApi)(using Executor):
           lila.mon.plan.webhook("payPal", event.tpe).increment()
           payPalLogger.info:
             s"${event.tpe}: ${event.id} / ${event.resourceTpe}: ${event.resourceId} / ${event.showResource}"
+          recordMissingSubscriptionPayment(event)
           event.tpe match
             case "PAYMENT.CAPTURE.COMPLETED" =>
               Json
@@ -86,3 +87,10 @@ final class PlanWebhook(api: PlanApi)(using Executor):
                 .flatMapz(api.cancel)
 
             case _ => funit
+
+  private def recordMissingSubscriptionPayment(event: PayPalEvent): Unit =
+    if event.tpe == "PAYMENT.SALE.COMPLETED" then
+      event.resource
+        .asOpt[PayPalSale]
+        .foreach: sale =>
+          api.payPal.recordMissingSubscriptionPayment(sale.toCapture)
