@@ -66,6 +66,7 @@ Den beskrivs i avsnitt 3. (d) av %2$s:
 Se %3$s för detta drag för lite övning med det.</string>
   <string name="goodIntroduction">bra introduktion</string>
   <string name="lichessTraining">Lichess-träning</string>
+  <string name="watchIMRosenCheckmate">Se Internationell mästare Eric Rosen göra schackmatt &lt;a href=\'%s\' target=\'_blank\'&gt;en passant&lt;/a&gt;.</string>
   <string name="threefoldRepetition">Dragupprepning</string>
   <string name="threefoldRepetitionExplanation">Om en position inträffar tre gånger kan spelare göra anspråk på remi för %1$s. Lichess implementerar de officiella FIDE-reglerna, som beskrivs i artikel 9.2 i %2$s.</string>
   <string name="threefoldRepetitionLowerCase">dragupprepning</string>
@@ -167,6 +168,8 @@ Vi visar en röd mute-ikon för att uppmärksama dig när det här händer. Du k
 3. Klicka på Cookies och webbplatsbehörigheter
 4. Bläddra ner och klicka på Media autouppspelning
 5. Lägg till lichess.org på tillåtet</string>
+  <string name="makeBotTitle">Gör en bot på Lichess?</string>
+  <string name="makeBotDescription">För att lära sig hur att skapa en &lt;a href=\'%1$s\'&gt;anpassad schackbot&lt;/a&gt; för att spela på Lichess, vänligen läs &lt;a href=\'%2$s\'&gt;detta blogginlägg om att skapa bottar&lt;/a&gt;.</string>
   <string name="stopMyselfFromPlaying">Hindra mig själv från att spela?</string>
   <string name="mentalHealthCondition">fristående psykiskt hälsotillstånd</string>
   <string name="lichessUserstyles">Lichess användarprofiler</string>
