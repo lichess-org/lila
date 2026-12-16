@@ -135,9 +135,11 @@ private object HttpFilter:
     val isApiAgent = !client.isMobile && !client.isLichobile && {
       HTTPRequest.isApi(req) || req.path.endsWith(".pgn")
     }
-    isApiAgent.option(apiAgent(HTTPRequest.userAgent(req)))
+    isApiAgent.option:
+      val ua = apiAgent(HTTPRequest.userAgent(req).value)
+      (ua == "mozilla").so(HTTPRequest.origin(req).map(_.value).map(apiAgent)) | "browser"
 
-  def apiAgent(ua: UserAgent): String = ua.value
+  def apiAgent(str: String): String = str
     .dropWhile(!_.isLetterOrDigit)
     .takeWhile(c => c.isLetterOrDigit || " -_.".contains(c))
     .filterNot(_.isDigit)
