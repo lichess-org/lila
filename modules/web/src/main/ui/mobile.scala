@@ -64,7 +64,7 @@ def mobile(helpers: Helpers)(using Translate) =
       "applicationCategory" -> "GameApplication",
       "url" -> routeUrl(routes.Main.app),
       "releaseNotes" -> "https://github.com/lichess-org/mobile/releases",
-      "screenshot" -> assetPath("images/mobile/lichess-mobile-screen.webp"),
+      "screenshot" -> assetFullUrl("images/mobile/lichess-mobile-screen.webp"),
       "offers" -> List(
         storeOffer("Google Play", StaticContent.mobileAndroidUrl),
         storeOffer("F-Droid", StaticContent.mobileFdroidUrl),
