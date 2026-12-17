@@ -69,12 +69,6 @@ def mobile(helpers: Helpers)(using Translate) =
         storeOffer("Google Play", StaticContent.mobileAndroidUrl),
         storeOffer("F-Droid", StaticContent.mobileFdroidUrl),
         storeOffer("App Store", StaticContent.mobileIosUrl)
-      ),
-      // weighted average of the App Store and Google Play ratings, as of 2026-10-08
-      "aggregateRating" -> Json.obj(
-        "@type" -> "AggregateRating",
-        "ratingValue" -> 4.2,
-        "ratingCount" -> 2895
       )
     )
 
