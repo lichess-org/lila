@@ -468,6 +468,8 @@ final class PlanApi(
               s"Recorded missing payment of paypal subscription $subId from webhook: ${user.username} $money"
       yield ()
 
+    def onSaleCompleted(sale: PayPalSale) = onCaptureCompleted(sale.toCapture)
+
     // only used for automatically renewing subscription charges
     def onCaptureCompleted(capture: PayPalCapture) =
       capture.subscriptionId.map { subId =>

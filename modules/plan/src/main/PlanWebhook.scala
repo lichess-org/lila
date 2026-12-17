@@ -30,11 +30,9 @@ final class PlanWebhook(api: PlanApi)(using Executor):
             stripeLogger.debug(s"$name $id ${Json.stringify(data).take(100)}")
             name match
               case "customer.subscription.deleted" =>
-                val sub = data.asOpt[StripeSubscription].err(s"Invalid subscription $data")
-                api.stripe.onSubscriptionDeleted(sub)
+                withJson(data, stripeLogger, "subscription.deleted")(api.stripe.onSubscriptionDeleted)
               case "charge.succeeded" =>
-                val charge = data.asOpt[StripeCharge].err(s"Invalid charge $data")
-                api.stripe.onCharge(charge)
+                withJson(data, stripeLogger, "charge.succeeded")(api.stripe.onCharge)
               case _ => funit
           )
 
@@ -52,45 +50,30 @@ final class PlanWebhook(api: PlanApi)(using Executor):
           recordMissingSubscriptionPayment(event)
           event.tpe match
             case "PAYMENT.CAPTURE.COMPLETED" =>
-              Json
-                .fromJson[PayPalCapture](event.resource)
-                .fold(
-                  _ =>
-                    payPalLogger.error:
-                      s"Unreadable PayPalCapture ${event.showResource}"
-                    funit
-                  ,
-                  capture =>
-                    fuccess:
-                      api.payPal.onCaptureCompleted(capture)
-                )
+              withJson(event.resource, payPalLogger, "paypal.capture")(api.payPal.onCaptureCompleted)
             case "PAYMENT.SALE.COMPLETED" =>
-              Json
-                .fromJson[PayPalSale](event.resource)
-                .fold(
-                  _ =>
-                    payPalLogger.error(s"Unreadable PayPalSale ${event.showResource}")
-                    funit
-                  ,
-                  sale =>
-                    fuccess {
-                      api.payPal.onCaptureCompleted(sale.toCapture)
-                    }
-                )
+              withJson(event.resource, payPalLogger, "paypal.sale")(api.payPal.onSaleCompleted)
             case "BILLING.SUBSCRIPTION.ACTIVATED" => funit
             case "BILLING.SUBSCRIPTION.CANCELLED" =>
               event.resourceId
-                .map(
-                  PayPalSubscriptionId.apply
-                )
+                .map(PayPalSubscriptionId.apply)
                 .so(api.payPal.subscriptionUser)
                 .flatMapz(api.cancel)
 
             case _ => funit
 
   private def recordMissingSubscriptionPayment(event: PayPalEvent): Unit =
-    if event.tpe == "PAYMENT.SALE.COMPLETED" then
-      event.resource
-        .asOpt[PayPalSale]
-        .foreach: sale =>
-          api.payPal.recordMissingSubscriptionPayment(sale.toCapture)
+    for
+      sale <- event.resource.asOpt[PayPalSale]
+      if event.tpe == "PAYMENT.SALE.COMPLETED"
+    do api.payPal.recordMissingSubscriptionPayment(sale.toCapture)
+
+  private def withJson[A: Reads](js: JsValue, logger: lila.log.Logger, name: String)(f: A => Funit): Funit =
+    js.validate[A]
+      .fold(
+        err =>
+          logger.error(s"Unreadable $name $err $js")
+          funit
+        ,
+        f
+      )
