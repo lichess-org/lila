@@ -89,44 +89,50 @@ final class PlanApi(
 
     def getEvent = stripeClient.getEvent
 
-    def onCharge(stripeCharge: StripeCharge): Funit = for
-      patronOption <- customerIdPatron(stripeCharge.customer)
-      giftTo <- stripeCharge.giftTo.so(userApi.byId)
-      money = stripeCharge.amount.toMoney(stripeCharge.currency)
-      usd <- currencyApi.toUsd(money)
-      proxy <- stripeCharge.ip.traverse(ip2proxy.ofIp)
-      charge = Charge.make(
-        userId = patronOption.map(_.userId),
-        giftTo = giftTo.map(_.id),
-        stripe = Charge.Stripe(stripeCharge.id, stripeCharge.customer).some,
-        money = money,
-        usd = usd | Usd(0)
-      )
-      isLifetime <- pricingApi.isLifetime(money)
-      _ <- addCharge(charge, stripeCharge.country)
-      _ <- patronOption match
+    def onCharge(stripeCharge: StripeCharge): Funit =
+      stripeCharge.customer match
         case None =>
-          logger.info(s"Charged anon customer $charge")
+          logger.info(s"Charge without customer: ${stripeCharge.id} ${~stripeCharge.description}")
           funit
-        case Some(prevPatron) =>
-          logger.info(s"Charged proxy:${proxy.flatMap(_.name)} $charge $prevPatron")
-          userApi.byId(prevPatron.userId).orFail(s"Missing user for $prevPatron").flatMap { user =>
-            giftTo match
-              case Some(to) => gift(user, to, money)
+        case Some(customerId) =>
+          for
+            patronOption <- customerIdPatron(customerId)
+            giftTo <- stripeCharge.giftTo.so(userApi.byId)
+            money = stripeCharge.amount.toMoney(stripeCharge.currency)
+            usd <- currencyApi.toUsd(money)
+            proxy <- stripeCharge.ip.traverse(ip2proxy.ofIp)
+            charge = Charge.make(
+              userId = patronOption.map(_.userId),
+              giftTo = giftTo.map(_.id),
+              stripe = Charge.Stripe(stripeCharge.id, customerId).some,
+              money = money,
+              usd = usd | Usd(0)
+            )
+            isLifetime <- pricingApi.isLifetime(money)
+            _ <- addCharge(charge, stripeCharge.country)
+            _ <- patronOption match
               case None =>
-                for
-                  customer <- stripeClient.getCustomer(stripeCharge.customer)
-                  freq = if customer.exists(_.renew) then Freq.Monthly else Freq.Onetime
-                  patron = prevPatron
-                    .copy(lastLevelUp = prevPatron.lastLevelUp.orElse(nowInstant.some))
-                    .levelUpIfPossible
-                    .expireInOneMonth(freq == Freq.Onetime)
-                  _ <- mongo.patron.update.one(bid(prevPatron.id), patron)
-                  _ <- setDbUserPlanOnCharge(user, prevPatron.canLevelUp)
-                  _ <- isLifetime.so(setLifetime(user))
-                yield ()
-          }
-    yield ()
+                logger.info(s"Charged anon customer $charge")
+                funit
+              case Some(prevPatron) =>
+                logger.info(s"Charged proxy:${proxy.flatMap(_.name)} $charge $prevPatron")
+                userApi.byId(prevPatron.userId).orFail(s"Missing user for $prevPatron").flatMap { user =>
+                  giftTo match
+                    case Some(to) => gift(user, to, money)
+                    case None =>
+                      for
+                        customer <- stripeClient.getCustomer(customerId)
+                        freq = if customer.exists(_.renew) then Freq.Monthly else Freq.Onetime
+                        patron = prevPatron
+                          .copy(lastLevelUp = prevPatron.lastLevelUp.orElse(nowInstant.some))
+                          .levelUpIfPossible
+                          .expireInOneMonth(freq == Freq.Onetime)
+                        _ <- mongo.patron.update.one(bid(prevPatron.id), patron)
+                        _ <- setDbUserPlanOnCharge(user, prevPatron.canLevelUp)
+                        _ <- isLifetime.so(setLifetime(user))
+                      yield ()
+                }
+          yield ()
 
     def onSubscriptionDeleted(sub: StripeSubscription): Funit =
       customerIdPatron(sub.customer).flatMapz { patron =>
