@@ -31,7 +31,10 @@ final class UserAnalysis(
       case _ => load(none, Standard)
 
   private def load(urlFen: Option[String], variant: Variant) = Open:
-    val inputFen: Option[Fen.Full] = urlFen.orElse(get("fen")).flatMap(readFen)
+    val inputFen: Option[Fen.Full] =
+      urlFen.orElse(get("fen")).flatMap(readFen).map: fen =>
+        if variant.fromPosition then lila.setup.ValidFen.normalizeFromPositionCastlingRights(fen)
+        else fen
     val chess960PositionNum: Option[Int] = variant.chess960.so:
       getInt("position").orElse: // no input fen or num defaults to standard start position
         Chess960.positionNumber(inputFen | variant.initialFen)
