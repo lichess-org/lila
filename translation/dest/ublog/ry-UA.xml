@@ -2,6 +2,10 @@
 <resources>
   <string name="best">Ліпші</string>
   <string name="all">Ушиткі</string>
+  <string name="byMonth">За місяць</string>
+  <string name="byTopic">По темі</string>
+  <string name="myLikes">Облюбованоє</string>
+  <string name="myBlog">Муй блоґ</string>
   <string name="xBlog">Блоґ %s</string>
   <string name="newPost">Нова публікація</string>
   <string name="editYourBlogPost">Перемінити свою публікацію</string>
@@ -40,6 +44,11 @@
   <string name="imageCredit">Права на образчик</string>
   <string name="deleteBlog">Докус стерти сю публікацію</string>
   <string name="selectPostTopics">Уберіт тему свої публікації</string>
+  <string name="topicChess">Шахматы</string>
+  <string name="topicPuzzle">Задача</string>
+  <string name="topicTactics">Тактікы</string>
+  <string name="topicStrategy">Стратеґія</string>
+  <string name="topicPosts">%s вукладовань</string>
   <string name="safeAndRespectfulContent">Указуйте лем безопасный контент и контент, што честує вшыткых. Не копіруйте чужоє.</string>
   <string name="inappropriateContentAccountClosed">Через нелагодный контент можут закрыти вам акаунт.</string>
   <string name="blogTips">Наші прості тіпы, як писати добрі публікації</string>

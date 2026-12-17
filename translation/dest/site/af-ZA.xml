@@ -438,7 +438,6 @@ rekenaar analise, kletskamer en deelbare URL te kry.</string>
   <string name="openTournaments">Oop toernooie</string>
   <string name="duration">Duur</string>
   <string name="winner">Wenner</string>
-  <string name="createANewTournament">Skep \'n nuwe toernooi</string>
   <string name="tournamentCalendar">Toernooidagboek</string>
   <string name="conditionOfEntry">Inskrywing vereistes:</string>
   <string name="advancedSettings">Gevorderde instellings</string>
@@ -610,8 +609,6 @@ rekenaar analise, kletskamer en deelbare URL te kry.</string>
   <string name="onlyFriends">Slegs vriende</string>
   <string name="menu">Kieslys</string>
   <string name="castling">Kastelering</string>
-  <string name="whiteCastlingKingside">Wit O-O</string>
-  <string name="blackCastlingKingside">Swart O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s forum plasing</item>
     <item quantity="other">%s forum plasings</item>
@@ -635,7 +632,6 @@ rekenaar analise, kletskamer en deelbare URL te kry.</string>
   <string name="host">Gasheer</string>
   <string name="hostColorX">Gasheer kleur: %s</string>
   <string name="createdSimuls">Nuwe simuls</string>
-  <string name="hostANewSimul">Bied \'n nuwe simul aan</string>
   <string name="noSimulFound">Simul nie gevind nie</string>
   <string name="noSimulExplanation">Dit gelyktydige uitstalling(simul) bestaan ​​nie.</string>
   <string name="returnToSimulHomepage">Terug na simul tuisblad</string>

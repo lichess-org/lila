@@ -501,7 +501,6 @@
   <string name="openTournaments">Адкрытыя турніры</string>
   <string name="duration">Працягласць</string>
   <string name="winner">Пераможца</string>
-  <string name="createANewTournament">Стварыць новы турнір</string>
   <string name="tournamentCalendar">Каляндар турніру</string>
   <string name="conditionOfEntry">Умовы ўваходу:</string>
   <string name="advancedSettings">Дадатковыя налады</string>
@@ -674,8 +673,6 @@
   <string name="onlyFriends">Толькі сябрам</string>
   <string name="menu">Меню</string>
   <string name="castling">Ракіроўка</string>
-  <string name="whiteCastlingKingside">Белыя O-O</string>
-  <string name="blackCastlingKingside">Чорныя O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s допіс на форуме</item>
     <item quantity="few">%s допісы на форуме</item>
@@ -701,7 +698,6 @@
   <string name="host">Арганізатар</string>
   <string name="hostColorX">Колер арганізатара: %s</string>
   <string name="createdSimuls">Нядаўна створаныя сеансы</string>
-  <string name="hostANewSimul">Арганізаваць новы сеанс</string>
   <string name="noSimulFound">Сеанс не знойдзены</string>
   <string name="noSimulExplanation">Не атрымалася знайсці такі сеанс.</string>
   <string name="returnToSimulHomepage">Вярнуцца да асноўнай старонкі сеансу</string>

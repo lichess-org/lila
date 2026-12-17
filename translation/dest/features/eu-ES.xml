@@ -14,7 +14,7 @@
   <string name="chessInsights">Zure xakearen ikuspegia (zure jokoaren analisi xehea)</string>
   <string name="allChessBasicsLessons">Oinarrizko irakaspenak</string>
   <string name="tacticalPuzzlesFromUserGames">Partidetan oinarritutako ariketak</string>
-  <string name="personalOpeningExplorerX">%1$s (%2$sn ere funtzionatzen du)</string>
+  <string name="personalOpeningExplorerX">%1$s (%2$s(e)n ere funtzionatzen du)</string>
   <string name="personalOpeningExplorer">Irekiera pertsonalen aztertzailea</string>
   <string name="globalOpeningExplorerInNbGames">Irekieren aztertzailea (%s partida!)</string>
   <string name="endgameTablebase">7 piezako finalen taula</string>
@@ -23,7 +23,7 @@
   <string name="lightOrDarkThemeCustomBoardsPiecesAndBackground">Itxura argia/iluna, taula, pieza eta atzeko-plano pertsonalizagarriak</string>
   <string name="ultraBulletBulletBlitzRapidClassicalAndCorrespondenceChess">Xake ultra-azkarra, azkarra, aktiboa, klasikoa, posta-bidezkoa</string>
   <string name="allFeaturesToCome">Ezaugarri berri asko, betiko!</string>
-  <string name="landscapeSupportOnApp">iPhone eta Android telefono eta talbetak, bista horizontala</string>
+  <string name="landscapeSupportOnApp">iPhone eta Android telefono eta tabletak, bista horizontala</string>
   <string name="everybodyGetsAllFeaturesForFree">Bai, kontu biek ezaugarri berberak dituzte!</string>
   <string name="weBelieveEveryChessPlayerDeservesTheBest">Xake jokalari orok onena merezi duela uste dugu, eta beraz:</string>
   <string name="allFeaturesAreFreeForEverybody">Ezaugarri guztiak doan dira, guztiontzat eta betiko!</string>

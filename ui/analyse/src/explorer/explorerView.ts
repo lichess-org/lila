@@ -81,7 +81,9 @@ const bigNumberFormatter =
   window.Intl && Intl.NumberFormat ? new Intl.NumberFormat(displayLocale, { notation: 'compact' }) : null;
 
 const playerText = (player: OpeningPlayer, showRatings: boolean) =>
-  (player.title ? player.title + ' ' : '') + player.name + (showRatings ? ` (${player.rating})` : '');
+  (player.title ? player.title + ' ' : '') +
+  player.name +
+  (showRatings && player.rating ? ` (${player.rating})` : '');
 
 function moveStatsTooltip(ctrl: AnalyseCtrl, move: OpeningMoveStats): string {
   if (!move.uci) return 'Total';
@@ -119,37 +121,54 @@ function showGameTable(ctrl: AnalyseCtrl, fen: FEN, title: string, games: Openin
           const $tr = $(e.target as HTMLElement).parents('tr');
           if (!$tr.length) return;
           const id = $tr.data('id');
-          if (ctrl.study?.members.canContribute()) {
+          if (!id) window.open($tr.data('url'), '_blank');
+          else if (ctrl.study?.members.canContribute()) {
             ctrl.explorer.gameMenu(id);
             ctrl.redraw();
           } else openGame(ctrl, id);
         },
       }),
       games.map(game =>
-        openedId === game.id
-          ? gameActions(ctrl, game)
-          : hl('tr', { key: game.id, attrs: { 'data-id': game.id, 'data-uci': game.uci || '' } }, [
-              ctrl.explorer.opts.showRatings &&
+        game.id && openedId === game.id
+          ? gameActions(ctrl, game.id, game)
+          : hl(
+              'tr',
+              {
+                key: game.id || game.url,
+                attrs: game.id
+                  ? { 'data-id': game.id, 'data-uci': game.uci || '' }
+                  : {
+                      'data-url': game.url,
+                      'data-uci': game.uci || '',
+                      title: [game.broadcastName, game.round].filter(Boolean).join(', '),
+                    },
+              },
+              [
+                ctrl.explorer.opts.showRatings &&
+                  hl(
+                    'td.game-rating',
+                    [game.white, game.black].map(p => hl('div', p.rating)),
+                  ),
                 hl(
-                  'td.game-rating',
-                  [game.white, game.black].map(p => hl('div', p.rating)),
+                  'td.game-players',
+                  [game.white, game.black].map(p =>
+                    hl('div', [
+                      p.title
+                        ? hl('span.utitle', { attrs: { 'data-bot': p.title === 'BOT' } }, p.title + '\xa0')
+                        : null,
+                      p.name,
+                    ]),
+                  ),
                 ),
-              hl(
-                'td',
-                [game.white, game.black].map(p =>
-                  hl('div', [
-                    p.title
-                      ? hl('span.utitle', { attrs: { 'data-bot': p.title === 'BOT' } }, p.title + '\xa0')
-                      : null,
-                    p.name,
-                  ]),
-                ),
-              ),
-              hl('td', showResult(game.winner)),
-              hl('td.game-date', game.month || game.year),
-              !isMasters &&
-                hl('td.game-type', game.speed && icon(perfIcons[game.speed])({ title: ucfirst(game.speed) })),
-            ]),
+                hl('td', showResult(game.winner)),
+                hl('td.game-date', game.month || game.year),
+                !isMasters &&
+                  hl(
+                    'td.game-type',
+                    game.speed && icon(perfIcons[game.speed])({ title: ucfirst(game.speed) }),
+                  ),
+              ],
+            ),
       ),
     ),
   ]);
@@ -163,24 +182,20 @@ function openGame(ctrl: AnalyseCtrl, gameId: string) {
   window.open(url, '_blank');
 }
 
-function gameActions(ctrl: AnalyseCtrl, game: OpeningGame): VNode {
+function gameActions(ctrl: AnalyseCtrl, id: string, game: OpeningGame): VNode {
   const send = (insert: boolean) => {
-    ctrl.study!.explorerGame(game.id, insert);
+    ctrl.study!.explorerGame(id, insert);
     ctrl.explorer.gameMenu(null);
     ctrl.redraw();
   };
-  return hl('tr', { key: game.id + '-m' }, [
+  return hl('tr', { key: id + '-m' }, [
     hl('td.game_menu', { attrs: { colspan: ctrl.explorer.db() === 'masters' ? 4 : 5 } }, [
       hl(
         'div.game_title',
         `${playerText(game.white, false)} - ${playerText(game.black, false)}, ${showResult(game.winner).text}, ${game.year}`,
       ),
       hl('div.menu', [
-        hl(
-          'a.text',
-          { attrs: dataIcon(licon.Eye), hook: bind('click', () => openGame(ctrl, game.id)) },
-          'View',
-        ),
+        hl('a.text', { attrs: dataIcon(licon.Eye), hook: bind('click', () => openGame(ctrl, id)) }, 'View'),
         ctrl.study &&
           hl(
             'a.text',
@@ -300,6 +315,7 @@ const explorerTitle = (ctrl: AnalyseCtrl) => {
   const configOpened = config.data.open();
   const playerName = config.data.playerName.value();
   const masterDbExplanation = i18n.site.masterDbExplanation(2200, '1952', '2026-01');
+  const broadcastsDbExplanation = 'OTB games from Lichess broadcasts (experimental)';
   const db = explorer.db();
   const data = explorer.current();
   const queuePosition = data && isOpening(data) && data.queuePosition;
@@ -378,6 +394,10 @@ const explorerTitle = (ctrl: AnalyseCtrl) => {
           },
           i18n.site.player,
         ),
+    explorer.config.allDbs.includes('broadcasts') &&
+      (db === 'broadcasts'
+        ? active([hl('strong', 'Broadcasts'), ' database'], broadcastsDbExplanation, licon.RadioTower)
+        : otherLink('Broadcasts', broadcastsDbExplanation)),
     hl('button.fbt.toconf', {
       attrs: {
         'aria-label': configOpened ? 'Close configuration' : 'Open configuration',

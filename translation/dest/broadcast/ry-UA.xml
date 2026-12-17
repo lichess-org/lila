@@ -19,9 +19,22 @@
   <string name="deleteRound">Стерти сю рунду</string>
   <string name="deleteAllGamesOfThisRound">Стерти вшыткі бавкы сьої рунды. Жерело має быти актівным, обы учинити їх щи раз.</string>
   <string name="age">Рокы</string>
+  <string name="unrated">Нерейтінґові</string>
+  <string name="teams">Клубы</string>
+  <string name="boards">Дощкы</string>
+  <string name="overview">Обник</string>
+  <string name="score">Очок</string>
+  <string name="matches">Партії</string>
+  <string name="roundX">Раунд %s</string>
   <string name="openTournament">Удкрытый</string>
+  <string name="womenTournament">Жоны</string>
   <string name="menTournament">Мужі</string>
+  <string name="girlsTournament">Дівкы</string>
   <string name="boysTournament">Хлопы</string>
+  <string name="openUnderXAgeTournament">Удкрыти До%s</string>
+  <string name="boysUnderXAgeTournament">Хлопы До%s</string>
+  <string name="finals">Фіналы</string>
+  <string name="gameX">Партія %s</string>
   <string name="underXAgeTournament" comment="%s is the maximum age set by the organiser for a tournament. e.g.  'U18' will mean it is an tournament for under-18 years.  Please use your language's conventions in sporting activities for how the 'U' should be translated and keep it short.">До%s</string>
   <string name="underXEloTournament" comment="%s is the maximum Elo rating set by the organiser for a tournament.  e.g. 'U2000' will mean it is an tournament for players with Elo under 2000.  Please use your language's conventions in sporting activities for how the 'U' should be translated and keep it short.">До%s</string>
 </resources>

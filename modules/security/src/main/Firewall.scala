@@ -4,26 +4,20 @@ import play.api.libs.ws.DefaultBodyReadables.*
 import play.api.libs.ws.StandaloneWSClient
 
 import lila.core.net.{ ipAddress, IpAddress }
-import lila.db.dsl.{ *, given }
 
 final class Firewall(
-    coll: Coll,
     config: SecurityConfig,
     scheduler: Scheduler,
     ws: StandaloneWSClient
 )(using mode: play.api.Mode)(using Executor):
 
-  private var current: Set[String] = Set.empty
   private var proxies: Set[IpAddress] = Set.empty
-
-  scheduler.scheduleOnce(49.seconds):
-    loadFromDb()
 
   if mode.isProd then
     scheduler.scheduleWithFixedDelay(47.seconds, 15.minutes): () =>
       blockProxyScrapeIps()
 
-  def blocksIp(ip: IpAddress): Boolean = current.contains(ip.value) || proxies.contains(ip)
+  def blocksIp(ip: IpAddress): Boolean = proxies.contains(ip)
 
   def blocks(req: Req): Boolean =
     val v = blocksIp(lila.common.HTTPRequest.ipAddress(req))
@@ -32,30 +26,11 @@ final class Firewall(
 
   def accepts(req: Req): Boolean = !blocks(req)
 
-  def blockIps(ips: Iterable[IpAddress]): Funit = ips.nonEmpty.so:
-    for
-      _ <- ips.toList.sequentiallyVoid: ip =>
-        coll.update.one(
-          bid(ip),
-          bdoc("_id" -> ip, "date" -> nowInstant),
-          upsert = true
-        )
-      _ <- loadFromDb()
-    yield ()
-
-  def unblockIps(ips: Iterable[IpAddress]): Funit = ips.nonEmpty.so:
-    for _ <- coll.delete.one(inIds(ips)) yield loadFromDb()
-
-  private def loadFromDb(): Funit =
-    coll.distinctEasy[String, Set]("_id", emptyBdoc).map { ips =>
-      current = ips
-      lila.mon.security.firewall.ip.update(ips.size)
-    }
-
   private def blockProxyScrapeIps() =
     fetchProxyScrapeIps().map:
       case Right(ips) =>
         logger.info(s"Firewall: blocking ${ips.size} IPs from proxyscrape")
+        lila.mon.security.firewall.ip.update(ips.size)
         proxies = ips
       case Left(status) =>
         logger.warn:

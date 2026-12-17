@@ -491,7 +491,6 @@ Amikoj ludantaj: %2$s</string>
   <string name="duration">Daŭro</string>
   <string name="winner">Venkinto</string>
   <string name="standings">Pozicioj</string>
-  <string name="createANewTournament">Krei novan turniron</string>
   <string name="tournamentCalendar">Turnira kalendaro</string>
   <string name="conditionOfEntry">Kondiĉo de eniro:</string>
   <string name="advancedSettings">Spertulaj agordoj</string>
@@ -683,8 +682,6 @@ Amikoj ludantaj: %2$s</string>
   <string name="onlyFriends">Nur amikoj</string>
   <string name="menu">Menuo</string>
   <string name="castling">Arokado</string>
-  <string name="whiteCastlingKingside">Blanko O-O</string>
-  <string name="blackCastlingKingside">Nigro O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s Forumaj Afiŝoj</item>
     <item quantity="other">%s Forumaj Afiŝoj</item>
@@ -712,7 +709,6 @@ Amikoj ludantaj: %2$s</string>
   <string name="hostColorX">Koloro de gastiganto: %s</string>
   <string name="yourPendingSimuls">Viaj okazontaj samtempludoj</string>
   <string name="createdSimuls">Antaŭ nelonge kreitaj samtempludoj</string>
-  <string name="hostANewSimul">Gastigi novan samtempludon</string>
   <string name="signUpToHostOrJoinASimul">Subscribi por gastigi aŭ aliĝi samtempludon</string>
   <string name="noSimulFound">Ne trovis samtempludon</string>
   <string name="noSimulExplanation">Ĉi tiu samtempluda ekspocizio ne ekzistas.</string>

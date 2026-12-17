@@ -54,6 +54,7 @@ class Context(
   def updatePref(f: Update[Pref]) = new Context(req, lang, loginContext, f(pref))
   def fullAuthOrScope(s: OAuthScope.Selector) = isFullAuth || scopes.has(s)
   lazy val translate = Translate(lila.i18n.Translator, lang)
+  lazy val seed = scalalib.ThreadLocalRandom.nextString(8)
 
 object Context:
   export lila.api.{ Context, BodyContext, LoginContext, PageContext, EmbedContext }

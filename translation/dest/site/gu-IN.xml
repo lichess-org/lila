@@ -461,7 +461,6 @@
   <string name="duration">અવધિ</string>
   <string name="winner">વિજેતા</string>
   <string name="standings">ક્રમ</string>
-  <string name="createANewTournament">નવી પ્રતિયોગિતા બનાવો</string>
   <string name="tournamentCalendar">પ્રતિયોગિતા કૅલેન્ડર</string>
   <string name="conditionOfEntry">પ્રવેશ માટેની જરૂરિયાતો:</string>
   <string name="advancedSettings">વિગતવાર સેટિંગ્સ</string>
@@ -636,8 +635,6 @@
   <string name="onlyFriends">ફક્ત મિત્રો</string>
   <string name="menu">મેનુ</string>
   <string name="castling">કેસલિંગ</string>
-  <string name="whiteCastlingKingside">સફેદ O-O</string>
-  <string name="blackCastlingKingside">કાળો O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">એક
 %s ફોરમ પોસ્ટ</item>
@@ -664,7 +661,6 @@
   <string name="hostColorX">યજમાન રંગ: %s</string>
   <string name="yourPendingSimuls">તમારા બાકી સિમ્યુલ્સ</string>
   <string name="createdSimuls">નવા બનાવેલા સિમ્યુલ્સ</string>
-  <string name="hostANewSimul">એક નવું સિમુલ હોસ્ટ કરો</string>
   <string name="signUpToHostOrJoinASimul">હોસ્ટ કરવા માટે સાઇન અપ કરો અથવા સિમુલમાં જોડાઓ</string>
   <string name="noSimulFound">સિમુલ મળ્યું નથી</string>
   <string name="noSimulExplanation">આ એક સાથે પ્રદર્શન અસ્તિત્વમાં નથી.</string>

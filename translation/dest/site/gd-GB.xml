@@ -165,7 +165,6 @@
   <string name="openTournaments">Fèill-chluichean fosgailte</string>
   <string name="duration">Faid</string>
   <string name="winner">Buannaiche</string>
-  <string name="createANewTournament">Cruthaich fèill-chluich ùr</string>
   <string name="join">Gabh pàirt ann</string>
   <string name="withdraw">Cùlaich</string>
   <string name="points">Puingean</string>
@@ -250,8 +249,6 @@
   <string name="ifRatingIsPlusMinusX">Ma tha an rangachadh ± %s</string>
   <string name="onlyFriends">Caraidean a-mhàin</string>
   <string name="menu">Clàr-taice</string>
-  <string name="whiteCastlingKingside">Geal O-O</string>
-  <string name="blackCastlingKingside">Dubh O-O</string>
   <string name="tpTimeSpentPlaying">Ùine a\' cluich: %s</string>
   <string name="watchGames">Coimhead geamannan</string>
   <string name="tpTimeSpentOnTV">Ùine air tbh: %s</string>

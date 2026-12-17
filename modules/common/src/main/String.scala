@@ -1,11 +1,9 @@
 package lila.common
 
-import play.api.libs.json.*
-import scalalib.StringUtils.{ escapeHtmlRaw, safeJsonString }
+import scalalib.StringUtils.escapeHtmlRaw
 import scalatags.Text.all.*
 
 import lila.core.config.NetDomain
-import lila.core.data.SafeJsonStr
 
 object String:
 
@@ -76,36 +74,3 @@ object String:
       val escaped = Html(escapeHtmlRaw(text))
       if RawHtml.hasMarkdownLinks(escaped) then nl2brUnsafe(RawHtml.markdownLinksWithBareLinks(escaped).value)
       else richText(text)
-
-    def safeJsonValue(jsValue: JsValue): SafeJsonStr = SafeJsonStr:
-      val sb = java.lang.StringBuilder()
-      val stack = scala.collection.mutable.ArrayDeque.empty[JsValue | String]
-      stack += jsValue
-      while stack.nonEmpty do
-        stack.removeLast() match
-          case s: String => sb.append(s)
-          case JsNull => sb.append("null")
-          case JsString(s) => sb.append(safeJsonString(s))
-          case JsNumber(n) => sb.append(n.toString)
-          case JsFalse => sb.append("false")
-          case JsTrue => sb.append("true")
-          case JsArray(items) =>
-            // Push in reverse so LIFO pops yield: [ item0 , item1 , … ]
-            // A comma precedes every item except the one pushed last (item0).
-            stack += "]"
-            var rest = false
-            items.reverseIterator.foreach: item =>
-              if rest then stack += ","
-              stack += item
-              rest = true
-            stack += "["
-          case JsObject(fields) =>
-            stack += "}"
-            var rest = false
-            fields.toSeq.reverseIterator.foreach: (k, v) =>
-              if rest then stack += ","
-              stack += v
-              stack += s"${safeJsonString(k)}:"
-              rest = true
-            stack += "{"
-      sb.toString

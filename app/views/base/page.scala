@@ -1,9 +1,9 @@
 package views.base
 
 import scalalib.StringUtils.escapeHtmlRaw
+import scalalib.json.Json.safeStringify
 
 import lila.app.UiEnv.{ *, given }
-import lila.common.String.html.safeJsonValue
 import lila.mon.extensions.*
 import lila.ui.{ PageFlags, RenderedPage }
 
@@ -56,51 +56,53 @@ object page:
         style := htmlStyle,
         topComment,
         head(
-          charset,
-          viewport,
-          metaCsp(p.csp.map(_(defaultCsp))),
-          metaThemeColor,
-          st.headTitle:
-            val prodTitle = p.fullTitle | s"${p.title} • $siteName"
-            if env.mode.isProd then prodTitle
-            else s"${ctx.me.so(_.username.value + " ")} $prodTitle"
-          ,
-          cssTag("lib.theme.all"),
-          cssTag("site"),
-          pref.is3d.option(cssTag("lib.board-3d")),
-          ctx.data.inquiry.isDefined.option(cssTag("mod.inquiry")),
-          ctx.impersonatedBy.isDefined.option(cssTag("mod.impersonate")),
-          ctx.blind.option(cssTag("bits.blind")),
-          p.cssKeys.map(cssTag),
-          meta(
-            content := p.openGraph.fold(trans.site.siteDescription.txt())(o => o.description),
-            name := "description"
-          ),
-          link(rel := "mask-icon", href := staticAssetPath("logo/lichess.svg"), attr("color") := "black"),
-          favicons,
-          (p.flags(PageFlags.noRobots) || !netConfig.crawlable).option(noRobots),
-          noTranslate,
-          p.openGraph.map(lila.web.ui.OpenGraph.render),
-          atomLinkTag.tupled(p.atomLink | dailyNewsAtom),
-          pref.isTransparentBg
-            .option(pref.bgImgUrl)
-            .map: loc =>
-              val url =
-                if loc.startsWith("/assets/") then assetPath(loc.drop(8))
-                else escapeHtmlRaw(loc).replace("&amp;", "&")
-              raw:
-                s"""<style id="bg-data">html.transp::before{background-image:url("$url");opacity:calc(var(---bg-opacity)/100);}</style>"""
-          ,
-          fontsPreload,
-          boardPreload,
-          manifests,
-          p.withHrefLangs.map(hrefLangs),
-          sitePreload(p.i18nModules, ctx.data.inquiry.isDefined.option(Esm("mod.inquiry")) :: allModules),
-          lichessFontFaceCss,
-          pieceSetImages.load(ctx.pref.currentPieceSet.name),
-          (ctx.pref.bg === lila.pref.Pref.Bg.SYSTEM || ctx.pref.bg === lila.pref.Pref.Bg.SYSTEM_TRANSP || ctx.impersonatedBy.isDefined)
-            .so(systemThemeScript(ctx.nonce, ctx.pref.isTransparentBg))
-        ).pipe(p.transformHead),
+          frag(
+            charset,
+            viewport,
+            metaCsp(p.csp.map(_(defaultCsp))),
+            metaThemeColor,
+            st.headTitle:
+              val prodTitle = p.fullTitle | s"${p.title} • $siteName"
+              if env.mode.isProd then prodTitle
+              else s"${ctx.me.so(_.username.value + " ")} $prodTitle"
+            ,
+            cssTag("lib.theme.all"),
+            cssTag("site"),
+            pref.is3d.option(cssTag("lib.board-3d")),
+            ctx.data.inquiry.isDefined.option(cssTag("mod.inquiry")),
+            ctx.impersonatedBy.isDefined.option(cssTag("mod.impersonate")),
+            ctx.blind.option(cssTag("bits.blind")),
+            p.cssKeys.map(cssTag),
+            meta(
+              content := p.openGraph.fold(trans.site.siteDescription.txt())(o => o.description),
+              name := "description"
+            ),
+            link(rel := "mask-icon", href := staticAssetPath("logo/lichess.svg"), attr("color") := "black"),
+            favicons,
+            (p.flags(PageFlags.noRobots) || !netConfig.crawlable).option(noRobots),
+            noTranslate,
+            p.openGraph.map(lila.web.ui.OpenGraph.render),
+            atomLinkTag.tupled(p.atomLink | dailyNewsAtom),
+            pref.isTransparentBg
+              .option(pref.bgImgUrl)
+              .map: loc =>
+                val url =
+                  if loc.startsWith("/assets/") then assetPath(loc.drop(8))
+                  else escapeHtmlRaw(loc).replace("&amp;", "&")
+                raw:
+                  s"""<style id="bg-data">html.transp::before{background-image:url("$url");opacity:calc(var(---bg-opacity)/100);}</style>"""
+            ,
+            fontsPreload,
+            boardPreload,
+            manifests,
+            p.withHrefLangs.map(hrefLangs),
+            sitePreload(p.i18nModules, ctx.data.inquiry.isDefined.option(Esm("mod.inquiry")) :: allModules),
+            lichessFontFaceCss,
+            pieceSetImages.load(ctx.pref.currentPieceSet.name),
+            (ctx.pref.bg === lila.pref.Pref.Bg.SYSTEM || ctx.pref.bg === lila.pref.Pref.Bg.SYSTEM_TRANSP || ctx.impersonatedBy.isDefined)
+              .so(systemThemeScript(ctx.nonce, ctx.pref.isTransparentBg))
+          ).pipe(p.transformHead)
+        ),
         st.body(
           cls :=
             List(
@@ -134,7 +136,7 @@ object page:
           dataPieceSet := pref.currentPieceSet.name,
           dataBoard3d := pref.is3d.option(pref.currentTheme3d.name),
           dataPieceSet3d := pref.is3d.option(pref.currentPieceSet3d.name),
-          dataAnnounce := lila.web.AnnounceApi.get.map(a => safeJsonValue(a.json)),
+          dataAnnounce := lila.web.AnnounceApi.get.map(a => safeStringify(a.json)),
           attr("data-i18n-catalog") := assetHelper.manifest
             .js(s"i18n/${ctx.lang.code}")
             .map(name => staticAssetPath(s"compiled/$name")),

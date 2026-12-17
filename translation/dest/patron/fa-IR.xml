@@ -4,7 +4,7 @@
   <string name="donateAsX">به اسمِ %s داشَنید</string>
   <string name="lichessPatron">یاورِ Lichess</string>
   <string name="patronSince" comment="string is a date">یاور از %s</string>
-  <string name="freeAccount">حساب کاربری رایگان</string>
+  <string name="freeAccount">حساب رایگان</string>
   <string name="becomePatron">یاورِ Lichess شوید</string>
   <string name="xBecamePatron">%s یاورِ Lichess شد</string>
   <plurals name="xIsPatronForNbMonths">
@@ -79,7 +79,7 @@
   <string name="checkOutProfile">به صفحه رُخ‌نمای‌تان سَر بزنید!</string>
   <string name="nowLifetime">شما اکنون یک یاورِ Lichess اَبدی هستید!</string>
   <string name="nowOneMonth">شما اکنون به مدتِ یک ماه، یاورِ Lichess اید!</string>
-  <string name="downgradeNextMonth">طی یک ماه، دوباره برای شما بدهکاری ثبت نخواهد شد، و حساب کاربری Lichess شما به یک حساب کاربری معمولی برگردانده خواهد شد.</string>
+  <string name="downgradeNextMonth">طی یک ماه، دیگر هزینه‌ای از شما دریافت نخواهد شد و حساب Lichess-تان به حسابی معمولی تبدیل می‌شود.</string>
   <string name="changeCurrency">تغییر واحد پول</string>
   <string name="paymentDetails">جزئیات پرداخت</string>
   <string name="updatePaymentMethod">به‌روزرسانی روش پرداخت</string>

@@ -143,11 +143,21 @@ Klikoni ikonën kyç në krah të adresës lichess.org, te shtylla e URL-ve në 
 
 Mandej përzgjidhni nëse doni të lejohen apo të bllokohen njoftimet nga Lichess-i.</string>
   <string name="enableAutoplayForSoundsQ">Të aktivizohet vetëluajtje për tingujt?</string>
+  <string name="mostBrowsersPreventSoundAutoplay">Shumica e shfletuesve pengojnë luajtje tingujsh në faqe të vizituara rishtas, për të mbrojtur përdoruesit.
+
+Ikona e heshtimit shfaqet kur shfletuesi juaj e pengon lichess.org të luajë një tingull. Zakonisht ky kufizim hiqet pasi të klikoni diçka.
+Në disa shfletues për celularë, prekja dhe tërheqja e një guri s’merret si një klikim. Në atë rast, duhet të prekni fushën, që të lejohen tingujt në fillim të çdo loje.
+
+Shfaqim ikonën e kuqe të heshtimit, për t’ju sinjalizuar, kur kjo ndodh. Mundeni ta lejoni shprehimisht lichess.org të luajë tinguj në shumicën e shfletuesve. Ja udhëzimet për të lejuar sajtin të luajë audio, në versione të freskët të disa shfletuesve popullorë:</string>
   <string name="desktop">desktop</string>
   <string name="enableAutoplayForSoundsFirefox">1. Kaloni te lichess.org
 2. Shtypni Ctrl-i në Linux/Windows, ose cmd-i në MacOS
 3. Klikoni skedën Leje
 4. Lejoni Audio dhe Video në lichess.org</string>
+  <string name="enableAutoplayForSoundsChromeSiteInformation" comment="Guidance for Google Chrome users on how to enable audio auto-play if they have sound issues.">1. Klaoni te lichess.org
+2. Klikoni ikonën për hollësi sajti te shtylla e adresave
+3. Klikoni Rregullime Sajti
+4. Lejoni Tingujt</string>
   <string name="enableAutoplayForSoundsSafari">1. Kaloni në lichess.org
 2. Klikoni Safari te shtylla e menuve
 3. Klikoni Rregullime për lichess.org …

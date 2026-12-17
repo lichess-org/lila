@@ -427,7 +427,6 @@
   <string name="openTournaments">გახსენით ტურნირი</string>
   <string name="duration">ხანგრძლივობა</string>
   <string name="winner">გამარჯვებული</string>
-  <string name="createANewTournament">შექმენით ახალი ტურნირი</string>
   <string name="tournamentCalendar">ტურნირის კალენდარი</string>
   <string name="conditionOfEntry">შესვლის პირობები:</string>
   <string name="advancedSettings">ღრმა პარამეტრები</string>
@@ -589,8 +588,6 @@
   <string name="onlyFriends">მხოლოდ მეგობრები</string>
   <string name="menu">მენიუ</string>
   <string name="castling">როქი</string>
-  <string name="whiteCastlingKingside">თეთრების O-O</string>
-  <string name="blackCastlingKingside">შავების O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s გამოხმაურება ფორუმზე</item>
     <item quantity="other">%s გამოხმაურება ფორუმზე</item>
@@ -614,7 +611,6 @@
   <string name="host">მასპინძელი</string>
   <string name="hostColorX">მასპინძლის ფერი: %s</string>
   <string name="createdSimuls">ახლად შექმნილი ერთდროული თამაშები</string>
-  <string name="hostANewSimul">უმასპინძლეთ ახალ ერთდროულ თამაშებს</string>
   <string name="noSimulFound">ერთდროული თამაშები არ მოიძებნა</string>
   <string name="noSimulExplanation">აღნიშნული ერთდროული საჩვენებელი თამაში არ არსებობს</string>
   <string name="returnToSimulHomepage">დაუბრუნდით ერთდროული თამაშების მთავარ გვერდს</string>

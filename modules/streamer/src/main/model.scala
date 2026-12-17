@@ -28,7 +28,7 @@ trait Stream:
 
   def cleanStatus = removeMultibyteSymbols(status).trim
 
-  def redirectToLiveUrl: Option[Url] = Url.from:
+  def redirectToLiveUrl: Option[Url] =
     streamer.twitch
       .ifTrue(twitch)
       .map(_.fullUrl)
@@ -141,9 +141,13 @@ object Streamer:
       reason: Option[String]
   )
 
+  trait PlatformUser:
+    def minUrl: String
+    def fullUrl: Url = Url(s"https://www.$minUrl")
+    def urls = (minUrl, fullUrl)
+
   import lila.streamer.Twitch.{ TwitchId, TwitchLogin }
-  case class Twitch(id: TwitchId, login: TwitchLogin) derives Eq:
-    def fullUrl = s"https://www.twitch.tv/$login"
+  case class Twitch(id: TwitchId, login: TwitchLogin) extends PlatformUser derives Eq:
     def minUrl = s"twitch.tv/$login"
 
   object Twitch:
@@ -159,8 +163,7 @@ object Streamer:
         case _ => none
 
   case class Youtube(channelId: String, liveVideoId: Option[String], pubsubVideoId: Option[String])
-      derives Eq:
-    def fullUrl = s"https://www.youtube.com/channel/$channelId/live"
+      extends PlatformUser derives Eq:
     def minUrl = s"youtube.com/channel/$channelId/live"
   object Youtube:
     private val ChannelIdRegex = """^([\w-]{24})$""".r

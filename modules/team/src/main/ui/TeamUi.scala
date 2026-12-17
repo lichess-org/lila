@@ -290,7 +290,7 @@ final class TeamUi(helpers: Helpers, markdownCache: lila.memo.MarkdownCache):
           href := routes.Team.edit(team.id),
           cls := "button button-empty text",
           dataIcon := Icon.Gear
-        )(trans.settings.settings())
+        )(trans.teamLead.editTeam())
       ),
       ((team.enabled && hasPerm(_.Admin)) || canManage).option(
         a(

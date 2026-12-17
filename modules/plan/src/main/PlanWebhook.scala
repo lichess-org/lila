@@ -48,7 +48,8 @@ final class PlanWebhook(api: PlanApi)(using Executor):
         case Some(event) =>
           lila.mon.plan.webhook("payPal", event.tpe).increment()
           payPalLogger.info:
-            s"${event.tpe}: ${event.id} / ${event.resourceTpe}: ${event.resourceId} / ${Json.stringify(event.resource).take(2000)}"
+            s"${event.tpe}: ${event.id} / ${event.resourceTpe}: ${event.resourceId} / ${event.showResource}"
+          recordMissingSubscriptionPayment(event)
           event.tpe match
             case "PAYMENT.CAPTURE.COMPLETED" =>
               Json
@@ -56,7 +57,7 @@ final class PlanWebhook(api: PlanApi)(using Executor):
                 .fold(
                   _ =>
                     payPalLogger.error:
-                      s"Unreadable PayPalCapture ${Json.stringify(event.resource).take(2000)}"
+                      s"Unreadable PayPalCapture ${event.showResource}"
                     funit
                   ,
                   capture =>
@@ -68,7 +69,7 @@ final class PlanWebhook(api: PlanApi)(using Executor):
                 .fromJson[PayPalSale](event.resource)
                 .fold(
                   _ =>
-                    payPalLogger.error(s"Unreadable PayPalSale ${Json.stringify(event.resource).take(2000)}")
+                    payPalLogger.error(s"Unreadable PayPalSale ${event.showResource}")
                     funit
                   ,
                   sale =>
@@ -86,3 +87,10 @@ final class PlanWebhook(api: PlanApi)(using Executor):
                 .flatMapz(api.cancel)
 
             case _ => funit
+
+  private def recordMissingSubscriptionPayment(event: PayPalEvent): Unit =
+    if event.tpe == "PAYMENT.SALE.COMPLETED" then
+      event.resource
+        .asOpt[PayPalSale]
+        .foreach: sale =>
+          api.payPal.recordMissingSubscriptionPayment(sale.toCapture)

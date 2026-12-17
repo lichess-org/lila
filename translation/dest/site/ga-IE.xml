@@ -508,7 +508,6 @@ anailís ríomhaire, comhrá cluiche agus URL inroinnte.</string>
   <string name="openTournaments">Comórtais oscailte</string>
   <string name="duration">Fad</string>
   <string name="winner">Buaiteoir</string>
-  <string name="createANewTournament">Cruthaigh comórtas nua</string>
   <string name="tournamentCalendar">Féilire na gcomórtas</string>
   <string name="conditionOfEntry">Riachtanais iontrála:</string>
   <string name="advancedSettings">Ardsocruithe</string>
@@ -678,8 +677,6 @@ anailís ríomhaire, comhrá cluiche agus URL inroinnte.</string>
   <string name="onlyFriends">Cairde amháin</string>
   <string name="menu">Roghchlár</string>
   <string name="castling">Caisleáil</string>
-  <string name="whiteCastlingKingside">O-O Bán</string>
-  <string name="blackCastlingKingside">O-O Dubh</string>
   <plurals name="nbForumPosts">
     <item quantity="one">post fóraim amháin</item>
     <item quantity="two">post fóraim %s</item>
@@ -706,7 +703,6 @@ anailís ríomhaire, comhrá cluiche agus URL inroinnte.</string>
   <string name="host">Óstach</string>
   <string name="hostColorX">Dath an óstaigh: %s</string>
   <string name="createdSimuls">Cluichí comhuaineacha nua-chruthaithe</string>
-  <string name="hostANewSimul">Óstáil cluiche comhuaineach nua</string>
   <string name="noSimulFound">Ní bhfuarthas cluiche comhuaineach</string>
   <string name="noSimulExplanation">Níl an taispeántas comhuaineach seo ann.</string>
   <string name="returnToSimulHomepage">Pill ar leathanach baile na gcluichí comhuaineach</string>

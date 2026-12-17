@@ -439,7 +439,6 @@
   <string name="duration">Tagal</string>
   <string name="winner">Nanalo</string>
   <string name="standings">Mga Standing</string>
-  <string name="createANewTournament">Gumawa ng baong torneo</string>
   <string name="tournamentCalendar">Kalendaryo ng mga paligsahan</string>
   <string name="conditionOfEntry">Kondisyon para makapasok:</string>
   <string name="advancedSettings">Masulong na mga setting</string>
@@ -610,8 +609,6 @@
   <string name="onlyFriends">Mga kaibigan lamang</string>
   <string name="menu">Menu</string>
   <string name="castling">Pag-enrock</string>
-  <string name="whiteCastlingKingside">Puti O-O</string>
-  <string name="blackCastlingKingside">Itim O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s post ng forum</item>
     <item quantity="other">%s mga post ng forum</item>
@@ -636,7 +633,6 @@
   <string name="host">Host</string>
   <string name="hostColorX">Kulay ng Host: %s</string>
   <string name="createdSimuls">Bagong ginawang mga simul</string>
-  <string name="hostANewSimul">Maghost ng bagong simul</string>
   <string name="noSimulFound">Hindi makita ang simul</string>
   <string name="noSimulExplanation">Ang pagsasabay na eksibisyong ito ay hindi umiiral.</string>
   <string name="returnToSimulHomepage">Bumalik sa pahina ng home ng simul</string>
@@ -833,7 +829,7 @@
   <string name="bullet" comment="Probably best left untranslated. Leave it as 'Bullet' unless your language has a better word for it.">Bullet</string>
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Blitz</string>
   <string name="rapid">Mabilisan</string>
-  <string name="classical">Klasikal</string>
+  <string name="classical">Klasiko</string>
   <string name="ultraBulletDesc">Napakabilis na mga laro: mas mababa sa 30 segundo</string>
   <string name="bulletDesc">Sobrang bilis na mga laro: mas mababa sa 3 minuto</string>
   <string name="blitzDesc">Mabibilis na mga laro: tatlo hanggang walong minuto</string>

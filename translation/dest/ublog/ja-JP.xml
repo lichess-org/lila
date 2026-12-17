@@ -33,6 +33,7 @@
   <string name="publishHelp">チェックすると投稿がブログに表示されます。しないと下書きで非公開となります。</string>
   <string name="includesPromotedContent">プロモート/スポンサー付きコンテンツかアフィリエイトリンクを含む</string>
   <string name="mandatoryForSponsoredContent">スポンサー付きコンテンツ、アフィリエイトリンク、商業広告には必須です</string>
+  <string name="containsSponsoredContent">スポンサー付きコンテンツ、アフィリエイトリンク、商業広告を含む</string>
   <string name="stickyPost" comment="Label for the toggle that can make this blog post sticky.">優先表示</string>
   <string name="stickyPostHelp">チェックするとこの投稿がプロフィールの「最近の投稿」の最初に表示されます。</string>
   <plurals name="publishedNbBlogPosts">
@@ -67,6 +68,7 @@
   <string name="topicOverTheBoard">OTB（対面対局）</string>
   <string name="topicSoftwareDevelopment">ソフトウェア開発</string>
   <string name="topicOffTopic">オフトピック</string>
+  <string name="topicPosts">%s の投稿</string>
   <string name="etiquette">エチケット</string>
   <string name="safeAndRespectfulContent">投稿できるのは安全で他者の権利を尊重したコンテンツだけです。他の人のコンテンツをコピーしてはいけません。</string>
   <string name="noCopyrightedImages">使えるのは他の人が著作権を持っていない画像だけです。</string>

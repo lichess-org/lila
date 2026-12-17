@@ -493,7 +493,6 @@
   <string name="duration">সময়কাল</string>
   <string name="winner">বিজয়ী</string>
   <string name="standings">অবস্থান</string>
-  <string name="createANewTournament">নতুন টুর্নামেন্ট সৃষ্টি করুন</string>
   <string name="tournamentCalendar">টুর্নামেন্ট ক্যালেন্ডার</string>
   <string name="conditionOfEntry">এন্ট্রির শর্তাবলি:</string>
   <string name="advancedSettings">এডভান্সড সেটিংস</string>
@@ -670,8 +669,6 @@
   <string name="onlyFriends">শুধু বন্ধুরা</string>
   <string name="menu">মেনু</string>
   <string name="castling">কাস্টেলিং</string>
-  <string name="whiteCastlingKingside">সাদা O-O</string>
-  <string name="blackCastlingKingside">কালো O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s ফোরাম পোষ্ট</item>
     <item quantity="other">%s ফোরাম পোষ্ট</item>
@@ -696,7 +693,6 @@
   <string name="hostColorX">হোস্ট রং: %s</string>
   <string name="yourPendingSimuls">আপনার অমীমাংসিত সিমুলস</string>
   <string name="createdSimuls">নতুন সিমুলস তৈরি হয়েছে</string>
-  <string name="hostANewSimul">একটি নতুন সিমুল স্বাগতিক</string>
   <string name="signUpToHostOrJoinASimul">সিমুল হোস্ট করতে বা সিমুলে যোগ দিতে সাইন আপ করুন</string>
   <string name="noSimulFound">একসঙ্গে খুঁজে পাওয়া যায়নি</string>
   <string name="noSimulExplanation">এই যুগপত প্রদর্শনী বিদ্যমান নেই.</string>

@@ -39,20 +39,26 @@ import chessground from './chessground';
 import type EditorCtrl from './ctrl';
 import type { Selected, CastlingToggle, EditorState, EndgamePosition, OpeningPosition } from './interfaces';
 
-function castleCheckBox(ctrl: EditorCtrl, id: CastlingToggle, inputLabel: string, reversed: boolean): VNode {
-  const inputElement = input('checkbox')({
-    class: { 'not-allowed': !ctrl.enabledCastlingToggles[id] },
-    props: {
-      checked: ctrl.castlingToggles[id] && ctrl.enabledCastlingToggles[id],
-      disabled: !ctrl.enabledCastlingToggles[id],
-    },
-    on: {
-      change(e) {
-        ctrl.setCastlingToggle(id, (e.target as HTMLInputElement).checked);
-      },
-    },
-  });
-  return label(reversed ? [inputElement, inputLabel] : [inputLabel, inputElement]);
+function castleCheckBox(ctrl: EditorCtrl, id: CastlingToggle, notation: string, ariaLabel: string): VNode {
+  const inputId = `editor-castling-${id}`;
+  return div('.castling-check', [
+    span('.form-check__input', [
+      input('checkbox')(`#${inputId}`, {
+        attrs: { 'aria-label': ariaLabel },
+        props: {
+          checked: ctrl.castlingToggles[id] && ctrl.enabledCastlingToggles[id],
+          disabled: !ctrl.enabledCastlingToggles[id],
+        },
+        on: {
+          change(e) {
+            ctrl.setCastlingToggle(id, (e.target as HTMLInputElement).checked);
+          },
+        },
+      }),
+      label('.form-check__label', { for: inputId }),
+    ]),
+    label('.castling-label', { for: inputId }, notation),
+  ]);
 }
 
 function studyButton(ctrl: EditorCtrl, state: EditorState): VNode {
@@ -190,15 +196,12 @@ function controls(ctrl: EditorCtrl, state: EditorState): VNode {
       ),
       div('.castling', [
         strong(i18n.site.castling),
-        ...COLORS.map(c =>
-          div([
-            castleCheckBox(
-              ctrl,
-              c === 'white' ? 'K' : 'k',
-              i18n.site[`${c}CastlingKingside`],
-              !!ctrl.options.inlineCastling,
-            ),
-            castleCheckBox(ctrl, c === 'white' ? 'Q' : 'q', 'O-O-O', true),
+        div(
+          '.castling-table',
+          COLORS.flatMap(c => [
+            span('.castling-color-name', i18n.site[c]),
+            castleCheckBox(ctrl, c === 'white' ? 'K' : 'k', 'O-O', `${i18n.site[c]} O-O`),
+            castleCheckBox(ctrl, c === 'white' ? 'Q' : 'q', 'O-O-O', `${i18n.site[c]} O-O-O`),
           ]),
         ),
       ]),

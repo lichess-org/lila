@@ -102,7 +102,7 @@
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">vy</string>
 	<string name="thanksTitle">Děkujeme, že jste hráli na Lichess!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">Jsme moc rádi, že jste tady. Přejeme všechno nejlepší do roku %s!</string>
-	<string name="shareableTitleLichess" comment="%s is the current year">Moje %S shrnutí Lichess</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">Moje %s shrnutí Lichess</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">tráveno hraním</string>
 	<string name="shareableMostPlayedOpponent">nejhranější soupeř</string>
 	<string name="shareableFavouriteVariant">oblíbená varianta</string>

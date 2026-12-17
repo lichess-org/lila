@@ -44,8 +44,8 @@
     <item quantity="one">Däi Géigner huet d\'Partie verlooss. Du kanns an %s Sekonn op Gewënn reklaméieren.</item>
     <item quantity="other">Däi Géigner huet d\'Partie verlooss. Du kanns an %s Sekonnen op Gewënn reklaméieren.</item>
   </plurals>
-  <string name="opponentLeftChoices">Däin Géigner huet d\'Partie verlooss. Du kanns d\'Victoire reklaméieren, Remis erklären, oder waarden.</string>
-  <string name="forceResignation">Victoire reklaméieren</string>
+  <string name="opponentLeftChoices">Däi Géigner huet d\'Partie verlooss. Du kanns op Gewënn reklaméieren, Remis erklären oder weider waarden.</string>
+  <string name="forceResignation">Gewënn reklaméieren</string>
   <string name="forceDraw">Remis erklären</string>
   <string name="talkInChat">Sief wgl. fein am Chat!</string>
   <string name="theFirstPersonToComeOnThisUrlWillPlayWithYou">Di éischt Persoun déi dëst URL oprifft wäert däin Géigner sinn.</string>
@@ -112,9 +112,9 @@
   <string name="openingEndgameExplorer">Erëffnungs-/Endspilldatebank</string>
   <string name="xOpeningExplorer">%s -Erëffnungsdatebank</string>
   <string name="playFirstOpeningEndgameExplorerMove">Spill den éischten Zuch vun der Erëffnungs-/Endspill-Datebank</string>
-  <string name="winPreventedBy50MoveRule">Victoire verhënnert duerch 50-Zich-Reegel</string>
+  <string name="winPreventedBy50MoveRule">Gewënn verhënnert duerch d\'50-Zich-Reegel</string>
   <string name="lossSavedBy50MoveRule">Defaite verhënnert duerch 50-Zich-Reegel</string>
-  <string name="winOr50MovesByPriorMistake">Victoire oder 50 Zich duerch fréiere Feeler</string>
+  <string name="winOr50MovesByPriorMistake">Gewënn oder 50 Zich duerch fréiere Feeler</string>
   <string name="lossOr50MovesByPriorMistake">Defaite oder 50 Zich duerch fréiere Feeler</string>
   <string name="unknownDueToRounding">Victoire/Defaite just garantéiert wann Tablebase Variant säit leschtem Schlag- oder Bauerenzuch gespillt gouf, wéinst méiglechem Ronnungsfeeler.</string>
   <string name="allSet">Prett!</string>
@@ -477,7 +477,6 @@ Kolleegen am Spillen: %2$s</string>
   <string name="duration">Dauer</string>
   <string name="winner">Gewënner</string>
   <string name="standings">Stand</string>
-  <string name="createANewTournament">Neien Turnéier kreéieren</string>
   <string name="tournamentCalendar">Turnéierkalenner</string>
   <string name="conditionOfEntry">Teilnahmebedingung:</string>
   <string name="advancedSettings">Erweidert Astellungen</string>
@@ -659,8 +658,6 @@ Kolleegen am Spillen: %2$s</string>
   <string name="onlyFriends">Just Kolleegen</string>
   <string name="menu">Menü</string>
   <string name="castling">Rochade</string>
-  <string name="whiteCastlingKingside">Wäiss O-O</string>
-  <string name="blackCastlingKingside">Schwaarz O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s Forumbäitrag</item>
     <item quantity="other">%s Forumbäiträg</item>
@@ -686,7 +683,6 @@ Kolleegen am Spillen: %2$s</string>
   <string name="host">Host</string>
   <string name="hostColorX">Host Figuren: %s</string>
   <string name="createdSimuls">Nei kreéiert Simuls</string>
-  <string name="hostANewSimul">Eng nei Simul hosten</string>
   <string name="noSimulFound">Simul net fonnt</string>
   <string name="noSimulExplanation">Dës Simultanveranstaltung existéiert net.</string>
   <string name="returnToSimulHomepage">Zeréck op Simul Homepage</string>
@@ -780,6 +776,8 @@ Kolleegen am Spillen: %2$s</string>
   <string name="xHostsY">%1$s huet %2$s kreéiert</string>
   <string name="xJoinsY">%1$s mëscht mat bäi %2$s</string>
   <string name="xLikesY">Dem %1$s gefält %2$s</string>
+  <string name="like">Gefällt mir</string>
+  <string name="liked">Gefällt mir</string>
   <string name="quickPairing">Schnellpaarung</string>
   <string name="lobby">Lobby</string>
   <string name="anonymous">Anonym</string>
@@ -803,6 +801,8 @@ Kolleegen am Spillen: %2$s</string>
   <string name="hue">Faarftoun</string>
   <string name="boardReset">Faarwen op de Standard zerécksetzen</string>
   <string name="pieceSet">Figurestil</string>
+  <string name="showLess">Manner weisen</string>
+  <string name="showMore">Méi weisen</string>
   <string name="embedInYourWebsite">An Websäit anbetten</string>
   <string name="usernameAlreadyUsed">Dëse Benotzernumm gëtt scho benotzt, wiel wgl. een aneren.</string>
   <string name="usernamePrefixInvalid">De Benotzernumm muss mat engem Buschtaf ufänken.</string>
@@ -866,7 +866,7 @@ Kolleegen am Spillen: %2$s</string>
   <string name="middlegame">Mëttelspill</string>
   <string name="endgame">Endspill</string>
   <string name="conditionalPremoves">Bedingt Virauszich</string>
-  <string name="addCurrentVariation">Aktuell Variant bäifügen</string>
+  <string name="addCurrentVariation">Aktuell Variant bäisetzen</string>
   <string name="playVariationToCreateConditionalPremoves">Variant spillen fir bedingt Virauszich ze kreéieren</string>
   <string name="noConditionalPremoves">Keng bedingt Virauszich</string>
   <string name="playX">Spill %s</string>
@@ -949,6 +949,7 @@ a verännere Spillerwäertungen</string>
   <string name="onlyMembersOfTeam">Just Memberen vun der Ekipp</string>
   <string name="noRestriction">Keng Aschränkungen</string>
   <string name="minimumRatedGames">Minimum gewäert Partien</string>
+  <string name="minimumAccountAge">Mindestalter vum Kont</string>
   <string name="minimumRating">Minimum Wäertung</string>
   <string name="maximumWeeklyRating">Maximal Wäertung dës Woch</string>
   <string name="positionInputHelp">Füg eng gülteg FEN an, fir all Partie aus enger bestëmmter Positioun ze starten.

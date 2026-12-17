@@ -560,7 +560,6 @@ Znajomi grający: %2$s</string>
   <string name="duration">Czas trwania</string>
   <string name="winner">Zwycięzca</string>
   <string name="standings">Klasyfikacja</string>
-  <string name="createANewTournament">Nowy turniej</string>
   <string name="tournamentCalendar">Kalendarz turniejowy</string>
   <string name="conditionOfEntry">Warunki przystąpienia:</string>
   <string name="advancedSettings">Ustawienia zaawansowane</string>
@@ -758,8 +757,6 @@ Znajomi grający: %2$s</string>
   <string name="onlyFriends">Tylko znajomi</string>
   <string name="menu">Menu</string>
   <string name="castling">Roszada</string>
-  <string name="whiteCastlingKingside">Białe O-O</string>
-  <string name="blackCastlingKingside">Czarne O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s wpis na forum</item>
     <item quantity="few">%s wpisy na forum</item>
@@ -790,7 +787,7 @@ Znajomi grający: %2$s</string>
   <string name="hostColorX">Kolor symultanisty: %s</string>
   <string name="yourPendingSimuls">Twoje oczekujące symultany</string>
   <string name="createdSimuls">Nowe symultany</string>
-  <string name="hostANewSimul">Nowa symultana</string>
+  <string name="newSimul">Nowa symultana</string>
   <string name="signUpToHostOrJoinASimul">Dołącz do simultany</string>
   <string name="noSimulFound">Nie znaleziono symultany</string>
   <string name="noSimulExplanation">Taka symultana nie istnieje</string>

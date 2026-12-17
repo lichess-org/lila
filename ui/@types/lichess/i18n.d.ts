@@ -4,7 +4,7 @@ interface I18nFormat {
   asArray: <T>(...args: T[]) => (T | string)[]; // vdom
 }
 interface I18nPlural {
-  (quantity: number, ...args: (string | number)[]): string; // pluralSame
+  (quantity: number | string, ...args: (string | number)[]): string; // pluralSame
   asArray: <T>(quantity: number, ...args: T[]) => (T | string)[]; // vdomPlural / plural
 }
 interface I18n {
@@ -179,6 +179,8 @@ interface I18n {
     customStartDate: string;
     /** In your own local timezone. This overrides the "Time before tournament starts" setting */
     customStartDateHelp: string;
+    /** Daily */
+    daily: string;
     /** Defender: */
     defenderLabel: string;
     /** Drawing the game within the first %s moves will earn neither player any points. */
@@ -219,10 +221,14 @@ interface I18n {
     isRated: string;
     /** Leagues & Streamer Battles */
     leaguesAndStreamerBattles: string;
+    /** Marathon */
+    marathon: string;
     /** medians */
     medians: string;
     /** Minimum game length */
     minimumGameLength: string;
+    /** Monthly */
+    monthly: string;
     /** My tournaments */
     myTournaments: string;
     /** New Team Battle */
@@ -273,10 +279,14 @@ interface I18n {
     variant: string;
     /** View all %s teams */
     viewAllXTeams: I18nPlural;
+    /** Weekly */
+    weekly: string;
     /** Which team will you represent in this battle? */
     whichTeamWillYouRepresentInThisBattle: string;
     /** You will be notified when the tournament starts, so feel free to leave this tab idle. */
     willBeNotified: string;
+    /** Yearly */
+    yearly: string;
     /** You must join one of these teams to participate! */
     youMustJoinOneOfTheseTeamsToParticipate: string;
   };
@@ -411,8 +421,12 @@ interface I18n {
     permanentlyDeleteRound: string;
     /** Permanently delete this tournament, including all rounds and games? */
     permanentlyDeleteTournament: string;
+    /** Pinned */
+    pinned: string;
     /** Pin player */
     pinPlayer: string;
+    /** Pin broadcast players to show only their games here */
+    pinPlayersHint: string;
     /** Quarterfinals */
     quarterfinals: string;
     /** Rating diff */
@@ -3661,8 +3675,6 @@ interface I18n {
     blackAcceptsTakeback: string;
     /** Black cancels takeback */
     blackCancelsTakeback: string;
-    /** Black O-O */
-    blackCastlingKingside: string;
     /** Black to checkmate in one move */
     blackCheckmatesInOneMove: string;
     /** Black declines draw */
@@ -3881,8 +3893,6 @@ interface I18n {
     createAGame: string;
     /** Create a new topic */
     createANewTopic: string;
-    /** Create a new tournament */
-    createANewTournament: string;
     /** Newly created simuls */
     createdSimuls: string;
     /** Create lobby game */
@@ -4159,8 +4169,6 @@ interface I18n {
     hideBestMove: string;
     /** Host */
     host: string;
-    /** Host a new simul */
-    hostANewSimul: string;
     /** Host colour: %s */
     hostColorX: I18nFormat;
     /** How to avoid this? */
@@ -4501,6 +4509,8 @@ interface I18n {
     newPasswordsDontMatch: string;
     /** Password strength */
     newPasswordStrength: string;
+    /** New simul */
+    newSimul: string;
     /** New tournament */
     newTournament: string;
     /** Next */
@@ -5263,8 +5273,6 @@ interface I18n {
     whiteAcceptsTakeback: string;
     /** White cancels takeback */
     whiteCancelsTakeback: string;
-    /** White O-O */
-    whiteCastlingKingside: string;
     /** White to checkmate in one move */
     whiteCheckmatesInOneMove: string;
     /** White declines draw */
@@ -6279,6 +6287,8 @@ interface I18n {
     declinedRequests: string;
     /** To demote a leader, revoke all their permissions. */
     demoteLeaderNote: string;
+    /** Edit team */
+    editTeam: string;
     /** Who can see the team forum on the team page?<br>Only team members can post in the team forum. */
     forumVisibilityHelp: string;
     /** Hide the forum */

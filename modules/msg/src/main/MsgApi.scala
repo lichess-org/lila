@@ -97,7 +97,7 @@ final class MsgApi(
             _ <- setRead(userId)
             msgs <- threadMsgsFor(threadId, me, before)
             relations <- relationApi.fetchRelations(me, userId)
-            postable <- security.may.post(me, userId, isNew = msgs.headOption.isEmpty)
+            postable <- security.may.post(me, userId, newThread = msgs.headOption.isEmpty)
             details <- Granter(_.PublicMod).optionFu(fetchContactDetailsForMods(userId))
           yield MsgConvo(contact, msgs, relations, postable, details).some
         }
@@ -121,20 +121,22 @@ final class MsgApi(
       date: Instant = nowInstant,
       ignoreSecurity: Boolean = false,
       mustRead: Boolean = false,
-      apiProxy: Option[IsProxy] = None
+      apiProxy: Option[IsProxy] = None,
+      hasDestBearer: Boolean = false
   ): Fu[PostResult] =
     orig.isnt(dest).so(Msg.make(text, orig, date)).fold(fuccess(PostResult.Invalid)) { msgPre =>
       val threadId = MsgThread.id(orig, dest)
       for
         contacts <- contactApi.contacts(orig, dest).orFail(s"Missing convo contact user $orig->$dest")
-        isNew <- colls.thread.exists(bid(threadId)).not
+        newThread <- colls.thread.secondary.exists(bid(threadId)).not
+        ctx = MsgCtx(contacts, newThread, hasDestBearer, apiProxy)
         verdict <-
           if ignoreSecurity then fuccess(MsgSecurity.Ok)
-          else security.can.post(contacts, msgPre.text, isNew, unlimited = multi, apiProxy = apiProxy)
-        _ = lila.mon.msg.post(verdict.toString, isNew = isNew, multi = multi).increment()
+          else security.can.post(ctx, msgPre.text, unlimited = multi)
+        _ = lila.mon.msg.post(verdict.toString, isNew = newThread, multi = multi).increment()
         maskFor = multi.option(orig)
         maskWith <-
-          if multi && !isNew then lastDirectMsg(threadId, orig) else fuccess(None)
+          if multi && !newThread then lastDirectMsg(threadId, orig) else fuccess(None)
         res <- verdict match
           case MsgSecurity.Limit => fuccess(PostResult.Limited)
           case _: MsgSecurity.Reject => fuccess(PostResult.Bounced)
@@ -147,7 +149,7 @@ final class MsgApi(
               else msgPre
             val msgWrite = colls.msg.insert.one(writeMsg(msg, threadId))
             def threadWrite =
-              if isNew then
+              if newThread then
                 colls.thread.insert.one:
                   writeThread(
                     MsgThread.make(orig, dest, msg, maskFor, maskWith),

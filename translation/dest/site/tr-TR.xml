@@ -496,7 +496,6 @@ Oynayan arkadaşlar: %2$s</string>
   <string name="duration">Süre</string>
   <string name="winner">Kazanan</string>
   <string name="standings">Sıralamalar</string>
-  <string name="createANewTournament">Yeni bir turnuva oluştur</string>
   <string name="tournamentCalendar">Turnuva takvimi</string>
   <string name="conditionOfEntry">Katılma şartı:</string>
   <string name="advancedSettings">Gelişmiş ayarlar</string>
@@ -688,8 +687,6 @@ Oynayan arkadaşlar: %2$s</string>
   <string name="onlyFriends">Sadece arkadaşlar</string>
   <string name="menu">Menü</string>
   <string name="castling">Rok Atma</string>
-  <string name="whiteCastlingKingside">Beyaz O-O</string>
-  <string name="blackCastlingKingside">Siyah O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s Forum Mesajı</item>
     <item quantity="other">%s Forum Mesajı</item>
@@ -718,7 +715,7 @@ Oynayan arkadaşlar: %2$s</string>
   <string name="hostColorX">Ev sahibi rengi: %s</string>
   <string name="yourPendingSimuls">Bekleyen eş zamanlı oyunlarınız</string>
   <string name="createdSimuls">Yeni oluşturulan eş zamanlı partiler</string>
-  <string name="hostANewSimul">Eş zamanlı gösteri düzenle</string>
+  <string name="newSimul">Yeni eş zamanlı gösteri</string>
   <string name="signUpToHostOrJoinASimul">Bir simultane oyuna katılmak veya ev sahipliği yapmak için kayıt olun</string>
   <string name="noSimulFound">Eş zamanlı gösteri bulunamadı</string>
   <string name="noSimulExplanation">Eş zamanlı gösteri yok.</string>

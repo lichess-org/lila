@@ -1,12 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="private">Закрытый</string>
   <string name="hot">Наживі</string>
+  <string name="relevant">Релевантні</string>
+  <plurals name="nbGames">
+    <item quantity="one">%s партія</item>
+    <item quantity="few">%s партій</item>
+    <item quantity="other">%s партій</item>
+  </plurals>
+  <string name="remove">Удалити</string>
+  <string name="pgnTags">PGN міткы</string>
   <string name="like">Полюбити</string>
+  <string name="newTag">Нова мітка</string>
+  <string name="playing">Бавит ся</string>
+  <string name="showResults">Результаты</string>
   <string name="next">Дале</string>
+  <string name="cloneStudy">Клоновати</string>
   <string name="copyChapterPgn">Копіровати PGN</string>
   <string name="open">Удкрыти</string>
   <string name="noPinnedComment">Не є</string>
+  <string name="empty">Пустый</string>
+  <string name="editor">Міняч</string>
+  <string name="public">Ушиткым</string>
+  <string name="unlisted">По удкличці</string>
+  <string name="nobody">Никому</string>
+  <string name="onlyMe">Лем я</string>
+  <string name="members">Участникы</string>
+  <string name="everyone">Ушиткі</string>
+  <string name="start">Зачати</string>
   <string name="goodMove">Добрый ход</string>
+  <string name="zugzwang" comment="zugzwang&#10;What zugzwang is: https://lichess.org/practice/intermediate-tactics/zugzwang/9cKgYrHb/ybYJ9gNa&#10;&#10;This specific string is a label that can be applied to a position in a study, to indicate one side is in zugzwang.">Цуґцванґ</string>
+  <string name="novelty" comment="novelty&#10;&#10;A move in the opening that has not been played before.&#10;https://en.wikipedia.org/wiki/Glossary_of_chess#theoretical_novelty">Новота</string>
+  <string name="attack" comment="attack&#10;A label that can be applied to a position in a Lichess study. Noun.">Атака</string>
+  <string name="topics">Темы</string>
   <string name="back">Назад</string>
   <string name="youCompletedThisLesson">Поздоровляєме! Одучили сьте ся.</string>
 </resources>

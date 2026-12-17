@@ -482,7 +482,6 @@ računalnu analizu, chat partije i URL za dijeljenje.</string>
   <string name="duration">Trajanje</string>
   <string name="winner">Pobjednik</string>
   <string name="standings">Tablica</string>
-  <string name="createANewTournament">Kreiraj novi turnir</string>
   <string name="tournamentCalendar">Kalendar turnira</string>
   <string name="conditionOfEntry">Uvjet za sudjelovanje:</string>
   <string name="advancedSettings">Napredne postavke</string>
@@ -658,8 +657,6 @@ računalnu analizu, chat partije i URL za dijeljenje.</string>
   <string name="onlyFriends">Samo prijatelji</string>
   <string name="menu">Izbornik</string>
   <string name="castling">Rokada</string>
-  <string name="whiteCastlingKingside">Bijeli O-O</string>
-  <string name="blackCastlingKingside">Crni O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s forumska poruka</item>
     <item quantity="few">%s forumske poruke</item>
@@ -685,7 +682,6 @@ računalnu analizu, chat partije i URL za dijeljenje.</string>
   <string name="hostColorX">Boja domaćina: %s</string>
   <string name="yourPendingSimuls">Vaše simultanke u čekanju</string>
   <string name="createdSimuls">Novokreirane simultanke</string>
-  <string name="hostANewSimul">Kreiraj novu simultanku</string>
   <string name="signUpToHostOrJoinASimul">Registrirajte se kako bi organizirali ili sudjelovali u simultanki</string>
   <string name="noSimulFound">Simultanka nije pronađena</string>
   <string name="noSimulExplanation">Ova simultanka ne postoji.</string>

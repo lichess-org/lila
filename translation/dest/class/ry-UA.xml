@@ -1,7 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="lichessClasses">Урокы</string>
+  <string name="features">Можности</string>
+  <string name="reopen">Переудкрыти</string>
+  <string name="removedStudents">Удалені</string>
   <string name="aLinkToTheClassWillBeAdded">Одкликованя на клас буде автоматічно придано у кінцьови уповісткы, завто вам не треба придавати ї самому.</string>
+  <string name="pending">Чеканя</string>
+  <string name="declined">Одказано</string>
+  <string name="lastActiveDate">Актівный</string>
+  <string name="managed">Рядованый</string>
+  <string name="release">Вупустити</string>
+  <string name="teachers">Учителі</string>
+  <plurals name="nbTeachers">
+    <item quantity="one">Учитель</item>
+    <item quantity="few">%s учителю</item>
+    <item quantity="other">%s учителю</item>
+  </plurals>
+  <plurals name="nbStudents">
+    <item quantity="one">Ученик</item>
+    <item quantity="few">%s ученику</item>
+    <item quantity="other">%s ученику</item>
+  </plurals>
+  <string name="students">Ученикы</string>
+  <string name="progress">Прохожіня</string>
+  <string name="winrate">Процент побід</string>
   <string name="na">Не приступно</string>
+  <string name="overview">Обник</string>
   <string name="news">Новості</string>
+  <string name="invite">Закликати</string>
   <string name="orSeparator" comment="Used as separator between invite sections. Shown as large '~ or ~'.">вадь</string>
 </resources>

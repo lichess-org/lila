@@ -496,7 +496,6 @@
   <string name="duration">Трајање</string>
   <string name="winner">Победник</string>
   <string name="standings">Пласман</string>
-  <string name="createANewTournament">Направи нови турнир</string>
   <string name="tournamentCalendar">Календар турнира</string>
   <string name="conditionOfEntry">Услови за улаз:</string>
   <string name="advancedSettings">Напредна подешавања</string>
@@ -680,8 +679,6 @@
   <string name="onlyFriends">Само пријатељи</string>
   <string name="menu">Мени</string>
   <string name="castling">Рокада</string>
-  <string name="whiteCastlingKingside">Бели O-O</string>
-  <string name="blackCastlingKingside">Црни O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s објава на форуму</item>
     <item quantity="few">%s објаве на форуму</item>
@@ -708,7 +705,6 @@
   <string name="hostColorX">Боја домаћина: %s</string>
   <string name="yourPendingSimuls">Незавршене симултанке</string>
   <string name="createdSimuls">Новостворене симултанке</string>
-  <string name="hostANewSimul">Организуј нову симултанку</string>
   <string name="signUpToHostOrJoinASimul">Пријави се да би организовао или учествовао у симултанци</string>
   <string name="noSimulFound">Симултанка није пронађена</string>
   <string name="noSimulExplanation">Ова симултанка не постоји.</string>

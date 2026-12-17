@@ -21,9 +21,11 @@ export function complete<Result>(opts: CompleteOpts<Result>): void {
     if (cache.has(term)) return new Promise(res => setTimeout(() => res(cache.get(term)!), 50));
     else if (
       term.length > minLength &&
-      Array.from({ length: term.length - minLength }, (_, i) => -i - 1)
-        .map(i => term.slice(0, i))
-        .some(sub => cache.has(sub) && !cache.get(sub)!.length)
+      // if a substring has an empty result cache, then we can skip
+      // unless it's a minLength substring that is only exact matches
+      Array.from({ length: term.length - minLength - 1 }, (_, i) => term.slice(0, -i - 1)).some(
+        sub => cache.has(sub) && !cache.get(sub)!.length,
+      )
     )
       return Promise.resolve([]);
     return opts.fetch(term).then(results => {

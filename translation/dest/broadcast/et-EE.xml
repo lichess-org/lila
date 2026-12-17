@@ -28,6 +28,8 @@
   <string name="startDateHelp">Valikuline, kui tead millal sündmus algab</string>
   <string name="currentGameUrl">Praeguse mängu URL</string>
   <string name="downloadAllRounds">Lae alla kõik voorud</string>
+  <string name="shareThisBroadcastByUrl">Jaga seda ülekannet URL-i kaudu</string>
+  <string name="downloadPgn">Laadi alla PGN</string>
   <string name="resetRound">Lähtesta see voor</string>
   <string name="deleteRound">Kustuta see voor</string>
   <string name="permanentlyDeleteRound" comment="Refers to live tournaments being broadcast on Lichess (https://lichess.org/broadcast).&#10;&#10;Description (also translateable): Delete all games of this round. The source will need to be active in order to re-create them. This string has been amended since its initial publication; it didn't say &quot;all its games&quot; at the time.">Kas kustutada see voor ja kõik selle mängud jäädavalt?</string>
@@ -74,4 +76,38 @@
   <string name="topPlayers">Parimad mängijad</string>
   <string name="timezone">Ajavöönd</string>
   <string name="fideRatingCategory">FIDE reitingukategooria</string>
+  <string name="optionalDetails">Valikulised üksikasjad</string>
+  <string name="pastBroadcasts">Varasemad ülekanded</string>
+  <string name="allBroadcastsByMonth">Vaata kõiki ülekandeid kuude kaupa</string>
+  <string name="backToLiveMove">Tagasi reaalajas käigu juurde</string>
+  <string name="sinceHideResults">Kuna otsustasid tulemused peita, on kõik eelvaatepaneelid tühjad, et vältida sisurikkumist.</string>
+  <string name="liveboard">Reaalajas mängulaud</string>
+  <string name="communityBroadcast">Kogukonna ülekanne</string>
+  <string name="createdAndManagedBy">Loonud ja haldab %s.</string>
+  <string name="matchPoints">Matšipunktid</string>
+  <string name="gamePoints">Mängupunktid</string>
+  <string name="matches">Matšid</string>
+  <string name="matchHistory">Matšide ajalugu</string>
+  <string name="teamResults">Võistkondlikud tulemused</string>
+  <string name="termsAutomaticallyTranslated">Järgmine termin (või järgmised) tõlgitakse automaatselt: %s.</string>
+  <string name="roundX">Raund %s</string>
+  <string name="defaultRoundNameHelp">Vaikenime säilitamisel tõlgitakse see automaatselt kõikidesse teistesse keeltesse.</string>
+  <string name="openTournament">Ava</string>
+  <string name="womenTournament">Naised</string>
+  <string name="menTournament">Mehed</string>
+  <string name="girlsTournament">Neiud</string>
+  <string name="boysTournament">Poisid</string>
+  <string name="openUnderXAgeTournament">Avatud U%s</string>
+  <string name="girlsUnderXAgeTournament">Neiud U%s</string>
+  <string name="boysUnderXAgeTournament">Poisid U%s</string>
+  <string name="quarterfinals">Veerandfinaalid</string>
+  <string name="semifinals">Poolfinaalid</string>
+  <string name="finals">Finaal</string>
+  <string name="tiebreaks">Lõppmängud</string>
+  <string name="gameX">Mäng %s</string>
+  <string name="knockouts">Väljalangemised</string>
+  <string name="pinPlayer">Mängija kinnitamine</string>
+  <string name="underXAgeTournament" comment="%s is the maximum age set by the organiser for a tournament. e.g.  'U18' will mean it is an tournament for under-18 years.  Please use your language's conventions in sporting activities for how the 'U' should be translated and keep it short.">U%s</string>
+  <string name="underXEloTournament" comment="%s is the maximum Elo rating set by the organiser for a tournament.  e.g. 'U2000' will mean it is an tournament for players with Elo under 2000.  Please use your language's conventions in sporting activities for how the 'U' should be translated and keep it short.">U%s</string>
+  <string name="mentionPositionInChat" comment="Title of a button next to the broadcast chat input. It adds the board number and current move, e.g. &quot;board 5 23... Nf6&quot;, to the chat message, so others can click it to see that move.">Maini seda seisu vestluses</string>
 </resources>

@@ -18,4 +18,6 @@
   <string name="racingKingsTitle">Få din kung till andra sidan av brädet för att vinna.</string>
   <string name="crazyhouse">Crazyhouse</string>
   <string name="crazyhouseTitle">Fångade pjäser kan återplaceras på brädet istället för att flytta en pjäs.</string>
+  <string name="fromPosition">Från position</string>
+  <string name="fromPositionTitle">Standardschack från en anpassad position</string>
 </resources>

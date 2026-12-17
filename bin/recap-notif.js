@@ -4,7 +4,10 @@ import { MongoClient } from 'mongodb';
 import { randomInt } from 'node:crypto';
 
 const year = 2026;
-const dry = true;
+const activityDayThousand = 6;
+const batchSize = 500;
+const createdSince = new Date(2010, 0, 1);
+const dry = false;
 
 const oauthToken = process.env.OAUTH_TOKEN;
 if (!dry && !oauthToken) {
@@ -15,21 +18,29 @@ if (!dry && !oauthToken) {
 const sec = new MongoClient(
   'mongodb://127.0.0.1:27117/lichess?directConnection=true&serverSelectionTimeoutMS=2000&appName=recap-notif',
 );
+const yolo = new MongoClient(
+  'mongodb://127.0.0.1:27119/lichess?directConnection=true&serverSelectionTimeoutMS=2000&appName=recap-notif',
+);
 const pri = new MongoClient(
   'mongodb://127.0.0.1:27917/lichess?directConnection=true&serverSelectionTimeoutMS=2000&appName=recap-notif',
 );
 await sec.connect();
+await yolo.connect();
 await pri.connect();
 const colls = {
   recap_report: sec.db().collection('recap_report'),
   notify: sec.db().collection('notify'),
   notifyPri: pri.db().collection('notify'),
-  user_perf: sec.db().collection('user_perf'),
   user4: sec.db().collection('user4'),
+  device: sec.db().collection('push_device'),
+  unifiedpush: sec.db().collection('push_unifiedpush'),
+  activity: yolo.db().collection('activity2'),
+  config: sec.db().collection('tmp_stuff'),
 };
 
 let countAll = 0;
 let countSent = 0;
+let countPush = 0;
 let lastPrinted = 0;
 
 let hasRecap = new Set();
@@ -42,8 +53,31 @@ async function reloadHasRecap() {
 await reloadHasRecap();
 setInterval(reloadHasRecap, 1000 * 60 * 10);
 
-const hasPuzzles = async userId =>
-  await colls.user_perf.countDocuments({ _id: userId, 'puzzle.nb': { $gt: 0 } }, { limit: 1 });
+const unifiedPushIds = new Set(await colls.unifiedpush.distinct('userId', {}));
+console.log('Found ' + unifiedPushIds.size + ' unified push users');
+
+const hasActivity = async userIds => {
+  // `_id: 'thibault:6183'` activity ID is <username>:<day since lichess epoch>
+  const regexes = userIds.map(uid => new RegExp(`^${uid}:${activityDayThousand}`));
+  const found = await colls.activity
+    .aggregate([
+      {
+        $match: {
+          _id: { $in: regexes },
+          $or: [{ g: { $exists: 1 } }, { z: { $exists: 1 } }], // games or puzzles
+        },
+      },
+      {
+        $project: {
+          _id: { $first: { $split: ['$_id', ':'] } },
+        },
+      },
+      { $group: { _id: null, ids: { $addToSet: '$_id' } } },
+    ])
+    .next();
+  const ids = found?.ids || [];
+  return new Set(ids);
+};
 
 // only keeps users that don't yet have a recap notification for the year
 // and don't have yet loaded their recap from another link
@@ -56,7 +90,13 @@ const filterNewUsers = async users => {
       'content.year': year,
     }),
   );
-  return noRecap.filter(u => !hasNotif.has(u._id));
+  const active = await hasActivity(noRecap.map(u => u._id));
+  return noRecap.filter(u => !hasNotif.has(u._id) && active.has(u._id));
+};
+
+const hasPushDevice = async userIds => {
+  const firebase = await colls.device.distinct('userId', { userId: { $in: userIds }, platform: 'firebase' });
+  return new Set(firebase).union(unifiedPushIds);
 };
 
 const idChars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
@@ -78,60 +118,70 @@ function* group(size) {
   }
 }
 
-async function sendToUser(user) {
-  if (!user.count?.game && !(await hasPuzzles(user._id))) {
-    return;
-  }
-  if (dry) return;
+async function sleep(ms) {
+  return ms && new Promise(r => setTimeout(r, ms));
+}
+
+async function push(user) {
   const command = `push recap ${user._id} ${year}`;
-  const res = await fetch(`https://lichess.org/run/cli`, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${oauthToken}` },
-    body: command,
-  });
-  if (!res.ok) console.error(`Failed to notify "${command}" ${res.status} ${res.statusText}`);
-  else {
-    await colls.notifyPri.insertOne({
-      _id: newNotifId(),
-      notifies: user._id,
-      content: {
-        type: 'recap',
-        year,
-      },
-      read: false,
-      createdAt: new Date(),
+  if (!dry) {
+    const res = await fetch(`https://lichess.org/run/cli`, {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${oauthToken}` },
+      body: command,
     });
-    countSent++;
+    if (!res.ok) console.error(`Failed to notify "${command}" ${res.status} ${res.statusText}`);
   }
+  countPush++;
+}
+
+async function sendToUser(user, andPush, delay) {
+  if (andPush) {
+    // don't await on lila and firebase.
+    push(user);
+    await sleep(delay);
+  }
+  return {
+    _id: newNotifId(),
+    notifies: user._id,
+    content: { type: 'recap', year },
+    read: false,
+    createdAt: new Date(),
+  };
 }
 
 async function sendToRandomOfflinePlayers() {
-  const grouper = group(100);
+  const grouper = group(batchSize);
   grouper.next();
   const process = async user => {
     if (user) countAll++;
     const batch = grouper.next(user).value;
     if (batch) {
       const newUsers = await filterNewUsers(batch);
-      for (const u of newUsers) await sendToUser(u);
-      if (user && countAll % 1000 === 0) {
+      const pushIds = await hasPushDevice(newUsers.map(u => u._id));
+      const delay = (await colls.config.findOne({ _id: 'recap-notif-delay' })).v;
+      const notifs = [];
+      for (const u of newUsers) notifs.push(await sendToUser(u, pushIds.has(u._id), delay));
+      if (notifs.length > 0 && !dry) await colls.notifyPri.insertMany(notifs);
+      await sleep(delay * notifs.length);
+      countSent += notifs.length;
+      if (user && countAll % 100 === 0) {
         console.log(
-          `+ ${countSent - lastPrinted} = ${countSent} / ${countAll} | ${user.createdAt.toLocaleDateString('fr')}`,
+          `${user.createdAt.toLocaleDateString('fr')} + ${countSent - lastPrinted} = S:${countSent},P:${countPush} / ${countAll} (d:${delay}) https://lichess.org/@/${user._id}`,
         );
         lastPrinted = countSent;
       }
-      await new Promise(r => setTimeout(r, 10 * newUsers.length));
     }
   };
   const userCursor = colls.user4.find({
     // _id: { $in: ['thibault'] },
     enabled: true,
-    createdAt: { $lt: new Date(year, 9, 1) },
+    createdAt: { $lt: new Date(year, 10, 1), $gte: createdSince },
     seenAt: {
-      $gt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 30 * 3),
-      $lt: new Date(Date.now() - 1000 * 60 * 20), // avoid the lila notif cache!
+      $gt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 30 * 6),
+      // $lt: new Date(Date.now() - 1000 * 60 * 20), // avoid the lila notif cache!
     },
-    marks: { $nin: ['boost', 'engine', 'troll'] },
+    marks: { $nin: ['boost', 'engine'] },
   });
   for await (const user of userCursor) await process(user);
   await process(); // flush the generator
@@ -139,5 +189,7 @@ async function sendToRandomOfflinePlayers() {
 
 await sendToRandomOfflinePlayers();
 
+console.log('Dry : ' + dry);
 console.log('Scan: ' + countAll);
 console.log('Sent: ' + countSent);
+console.log('Push: ' + countPush);

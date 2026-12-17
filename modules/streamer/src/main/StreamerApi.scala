@@ -90,7 +90,7 @@ final class StreamerApi(
       cache.listedIds.invalidateUnit()
       if platform == "youtube" then streamer.youtube.foreach(tuber => ytSubscribe(tuber.channelId, false))
 
-  def oauthLinkYoutube(streamer: Streamer, channelId: String): Fu[String] =
+  def oauthLinkYoutube(streamer: Streamer, channelId: String): Fu[Url] =
     for url <- repo.oauth.linkYoutube(streamer, channelId)
     yield
       cache.listedIds.invalidateUnit()

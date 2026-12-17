@@ -561,7 +561,6 @@
   <string name="duration">Тривалість</string>
   <string name="winner">Переможець</string>
   <string name="standings">Турнірна Таблиця</string>
-  <string name="createANewTournament">Створити новий турнір</string>
   <string name="tournamentCalendar">Турнірний календар</string>
   <string name="conditionOfEntry">Умови участі:</string>
   <string name="advancedSettings">Додаткові налаштування</string>
@@ -759,8 +758,6 @@
   <string name="onlyFriends">Лише друзям</string>
   <string name="menu">Меню</string>
   <string name="castling">Рокіровка</string>
-  <string name="whiteCastlingKingside">Білі O-O</string>
-  <string name="blackCastlingKingside">Чорні O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s допис на форумі</item>
     <item quantity="few">%s дописи на форумі</item>
@@ -791,7 +788,7 @@
   <string name="hostColorX">Колір організатора: %s</string>
   <string name="yourPendingSimuls">Ваші сеанси одночасної гри, що в режимі очікування</string>
   <string name="createdSimuls">Нещодавно створені сеанси</string>
-  <string name="hostANewSimul">Організувати новий сеанс</string>
+  <string name="newSimul">Новий сеанс</string>
   <string name="signUpToHostOrJoinASimul">Зареєструйтеся, щоб створити чи приєднатися до сеансу одночасної гри</string>
   <string name="noSimulFound">Сеанс не знайдено</string>
   <string name="noSimulExplanation">Цього сеансу одночасної гри не існує.</string>

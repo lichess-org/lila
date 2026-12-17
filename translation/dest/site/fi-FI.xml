@@ -495,7 +495,6 @@ Kavereita pelaamassa: %2$s</string>
   <string name="duration">Kesto</string>
   <string name="winner">Voittaja</string>
   <string name="standings">Tulostaulu</string>
-  <string name="createANewTournament">Luo uusi turnaus</string>
   <string name="tournamentCalendar">Turnauskalenteri</string>
   <string name="conditionOfEntry">Liittymisehto:</string>
   <string name="advancedSettings">Lisäasetukset</string>
@@ -687,8 +686,6 @@ Kavereita pelaamassa: %2$s</string>
   <string name="onlyFriends">Vain kaverit</string>
   <string name="menu">Valikko</string>
   <string name="castling">Linnoitus</string>
-  <string name="whiteCastlingKingside">Valkea O-O</string>
-  <string name="blackCastlingKingside">Musta O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s foorumiviesti</item>
     <item quantity="other">%s foorumiviestiä</item>
@@ -717,7 +714,7 @@ Kavereita pelaamassa: %2$s</string>
   <string name="hostColorX">Isännän väri: %s</string>
   <string name="yourPendingSimuls">Odottavat simultaanisi</string>
   <string name="createdSimuls">Äskettäin luodut simultaanit</string>
-  <string name="hostANewSimul">Pidä uusi simultaani</string>
+  <string name="newSimul">Uusi simultaani</string>
   <string name="signUpToHostOrJoinASimul">Kirjaudu sisään, jotta voit pitää simultaanin tai liittyä simultaaniin</string>
   <string name="noSimulFound">Simultaania ei löydy</string>
   <string name="noSimulExplanation">Tätä simultaania ei ole olemassa.</string>

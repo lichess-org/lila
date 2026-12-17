@@ -393,7 +393,6 @@
   <string name="openTournaments">Ghjustre aperte</string>
   <string name="duration">Durata</string>
   <string name="winner">Vincidore</string>
-  <string name="createANewTournament">Creà un turneu novu</string>
   <string name="tournamentCalendar">Almanancu di i turnei</string>
   <string name="conditionOfEntry">Cundizioni pè ghjunghje:</string>
   <string name="advancedSettings">Uzzioni avanzati</string>
@@ -552,8 +551,6 @@
   <string name="onlyFriends">Soltantu amichi</string>
   <string name="menu">Listinu</string>
   <string name="castling">Arruccamentu</string>
-  <string name="whiteCastlingKingside">Bianchi 0-0</string>
-  <string name="blackCastlingKingside">Neri 0-0</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s messaghju nantu à u foru</item>
     <item quantity="other">%s messaghji nantu à u foru</item>
@@ -577,7 +574,6 @@
   <string name="host">Oste</string>
   <string name="hostColorX">Culore di l\' ostu: %s</string>
   <string name="createdSimuls">Nove simultanee create</string>
-  <string name="hostANewSimul">Accoglie una simultanea nova</string>
   <string name="noSimulFound">A simulatanea ùn hè truvata</string>
   <string name="noSimulExplanation">Issa esibizione simultanea ùn esista.</string>
   <string name="returnToSimulHomepage">Turnà in a pagina d\' accoglie di e simultanee</string>

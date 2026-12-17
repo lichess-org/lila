@@ -419,6 +419,55 @@ final class PlanApi(
     def subscriptionUser(id: PayPalSubscriptionId): Fu[Option[User]] =
       subscriptionIdPatron(id).flatMap(_.map(_.id).so(userApi.byId))
 
+    // Records a subscription payment if it didn't get run in the happy path:
+    // - if the browser's call to captureSubscription fails or never happens (tab closed, network error)
+    // - then a later payment won't renew because onCaptureCompleted tries to copy the previous charge,
+    //   and there isn't one to copy. This records that payment too.
+    // Once this succeeds, or if the original captureSubscription succeeded, then this method does nothing
+    // and onCaptureCompleted will renew it.
+    // Waits first, to give captureSubscription and onCaptureCompleted time to record it.
+    def recordMissingSubscriptionPayment(capture: PayPalCapture): Funit =
+      capture.subscriptionId.so: subId =>
+        lila.common.LilaFuture
+          .delay(2.minutes):
+            for
+              user <- userApi.byId(capture.userId).orFail(s"Missing user for paypal capture $capture")
+              recorded <- mongo.charge.exists:
+                // hit the userId index.
+                // payPal.subId: legacy subscriptions are recorded from IPN, see onLegacyCharge
+                bdoc(
+                  "userId" -> user.id,
+                  "$or" -> List(bdoc("payPalCheckout.subscriptionId" -> subId), bdoc("payPal.subId" -> subId))
+                )
+              _ <- recorded.not.so(recordSubscriptionPayment(capture, subId, user))
+            yield ()
+          .logFailure(logger, e => s"Failed to record missing payment of paypal subscription $subId: $e")
+
+    private def recordSubscriptionPayment(capture: PayPalCapture, subId: PayPalSubscriptionId, user: User) =
+      for
+        money <- capture.capturedMoney.fold(fufail(s"Incomplete paypal capture $capture"))(fuccess)
+        pricing <- pricingApi.pricingFor(money.currency).orFail(s"Invalid paypal currency $money")
+        usd <- currencyApi.toUsd(money).orFail(s"Invalid paypal currency $money")
+        // also works if the subscription was cancelled since: the payment still counts
+        payer <- payPalClient.getSubscriber(subId).orFail(s"Missing paypal subscription $subId")
+        _ <-
+          if !pricing.valid(money, isGift = false) then
+            logger.warn(s"Ignoring invalid paypal amount from webhook ${user.username} $money $subId")
+            funit
+          else
+            val charge = Charge.make(
+              userId = user.id.some,
+              giftTo = None,
+              // without the browser there is no order: the subscription id stands in for it
+              payPalCheckout = Patron.PayPalCheckout(PayPalOrderId(subId.value), payer.id, subId.some).some,
+              money = money,
+              usd = usd
+            )
+            for _ <- addSubscriptionCharge(charge, user, payer.address.flatMap(_.country_code))
+            yield logger.info:
+              s"Recorded missing payment of paypal subscription $subId from webhook: ${user.username} $money"
+      yield ()
+
     // only used for automatically renewing subscription charges
     def onCaptureCompleted(capture: PayPalCapture) =
       capture.subscriptionId.map { subId =>

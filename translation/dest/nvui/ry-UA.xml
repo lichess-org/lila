@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="pieces">Фіґуры</string>
+  <string name="actions">Діланя</string>
   <string name="king">король</string>
+  <string name="queen">королева</string>
   <string name="rook">турня</string>
+  <string name="bishop">слон</string>
+  <string name="knight">кунь</string>
   <string name="pawn">пішак</string>
+  <string name="sanTakes" comment="x in standard notation">бє</string>
+  <string name="sanCheck" comment="+ in standard notation">шах</string>
+  <string name="pockets" comment="Crazyhouse pockets">Жебы</string>
 </resources>

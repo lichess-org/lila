@@ -2,9 +2,9 @@ package lila.history
 
 import cats.data.OptionT
 import play.api.libs.json.*
+import scalalib.json.SafeJsonStr
 
 import lila.common.Json.given
-import lila.core.data.SafeJsonStr
 
 final class RatingChartApi(
     historyApi: HistoryApi,
@@ -35,7 +35,7 @@ final class RatingChartApi(
     for
       createdAt <- OptionT(userApi.createdAtById(userId))
       history <- OptionT(historyApi.get(userId))
-    yield lila.common.String.html.safeJsonValue:
+    yield scalalib.json.Json.safeStringify:
       Json.toJson:
         RatingChartApi.perfTypes.map: pt =>
           Json.obj("name" -> pt.key, "points" -> ratingsMapToJson(createdAt, history(pt)))

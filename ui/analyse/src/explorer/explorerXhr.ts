@@ -1,7 +1,7 @@
 import * as xhr from 'lib/xhr';
 import { readNdJson } from 'lib/xhr';
 
-import type { ExplorerConfigData } from './explorerConfig';
+import { allModes, allRatings, allSpeeds, broadcastsSpeeds, type ExplorerConfigData } from './explorerConfig';
 import type { ExplorerDb, OpeningData, TablebaseData } from './interfaces';
 
 interface OpeningXhrOpts {
@@ -33,17 +33,25 @@ export async function opening(
   } else {
     if (confByDb.since()) params.set('since', confByDb.since());
     if (confByDb.until()) params.set('until', confByDb.until());
-    params.set('speeds', conf.speed().join(','));
   }
-  if (opts.db === 'lichess') {
-    params.set('ratings', conf.rating().join(','));
+  if (opts.db === 'lichess' || opts.db === 'player') {
+    params.set('speeds', inCanonicalOrder(allSpeeds, conf.speed()));
+  }
+  if (opts.db === 'broadcasts') {
+    // games with unknown speed are only included without filter
+    const speeds = conf.speed().filter(s => broadcastsSpeeds.includes(s));
+    if (speeds.length < broadcastsSpeeds.length)
+      params.set('speeds', inCanonicalOrder(broadcastsSpeeds, speeds));
+  }
+  if (opts.db === 'lichess' || opts.db === 'broadcasts') {
+    params.set('ratings', inCanonicalOrder(allRatings, conf.rating()));
   }
   if (opts.db === 'player') {
     const playerName = conf.playerName.value();
     if (!playerName) throw new Error('Missing player name');
     params.set('player', playerName);
     params.set('color', conf.color());
-    params.set('modes', conf.mode().join(','));
+    params.set('modes', inCanonicalOrder(allModes, conf.mode()));
   }
   if (!opts.withGames) {
     params.set('topGames', '0');
@@ -54,7 +62,7 @@ export async function opening(
   const res = await fetch(url.href, {
     cache: 'default',
     headers: {}, // avoid default headers for cors
-    credentials: 'include',
+    credentials: opts.db === 'masters' || opts.db === 'broadcasts' ? 'omit' : 'include',
     signal,
   });
 
@@ -64,6 +72,9 @@ export async function opening(
     processData(data as OpeningData);
   });
 }
+
+const inCanonicalOrder = <T>(all: T[], selected: T[]): string =>
+  [...selected].sort((a, b) => all.indexOf(a) - all.indexOf(b)).join(',');
 
 export async function tablebase(
   endpoint: string,

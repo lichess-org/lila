@@ -13,7 +13,7 @@
   <string name="newClass">کلاس جدید</string>
   <string name="closeClass">کلاس را ببندید</string>
   <string name="removedByX">%s برچید</string>
-  <string name="reopen">بازگشایی</string>
+  <string name="reopen">باز-گشایی</string>
   <string name="removeStudent">برچیدنِ شطرنج‌آموز</string>
   <string name="removedStudents">برچیده</string>
   <string name="inviteTheStudentBack">دانش‌جو را برای بازگشت دعوت کنید</string>
@@ -44,7 +44,7 @@
   <string name="createANewLichessAccount">ساخت یک حساب جدید در lichess</string>
   <string name="createDesc1">اگر دانش آموز هنوز حساب lichess ندارد، شما می توانید از اینجا برای او حساب درست کنید.</string>
   <string name="createDesc2">نیازی به نشانیِ رایانامه نیست. یک گذرواژه آزانیده خواهد شد و شما باید آن را به دانشجو منتقل کنید تا بتوانند وارد شوند.</string>
-  <string name="createDesc3">مهم: یک دانش‌جو نباید حسابهای کاربری متعدد داشته باشد.</string>
+  <string name="createDesc3">مهم: یک شطرنج‌آموز نباید چند حساب داشته باشد.</string>
   <string name="createDesc4">اگر قبلاً یکی دارند، به جای آن از فرم دعوت استفاده کنید.</string>
   <string name="createStudentWarning">فقط برای شطرنج‌آموزان واقعی حساب بسازید. جهت ساخت حساب‌های چندگانه برای خودتان استفاده نکنید. حساب‌تان بسته می‌شود.</string>
   <string name="lichessUsername">نام کاربریِ Lichess</string>
@@ -69,9 +69,9 @@
   <string name="releaseDesc1">حسابِ فارغیده را نمی‌توان دوباره به &lt;i&gt;تحت‌مدیر&lt;/i&gt; تنظیم کرد. شطرنج‌آموز می‌تواند حالت کودک را غیرفعال کند و گذرواژه را خودش بازتنظیمد.</string>
   <string name="releaseDesc2">شطرنج‌آموز پس از فارغ شدنِ حسابش در کلاس باقی خواهد ماند.</string>
   <string name="realUniqueEmail">نشانیِ رایانامهٔ واقعی و یکتای شطرنج‌آموز. ما رایانامهٔ تایید را به آن خواهیم فرستاد، با پیوندی برای فارغیدنِ حساب. این پیوند پس از ۱۰ دقیقه منقضی می‌شود.</string>
-  <string name="closeStudent">بستن حساب کاربری</string>
+  <string name="closeStudent">بستن حساب</string>
   <string name="closeTheAccount">بستن دائمی حساب دانش آموز.</string>
-  <string name="closeDesc1">دانش آموز هرگز قادر به استفاده دوباره از این حساب کاربری نخواهد بود. بستن حساب گام نهایی است. مطمئن شود که دانش آموز درک می کند و موافق است.</string>
+  <string name="closeDesc1">شطرنج‌آموز دیگر هرگز نمی‌تواند از این حساب استفاده کند. بستن یعنی پایان. مطمئن شوید که شطرنج‌آموز متوجه شده و موافق است.</string>
   <string name="closeDesc2">ممکن است بخواهید هدایت حساب را به شطرنج‌آموز بدهید تا بتواند به استفاده از آن ادامه دهد.</string>
   <string name="teachers">معلم‌ها</string>
   <plurals name="nbTeachers">

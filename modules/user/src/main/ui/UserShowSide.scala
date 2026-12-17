@@ -18,7 +18,7 @@ final class UserShowSide(helpers: Helpers):
   )(using ctx: Context) =
 
     def showNonEmptyPerf(perf: Perf, pk: PerfKey) =
-      perf.nonEmpty.option(showPerf(perf, pk))
+      perf.latest.nonEmpty.option(showPerf(perf, pk))
 
     def showPerf(perf: Perf, pk: PerfKey) =
       val isPuzzle = pk == PerfKey.puzzle
@@ -26,7 +26,7 @@ final class UserShowSide(helpers: Helpers):
         dataIcon := pk.perfIcon,
         title := pk.perfDesc.txt(),
         cls := List(
-          "empty" -> perf.isEmpty,
+          "empty" -> perf.latest.isEmpty,
           "active" -> active.contains(pk)
         ),
         href := ctx.pref.showRatings.so:

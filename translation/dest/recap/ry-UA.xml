@@ -1,4 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+	<string name="hiUser" comment="%s is the title+username e.g. 'GM ABC' or simply ABC if there is no title">Оля, %s</string>
+	<plurals name="nbMoves">
+		<item quantity="one">%s ход</item>
+		<item quantity="few">%s ходы</item>
+		<item quantity="other">%s ходы</item>
+	</plurals>
+	<plurals name="nbGrams">
+		<item quantity="one">%s ґрам</item>
+		<item quantity="few">%s ґраму</item>
+		<item quantity="other">%s ґраму</item>
+	</plurals>
+	<string name="malwareAds" comment="Label of something Lichess blocks or doesn't do">Реклама</string>
+	<string name="malwarePopups" comment="Label of something Lichess blocks or doesn't do">Вубивалкы</string>
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">ты</string>
 </resources>

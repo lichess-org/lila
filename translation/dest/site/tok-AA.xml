@@ -482,7 +482,6 @@ o musi lon lipu pona. sina wile ala pana e nimi li wile ala e ilo. sitelen esun 
   <string name="duration">tenpo</string>
   <string name="winner">jan li pini pona</string>
   <string name="standings">kama nanpa</string>
-  <string name="createANewTournament">pali e musi sin</string>
   <string name="tournamentCalendar">lipu tenpo pi utala musi</string>
   <string name="conditionOfEntry">sina wile musi lon utala musi ni la, sina wile e ni:</string>
   <string name="advancedSettings">ante nasin mute</string>
@@ -662,8 +661,6 @@ o musi lon lipu pona. sina wile ala pana e nimi li wile ala e ilo. sitelen esun 
   <string name="onlyFriends">jan pona taso</string>
   <string name="menu">lipu open</string>
   <string name="castling">tawa pi tomo utala en lawa mije lon tenpo sama</string>
-  <string name="whiteCastlingKingside">walo O-O</string>
-  <string name="blackCastlingKingside">pimeja O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">sitelen %s lon tomo toki</item>
     <item quantity="other">sitelen %s lon tomo toki</item>
@@ -688,7 +685,6 @@ o musi lon lipu pona. sina wile ala pana e nimi li wile ala e ilo. sitelen esun 
   <string name="hostColorX">kule pi jan musi lawa li %s</string>
   <string name="yourPendingSimuls">musi sina pi tenpo sama pi tenpo ni</string>
   <string name="createdSimuls">musi pi tenpo sama sin</string>
-  <string name="hostANewSimul">o pali e musi mute pi tenpo sama</string>
   <string name="signUpToHostOrJoinASimul">o open e musi pi tenpo sama</string>
   <string name="noSimulFound">musi pi tenpo sama lon ala</string>
   <string name="noSimulExplanation">musi mute pi tenpo sama ni li lon ala.</string>

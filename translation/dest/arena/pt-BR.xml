@@ -82,6 +82,7 @@ Por exemplo, uma média de classificação de 3% significa que você normalmente
   <string name="rankAvg">Média de classificação</string>
   <string name="tournamentWinners">Vencedores de torneio</string>
   <string name="tournamentShields">Torneios de escudo</string>
+  <string name="yearly">Anual</string>
   <string name="onlyTitled">Apenas jogadores titulados</string>
   <string name="onlyTitledHelp">Exigir um título oficial para entrar no torneio</string>
   <string name="tournamentPairingsAreNowClosed">Os pareamentos do torneio fecharam.</string>

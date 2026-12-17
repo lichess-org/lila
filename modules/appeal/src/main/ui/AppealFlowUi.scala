@@ -14,7 +14,7 @@ final class AppealFlowUi(helpers: Helpers, ui: AppealUi)(using NetDomain):
         div(cls := "box box-pad")(
           h1(cls := "box__top")(
             div(cls := "title")(
-              span(cls := "appeal-topic")(appeal.topic.key),
+              span(cls := "appeal-topic")(ui.topicLabel(appeal.topic)),
               " Appeal in progress."
             )
           ),

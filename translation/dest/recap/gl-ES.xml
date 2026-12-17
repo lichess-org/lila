@@ -121,7 +121,7 @@
 	<string name="donateAnchorSaoPaulo">un prato de feixoada en São Paulo</string>
 	<string name="donateAnchorCapeTown">unha entrada de cine en Capetón</string>
 	<string name="donateAnchorMelbourne">un \"flat white\" e un pastel en Melbourne</string>
-	<string name="donateInThoseMinutes" comment="%s is a duration e.g. '5 minutes'. Followed by numbers of moves, games, players and games analysed by Stockfish">Con eses %s, Lichess permitirá</string>
+	<string name="donateInThoseMinutes" comment="%s is a duration e.g. '5 minutes'. Followed by numbers of moves, games, players and games analysed by Stockfish">Neses %s veremos en Lichess</string>
 	<string name="donateNoWorries">Non te preocupes! Calquera forma de apoio dende a comunidade é vital pra nós, e iso inclúe o simple feito de estares aquí.</string>
 	<string name="donateReplay">Volver reproducir o meu resumo</string>
 	<string name="donateChangedMyMind">Cambiei de idea</string>

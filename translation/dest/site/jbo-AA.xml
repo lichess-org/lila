@@ -329,7 +329,6 @@
   <string name="openTournaments">zifre sezyjmina grinunjvi</string>
   <string name="duration">se mentu</string>
   <string name="winner">lo jinga</string>
-  <string name="createANewTournament">zbasu pa cnino grinunjvi</string>
   <string name="tournamentCalendar">lo detcartu be fi su\'o loi grinunjvi</string>
   <string name="conditionOfEntry">sarcu lozu\'o cmibi\'o</string>
   <string name="advancedSettings">certu gaftercu\'a</string>
@@ -454,8 +453,6 @@
   <string name="onlyFriends">lo pendo ku po\'o</string>
   <string name="menu">cuxna uidje</string>
   <string name="castling">nolraitru joi sonci kelka\'u</string>
-  <string name="whiteCastlingKingside">lo se caxmati ka\'e pei nolraitru joi sonci cmalu bo kelka\'u muvgau</string>
-  <string name="blackCastlingKingside">lo te caxmati ka\'e pei nolraitru joi sonci cmalu bo kelka\'u muvgau</string>
   <plurals name="nbForumPosts">
     <item quantity="other">%s lo snustu selsku</item>
   </plurals>
@@ -478,7 +475,6 @@
   <string name="host">finti</string>
   <string name="hostColorX">lo ralkei cu skari lo ka %s</string>
   <string name="createdSimuls">puzi finti lo cabna cmicfu nunjvi</string>
-  <string name="hostANewSimul">finti lo cabna cmicfu nunjvi</string>
   <string name="noSimulFound">sispe\'i no cabna cmicfu nunjvi</string>
   <string name="noSimulExplanation">ti noi cabysi\'u nuntigni cu na zasti</string>
   <string name="returnToSimulHomepage">xrukla lo kibypapri pe lo\'i cabna cmicfu nunjvi</string>

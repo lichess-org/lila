@@ -173,10 +173,12 @@
   <string name="drawByMutualAgreement">상호 동의에 의한 무승부</string>
   <string name="fiftyMovesWithoutProgress">진전 없이 50수 소모</string>
   <string name="currentGames">진행 중인 대국들</string>
+  <string name="joined">가입일</string>
   <string name="joinedX">%s 전에 가입함</string>
   <plurals name="nbGames">
     <item quantity="other">%s개의 대국</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (레이팅전 %2$s)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="other">%1$s 점수 (대국 %2$s 회)</item>
   </plurals>
@@ -264,9 +266,10 @@
     <item quantity="other">순위는 %s분마다 갱신됩니다</item>
   </plurals>
   <plurals name="nbPuzzles">
-    <item quantity="other">퍼즐 %s개</item>
+    <item quantity="other">%s 퍼즐</item>
   </plurals>
   <string name="gamesPlayed">진행된 대국 수</string>
+  <string name="timeSpentPlaying">플레이한 시간</string>
   <plurals name="nbGamesWithYou">
     <item quantity="other">나와 %s번 대국 함</item>
   </plurals>
@@ -461,7 +464,6 @@
   <string name="duration">경기 시간</string>
   <string name="winner">승자</string>
   <string name="standings">순위</string>
-  <string name="createANewTournament">새 토너먼트 생성</string>
   <string name="tournamentCalendar">토너먼트 달력</string>
   <string name="conditionOfEntry">참가조건:</string>
   <string name="advancedSettings">고급 설정</string>
@@ -628,7 +630,7 @@
   <string name="side">색</string>
   <string name="clock">체스 시계</string>
   <string name="opponent">상대</string>
-  <string name="learnMenu">배우기</string>
+  <string name="learnMenu">학습</string>
   <string name="studyMenu">연구</string>
   <string name="practice">연습</string>
   <string name="community">커뮤니티</string>
@@ -650,8 +652,6 @@
   <string name="onlyFriends">친구만</string>
   <string name="menu">메뉴</string>
   <string name="castling">캐슬링 권리</string>
-  <string name="whiteCastlingKingside">백 O-O</string>
-  <string name="blackCastlingKingside">흑 O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="other">%s 포럼 글</item>
   </plurals>
@@ -679,7 +679,7 @@
   <string name="hostColorX">주최자 색: %s</string>
   <string name="yourPendingSimuls">대기 중인 다면기</string>
   <string name="createdSimuls">새롭게 생성된 다면기</string>
-  <string name="hostANewSimul">새 다면기 주최하기</string>
+  <string name="newSimul">새 다면기</string>
   <string name="signUpToHostOrJoinASimul">다면기를 주최/참가하려면 로그인하세요</string>
   <string name="noSimulFound">다면기를 찾을 수 없습니다</string>
   <string name="noSimulExplanation">존재하지 않는 다면기입니다.</string>
@@ -793,6 +793,7 @@
   <string name="quickPairing">빠른 상대 찾기</string>
   <string name="lobby">로비</string>
   <string name="anonymous">익명 플레이어</string>
+  <string name="yourScoreLabel">내 점수</string>
   <string name="yourScore">당신의 점수는 %s입니다.</string>
   <string name="language">언어</string>
   <string name="allLanguages">모든 언어</string>

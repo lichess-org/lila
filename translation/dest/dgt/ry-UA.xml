@@ -1,2 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<resources>
+  <string name="whenReadySetupBoard">Коли прилажені, наладіт си дощку а дале клопкніт %s.</string>
+  <string name="clickToGenerateOne">Клопкніт убы учинило ся</string>
+  <string name="keywords">Ключові слова</string>
+  <string name="debug">Наладка</string>
+</resources>

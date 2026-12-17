@@ -244,7 +244,6 @@
   <string name="openTournaments">Уҫӑ турнирсем</string>
   <string name="duration">Вӑрӑмӑш</string>
   <string name="winner">Ҫӗнтерӳҫӗ</string>
-  <string name="createANewTournament">Ҫӗнӗ турнир йӗркеле</string>
   <string name="tournamentCalendar">Турнир календарӗ</string>
   <string name="join">Хутшӑнас</string>
   <string name="withdraw">Тухасси</string>
@@ -350,8 +349,6 @@
   <string name="onlyFriends">Тус кӑна</string>
   <string name="menu">Менӳ</string>
   <string name="castling">Роикровка</string>
-  <string name="whiteCastlingKingside">Шурӑ O-O</string>
-  <string name="blackCastlingKingside">Хура O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="other">%s Форумра ҫырни</item>
   </plurals>
@@ -370,7 +367,6 @@
   <string name="simultaneousExhibitions">Пӗр вӑхӑтри вӑйӑсем</string>
   <string name="host">Хост</string>
   <string name="createdSimuls">Тин йӗркеленӗ пӗр вӑхӑтри вӑйӑсем</string>
-  <string name="hostANewSimul">Ҫӗнӗ пӗр вӑхӑтри вӑййа вырӑнӑҫтар</string>
   <string name="noSimulFound">Пӗр вӑхӑтри вӑйӑ тупӑнман</string>
   <string name="noSimulExplanation">Ку пӗр вӑхӑтри вӑйӑ ҫук вӑл.</string>
   <string name="returnToSimulHomepage">Пӗр вӑхӑтри вӑйӑ патнелле</string>

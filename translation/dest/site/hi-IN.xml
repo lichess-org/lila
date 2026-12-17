@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="challengeAFriend" comment="be mindful how 'friend' translates in gendered languages. look for a more neutral term if there's an issue, or base your translation on a different phrase like 'invite to a game'. keep it short and convey the button's meaning without offense.">दोस्त को चुनौती</string>
+  <string name="playAgainstComputer">कंप्यूटर के साथ खेलें</string>
   <string name="toInviteSomeoneToPlayGiveThisUrl">इस खेल में किसी को आमंत्रित करने के लिए उन्हें ये पता दें</string>
   <string name="gameOver">खेल समाप्त</string>
   <string name="waitingForOpponent">आप प्रतिद्वंदी की प्रतीक्षा कर रहे हैं</string>
@@ -435,7 +436,6 @@
   <string name="openTournaments">खुली प्रतियोगिता</string>
   <string name="duration">अवधि</string>
   <string name="winner">विजयी</string>
-  <string name="createANewTournament">नयी प्रतियोगिता आरम्भ करें</string>
   <string name="tournamentCalendar">टूर्नामेंट कैलेंडर</string>
   <string name="conditionOfEntry">प्रवेश की शर्त:</string>
   <string name="advancedSettings">एडव्हान्स सेटिंग्ज</string>
@@ -600,8 +600,6 @@
   <string name="onlyFriends">केवल दोस्त</string>
   <string name="menu">मेनू</string>
   <string name="castling">केस्लिंग</string>
-  <string name="whiteCastlingKingside">सफ़ेद O-O</string>
-  <string name="blackCastlingKingside">काला O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s जनसभा (फोरम) ब्योरे (पोस्ट्स)</item>
     <item quantity="other">%s जनसभा (फोरम) ब्योरे (पोस्ट्स)</item>
@@ -625,7 +623,6 @@
   <string name="host">मेजबानी  करें</string>
   <string name="hostColorX">मेजबान रंग: %s</string>
   <string name="createdSimuls">नयें सिमुल</string>
-  <string name="hostANewSimul">एक नए सिमुल की मेजबानी  करें</string>
   <string name="noSimulFound">सिमुल नहीं मिला</string>
   <string name="noSimulExplanation">यह एकसमयी प्रदर्शनी मौजूद नहीं है</string>
   <string name="returnToSimulHomepage">सिमुल के मुख्य पृष्ठ पर जाए</string>

@@ -9,6 +9,8 @@
   <string name="oauthCatUserAccount">Uživatelský účet</string>
   <string name="oauthCatInteractions">Interakce</string>
   <string name="oauthCatPlayGames">Hraní her</string>
+  <string name="oauthCatStudiesBroadcasts">Studie &amp; Vysílání</string>
+  <string name="oauthCatExternalPlay">Externí hra</string>
   <string name="oauthCatExternalEngine">Externí engine</string>
   <string name="doNotShareIt">Token umožní přístup k vašemu účtu. NESDÍLEJTE jej s nikým!</string>
   <string name="copyTokenNow">Ujistěte se, že máte svůj nový osobní přístupový token uložený. Není možné ho znovu zobrazit!</string>
@@ -20,6 +22,7 @@
   <string name="challengeBulk">Vytvořte mnoho her najednou pro ostatní hráče</string>
   <string name="studyRead">Číst soukromé studie a vysílání</string>
   <string name="studyWrite">Vytvořit, upravit a smazat studie a vysílání</string>
+  <string name="tournamentRead">Číst soukromé turnaje</string>
   <string name="tournamentWrite">Vytvořit, upravit a připojit k turnajům</string>
   <string name="racerWrite">Vytvářejte a připojte se k hádankám</string>
   <string name="puzzleRead">Číst puzzle aktivity</string>
@@ -30,6 +33,7 @@
   <string name="followRead">Číst sledované hráče</string>
   <string name="followWrite">Sledovat a přestat sledovat jiné hráče</string>
   <string name="msgWrite">Poslat soukromé zprávy jiným hráčům</string>
+  <string name="readWriteNotesOnPlayers">Číst a psát poznámky k ostatním hráčům</string>
   <string name="boardPlay">Hrát hry přes deskové API</string>
   <string name="botPlay">Hrát hry s botem přes API</string>
   <string name="engineRead">Zobrazit a používat externí engine</string>

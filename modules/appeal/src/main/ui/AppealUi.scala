@@ -147,6 +147,9 @@ final class AppealUi(helpers: Helpers)(using NetDomain):
         )
       )
 
+  def topicLabel(topic: AppealTopic)(using Me): String =
+    if Granter(_.Appeals) then topic.key else AppealTopicApi.userLabel(topic)
+
   def userInactiveAppeals(appeals: List[Appeal])(using Context, Me) =
     appeals
       .sortBy(_.updatedAt)
@@ -156,7 +159,7 @@ final class AppealUi(helpers: Helpers)(using NetDomain):
         div(cls := "box box-pad appeal-closed")(
           div(cls := "box__top")(
             h1(
-              span(cls := "appeal-topic")(appeal.topic.key),
+              span(cls := "appeal-topic")(topicLabel(appeal.topic)),
               nbsp,
               titleTag:
                 if appeal.isClosed then

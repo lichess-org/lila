@@ -31,7 +31,7 @@ object Permission:
     "Account mod" -> List(
       UserModView,
       AccountInfo,
-      IpBan,
+      ViewIP,
       PrintBan,
       DisableTwoFactor,
       CloseAccount,

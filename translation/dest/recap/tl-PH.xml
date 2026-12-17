@@ -1,2 +1,94 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<resources>
+	<string name="hiUser" comment="%s is the title+username e.g. 'GM ABC' or simply ABC if there is no title">Kumusta, %s</string>
+	<string name="gamesYouWon" comment="%s is the number of games won">At nanalo ka ng %s!</string>
+	<string name="timeSpentPlaying" comment="Title above a clock and the time the user spent playing chess this year">Oras na ginugol sa paglalaro</string>
+	<plurals name="timeLordOfTheRings" comment="%s is a number. The Lord of the Rings extended trilogy lasts about 11 hours and 26 minutes">
+		<item quantity="one">Kaya mo sanang napanood ang extended Lord of the Rings trilogy nang %s beses</item>
+		<item quantity="other">Kaya mo sanang napanood ang extended Lord of the Rings trilogy nang %s (na) beses</item>
+	</plurals>
+	<plurals name="nbGrams">
+		<item quantity="one">%s gramo</item>
+		<item quantity="other">%s gramo</item>
+	</plurals>
+	<plurals name="nbKilograms">
+		<item quantity="one">%s kilo</item>
+		<item quantity="other">%s kilo</item>
+	</plurals>
+	<plurals name="nbOunces">
+		<item quantity="one">%s ounce</item>
+		<item quantity="other">%s ounce</item>
+	</plurals>
+	<plurals name="nbPounds">
+		<item quantity="one">%s pound</item>
+		<item quantity="other">%s pound</item>
+	</plurals>
+	<string name="firstMoveTitle" comment="Title above the first move the user played most often as white, e.g. '1. e4'">Nakasanayan mong unang galaw</string>
+	<plurals name="puzzlesThanksVoting" comment="%s is the number of puzzles. It is also translated.">
+		<item quantity="one">Salamat sa pagboto ng %s puzzle.</item>
+		<item quantity="other">Salamat sa pagboto ng %s (na) puzzle.</item>
+	</plurals>
+	<string name="puzzlesYouSolvedOnFirstTry" comment="%s is a number of puzzles">Nalutas mo ang %s na mga ito sa iyong unang pagsubok!</string>
+	<string name="puzzlesFirstTry" comment="Legend of a chart: puzzles solved on the first try">Unang pagsubok</string>
+	<string name="sourcesTitle">Saan ka nakahanap ng mga laro?</string>
+	<string name="perfsTitle">Anong mga time control at variant ang nilaro mo?</string>
+	<string name="malwareNoneLoaded" comment="%s is 0">%s ad at tracker ang na-load</string>
+	<string name="malwareAds" comment="Label of something Lichess blocks or doesn't do">Mga ad</string>
+	<string name="malwareTrackers" comment="Label of something Lichess blocks or doesn't do">Mga tracker</string>
+	<string name="malwareDataBrokers" comment="Label of something Lichess blocks or doesn't do">Mga data broker</string>
+	<string name="malwarePopups" comment="Label of something Lichess blocks or doesn't do">Mga pop-up</string>
+	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">Mga paywall</string>
+	<string name="malwareNoSell">Hindi namin ipinagbili ang iyong personal na data</string>
+	<string name="malwareNoAbuse">Hindi namin ginamit ang iyong device laban sa iyo</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s laro ang nilaro sa Lichess noong %2$s</string>
+	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s sa mga ito ay sa iyo.</string>
+	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">ikaw</string>
+	<string name="thanksTitle">Salamat sa paglalaro sa Lichess!</string>
+	<string name="thanksHaveAGreat" comment="%s is the next year">Masaya kaming nandito ka. Magandang %s sa iyo!</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">Aking %s Lichess Recap</string>
+	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">ginugol sa paglalaro</string>
+	<string name="shareableFavouriteVariant">paboritong variant</string>
+	<string name="shareableFavouriteTimeControl">paboritong time control</string>
+	<string name="shareableFavouriteFirstMove">paboritong unang galaw</string>
+	<plurals name="shareableNbPuzzlesSolved">
+		<item quantity="one">%s puzzle ang nalutas</item>
+		<item quantity="other">%s (na) puzzle ang nalutas</item>
+	</plurals>
+	<string name="donateOneMoreThing">May isa pa...</string>
+	<string name="donateAlreadyPatron">Patron ka na namin, maraming salamat! May isa pa...</string>
+	<plurals name="donateYouPlayedMinutes" comment="%s is the number of minutes the user played this year">
+		<item quantity="one">Ngayong taon, naglaro ka ng %s minuto sa Lichess!</item>
+		<item quantity="other">Ngayong taon, naglaro ka ng %s minuto sa Lichess!</item>
+	</plurals>
+	<string name="donateConsiderMonthly" comment="%s is a duration e.g. '5 minutes'">Kung nagustuhan ninyo ang mga ito, isaalang-alang ang pag-donate ng %s na global uptime, bawat buwan:</string>
+	<string name="donateConsiderOnce" comment="%s is a duration e.g. '60 minutes'">Kung nagustuhan ninyo ang mga ito, isaalang-alang ang pag-donate ng %s na global uptime:</string>
+	<string name="donateConsiderMonthlyNoGames" comment="For players who did not play this year. %s is a duration e.g. '5 minutes'">Mangyaring isaalang-alang ang pag-donate ng %s na global uptime, bawat buwan:</string>
+	<string name="donateConsiderOnceNoGames" comment="For players who did not play this year. %s is a duration e.g. '60 minutes'">Mangyaring isaalang-alang ang pag-donate ng %s na global uptime:</string>
+	<plurals name="donateMinutesOfUptimePerMonth" comment="%s is a number of minutes, possibly with decimals e.g. 2.5">
+		<item quantity="one">%s minuto ng uptime bawat buwan</item>
+		<item quantity="other">%s minuto ng uptime bawat buwan</item>
+	</plurals>
+	<plurals name="donateMinutesOfUptime" comment="%s is a number of minutes">
+		<item quantity="one">%s minuto ng uptime</item>
+		<item quantity="other">%s minuto ng uptime</item>
+	</plurals>
+	<string name="donateNotToday">Hindi ngayon</string>
+	<string name="donateAnotherAmount" comment="Link to the donation page, where any amount can be chosen">Mag-donate ng ibang halaga</string>
+	<string name="donateCharity">Ang Lichess ay isang charity.</string>
+	<string name="donateUptimeCosts" comment="%1$s is a duration e.g. '5 minutes'. %2$s is an amount of money e.g. '$7.50'">Ang pagpapatakbo ng Lichess ng %1$s, sa buong mundo, ay nagkakahalaga ng %2$s.</string>
+	<string name="donateSameAs" comment="%s is something that costs about the same, e.g. 'a Starbucks coffee in New York'">Halos katumbas ito ng %s</string>
+	<string name="donateAnchorNewYork">isang latte sa New York City</string>
+	<string name="donateAnchorLondon">isang pint ng beer sa centro ng London</string>
+	<string name="donateAnchorParis">isang baso ng house wine sa Paris</string>
+	<string name="donateAnchorBerlin">isang döner kebab sa Berlin</string>
+	<string name="donateAnchorTokyo">isang bowl ng ramen sa Tokyo</string>
+	<string name="donateAnchorSaoPaulo">isang plato ng feijoada sa São Paulo</string>
+	<string name="donateAnchorCapeTown">isang tiket sa sinehan sa Cape Town</string>
+	<string name="donateAnchorMelbourne">isang flat white at pastry sa Melbourne</string>
+	<string name="donateInThoseMinutes" comment="%s is a duration e.g. '5 minutes'. Followed by numbers of moves, games, players and games analysed by Stockfish">Sa loob ng %s na iyon, makikita ng Lichess ang</string>
+	<string name="donateNoWorries">Walang problema! Mahalaga sa amin ang lahat ng uri ng suporta mula sa komunidad, kabilang na ang simpleng pananatili ninyo rito.</string>
+	<string name="donateReplay">Ulitin ang aking recap</string>
+	<string name="donateChangedMyMind">Nagbago ang isip ko</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Ang iyong Lichess Recap</string>
+	<string name="recapReady" comment="%s is the year of the recap">Handa na ang iyong %s recap!</string>
+</resources>

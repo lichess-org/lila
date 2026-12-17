@@ -24,6 +24,7 @@
   <string name="teachingMethod">วิธีการสอน</string>
   <string name="publicStudies">กรณีศึกษาสาธารณะ</string>
   <string name="youtubeVideos">วิดีโอ Youtube</string>
+  <string name="allRegions">ทุกภูมิภาค</string>
   <string name="lastLogin">เข้าระบบล่าสุด</string>
   <string name="lichessRating">เรดติ้ง Lichess</string>
 </resources>

@@ -396,7 +396,6 @@
   <string name="openTournaments">Бүгдэд нээлттэй тэмцээнүүд</string>
   <string name="duration">Үргэлжлэх хугацаа</string>
   <string name="winner">Ялагч</string>
-  <string name="createANewTournament">Шинэ тэмцээн үүсгэх</string>
   <string name="tournamentCalendar">Тэмцээний хуанли</string>
   <string name="conditionOfEntry">Нэвтрэх нөхцөл:</string>
   <string name="advancedSettings">Нарийвчилсан тохиргоо</string>
@@ -554,8 +553,6 @@
   <string name="onlyFriends">Зөвхөн найзууд</string>
   <string name="menu">Цэс</string>
   <string name="castling">Ноён тэргийн байр солилт</string>
-  <string name="whiteCastlingKingside">Цагаан O-O</string>
-  <string name="blackCastlingKingside">Хар O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s Бичлэгийн тоо</item>
     <item quantity="other">%s Бичлэгийн тоо</item>
@@ -579,7 +576,6 @@
   <string name="host">Зэрэгцээ өрөг үүсгэгч</string>
   <string name="hostColorX">Хостын өнгө: %s</string>
   <string name="createdSimuls">Сүүлд үүсгэгдсэн зэрэгцээ өргүүд</string>
-  <string name="hostANewSimul">Шинэ зэрэгцээ  өрөг үүсгэх</string>
   <string name="noSimulFound">Зэрэгцээ өрөг олдсонгүй</string>
   <string name="noSimulExplanation">Энэ зэрэгцээ өрөг олдсонгүй.</string>
   <string name="returnToSimulHomepage">Зэрэгцээ өргийн үндсэн хуудас руу буцах</string>

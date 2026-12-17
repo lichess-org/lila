@@ -99,9 +99,9 @@ export async function loadEsm<T>(name: string, opts: EsmModuleOpts = {}): Promis
   return opts.npm && !opts.init ? initializer : initializer(opts.init);
 }
 
-export const loadEsmPage = async (name: string) => {
+export const loadEsmPage = async (name: string, randomId: string) => {
   const modulePromise = import(url(jsModule(name)));
-  const dataScript = document.getElementById('page-init-data');
+  const dataScript = document.getElementById(randomId);
   const opts = dataScript && JSON.parse(dataScript.innerHTML);
   dataScript?.remove();
   const module = await modulePromise;

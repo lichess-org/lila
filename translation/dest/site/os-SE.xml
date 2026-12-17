@@ -367,7 +367,6 @@
   <string name="openTournaments">Гом турниртæ</string>
   <string name="duration">Даргъад</string>
   <string name="winner">Уæлахиздзау</string>
-  <string name="createANewTournament">Саразын турнир</string>
   <string name="tournamentCalendar">Турнирон къæлиндар</string>
   <string name="conditionOfEntry">Хайады домæнтæ:</string>
   <string name="advancedSettings">Баххæстæг настройкæтæ</string>
@@ -498,8 +497,6 @@
   <string name="onlyFriends">Æрмæст æмбалттæ</string>
   <string name="menu">Меню</string>
   <string name="castling">Рокировкæ</string>
-  <string name="whiteCastlingKingside">Урсытæ O-O</string>
-  <string name="blackCastlingKingside">Саутæ O-O</string>
   <string name="watchGames">Хъæзтытæ кæсын</string>
   <string name="watch">Æркаст</string>
   <string name="videoLibrary">Видеодон</string>

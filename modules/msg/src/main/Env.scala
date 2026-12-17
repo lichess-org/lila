@@ -87,8 +87,14 @@ final class Env(
   Bus.sub[lila.core.mod.ChatTimeout]: to =>
     systemMsg.chatTimeout(to.user)
 
-  import play.api.data.Forms.*
-  val textForm = play.api.data.Form(single("text" -> nonEmptyText))
+  val textForm = play.api.data.Form:
+    import play.api.data.Forms.{ mapping, optional, nonEmptyText }
+    import lila.common.Form.into
+    import scalalib.net.Bearer
+    mapping(
+      "text" -> nonEmptyText,
+      "destToken" -> optional(nonEmptyText.into[Bearer])
+    )(Tuple2.apply)(_ => None)
 
 private class MsgColls(db: lila.db.Db):
   val thread = db(CollName("msg_thread"))

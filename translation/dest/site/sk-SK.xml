@@ -541,7 +541,6 @@
   <string name="duration">Dĺžka</string>
   <string name="winner">Víťaz</string>
   <string name="standings">Poradie</string>
-  <string name="createANewTournament">Vytvoriť nový turnaj</string>
   <string name="tournamentCalendar">Kalendár turnajov</string>
   <string name="conditionOfEntry">Podmienka vstupu:</string>
   <string name="advancedSettings">Pokročilé nastavenia</string>
@@ -725,8 +724,6 @@
   <string name="onlyFriends">Iba priatelia</string>
   <string name="menu">Menu</string>
   <string name="castling">Rošáda</string>
-  <string name="whiteCastlingKingside">Biely O-O</string>
-  <string name="blackCastlingKingside">Čierny O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s príspevok vo fóre</item>
     <item quantity="few">%s príspevky vo fóre</item>
@@ -754,7 +751,6 @@
   <string name="hostColorX">Farba simultánneho hráča: %s</string>
   <string name="yourPendingSimuls">Vaše čakajúce simultánky</string>
   <string name="createdSimuls">Novovytvorené simultánky</string>
-  <string name="hostANewSimul">Vytvoriť novú simultánku</string>
   <string name="signUpToHostOrJoinASimul">Prihláste sa k zorganizovaniu alebo zapojeniu sa do simultánky</string>
   <string name="noSimulFound">Simultánka nenájdená</string>
   <string name="noSimulExplanation">Táto simultánna exhibícia neexistuje.</string>

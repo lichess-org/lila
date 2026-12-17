@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="live">НАОСТРО!</string>
+  <string name="offline">ОФЛАЙН</string>
   <string name="rule1">Придайте \"lichess.org\" у назывку свої наострої трансляції, ай хоснуйте катеґорію \"Шахматы\" коли стрімите на нашув платформі.</string>
+  <string name="connect">Прикапчати</string>
+  <string name="headline">Заглавіє</string>
 </resources>

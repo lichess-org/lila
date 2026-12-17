@@ -372,7 +372,6 @@
   <string name="openTournaments">جاری مسابقہ جات</string>
   <string name="duration">دورانیہ</string>
   <string name="winner">فاتح</string>
-  <string name="createANewTournament">نیا مسابقہ تشکیل کریں</string>
   <string name="tournamentCalendar">ٹورنامنٹ کیلنڈر</string>
   <string name="conditionOfEntry">داخلے کی ضروریات:</string>
   <string name="advancedSettings">اعلی ترتیبات</string>
@@ -512,8 +511,6 @@
   <string name="onlyFriends">صرف دوست</string>
   <string name="menu">فہرست</string>
   <string name="castling">قلعہ بندی</string>
-  <string name="whiteCastlingKingside">سفید O-O</string>
-  <string name="blackCastlingKingside">سیاه O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">فورم میں شمولیت کا شمار %s</item>
     <item quantity="other">فورم میں شمولیت کا شمار %s</item>
@@ -537,7 +534,6 @@
   <string name="host">میزبان</string>
   <string name="hostColorX">میزبان کا رنگ: %s</string>
   <string name="createdSimuls">نئے نمائشی مقابلے</string>
-  <string name="hostANewSimul">نیا نمائشی مقابلہ شروع کریں</string>
   <string name="noSimulFound">نمائشی مقابلہ موجود نہیں</string>
   <string name="noSimulExplanation">نمائشی مقابلہ موجود نہیں</string>
   <string name="returnToSimulHomepage">نمائشی مقابلوں کے صفحہ اول کی جانب</string>

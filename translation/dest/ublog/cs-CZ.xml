@@ -72,10 +72,12 @@
   <string name="selectPostTopics">Zvolte témata vašeho příspěvku</string>
   <string name="topicChess">Šachy</string>
   <string name="topicPuzzle">Úloha</string>
+  <string name="topicTactics">Taktiky</string>
   <string name="topicStrategy">Strategie</string>
   <string name="topicChessEngine">Šachový engine</string>
   <string name="topicChessBot">Šachový bot</string>
   <string name="topicChessPersonalities">Šachové osobnosti</string>
+  <string name="topicOverTheBoard">Na šachovnici</string>
   <string name="topicSoftwareDevelopment">Vývoj softwaru</string>
   <string name="topicOffTopic">Mimo téma</string>
   <string name="topicPosts">%s příspěvků</string>

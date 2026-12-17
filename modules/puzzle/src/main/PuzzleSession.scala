@@ -28,12 +28,6 @@ private case class PuzzleSession(
 
   override def toString = s"$path:$positionInPath($settings)"
 
-case class PuzzleSettings(difficulty: PuzzleDifficulty, color: Option[Color])
-
-object PuzzleSettings:
-  val default = PuzzleSettings(PuzzleDifficulty.default, none)
-  def default(color: Option[Color]) = PuzzleSettings(PuzzleDifficulty.default, color)
-
 final class PuzzleSessionApi(pathApi: PuzzlePathApi, cacheApi: CacheApi)(using Executor):
 
   def onComplete(userId: UserId, angle: PuzzleAngle, nb: Int = 1): Funit =

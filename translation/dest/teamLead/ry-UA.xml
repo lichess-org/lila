@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="permPublicName">Публічноє</string>
   <string name="permSettingsName">Штімованя</string>
   <string name="permSettingsDesc">Міняти штімованя а опис клуба</string>
   <string name="permTourName">Турніры</string>
+  <string name="permPmAllName">Убновы</string>
+  <string name="permRemoveName">Стерти</string>
+  <string name="permAdminName">Адмін</string>
 </resources>

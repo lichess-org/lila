@@ -423,7 +423,6 @@
   <string name="duration">Durasi</string>
   <string name="winner">Pemenang</string>
   <string name="standings">Klasemen</string>
-  <string name="createANewTournament">Buat turnamen baru</string>
   <string name="tournamentCalendar">Jadwal turnamen</string>
   <string name="conditionOfEntry">Persyaratan masuk:</string>
   <string name="advancedSettings">Pengaturan lanjutan</string>
@@ -593,8 +592,6 @@
   <string name="onlyFriends">Hanya teman</string>
   <string name="menu">Menu</string>
   <string name="castling">Rokade</string>
-  <string name="whiteCastlingKingside">Putih O-O</string>
-  <string name="blackCastlingKingside">Hitam O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="other">%s Postingan Forum</item>
   </plurals>
@@ -619,7 +616,6 @@
   <string name="hostColorX">Warna host: %s</string>
   <string name="yourPendingSimuls">Simul anda yang tertunda</string>
   <string name="createdSimuls">Membuat Simultan baru</string>
-  <string name="hostANewSimul">Penyedia Simultan baru</string>
   <string name="signUpToHostOrJoinASimul">Daftar untuk membuat atau bergabung pada simul</string>
   <string name="noSimulFound">Simultan tidak ada</string>
   <string name="noSimulExplanation">Eksibisi simultan ini tidak ada</string>

@@ -496,7 +496,6 @@ Amizades xogando: %2$s</string>
   <string name="duration">Duración</string>
   <string name="winner">Gañador</string>
   <string name="standings">Clasificación</string>
-  <string name="createANewTournament">Crear un novo torneo</string>
   <string name="tournamentCalendar">Calendario de torneos</string>
   <string name="conditionOfEntry">Condicións de participación:</string>
   <string name="advancedSettings">Axustes avanzados</string>
@@ -688,8 +687,6 @@ Amizades xogando: %2$s</string>
   <string name="onlyFriends">Só amigos</string>
   <string name="menu">Menú</string>
   <string name="castling">Enroque</string>
-  <string name="whiteCastlingKingside">Brancas O-O</string>
-  <string name="blackCastlingKingside">Negras O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s Mensaxe no Foro</item>
     <item quantity="other">%s Mensaxes no Foro</item>
@@ -718,7 +715,7 @@ Amizades xogando: %2$s</string>
   <string name="hostColorX">Cor do anfitrión: %s</string>
   <string name="yourPendingSimuls">As túas simultáneas pendentes</string>
   <string name="createdSimuls">Simultáneas creadas recentemente</string>
-  <string name="hostANewSimul">Crear unha nova simultánea</string>
+  <string name="newSimul">Nova exhibición de simultáneas</string>
   <string name="signUpToHostOrJoinASimul">Rexístrate para crear ou unirte a unhas simultáneas</string>
   <string name="noSimulFound">Simultánea non atopada</string>
   <string name="noSimulExplanation">Esta exhibición simultánea non existe.</string>

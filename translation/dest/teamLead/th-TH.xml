@@ -23,6 +23,8 @@
   <string name="onlyLeaderLeavesTeam">โปรดเพิ่มผู้นำทีมใหม่ก่อนออกไปหรือยุบทีม</string>
   <string name="removeSomeone">เอาใครบางคนออก</string>
   <string name="whoToRemove">คุณต้องการนำใครออกจากทีม?</string>
+  <string name="blockedUsers">บัญชีดำ</string>
+  <string name="blockedUsersDesc">ป้อนชื่อผู้ใช้โดยให้หนึ่งชื่อต่อหนึ่งบรรทัด ผู้เล่นเหล่านี้จะถูกบล็อกไม่ให้เข้าร่วมทีม</string>
   <plurals name="xJoinRequests">
     <item quantity="other">%s คำขอเข้าร่วม</item>
   </plurals>
@@ -44,4 +46,5 @@
 คุณไม่สามารถลบทีมออกได้หากมีผู้เล่นเข้าร่วมทัวร์นาเมนต์นั้นแล้ว</string>
   <string name="numberOfLeadsPerTeam">จำนวนผู้นำต่อทีม ผลรวมคะแนนของพวกเขาคือคะแนนของทีม</string>
   <string name="numberOfLeadsPerTeamHelp">คุณไม่ควรที่จะเปลี่ยนค่านี้หลังจากที่ทัวร์นาเมนต์เริ่มแล้ว</string>
+  <string name="teamIntroPrompt">บอกคนอื่นเรื่องทีมของคุณ</string>
 </resources>

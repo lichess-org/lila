@@ -29,6 +29,7 @@
   <string name="numberOfRounds">ラウンド数</string>
   <string name="numberOfRoundsHelp">ラウンド数は奇数のほうが色のバランスがよくなります。</string>
   <string name="roundInterval">ラウンド間のインターバル時間</string>
+  <string name="customPairings">自由な組合せ</string>
   <string name="forbiddenPairings">禁止ペアリング</string>
   <string name="forbiddenPairingsHelp">対戦しないプレイヤーのユーザー名（兄弟姉妹など）。1 行につき 2 つのユーザー名を半角スペースで区切って並べます。</string>
   <string name="manualPairings">次のラウンドは手動ペアリング</string>

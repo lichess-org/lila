@@ -44,7 +44,7 @@ final class SwissFormUi(helpers: Helpers)(
               form3.globalError(form),
               form3.actions(
                 a(href := routes.Team.show(teamId))(trans.site.cancel()),
-                form3.submit(trans.site.createANewTournament(), icon = Icon.Trophy.some)
+                form3.submit(trans.site.create(), icon = Icon.Trophy.some)
               )
             )
           )

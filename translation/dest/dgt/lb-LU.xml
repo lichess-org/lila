@@ -23,7 +23,7 @@
   <string name="configureYourDgtBoard">DGT-Briet konfiguréieren</string>
   <string name="lichessConnectivity">Lichess-Konnektivitéit</string>
   <string name="validDgtOauthToken">Du hues een OAuth-Schlëssel, dee fir DGT-Partië gëeegent ass.</string>
-  <string name="dgtPlayMenuEntryAdded">E(n) %s Antrag gouf bei däi SPILL-Menü uewen derbäigesat.</string>
+  <string name="dgtPlayMenuEntryAdded">E(n) %s Antrag gouf bei däi SPILL-Menü uewe bäigesat.</string>
   <string name="noSuitableOauthToken">Et gouf kee paasenden OAuth-Schlëssel generéiert.</string>
   <string name="dgtBoardConnectivity">DGT-Briet-Konnektivitéit</string>
   <string name="clickToGenerateOne">Klick hei, fir een ze generéieren</string>

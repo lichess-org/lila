@@ -28,14 +28,6 @@ case class Appeal(
     if v then copy(status = Appeal.Status.closed)
     else copy(status = Appeal.Status.read).sleep(none)
 
-  def withdraw =
-    copy(
-      msgs = msgs :+ AppealMsg(UserId.lichess, "This appeal was withdrawn by the user.", nowInstant),
-      updatedAt = nowInstant,
-      status = Appeal.Status.closed,
-      closedUntil = none
-    )
-
   def toggleRead(v: Boolean) =
     copy(status = if v then Appeal.Status.read else Appeal.Status.unread)
 

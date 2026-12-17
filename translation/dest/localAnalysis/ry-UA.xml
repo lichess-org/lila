@@ -12,4 +12,5 @@
   <string name="publish" comment="Label for an action button that uploads/publishes a local analysis to the server to share it with others.">Вукласти</string>
   <string name="chooseYourEngineSettings" comment="A brief instruction on how to trigger the analysis process.">Клопкніт «Аналізовати», убы оцінити главный варіант.</string>
   <string name="bestResultsUseXWithYThreads" comment="%1$s is the engine name and %2$s is the ideal thread count for a standard main line analysis on the user's device. Recommended threads correspond to the number of CPU cores.">Про майліпшый резултат за майкуртый час, хоснуйте %1$s з числом потоку: %2$s.</string>
+  <string name="startingPosition" comment="A progress label that shows after Analyse is clicked but before results for the first move have been calculated. Once move results begin arriving, this text becomes &quot;Move X of Y&quot; to indicate progress.">Зачаткова позіція</string>
 </resources>

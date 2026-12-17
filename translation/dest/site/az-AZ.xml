@@ -445,7 +445,6 @@
   <string name="openTournaments">Mövcud turnirlər</string>
   <string name="duration">Vaxt</string>
   <string name="winner">Qalib</string>
-  <string name="createANewTournament">Yeni turnir yaradın</string>
   <string name="tournamentCalendar">Turnir təqvimi</string>
   <string name="conditionOfEntry">Qatılma şərtləri:</string>
   <string name="advancedSettings">Ətraflı tənzimləmələr</string>
@@ -598,8 +597,6 @@
   <string name="onlyFriends">Yalnız dostlar</string>
   <string name="menu">Menyu</string>
   <string name="castling">Qalaqurma</string>
-  <string name="whiteCastlingKingside">Ağlar O-O</string>
-  <string name="blackCastlingKingside">Qaralar O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s forum mesajları</item>
     <item quantity="other">%s Forum Mesajları</item>
@@ -623,7 +620,6 @@
   <string name="host">Ev sahibi</string>
   <string name="hostColorX">Ev sahibi rəngi: %s</string>
   <string name="createdSimuls">Yeni yaradılmış sinxron seanslar</string>
-  <string name="hostANewSimul">Yeni sinxron seansa ev sahibliyi edin</string>
   <string name="noSimulFound">Sinxron seans tapılmadı</string>
   <string name="noSimulExplanation">Bu sinxron seans mövcud deyil.</string>
   <string name="returnToSimulHomepage">Sinxron seansın ana səhifəsinə qayıdın</string>

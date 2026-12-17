@@ -43,7 +43,7 @@ Pasahitza: %3$s</string>
   <string name="inviteDesc4">Sekula ez bidali eskatu gabeko gonbidapenak edozein jokalariri.</string>
   <string name="createANewLichessAccount">Lichess kontu berri bat sortu</string>
   <string name="createDesc1">Ikasleak ez badu Lichess kontu bat, hemendik sortu diezaiokezu.</string>
-  <string name="createDesc2">Ez dugu emailik behar. Pasahitz bat sortuko da eta ikasleari eman beharko dozu.</string>
+  <string name="createDesc2">Ez dugu emailik behar. Pasahitz bat sortuko da eta ikasleari eman beharko duzu.</string>
   <string name="createDesc3">Garrantzitsua: ikasle batek ezin du kontu bat baino gehiago eduki.</string>
   <string name="createDesc4">Jada bat badu, erabili gonbidatzeko formularioa horretarako.</string>
   <string name="createStudentWarning">Benetako ikasleentzat bakarrik sortu kontuak. Ez erabili hau zuretzat kontu bat baino gehiago sortzeko. Webgunera sartzea debekatu egingo dizugu.</string>
@@ -68,6 +68,7 @@ Hemen dago bertara sartzeko esteka.</string>
   <string name="releaseTheAccount">Kontua askatu ikasleak era autonomoan kudeatu dezan.</string>
   <string name="releaseDesc1">Askatutako kontua ezin da &lt;i&gt;kudeatutako&lt;/i&gt; kontu bihurtu berriz. Ikasleak haur-modua desaktibatu eta pasahitza bere kabuz berrezarri ahal izango du.</string>
   <string name="releaseDesc2">Ikasleak klasean jarraituko du kontua askatu ostean.</string>
+  <string name="realUniqueEmail">Ikaslearen benetako email bakarra. Baieztapen email bat bidaliko diogu email horretara, kontua askatzeko esteka batekin. Esteka 10 minutu igaro ondoren iraungiko da.</string>
   <string name="closeStudent">Kontua itxi</string>
   <string name="closeTheAccount">Ikasle-kontua betiko itxi.</string>
   <string name="closeDesc1">Ikasleak ezingo du kontu hau berriz erabili. Ixtea betiko izango da. Ziurtatu ikasleak ulertu duela eta ados dagoela.</string>
@@ -88,7 +89,7 @@ Hemen dago bertara sartzeko esteka.</string>
   <string name="overDays">Egunetan zehar</string>
   <string name="timePlaying">Jokatzen emandako denbora</string>
   <string name="variantXOverLastY">%1$s azken %2$s-n</string>
-  <string name="winrate">Garaipen ratioa</string>
+  <string name="winrate">Garaipen-tasa</string>
   <string name="na">Ezezaguna</string>
   <string name="overview">Laburpena</string>
   <string name="news">Albisteak</string>
@@ -98,7 +99,8 @@ Hemen dago bertara sartzeko esteka.</string>
   <string name="nothingHere">Ezer ez dago hemen oraindik.</string>
   <string name="newsEdit1">Klaseko albiste guztiak leku bakarrean.</string>
   <string name="newsEdit2">Albiste berrienak goian gehitu. Ez ezabatu albiste zaharrak.</string>
-  <string name="newsEdit3">Albisteak --- ikurrarekin banatu. Horrela marra bat agertuko da.</string>
+  <string name="newsEdit3">Albisteak --- ikurrarekin banatu.
+Horrela marra bat agertuko da.</string>
   <string name="invite">Gonbidatu</string>
   <string name="youHaveBeenInvitedByX">%s erabiltzaileak gonbidatu zaitu.</string>
   <string name="youAcceptedThisInvitation">Gonbidapen hau onartu egin duzu.</string>

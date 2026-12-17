@@ -66,7 +66,7 @@ object FishnetOpeningBook:
     def randomPonderedMove(turn: Color, level: Int): Option[Move] =
       val sum = moves.map(_.score(turn, level)).sum
       val novelty = 50L * 14 // score of 50 winning games
-      val rng = ThreadLocalRandom.nextLong(sum + novelty)
+      val rng = ~ThreadLocalRandom.nextLong(sum + novelty)
       moves
         .foldLeft((none[Move], 0L)) { case ((found, it), next) =>
           val nextIt = it + next.score(turn, level)

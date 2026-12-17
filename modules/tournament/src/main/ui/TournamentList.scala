@@ -8,6 +8,7 @@ import lila.rating.PerfType
 import lila.tournament.Schedule.Freq
 import lila.ui.*
 import lila.ui.ScalatagsTemplate.{ *, given }
+import lila.core.i18n.I18nKey
 
 final class TournamentList(helpers: Helpers, ui: TournamentUi)(
     communityMenu: Context ?=> Frag,
@@ -84,7 +85,7 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
                     href := routes.Tournament.form,
                     cls := "button button-green text",
                     dataIcon := Icon.PlusButton
-                  )(trans.site.createANewTournament())
+                  )(trans.site.newTournament())
                 )
               )
             ),
@@ -213,10 +214,10 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
 
   object leaderboard:
 
-    private def freqWinner(w: Winner, freq: String)(using Translate) =
+    private def freqWinner(freq: I18nKey)(w: Winner)(using Translate) =
       li(
         userIdLink(w.userId.some),
-        a(title := w.tourName, href := routes.Tournament.show(w.tourId))(freq)
+        a(title := w.tourName, href := routes.Tournament.show(w.tourId))(freq())
       )
 
     private val section = st.section(cls := "tournament-leaderboards__item")
@@ -225,14 +226,10 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
       section(
         h2(cls := "text", dataIcon := perfType.icon)(name),
         ul(
-          fws.yearly.map: w =>
-            freqWinner(w, "Yearly"),
-          fws.monthly.map: w =>
-            freqWinner(w, "Monthly"),
-          fws.weekly.map: w =>
-            freqWinner(w, "Weekly"),
-          fws.daily.map: w =>
-            freqWinner(w, "Daily")
+          fws.yearly.map(freqWinner(trans.arena.yearly)),
+          fws.monthly.map(freqWinner(trans.arena.monthly)),
+          fws.weekly.map(freqWinner(trans.arena.weekly)),
+          fws.daily.map(freqWinner(trans.arena.daily))
         )
       )
 
@@ -248,7 +245,7 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
         )
       )
       def marathonWinners = section(
-        h2(cls := "text", dataIcon := Icon.Globe)("Marathon"),
+        h2(cls := "text", dataIcon := Icon.Globe)(trans.arena.marathon()),
         ul(
           winners.marathon.map { w =>
             li(

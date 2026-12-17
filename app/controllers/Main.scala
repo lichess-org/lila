@@ -50,12 +50,14 @@ final class Main(env: Env, assetsC: ExternalAssets) extends LilaController(env):
     Ok.page(views.mobile)
 
   def playerCount = Open:
-    NoCrawlers(env.web.playerCounter.website.hit())
-    NoContent
+    NoCrawlers:
+      env.web.playerCounter.website.hit()
+      NoContent
 
   def jslog(id: GameFullId) = Open:
-    env.round.selfReport(fullId = id, name = get("n") | "?")
-    NoContent
+    NoCrawlers:
+      env.round.selfReport(fullId = id, name = get("n") | "?")
+      NoContent
 
   val robots = Anon:
     Ok:
@@ -122,7 +124,7 @@ final class Main(env: Env, assetsC: ExternalAssets) extends LilaController(env):
 
   def uploadImage(realm: MarkdownRealm) = AuthBody(lila.web.HashedMultiPart(parse)) { ctx ?=> me ?=>
     lila.core.security
-      .canUploadImages(realm.key)
+      .canUploadImages(realm == MarkdownRealm.blog)
       .so:
         limit.imageUpload(rateLimited):
           ctx.body.body.file("image") match

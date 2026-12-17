@@ -477,7 +477,6 @@
   <string name="duration">Duración</string>
   <string name="winner">Ganador</string>
   <string name="standings">Clasificación</string>
-  <string name="createANewTournament">Crear un nuevo torneyo</string>
   <string name="tournamentCalendar">Calandario de torneyos</string>
   <string name="conditionOfEntry">Requisito de dentrada:</string>
   <string name="advancedSettings">Configuración abanzada</string>
@@ -655,8 +654,6 @@
   <string name="onlyFriends">Nomás amigos</string>
   <string name="menu">Menú</string>
   <string name="castling">Enroque</string>
-  <string name="whiteCastlingKingside">Blancas O-O</string>
-  <string name="blackCastlingKingside">Negras O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s aporte en o foro</item>
     <item quantity="other">%s aportes en o foro</item>
@@ -682,7 +679,6 @@
   <string name="hostColorX">Color de l\'anfitrión: %s</string>
   <string name="yourPendingSimuls">Las tuyas simultanias pendients</string>
   <string name="createdSimuls">Nuevas simultanias creadas</string>
-  <string name="hostANewSimul">Crear una nueva simultania</string>
   <string name="signUpToHostOrJoinASimul">Rechistra-te pa organizar u unir-te a una simultania</string>
   <string name="noSimulFound">Simultania no trobada</string>
   <string name="noSimulExplanation">Esta exhibición simultania no existe.</string>

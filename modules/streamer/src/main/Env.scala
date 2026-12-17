@@ -31,7 +31,7 @@ final class Env(
     userApi: lila.core.user.UserApi,
     subsRepo: lila.core.relation.SubscriptionRepo,
     db: lila.db.Db,
-    net: lila.core.config.NetConfig,
+    routeUrl: lila.core.config.RouteUrl,
     langList: lila.core.i18n.LangList
 )(using scheduler: Scheduler)(using Executor, org.apache.pekko.stream.Materializer):
 

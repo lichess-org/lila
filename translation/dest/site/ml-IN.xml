@@ -140,7 +140,7 @@
     <item quantity="one">%s കൃത്യത കുറവ്</item>
     <item quantity="other">%s കൃത്യത കുറവുകള്‍</item>
   </plurals>
-  <string name="moveTimes">മാറ്റങളുടെ സമയങൾ</string>
+  <string name="moveTimes">നീക്കങ്ങളുടെ സമയങൾ</string>
   <string name="flipBoard">കളം തിരിക്കുക</string>
   <string name="threefoldRepetition">മൂന്നാമതും ആവര്‍ത്തിച്ചിരിക്കുന്നു</string>
   <string name="claimADraw">സമനില ആവശ്യപ്പെടുക</string>
@@ -214,6 +214,7 @@
   <string name="changeUsernameDescription">നിങ്ങളുടെ ഉപയോക്തൃനാമം മാറ്റുക. ഇത് ഒരിക്കൽ മാത്രമേ മാറ്റാൻ സാധിക്കുകയുള്ളു. അതിൽ തന്നെ യൂസർനെയിമിന്റെ അക്ഷരങ്ങളുടെ കേസ് മാത്രമേ മാറ്റാൻ സാധിക്കുകയുള്ളൂ.</string>
   <string name="signupUsernameHint">ദയവായിയൊരു സംസ്കാരമുള്ള ഉപയോക്തൃപേരു് തിരഞ്ഞെടുക്കുക. ഈ ഉപയോക്തൃപേരു് താങ്ങൾക്കു് പിന്നിടു് മാറ്റാൻ പറ്റത്തില്ല. അനുചിതമായ ഉപയോക്തൃപേരുള്ള അക്കൌണ്ടുകൾ അടച്ചുപൂട്ടിയിരിക്കും!</string>
   <string name="password">രഹസ്യവാക്ക്</string>
+  <string name="showPassword">ഒളിവാക്കു കാണിക്കുക</string>
   <string name="changePassword">രഹസ്യവാക്ക് മാറ്റുക</string>
   <string name="changeEmail">ഇമെയില്‍ മാറ്റുക</string>
   <string name="email">ഇമെയില്‍</string>
@@ -221,7 +222,7 @@
   <string name="forgotPassword">പാസ്‌വേഡ് മറന്നുപോയോ?</string>
   <string name="error.weakPassword">ഈ രഹസ്യവാക്ക് ഊഹിക്കുകാൻ വളരെ എളുപ്പമാണ്.</string>
   <string name="error.namePassword">ദയവായി താങ്ങളുടെ ഉപയോക്തൃനാമം രഹസ്യവാക്കയായി ഉപയോഗിക്കരുത്.</string>
-  <string name="blankedPassword">താങ്ങൾ ഇതേ രഹസ്യവാക്കു് മറ്റൊരു വെബ്സ്ഥാനത്തിൽ ഉപയോഗിച്ചിട്ടുണ്ടു് പക്ഷേ ആ വെബ്സ്ഥാനത്തിന്റെ ഒത്തുതീർപ്പു് നടന്നിരിക്കുന്നു. താങ്ങളുടെ Lichess അക്കൗണ്ടിന്റെ സുരക്ഷക്കു വേണ്ടി താങ്ങൾക്കു് ഒരു പുതിയ രഹസ്യവാക്കു് ഇടണ്ടി വരും. സഹകരിക്കുന്നതിനു് നന്ദി.</string>
+  <string name="blankedPassword">താങ്ങൾ ഇതേ ഒളിവാക്കു മറ്റൊരു വെബ്ബിടത്തുപയോഗിച്ചിട്ടുണ്ടു പക്ഷേ ആ വെബ്ബിടത്തിന്റെ ഒത്തുതീർപ്പു് നടന്നിരിക്കുന്നു. താങ്ങളുടെ Lichess അക്കൗണ്ടിന്റെ സുരക്ഷക്കു വേണ്ടി താങ്ങൾക്കു് ഒരു പുതിയ ഒളിവാക്കു് ഇടണ്ടി വരും. സഹകരിക്കുന്നതിനു നന്ദി.</string>
   <string name="youAreLeavingLichess">താങ്ങൾ Lichess വിടുകയാണ്</string>
   <string name="neverTypeYourPassword">ഒരിക്കലും താങ്ങളുടെ Lichess രഹസ്യവാക്കു് മറ്റെ വെബ്സ്ഥാനത്തിൽ എഴുതരുതു്!</string>
   <string name="proceedToX">%s വരെ ചെല്ലുക</string>
@@ -240,7 +241,7 @@
   <string name="accountConfirmationEmailNotNeeded">താങ്ങൾക്ക് ഉറപ്പിക്കല്മെയിൽ ആവശ്യമില്ല.</string>
   <string name="accountClosed">ഈ (%s) അക്കൌണ്ട് അവസാനിപ്പിച്ചിരിക്കുന്നു.</string>
   <string name="accountRegisteredWithoutEmail">%s - ഈ അക്കൌണ്ട്  ഒരു ഇമെയിൽ ഇല്ലാതെ ഉണ്ടാക്കിയിരുന്നു.</string>
-  <string name="rank">റാങ്ക്</string>
+  <string name="rank">സ്ഥാനം</string>
   <string name="rankX">റാങ്ക്: %s</string>
   <plurals name="rankIsUpdatedEveryNbMinutes">
     <item quantity="one">റാങ്ക് ഓരോ %s മിനിട്ടിലും അപ്ഡേറ്റ്‌ ചെയ്യപ്പെടും</item>
@@ -251,6 +252,7 @@
     <item quantity="other">%s puzzles</item>
   </plurals>
   <string name="gamesPlayed">മത്സരങ്ങള്‍ കളിച്ചു</string>
+  <string name="timeSpentPlaying">കളിച്ച നേരം</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">നിങ്ങളോടോത്തു %s കളികൾ</item>
     <item quantity="other">നിങ്ങളോടോത്തു %s കളികൾ</item>
@@ -277,8 +279,8 @@
   <string name="mode">മോഡ്</string>
   <string name="casual">സൗഹാര്‍ദ്ദം</string>
   <string name="rated">മൂല്യാധിഷ്ഠിതം</string>
-  <string name="casualTournament">Casual</string>
-  <string name="ratedTournament">റേറ്റഡ്</string>
+  <string name="casualTournament">സൗഹാര്‍ദ്ദം</string>
+  <string name="ratedTournament">മൂല്യാധിഷ്ഠിതം</string>
   <string name="thisGameIsRated">ഈ മത്സരം മൂല്യാധിഷ്ഠിതമാണ്</string>
   <string name="rematch">പിന്നെയും കളിക്കുക</string>
   <string name="rematchOfferSent">പിന്നെയും കളിക്കാൻ വാഗ്ദാനം അയച്ചു</string>
@@ -331,8 +333,8 @@
   <string name="takebackPropositionSent">തിരിച്ചെടുക്കാനുള്ള നിര്‍ദേശം അയച്ചു</string>
   <string name="yourOpponentProposesATakeback">നിങ്ങളുടെ എതിരാളി തിരിച്ചെടുക്കാന്‍ നിര്‍ദേശിക്കുന്നു</string>
   <string name="bookmarkThisGame">ഈ മത്സരം ബുക്ക്‌മാര്‍ക്ക് ചെയ്യുക</string>
-  <string name="tournament">ടൂര്‍ണമെന്‍റ് (മത്സര പരമ്പര)</string>
-  <string name="tournaments">ടൂര്‍ണമെന്‍റുകള്‍ (മത്സര പരമ്പരകള്‍)</string>
+  <string name="tournament">മത്സരം</string>
+  <string name="tournaments">മത്സരങ്ങൾ</string>
   <string name="tournamentPoints">മത്സരത്തിന്റെ പോയിന്റുകൾ</string>
   <plurals name="nbTournamentPoints">
     <item quantity="one">%s മത്സരത്തിന്റെ പോയിന്റ്</item>
@@ -346,8 +348,8 @@
     <item quantity="one">%s ഒരേവേളകളി</item>
     <item quantity="other">%s ഒരേവേളകളികൾ</item>
   </plurals>
-  <string name="viewTournament">ടൂര്‍ണമെന്‍റ് കാണുക</string>
-  <string name="backToTournament">ടൂര്‍ണമെന്‍റിലേക്ക് തിരികെ പോവുക</string>
+  <string name="viewTournament">മത്സരം കാണുക</string>
+  <string name="backToTournament">മത്സരത്തിലേക്കു തിരിച്ചു്</string>
   <string name="thematic">തീമാറ്റിക്</string>
   <plurals name="moreThanNbRatedGames">
     <item quantity="one">≥ %s റേറ്റിംഗുള്ള ഗെയിം</item>
@@ -391,6 +393,7 @@
   <string name="pasteTheFenStringHere">FEN ടെക്സ്റ്റ്‌ ഇവിടെ കൊടുക്കുക</string>
   <string name="pasteThePgnStringHere">PGN ടെക്സ്റ്റ്‌ ഇവിടെ കൊടുക്കുക</string>
   <string name="orUploadPgnFile">അല്ലെങ്കിൽ ഒരു PGN രേഖയായി കയറ്റിവയ്ക്കുക</string>
+  <string name="selectImage">പടം തിരഞ്ഞെടുക്കുക</string>
   <string name="continueFromHere">ഇവിടെ മുതല്‍ പുനരാരംഭിക്കുക</string>
   <string name="toStudy">പഠനം</string>
   <string name="importGame">കളി ഇറക്കുമതി ചെയ്യുക</string>
@@ -431,6 +434,7 @@
     <item quantity="one">%s പേർ പിന്തുടരുന്നു</item>
     <item quantity="other">%s പേർ പിന്തുടരുന്നു</item>
   </plurals>
+  <string name="less">കുറച്ചു കാണിക്കുക</string>
   <string name="more">കൂടുതൽ</string>
   <string name="memberSince">അംഗമായത്</string>
   <string name="lastSeenActive">%s പേർ സജീവം</string>
@@ -442,7 +446,6 @@
   <string name="duration">ദൈര്‍ഘ്യം</string>
   <string name="winner">ജേതാവ്‌</string>
   <string name="standings">നിലപ്പട്ടിക</string>
-  <string name="createANewTournament">ഒരു പുതിയ മൽസര പരമ്പര തുടങ്ങാം</string>
   <string name="tournamentCalendar">ടൂർണമെൻറ് കലണ്ടർ</string>
   <string name="conditionOfEntry">പ്രവേശനത്തിനുള്ള നിബന്ധനം:</string>
   <string name="advancedSettings">നൂതനമായ ക്രമീകരണം</string>
@@ -455,9 +458,11 @@
   <string name="points">പോയിന്റുകൾ</string>
   <string name="wins">ജയങ്ങൾ</string>
   <string name="losses">പരാജയങ്ങൾ</string>
+  <string name="startingIn" comment="Displayed above a timer">തുടങ്ങാൻ ശേഷിക്കുന്ന നേരം</string>
   <string name="standByX">ദയവായി കാത്തിരിക്കൂ %s, കളിക്കാരെ പെയർ ചെയ്യുന്നു, തയ്യാറാവൂ!</string>
   <string name="pause">നിറുത്തുക</string>
   <string name="resume">തുടരുക</string>
+  <string name="stop">നിറുത്തുക</string>
   <string name="youArePlaying">നിങ്ങൾ കളിച്ചുകൊണ്ടിരിക്കുന്നു!</string>
   <string name="winRate">വിജയനിരക്ക്</string>
   <string name="performance">പെർഫോമൻസ്</string>
@@ -524,6 +529,7 @@
   <string name="replies">പ്രതികരണങ്ങൾ</string>
   <string name="replyToThisTopic">ഈ വിഷയത്തിനുള്ള മറുപടി</string>
   <string name="reply">പ്രതികരണം</string>
+  <string name="postEdited">തിരുത്തിയതു്</string>
   <string name="message">സന്ദേശം</string>
   <string name="createTheTopic">ഒരു വിഷയം തുടങ്ങാം</string>
   <string name="reportAUser">ഒരു ഉപഭോക്താവിനെ റിപ്പോർട്ട് ചെയ്യാം</string>
@@ -569,6 +575,8 @@
   <string name="onSlowGames">വേഗം കുറഞ്ഞ കളികളിൽ</string>
   <string name="always">നിരന്തരം</string>
   <string name="never">ഒരിക്കലും</string>
+  <string name="defeatOnly">തോൽവി മാത്രം</string>
+  <string name="drawAndDefeat">തോൽവിയും സമനിലയും രണ്ടും</string>
   <string name="xCompetesInY">%1$s %2$s-ൽ മത്സരിക്കുന്നു</string>
   <string name="victory">വിജയം</string>
   <string name="defeat">തോൽവി</string>
@@ -615,8 +623,6 @@
   <string name="onlyFriends">കൂട്ടുകാർ മാത്രം</string>
   <string name="menu">പട്ടിക</string>
   <string name="castling">കേസ്‌ലിങ്</string>
-  <string name="whiteCastlingKingside">വെള്ള O-O</string>
-  <string name="blackCastlingKingside">കറുപ്പ് O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">ഫോറം കുറിപ്പുകൾ %s</item>
     <item quantity="other">ഫോറം കുറിപ്പുകൾ %s</item>
@@ -637,12 +643,12 @@
   <string name="termsOfService">സേവന വ്യവസ്ഥകൾ</string>
   <string name="titleVerification">തലക്കെട്ടു തീൎച്ചപ്പെടുത്തൽ</string>
   <string name="sourceCode">സോഴ്സ് കോഡ്</string>
+  <string name="blockAds">പരസ്യങ്ങൾ തടയുക</string>
   <string name="simultaneousExhibitions">ഈ വേളയിലെ പ്രദർശനങ്ങൾ</string>
   <string name="host">ഹോസ്റ്റ്</string>
   <string name="hostColorX">ഹോസ്റ്റ് നിറം: %s</string>
   <string name="yourPendingSimuls">താങ്ങളുടെ തൂങ്ങുന്ന ഒരേവേളകളികൾ</string>
   <string name="createdSimuls">പുതിയ സിമുൽ</string>
-  <string name="hostANewSimul">ഒരു പുതിയ സിമുലിന് ആതിഥ്യം നൽകൂ</string>
   <string name="signUpToHostOrJoinASimul">ഒരേവേളകളിയിൽ കളിക്കുകാൻ അതോ നടുത്താൻ Lichess-ലേക്കു പ്രവേശിക്കൽ ചെയ്യുക</string>
   <string name="noSimulFound">സിമുൽ കണ്ടെത്തിയില്ല</string>
   <string name="noSimulExplanation">ഈ ഒരേ സമയത്തുള്ള പ്രദര്ശനം നിലവിലില്ല.</string>
@@ -707,6 +713,9 @@
   <string name="downloadAnnotated">Annotated ആയി ഡൗൺലോഡ് ചെയ്യുക</string>
   <string name="downloadRaw">അസംസ്കൃതമായി ഡൗൺലോഡ് ചെയ്യുക</string>
   <string name="downloadImported">Import ചെയ്തത് ഡൌൺലോഡ് ചെയ്യുക</string>
+  <string name="downloadMyGames">എന്റെ എല്ലാ കളികളും ഇറക്കിവയ്ക്കുക</string>
+  <string name="downloadAllGames">എല്ലാ കളികളും ഇറക്കിവയ്ക്കുക</string>
+  <string name="downloadResults">ഫലങ്ങൾ ഇറക്കിവയ്ക്കുക</string>
   <string name="crosstable">ക്രോസ്സ്‌റ്റേബിൾ</string>
   <string name="youCanAlsoScrollOverTheBoardToMoveInTheGame">ചതുരംഗ പലകയിൽ സ്ക്രോൾ ചെയ്തും കളിയുടെ നീക്കം നടത്താവുന്നതാണ്.</string>
   <string name="scrollOverComputerVariationsToPreviewThem">കരടുകാണാൻ ഗണനികവ്യതിയാനങ്ങൾ തോടെ ഗതിമാറ്റുക.</string>
@@ -746,6 +755,7 @@
   <string name="background">പശ്ചാത്തലം</string>
   <string name="light">വെളിച്ചപെട്ട</string>
   <string name="dark">ഇരുണ്ടത്</string>
+  <string name="picture">പടം</string>
   <string name="deviceTheme">ഉപകരണയലങ്കാരം</string>
   <string name="backgroundImageUrl">പശ്ചാത്തല ചിത്രത്തിന്റെ URL:</string>
   <string name="board">കളിക്കളം</string>
@@ -756,6 +766,8 @@
   <string name="hue">നിറം</string>
   <string name="boardReset">നിറങ്ങൾ തനതേക്ക് മാറ്റുക</string>
   <string name="pieceSet">വിവിധ കരുക്കൾ</string>
+  <string name="showLess">കുറച്ചു കാണിക്കുക</string>
+  <string name="showMore">കൂടുതൽ കാണിക്കുക</string>
   <string name="embedInYourWebsite">നിങ്ങളുടെ വെബ്‌സൈറ്റിലേക്ക് എംബെഡ് ചെയ്യുക</string>
   <string name="usernameAlreadyUsed">ഈ യൂസർനെയിം ഇപ്പോൾ ലഭ്യമല്ല, ദയവു ചെയ്ത് മറ്റൊരു യൂസർനെയിം ഉപയോഗിക്കുക.</string>
   <string name="usernamePrefixInvalid">യൂസർനെയിം ഒരു സംഖ്യയിൽ തുടങ്ങരുത്.</string>
@@ -821,11 +833,13 @@
   <string name="playVariationToCreateConditionalPremoves">സാഹചര്യ premoves-നു വേണ്ടി ഒരു വേരിയേഷൻ കളിക്കുക</string>
   <string name="noConditionalPremoves">സാധ്യമല്ലാത്ത premoves</string>
   <string name="playX">%s കളിയ്ക്കൂ</string>
+  <string name="challengeX">%s-യെ വെല്ലുവിളിക്കുക</string>
   <plurals name="andSaveNbPremoveLines">
     <item quantity="one">എന്നിട്ട് %s premove ലൈൻ സേവ് ചെയ്യൂ</item>
     <item quantity="other">എന്നിട്ട് %s premove ലൈനുകൾ സേവ് ചെയ്യൂ</item>
   </plurals>
   <string name="showUnreadLichessMessage">താങ്ങൾക്കു് Lichess നിന്നു് ഒരു സ്വകാര്യ അറിയിപ്പു് കിട്ടിയിരിക്കുന്നു.</string>
+  <string name="readTheMessage" comment="'It' refers to a private message. This text follows after a different string which advises players they have received a private message from Lichess. For users, this is appears as a regular private message from the Lichess account: https://lichess.org/@/Lichess">സന്ദേശം വായിക്കുക</string>
   <string name="sorry">പൊറുക്കണം :(</string>
   <string name="weHadToTimeYouOutForAWhile">ഞങ്ങൾക്ക് നിങ്ങളെ കുറച്ചു സമയം പുറത്തു നിർത്തേണ്ടി വന്നു.</string>
   <string name="why">എന്തുകൊണ്ട്?</string>
@@ -923,6 +937,7 @@
   <string name="gameInProgress">താങ്ങൾ ഇപ്പോഴ് %s-ിന്റെ കൂടെ കളിക്കുന്നുണ്ട്.</string>
   <string name="abortTheGame">കളി കയ്യൊഴിഞ്ഞ് പോവുക</string>
   <string name="resignTheGame">കളി വഴങ്ങികൊടുക്കുക</string>
+  <string name="youCantStartNewGame">താങ്ങളുടെ ഊഴം ആവുമ്പോൾ പുതിയ കളി തുടങ്ങാൻ കഴിയത്തില്ല.</string>
   <string name="since">മുതൽ</string>
   <string name="until">വരേ</string>
   <string name="lichessDbExplanation">Lichess-ൽ കളിച്ചതുള്ള റേറ്റിങ്ങുള്ള കളികൾ</string>
@@ -940,4 +955,10 @@
   <string name="search">തിരയുക</string>
   <string name="clearSearch">തിരച്ചിൽ മായ്ക്കുക</string>
   <string name="thereAreNoResultsForX">\"%s\" എന്നതിനു ഫലങ്ങൾ കണ്ടെത്താൻ കഴിഞ്ഞില്ല</string>
+  <string name="settings">ക്രമീകരണങ്ങള്‍</string>
+  <string name="verifyingYourDevice">താങ്ങളുടെ ഉപകരണം തീൎച്ചപ്പെടുത്തുന്നു...</string>
+  <string name="boards">കളിക്കളങ്ങൾ</string>
+  <string name="write">എഴുതുക</string>
+  <string name="preview">മുങ്കാഴ്ച</string>
+  <string name="done">കഴിഞ്ഞു</string>
 </resources>

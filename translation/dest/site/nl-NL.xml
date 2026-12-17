@@ -496,7 +496,6 @@ Vrienden die spelen: %2$s</string>
   <string name="duration">Tijdsduur</string>
   <string name="winner">Winnaar</string>
   <string name="standings">Klassement</string>
-  <string name="createANewTournament">Start een nieuw toernooi</string>
   <string name="tournamentCalendar">Toernooikalender</string>
   <string name="conditionOfEntry">Voorwaarde voor deelname:</string>
   <string name="advancedSettings">Geavanceerde instellingen</string>
@@ -688,8 +687,6 @@ Vrienden die spelen: %2$s</string>
   <string name="onlyFriends">Alleen vrienden</string>
   <string name="menu">Menu</string>
   <string name="castling">Rokeren</string>
-  <string name="whiteCastlingKingside">Wit O-O</string>
-  <string name="blackCastlingKingside">Zwart O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s Forumbericht</item>
     <item quantity="other">%s Forumberichten</item>
@@ -718,7 +715,7 @@ Vrienden die spelen: %2$s</string>
   <string name="hostColorX">Kleur simultaangever: %s</string>
   <string name="yourPendingSimuls">Jouw wachtende simultaans</string>
   <string name="createdSimuls">Nieuwe simultaans</string>
-  <string name="hostANewSimul">Geef een nieuwe simultaan</string>
+  <string name="newSimul">Nieuwe simultaan</string>
   <string name="signUpToHostOrJoinASimul">Meld je aan om een simul te geven of eraan deel te nemen</string>
   <string name="noSimulFound">Simultaan niet gevonden</string>
   <string name="noSimulExplanation">Deze simultaan bestaat niet.</string>

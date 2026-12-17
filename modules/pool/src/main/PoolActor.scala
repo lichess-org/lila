@@ -25,7 +25,7 @@ final private class PoolActor(
 
   def scheduleWave() =
     nextWave = context.system.scheduler.scheduleOnce(
-      config.wave.every + ThreadLocalRandom.nextInt(1000).millis,
+      config.wave.every + ThreadLocalRandom.nextInt(1000).orZero.millis,
       self,
       ScheduledWave
     )

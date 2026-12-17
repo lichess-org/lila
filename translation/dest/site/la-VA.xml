@@ -395,7 +395,6 @@
   <string name="openTournaments">Certamina publica</string>
   <string name="duration">Duratio</string>
   <string name="winner">Victor</string>
-  <string name="createANewTournament">Facere certamen novum</string>
   <string name="tournamentCalendar">Tabula certaminum</string>
   <string name="conditionOfEntry">Requisita ingressus:</string>
   <string name="advancedSettings">Occasus provectus</string>
@@ -532,8 +531,6 @@
   <string name="onlyFriends">Soli amici</string>
   <string name="menu">Index</string>
   <string name="castling">Adroccare</string>
-  <string name="whiteCastlingKingside">Albus O-O</string>
-  <string name="blackCastlingKingside">Niger O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s Nuntii Fori</item>
     <item quantity="other">%s Nuntii Fori</item>
@@ -555,7 +552,6 @@
   <string name="host">Hospes</string>
   <string name="hostColorX">Color hospes: %s</string>
   <string name="createdSimuls">Simultaneae nuper factae</string>
-  <string name="hostANewSimul">Habe simultaneam novam</string>
   <string name="noSimulFound">Simultanea non inventa</string>
   <string name="noSimulExplanation">Non est haec exhibitio simultanea.</string>
   <string name="returnToSimulHomepage">Reveni in paginam simultanearum</string>

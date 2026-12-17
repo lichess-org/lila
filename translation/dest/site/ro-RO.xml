@@ -185,12 +185,14 @@
   <string name="drawByMutualAgreement">Remiză prin acord reciproc</string>
   <string name="fiftyMovesWithoutProgress">Cincizeci de mișcări fără progres</string>
   <string name="currentGames">Partide active</string>
+  <string name="joined">S-a alăturat</string>
   <string name="joinedX">S-a alăturat %s</string>
   <plurals name="nbGames">
     <item quantity="one">o partidă</item>
     <item quantity="few">%s partide</item>
     <item quantity="other">%s de partide</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (%2$s oficiale)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="one">Rating %1$s din %2$s meci</item>
     <item quantity="few">Rating %1$s din %2$s meciuri</item>
@@ -295,6 +297,7 @@
     <item quantity="other">%s de probleme șah</item>
   </plurals>
   <string name="gamesPlayed">Partide jucate</string>
+  <string name="timeSpentPlaying">Timp petrecut jucând</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">o partidă cu tine</item>
     <item quantity="few">%s partide cu tine</item>
@@ -525,7 +528,6 @@ Prieteni jucând: %2$s</string>
   <string name="duration">Durată</string>
   <string name="winner">Câștigător</string>
   <string name="standings">Clasament</string>
-  <string name="createANewTournament">Creați un turneu nou</string>
   <string name="tournamentCalendar">Calendarul competiției</string>
   <string name="conditionOfEntry">Condiții de intrare:</string>
   <string name="advancedSettings">Setări avansate</string>
@@ -720,8 +722,6 @@ Prieteni jucând: %2$s</string>
   <string name="onlyFriends">Doar prieteni</string>
   <string name="menu">Meniu</string>
   <string name="castling">Rocadă</string>
-  <string name="whiteCastlingKingside">Alb O-O</string>
-  <string name="blackCastlingKingside">Negru O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s postare pe forum</item>
     <item quantity="few">%s postări pe forum</item>
@@ -751,7 +751,7 @@ Prieteni jucând: %2$s</string>
   <string name="hostColorX">Culoarea gazdei: %s</string>
   <string name="yourPendingSimuls">Simultanele tale în așteptare</string>
   <string name="createdSimuls">Simultan nou creat</string>
-  <string name="hostANewSimul">Găzduiește un nou simultan</string>
+  <string name="newSimul">Simultan nou</string>
   <string name="signUpToHostOrJoinASimul">Înregistrează-te pentru a găzdui sau pentru participarea la un simultan</string>
   <string name="noSimulFound">Simultanul nu a fost găsit</string>
   <string name="noSimulExplanation">Acest simultan nu există.</string>
@@ -869,6 +869,7 @@ Prieteni jucând: %2$s</string>
   <string name="quickPairing">Potrivire rapidă</string>
   <string name="lobby">Lobby</string>
   <string name="anonymous">Anonim</string>
+  <string name="yourScoreLabel">Scorul tău</string>
   <string name="yourScore">Scorul tău: %s</string>
   <string name="language">Limbă</string>
   <string name="allLanguages">Orice limbă</string>

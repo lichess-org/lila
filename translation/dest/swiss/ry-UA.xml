@@ -72,4 +72,5 @@ PlayerC PlayerD
   <string name="lateJoin">Позженя</string>
   <string name="pause">Пауза</string>
   <string name="byes">Пуддавкы</string>
+  <string name="absences">Одсутникы</string>
 </resources>

@@ -483,7 +483,6 @@ analizzarla con il computer, commentarla in chat, e condividerla tramite un indi
   <string name="duration">Durata</string>
   <string name="winner">Vincitore</string>
   <string name="standings">Classifica</string>
-  <string name="createANewTournament">Crea un nuovo torneo</string>
   <string name="tournamentCalendar">Elenco dei Tornei</string>
   <string name="conditionOfEntry">Condizioni di accesso:</string>
   <string name="advancedSettings">Impostazioni Avanzate</string>
@@ -664,8 +663,6 @@ analizzarla con il computer, commentarla in chat, e condividerla tramite un indi
   <string name="onlyFriends">Solo amici</string>
   <string name="menu">Menù</string>
   <string name="castling">Arrocco</string>
-  <string name="whiteCastlingKingside">Bianco O-O</string>
-  <string name="blackCastlingKingside">Nero O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s post nel forum</item>
     <item quantity="other">%s post nel forum</item>
@@ -692,7 +689,6 @@ analizzarla con il computer, commentarla in chat, e condividerla tramite un indi
   <string name="hostColorX">Colore del simultaneista: %s</string>
   <string name="yourPendingSimuls">Le tue simultanee in attesa</string>
   <string name="createdSimuls">Simultanee recenti</string>
-  <string name="hostANewSimul">Crea una nuova simultanea</string>
   <string name="signUpToHostOrJoinASimul">Registrati per organizzare, o unirti a, un\'esibizione simultanea</string>
   <string name="noSimulFound">Simultanea non trovata</string>
   <string name="noSimulExplanation">Questa esibizione simultanea non esiste.</string>

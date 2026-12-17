@@ -1,2 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<resources>
+  <string name="arena">Арена</string>
+  <string name="berserk">Берсерк</string>
+  <string name="variant">Варіант</string>
+  <string name="created">Учиненый</string>
+  <string name="medians">медіаны</string>
+  <string name="total">У общум</string>
+</resources>

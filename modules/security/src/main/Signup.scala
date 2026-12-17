@@ -7,7 +7,6 @@ import play.api.mvc.Request
 import scalalib.cache.ExpireSetMemo
 
 import lila.common.HTTPRequest
-import lila.core.config.NetConfig
 import lila.core.email.UserIdOrEmail
 import lila.core.net.{ ApiVersion, IpAddress, ValidReferrer }
 import lila.core.security.IsProxy
@@ -29,8 +28,7 @@ final class Signup(
     disposableEmailAttempt: DisposableEmailAttempt,
     verifyMail: VerifyMail,
     pwnedApi: PwnedApi,
-    cacheApi: lila.memo.CacheApi,
-    netConfig: NetConfig
+    cacheApi: lila.memo.CacheApi
 )(using Executor, lila.core.config.RateLimit):
 
   private enum MustConfirmEmail(val value: Boolean):
@@ -209,7 +207,6 @@ final class Signup(
     passwordHasher
       .rateLimit[Signup.Result](
         rateLimitDefault,
-        enforce = netConfig.rateLimit,
         ipCost = ipCost
       )(id.into(UserIdOrEmail), req): _ =>
         signupRateLimitPerIP(HTTPRequest.ipAddress(req), rateLimitDefault, cost = ipCost)(f)

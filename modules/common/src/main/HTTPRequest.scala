@@ -123,10 +123,10 @@ object HTTPRequest:
   def queryStringGet(name: String)(using req: Req): Option[String] =
     req.queryString.get(name).flatMap(_.headOption).filter(_.nonEmpty)
 
-  def queryStringBool(name: String)(using req: Req): Boolean =
+  def queryStringBool(name: String)(using Req): Boolean =
     queryStringGet(name).exists(trueish)
 
-  def queryStringBoolOpt(name: String)(using req: Req): Option[Boolean] =
+  def queryStringBoolOpt(name: String)(using Req): Option[Boolean] =
     queryStringGet(name).map(trueish)
 
   def queryStringGetAs[A](name: String)(using req: Req, sr: SameRuntime[String, A]): Option[A] =
@@ -134,6 +134,9 @@ object HTTPRequest:
 
   def fromFormOrQuery(name: String)(using req: UntypedFormRequest): Option[String] =
     req.body.get(name).flatMap(_.headOption).filter(_.nonEmpty).orElse(queryStringGet(name))
+
+  def validColor(name: String = "color")(using Req): Either[String, Option[Color]] =
+    queryStringGet(name).fold(Right(none))(n => Color.fromName(n).toRight("Invalid color").map(_.some))
 
   // this header is set by our nginx config, based on the nginx whitelist file.
   def ipTier(req: Req) = IpTier:

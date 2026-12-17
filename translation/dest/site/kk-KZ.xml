@@ -443,7 +443,6 @@
   <string name="openTournaments">Ашық жарыстар</string>
   <string name="duration">Ұзақтығы</string>
   <string name="winner">Жеңімпаз</string>
-  <string name="createANewTournament">Жаңа жарыс құру</string>
   <string name="tournamentCalendar">Жарыс күнтізбесі</string>
   <string name="conditionOfEntry">Кіру талаптары:</string>
   <string name="advancedSettings">Қосымша баптаулар</string>
@@ -620,8 +619,6 @@
   <string name="onlyFriends">Достар ғана</string>
   <string name="menu">Мәзір</string>
   <string name="castling">Бекіну</string>
-  <string name="whiteCastlingKingside">Ақтар O-O</string>
-  <string name="blackCastlingKingside">Қаралар O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s форумдағы жазба</item>
     <item quantity="other">%s форумдағы жазба</item>
@@ -646,7 +643,6 @@
   <string name="hostColorX">Бас ойыншының түсі: %s</string>
   <string name="yourPendingSimuls">Кідірулі тұрған қалың ойындарыңыз</string>
   <string name="createdSimuls">Жаңа құрылған қалың ойындар</string>
-  <string name="hostANewSimul">Қалың ойынды бастау</string>
   <string name="signUpToHostOrJoinASimul">Қалың ойынды бастау не қосылу үшін тіркеліңіз</string>
   <string name="noSimulFound">Қалың ойын табылмады</string>
   <string name="noSimulExplanation">Бұндай қалың ойын жоқ.</string>

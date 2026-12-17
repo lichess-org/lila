@@ -2,4 +2,6 @@
 <resources>
   <string name="team">Клуб</string>
   <string name="teams">Дружины</string>
+  <string name="newTeam">Новый клуб</string>
+  <string name="myTeams">Мої клубы</string>
 </resources>

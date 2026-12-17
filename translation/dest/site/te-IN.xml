@@ -482,7 +482,6 @@
   <string name="duration">వ్యవధి</string>
   <string name="winner">విజేత</string>
   <string name="standings">స్థానాలు</string>
-  <string name="createANewTournament">క్రొత్త టోర్నమెంట్‌ను సృష్టించండి</string>
   <string name="tournamentCalendar">టోర్నమెంట్ క్యాలెండర్</string>
   <string name="conditionOfEntry">ప్రవేశ అవసరాలు:</string>
   <string name="advancedSettings">ఆధునిక సెట్టింగులు</string>
@@ -660,8 +659,6 @@
   <string name="onlyFriends">స్నేహితులు మాత్రమే</string>
   <string name="menu">మెనూ</string>
   <string name="castling">కాస్లింగ్</string>
-  <string name="whiteCastlingKingside">తెలుపు O-O</string>
-  <string name="blackCastlingKingside">నలుపు O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s ఫోరమ్ పోస్ట్</item>
     <item quantity="other">%s ఫోరమ్ పోస్ట్‌లు</item>
@@ -687,7 +684,6 @@
   <string name="hostColorX">హోస్ట్ రంగు: %s</string>
   <string name="yourPendingSimuls">మీ పెండింగ్ సిముల్</string>
   <string name="createdSimuls">కొత్తగా సృష్టించబడిన simuls</string>
-  <string name="hostANewSimul">కొత్త simul చేయండి</string>
   <string name="signUpToHostOrJoinASimul">సిమల్ చేరడానికి లేదా నిర్వహించడానికి నమోదు చేసుకోండి</string>
   <string name="noSimulFound">Simul కనుబడలేదు</string>
   <string name="noSimulExplanation">ఈ simultaneous exhibition లేదు.</string>

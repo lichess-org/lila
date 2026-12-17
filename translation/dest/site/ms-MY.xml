@@ -426,7 +426,6 @@ analisis komputer, perbualan dalam permainan dan URL kongsi bersama.</string>
   <string name="openTournaments">Pertandingan terbuka</string>
   <string name="duration">Jangka masa</string>
   <string name="winner">Pemenang</string>
-  <string name="createANewTournament">Buat pertandingan baharu</string>
   <string name="tournamentCalendar">Kalendar pertandingan</string>
   <string name="conditionOfEntry">Keperluan kemasukan:</string>
   <string name="advancedSettings">Ketetapan lanjutan</string>
@@ -571,8 +570,6 @@ analisis komputer, perbualan dalam permainan dan URL kongsi bersama.</string>
   <string name="onlyFriends">Hanya rakan-rakan</string>
   <string name="menu">Menu</string>
   <string name="castling">Castling</string>
-  <string name="whiteCastlingKingside">Putih O-O</string>
-  <string name="blackCastlingKingside">Hitam O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="other">%s pos forum</item>
   </plurals>
@@ -595,7 +592,6 @@ analisis komputer, perbualan dalam permainan dan URL kongsi bersama.</string>
   <string name="host">Host</string>
   <string name="hostColorX">Warna host: %s</string>
   <string name="createdSimuls">Simuls yang baharu dibuat</string>
-  <string name="hostANewSimul">Host simul terbaru</string>
   <string name="noSimulFound">Simul tidak ditemui</string>
   <string name="noSimulExplanation">Perlawanan simul ini tidak wujud.</string>
   <string name="returnToSimulHomepage">Kembali ke halaman utama simul</string>

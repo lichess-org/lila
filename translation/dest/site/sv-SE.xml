@@ -3,11 +3,13 @@
   <string name="challengeAFriend" comment="be mindful how 'friend' translates in gendered languages. look for a more neutral term if there's an issue, or base your translation on a different phrase like 'invite to a game'. keep it short and convey the button's meaning without offense.">Utmana en vän</string>
   <string name="playAgainstComputer">Spela mot dator</string>
   <string name="gameMode">Spelläge</string>
+  <string name="createLobbyGame">Skapa lobby parti</string>
   <string name="toInviteSomeoneToPlayGiveThisUrl">För att bjuda in någon att spela, ge dem den här länken</string>
   <string name="gameOver">Partiet är slut</string>
   <string name="waitingForOpponent">Väntar på motståndare</string>
   <string name="orLetYourOpponentScanQrCode">Eller låt din motståndare skanna denna QR-kod</string>
   <string name="reusableChallengeUrl">Återanvändbar utmanings-URL</string>
+  <string name="permanentLinkForAnyoneToChallengeYou">En permanent länk för vem som helst att utmana dig med dessa exakta inställningar.</string>
   <string name="waiting">Väntar</string>
   <string name="yourTurn">Din tur</string>
   <string name="aiNameLevelAiLevel">%1$s nivå %2$s</string>
@@ -150,6 +152,7 @@
   </plurals>
   <string name="moveTimes">Dragtider</string>
   <string name="flipBoard">Vänd brädet</string>
+  <string name="illegalPosition">Olaglig position</string>
   <string name="threefoldRepetition">Trefaldig upprepning</string>
   <string name="claimADraw">Begär remi</string>
   <string name="drawClaimed">Remi begärt</string>
@@ -162,6 +165,7 @@
   <string name="drawByMutualAgreement">Remi genom ömsesidig överenskommelse</string>
   <string name="fiftyMovesWithoutProgress">Femtio drag utan framsteg</string>
   <string name="currentGames">Pågående partier</string>
+  <string name="joined">Anslöt</string>
   <string name="joinedX">Anslöt %s</string>
   <plurals name="nbGames">
     <item quantity="one">%s parti</item>
@@ -224,6 +228,7 @@
   <string name="signupUsernameHint">Se till att välja ett familjevänligt användarnamn. Du kan inte ändra det senare och alla konton med olämpliga användarnamn kommer att stängas!</string>
   <string name="signupEmailPromise">Vi kommer endast skicka e-post angående ditt konto och delar aldrig din e-postadress.</string>
   <string name="password">Lösenord</string>
+  <string name="showPassword">Visa lösenord</string>
   <string name="changePassword">Byt lösenord</string>
   <string name="changeEmail">Ändra e-postadress</string>
   <string name="email">E-post</string>
@@ -411,6 +416,7 @@
   <string name="pasteTheFenStringHere">Klistra in FEN-koden här</string>
   <string name="pasteThePgnStringHere">Klistra in PGN-koden här</string>
   <string name="orUploadPgnFile">Eller ladda upp en PGN-fil</string>
+  <string name="selectImage">Välj bild</string>
   <string name="continueFromHere">Fortsätt härifrån</string>
   <string name="toStudy">Studera</string>
   <string name="importGame">Importera parti</string>
@@ -463,7 +469,6 @@
   <string name="duration">Varaktighet</string>
   <string name="winner">Vinnare</string>
   <string name="standings">Ställningar</string>
-  <string name="createANewTournament">Skapa en ny turnering</string>
   <string name="tournamentCalendar">Turneringskalender</string>
   <string name="conditionOfEntry">Inträdesvillkor:</string>
   <string name="advancedSettings">Avancerade inställningar</string>
@@ -480,6 +485,7 @@
   <string name="standByX">%s, vänta, parar spelare, var redo!</string>
   <string name="pause">Pausa</string>
   <string name="resume">Fortsätt</string>
+  <string name="stop">Stopp</string>
   <string name="youArePlaying">Du spelar!</string>
   <string name="winRate">Vinstfrekvens</string>
   <string name="performance">Prestation</string>
@@ -495,6 +501,7 @@
   <string name="popularOpenings">Populära öppningar</string>
   <string name="endgamePositions">Slutspelspositioner</string>
   <string name="chess960StartPosition">Chess960 startposition: %s</string>
+  <string name="randomChess960Position">Slumpmässig schack960 position</string>
   <string name="startPosition">Startposition</string>
   <string name="clearBoard">Rensa brädet</string>
   <string name="loadPosition">Ladda ställning</string>
@@ -546,6 +553,7 @@
   <string name="replies">Svar</string>
   <string name="replyToThisTopic">Svara på ämnet</string>
   <string name="reply">Svara</string>
+  <string name="reopen">Återöppna</string>
   <string name="quote">Citera</string>
   <string name="postEdited">redigerad</string>
   <string name="message">Meddelande</string>
@@ -597,6 +605,8 @@
   <string name="onSlowGames">I långsamma partier</string>
   <string name="always">Alltid</string>
   <string name="never">Aldrig</string>
+  <string name="defeatOnly">Förluster endast</string>
+  <string name="drawAndDefeat">Oavgjort och förluster</string>
   <string name="xCompetesInY">%1$s tävlar i %2$s</string>
   <string name="victory">Vinst</string>
   <string name="defeat">Förlust</string>
@@ -643,8 +653,6 @@
   <string name="onlyFriends">Bara vänner</string>
   <string name="menu">Meny</string>
   <string name="castling">Rockad</string>
-  <string name="whiteCastlingKingside">Vit O-O</string>
-  <string name="blackCastlingKingside">Svart O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s foruminlägg</item>
     <item quantity="other">%s foruminlägg</item>
@@ -661,16 +669,18 @@
   <string name="aboutX">Om %s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s är en gratis (%2$s), oberoende och reklamfri schackserver med öppen källkod.</string>
   <string name="really">på riktigt</string>
+  <string name="lichessUpdates">Lichess flöde</string>
   <string name="contribute">Bidra</string>
+  <string name="changelog">Ändringslogg</string>
   <string name="termsOfService">Användarvillkor</string>
   <string name="titleVerification">Verifiering av schacktitel</string>
   <string name="sourceCode">Källkod</string>
+  <string name="blockAds">Blocka annonser</string>
   <string name="simultaneousExhibitions">Simultanschack</string>
   <string name="host">Värd</string>
   <string name="hostColorX">Värdens färg: %s</string>
   <string name="yourPendingSimuls">Dina väntande simuleringar</string>
   <string name="createdSimuls">Nyligen skapade simultanmatcher</string>
-  <string name="hostANewSimul">Skapa ny simultanmatch</string>
   <string name="signUpToHostOrJoinASimul">Registrera dig för att vara värd eller gå med i en simulation</string>
   <string name="noSimulFound">Denna simultanmatch hittades ej</string>
   <string name="noSimulExplanation">Denna simultanmatch existerar inte.</string>
@@ -740,6 +750,7 @@
   <string name="downloadAnnotated">Hämta med noter</string>
   <string name="downloadRaw">Hämta avskalad</string>
   <string name="downloadImported">Hämta importerad</string>
+  <string name="downloadMyGames">Ladda ned mina partier</string>
   <string name="downloadAllGames">Ladda ner alla partier</string>
   <string name="crosstable">Tabell</string>
   <string name="youCanAlsoScrollOverTheBoardToMoveInTheGame">Du kan också skrolla över brädet för att gå framåt/bakåt i partiet.</string>
@@ -777,6 +788,7 @@
   <string name="quickPairing">Snabbparning</string>
   <string name="lobby">Lobby</string>
   <string name="anonymous">Anonym</string>
+  <string name="yourScoreLabel">Dina poäng</string>
   <string name="yourScore">Dina poäng: %s</string>
   <string name="language">Språk</string>
   <string name="allLanguages">Alla språk</string>
@@ -787,6 +799,7 @@
   <string name="picture">Bild</string>
   <string name="deviceTheme">Enhetstema</string>
   <string name="roundness">Rundhet</string>
+  <string name="backgroundImage">Bakgrundsbild</string>
   <string name="backgroundImageUrl">Bakgrundsbild URL:</string>
   <string name="board">Bräde</string>
   <string name="size">Storlek</string>
@@ -796,6 +809,8 @@
   <string name="hue">Nyans</string>
   <string name="boardReset">Återställ färger till standard</string>
   <string name="pieceSet">Pjäsuppsättning</string>
+  <string name="showLess">Visa mindre</string>
+  <string name="showMore">Visa mer</string>
   <string name="embedInYourWebsite">Integrera i din webbplats</string>
   <string name="usernameAlreadyUsed">Användarnamnet är upptaget, vänligen försök med ett annat.</string>
   <string name="usernamePrefixInvalid">Användarnamnet måste börja med en bokstav.</string>

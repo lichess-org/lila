@@ -529,7 +529,6 @@ kompiuterinę analizę, partijos pokalbį bei URL dalinimuisi.</string>
   <string name="duration">Trukmė</string>
   <string name="winner">Nugalėtojas</string>
   <string name="standings">Rezultatai</string>
-  <string name="createANewTournament">Sukurti naują turnyrą</string>
   <string name="tournamentCalendar">Turnyrų kalendorius</string>
   <string name="conditionOfEntry">Dalyvavimo sąlyga:</string>
   <string name="advancedSettings">Papildomos nuostatos</string>
@@ -709,8 +708,6 @@ kompiuterinę analizę, partijos pokalbį bei URL dalinimuisi.</string>
   <string name="onlyFriends">Tik draugai</string>
   <string name="menu">Meniu</string>
   <string name="castling">Rokiruotė</string>
-  <string name="whiteCastlingKingside">Baltieji O-O</string>
-  <string name="blackCastlingKingside">Juodieji O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s forumo pranešimas</item>
     <item quantity="few">%s forumo pranešimai</item>
@@ -738,7 +735,6 @@ kompiuterinę analizę, partijos pokalbį bei URL dalinimuisi.</string>
   <string name="hostColorX">Šeimininko spalva: %s</string>
   <string name="yourPendingSimuls">Jūsų laukiantys simulai</string>
   <string name="createdSimuls">Naujai sukurti simultanai</string>
-  <string name="hostANewSimul">Kurti nauji simultaną</string>
   <string name="signUpToHostOrJoinASimul">Prisijunkite norėdami sukurti ar prisijungti prie simulo</string>
   <string name="noSimulFound">Simultanas nerastas</string>
   <string name="noSimulExplanation">Šis simultanas neegzistuoja.</string>

@@ -493,7 +493,6 @@ Vener som spelar: %2$s</string>
   <string name="duration">Tidslengd</string>
   <string name="winner">Vinnar</string>
   <string name="standings">Stilllingar</string>
-  <string name="createANewTournament">Lag ei ny turnering</string>
   <string name="tournamentCalendar">Turneringskalender</string>
   <string name="conditionOfEntry">Vilkår for å delta:</string>
   <string name="advancedSettings">Avanserte innstillingar</string>
@@ -685,8 +684,6 @@ Vener som spelar: %2$s</string>
   <string name="onlyFriends">Berre vener</string>
   <string name="menu">Meny</string>
   <string name="castling">Rokade</string>
-  <string name="whiteCastlingKingside">Kvit O-O</string>
-  <string name="blackCastlingKingside">Svart O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s foruminnlegg</item>
     <item quantity="other">%s foruminnlegg</item>
@@ -715,7 +712,6 @@ Vener som spelar: %2$s</string>
   <string name="hostColorX">Vertsfarge: %s</string>
   <string name="yourPendingSimuls">Dine ventande simultanar</string>
   <string name="createdSimuls">Nyleg laga simultanarrangement</string>
-  <string name="hostANewSimul">Lag ei ny simultanframsyning</string>
   <string name="signUpToHostOrJoinASimul">Registrer deg for å bli vert eller deltakar i ein simultan</string>
   <string name="noSimulFound">Finn ikkje simultanframsyning</string>
   <string name="noSimulExplanation">Denne simultanframsyninga finst ikkje.</string>

@@ -1,4 +1,5 @@
 import { get, set } from '@/data';
+import { numberFormat } from '@/i18n';
 import { licon } from '@/licon';
 import { pubsub } from '@/pubsub';
 
@@ -36,7 +37,8 @@ export function watchers(element: HTMLElement, withUserList = true): void {
       return;
     }
 
-    $numberEl.text(withUserList ? String(data.nb) : i18n.broadcast.nbViewers(data.nb));
+    const formattedCount = numberFormat(data.nb);
+    $numberEl.text(withUserList ? formattedCount : i18n.broadcast.nbViewers(formattedCount));
 
     if (data.users && withUserList) {
       const currUsers = data.users.map(u => u || '').join(';');

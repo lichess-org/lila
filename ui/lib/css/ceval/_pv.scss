@@ -2,52 +2,34 @@
   position: relative;
   background: $c-bg-box;
   font-size: 13px;
+  border-bottom: $border;
 
   .pv {
+    @extend %flex-nowrap, %ellipsis;
+
     position: relative;
-    display: flex;
-    flex-wrap: wrap;
+    height: 2em;
     line-height: 2em;
-    border-top: $border;
-    padding-inline-end: 14px;
     min-height: 2em;
 
-    &.pv--nowrap {
-      @extend %nowrap-ellipsis;
-
-      display: block; // "flex" doesn't support ellipsis so switch back to "block"
-      flex-wrap: initial;
-      height: 2em;
-    }
-
     strong {
-      display: inline-block;
-      width: 34px;
+      flex: 0 0 13%;
       text-align: center;
+      background: $c-bg-zebra;
     }
 
-    span {
+    number {
+      color: $c-font-dim;
+      font-size: 0.9em;
+      margin-inline-start: 5px;
+    }
+
+    san {
       @extend %san;
 
+      flex: 0 0 auto;
+      color: $c-font;
       margin-inline-start: 4px;
-    }
-
-    .pv-wrap-toggle {
-      @include inline-end(0);
-
-      position: absolute;
-      top: 0;
-      padding: 0 4px;
-      margin: 0;
-      cursor: pointer;
-
-      &::before {
-        content: '▲';
-      }
-    }
-
-    &.pv--nowrap .pv-wrap-toggle {
-      transform: rotate(180deg);
     }
   }
 }
@@ -78,17 +60,16 @@
 
 @include mq-has-hover {
   .pv_box .pv[data-uci]:hover {
-    background: color-mix(in oklab, $c-secondary 20%, $c-bg);
+    background: $c-bg-zebra;
     cursor: pointer;
+
+    strong {
+      background: $c-bg-zebra2;
+    }
   }
 
-  .pv_box .pv[data-uci] .pv-san:hover {
+  .pv_box .pv[data-uci] san:hover {
     color: $c-primary;
-  }
-
-  .pv_box .pv .pv-wrap-toggle:hover {
-    background: $c-secondary;
-    color: $c-over;
   }
 }
 
@@ -105,9 +86,5 @@
 
   .pv_box .pv strong {
     padding-inline-end: 8px;
-  }
-
-  .pv_box .pv .pv-wrap-toggle {
-    padding: 0;
   }
 }

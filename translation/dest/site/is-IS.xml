@@ -454,7 +454,6 @@
   <string name="duration">Lengd</string>
   <string name="winner">Sigurvegari</string>
   <string name="standings">Staða</string>
-  <string name="createANewTournament">Búa til nýtt mót</string>
   <string name="tournamentCalendar">Mótadagatal</string>
   <string name="conditionOfEntry">Skilyrði fyrir þátttöku:</string>
   <string name="advancedSettings">Ítarlegar stillingar</string>
@@ -628,8 +627,6 @@
   <string name="onlyFriends">Eingöngu vinir</string>
   <string name="menu">Valmynd</string>
   <string name="castling">Hrókering</string>
-  <string name="whiteCastlingKingside">Hvítur O-O</string>
-  <string name="blackCastlingKingside">Svartur O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s færsla á korkinum</item>
     <item quantity="other">%s færslur á korkinum</item>
@@ -655,7 +652,6 @@
   <string name="hostColorX">Litur gestgjafa: %s</string>
   <string name="yourPendingSimuls">Fjöltefli þín sem eru í bið</string>
   <string name="createdSimuls">Nýlega stofnuð fjöltefli</string>
-  <string name="hostANewSimul">Bjóða í fjöltefli</string>
   <string name="signUpToHostOrJoinASimul">Nýskráðu þig til þess að bjóða upp á eða taka þátt í fjöltefli</string>
   <string name="noSimulFound">Fjöltefli finnst ekki</string>
   <string name="noSimulExplanation">Þetta fjöltefli er ekki til.</string>

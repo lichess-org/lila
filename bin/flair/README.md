@@ -16,7 +16,7 @@ Flair images must:
 - be webp, more on this below
 - not be animated
 - be square
-- have a width between 60px and 100px (most are 60px)
+- have a width between 60px and 100px (most are 100px)
 - have a transparent background
 - have a known license allowing use within Lichess
 - be nice, respectful, not controversial and not offensive
@@ -65,6 +65,14 @@ Run the generation script:
 ```shell
 pnpm node bin/flair/generate.ts
 ```
+
+Install ImageMagick, then run the generated download script to create 100x100 lossless WebP images:
+
+```shell
+bash bin/flair/download-flair.sh
+```
+
+The downloader uses Google set 481, with set 439 as a source fallback for 13 symbols unavailable in set 481.
 
 It will update the `public/flair/list.txt` file which you must commit along with the updated flair images.
 

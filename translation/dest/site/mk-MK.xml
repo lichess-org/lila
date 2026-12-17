@@ -428,7 +428,6 @@
   <string name="openTournaments">Отворени турнири</string>
   <string name="duration">Времетраење</string>
   <string name="winner">Победник</string>
-  <string name="createANewTournament">Отвори нов турнир</string>
   <string name="tournamentCalendar">Календар на турнири</string>
   <string name="conditionOfEntry">Услови за влез:</string>
   <string name="advancedSettings">Напредни поставки</string>
@@ -589,8 +588,6 @@
   <string name="onlyFriends">Пријатели кои се онлајн</string>
   <string name="menu">Мени</string>
   <string name="castling">Рокада</string>
-  <string name="whiteCastlingKingside">Белиот мала рокада</string>
-  <string name="blackCastlingKingside">Црниот мала рокада</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s објава на форумот</item>
     <item quantity="other">%s објави на форумот</item>
@@ -614,7 +611,6 @@
   <string name="host">Хост</string>
   <string name="hostColorX">Боја на домаќинот: %s</string>
   <string name="createdSimuls">Нови креирани симултанки</string>
-  <string name="hostANewSimul">Создади нова симултана партија</string>
   <string name="noSimulFound">Не е најдена симултаната игра</string>
   <string name="noSimulExplanation">Симултаната партија не постои.</string>
   <string name="returnToSimulHomepage">Врати се на страната со симултани партии</string>

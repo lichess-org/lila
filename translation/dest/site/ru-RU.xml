@@ -321,7 +321,7 @@
   <string name="ok">ОК</string>
   <string name="cancel">Отменить</string>
   <string name="whiteRanOutOfTime" comment="whiteTimeOut&#10;&#10;Shows when White's time has run out. Is followed by the end condition, for example&#10;'White ran out of time · Draw'">У белых закончилось время</string>
-  <string name="blackRanOutOfTime" comment="blackTimeOut&#10;&#10;Shows when Black's time has run out. Is followed by the end condition, for example&#10;'Black ran out of time · Draw'">У черных закончилось время</string>
+  <string name="blackRanOutOfTime" comment="blackTimeOut&#10;&#10;Shows when Black's time has run out. Is followed by the end condition, for example&#10;'Black ran out of time · Draw'">Чёрные просрочили время</string>
   <string name="drawOfferSent">Предложение ничьей отправлено</string>
   <string name="drawOfferAccepted">Предложение ничьей принято</string>
   <string name="whiteOffersDraw">Белые предлагают ничью</string>
@@ -560,7 +560,6 @@
   <string name="duration">Длительность</string>
   <string name="winner">Победитель</string>
   <string name="standings">Турнирная таблица</string>
-  <string name="createANewTournament">Создать турнир</string>
   <string name="tournamentCalendar">Турнирный календарь</string>
   <string name="conditionOfEntry">Условия участия:</string>
   <string name="advancedSettings">Дополнительные настройки</string>
@@ -758,8 +757,6 @@
   <string name="onlyFriends">Только друзьям</string>
   <string name="menu">Меню</string>
   <string name="castling">Рокировка</string>
-  <string name="whiteCastlingKingside">Белые O-O</string>
-  <string name="blackCastlingKingside">Чёрные O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s сообщение на форуме</item>
     <item quantity="few">%s сообщения на форуме</item>
@@ -790,7 +787,7 @@
   <string name="hostColorX">Цвет сеансёра: %s</string>
   <string name="yourPendingSimuls">Ваши предстоящие сеансы</string>
   <string name="createdSimuls">Недавно созданные сеансы</string>
-  <string name="hostANewSimul">Создать новый сеанс</string>
+  <string name="newSimul">Новый сеанс одновременной игры</string>
   <string name="signUpToHostOrJoinASimul">Зарегистрируйтесь, чтобы организовать сеанс или присоединиться к нему</string>
   <string name="noSimulFound">Сеанс не найден</string>
   <string name="noSimulExplanation">Этот сеанс одновременной игры не существует.</string>

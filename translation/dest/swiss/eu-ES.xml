@@ -41,17 +41,18 @@
   <string name="forbiddenPairingsHelp">Elkarren artean jokatu ezin duten jokalarien erabiltzaile-izenak. Lerro bakoitzean espazioaren banatutako bi erabiltzaile-izen idatzi.</string>
   <string name="manualPairings">Hurrengo txandan eskuzko parekatzeak</string>
   <string name="manualPairingsHelp">Hurrengo txandako parekatze guztiak eskuz adierazi. Parekatze bat lerro bakoitzean. Adibidez:
-Ajokalaria Bjokalaria
-Djokalaria Ejokalaria
+A jokalaria B jokalaria
+D jokalaria E jokalaria
 Jokalari bati jokatu gabeko bye bat emateko (puntu 1), gehitu horrelako lerro bat:
-Fjokalaria 1
+F jokalaria 1
 Zerrendan agertzen ez diren jokalariak jokatuko ez dutela ulertuko du sistemak eta 0 puntu emango dizkie.
 Utzi eremu hau hutsik parekatzeak Lichessek sor ditzan.</string>
   <string name="mustHavePlayedTheirLastSwissGame">Euren suitzarreko azken partida jokatu behar dute</string>
   <string name="mustHavePlayedTheirLastSwissGameHelp">Euren azken suitzarreko partida jokatu duten jokalariei bakarrik utzi parte hartzen. Azkenaldiko suitzar baten partidaren bat ez badute jokatu ezingo dute zure txapelketa jokatu. Honek benetan txapelketetan interesa duten jokalariak bultzatzea ekarriko du.</string>
   <string name="newSwiss">Txapelketa Suitzar berria</string>
   <string name="swissVsArenaQ">Noiz erabili txapelketa suitzarrak Arenak erabili beharrean?</string>
-  <string name="swissVsArenaA">Txapelketa suitzarrean jokalariek partida kopuru berbera jokatzen dute, eta elkarren artean behin bakarrik jokatu dezakete. Klubetako edo txapelketa ofizialetarako egokiena izan daiteke.</string>
+  <string name="swissVsArenaA">Txapelketa suitzarrean jokalariek partida kopuru berbera jokatzen dute, eta elkarren artean behin bakarrik jokatu dezakete.
+Klubetako edo txapelketa ofizialetarako egokiena izan daiteke.</string>
   <string name="pointsCalculationQ">Nola kalkulatzen dira puntuazioak?</string>
   <string name="pointsCalculationA">Garaipenak puntu bat ematen du, berdinketak erdia eta porrotak zero.
 Jokalari bat ezin denean parekatu (jokalari kopuru bakoitia dagoela) puntu bat irabazten du.</string>
@@ -61,12 +62,13 @@ Jokalari bat ezin denean parekatu (jokalari kopuru bakoitia dagoela) puntu bat i
 Batu jokalariak garaitu dituen jokalarien puntuak, eta berdindu duen jokalarien puntuen erdiak.</string>
   <string name="pairingsQ">Nola erabakitzen da noren aurka jokatu?</string>
   <string name="dutchSystem">Sistema holandarra</string>
-  <string name="FIDEHandbook">FIDE Handbook</string>
+  <string name="FIDEHandbook">FIDEren eskuliburua</string>
   <string name="pairingsA">%1$s sistema erabiliz, %2$s inplementatzen duen bezala, %3$s dioenaren arabera.</string>
   <string name="moreRoundsThanPlayersQ">Zer gertatzen da txapelketak jokalari baino txanda gehiago baditu?</string>
   <string name="moreRoundsThanPlayersA">Partida posible guztiak jokatu direnean, txapelketa amaitu eta irabazlea zein den erabakiko da.</string>
   <string name="whyAreSwissTournamentsRestrictedToTeams">Zergatik daude txapelketa suitzarrak taldeei murriztuta?</string>
-  <string name="restrictedToTeamsA">Txapelketa suitzarrak ez ziren online xakerako asmatu. Puntualtasuna, dedikazioa eta pazientzia eskatzen dute. Gauza hauek talde baten barruan errazago bete daitezkeela uste dugu.</string>
+  <string name="restrictedToTeamsA">Txapelketa suitzarrak ez ziren online xakerako asmatu. Puntualtasuna, dedikazioa eta pazientzia eskatzen dute.
+Gauza hauek talde baten barruan errazago bete daitezkeela uste dugu.</string>
   <string name="numberOfByesQ">Jokalari baten zenbat bye edo atseden izan ditzake?</string>
   <string name="numberOfByesA">Jokalari batek bye edo atseden bat parekatze sistemak aurkari bat aurkitzen ez dion bakoitzean izango du.
 Gainera jokalari batek puntu-erdiko bye edo atseden bat jaso dezake txapelketara berandu sartzen bada.</string>
@@ -86,13 +88,14 @@ Berandu sartzen diren jokalariek, puntu erdiko bye edo atseden bakarra jasoko du
   <string name="willSwissReplaceArenasQ">Txapelketa suitzarren Arena txapelketak ordezkatuko dituzte?</string>
   <string name="willSwissReplaceArenasA">Ez. Aukera ezberdinak dira eta horrela jarraituko dute.</string>
   <string name="canPlayRoundRobinTournaments" comment="roundRobinQ&#10;&#10;Round-robin is a simple tournament format with some similarities to Swiss. It is not supported by Lichess.">Jokatu dezaket round-robin txapelketarik Lichessen?</string>
-  <string name="roundRobinA">Gehitzea nahiko genuke baina Round Robin txapelketen ez dute online funtzionatzen.
-Arrazoi nagusia txapelketa amaitu aurretik uzten duten jokalariekin zer egin ganoraz erabakitzeko modurik ez dagoela da. Ezin dugu espero jokalari guztien online txapelketa bateko partida guztiak jokatzea. Ez da gertatuko eta beraz Round Robin txapelketaren emaitzak okerrak izango dira eta.
+  <string name="roundRobinA">Gehitzea nahiko genuke baina Round Robin txapelketek ez dute online funtzionatzen.
+Arrazoi nagusia txapelketa amaitu aurretik uzten duten jokalariekin zer egin ganoraz erabakitzeko modurik ez dagoela da. Ezin dugu espero jokalari guztien online txapelketa bateko partida guztiak jokatzea. Ez da gertatuko eta beraz Round Robin txapelketaren emaitzak okerrak izango dira.
 Round Robin bat jokatzeko modurik hurbilena txanda asko dituen Txapelketa suitzar bat jokatzea da. Kasu honetan txapelketa bukatu aurretik partida guztiak jokatzeko aukera izango duzu.</string>
   <string name="otherSystemsQ">Eta beste txapelketa motei buruz zer?</string>
   <string name="otherSystemsA">Ez dugu Lichessen txapelketa mota gehiago gehitzeko asmorik.</string>
-  <string name="swissDescription">Txapelketa suitzar %1$s baten, jokalari batek ez du beste guztien aurka jokatzen. Txanda bakoitzean aurkari ezberdin baten aurka jokatzen du jokalari bakoitzak, beti indar beretsuko jokalarien aurka jokatzeko arau batzuk jarraituz, baina aurkari beraren aurka ez du behin baino gehiagotan jokatuko. Irabazlea txapelketan puntu gehien pilatzen dituen jokalaria izango da. Jokalari guztien txanda guztietan partida bat jokatuko dute, jokalari kopuru bakoitia ez badago behintzat</string>
-  <string name="teamOnly">Txapelketa suitzarrak taldeen arduradunek bakarrik sor ditzakete eta taldeko kideek bakarrik har dezakete parte bertan. %1$s txapelketa suitzarrak jokatzen hasteko.</string>
+  <string name="swissDescription">Txapelketa suitzar %1$s baten, jokalari batek ez du beste guztien aurka jokatzen. Txanda bakoitzean aurkari ezberdin baten aurka jokatzen du jokalari bakoitzak, beti indar beretsuko jokalarien aurka jokatzeko arau batzuk jarraituz, baina aurkari beraren aurka ez du behin baino gehiagotan jokatuko. Irabazlea txapelketan puntu gehien pilatzen dituen jokalaria izango da. Jokalari guztien txanda guztietan partida bat jokatuko dute, jokalari kopuru bakoitia ez badago behintzat.</string>
+  <string name="teamOnly">Txapelketa suitzarrak taldeen arduradunek bakarrik sor ditzakete eta taldeko kideek bakarrik har dezakete parte bertan.
+%1$s txapelketa suitzarrak jokatzen hasteko.</string>
   <string name="joinOrCreateTeam">Sartu edo sortu talde bat</string>
   <string name="nowPlaying">Orain jokatzen</string>
   <string name="startingSoon">Laster hasiko da</string>

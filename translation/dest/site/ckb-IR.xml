@@ -451,7 +451,6 @@
   <string name="duration">ماوە</string>
   <string name="winner">براوە</string>
   <string name="standings">ڕیزبەندییەکان</string>
-  <string name="createANewTournament">پاڵەوانیەتیەکی نوێ دروست بکە</string>
   <string name="tournamentCalendar">ساڵنامەی پاڵەوانێتیەکان</string>
   <string name="conditionOfEntry">مەرجی چوونە ژوورەوە:</string>
   <string name="advancedSettings">ڕێکخستنە پێشکەوتووەکان</string>
@@ -625,8 +624,6 @@
   <string name="onlyFriends">تەنها هاوڕێکانم</string>
   <string name="menu">پێڕست</string>
   <string name="castling">کاستڵینگ</string>
-  <string name="whiteCastlingKingside">سپی O-O</string>
-  <string name="blackCastlingKingside">رەش O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s بڵاوکراوەی یانە</item>
     <item quantity="other">%s بڵاوکراوەکانی یانە</item>
@@ -652,7 +649,6 @@
   <string name="hostColorX">رەنگی مێواندارەکە: %s</string>
   <string name="yourPendingSimuls">پیشاندانە ھاوکاتە ھەڵواسراوەکانت</string>
   <string name="createdSimuls">نوێترینەکان</string>
-  <string name="hostANewSimul">هاوکاتێکی نوێ دروستبکە</string>
   <string name="signUpToHostOrJoinASimul">ناوت تۆمار بکە بۆ میوانداریکردن \"هۆست\" یان بەشداریکردن لە سیموڵ simuls</string>
   <string name="noSimulFound">لێکۆڵینەوەکە نەدۆزرایەوە</string>
   <string name="noSimulExplanation">پێشاندانی ئەو هاوتایانە ئامادەنین.</string>

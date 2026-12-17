@@ -34,8 +34,7 @@ private object SecurityConfig:
 
   case class Collection(
       security: CollName,
-      @ConfigName("print_ban") printBan: CollName,
-      firewall: CollName
+      @ConfigName("print_ban") printBan: CollName
   )
   given ConfigLoader[Collection] = AutoConfig.loader
 

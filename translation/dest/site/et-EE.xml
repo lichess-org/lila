@@ -494,7 +494,6 @@ Sõbrad mängimas: %2$s</string>
   <string name="duration">Kestvus</string>
   <string name="winner">Võitja</string>
   <string name="standings">Edetabel</string>
-  <string name="createANewTournament">Loo uus turniir</string>
   <string name="tournamentCalendar">Turniiride kalender</string>
   <string name="conditionOfEntry">Sisenemise tingimus:</string>
   <string name="advancedSettings">Täpsemad seaded</string>
@@ -686,8 +685,6 @@ Sõbrad mängimas: %2$s</string>
   <string name="onlyFriends">Ainult sõbrad</string>
   <string name="menu">Menüü</string>
   <string name="castling">Vangerdus</string>
-  <string name="whiteCastlingKingside">Valge O-O</string>
-  <string name="blackCastlingKingside">Must O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s foorumipostitus</item>
     <item quantity="other">%s foorumipostitust</item>
@@ -716,7 +713,6 @@ Sõbrad mängimas: %2$s</string>
   <string name="hostColorX">Korraldaja värv: %s</string>
   <string name="yourPendingSimuls">Sinu ootel olevad simultaanid</string>
   <string name="createdSimuls">Hiljuti loodud simultaanid</string>
-  <string name="hostANewSimul">Korralda uus simultaan</string>
   <string name="signUpToHostOrJoinASimul">Registreeru simultaaniga liitumiseks või korraldamiseks</string>
   <string name="noSimulFound">Simultaani ei leitud</string>
   <string name="noSimulExplanation">Seda simultaani ei ole olemas.</string>

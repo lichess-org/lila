@@ -76,6 +76,11 @@
   <string name="rankAvg">平均順位</string>
   <string name="tournamentWinners">トーナメント優勝者</string>
   <string name="tournamentShields">トーナメント・シールド</string>
+  <string name="yearly">毎年の</string>
+  <string name="monthly">毎月の</string>
+  <string name="weekly">毎週の</string>
+  <string name="daily">毎日の</string>
+  <string name="marathon">マラソン</string>
   <string name="onlyTitled">公式タイトル保持者のみ</string>
   <string name="onlyTitledHelp">参加には公式タイトルの保持を必須とする</string>
   <string name="tournamentPairingsAreNowClosed">トーナメントの対局の組み合わせは終了しました。</string>

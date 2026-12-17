@@ -422,7 +422,6 @@
   <string name="duration">ໄລຍະເວລາ</string>
   <string name="winner">ຜູ້ຊະນະ</string>
   <string name="standings">ອັນດັບຄະແນນ</string>
-  <string name="createANewTournament">ສ້າງລາຍການແຂ່ງຂັນໃໝ່</string>
   <string name="tournamentCalendar">ປະຕິທິນການແຂ່ງຂັນ</string>
   <string name="conditionOfEntry">ເງື່ອນໄຂການເຂົ້າຮ່ວມ:</string>
   <string name="advancedSettings">ການຕັ້ງຄ່າຂັ້ນສູງ</string>
@@ -593,8 +592,6 @@
   <string name="onlyFriends">ສະເພາະໝູ່ເພື່ອນ</string>
   <string name="menu">ເມນູ</string>
   <string name="castling">ການເຂົ້າປ້ອມ (Castling)</string>
-  <string name="whiteCastlingKingside">ຂາວ O-O</string>
-  <string name="blackCastlingKingside">ດຳ O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="other">%s ໂພສໃນຟໍຣຳ</item>
   </plurals>
@@ -619,7 +616,6 @@
   <string name="hostColorX">ສີຂອງຜູ້ຈັດ: %s</string>
   <string name="yourPendingSimuls">ການຫຼິ້ນ Simul ຂອງທ່ານທີ່ກຳລັງລໍຖ້າ</string>
   <string name="createdSimuls">ການຫຼິ້ນ Simul ທີ່ສ້າງຂຶ້ນໃໝ່</string>
-  <string name="hostANewSimul">ຈັດການຫຼິ້ນ Simul ໃໝ່</string>
   <string name="signUpToHostOrJoinASimul">ລົງທະບຽນເພື່ອຈັດ ຫຼື ເຂົ້າຮ່ວມການຫຼິ້ນ Simul</string>
   <string name="noSimulFound">ບໍ່ພົບການຫຼິ້ນ Simul</string>
   <string name="noSimulExplanation">ການຫຼິ້ນແບບພ້ອມກັນຫຼາຍກະດານນີ້ບໍ່ມີຢູ່.</string>

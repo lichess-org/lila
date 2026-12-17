@@ -496,7 +496,6 @@ Freunde am Spielen: %2$s</string>
   <string name="duration">Dauer</string>
   <string name="winner">Gewinner</string>
   <string name="standings">Tabelle</string>
-  <string name="createANewTournament">Neues Turnier erstellen</string>
   <string name="tournamentCalendar">Turnierkalender</string>
   <string name="conditionOfEntry">Teilnahmebedingung:</string>
   <string name="advancedSettings">Erweiterte Einstellungen</string>
@@ -688,8 +687,6 @@ Freunde am Spielen: %2$s</string>
   <string name="onlyFriends">Nur Freunde</string>
   <string name="menu">Menü</string>
   <string name="castling">Rochade</string>
-  <string name="whiteCastlingKingside">Weiß O-O</string>
-  <string name="blackCastlingKingside">Schwarz O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s Forenbeitrag</item>
     <item quantity="other">%s Forenbeiträge</item>
@@ -718,7 +715,7 @@ Freunde am Spielen: %2$s</string>
   <string name="hostColorX">Farbe des Ausrichters: %s</string>
   <string name="yourPendingSimuls">Deine ausstehenden Simultanpartien</string>
   <string name="createdSimuls">Neue Simultanspiele</string>
-  <string name="hostANewSimul">Ein Simultan veranstalten</string>
+  <string name="newSimul">Neues Simultanschach-Turnier</string>
   <string name="signUpToHostOrJoinASimul">Melde dich an, um eine Simultanpartie auszutragen oder sich einer anzuschließen</string>
   <string name="noSimulFound">Simultan nicht gefunden</string>
   <string name="noSimulExplanation">Dieses Simultan existiert nicht.</string>

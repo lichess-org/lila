@@ -451,7 +451,6 @@
   <string name="openTournaments">ಮುಕ್ತ ಪಂದ್ಯಾವಳಿಗಳು</string>
   <string name="duration">ಕಾಲಾವಧಿ</string>
   <string name="winner">ಜಯಶಾಲಿ</string>
-  <string name="createANewTournament">ಹೊಸ ಪಂದ್ಯಾವಳಿ ರಚಿಸಿ</string>
   <string name="tournamentCalendar">ಪಂದ್ಯಾವಳಿಯ ವೇಳಾಪಟ್ಟಿ</string>
   <string name="conditionOfEntry">ಪ್ರವೇಶಾರ್ಹತೆ:</string>
   <string name="advancedSettings">ಹೆಚ್ಚಿನ ಅಳವಡಿಕೆಗಳು</string>
@@ -612,8 +611,6 @@
   <string name="onlyFriends">ಗೆಳೆಯ/ತಿಯರು ಮಾತ್ರ</string>
   <string name="menu">ಮೆನು</string>
   <string name="castling">ಕ್ಯಾಸಲಿಂಗ್</string>
-  <string name="whiteCastlingKingside">ಬಿಳಿ ದಳ O-O</string>
-  <string name="blackCastlingKingside">ಕಪ್ಪು ದಳ O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s ಚರ್ಚೆಮನೆ ಪ್ರಕಟಣೆ</item>
     <item quantity="other">%s ಚರ್ಚೆಮನೆ ಪ್ರಕಟಣೆಗಳು</item>
@@ -637,7 +634,6 @@
   <string name="host">ಆತಿಥೇಯ</string>
   <string name="hostColorX">ಆತಿಥೇಯರ ದಳದ ಬಣ್ಣ: %s</string>
   <string name="createdSimuls">ಹೊಸದಾಗಿ ರಚಿಸಿದ simul ಗಳು</string>
-  <string name="hostANewSimul">ಹೊಸ simul ಅನ್ನು ರಚಿಸಿರಿ</string>
   <string name="noSimulFound">Simul ಸಿಗುತ್ತಿಲ್ಲ</string>
   <string name="noSimulExplanation">ಈ simul ಅಂದರೆ ಏಕಕಾಲಿಕ ಆಟದ ಪ್ರದರ್ಶನ ಅಸ್ತಿತ್ವದಲ್ಲಿಲ್ಲ.</string>
   <string name="returnToSimulHomepage">Simul ನ ಮುಖಪುಟಕ್ಕೆ ಹಿಂದಿರುಗಿ</string>

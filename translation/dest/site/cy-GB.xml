@@ -353,7 +353,6 @@
   <string name="openTournaments">Cystadleuaethau i bawb</string>
   <string name="duration">Cyfnod</string>
   <string name="winner">Ennillydd</string>
-  <string name="createANewTournament">Creu cystadleuaeth newydd</string>
   <string name="tournamentCalendar">Calendr talyrnau</string>
   <string name="conditionOfEntry">Telerau mynediad:</string>
   <string name="advancedSettings">Gosodiadau uwch</string>
@@ -506,8 +505,6 @@
   <string name="onlyFriends">Dim ond ffrindiau</string>
   <string name="menu">Dewislen</string>
   <string name="castling">Castellu</string>
-  <string name="whiteCastlingKingside">O-O gwyn</string>
-  <string name="blackCastlingKingside">O-O du</string>
   <string name="tpTimeSpentPlaying">Chwaraeodd am: %s</string>
   <string name="watchGames">Gwylio gêmau</string>
   <string name="tpTimeSpentOnTV">Edrychodd ar TV: %s</string>
@@ -527,7 +524,6 @@
   <string name="host">Gweinydd</string>
   <string name="hostColorX">Lliw y gwesteiwr: %s</string>
   <string name="createdSimuls">Cystadleuaethau cyfochrog greuwyd yn ddiweddarach</string>
-  <string name="hostANewSimul">Cystadleuaeth cyfochrog newydd</string>
   <string name="noSimulFound">Heb ffeindio cystadleuaeth cyfochrog</string>
   <string name="noSimulExplanation">Nid ydy\'r cystadleuaeth cyfochrog ma yn bodoli.</string>
   <string name="returnToSimulHomepage">Nôl at dudalen cartref cystadleuaethau cyfochrog</string>

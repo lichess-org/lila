@@ -215,7 +215,6 @@ object mod:
   def identification(logins: UserLogins, othersPartiallyLoaded: Boolean)(using
       renderIp: RenderIp
   )(using Context, Me): Frag =
-    val canIpBan = Granter(_.IpBan)
     val canFpBan = Granter(_.PrintBan)
     val canLocate = Granter(_.Admin)
     val canViewUA = Granter(_.AccountInfo)
@@ -284,17 +283,16 @@ object mod:
       (canViewPrint || canViewIp).option:
         div(id := "identification_screen", cls := "spy_ips")(
           table(cls := "slist spy_filter slist--sort")(
-            thead(
+            thead:
               tr(
                 th(pluralize("IP", logins.ips.size)),
                 thSortNumber("Alts"),
                 th,
                 th("Client"),
-                thSortNumber("Date"),
-                canIpBan.option(thSortNumber)
+                thSortNumber("Date")
               )
-            ),
-            tbody(
+            ,
+            tbody:
               logins.ips.sortBy(ip => (-ip.alts.score, -ip.ip.seconds)).map { ip =>
                 val renderedIp = renderIp(ip.ip.value)
                 tr(cls := ip.blocked.option("blocked"), dataValue := renderedIp, dataTags := ip.location.id)(
@@ -302,21 +300,9 @@ object mod:
                   td(dataSort := ip.alts.score)(altMarks(ip.alts)),
                   td(ip.proxy.name.map(proxy => span(cls := "proxy", title := "Proxy")(proxy))),
                   td(ip.clients.toList.map(_.toString).sorted.mkString(", ")),
-                  td(dataSort := ip.ip.date.toMillis)(pastMomentServer(ip.ip.date)),
-                  canIpBan.option(
-                    td(dataSort := (9999 - ip.alts.cleans))(
-                      button(
-                        cls := List(
-                          "button button-empty" -> true,
-                          "button-discouraging" -> (ip.alts.cleans > 0 || othersPartiallyLoaded)
-                        ),
-                        href := routes.Mod.singleIpBan(!ip.blocked, ip.ip.value.value)
-                      )("BAN")
-                    )
-                  )
+                  td(dataSort := ip.ip.date.toMillis)(pastMomentServer(ip.ip.date))
                 )
               }
-            )
           )
         )
       ,

@@ -472,7 +472,6 @@
   <string name="duration">Időtartam</string>
   <string name="winner">Győztes</string>
   <string name="standings">Állás</string>
-  <string name="createANewTournament">Új verseny indítása</string>
   <string name="tournamentCalendar">Versenynaptár</string>
   <string name="conditionOfEntry">Nevezés feltétele:</string>
   <string name="advancedSettings">Haladó beállítások</string>
@@ -649,8 +648,6 @@
   <string name="onlyFriends">Csak ismerősöktől</string>
   <string name="menu">Menü</string>
   <string name="castling">Sáncolás</string>
-  <string name="whiteCastlingKingside">Világos rövidre sáncolhat</string>
-  <string name="blackCastlingKingside">Sötét rövidre sáncolhat</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s fórumbejegyzés</item>
     <item quantity="other">%s fórumbejegyzés</item>
@@ -676,7 +673,6 @@
   <string name="hostColorX">Szimultánt adó színe: %s</string>
   <string name="yourPendingSimuls">Folyamatban lévő szimultánjaid</string>
   <string name="createdSimuls">Új szimultán játékok</string>
-  <string name="hostANewSimul">Új szimultán csata létrehozása</string>
   <string name="signUpToHostOrJoinASimul">Új szimultán indításához vagy egy már futóba becsatlakozáshoz regisztrálnod szükséges</string>
   <string name="noSimulFound">Szimultán csata nem található</string>
   <string name="noSimulExplanation">Ez a szimultán játék nem létezik.</string>

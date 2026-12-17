@@ -355,7 +355,6 @@
   <string name="openTournaments">Torneos aperte</string>
   <string name="duration">Duration</string>
   <string name="winner">Vincitor</string>
-  <string name="createANewTournament">Crear un nove torneo</string>
   <string name="tournamentCalendar">Calendario del torneo</string>
   <string name="conditionOfEntry">Condition de entrata:</string>
   <string name="advancedSettings">Configurationes avantiate</string>
@@ -497,8 +496,6 @@
   <string name="onlyFriends">Solmente amicos</string>
   <string name="menu">Menu</string>
   <string name="castling">Roc</string>
-  <string name="whiteCastlingKingside">Blanco O-O</string>
-  <string name="blackCastlingKingside">Nigro O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s Messages in le Foro</item>
     <item quantity="other">%s messages in le foro</item>
@@ -522,7 +519,6 @@
   <string name="host">Hospite</string>
   <string name="hostColorX">Color del hospite: %s</string>
   <string name="createdSimuls">Exhibitiones simultanee create recentemente</string>
-  <string name="hostANewSimul">Crear un nove exhibition simultanee</string>
   <string name="noSimulFound">Exhibition simultanee non trovate</string>
   <string name="noSimulExplanation">Iste exhibition simultanee non existe.</string>
   <string name="returnToSimulHomepage">Retornar al pagina initial de exhibitiones simultanee</string>

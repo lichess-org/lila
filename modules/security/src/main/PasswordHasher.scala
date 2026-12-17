@@ -86,11 +86,9 @@ final class PasswordHasher(
     limiterKey = "password.hashes.global"
   )
 
-  def rateLimit[A](
-      default: => Fu[A],
-      enforce: config.RateLimit,
-      ipCost: Int
-  )(id: UserIdOrEmail, req: Req)(run: lila.memo.RateLimit.Charge => Fu[A]): Fu[A] =
+  def rateLimit[A](default: => Fu[A], ipCost: Int)(id: UserIdOrEmail, req: Req)(
+      run: lila.memo.RateLimit.Charge => Fu[A]
+  )(using enforce: config.RateLimit): Fu[A] =
     if enforce.yes then
       val ip = HTTPRequest.ipAddress(req)
       rateLimitPerUser.chargeable(id, default, cost = 1, msg = s"IP: $ip"): chargeUser =>

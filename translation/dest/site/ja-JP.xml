@@ -464,7 +464,6 @@
   <string name="duration">対局継続時間</string>
   <string name="winner">勝者</string>
   <string name="standings">順位</string>
-  <string name="createANewTournament">新しいトーナメントを作る</string>
   <string name="tournamentCalendar">トーナメント・カレンダー</string>
   <string name="conditionOfEntry">参加条件:</string>
   <string name="advancedSettings">高度な設定</string>
@@ -652,8 +651,6 @@
   <string name="onlyFriends">友達のみ</string>
   <string name="menu">メニュー</string>
   <string name="castling">キャスリング</string>
-  <string name="whiteCastlingKingside">白　O-O</string>
-  <string name="blackCastlingKingside">黒　O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="other">%s フォーラム投稿</item>
   </plurals>
@@ -681,7 +678,7 @@
   <string name="hostColorX">ホストの色: %s</string>
   <string name="yourPendingSimuls">保留中の同時対局</string>
   <string name="createdSimuls">新たな同時対局</string>
-  <string name="hostANewSimul">新たな同時対局を作る</string>
+  <string name="newSimul">新しい同時対局</string>
   <string name="signUpToHostOrJoinASimul">同時対局の主催・参加にはサインアップを</string>
   <string name="noSimulFound">同時対局が見つかりません</string>
   <string name="noSimulExplanation">この同時対局は存在しません</string>

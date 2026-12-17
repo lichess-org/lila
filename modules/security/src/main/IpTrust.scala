@@ -4,14 +4,14 @@ import lila.common.HTTPRequest
 import lila.core.net.IpAddress
 import lila.core.security.{ Ip2ProxyApi, IsProxy }
 
-final class IpTrust(proxyApi: Ip2ProxyApi, geoApi: GeoIP, firewallApi: Firewall)(using
+final class IpTrust(proxyApi: Ip2ProxyApi, geoApi: GeoIP, firewall: Firewall)(using
     Executor,
     lila.core.config.RateLimit
 ):
   import IpTrust.*
 
   private[security] def isSuspicious(ip: IpAddress): Fu[Boolean] =
-    if firewallApi.blocksIp(ip) then fuTrue
+    if firewall.blocksIp(ip) then fuTrue
     else if geoApi.isSuspicious(ip) then fuTrue
     else proxyApi.ofIp(ip).dmap(_.yes)
 

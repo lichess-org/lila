@@ -20,7 +20,7 @@
   <string name="classDescription">Beschreiwung vum Cours</string>
   <string name="visibleByBothStudentsAndTeachers">Siichtbar fir d\'Enseignanten an d\'Schüler vum Cours</string>
   <string name="teachersOfTheClass">Enseignantë vum Cours</string>
-  <string name="addLichessUsernames">Setzt Lichers-Benotzernimm derbäi fir se als Enseignant ze invitéieren. Ee pro Zeil.</string>
+  <string name="addLichessUsernames">Setzt Liichess-Benotzernimm bäi fir se als Enseignant z\'invitéieren. Ee pro Zeil.</string>
   <string name="resetPassword">Passwuert zerécksetzen</string>
   <string name="makeSureToCopy">Pass op, dass du d\'Passwuert elo kopéiers oder iergendwou notéiers. Du wäers et duerno net méi nokucke kënnen!</string>
   <string name="passwordX">Passwuert: %s</string>
@@ -28,7 +28,7 @@
   <string name="invitedToXByY">Vum %2$s invitéiert fir %1$s</string>
   <string name="realName">Richtegen Numm</string>
   <string name="privateWillNeverBeShown">Privat. Gëtt ausserhalb vum Cours ni ugewisen. Hëlleft dir, dech ze erënneren, wien dee Schüler ass.</string>
-  <string name="addStudent">Schüler derbäisetzen</string>
+  <string name="addStudent">Schüler bäisetzen</string>
   <string name="lichessProfileXCreatedForY">Lichess-Profil %1$s erstallt fir: %2$s.</string>
   <string name="studentCredentials">Schüler: %1$s
 Benotzernumm: %2$s
@@ -40,7 +40,7 @@ Passwuert: %3$s</string>
   <string name="inviteDesc4">Schéck keng onopgefuerdert Invitatiounen u willkürlech Spiller.</string>
   <string name="createANewLichessAccount">En neie Lichess-Kont opmaachen</string>
   <string name="createDesc1">Wann de Schüler nach kee Lichess-Kont huet, kanns du hei ee fir en opmaachen.</string>
-  <string name="createDesc2">Et ass keng E-Mail-Adress néideg. Et wäert ee Passwuert generéiert ginn, dat s du dann un de Schüler weidergi muss, fir datt e sech alogge kann.</string>
+  <string name="createDesc2">Et ass keng E-Mail-Adress néideg. Et wäert ee Passwuert generéiert ginn, dat s du dann un de Schüler weidergi muss, fir datt hie sech alogge kann.</string>
   <string name="createDesc3">Wichteg: De Schüler däerf net méi ewéi ee Kont hunn.</string>
   <string name="createDesc4">Wa se schonn een hunn, benotz den Invitatiounsformulaire.</string>
   <string name="createStudentWarning">Maach just Konten op fir Schüler, déi tatsächlech existéieren. Benotz dës Funktioun net fir méi wéi ee Kont fir dech selwer opzemaachen. Soss gëss du gespaart.</string>

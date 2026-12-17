@@ -5,6 +5,12 @@ import type { Opts, SlideDef } from './interfaces';
 import { makeScope, type Scope } from './scope';
 import { buildSlides } from './slides';
 
+// back to the site, at the end of the recap. The site's name rather than words, so there is nothing to translate
+const exitLink = (cls: string, attrs = '') =>
+  `<a class="recap__exit ${cls}"${attrs} href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5l-7 7 7 7" /></svg>
+    <img src="${site.asset.url('logo/lichess-white.svg')}" alt="">lichess.org</a>`;
+
 export const skeleton = (): string => `
   <canvas class="recap__bg" aria-hidden="true"></canvas>
   <div class="blobs" aria-hidden="true">
@@ -29,6 +35,8 @@ export const skeleton = (): string => `
 
 export function play(root: HTMLElement, opts: Opts): void {
   const $in = <E extends Element = HTMLElement>(s: string) => root.querySelector<E>(s)!;
+  // slides run right to left too: the progress bar, the arrows, taps and arrow keys
+  const rtl = document.documentElement.dir === 'rtl';
   const stage = $in('.stage');
   const progress = $in('.progress');
   const bg = makeBackground($in<HTMLCanvasElement>('.recap__bg'));
@@ -75,6 +83,9 @@ export function play(root: HTMLElement, opts: Opts): void {
     stage.appendChild(el);
     const scope = makeScope();
     def.render(el, scope);
+    // the recap ends here: a way out, below whatever the last slide shows
+    if (i === slides.length - 1)
+      el.insertAdjacentHTML('beforeend', exitLink('slide__exit reveal', ' style="--d:2.6s"'));
     scope.after(450, () => el.classList.remove('slide--arriving'));
     current = { el, scope };
   };
@@ -141,7 +152,9 @@ export function play(root: HTMLElement, opts: Opts): void {
     holding = false;
     pressed = false;
     if (wasHold || e.type === 'pointercancel' || hasArrows.matches) return;
-    go(e.clientX < innerWidth * 0.3 ? idx - 1 : idx + 1);
+    // the edge to tap to go back: left, or right in right-to-left languages
+    const backEdge = rtl ? e.clientX > innerWidth * 0.7 : e.clientX < innerWidth * 0.3;
+    go(backEdge ? idx - 1 : idx + 1);
   };
   stage.addEventListener('pointerup', release);
   stage.addEventListener('pointercancel', release);
@@ -152,8 +165,8 @@ export function play(root: HTMLElement, opts: Opts): void {
     // let focused controls handle their own keys: typing in fields, Space on a button or link
     const target = e.target as HTMLElement;
     if (target.closest?.('input,textarea,select')) return;
-    if (e.key === 'ArrowRight') go(idx + 1);
-    else if (e.key === 'ArrowLeft') go(idx - 1);
+    if (e.key === (rtl ? 'ArrowLeft' : 'ArrowRight')) go(idx + 1);
+    else if (e.key === (rtl ? 'ArrowRight' : 'ArrowLeft')) go(idx - 1);
     else if (e.key === ' ' && !target.closest?.('button,a')) {
       e.preventDefault();
       setPaused(!paused);

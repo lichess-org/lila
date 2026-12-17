@@ -467,7 +467,6 @@
   <string name="openTournaments">Atvērtie turnīri</string>
   <string name="duration">Ilgums</string>
   <string name="winner">Uzvarētājs</string>
-  <string name="createANewTournament">Izveidot jaunu turnīru</string>
   <string name="tournamentCalendar">Turnīru kalendārs</string>
   <string name="conditionOfEntry">Dalības prasības:</string>
   <string name="advancedSettings">Uzstādījumi lietpratējiem</string>
@@ -643,8 +642,6 @@
   <string name="onlyFriends">Tikai draugi</string>
   <string name="menu">Izvēlne</string>
   <string name="castling">Rokāde</string>
-  <string name="whiteCastlingKingside">Baltajiem O-O</string>
-  <string name="blackCastlingKingside">Melnajiem O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="zero">%s foruma ieraksti</item>
     <item quantity="one">%s foruma ieraksts</item>
@@ -669,7 +666,6 @@
   <string name="host">Vadītājs</string>
   <string name="hostColorX">Vadītāja krāsa: %s</string>
   <string name="createdSimuls">Jaunie simultānseansi</string>
-  <string name="hostANewSimul">Vadīt jaunu simultānseansu</string>
   <string name="noSimulFound">Simultānseanss nav atrasts</string>
   <string name="noSimulExplanation">Šāds simultānseanss neeksistē.</string>
   <string name="returnToSimulHomepage">Atgriesties uz simultānseansu sākumlapu</string>

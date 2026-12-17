@@ -485,7 +485,6 @@
   <string name="duration">משך</string>
   <string name="winner">מנצח</string>
   <string name="standings">תוצאות</string>
-  <string name="createANewTournament">יצירת טורניר חדש</string>
   <string name="tournamentCalendar">לו\"ז טורנירים</string>
   <string name="conditionOfEntry">תנאי הכניסה:</string>
   <string name="advancedSettings">הגדרות מתקדמות</string>
@@ -663,8 +662,6 @@
   <string name="onlyFriends">חברים בלבד</string>
   <string name="menu">תפריט</string>
   <string name="castling">הצרחה</string>
-  <string name="whiteCastlingKingside">O-O ללבן</string>
-  <string name="blackCastlingKingside">O-O לשחור</string>
   <plurals name="nbForumPosts">
     <item quantity="one">פוסט %s בפורום</item>
     <item quantity="two">%s פוסטים בפורום</item>
@@ -690,7 +687,6 @@
   <string name="hostColorX">צבע המארח/ת: %s</string>
   <string name="yourPendingSimuls">המשחקים הסימולטניים העתידיים שלך</string>
   <string name="createdSimuls">משחקים סימולטניים חדשים</string>
-  <string name="hostANewSimul">ארח/י משחק סימולטני חדש</string>
   <string name="signUpToHostOrJoinASimul">הירשמו כדי לארח משחקים סימולטניים או להשתתף בהם</string>
   <string name="noSimulFound">המשחק הסימולטני לא נמצא</string>
   <string name="noSimulExplanation">המשחק הסימולטני אינו קיים.</string>

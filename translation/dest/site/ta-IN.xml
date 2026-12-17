@@ -441,7 +441,6 @@
   <string name="duration">காலம்</string>
   <string name="winner">வெற்றியாளர்</string>
   <string name="standings">நிலைகள்</string>
-  <string name="createANewTournament">புதுப்பந்தயம் ஒன்றைப் படை</string>
   <string name="tournamentCalendar">பந்தயங்களுக்கான நாட்காட்டி</string>
   <string name="conditionOfEntry">நுழைவிற்கு தேவை:</string>
   <string name="advancedSettings">மேற்பட்ட அமைப்புகள்</string>
@@ -615,8 +614,6 @@
   <string name="onlyFriends">தோழர்கள் மட்டுமே</string>
   <string name="menu">பட்டியல்</string>
   <string name="castling">கோட்டை கட்டுதல்</string>
-  <string name="whiteCastlingKingside">வெள்ளை O-O</string>
-  <string name="blackCastlingKingside">கருப்பு O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s மன்ற இடுகை</item>
     <item quantity="other">%s மன்ற இடுகைகள்</item>
@@ -642,7 +639,6 @@
   <string name="hostColorX">தொகுப்பாளர் நிறம்: %s</string>
   <string name="yourPendingSimuls">நிலுவையில் உள்ள உங்கள் ஒருங்கமை விளையாட்டுக்கள்</string>
   <string name="createdSimuls">புதிதாக உருவாக்கப்பட்ட ஒருங்கமை</string>
-  <string name="hostANewSimul">புதிய, ஒருங்கமை நடத்துங்கள்</string>
   <string name="signUpToHostOrJoinASimul">ஒரு ஹோஸ்டை சேர நீங்கள் உங்களைப் பதிவு செய்யவும் அல்லது ஒருங்கமை யில் சேரவும்</string>
   <string name="noSimulFound">சிமுல் கண்டுபிடிக்க முடியவில்லை</string>
   <string name="noSimulExplanation">இந்த ஒருங்கமை இல்லை.</string>

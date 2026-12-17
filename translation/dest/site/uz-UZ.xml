@@ -496,7 +496,6 @@ Reytingli öyinlar öynasangiz reyting barqarorligi oşadi.</string>
   <string name="duration">Davomiyligi</string>
   <string name="winner">Ğolib</string>
   <string name="standings">Turnir jadvali</string>
-  <string name="createANewTournament">Yangi turnir yaratiş</string>
   <string name="tournamentCalendar">Turnirlar taqvimi</string>
   <string name="conditionOfEntry">Iştirok etiş şartlari:</string>
   <string name="advancedSettings">Kengaytirilgan sozlaşlar</string>
@@ -688,8 +687,6 @@ Reytingli öyinlar öynasangiz reyting barqarorligi oşadi.</string>
   <string name="onlyFriends">Faqat döstlar</string>
   <string name="menu">Menyu</string>
   <string name="castling">Rokirovka</string>
-  <string name="whiteCastlingKingside">Oqlar O‑O</string>
-  <string name="blackCastlingKingside">Qoralar O‑O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s forum post</item>
     <item quantity="other">%s forum post</item>
@@ -718,7 +715,7 @@ Reytingli öyinlar öynasangiz reyting barqarorligi oşadi.</string>
   <string name="hostColorX">Seans ötkazuvçi rangi: %s</string>
   <string name="yourPendingSimuls">Kutilayotgan seanslaringiz</string>
   <string name="createdSimuls">Yangi sinxron seanslar</string>
-  <string name="hostANewSimul">Yangi sinxron seans yaratiş</string>
+  <string name="newSimul">Yangi sinxron seans</string>
   <string name="signUpToHostOrJoinASimul">Sinxron seans ötkaziş yoki seansda qatnaşiş uçun röyxatdan öting</string>
   <string name="noSimulFound">Sinxron seans topilmadi</string>
   <string name="noSimulExplanation">Usbu sinxron seans mavjud emas.</string>

@@ -8,6 +8,12 @@
 	<string name="gamesNextQuestion">Bunga erişiş uçun nimalar ketdi?</string>
 	<string name="timeSpentPlaying" comment="Title above a clock and the time the user spent playing chess this year">Öynaşga sarflangan vaqti</string>
 	<string name="timeDedication" comment="Shown to players who played more than 10 days of chess this year">Mana bu haqiqiy fidoyilik!</string>
+	<string name="timeEveryMinuteCounted" comment="Shown to players who played between 5 and 10 days of chess this year">Ötgan har bir daqiqa arzirli böldi.</string>
+	<string name="timeWellSpent" comment="Shown to players who played less than 5 days of chess this year">Mazmunli ötgan vaqt — har bir yuriş zavqli.</string>
+	<plurals name="timeLordOfTheRings" comment="%s is a number. The Lord of the Rings extended trilogy lasts about 11 hours and 26 minutes">
+		<item quantity="one">“Uzuklar hukmdori” trilogiyasining kengaytirilgan versiyasini %s marta tomoşa qilişingiz mumkin edi</item>
+		<item quantity="other">“Uzuklar hukmdori” trilogiyasining kengaytirilgan versiyasini %s marta tomoşa qilişingiz mumkin edi</item>
+	</plurals>
 	<string name="timeHowManyMoves">Şunça vaqt mobaynida neçta yuriş qildingiz?</string>
 	<plurals name="nbMovesPlayed">
 		<item quantity="one">%s yuriş qildingiz</item>
@@ -15,6 +21,11 @@
 	</plurals>
 	<string name="movesOfWoodPushed" comment="%s is a weight in grams, kilograms, ounces or pounds">Bu %s yoğoç surgandek!</string>
 	<string name="movesStandardPiecesWeight">Standart şaxmat donasini oğirligi taxminan 40 gramm</string>
+	<string name="movesStandardPiecesWeightImperial">Bir standart şaxmat donasining vazni — taxminan 40 gramm</string>
+	<plurals name="movesGrandPianos" comment="%s is a number of grand pianos weighing about 450kg each">
+		<item quantity="one">Taxminan %s ta royal pianino oğirligiça</item>
+		<item quantity="other">Taxminan %s ta royal pianino oğirligiça</item>
+	</plurals>
 	<plurals name="nbMoves">
 		<item quantity="one">%s yuriş</item>
 		<item quantity="other">%s yuriş</item>
@@ -44,6 +55,7 @@
 		<item quantity="one">%s funt</item>
 		<item quantity="other">%s funt</item>
 	</plurals>
+	<string name="firstMoveTitle" comment="Title above the first move the user played most often as white, e.g. '1. e4'">Sizning sevimli birinçi yurişingiz</string>
 	<string name="firstMoveStats" comment="Subtitle to your most played move e.g. '1. e4'. %s is the number of games played and its percentage in parentheses. e.g. '50 (67%)'">bilan %s ta öyinda oqlar sifatida boşladingiz</string>
 	<plurals name="puzzlesThanksVoting" comment="%s is the number of puzzles. It is also translated.">
 		<item quantity="one">%s ta masalani baholaganingiz uçun rahmat.</item>
@@ -59,6 +71,8 @@
 	<string name="malwareAds" comment="Label of something Lichess blocks or doesn't do">Reklama</string>
 	<string name="malwareTrackers" comment="Label of something Lichess blocks or doesn't do">Trekerlar</string>
 	<string name="malwareDataBrokers" comment="Label of something Lichess blocks or doesn't do">Maʼlumot brokerlari</string>
+	<string name="malwarePopups" comment="Label of something Lichess blocks or doesn't do">Qalqib çiquvçi oynalar</string>
+	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">Pullik obuna</string>
 	<string name="malwareNoSell">Biz sizni şaxsiy maʼlumotlaringizni sotmadik</string>
 	<string name="malwareNoAbuse">Biz sizni qurilmangizni sizga qarşi işlatmadik</string>
 	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">Lichessʼda %2$s‑yilda %1$s ta öyin öynaldi</string>
@@ -66,15 +80,51 @@
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">siz</string>
 	<string name="thanksTitle">Lichessʼda öynaganingiz uçun rahmat!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">Bu yerda ekanligingiz bilan mamnunmiz. %s‑yilingiz maroqli ötsin!</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">Mening %s-yil yakunlarim</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">vaqt öynadingiz</string>
 	<string name="shareableMostPlayedOpponent">ga qarşi eng köp öynadingiz</string>
 	<string name="shareableFavouriteVariant">sevimli variant</string>
 	<string name="shareableFavouriteTimeControl">sevimli vaqt nazorati</string>
+	<string name="shareableFavouriteFirstMove">sevimli birinçi yuriş</string>
 	<plurals name="shareableNbPuzzlesSolved">
 		<item quantity="one">%s masala yeçdingiz</item>
 		<item quantity="other">%s masala yeçdingiz</item>
 	</plurals>
 	<string name="donateOneMoreThing">Yana bir narsa…</string>
+	<string name="donateAlreadyPatron">Siz allaqaçon homiysiz, rahmat! Yana bir narsa…</string>
+	<plurals name="donateYouPlayedMinutes" comment="%s is the number of minutes the user played this year">
+		<item quantity="one">Bu yil Lichessʼda taxminan %s minut öynadingiz!</item>
+		<item quantity="other">Bu yil Lichessʼda taxminan %s minut öynadingiz!</item>
+	</plurals>
+	<string name="donateConsiderMonthly" comment="%s is a duration e.g. '5 minutes'">Agar ular sizga manzur bölgan bölsa, har oy Lichessʼning %s uzluksiz işlaşini taʼminlaş uçun donat qiliş haqida öylab köring:</string>
+	<string name="donateConsiderOnce" comment="%s is a duration e.g. '60 minutes'">Agar ular sizga manzur bölgan bölsa, Lichessʼning %s uzluksiz işlaşini taʼminlaş uçun donat qiliş haqida öylab köring:</string>
+	<string name="donateConsiderMonthlyNoGames" comment="For players who did not play this year. %s is a duration e.g. '5 minutes'">Har oy Lichessʼning %s uzluksiz işlaşini taʼminlaş uçun donat qiliş haqida öylab köring:</string>
+	<string name="donateConsiderOnceNoGames" comment="For players who did not play this year. %s is a duration e.g. '60 minutes'">Lichessʼning %s uzluksiz işlaşini taʼminlaş uçun donat qiliş haqida öylab köring:</string>
+	<plurals name="donateMinutesOfUptimePerMonth" comment="%s is a number of minutes, possibly with decimals e.g. 2.5">
+		<item quantity="one">Oyiga %s minut uzluksiz işlaş vaqti</item>
+		<item quantity="other">Oyiga %s minut uzluksiz işlaş vaqti</item>
+	</plurals>
+	<plurals name="donateMinutesOfUptime" comment="%s is a number of minutes">
+		<item quantity="one">%s minut uzluksiz işlaş vaqti</item>
+		<item quantity="other">%s minut uzluksiz işlaş vaqti</item>
+	</plurals>
 	<string name="donateNotToday">Bugun emas</string>
-	<string name="recapReady" comment="%s is the year of the recap">Sizning %s‑yil sarhisobingiz tayyor!</string>
+	<string name="donateAnotherAmount" comment="Link to the donation page, where any amount can be chosen">Boşqa miqdorda donat qiliş</string>
+	<string name="donateCharity">Lichess — notijorat tashkilot.</string>
+	<string name="donateUptimeCosts" comment="%1$s is a duration e.g. '5 minutes'. %2$s is an amount of money e.g. '$7.50'">Lichess platformasining butun dunyo böylab %1$s davomida işlaşini taʼminlaş bizga %2$s ga tuşadi.</string>
+	<string name="donateSameAs" comment="%s is something that costs about the same, e.g. 'a Starbucks coffee in New York'">Bu %s bilan deyarli bir xil</string>
+	<string name="donateAnchorNewYork">Nyu York şahridagi latte narxi</string>
+	<string name="donateAnchorLondon">London markazidagi bir stakan pivoning narxi</string>
+	<string name="donateAnchorParis">Parijdagi oddiy vino bokalining narxi</string>
+	<string name="donateAnchorBerlin">Berlindagi döner kabobi narxi</string>
+	<string name="donateAnchorTokyo">Tokiodagi bir kosa ramen narxi</string>
+	<string name="donateAnchorSaoPaulo">San Pauludagi bir tarelka feijoada narxi</string>
+	<string name="donateAnchorCapeTown">Keyptaundagi kinoteatr çiptasi narxi</string>
+	<string name="donateAnchorMelbourne">Melburndagi “flat white” va bir xamrli pişiriq narxi</string>
+	<string name="donateInThoseMinutes" comment="%s is a duration e.g. '5 minutes'. Followed by numbers of moves, games, players and games analysed by Stockfish">Şu %s içida Lichessʼda quyidagilar sodir böladi</string>
+	<string name="donateNoWorries">Heçqisi yöq! Hamjamiyatning har qanday kömagi biz uçun muhim, hatto şunçaki biz bilan bölişingiz ham.</string>
+	<string name="donateReplay">Yil yakunlarimni qayta körsatiş</string>
+	<string name="donateChangedMyMind">Fikrimdan qaytdim</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Sizning yil yakunlaringiz</string>
+	<string name="recapReady" comment="%s is the year of the recap">Sizning %s‑yil yakunlaringiz tayyor!</string>
 </resources>

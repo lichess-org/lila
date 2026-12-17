@@ -96,7 +96,7 @@ final class UserShow(helpers: Helpers, bits: UserBits):
           span(momentFromNow(u.createdAt, once = true))
         ),
         (Granter.opt(_.AccountInfo) && (u.lameOrTroll || u.enabled.no || u.marks.rankban))
-          .option(span(cls := "upt__details__marks")(userMarks))
+          .option(span(cls := "upt__details__marks")(span("User marks"), userMarks))
       ),
       playing
     )

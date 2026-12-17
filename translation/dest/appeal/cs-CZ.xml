@@ -14,6 +14,7 @@
   <string name="blogRestriction">Vaše blogování bylo omezeno.</string>
   <string name="blogRestrictionInfo">Přečtěte si naši %s, porušení těchto pravidel může mít za následek různé konsekvence.</string>
   <string name="reportBanned">Nemůžete posílat hlášení moderátorům</string>
+  <string name="reportBannedInfo">Zaznamenali jsme vzorec zneužívání našeho systému zpráv. To může být způsobeno různými důvody, například neustálým výběrem nesprávných kategorií s využitím nevhodného nebo urážlivého jazyka, hlášení nadměrného počtu her, nebo nedostatečně demonstrující, proč si myslíte, že protivník porušil pravidla.</string>
   <string name="temporarilyRestrictedFromPlaying" comment="play timeout = Lichess prevents you temporarily from playing any games">Vašemu účtu bylo dočasně omezeno hraní.</string>
   <string name="communicationGuidelines">pravidla komunikace</string>
   <string name="blogEtiquette">blogovací etiketu</string>

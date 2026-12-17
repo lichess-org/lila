@@ -249,7 +249,7 @@ final class User(
       env.history
         .ratingChartApi(u, computeIfNeeded = ctx.isAuth)
         .dmap: // send an empty JSON array if no history JSON is available
-          _ | lila.core.data.SafeJsonStr("[]")
+          _ | scalalib.json.SafeJsonStr("[]")
         .dmap(jsonStr => Ok(jsonStr).as(JSON))
 
   private def userGames(
@@ -642,6 +642,20 @@ final class User(
                     .flatMap: u =>
                       Ok.page(views.user.perfStat.ratingDistribution(perfKey, data, u.some))
               case _ => Ok.page(views.user.perfStat.ratingDistribution(perfKey, data, none))
+
+  def setInitialRating(user: UserStr) = ScopedBody() { _ ?=> me ?=>
+    Found(getIntAs[chess.IntRating]("rating")): rating =>
+      env.oAuth.tokenApi
+        .canSetRating(user.id)
+        .flatMap:
+          if _ then
+            env.user.api
+              .setInitialRating(user.id, rating)
+              .inject(jsonOkResult)
+              .recover:
+                case e: Exception => JsonBadRequest(e.getMessage)
+          else Unauthorized
+  }
 
   def redirect(path: String) = Open:
     staticRedirect(path) |

@@ -343,6 +343,9 @@ final class layout(helpers: Helpers, assetHelper: lila.web.ui.AssetFullHelper)(
         )
       )
 
+  def justRunJs(js: Frag) =
+    frag(doctype, html(st.body(script(tpe := "text/javascript")(js))))
+
   private val rtlCache = scala.collection.concurrent.TrieMap.empty[Lang, Boolean]
 
   private def isRTL(lang: Lang): Boolean =

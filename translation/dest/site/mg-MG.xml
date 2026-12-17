@@ -301,7 +301,6 @@
   <string name="openTournaments">Fifaninanana misokatra</string>
   <string name="duration">Halavany</string>
   <string name="winner">Mpandresy</string>
-  <string name="createANewTournament">Mamorona fifaninanana vaovao</string>
   <string name="join">Miditra</string>
   <string name="withdraw">Miala an-daharana</string>
   <string name="points">Isa</string>
@@ -370,8 +369,6 @@
   <string name="tools">Fitaovana</string>
   <string name="increment">Ampitomboy</string>
   <string name="onlyFriends">Ireo namana ihany</string>
-  <string name="whiteCastlingKingside">Fotsy O-O</string>
-  <string name="blackCastlingKingside">Mainty O-O</string>
   <string name="watchGames">Hijery ireo lalao</string>
   <string name="webmasters">Webmasters</string>
   <string name="create">Hamorona</string>

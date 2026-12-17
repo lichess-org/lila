@@ -165,7 +165,7 @@ final class AssessApi(
     Set(Source.Lobby, Source.Pool, Source.Arena, Source.Swiss, Source.Simul)
 
   private def randomPercent(percent: Int): Boolean =
-    ThreadLocalRandom.nextInt(100) < percent
+    ThreadLocalRandom.nextInt(100).exists(_ < percent)
 
   def onGameReady(game: Game, players: ByColor[lila.core.user.WithPerf]): Funit =
 

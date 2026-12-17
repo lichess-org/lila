@@ -119,7 +119,7 @@
 	<string name="donateAnchorBerlin">یک کباب تُرکی در برلین</string>
 	<string name="donateAnchorTokyo">یک کاسه سوپ‌رشته در توکیو</string>
 	<string name="donateAnchorSaoPaulo">یک بشقاب لوبگوشت در سائوپائولو</string>
-	<string name="donateAnchorCapeTown">یک بلیط سینما در کیپتان</string>
+	<string name="donateAnchorCapeTown">یک بلیت سینما در کیپتان</string>
 	<string name="donateAnchorMelbourne">یک سفیدپَخ و یک آردینَک در مِلبورن</string>
 	<string name="donateInThoseMinutes" comment="%s is a duration e.g. '5 minutes'. Followed by numbers of moves, games, players and games analysed by Stockfish">در آن %s، Lichess خواهد دید</string>
 	<string name="donateNoWorries">نگران نباشید! همه شکل‌های پشتیبانی از همدارگان برای ما حیاتی است، و این شامل همین حضور شما هم می‌شود.</string>

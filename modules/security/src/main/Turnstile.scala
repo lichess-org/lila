@@ -34,7 +34,8 @@ object Turnstile:
     case Missing extends Result(false)
     case InvalidDomain extends Result(false)
     case Fail extends Result(false)
-    case InvalidResponse extends Result(true)
+    case InvalidResponse extends Result(false)
+    case UnknownResponse extends Result(false)
     case CfError extends Result(true)
     case NetError extends Result(true)
 
@@ -94,18 +95,15 @@ final class TurnstileReal(
   private case class GoodResponse(success: Boolean, hostname: String)
   private given Reads[GoodResponse] = Json.reads[GoodResponse]
 
-  private case class BadResponse(`error-codes`: List[String]):
+  private case class BadResponse(`error-codes`: List[String], success: Boolean):
     def missingInput = `error-codes` contains "missing-input-response"
-    override def toString = `error-codes`.mkString(",")
+    def invalidInput = `error-codes` contains "invalid-input-response"
   private given Reads[BadResponse] = Json.reads[BadResponse]
 
   protected def verify(response: String)(using req: Req): Fu[Result] =
     given Conversion[Result, Fu[Result]] = fuccess
     def logInfo(msg: String) = logger.info(s"turnstile $msg ${HTTPRequest.print}")
-    def missingResponse: Result =
-      logInfo("missing")
-      Result.Missing
-    if response.isEmpty then missingResponse
+    if response.isEmpty then Result.Missing
     else
       ws.url("https://challenges.cloudflare.com/turnstile/v0/siteverify")
         .post:
@@ -126,10 +124,12 @@ final class TurnstileReal(
                   Result.Fail
               case JsError(_) =>
                 res.body[JsValue].validate[BadResponse].asOpt match
-                  case Some(err) if err.missingInput => missingResponse
-                  case _ =>
+                  case Some(bad) if bad.missingInput => Result.Missing
+                  case Some(bad) if bad.invalidInput => Result.InvalidResponse
+                  case Some(bad) => if bad.success then Result.Valid else Result.Fail
+                  case None =>
                     logInfo(s"error ${res.body.toString.take(400)}")
-                    Result.InvalidResponse
+                    Result.UnknownResponse
           case res =>
             logInfo(s"cf error ${res.body.toString.take(400)}")
             Result.CfError

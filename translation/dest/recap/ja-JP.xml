@@ -64,7 +64,7 @@
 	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">ペイウォール</string>
 	<string name="malwareNoSell">私たちはあなたの個人データを売ったりしません</string>
 	<string name="malwareNoAbuse">私たちはあなたのデバイスを悪用しません</string>
-	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%2$s 年、Lichess では %1$s 局がプレイされました</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s 局が %2$s 年に Lichess でプレイされました</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s があなたの対局でした。</string>
 	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">あなた</string>
 	<string name="thanksTitle">Lichess でのプレイに感謝します！</string>

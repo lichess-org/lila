@@ -13,5 +13,6 @@
   <string name="deleteYourAccount">Smazat účet</string>
   <string name="deleteAccountWarning">Jakmile si zrušíte účet, bude odebrán z Lichess a ani naši správci ho nebudou schopni obnovit.</string>
   <string name="wouldYouLikeToXInstead" comment="%s is close your account">Chtěli byste namísto toho %s?</string>
+  <string name="closeYourAccount">zavřít účet</string>
   <string name="deleteAccountConfirmText">Rozumím, že smazané účty nelze obnovit</string>
 </resources>

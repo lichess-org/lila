@@ -475,7 +475,6 @@
   <string name="duration">Mawe</string>
   <string name="winner">Yê biserketî</string>
   <string name="standings">Rêzbendî</string>
-  <string name="createANewTournament">Pêşbirkeke nû çêbike</string>
   <string name="tournamentCalendar">Salnameya pêşbirkan</string>
   <string name="conditionOfEntry">Şertên tevlîbûnê:</string>
   <string name="advancedSettings">Sazkariyên pêşketî</string>
@@ -653,8 +652,6 @@
   <string name="onlyFriends">Tenê hevalan</string>
   <string name="menu">Menu</string>
   <string name="castling">Rokkirin</string>
-  <string name="whiteCastlingKingside">Spî O-O</string>
-  <string name="blackCastlingKingside">Reş O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s şandiya forumê</item>
     <item quantity="other">%s şandiyên forumê</item>
@@ -680,7 +677,6 @@
   <string name="hostColorX">Rengê hewangerê: %s</string>
   <string name="yourPendingSimuls">Sîmûleyên te yên li bendê</string>
   <string name="createdSimuls">Pêşangehên nûçêkirî</string>
-  <string name="hostANewSimul">Pêşangeheke nû bihewîne</string>
   <string name="signUpToHostOrJoinASimul">Ji bo tevlîbûnê an mêvandariya sîmûleyekê xwe qeyd bike</string>
   <string name="noSimulFound">Pêşangeha hevdemî nehate peydakirin</string>
   <string name="noSimulExplanation">Pêşangeha hevdemî ne mewcûd e.</string>

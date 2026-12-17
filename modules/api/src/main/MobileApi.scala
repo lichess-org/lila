@@ -103,9 +103,11 @@ final class MobileApi(
   def featuredStreamers = for
     s <- liveStreamApi.all
     users <- lightUserApi.asyncManyFallback(s.streams.map(_.streamer.userId))
-  yield (s.streams, users).mapN: (stream, user) =>
-    Json.toJsObject(user) ++
-      lila.streamer.Stream.toLichessJson(picfitUrl, stream)
+  yield s.streams
+    .zip(users)
+    .map: (stream, user) =>
+      Json.toJsObject(user) ++
+        lila.streamer.Stream.toLichessJson(picfitUrl, stream)
 
   def sockets = Json.obj(
     "main" -> websockets.mainDomains.get().value,
