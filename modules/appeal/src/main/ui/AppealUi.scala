@@ -183,17 +183,18 @@ final class AppealUi(helpers: Helpers)(using NetDomain):
         span(cls := "appeal__accounts__label")(label),
         div(cls := "appeal__accounts__value")(value)
       )
+    val forgotten = "Has additional accounts but has forgotten their usernames"
     div(cls := "appeal__accounts")(
       h3("Declared accounts"),
       row(
         "Additional accounts",
         if accounts.onlyThisAccount then "None (only this account)"
         else
-          accounts.otherUsernames.fold(em("None listed")):
+          accounts.otherUsernames.fold[Frag](forgotten):
             pre(cls := "appeal__accounts__text")(_)
       ),
-      accounts.moreForgotten.option:
-        row("", "Has additional accounts but has forgotten their usernames")
+      (accounts.moreForgotten && accounts.otherUsernames.isDefined).option:
+        row("", forgotten)
       ,
       accounts.household.map: household =>
         row("Household accounts", pre(cls := "appeal__accounts__text")(household))

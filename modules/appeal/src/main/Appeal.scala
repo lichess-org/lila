@@ -179,4 +179,4 @@ case class AccountsDisclosure(
     moreForgotten: Boolean,
     household: Option[String]
 ):
-  def onlyThisAccount = otherUsernames.isEmpty
+  def onlyThisAccount = otherUsernames.isEmpty && !moreForgotten
