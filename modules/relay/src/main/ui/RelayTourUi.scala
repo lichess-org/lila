@@ -220,10 +220,7 @@ final class RelayTourUi(helpers: Helpers, ui: RelayUi, card: RelayCardUi, pageMe
       showOfficial: Boolean = false
   )(next: Int => Call)(using Context): Tag =
     def officialBadge(tour: RelayTour) = (showOfficial && tour.official).option:
-      span(cls := "relay-card__official")(
-        iconTag(Icon.Checkmark)(cls := "text", aria("hidden") := "true"),
-        trc.official()
-      )
+      span(cls := "relay-card__official")(trc.official())
 
     st.section(cls := "infinite-scroll relay-cards")(
       pager.currentPageResults.map:
