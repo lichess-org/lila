@@ -131,6 +131,7 @@ final class AppealTreeUi(helpers: Helpers, ui: AppealUi)(
       textarea(
         cls := "appeal-accounts__others",
         rows := 3,
+        maxlength := AppealForm.accountsTextMaxLength,
         disabled,
         placeholder := "Usernames of your other accounts"
       ),
@@ -148,6 +149,7 @@ final class AppealTreeUi(helpers: Helpers, ui: AppealUi)(
       textarea(
         cls := "appeal-accounts__household",
         rows := 3,
+        maxlength := AppealForm.accountsTextMaxLength,
         placeholder := "Household accounts (optional)"
       ),
       div(cls := "form-actions")(continueButton)

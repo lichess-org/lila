@@ -16,11 +16,16 @@ object AppealForm:
 
   case class Data(text: String, accounts: Option[AccountsDisclosure] = None)
 
+  val accountsTextMaxLength = 500
+
+  private val accountsText: Mapping[String] =
+    cleanText.transform(_.take(accountsTextMaxLength), identity)
+
   private val accountsMapping: Mapping[AccountsDisclosure] =
     mapping(
-      "otherUsernames" -> optional(cleanText(maxLength = 500)),
+      "otherUsernames" -> optional(accountsText),
       "moreForgotten" -> boolean,
-      "household" -> optional(cleanText(maxLength = 500))
+      "household" -> optional(accountsText)
     )(AccountsDisclosure.apply)(unapply)
 
   val form = makeForm(textRequired = true)
