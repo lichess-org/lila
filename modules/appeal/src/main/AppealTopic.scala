@@ -8,7 +8,7 @@ import lila.core.i18n.I18nKey.appeal as trans
 
 object AppealTopicApi:
 
-  val irrelevant = Set(AppealTopic.play, AppealTopic.chat, AppealTopic.legacy)
+  val irrelevant = Set(AppealTopic.play, AppealTopic.chat, AppealTopic.warning, AppealTopic.legacy)
   val relevant = AppealTopic.values.filterNot(irrelevant).toList
 
   val userLabel: AppealTopic => String =
