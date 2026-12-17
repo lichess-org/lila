@@ -189,7 +189,7 @@ final class GameUi(helpers: Helpers):
         (ct.nbGames.min(Crosstable.maxGames)) - m.users.nbGames
 
       div(cls := "crosstable")(
-        (ct.fillSize > 0).option(raw(s"""<fill style="flex:${ct.fillSize * 0.75} 1 auto"></fill>""")),
+        raw(s"""<fill style="--games:${ct.size}"></fill>"""),
         ct.results.mapWithIndex: (r, i) =>
           tag("povs")(
             cls := List(
