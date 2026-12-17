@@ -41,4 +41,5 @@ trait HtmlHelper:
   def testId(id: String): Modifier = if isProd then emptyFrag else attr("data-testid") := id
 
   export HtmlHelper.*
+  export SvgHelper.*
   export scalalib.StringOps.{ shorten, urlencode, addQueryParam, addQueryParams }

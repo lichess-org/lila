@@ -19,19 +19,34 @@ final class RacerUi(helpers: Helpers):
           h1(cls := "box__top")("Puzzle Racer"),
           div(cls := "racer-home__buttons")(
             postForm(cls := "racer-home__lobby", action := routes.Racer.lobby)(
-              submitButton(cls := "button button-fat")(iconTag(cls := "car")(1), s.joinPublicRace())
+              submitButton(cls := "button button-fat")(
+                carIcon(1),
+                s.joinPublicRace()
+              )
             ),
             postForm(cls := "racer-home__create", action := routes.Racer.create)(
-              submitButton(cls := "button button-fat")(iconTag(cls := "car")(0), s.raceYourFriends())
+              submitButton(cls := "button button-fat")(
+                carIcon(0),
+                s.raceYourFriends()
+              )
             ),
             postForm(cls := "racer-home__practice", action := routes.Racer.practice)(
-              submitButton(cls := "button button-fat")(iconTag(cls := "car jeep")(2), trans.site.practice())
+              submitButton(cls := "button button-fat")(
+                carIcon(2),
+                trans.site.practice()
+              )
             )
           ),
           div(cls := "racer-home__about")(
             a(href := routes.Cms.lonePage(CmsPageKey("racer")))(trans.site.aboutX("Puzzle Racer"))
           )
         )
+
+  private def carIcon(index: Int) =
+    span(cls := (if index == 2 then "car jeep" else "car"))(
+      svgUse(assetPath(s"images/racer/car-$index.svg"), "icon")(cls := "car__body"),
+      svgUse(assetPath("images/racer/car-boost.svg"), "icon")(cls := "car__boost")
+    )
 
   def show(data: JsObject) =
     Page("Puzzle Racer")

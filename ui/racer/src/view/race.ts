@@ -1,4 +1,4 @@
-import { div, makeExoticTag, span, type VNode } from 'lib/view';
+import { div, makeExoticTag, span, svgUse, type VNode } from 'lib/view';
 import { userLink } from 'lib/view/userLink';
 
 import type RacerCtrl from '@/ctrl';
@@ -57,7 +57,10 @@ const renderTrack = (
           },
         },
         [
-          div(`.racer__race__player__car.car-${index}.vehicle${ctrl.vehicle[index]}`, ctrl.vehicle[index]),
+          div(`.racer__race__player__car.car-${index}.vehicle${ctrl.vehicle[index]}`, [
+            svgUse(site.asset.url(`images/racer/car-${ctrl.vehicle[index]}.svg`), 'icon'),
+            span('.boost', svgUse(site.asset.url('images/racer/car-boost.svg'), 'icon')),
+          ]),
           span('.racer__race__player__name', playerLink(player, isMe)),
         ],
       ),

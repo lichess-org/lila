@@ -28,12 +28,32 @@
 
     .car {
       position: relative;
-      font-family: racer-car;
-      font-weight: normal;
       font-size: 9em;
       display: block;
+      width: 1em;
+      height: 144px;
       transition: all 0.15s ease-out;
-      line-height: 144px;
+      filter: drop-shadow(0.5px 0.5px 0 rgb(from var(--c-dimmer) r g b/calc(alpha * 0.8)));
+
+      .car__body {
+        @include inline-start(0);
+
+        position: absolute;
+        bottom: -0.15em;
+        width: 1em;
+        height: 1em;
+      }
+
+      .car__boost {
+        @include inline-start(-0.9em);
+
+        font-size: 0.3em;
+        display: none;
+        position: absolute;
+        top: calc(0.55em + (144px - 1em) / 2);
+        width: 1em;
+        height: 1em;
+      }
 
       &.jeep {
         @include inline-start(-14px);
@@ -46,17 +66,14 @@
       .car {
         transform: translateX(0.1em) scaleX(0.95) skewX(4deg) rotate(-3deg);
 
-        &::before {
+        .car__boost {
           @include inline-start(-0.9em);
 
-          content: 'A';
-          position: absolute;
-          top: 0.55em;
-          font-size: 0.3em;
+          display: block;
           animation: boost 0.1s ease-in infinite;
         }
 
-        &.jeep::before {
+        &.jeep .car__boost {
           @include inline-start(-0.4em);
         }
       }
