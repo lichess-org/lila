@@ -128,7 +128,7 @@ final class AppealTreeUi(helpers: Helpers, ui: AppealUi)(
       )
     )
 
-  private def noTopicMenu(status: UserStatus, appeals: UserAppeals)(using Context): Branch =
+  private def noTopicMenu(topic: Option[AppealTopic], status: UserStatus)(using Context): Branch =
     Branch(
       "root",
       if status.isClean then tap.cleanAllGood() else "No active appeals",
@@ -142,36 +142,35 @@ final class AppealTreeUi(helpers: Helpers, ui: AppealUi)(
             )
           )
         ).some,
-        Option.when(status.modMessage && appeals.get(AppealTopic.warning).forall(_.isOpen)):
-          screeningStepsThenLeaf(
-            "clean-warning",
-            AppealTopic.warning,
-            "I want to discuss a warning I received",
-            frag(
-              p(
-                "Please note that warnings are only warnings, and that your account has not been restricted currently.",
-                br,
-                "If you still want to file an appeal, use the following form:"
-              ),
-              newAppeal(AppealTopic.warning)("")
+        Option
+          .when(topic.exists(_ == AppealTopic.chat)):
+            screeningStepsThenLeaf(
+              "clean-chat-timeout",
+              AppealTopic.chat,
+              "I want to discuss a chat timeout I received",
+              frag(
+                p(
+                  "Please note that chat timeouts are only temporary restrictions, and that your account has not been permanently restricted currently.",
+                  br,
+                  "If you still want to file an appeal, use the following form:"
+                ),
+                newAppeal(AppealTopic.chat)("")
+              )
             )
-          )
-        ,
-        Option.when(status.chatTimeout && appeals.get(AppealTopic.chat).forall(_.isOpen)):
-          screeningStepsThenLeaf(
-            "clean-chat-timeout",
-            AppealTopic.chat,
-            "I want to discuss a chat timeout I received",
-            frag(
-              p(
-                "Please note that chat timeouts are only temporary restrictions, and that your account has not been permanently restricted currently.",
-                br,
-                "If you still want to file an appeal, use the following form:"
-              ),
-              newAppeal(AppealTopic.chat)("")
-            )
-          )
-        ,
+          .orElse(Option.when(topic.exists(_ == AppealTopic.warning)):
+            screeningStepsThenLeaf(
+              "clean-warning",
+              AppealTopic.warning,
+              "I want to discuss a warning I received",
+              frag(
+                p(
+                  "Please note that warnings are only warnings, and that your account has not been restricted currently.",
+                  br,
+                  "If you still want to file an appeal, use the following form:"
+                ),
+                newAppeal(AppealTopic.warning)("")
+              )
+            )),
         Leaf(
           "clean-other-issue",
           "I have another issue to discuss",
@@ -556,7 +555,7 @@ final class AppealTreeUi(helpers: Helpers, ui: AppealUi)(
             )
           )(
             renderNode(
-              topic.flatMap(topicMenu.get) | (_ ?=> noTopicMenu(status, appeals)),
+              topic.flatMap(topicMenu.get) | (_ ?=> noTopicMenu(topic, status)),
               none,
               forceLtr = true
             )
