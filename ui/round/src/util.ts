@@ -33,7 +33,6 @@ export function cleanDom(): void {
       document.querySelectorAll('html>div:not([class],[id])').forEach(div => {
         try {
           div.attachShadow({ mode: 'open' }).innerHTML = '<slot>';
-          div.remove();
         } catch (_) {
           div.remove();
         }
