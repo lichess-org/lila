@@ -173,7 +173,10 @@ $car-ratio: 0.328;
           left: -0.6em;
         }
 
-        &.vehicle0 .boost,
+        &.vehicle0 .boost {
+          left: -0.55em;
+        }
+
         &.vehicle1 .boost {
           left: -0.9em;
         }

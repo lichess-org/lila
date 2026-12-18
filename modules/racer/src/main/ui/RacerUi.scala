@@ -43,7 +43,7 @@ final class RacerUi(helpers: Helpers):
         )
 
   private def carIcon(index: Int) =
-    span(cls := (if index == 2 then "car jeep" else "car"))(
+    span(cls := s"car vehicle$index")(
       svgUse(assetPath(s"images/racer/car-$index.svg"), "icon")(cls := "car__body"),
       boostSvg
     )

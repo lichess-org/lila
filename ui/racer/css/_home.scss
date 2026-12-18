@@ -73,8 +73,12 @@
           animation: boost 0.1s ease-in infinite;
         }
 
-        &.jeep .car__boost {
+        &.vehicle2 .car__boost {
           @include inline-start(-0.4em);
+        }
+
+        &.vehicle0 .car__boost {
+          @include inline-start(-0.5em);
         }
       }
     }
