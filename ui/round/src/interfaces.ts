@@ -101,9 +101,19 @@ export interface SocketInEvents {
   checkCount: (d: ByColor<number>) => void;
   simulPlayerMove: (gameId: string) => void;
   simulEnd: (d: { id: string; name: string }) => void;
+  simulScore: (d: SimulScore) => void;
   // From lila-ws
   gone: (gone: boolean) => void;
   goneIn: (goneIn: Seconds) => void;
+}
+
+export interface SimulScore {
+  id: string;
+  gameId: string;
+  wins: number;
+  draws: number;
+  losses: number;
+  ongoing: number;
 }
 
 export type EncodedDests = string | Record<string, string>;
