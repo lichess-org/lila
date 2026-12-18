@@ -2,7 +2,7 @@ import { h, type VNode } from 'snabbdom';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
-export function svgUse(src: string, color?: string): VNode {
+export function svgUse(src: string, color?: string, id = 'icon'): VNode {
   return h(
     'svg',
     {
@@ -18,7 +18,7 @@ export function svgUse(src: string, color?: string): VNode {
     [
       h('use', {
         ns: SVG_NS,
-        attrs: { href: src, width: '100%', height: '100%' },
+        attrs: { href: `${src}#${id}`, width: '100%', height: '100%' },
       }),
     ],
   );
