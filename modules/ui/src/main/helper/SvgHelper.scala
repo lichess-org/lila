@@ -9,7 +9,7 @@ object SvgHelper:
       widthA := "1em",
       heightA := "1em",
       aria.hidden := "true",
-      attr("focusable") := "false", // ? does this exist?
+      tabindex := "-1",
       color.map(attr("color") := _)
     )(
       tag("use")(

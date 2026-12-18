@@ -11,7 +11,7 @@ export function svgUse(src: string, id: string, color?: string): VNode {
         width: '1em',
         height: '1em',
         'aria-hidden': 'true',
-        focusable: 'false',
+        tabindex: '-1',
         ...(color ? { color } : {}),
       },
     },
