@@ -42,14 +42,6 @@ final class RacerUi(helpers: Helpers):
           )
         )
 
-  private def carIcon(index: Int) =
-    span(cls := s"car vehicle$index")(
-      svgUse(assetPath(s"images/racer/car-$index.svg"), "icon")(cls := "car__body"),
-      boostSvg
-    )
-
-  private val boostSvg = svgUse(assetPath("images/racer/car-boost.svg"), "icon")(cls := "car__boost")
-
   def show(data: JsObject) =
     Page("Puzzle Racer")
       .css("racer")
@@ -63,3 +55,26 @@ final class RacerUi(helpers: Helpers):
             div(cls := "racer__side")
           )
         )
+
+  private def carIcon(index: Int) =
+    span(cls := s"car vehicle$index")(
+      svgUse(assetPath(s"images/racer/car-$index.svg"), "icon")(cls := "car__body"),
+      boostSvg
+    )
+
+  private val boostSvg = svgUse(assetPath("images/racer/car-boost.svg"), "icon")(cls := "car__boost")
+
+  private def svgUse(src: Path, id: String, color: Option[String] = None): Tag =
+    svgTag(
+      widthA := "1em",
+      heightA := "1em",
+      aria.hidden := "true",
+      tabindex := "-1",
+      color.map(attr("color") := _)
+    )(
+      tag("use")(
+        href := s"$src#$id",
+        widthA := "100%",
+        heightA := "100%"
+      )
+    )
