@@ -65,8 +65,8 @@ const renderTrack = (
 
 const renderCar = (playerIndex: number, vehicle: Vehicle) =>
   div(`.racer__race__player__car.car-${playerIndex}.vehicle${vehicle}`, [
-    svgUse(site.asset.url(`images/racer/car-${vehicle}.svg`), 'icon'),
-    span('.boost', svgUse(site.asset.url('images/racer/car-boost.svg'), 'icon')),
+    svgUse(site.asset.url(`images/racer/car-${vehicle}.svg`)),
+    span('.boost', svgUse(site.asset.url('images/racer/car-boost.svg'))),
   ]);
 
 const anonymous = makeExoticTag('anonymous', { title: 'Anonymous player' });

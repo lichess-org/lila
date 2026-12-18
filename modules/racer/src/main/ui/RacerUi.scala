@@ -58,13 +58,13 @@ final class RacerUi(helpers: Helpers):
 
   private def carIcon(index: Int) =
     span(cls := s"car vehicle$index")(
-      svgUse(assetPath(s"images/racer/car-$index.svg"), "icon")(cls := "car__body"),
+      svgUse(assetPath(s"images/racer/car-$index.svg"))(cls := "car__body"),
       boostSvg
     )
 
-  private val boostSvg = svgUse(assetPath("images/racer/car-boost.svg"), "icon")(cls := "car__boost")
+  private val boostSvg = svgUse(assetPath("images/racer/car-boost.svg"))(cls := "car__boost")
 
-  private def svgUse(src: Path, id: String, color: Option[String] = None): Tag =
+  private def svgUse(src: Path, color: Option[String] = None): Tag =
     svgTag(
       widthA := "1em",
       heightA := "1em",
@@ -73,7 +73,7 @@ final class RacerUi(helpers: Helpers):
       color.map(attr("color") := _)
     )(
       tag("use")(
-        href := s"$src#$id",
+        href := s"$src",
         widthA := "100%",
         heightA := "100%"
       )
