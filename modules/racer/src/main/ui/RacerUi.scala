@@ -45,8 +45,10 @@ final class RacerUi(helpers: Helpers):
   private def carIcon(index: Int) =
     span(cls := (if index == 2 then "car jeep" else "car"))(
       svgUse(assetPath(s"images/racer/car-$index.svg"), "icon")(cls := "car__body"),
-      svgUse(assetPath("images/racer/car-boost.svg"), "icon")(cls := "car__boost")
+      boostSvg
     )
+
+  private val boostSvg = svgUse(assetPath("images/racer/car-boost.svg"), "icon")(cls := "car__boost")
 
   def show(data: JsObject) =
     Page("Puzzle Racer")
