@@ -32,6 +32,9 @@
   <string name="createBlogDiscussionHelp">Ett forumämne kommer att skapas för personer att kommentera ditt inlägg</string>
   <string name="publishOnYourBlog">Publicera på din blogg</string>
   <string name="publishHelp">Om markerad, kommer inlägget att visas på din blogg. Om inte, kommer det att vara dolt, bland dina utkast</string>
+  <string name="includesPromotedContent">Inkluderar stöttat/sponsrade innehåll eller hänvisningslänkar</string>
+  <string name="mandatoryForSponsoredContent">Obligatoriskt för sponsrat innehåll, affiliatelänkar eller kommersiell reklam</string>
+  <string name="containsSponsoredContent">Innehåller sponsrat innehåll, affiliatelänkar eller kommersiell reklam</string>
   <string name="stickyPost" comment="Label for the toggle that can make this blog post sticky.">Fastnålat inlägg</string>
   <string name="stickyPostHelp">Markera om detta inlägg ska visas först av din profils senaste inlägg och på din blogg.</string>
   <plurals name="publishedNbBlogPosts">
@@ -57,13 +60,20 @@
   <string name="imageCredit">Bildens upphovsmakare</string>
   <string name="coverImage">Omslagsbild</string>
   <string name="deleteBlog">Ta bort detta blogginlägg definitivt</string>
+  <string name="freeImagesComplyWithLicensing" comment="safeToUseImages&#10;&#10;This is mentioned because the images there are royalty-free, so there is no risk of copyright infringement.">Följande webbplatser tillhandahåller bilder gratis. Vänligen se till att du uppfyller licensvillkoren för den bild du använder.</string>
   <string name="selectPostTopics">Välj de ämnen som ditt inlägg handlar om</string>
   <string name="topicChess">Schack</string>
   <string name="topicPuzzle">Pussel</string>
   <string name="topicTactics">Taktiker</string>
   <string name="topicStrategy">Strategi</string>
+  <string name="topicChessEngine">Schackmotor</string>
+  <string name="topicChessBot">Schackbott</string>
+  <string name="topicChessPersonalities">Schackpersonligheter</string>
+  <string name="topicOverTheBoard">Över brädet</string>
   <string name="topicSoftwareDevelopment">Mjukvaruutveckling</string>
+  <string name="topicOffTopic">Utanför ämnet</string>
   <string name="topicPosts">%s inlägg</string>
+  <string name="etiquette">Etikett</string>
   <string name="safeAndRespectfulContent">Vänligen lägg bara upp säkert och respektfullt innehåll. Kopiera inte någon annans innehåll.</string>
   <string name="noCopyrightedImages">Använd endast bilder som inte är upphovsrättsskyddade av något annan.</string>
   <string name="inappropriateContentAccountClosed">Olämpligt innehåll kan göra att ditt konto stängs.</string>

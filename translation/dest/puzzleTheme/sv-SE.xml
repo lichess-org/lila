@@ -14,6 +14,8 @@
   <string name="attractionDescription">Ett byte eller offer som inbjuder eller tvingar motståndarens pjäs till en ruta som ger möjlighet till fler taktiska finesser.</string>
   <string name="backRankMate">Plaskmatt</string>
   <string name="backRankMateDescription">Schackmatta kungen på första raden, när den är instängd av sina egna pjäser.</string>
+  <string name="balestraMate">Balestra matt</string>
+  <string name="balestraMateDescription">En biskop levererar schackmatt, medan en drottning blockerar de återstående flykt rutorna</string>
   <string name="bishopEndgame">Löparslutspel</string>
   <string name="bishopEndgameDescription">Ett slutspel med bara löpare och bönder.</string>
   <string name="bodenMate">Bodens matt</string>
