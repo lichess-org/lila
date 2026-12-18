@@ -64,6 +64,7 @@
   <string name="falsePositives">Vi er lei for at falske positiv kan skje.</string>
   <string name="ifLegit">Dersom appellen din er legitim vil utestenginga bli oppheva så snart som mogleg.</string>
   <string name="accountLost">Men dersom det viser seg at du faktisk fekk computerhjelp, sjølv om det berre skjedde éin gong, er kontoen din diverre tapt.</string>
+  <string name="admitMistakeForNewAccount">Dersom du vil ha tillatelse til å laga ein ny konto, må du ikkje nekte for å ha juksa. Innrøm heller kva du gjorde, og vis at du no forstår at å jukse feil.</string>
   <string name="otherRestriction">Andre avgrensingar</string>
   <string name="collaboration">Samarbeid, juridisk, kommersielt</string>
   <string name="monetizing">Tene pengar på Lichess</string>

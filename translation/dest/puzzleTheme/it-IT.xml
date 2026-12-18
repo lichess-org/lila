@@ -29,6 +29,7 @@
   <string name="collinearMove">Mossa collineare</string>
   <string name="collinearMoveDescription">Due pezzi avversari si trovano uno di fronte all\'altro</string>
   <string name="cornerMate">Matto nell\'angolo</string>
+  <string name="cornerMateKnightDeliversDescription" comment="Description for the &quot;Corner mate&quot; puzzle theme.">Confina il re all\'angolo con una torre o regina, poi usa il cavallo per dare scacco matto.</string>
   <string name="crushing">Posizione schiacciante</string>
   <string name="crushingDescription">Trova l\'errore grave del tuo avversario per ottenere un vantaggio schiacciante. (valutazione ≥ 600cp)</string>
   <string name="discoveredCheck">Scacco di scoperta</string>
@@ -54,11 +55,13 @@
   <string name="endgame">Finale</string>
   <string name="endgameDescription">Una tattica durante l\'ultima fase della partita.</string>
   <string name="enPassant">Wenn Passant (presa al varco)</string>
+  <string name="enPassantAdjacentCaptureDescription">Una tattica con la regola dell\'en passant, dove una pedina può catturare una pedina avversaria che ha avanzato di due spazi di fianco ad essa.</string>
   <string name="epauletteMate">Matto di controspallina</string>
   <string name="epauletteMateDescription">Due case di fuga utilizzabili dal re sotto scacco adiacenti sono occupate da altri pezzi </string>
   <string name="exposedKing">Re esposto</string>
   <string name="exposedKingDescription">Una tattica che coinvolge un re con pochi difensori vicini, il che spesso porta al matto.</string>
   <string name="fork">Attacco doppio</string>
+  <string name="forkOpposingPiecesDescription">Una mossa dove un pezzo attacca due o più pezzi contemporaneamente.</string>
   <string name="hangingPiece">Pezzo in presa</string>
   <string name="hangingPieceDescription">Una tattica che coinvolge un pezzo indifeso o insufficientemente difeso, e che dunque può essere catturato.</string>
   <string name="hookMate">Matto dell\'uncino</string>
@@ -70,6 +73,7 @@
   <string name="killBoxMateDescription">Una Torre è vicina al Re nemico e supportata da una Regina che blocca i quadrati di fuga del Re. La Torre e la Regina catturano il Re nemico in una \"scatola assassina\" 3 x 3.</string>
   <string name="pillsburysMate">Matto di Pillsbury</string>
   <string name="morphysMate">Matto di Morphy</string>
+  <string name="morphyMateBishopAndRookDescription">Un alfiere fa scacco matto al re, mentre una torre lo confina.</string>
   <string name="swallowstailMate">Matto della coda di rondine</string>
   <string name="swallowstailMateDescription">Uno scacco matto che assomiglia alla forma a V della coda di una rondine.</string>
   <string name="triangleMate">Matto triangolare</string>

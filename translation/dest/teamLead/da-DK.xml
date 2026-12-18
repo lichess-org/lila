@@ -17,6 +17,7 @@
   <string name="permAdminName">Admin</string>
   <string name="permAdminDesc">Administrer lederes tilladelser</string>
   <string name="demoteLeaderNote">For at nedgradere en leder skal du tilbagekalde alle vedkommendes rettigheder.</string>
+  <string name="editTeam">Rediger hold</string>
   <string name="manuallyReviewAdmissionRequests">Gennemgå anmodninger om optagelse manuelt</string>
   <string name="manuallyReviewAdmissionRequestsHelp">Hvis denne mulighed er markeret, skal spillerne ansøge om at blive optaget på holdet, og du kan enten godkende eller afvise ansøgningen.</string>
   <string name="hideMembersDesc" comment="Checkbox label: option to hide the team member list from non-members">Skjul holdmedlemsliste for ikke-medlemmer.</string>

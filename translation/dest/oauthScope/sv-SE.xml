@@ -6,6 +6,8 @@
   <string name="tokenDescription">Beskrivning av token</string>
   <string name="rememberTokenUse">Så du kommer ihåg vad denna token är för</string>
   <string name="whatTheTokenCanDo">Vad denna token kan göra åt dig:</string>
+  <string name="oauthCatUserAccount">Användarkonto</string>
+  <string name="oauthCatInteractions">Interaktioner</string>
   <string name="doNotShareIt">Denna token ger åtkomst till ditt konto. Dela den INTE med någon!</string>
   <string name="copyTokenNow">Se till att kopiera din nya personliga åtkomsttoken nu. Du kommer inte kunna se den igen!</string>
   <string name="preferenceRead">Se inställningar</string>

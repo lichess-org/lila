@@ -179,11 +179,13 @@
   <string name="drawByMutualAgreement">Remis etter semje</string>
   <string name="fiftyMovesWithoutProgress">Femti trekk utan framgang</string>
   <string name="currentGames">Parti som blir spela no</string>
+  <string name="joined">Tiltredd</string>
   <string name="joinedX">Vart med %s</string>
   <plurals name="nbGames">
     <item quantity="one">%s parti</item>
     <item quantity="other">%s parti</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (%2$s rata)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="one">%1$s rating over %2$s parti</item>
     <item quantity="other">%1$s rating over %2$s parti</item>
@@ -281,6 +283,7 @@
     <item quantity="other">%s sjakknøtt</item>
   </plurals>
   <string name="gamesPlayed">Spelte parti</string>
+  <string name="timeSpentPlaying">Total speletid</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">%s parti med deg</item>
     <item quantity="other">%s parti med deg</item>
@@ -712,6 +715,7 @@ Vener som spelar: %2$s</string>
   <string name="hostColorX">Vertsfarge: %s</string>
   <string name="yourPendingSimuls">Dine ventande simultanar</string>
   <string name="createdSimuls">Nyleg laga simultanarrangement</string>
+  <string name="newSimul">Ny simultansjakkturnering</string>
   <string name="signUpToHostOrJoinASimul">Registrer deg for å bli vert eller deltakar i ein simultan</string>
   <string name="noSimulFound">Finn ikkje simultanframsyning</string>
   <string name="noSimulExplanation">Denne simultanframsyninga finst ikkje.</string>
@@ -827,6 +831,7 @@ Vener som spelar: %2$s</string>
   <string name="quickPairing">Snøgt parti</string>
   <string name="lobby">Lobby</string>
   <string name="anonymous">Anonym</string>
+  <string name="yourScoreLabel">Din poengsum</string>
   <string name="yourScore">Din poengsum: %s</string>
   <string name="language">Språk</string>
   <string name="allLanguages">Alle språk</string>
@@ -848,6 +853,8 @@ Vener som spelar: %2$s</string>
   <string name="hue">Fargetone</string>
   <string name="boardReset">Sttendestill til standardfargar</string>
   <string name="pieceSet">Brikkesett</string>
+  <string name="showLess">Vis mindre</string>
+  <string name="showMore">Vis meir</string>
   <string name="embedInYourWebsite">Bygg inn i nettsida di</string>
   <string name="usernameAlreadyUsed">Dette brukarnamnet er allereie i bruk, ver venleg og prøv eit anna.</string>
   <string name="usernamePrefixInvalid">Det første teiknet i brukarnamnet må vera ein bokstav.</string>

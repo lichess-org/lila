@@ -7,4 +7,6 @@
 Vi har granskat din senaste anmälan och ingripit. Medan vi kan inte dela detaljer om åtgärderna tagna, så uppskattar din anmälan.
 
 Tack för att du hjälper till att hålla Lichess en bra plats för alla.</string>
+  <string name="oldAppNoLongerSupportsPuzzles">Den gamla appen stöder inte längre pussel. Installera den nya Lichess appen: %s</string>
+  <string name="xDoesntAcceptNewMessages">%s accepterar inte nya meddelanden.</string>
 </resources>

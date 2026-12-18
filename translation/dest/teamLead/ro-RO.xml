@@ -17,6 +17,7 @@
   <string name="permAdminName">Admin</string>
   <string name="permAdminDesc">Gestionează permisiunile liderilor</string>
   <string name="demoteLeaderNote">Pentru a retrograda un lider, revocă toate permisiunile lor.</string>
+  <string name="editTeam">Editează echipa</string>
   <string name="manuallyReviewAdmissionRequests">Verificați manual cererile de admitere</string>
   <string name="manuallyReviewAdmissionRequestsHelp">Dacă este bifat, jucătorii vor trebui să ceară să se alăture echipei, și puteți refuza sau accepta.</string>
   <string name="hideMembersDesc" comment="Checkbox label: option to hide the team member list from non-members">Ascunde lista de membri ai echipei față de non-membri.</string>
