@@ -111,23 +111,28 @@ function getInputPlaceholder(ctrl: ChatCtrl): string {
 
 function renderInput(ctrl: ChatCtrl): MaybeVNode {
   if (!ctrl.vm.writeable) return undefined;
-  if ((ctrl.data.loginRequired && !ctrl.data.userId) || ctrl.data.restricted)
-    return input('text')('.mchat__say', {
-      placeholder: i18n.site.loginToChat,
-      disabled: true,
-    });
-  const say = input('text')('.mchat__say', {
-    placeholder: getInputPlaceholder(ctrl),
-    autocomplete: 'off',
-    enterkeyhint: 'send',
-    maxlength: 140,
-    disabled: ctrl.vm.timeout || !ctrl.vm.writeable,
-    'aria-label': 'Chat input',
-    hook: onInsert<HTMLInputElement>(el => setupHooks(ctrl, el)),
-  });
+
   const ref = ctrl.opts.positionRef;
-  if (!ref) return say;
-  return div('.mchat__say-wrap', [say, !ctrl.vm.timeout && ref.available() ? positionRefButton(ref) : null]);
+  const say =
+    (ctrl.data.loginRequired && !ctrl.data.userId) || ctrl.data.restricted
+      ? input('text')('.mchat__say', {
+          placeholder: i18n.site.loginToChat,
+          disabled: true,
+        })
+      : input('text')('.mchat__say', {
+          placeholder: getInputPlaceholder(ctrl),
+          autocomplete: 'off',
+          enterkeyhint: 'send',
+          maxlength: 140,
+          disabled: ctrl.vm.timeout || !ctrl.vm.writeable,
+          'aria-label': 'Chat input',
+          hook: onInsert<HTMLInputElement>(el => setupHooks(ctrl, el)),
+        });
+
+  return div('.mchat__say-wrap', [
+    say,
+    ref && !ctrl.vm.timeout && ref.available() ? positionRefButton(ref) : null,
+  ]);
 }
 
 const positionRefButton = (ref: PositionRef) =>
