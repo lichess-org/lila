@@ -13,9 +13,26 @@
     }
   }
 
+  .friend_box_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1em;
+    padding: 0.5em 0.75em;
+  }
+
   .friend_box_count {
     white-space: nowrap;
-    padding: 0.5em 0.75em;
+  }
+
+  .friend_box_see_all {
+    color: $c-link;
+    white-space: nowrap;
+    line-height: 1;
+
+    &:hover {
+      color: $c-link-hover;
+    }
   }
 
   .content_wrap {

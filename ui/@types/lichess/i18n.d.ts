@@ -4879,6 +4879,8 @@ interface I18n {
     searchTimeDescription: string;
     /** Security */
     security: string;
+    /** See all */
+    seeAll: string;
     /** See best move */
     seeBestMove: string;
     /** Select image */
