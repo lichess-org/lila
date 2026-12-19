@@ -1,12 +1,12 @@
 import { h } from 'snabbdom';
 
+import { pocketRoles } from 'lib/crazyhousePocket';
 import { onInsert } from 'lib/view';
 
 import type AnalyseCtrl from '../ctrl';
-import { drag } from './crazyCtrl';
+import { pocketPress } from './crazyCtrl';
 
 const eventNames = ['mousedown', 'touchstart'] as const;
-const oKeys = ['pawn', 'knight', 'bishop', 'rook', 'queen'] as const;
 
 type Position = 'top' | 'bottom';
 
@@ -24,11 +24,11 @@ export default function (ctrl: AnalyseCtrl, color: Color, position: Position) {
       class: { usable },
       hook: onInsert(el => {
         eventNames.forEach(name => {
-          el.addEventListener(name, e => drag(ctrl, color, e));
+          el.addEventListener(name, e => pocketPress(ctrl, color, e), { passive: false });
         });
       }),
     },
-    oKeys.map(role => {
+    pocketRoles.map(role => {
       let nb = pocket[role] || 0;
       if (activeColor) {
         if (dropped === role) nb--;
@@ -39,6 +39,7 @@ export default function (ctrl: AnalyseCtrl, color: Color, position: Position) {
         h(
           'div.pocket-c2',
           h(`piece.${role}.${color}`, {
+            class: { selected: usable && nb > 0 && ctrl.selectedPocketPiece === role },
             attrs: { 'data-role': role, 'data-color': color, 'data-nb': nb },
           }),
         ),

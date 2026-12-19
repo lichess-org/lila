@@ -1,12 +1,13 @@
 import type { MouchEvent } from '@lichess-org/chessground/types';
 import { h } from 'snabbdom';
 
+import { pocketRoles } from 'lib/crazyhousePocket';
 import type { TopOrBottom } from 'lib/game';
 import { onInsert, type LooseVNode } from 'lib/view';
 
 import type RoundController from '../ctrl';
 import { plyStep } from '../util';
-import { crazyKeys, drag, pieceRoles } from './crazyCtrl';
+import { crazyKeys, pocketPress } from './crazyCtrl';
 
 const eventNames = ['mousedown', 'touchstart'];
 
@@ -25,13 +26,17 @@ export default function pocket(ctrl: RoundController, color: Color, position: To
       class: { usable },
       hook: onInsert(el =>
         eventNames.forEach(name =>
-          el.addEventListener(name, (e: MouchEvent) => {
-            if (position === (ctrl.flip ? 'top' : 'bottom') && crazyKeys.length === 0) drag(ctrl, e);
-          }),
+          el.addEventListener(
+            name,
+            (e: MouchEvent) => {
+              if (position === (ctrl.flip ? 'top' : 'bottom') && crazyKeys.length === 0) pocketPress(ctrl, e);
+            },
+            { passive: false },
+          ),
         ),
       ),
     },
-    pieceRoles.map(role => {
+    pocketRoles.map(role => {
       let nb = pocket[role] || 0;
       if (activeColor) {
         if (ctrl.justDropped === role) nb--;
@@ -42,7 +47,10 @@ export default function pocket(ctrl: RoundController, color: Color, position: To
         h(
           'div.pocket-c2',
           h('piece.' + role + '.' + color, {
-            class: { premove: activeColor && ctrl.preDrop === role },
+            class: {
+              premove: activeColor && ctrl.preDrop === role,
+              selected: usable && activeColor && nb > 0 && ctrl.selectedPocketPiece === role,
+            },
             attrs: { 'data-role': role, 'data-color': color, 'data-nb': nb },
           }),
         ),

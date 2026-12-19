@@ -1,5 +1,6 @@
 import { Chessground as makeChessground } from '@lichess-org/chessground';
 import type { DrawShape } from '@lichess-org/chessground/draw';
+import type { MouchEvent } from '@lichess-org/chessground/types';
 import { uciToMove } from '@lichess-org/chessground/util';
 import { h, type VNode } from 'snabbdom';
 
@@ -12,6 +13,7 @@ import { ShowResizeHandle, Coords, MoveEvent } from 'lib/prefs';
 import { storage } from 'lib/storage';
 import { onInsert } from 'lib/view';
 
+import { pocketDrop } from './crazy/crazyCtrl';
 import type RoundController from './ctrl';
 import type { RoundData, Step } from './interfaces';
 import { Premove } from './premove';
@@ -45,6 +47,11 @@ export function makeConfig(ctrl: RoundController): CgConfig {
       move: hooks.onMove,
       dropNewPiece: hooks.onNewPiece,
       insert(elements) {
+        if (data.game.variant.key === 'crazyhouse') {
+          const place = (e: MouchEvent) => pocketDrop(ctrl, e);
+          elements.board.addEventListener('mousedown', place, { capture: true });
+          elements.board.addEventListener('touchstart', place, { capture: true, passive: false });
+        }
         const firstPly = util.firstPly(ctrl.data);
         const isSecond = plyColor(firstPly) !== data.player.color;
         const showUntil = firstPly + 2 + Number(isSecond);

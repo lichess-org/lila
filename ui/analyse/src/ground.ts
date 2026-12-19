@@ -1,5 +1,5 @@
 import { Chessground as makeChessground } from '@lichess-org/chessground';
-import type { Elements } from '@lichess-org/chessground/types';
+import type { Elements, MouchEvent } from '@lichess-org/chessground/types';
 import { h, type VNode } from 'snabbdom';
 
 import resizeHandle from 'lib/chessgroundResize';
@@ -8,6 +8,7 @@ import * as Prefs from 'lib/prefs';
 import { storage } from 'lib/storage';
 import { onInsert } from 'lib/view';
 
+import { pocketDrop } from './crazy/crazyCtrl';
 import type AnalyseCtrl from './ctrl';
 
 export const render = (ctrl: AnalyseCtrl): VNode =>
@@ -49,6 +50,9 @@ export function makeConfig(ctrl: AnalyseCtrl): CgConfig {
       move: ctrl.userMove,
       dropNewPiece: ctrl.userNewPiece,
       insert(elements: Elements) {
+        const place = (e: MouchEvent) => pocketDrop(ctrl, e);
+        elements.board.addEventListener('mousedown', place, { capture: true });
+        elements.board.addEventListener('touchstart', place, { capture: true, passive: false });
         resizeHandle(elements, Prefs.ShowResizeHandle.Always, ctrl.node.ply);
       },
     },
