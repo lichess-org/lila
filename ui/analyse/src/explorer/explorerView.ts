@@ -121,8 +121,11 @@ function showGameTable(ctrl: AnalyseCtrl, fen: FEN, title: string, games: Openin
           const $tr = $(e.target as HTMLElement).parents('tr');
           if (!$tr.length) return;
           const id = $tr.data('id');
-          if (!id) window.open($tr.data('url'), '_blank');
-          else if (ctrl.study?.members.canContribute()) {
+          if (!id) {
+            // the study game menu row has neither id nor url
+            const url = $tr.data('url');
+            if (url) window.open(url, '_blank');
+          } else if (ctrl.study?.members.canContribute()) {
             ctrl.explorer.gameMenu(id);
             ctrl.redraw();
           } else openGame(ctrl, id);
