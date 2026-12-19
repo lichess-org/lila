@@ -54,7 +54,7 @@ final private class StudyMaker(
           initial = true
         ),
         order = 1,
-        userId = me.id
+        userId = me.userId
       )
       .map: chapter =>
         Study.WithChapter(study.withChapter(chapter), chapter)
@@ -81,14 +81,14 @@ final private class StudyMaker(
         root = root,
         tags = StudyPgnTags(tags),
         order = 1,
-        ownerId = me.id,
+        ownerId = me.userId,
         practice = false,
         gamebook = false,
         conceal = None
       )
     yield Study.WithChapter(study.withChapter(chapter), chapter)
   }.addEffect: swc =>
-    chapterMaker.notifyChat(swc.study, pov.game, me.id)
+    chapterMaker.notifyChat(swc.study, pov.game, me.userId)
 
 object StudyMaker:
 

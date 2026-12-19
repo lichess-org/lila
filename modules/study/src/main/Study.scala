@@ -140,13 +140,13 @@ object Study:
       settings: Option[Settings],
       visibility: Visibility = Visibility.unlisted
   )(using me: Me) =
-    val owner = StudyMember(id = me.id, role = StudyMember.Role.Write)
+    val owner = StudyMember(id = me.userId, role = StudyMember.Role.Write)
     Study(
       id = id | makeId,
       name = name | StudyName(s"${me.username}'s Study"),
-      members = StudyMembers(Map(me.id -> owner)),
+      members = StudyMembers(Map(me.userId -> owner)),
       position = Position.Ref(StudyChapterId(""), UciPath.root),
-      ownerId = me.id,
+      ownerId = me.userId,
       visibility = visibility,
       settings = settings | Settings.init,
       from = from,

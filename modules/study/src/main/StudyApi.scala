@@ -138,14 +138,14 @@ final class StudyApi(
     case StudyForm.importGame.As.ChapterOf(studyId) =>
       byId(studyId)
         .flatMap:
-          case Some(study) if study.canContribute(me.id) =>
+          case Some(study) if study.canContribute(me.userId) =>
             allow:
               addSingleChapter(
                 studyId = study.id,
                 data = data.form.toChapterData,
                 sticky = study.settings.sticky,
                 withRatings
-              )(Who(me.id, Sri(""))) >> byIdWithLastChapter(studyId)
+              )(Who(me.userId, Sri(""))) >> byIdWithLastChapter(studyId)
             .rescue: _ =>
               fuccess(none)
           case _ => fuccess(none)
