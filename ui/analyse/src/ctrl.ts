@@ -1104,6 +1104,7 @@ export default class AnalyseCtrl implements CevalHandler {
       this.showBestMoveArrows() ||
       this.settings.showMoveAnnotationsOnBoard ||
       this.settings.showVariationArrows ||
+      this.settings.showPositionMarkers ||
       (this.motifEnabled() && this.motif.any()) ||
       (finished(this.data) && this.node.outcome())
     )
