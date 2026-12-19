@@ -103,6 +103,7 @@ export function make(send: RoundSocketSend, ctrl: RoundController): RoundSocket 
       COLORS.forEach(c => {
         setOnGame(ctrl.data, c, o[c]);
       });
+      ctrl.checkRematchOpponentLeft();
       ctrl.redraw();
     },
     endData: ctrl.endWithData,
@@ -110,6 +111,7 @@ export function make(send: RoundSocketSend, ctrl: RoundController): RoundSocket 
       ctrl.data.player.offeringRematch = by === ctrl.data.player.color;
       if ((ctrl.data.opponent.offeringRematch = by === ctrl.data.opponent.color))
         ctrl.opponentRequest('rematch', i18n.site.yourOpponentWantsToPlayANewGameWithYou);
+      ctrl.checkRematchOpponentLeft();
       ctrl.redraw();
     },
     rematchTaken(nextId: string) {
