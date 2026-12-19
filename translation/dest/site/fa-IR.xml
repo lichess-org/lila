@@ -134,7 +134,7 @@
   <string name="undefendedPieces">مُهره‌های بی‌دفاع</string>
   <string name="pinnedPieces">مهره‌های آچمز</string>
   <string name="checkableKing">شاهِ کیش‌پذیر</string>
-  <string name="multipleLines">شاخه های متعدد</string>
+  <string name="multipleLines">تعداد شاخه</string>
   <string name="multipleLinesDescription">تعیینِ تعداد شاخه‌های ارزیابی و پیکان‌های حرکت روی تخته</string>
   <string name="searchTime">مدت جستجو</string>
   <string name="searchTimeDescription">تعیینِ مدت برای ارزیابی وضعیت‌های تازه</string>
@@ -162,7 +162,7 @@
     <item quantity="other">%s نادقیق</item>
   </plurals>
   <string name="moveTimes">مدت حركت‌ها</string>
-  <string name="flipBoard">چرخاندن میز</string>
+  <string name="flipBoard">چرخش میز</string>
   <string name="toggleLocalEngine">کلیدِ موتور محلی</string>
   <string name="engineSettings">تنظیماتِ موتور</string>
   <string name="engine">موتور</string>
@@ -497,7 +497,6 @@
   <string name="duration">مدت</string>
   <string name="winner">برنده</string>
   <string name="standings">رده‌بندی</string>
-  <string name="createANewTournament">ایجاد یک مسابقهٔ نو</string>
   <string name="tournamentCalendar">گاهشمار مسابقات</string>
   <string name="conditionOfEntry">شرایط ورود:</string>
   <string name="advancedSettings">تنظیمات پیشرفته</string>
@@ -717,7 +716,7 @@
   <string name="hostColorX">رنگ میزبان: %s</string>
   <string name="yourPendingSimuls">هَمگاه‌های درانتظار</string>
   <string name="createdSimuls">هَمگاه‌های تازه‌ساخته</string>
-  <string name="hostANewSimul">میزبانیِ بازیِ هَمگاهِ جدید</string>
+  <string name="newSimul">هَمگاه جدید</string>
   <string name="signUpToHostOrJoinASimul">ثبت‌نام برای پیوستن یا میزبانیِ هَمگاه</string>
   <string name="noSimulFound">هَمگاه پیدا نشد</string>
   <string name="noSimulExplanation">این بازیِ هَمگاه وجود ندارد.</string>

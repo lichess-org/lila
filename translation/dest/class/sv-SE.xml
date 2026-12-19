@@ -68,6 +68,7 @@ Här är länken för att komma till klassen.</string>
   <string name="releaseTheAccount">Släpp kontot så att studenten kan hantera det självständigt.</string>
   <string name="releaseDesc1">Ett utexaminerat konto kan inte bli &lt;i&gt;hanterat&lt;/i&gt; igen. Eleven kommer själv kunna aktivera och inaktivera barnläge och nollställa lösenord.</string>
   <string name="releaseDesc2">Eleven kommer att stanna kvar i klassen efter att deras konto utexaminerats.</string>
+  <string name="realUniqueEmail">Studentens riktiga, unika e-postadress. Vi kommer att skicka ett bekräftelsemail till det, med en länk för att aktivera kontot. Länken löper ut efter 10 minuter.</string>
   <string name="closeStudent">Avsluta konto</string>
   <string name="closeTheAccount">Avsluta studentkontot permanent.</string>
   <string name="closeDesc1">Eleven kommer aldrig kunna använda detta konto igen. Avslutningen är slutgiltig. Se till att eleven förstår och samtycker.</string>

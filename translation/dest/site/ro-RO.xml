@@ -528,7 +528,6 @@ Prieteni jucând: %2$s</string>
   <string name="duration">Durată</string>
   <string name="winner">Câștigător</string>
   <string name="standings">Clasament</string>
-  <string name="createANewTournament">Creați un turneu nou</string>
   <string name="tournamentCalendar">Calendarul competiției</string>
   <string name="conditionOfEntry">Condiții de intrare:</string>
   <string name="advancedSettings">Setări avansate</string>
@@ -752,7 +751,7 @@ Prieteni jucând: %2$s</string>
   <string name="hostColorX">Culoarea gazdei: %s</string>
   <string name="yourPendingSimuls">Simultanele tale în așteptare</string>
   <string name="createdSimuls">Simultan nou creat</string>
-  <string name="hostANewSimul">Găzduiește un nou simultan</string>
+  <string name="newSimul">Simultan nou</string>
   <string name="signUpToHostOrJoinASimul">Înregistrează-te pentru a găzdui sau pentru participarea la un simultan</string>
   <string name="noSimulFound">Simultanul nu a fost găsit</string>
   <string name="noSimulExplanation">Acest simultan nu există.</string>

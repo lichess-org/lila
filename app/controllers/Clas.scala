@@ -518,10 +518,17 @@ final class Clas(env: Env, authC: Auth) extends LilaController(env):
   }
 
   def becomeTeacher = AuthBody { ctx ?=> me ?=>
-    couldBeTeacher.elseNotFound:
-      val perm = lila.core.perm.Permission.Teacher.dbKey
-      for _ <- me.roles.has(perm).not.so(env.user.repo.setRoles(me, perm :: me.roles).void)
-      yield Redirect(routes.Clas.index)
+    couldBeTeacher.flatMap:
+      if _ then
+        val perm = lila.core.perm.Permission.Teacher.dbKey
+        for _ <- me.roles.has(perm).not.so(env.user.repo.setRoles(me, perm :: me.roles).void)
+        yield Redirect(routes.Clas.index)
+      else
+        Redirect(routes.Clas.index)
+          .flashFailure(
+            "Your account is not eligible to become a teacher. Possible reasons are: BOT account, kid mode, permissions revoked."
+          )
+          .toFuccess
   }
 
   private def couldBeTeacher(using ctx: Context): Fu[Boolean] = ctx.useMe: me ?=>

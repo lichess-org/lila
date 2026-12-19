@@ -25,6 +25,7 @@
   <string name="cantChangeMore">Vi kan inte ändra mer än shiftläget. Av tekniska skäl är det rent ut sagt omöjligt.</string>
   <string name="orCloseAccount">Du kan dock stänga ditt nuvarande konto och skapa ett nytt.</string>
   <string name="wantClearHistory">Jag vill rensa min historik eller rating</string>
+  <string name="cantClearHistoryOrResetRatings">Det är inte möjligt att rensa din spelhistorik, pusselhistorik eller återställa din rating.</string>
   <string name="wantReport">Jag vill rapportera en spelare</string>
   <string name="toReportAPlayerUseForm">Använd rapportformuläret för att rapportera en spelare</string>
   <string name="youCanAlsoReachReportPage">Du kan också nå den sidan genom att klicka på knappen %s rapportera på en profilsida.</string>
@@ -53,6 +54,9 @@
   <string name="ratedGame">Försäkra dig om att du spelade ett rankat parti. Orankade partier påverkar inte spelarnas rating.</string>
   <string name="botRatingAbuse">När man spelar mot ett bot-konto kan ett rankat parti under vissa omständigheter inte ge några ranking-poäng. Detta om det fastslås att spelaren missbrukar boten för att manipulera sin rating.</string>
   <string name="errorPage">Felsida</string>
+  <string name="reportTheBug">Du kan rapportera det:</string>
+  <string name="securityVulnerability">Säkerhets sårbarhet</string>
+  <string name="otherBug">Annan bugg</string>
   <string name="learnHowToMakeBroadcasts">Lär dig hur du gör dina egna sändningar på Lichess</string>
   <string name="banAppeal">Överklaga en avstängning eller IP-begränsning</string>
   <string name="engineAppeal">Schackmotor eller fuskstämpel</string>
@@ -60,6 +64,7 @@
   <string name="falsePositives">Falska positiva saker händer ibland, och vi beklagar det.</string>
   <string name="ifLegit">Om ditt överklagande är giltigt, kommer vi att häva förbudet så fort som möjligt.</string>
   <string name="accountLost">Men om du verkligen använde motorhjälp, om så bara en gång, då är ditt konto tyvärr förlorat.</string>
+  <string name="admitMistakeForNewAccount">Om du vill bli tillåten att skapa ett nytt konto ska du inte neka till att ha fuskat. I stället, erkänn vad du gjorde och visa att du förstår att det var ett misstag.</string>
   <string name="otherRestriction">Annan begränsning</string>
   <string name="collaboration">Samarbete, juridiskt och kommersiellt</string>
   <string name="monetizing">Tjäna pengar på Lichess</string>
@@ -71,6 +76,13 @@
   <string name="noneOfTheAbove">Inget av ovanstående</string>
   <string name="sendEmailAt">Skicka ett mejl till oss på %s.</string>
   <string name="explainYourRequest">Vänligen förklara din begäran tydligt och grundligt. Ange ditt Lichess-användarnamn och annan information som kan hjälpa oss att hjälpa dig.</string>
+  <string name="monetiseNotInterested">Vi är inte intresserade av något sätt att tjäna pengar på Lichess.</string>
+  <string name="monetiseNoAdsTrackingOrTraffic">Vi kommer aldrig att visa någon form av annonser, vi kommer inte att spåra våra spelare, och vi kommer inte att sälja eller köpa trafik eller användare.</string>
+  <string name="monetiseNoMarketingEmail">Vänligen maila oss inte om marknadsföring, spårning eller reklam.</string>
   <string name="monetiseEncourageEveryoneTo" comment="string is value of key monetiseBlockAllAdsAndTrackers">Vi uppmuntrar alla att %s.</string>
+  <string name="monetiseBlockAllAdsAndTrackers">blockera alla annonser och spårare</string>
+  <string name="broadcastTournamentOnLichess">Sänd en turnering på Lichess</string>
+  <string name="ifYouWantToBroadcastClause1">Om du vill officiellt sända en turnering på Lichess, eller har några frågor om våra sändningar:</string>
+  <string name="ifYouWantToBroadcastClause2" comment="string1 is Lichess email, string2 is value of key ourDiscordServer">Vänligen kontakta vårt sändningsteam på %1$s eller på %2$s.</string>
   <string name="ourDiscordServer">vår Discord-server</string>
 </resources>

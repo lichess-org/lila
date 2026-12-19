@@ -6,7 +6,7 @@ import play.api.mvc.*
 
 import lila.common.{ ClientName, HTTPRequest }
 import lila.core.config.NetConfig
-import lila.core.net.LichessMobileUa
+import lila.core.net.{ Origin, LichessMobileUa }
 
 final class HttpFilter(
     net: NetConfig,
@@ -135,9 +135,15 @@ private object HttpFilter:
     val isApiAgent = !client.isMobile && !client.isLichobile && {
       HTTPRequest.isApi(req) || req.path.endsWith(".pgn")
     }
-    isApiAgent.option(apiAgent(HTTPRequest.userAgent(req)))
+    isApiAgent.option:
+      val ua = apiAgentFromUa(HTTPRequest.userAgent(req))
+      (ua == "mozilla").so(HTTPRequest.origin(req).map(apiAgentFromOrigin)) | ua
 
-  def apiAgent(ua: UserAgent): String = ua.value
+  private def apiAgentFromUa(ua: UserAgent): String = apiAgent(ua.value)
+
+  private def apiAgentFromOrigin(o: Origin): String = apiAgent(o.value.replaceFirst("^https?://", ""))
+
+  def apiAgent(str: String) = str
     .dropWhile(!_.isLetterOrDigit)
     .takeWhile(c => c.isLetterOrDigit || " -_.".contains(c))
     .filterNot(_.isDigit)

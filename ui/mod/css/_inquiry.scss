@@ -162,6 +162,8 @@ body.no-inquiry {
   }
 
   .doc.note {
+    @extend %zalgoverflow;
+
     margin-top: 1em;
 
     p {

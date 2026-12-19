@@ -131,6 +131,9 @@ final private class PayPalClient(
           if json.str("status").exists(status => status == "CANCELLED" || status == "SUSPENDED") =>
         none
 
+  def getSubscriber(id: PayPalSubscriptionId): Fu[Option[PayPalPayer]] =
+    getOne[PayPalPayer](s"${path.subscriptions}/$id")(using (__ \ "subscriber").read[PayPalPayer])
+
   def getEvent(id: PayPalEventId): Fu[Option[PayPalEvent]] =
     getOne[PayPalEvent](s"${path.events}/$id")
 

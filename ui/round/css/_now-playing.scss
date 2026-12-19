@@ -26,6 +26,11 @@
     .loss {
       color: $c-bad;
     }
+
+    .ongoing {
+      font-weight: normal;
+      margin: 0;
+    }
   }
 
   .now-playing {

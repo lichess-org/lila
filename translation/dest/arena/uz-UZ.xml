@@ -86,6 +86,11 @@ Masalan, 3% örtaça örin — siz odatda eng yaxşi 3% içida yakunlaysiz degan
   <string name="rankAvg">Örtaça örin</string>
   <string name="tournamentWinners">Turnir ğoliblari</string>
   <string name="tournamentShields">Turnir Qalqonlari</string>
+  <string name="yearly">Har yillik</string>
+  <string name="monthly">Har oylik</string>
+  <string name="weekly">Har haftalik</string>
+  <string name="daily">Har kunlik</string>
+  <string name="marathon">Marafon</string>
   <string name="onlyTitled">Faqat unvonli öyinçilar</string>
   <string name="onlyTitledHelp">Turnirga qöşiliş uçun rasmiy unvon talab qiliş</string>
   <string name="tournamentPairingsAreNowClosed">Turnir uçun qura taşlaş töxtatildi.</string>

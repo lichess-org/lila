@@ -5,10 +5,40 @@
 	<string name="initTitle">Vilket schackår du haft!</string>
 	<string name="noGamesText">Du spelade inte några partier i år.</string>
 	<string name="gamesYouWon" comment="%s is the number of games won">Och du vann %s!</string>
+	<string name="gamesNextQuestion">Vad tog det för att komma dit?</string>
+	<string name="timeSpentPlaying" comment="Title above a clock and the time the user spent playing chess this year">Total speltid</string>
+	<string name="timeDedication" comment="Shown to players who played more than 10 days of chess this year">Det är allvarligt engagemang!</string>
+	<string name="timeEveryMinuteCounted" comment="Shown to players who played between 5 and 10 days of chess this year">Varje en av dom minuterna räknades.</string>
+	<string name="timeWellSpent" comment="Shown to players who played less than 5 days of chess this year">Tid väl spenderat, ett drag i taget.</string>
+	<plurals name="timeLordOfTheRings" comment="%s is a number. The Lord of the Rings extended trilogy lasts about 11 hours and 26 minutes">
+		<item quantity="one">Du kunde ha sett den förlängda Lord of the Rings trilogin %s gång</item>
+		<item quantity="other">Du kunde ha sett den förlängda Lord of the Rings trilogin %s gånger</item>
+	</plurals>
+	<string name="timeHowManyMoves">Hur många drag spelade du på all den tiden?</string>
+	<plurals name="nbMovesPlayed">
+		<item quantity="one">%s drag spelade</item>
+		<item quantity="other">%s drag spelade</item>
+	</plurals>
+	<string name="movesOfWoodPushed" comment="%s is a weight in grams, kilograms, ounces or pounds">Det är %s av trä tryckt!</string>
+	<string name="movesStandardPiecesWeight">Standard pjäser väger ca 40g vardera</string>
+	<string name="movesStandardPiecesWeightImperial">Standard pjäser väger ca 1.4oz vardera</string>
+	<plurals name="movesGrandPianos" comment="%s is a number of grand pianos weighing about 450kg each">
+		<item quantity="one">Ungefär vikten av %s flygel</item>
+		<item quantity="other">Om vikten av %s flyglar</item>
+	</plurals>
 	<plurals name="nbMoves">
 		<item quantity="one">%s drag</item>
 		<item quantity="other">%s drag</item>
 	</plurals>
+	<plurals name="nbGamesAnalysedByStockfish" comment="%s is a number of games that got a computer analysis, shown with how many moves, games and players Lichess sees in a few minutes">
+		<item quantity="one">%s parti analyserad av Stockfish</item>
+		<item quantity="other">%s partier analyserade av Stockfish</item>
+	</plurals>
+	<plurals name="nbNewGames" comment="%s is a number of games started, shown with how many moves, players and students Lichess sees in a few minutes">
+		<item quantity="one">%s nytt parti</item>
+		<item quantity="other">%s nya partier</item>
+	</plurals>
+	<string name="mostFrequentOpponents">Dina mest frekventa motståndare</string>
 	<plurals name="nbGrams">
 		<item quantity="one">%s gram</item>
 		<item quantity="other">%s gram</item>
@@ -17,13 +47,84 @@
 		<item quantity="one">%s kilogram</item>
 		<item quantity="other">%s kilogram</item>
 	</plurals>
+	<plurals name="nbOunces">
+		<item quantity="one">%s uns</item>
+		<item quantity="other">%s uns</item>
+	</plurals>
+	<plurals name="nbPounds">
+		<item quantity="one">%s pund</item>
+		<item quantity="other">%s pund</item>
+	</plurals>
+	<string name="firstMoveTitle" comment="Title above the first move the user played most often as white, e.g. '1. e4'">Din signatur första drag</string>
 	<string name="firstMoveStats" comment="Subtitle to your most played move e.g. '1. e4'. %s is the number of games played and its percentage in parentheses. e.g. '50 (67%)'">är hur du startade %s av dina partier som vit</string>
+	<plurals name="puzzlesThanksVoting" comment="%s is the number of puzzles. It is also translated.">
+		<item quantity="one">Tack för att du röstade på %s pussel.</item>
+		<item quantity="other">Tack för att du röstade på %s pussel.</item>
+	</plurals>
+	<string name="puzzlesHelpedTagging" comment="%s is a number e.g. 5">Du hjälpte också tagga %s av dem.</string>
+	<string name="puzzlesYouSolvedOnFirstTry" comment="%s is a number of puzzles">Du löste %s av de på första försöket!</string>
+	<string name="puzzlesFirstTry" comment="Legend of a chart: puzzles solved on the first try">Första försöket</string>
+	<string name="puzzlesAnotherGo" comment="Legend of a chart: puzzles that were not solved on the first try">Behövde ett till försök</string>
 	<string name="sourcesTitle">Var fann du partier?</string>
+	<string name="perfsTitle">Vilka tidskontroller och varianter spelade du?</string>
 	<string name="malwareNoneLoaded" comment="%s is 0">%s annonser och spårare laddade</string>
+	<string name="malwareAds" comment="Label of something Lichess blocks or doesn't do">Annonser</string>
+	<string name="malwareTrackers" comment="Label of something Lichess blocks or doesn't do">Spårare</string>
+	<string name="malwareDataBrokers" comment="Label of something Lichess blocks or doesn't do">Datamäklare</string>
+	<string name="malwarePopups" comment="Label of something Lichess blocks or doesn't do">Pop-ups</string>
+	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">Betalväggar</string>
 	<string name="malwareNoSell">Vi säljer inte din personliga data</string>
 	<string name="malwareNoAbuse">Vi använder inte din enhet mot dig</string>
 	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s partier spelade på Lichess under %2$s</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s av dem var dina.</string>
+	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">du</string>
 	<string name="thanksTitle">Tack för att du spelar på Lichess!</string>
+	<string name="thanksHaveAGreat" comment="%s is the next year">Vi är glada att du är här. Ha en bra %s!</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">Min %s Lichess Recap</string>
+	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">Total speltid</string>
 	<string name="shareableMostPlayedOpponent">mest spelade motståndare</string>
+	<string name="shareableFavouriteVariant">favorit variant</string>
+	<string name="shareableFavouriteTimeControl">favorittidskontroll</string>
+	<string name="shareableFavouriteFirstMove">favorit första drag</string>
+	<plurals name="shareableNbPuzzlesSolved">
+		<item quantity="one">%s pussel lösta</item>
+		<item quantity="other">%s pussel lösta</item>
+	</plurals>
+	<string name="donateOneMoreThing">En sak till…</string>
+	<string name="donateAlreadyPatron">Du är redan en donator, tack så mycket! En sak till…</string>
+	<plurals name="donateYouPlayedMinutes" comment="%s is the number of minutes the user played this year">
+		<item quantity="one">Detta året spelade du runt %s minut på Lichess!</item>
+		<item quantity="other">Detta året spelade du runt %s minuter på Lichess!</item>
+	</plurals>
+	<string name="donateConsiderMonthly" comment="%s is a duration e.g. '5 minutes'">Ifall du har gillat dem, vänligen överväg att donera %s av global drifttid, varje månad:</string>
+	<string name="donateConsiderOnce" comment="%s is a duration e.g. '60 minutes'">Ifall du har gillat dem, vänligen överväg att donera %s av global drifttid:</string>
+	<string name="donateConsiderMonthlyNoGames" comment="For players who did not play this year. %s is a duration e.g. '5 minutes'">Vänligen överväg att donera %s av global drifttid, varje månad:</string>
+	<string name="donateConsiderOnceNoGames" comment="For players who did not play this year. %s is a duration e.g. '60 minutes'">Vänligen överväg att donera %s av global drifttid:</string>
+	<plurals name="donateMinutesOfUptimePerMonth" comment="%s is a number of minutes, possibly with decimals e.g. 2.5">
+		<item quantity="one">%s minut av drifttid per månad</item>
+		<item quantity="other">%s minuters drifttid per månad</item>
+	</plurals>
+	<plurals name="donateMinutesOfUptime" comment="%s is a number of minutes">
+		<item quantity="one">%s minut av drifttid</item>
+		<item quantity="other">%s minuter av drifttid</item>
+	</plurals>
+	<string name="donateNotToday">Inte idag</string>
+	<string name="donateAnotherAmount" comment="Link to the donation page, where any amount can be chosen">Donera annat belopp</string>
+	<string name="donateCharity">Lichess är en välgörenhet.</string>
+	<string name="donateUptimeCosts" comment="%1$s is a duration e.g. '5 minutes'. %2$s is an amount of money e.g. '$7.50'">Att hålla Lichess igång för %1$s, över hela världen, kostar oss %2$s.</string>
+	<string name="donateSameAs" comment="%s is something that costs about the same, e.g. 'a Starbucks coffee in New York'">Det är ungefär samma som %s</string>
+	<string name="donateAnchorNewYork">en latte i New York</string>
+	<string name="donateAnchorLondon">en pint av öl i centrala London</string>
+	<string name="donateAnchorParis">ett glas husvin i Paris</string>
+	<string name="donateAnchorBerlin">en döner kebab i Berlin</string>
+	<string name="donateAnchorTokyo">en skål ramen i Tokyo</string>
+	<string name="donateAnchorSaoPaulo">en tallrik av feijoada i São Paulo</string>
+	<string name="donateAnchorCapeTown">en biobiljett i Kapstaden</string>
+	<string name="donateAnchorMelbourne">en flat white och en bakelse i Melbourne</string>
+	<string name="donateInThoseMinutes" comment="%s is a duration e.g. '5 minutes'. Followed by numbers of moves, games, players and games analysed by Stockfish">I dessa %s, kommer Lichess att se</string>
+	<string name="donateNoWorries">Inga bekymmer! Alla former av stöd från gemenskapen är viktiga för oss, och det inkluderas att bara vara här.</string>
+	<string name="donateReplay">Återspela min sammanfattning</string>
+	<string name="donateChangedMyMind">Jag har ändrat mig</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Din Lichess Recap</string>
+	<string name="recapReady" comment="%s is the year of the recap">Din %s recap är redo!</string>
 </resources>

@@ -337,7 +337,6 @@ kompýuter derňewi, oýun çäti we paýlaşmaga URL alýaňyz.</string>
   <string name="openTournaments">Açyk bäsleşikler</string>
   <string name="duration">Dowamlylygy</string>
   <string name="winner">Ýeňiji</string>
-  <string name="createANewTournament">Täze bäsleşik döret</string>
   <string name="tournamentCalendar">Bäsleşik kalendary</string>
   <string name="conditionOfEntry">Gatnaşma şerti:</string>
   <string name="advancedSettings">Çuňlaşdyrylan sazlamalar</string>
@@ -487,7 +486,6 @@ kompýuter derňewi, oýun çäti we paýlaşmaga URL alýaňyz.</string>
   <string name="host">Gurna</string>
   <string name="hostColorX">Gurnaýjy tarapy: %s</string>
   <string name="createdSimuls">Täze döredilen birwagtlylar</string>
-  <string name="hostANewSimul">Täze birwagtly gurna</string>
   <string name="noSimulFound">Birwagtly tapylmady</string>
   <string name="noSimulExplanation">Bu birwagtly sergi ýok.</string>
   <string name="returnToSimulHomepage">Birwagtly küşt baş sahypasyna dolan</string>

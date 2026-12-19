@@ -103,6 +103,10 @@
     <item quantity="one">Sett inn PGN-koden din her, maksimum %s parti.</item>
     <item quantity="other">Sett inn parti som PGN-kode her. Det blir laga eit nytt kapitel for kvart parti. Studien kan maksimum innehalde %s kapittel.</item>
   </plurals>
+  <plurals name="onlyFirstNbGamesCanBeImported">
+    <item quantity="one">Bare det første partiet kan importerast. Opprett ein ny studie for å importera resten.</item>
+    <item quantity="other">Berre dei første %s -partia kan importerast. Opprett ein ny studie for å importera resten.</item>
+  </plurals>
   <string name="urlOfTheGame">URL for partiet</string>
   <string name="createChapter">Opprett kapittel</string>
   <string name="createStudy">Opprett ein studie</string>

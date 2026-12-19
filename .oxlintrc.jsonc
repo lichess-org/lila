@@ -8,6 +8,7 @@
   "ignorePatterns": ["**/dist/", "**/public"],
   "options": {
     "reportUnusedDisableDirectives": "error",
+    "typeAware": true,
   },
   "rules": {
     "consistent-return": "error",

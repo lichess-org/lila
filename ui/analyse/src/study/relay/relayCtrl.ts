@@ -1,6 +1,7 @@
 import { COLORS } from 'chessops';
 
 import { type Prop, type Toggle, myUserId, notNull, prop, toggle } from 'lib';
+import { api } from 'lib/api';
 import { fixCrazySan } from 'lib/game/chess';
 import { plyPrefix } from 'lib/game/nodePGN';
 import { pubsub } from 'lib/pubsub';
@@ -116,6 +117,7 @@ export default class RelayCtrl {
       this.streams = s;
       this.redraw();
     });
+    if (this.study.members.canContribute()) api.pubsub = pubsub;
     setInterval(study.ctrl.redraw, 1000);
   }
 

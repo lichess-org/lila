@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="permPublicName">Público</string>
-  <string name="permPublicDesc">Aparece como um líder na página da equipe</string>
+  <string name="permPublicDesc">Aparece como um líder na página da equipa</string>
   <string name="permSettingsName">Definições</string>
   <string name="permSettingsDesc">Editar configurações e descrição da equipa</string>
   <string name="permTourName">Torneios</string>
-  <string name="permTourDesc">Criar, atualizar e participar de torneios em equipe</string>
+  <string name="permTourDesc">Criar, atualizar e participar de torneios em equipa</string>
   <string name="permCommName">Moderação</string>
-  <string name="permCommDesc">Moderar o fórum e o chat da equipa</string>
+  <string name="permCommDesc">Moderar o fórum e a conversa de equipa</string>
   <string name="permRequestName">Pedidos</string>
   <string name="permRequestDesc">Aceitar ou recusar pedidos de adesão</string>
   <string name="permPmAllName">Atualizações</string>
   <string name="permPmAllDesc">Enviar atualizações para os membros da equipa</string>
   <string name="permRemoveName">Remover</string>
-  <string name="permRemoveDesc">Remover membros da equipe</string>
+  <string name="permRemoveDesc">Remover membros da equipa</string>
   <string name="permAdminName">Admin</string>
   <string name="permAdminDesc">Gerir permissões de líderes</string>
   <string name="demoteLeaderNote">Para rebaixar um líder, revogue todas as permissões.</string>
@@ -23,6 +23,8 @@
   <string name="onlyLeaderLeavesTeam">Por favor, adicione um novo líder de equipa antes de sair ou feche a equipa.</string>
   <string name="removeSomeone">Remover alguém</string>
   <string name="whoToRemove">Quem quer remover da equipa?</string>
+  <string name="blockedUsers">Utilizadores bloqueados</string>
+  <string name="blockedUsersDesc">Introduzir um nome de utilizador por linha. Estes jogadores serão impedidos de se juntarem à equipa.</string>
   <plurals name="xJoinRequests">
     <item quantity="one">%s pedido de adesão</item>
     <item quantity="other">%s pedidos de adesão</item>
@@ -44,5 +46,6 @@
 
 Não podes eliminar uma equipa se algum jogador já se tiver inscrito no torneio.</string>
   <string name="numberOfLeadsPerTeam">Número de líderes por equipa. A soma da pontuação deles é a pontuação da equipa.</string>
-  <string name="numberOfLeadsPerTeamHelp">Realmente não deverias mudar esse valor após o torneio ter começado!</string>
+  <string name="numberOfLeadsPerTeamHelp">Não deve alterar este valor após o início do torneio!</string>
+  <string name="teamIntroPrompt">Partilha a tua equipa!</string>
 </resources>

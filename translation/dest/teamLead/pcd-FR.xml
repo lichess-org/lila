@@ -17,6 +17,7 @@
   <string name="permAdminName">Administrateur</string>
   <string name="permAdminDesc">Gérer les autorisations des chefs</string>
   <string name="demoteLeaderNote">Pour rétrograder un chef, révoquez ses autorisations.</string>
+  <string name="editTeam">Modifier l\'équipe</string>
   <string name="manuallyReviewAdmissionRequests">Examiner manuellement les demandes d\'admission</string>
   <string name="manuallyReviewAdmissionRequestsHelp">Si coché, les joueurs devront rédiger une demande pour rejoindre l\'équipe, que vous pourrez refuser ou accepter.</string>
   <string name="hideMembersDesc" comment="Checkbox label: option to hide the team member list from non-members">Cacher la liste des membres de l\'équipe aux non-membres</string>

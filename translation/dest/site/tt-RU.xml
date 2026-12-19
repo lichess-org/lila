@@ -380,7 +380,6 @@
   <string name="openTournaments">Ачык бәйгеләр</string>
   <string name="duration">Озаклыгы</string>
   <string name="winner">Җиңүче</string>
-  <string name="createANewTournament">Яңа бәйге башламак</string>
   <string name="tournamentCalendar">Бәйге календаре</string>
   <string name="conditionOfEntry">Керу тәлапләре:</string>
   <string name="advancedSettings">Кушылма көйләүләр</string>
@@ -557,7 +556,6 @@
   <string name="host">Хуҗа</string>
   <string name="hostColorX">Алып бару төсе %s</string>
   <string name="createdSimuls">Яңа гына ачылган симул</string>
-  <string name="hostANewSimul">Яңа симулның хуҗасы</string>
   <string name="noSimulFound">Симул табылмады</string>
   <string name="noSimulExplanation">Бер үк вакыттагы күргәзмә юк.</string>
   <string name="returnToSimulHomepage">Симул ал битенә кайтырга</string>

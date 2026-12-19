@@ -78,6 +78,11 @@ Eit ranggjennemsnitt på 3 % tyder til dømes at du til vanleg endar mellom dei 
   <string name="rankAvg">Snittplassering</string>
   <string name="tournamentWinners">Turneringsvinnarar</string>
   <string name="tournamentShields">Turneringsskjold</string>
+  <string name="yearly">Årleg</string>
+  <string name="monthly">Månadleg</string>
+  <string name="weekly">Vekentleg</string>
+  <string name="daily">Dagleg</string>
+  <string name="marathon">Maraton</string>
   <string name="onlyTitled">Berre spelarar med sjakktittel</string>
   <string name="onlyTitledHelp">Berre spelarar med offisielle sjakktitlar kan delta i turneringa</string>
   <string name="tournamentPairingsAreNowClosed">Turneringsparingane er no stengde.</string>

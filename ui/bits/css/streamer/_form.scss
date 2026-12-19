@@ -75,6 +75,10 @@
 
   .mod_log {
     @extend %break-word;
+
+    li {
+      @extend %zalgoverflow;
+    }
   }
 
   #site_header a.preview {

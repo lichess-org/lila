@@ -2,36 +2,42 @@ package lila.ublog
 package ui
 
 import play.api.libs.json.*
-import scalalib.StringUtils.escapeHtmlRaw
 
 import lila.common.Json.given
 import lila.core.config.{ NetConfig, RouteUrl }
 import lila.ui.{ Helpers, OpenGraph }
-import lila.ui.ScalatagsTemplate.*
 
-final class UblogStructuredData(helpers: Helpers, net: NetConfig, untrustedFrag: JsObject => Frag):
+final class UblogStructuredData(helpers: Helpers, net: NetConfig):
   import helpers.*
 
   private given Writes[Instant] = Writes: d =>
     JsString(isoDateTimeFormatter.print(d))
 
-  def apply(user: User, post: UblogPost, image: Option[Url]) =
+  def apply(user: User, post: UblogPost, image: Option[Url])(using Translate) =
     post.lived.map: live =>
-      val json = Json.obj(
-        "@context" -> "https://schema.org",
-        "@type" -> "BlogPosting",
-        "headline" -> escapeHtmlRaw(post.title),
-        "description" -> escapeHtmlRaw(post.intro),
-        "inLanguage" -> post.language,
-        "image" -> image.toList,
-        "keywords" -> post.topics,
-        "datePublished" -> live.at,
-        "dateModified" -> post.updated.map(_.at).getOrElse(live.at),
-        "discussionUrl" -> Option.when(~post.discuss)(routeUrl(routes.Ublog.discuss(post.id))),
-        "author" -> UblogStructuredData.authorJson(user, routeUrl),
-        "publisher" -> lila.ui.bits.organizationJson(net)
-      )
-      untrustedFrag(json)
+      val author = user
+        .is(UserId.lichess)
+        .so(lila.ui.bits.organizationJson(net))
+        .getOrElse(authorJson(user))
+      lila.ui.bits.structuredData("BlogPosting"):
+        Json.obj(
+          "headline" -> post.title,
+          "description" -> post.intro,
+          "inLanguage" -> post.language,
+          "image" -> image.toList,
+          "keywords" -> post.topics,
+          "datePublished" -> live.at,
+          "dateModified" -> post.updated.map(_.at).getOrElse(live.at),
+          "discussionUrl" -> Option.when(~post.discuss)(routeUrl(routes.Ublog.discuss(post.id))),
+          "author" -> author,
+          "publisher" -> lila.ui.bits.organizationJson(net),
+          "isPartOf" -> Json.obj(
+            "@type" -> "Blog",
+            "@id" -> routeUrl(routes.Ublog.index(user.username)),
+            "name" -> trans.ublog.xBlog.txt(user.username),
+            "author" -> author
+          )
+        )
 
   def openGraph(user: User, post: UblogPost, image: Option[Url]) =
     OpenGraph(

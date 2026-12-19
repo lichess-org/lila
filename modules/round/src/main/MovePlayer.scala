@@ -173,7 +173,7 @@ final private class MovePlayer(
 
     // publish simul moves
     for
-      simulId <- game.simulId
+      simulId <- game.simulId.ifTrue(game.playable)
       opponentUserId <- game.player(!color).userId
       event = SimulMoveEvent(move = moveEvent, simulId = simulId, opponentUserId = opponentUserId)
     yield Bus.pub(event)
