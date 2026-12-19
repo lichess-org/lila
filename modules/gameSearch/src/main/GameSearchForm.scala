@@ -96,7 +96,7 @@ case class SearchData(
     averageRating = IntRange(ratingMin, ratingMax),
     hasAi = hasAi.map(_ == 1),
     aiLevel = IntRange(aiLevelMin, aiLevelMax),
-    date = DateRange(dateMin.map(transform), dateMax.map(transform)),
+    date = dateRange,
     duration = IntRange(durationMin, durationMax),
     analysed = analysed,
     whiteUser = players.cleanWhite.map(_.value),
@@ -106,7 +106,15 @@ case class SearchData(
     clockInc = clockInc
   )
 
-  def transform(l: LocalDate): Timestamp = Timestamp(l.getYear, l.getMonthValue, l.getDayOfMonth)
+  private def dateRange: DateRange =
+    // lila-search accepts reversed ranges and compares inclusive epoch seconds.
+    val (from, to) = (dateMin, dateMax) match
+      case (Some(a), Some(b)) if a.isAfter(b) => (dateMax, dateMin)
+      case dates => dates
+    DateRange(
+      from.map(d => Timestamp.fromInstant(d.atStartOfDay.instant)),
+      to.map(d => Timestamp.fromInstant(d.atTime(23, 59, 59).instant))
+    )
 
   def nonEmptyQuery: Option[Query.Game] = query.some.filter(_.nonEmpty)
 
