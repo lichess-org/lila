@@ -462,7 +462,7 @@ final class Study(
       Ok.chunked(pgnSource.throttle(limit.studyDownload.perSecond, 1.second))
         .asAttachmentStream(s"${pgnDump.filename(study)}.pgn")
         .as(PGN)
-        .publicCache(pgnResultCache(study))
+        .publicCache(pgnResultCache(study, 15))
 
   def chapterPgn(id: StudyId, chapterId: StudyChapterId) = Open:
     doChapterPgn(id, chapterId, notFound, privateUnauthorizedFu, privateForbiddenFu)
@@ -502,11 +502,12 @@ final class Study(
               res = Ok(pgn).asAttachment(filename)
               resWithAnalysis = analysisJson.fold(res): a =>
                 res.withHeaders("X-Lichess-Analysis" -> Json.stringify(a))
-            yield resWithAnalysis.publicCache(pgnResultCache(study))
+            yield resWithAnalysis.publicCache(pgnResultCache(study, 2))
           }(studyUnauthorized(study), studyForbidden(study))
         }
 
-  private def pgnResultCache(study: StudyModel) = Option.unless(study.isPrivate)(10.seconds)
+  private def pgnResultCache(study: StudyModel, seconds: Int) =
+    Option.unless(study.isPrivate)(seconds.seconds)
 
   def apiExportPgn(username: UserStr) = OpenOrScoped(_.Study.Read, _.Web.Mobile): ctx ?=>
     val name =
