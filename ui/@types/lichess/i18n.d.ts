@@ -4477,6 +4477,8 @@ interface I18n {
     nbPuzzles: I18nPlural;
     /** %s rated */
     nbRated: I18nPlural;
+    /** %s rated games */
+    nbRatedGames: I18nPlural;
     /** %s seconds */
     nbSeconds: I18nPlural;
     /** %s seconds to play the first move */
