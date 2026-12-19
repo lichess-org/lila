@@ -87,6 +87,8 @@ final class Env(
 
   lazy val push = wire[RelayPush]
 
+  lazy val pgnExport = wire[RelayPgnExport]
+
   lazy val pgnStream = wire[RelayPgnStream]
 
   lazy val groupApi = wire[RelayGroupApi]

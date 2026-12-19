@@ -240,9 +240,8 @@ final class Study(
     sc.chapter.serverEval
       .filter(_.done)
       .so: eval =>
-        env.analyse.repo.byId(
+        env.analyse.repo.byId:
           eval.fromGameId.fold(Analysis.Id(sc.study.id, sc.chapter.id))(Analysis.Id(_))
-        )
 
   private def WithStudyContributor(id: Analysis.Id)(
       f: => Fu[Result]
@@ -493,7 +492,7 @@ final class Study(
             for
               flags = pgnDump.requestPgnFlags()
               pgn <- study.isRelay
-                .so(env.relay.pgnStream.ofChapter(sc, flags))
+                .so(env.relay.pgnExport.ofChapter(sc, flags))
                 .getOrElse(pgnDump.ofChapter(study, flags)(chapter))
               analysisJson <- getBool("analysisHeader").so:
                 chapterAnalysis(sc).map2: analysis =>

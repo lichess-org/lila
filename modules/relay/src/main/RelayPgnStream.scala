@@ -1,6 +1,6 @@
 package lila.relay
 
-import chess.format.pgn.{ PgnStr, Tag }
+import chess.format.pgn.PgnStr
 import org.apache.pekko.stream.Materializer
 import org.apache.pekko.stream.scaladsl.*
 import reactivemongo.pekkostream.cursorProducer
@@ -12,37 +12,24 @@ import lila.relay.RelayRoundRepo.selectors.notLongFinished
 import lila.study.{ Chapter, ChapterRepo, PgnDump, Study, StudyRepo }
 
 final class RelayPgnStream(
+    pgnExport: RelayPgnExport,
     roundRepo: RelayRoundRepo,
     tourRepo: RelayTourRepo,
     studyRepo: StudyRepo,
     studyChapterRepo: ChapterRepo,
-    studyPgnDump: PgnDump,
-    routeUrl: lila.core.config.RouteUrl
+    studyPgnDump: PgnDump
 )(using Executor, Materializer):
 
-  def ofGame(rt: RelayRound.WithTourAndStudy, chapter: Chapter, flags: PgnDump.WithFlags): Fu[PgnStr] =
-    studyPgnDump.ofChapter(rt.study, flagsFor(rt.withTour, chapter, flags))(chapter)
+  import pgnExport.*
 
   def ofGames(rt: RelayRound.WithTourAndStudy, flags: PgnDump.WithFlags): Source[PgnStr, ?] =
     studyPgnDump.chaptersOf(rt.study, flagsFor(rt.withTour, _, flags))
-
-  def ofChapter(sc: Study.WithChapter, flags: PgnDump.WithFlags = defaultFlags): Fu[Option[PgnStr]] =
-    roundRepo
-      .byIdWithTour(sc.study.id.into(RelayRoundId))
-      .flatMapz: rt =>
-        ofGame(rt.withStudy(sc.study), sc.chapter, flags).map(_.some)
 
   def ofStudy(s: Study)(using Req): Fu[Option[Source[PgnStr, ?]]] =
     roundRepo
       .byIdWithTour(s.id.into(RelayRoundId))
       .map2: rt =>
         ofGames(rt.withStudy(s), requestPgnFlags)
-
-  def ofFirstChapter(s: Study): Fu[Option[PgnStr]] =
-    studyChapterRepo
-      .firstByStudy(s.id)
-      .flatMapz: chapter =>
-        ofChapter(Study.WithChapter(s, chapter))
 
   def exportFullTourAs(tour: RelayTour, me: Option[User])(using Req): Source[PgnStr, ?] =
     Source.futureSource:
@@ -56,31 +43,6 @@ final class RelayPgnStream(
             s <- visible.find(_.id == r.studyId)
           yield r.withTour(tour).withStudy(s)
       yield Source(withStudy).flatMapConcat(ofGames(_, requestPgnFlags))
-
-  private val defaultFlags = PgnDump.WithFlags(
-    comments = true, // analysis
-    variations = false,
-    clocks = true,
-    orientation = false
-  )
-  private def requestPgnFlags(using Req): PgnDump.WithFlags =
-    studyPgnDump.requestPgnFlags(defaultFlags)
-
-  private def flagsFor(rt: RelayRound.WithTour, chapter: Chapter, flags: PgnDump.WithFlags) =
-    flags.copy(
-      updateTags = tags =>
-        val gameUrl = routeUrl(rt.call(chapter.id))
-        val site: String = tags(_.Site).fold(gameUrl.value): original =>
-          lila.common.url.parse(original).toOption match
-            case None => original
-            case Some(url) if url.path.sizeIs > 6 => url.toString
-            case _ => gameUrl.value
-        tags +
-          Tag("BroadcastName", rt.tour.name.value) +
-          Tag("BroadcastURL", routeUrl(rt.call)) +
-          Tag("GameURL", gameUrl) +
-          Tag(_.Site, site)
-    )
 
   private val fileR = """[\s,]""".r
   private val dateFormatter = java.time.format.DateTimeFormatter.ofPattern("yyyy.MM.dd")
