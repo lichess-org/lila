@@ -341,12 +341,6 @@ final class Account(
         )
   }
 
-  def apiKidPost = Scoped(_.Preference.Write) { ctx ?=> me ?=>
-    getBoolOptAs[KidMode]("v") match
-      case None => BadRequest(jsonError("Missing v parameter"))
-      case Some(v) => env.user.api.setKid(me, v).inject(jsonOkResult)
-  }
-
   def security = Auth { _ ?=> me ?=>
     for
       _ <- env.security.api.dedup(me, req)
