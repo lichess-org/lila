@@ -1,6 +1,7 @@
 package lila.user
 
 import scala.util.Try
+import lila.core.perm.Granter
 
 object FlairApi:
 
@@ -39,6 +40,10 @@ final class FlairApi(getFile: lila.common.config.GetRelativeFile)(using Executor
 
   import FlairApi.*
   export FlairApi.{ find, formField, adminFlairs }
+
+  def set(name: String)(using Me): Option[Flair] =
+    find(name).filter: flair =>
+      !adminFlairs(flair) || Granter(_.LichessTeam)
 
   private def refresh(): Unit =
     val path1 = "public/flair/list.txt"
