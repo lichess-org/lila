@@ -5,6 +5,8 @@
 }
 
 .appeal {
+  min-width: 0;
+
   h1 {
     @extend %flex-between;
 
@@ -64,14 +66,17 @@
     }
   }
 
-  &__leave-flow {
-    display: block;
-    width: fit-content;
-    margin: 0 auto 2em;
-  }
+  &--automated:not(&--left-flow) {
+    .appeal__manual,
+    .appeal__actions > :not(.appeal__leave-flow, .appeal__actions__zulip) {
+      display: none;
+    }
 
-  &--automated:not(&--left-flow) &__manual {
-    display: none;
+    .appeal__actions {
+      justify-content: center;
+      padding-top: 0;
+      border-top: 0;
+    }
   }
 
   &--left-flow &__next,
@@ -276,6 +281,9 @@
     margin-bottom: 2em;
 
     &--pending {
+      @extend %box-neat;
+
+      padding: 1.5em;
       border: $border;
       background: $c-bg-box;
     }
@@ -403,6 +411,7 @@
 
   &__actions {
     display: flex;
+    flex-wrap: wrap;
     padding-top: 2em;
     border-top: $border;
     margin-top: 1.5em;

@@ -227,9 +227,16 @@ final class AppealUi(helpers: Helpers)(using NetDomain):
       )
     )
 
-  def modActions(appeal: Appeal, modData: ModData)(using ctx: Context) =
+  def modActions(appeal: Appeal, modData: ModData, automated: Boolean = false)(using ctx: Context) =
     import modData.*
     div(cls := "appeal__actions")(
+      automated.option(
+        button(
+          tpe := "button",
+          cls := "button button-empty text appeal__leave-flow",
+          dataIcon := Icon.BubbleConvo
+        )("Leave automated flow")
+      ),
       inquiryBy match
         case None =>
           postForm(action := routes.Appeal.modHandle(appeal.user, appeal.topic))(

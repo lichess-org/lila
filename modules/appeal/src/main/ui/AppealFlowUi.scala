@@ -31,12 +31,13 @@ final class AppealFlowUi(helpers: Helpers, ui: AppealUi)(using NetDomain):
     val onFlow = appeal.msgs.forall(isFlowMsg)
     val hasNextFlowStep = onFlow && appeal.nextNode.isDefined
     val handling = me.is(inquiryBy)
+    val automated = hasNextFlowStep && handling
     val markedAboveNext = markedByMe && hasNextFlowStep
     ui.page(s"Appeal by ${user.username}"):
       main(
         cls := List(
           "appeal" -> true,
-          "appeal--automated" -> (hasNextFlowStep && handling)
+          "appeal--automated" -> automated
         )
       )(
         div(cls := "box box-pad")(
@@ -54,19 +55,12 @@ final class AppealFlowUi(helpers: Helpers, ui: AppealUi)(using NetDomain):
                 )
               )
             else appealEvents(appeal, track = true),
-            (hasNextFlowStep && handling).option(
-              button(
-                tpe := "button",
-                cls := "button button-empty button-no-upper text appeal__leave-flow",
-                dataIcon := Icon.BubbleConvo
-              )("Leave automated flow")
-            ),
             standardFlash.orElse((markedByMe && !markedAboveNext).option(ui.markedByMeWarning)),
             if appeal.isClosed then ui.appealIsClosed(appeal)
             else if handling then modMessageForm(appeal, modData)
             else emptyFrag
           ),
-          div(cls := "appeal__manual")(ui.modActions(appeal, modData))
+          ui.modActions(appeal, modData, automated)
         ),
         ui.userInactiveAppeals(userAppeals.filter(_ != appeal))
       )
