@@ -15,7 +15,7 @@ final class Env(
     settingStore: lila.memo.SettingStore.Builder,
     lightUser: lila.core.user.LightUserApi,
     routeUrl: RouteUrl
-)(using Executor, ActorSystem, Scheduler, lila.core.i18n.Translator):
+)(using Executor, ActorSystem, lila.core.i18n.Translator)(using scheduler: Scheduler):
 
   import Mailer.given
 
@@ -40,6 +40,9 @@ final class Env(
   )
 
   lazy val automaticEmail = wire[AutomaticEmail]
+
+  scheduler.scheduleWithFixedDelay(10.seconds, 1.minute): () =>
+    lila.mon.email.secondaryPermille.update(mailerSecondaryPermilleSetting.get())
 
   wire[MailerCli]
 
