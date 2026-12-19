@@ -107,6 +107,32 @@
   }
 }
 
-.study-topics form {
-  max-width: 600px;
+.study-topics {
+  form {
+    max-width: 600px;
+  }
+
+  // the tagify dropdown is appended here, inside the modal dialog. Tagify computes its
+  // inline left/top/width ignoring the dialog transform, so place it below the input
+  &__input {
+    position: relative;
+    margin: 1em 0;
+
+    .tagify {
+      margin: 0;
+    }
+
+    .tagify__dropdown {
+      top: 100% !important;
+      left: 0 !important;
+      width: 100% !important;
+      transform: none !important;
+      text-align: start;
+    }
+  }
+}
+
+// touch dialogs scroll by default, which would clip the tagify dropdown
+dialog.touch-scroll:has(.study-topics) {
+  overflow: visible;
 }
