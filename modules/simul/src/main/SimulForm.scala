@@ -40,7 +40,7 @@ object SimulForm:
 
   val clockExtraPerPlayers = (0 to 60 by 10) ++ Seq(90, 120, 180, 240, 300)
   def clockExtraPerPlayerChoices(using Translate) =
-    options(clockExtraPerPlayers, i => trans.site.nbSeconds.pluralSameTxt(i))
+    options(clockExtraPerPlayers, trans.site.nbSeconds.pluralSameTxt(_))
   val clockExtraPerPlayerDefault = LimitSeconds(0)
 
   val colors = List("white", "random", "black")
