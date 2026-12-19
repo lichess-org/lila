@@ -168,6 +168,7 @@ object I18nKey:
   object broadcast:
     val `broadcasts`: I18nKey = "broadcast:broadcasts"
     val `myBroadcasts`: I18nKey = "broadcast:myBroadcasts"
+    val `official`: I18nKey = "broadcast:official"
     val `liveBroadcasts`: I18nKey = "broadcast:liveBroadcasts"
     val `broadcastCalendar`: I18nKey = "broadcast:broadcastCalendar"
     val `newBroadcast`: I18nKey = "broadcast:newBroadcast"
