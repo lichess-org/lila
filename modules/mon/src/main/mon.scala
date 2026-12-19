@@ -366,6 +366,7 @@ object email:
     val welcome = c.withTag("type", "welcome")
     def time(mailer: String) = future("email.send.time", tags("mailer" -> mailer))
   val disposableDomain = gauge("email.disposableDomain").withoutTags()
+  val secondaryPermille = gauge("email.secondaryPermille").withoutTags()
 object security:
   val torNodes = gauge("security.tor.node").withoutTags()
   object firewall:
