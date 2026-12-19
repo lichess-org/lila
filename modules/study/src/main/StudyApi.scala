@@ -129,36 +129,34 @@ final class StudyApi(
 
   def importGame(
       data: StudyMaker.ImportGame,
-      user: User,
       withRatings: Boolean
-  ): Fu[Option[Study.WithChapter]] = data.form.as match
+  )(using me: Me): Fu[Option[Study.WithChapter]] = data.form.as match
     case StudyForm.importGame.As.NewStudy =>
-      create(data, user, withRatings).addEffect:
+      create(data, withRatings).addEffect:
         _.so: sc =>
           Bus.pub(hub.StartStudy(sc.study.id))
     case StudyForm.importGame.As.ChapterOf(studyId) =>
       byId(studyId)
         .flatMap:
-          case Some(study) if study.canContribute(user.id) =>
+          case Some(study) if study.canContribute(me.id) =>
             allow:
               addSingleChapter(
                 studyId = study.id,
                 data = data.form.toChapterData,
                 sticky = study.settings.sticky,
                 withRatings
-              )(Who(user.id, Sri(""))) >> byIdWithLastChapter(studyId)
+              )(Who(me.id, Sri(""))) >> byIdWithLastChapter(studyId)
             .rescue: _ =>
               fuccess(none)
           case _ => fuccess(none)
-        .orElse(importGame(data.copy(form = data.form.copy(asStr = none)), user, withRatings))
+        .orElse(importGame(data.copy(form = data.form.copy(asStr = none)), withRatings))
 
   def create(
       data: StudyMaker.ImportGame,
-      user: User,
       withRatings: Boolean,
       transform: Study => Study = identity
-  ): Fu[Option[Study.WithChapter]] = for
-    pre <- studyMaker(data, user, withRatings)
+  )(using me: Me): Fu[Option[Study.WithChapter]] = for
+    pre <- studyMaker(data, withRatings)
     chapter <- linkGameAnalysis(pre.chapter)
     sc = pre.copy(study = transform(pre.study), chapter = chapter)
     _ <- chapterRepo.insert(sc.chapter)
