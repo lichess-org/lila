@@ -836,6 +836,21 @@ export default class RoundController implements MoveRootCtrl {
     );
   };
 
+  private rematchWithdrawTimeout?: Timeout;
+  // withdraw our rematch offer if the opponent of a clock game leaves,
+  // with a grace period so that a page reload doesn't cancel it
+  readonly checkRematchOpponentLeft = (): void => {
+    clearTimeout(this.rematchWithdrawTimeout);
+    const left = () => !!this.data.clock && !!this.data.player.offeringRematch && !this.data.opponent.onGame;
+    if (left())
+      this.rematchWithdrawTimeout = setTimeout(() => {
+        if (!left() || this.data.game.rematch) return;
+        this.data.player.offeringRematch = false;
+        this.socket.send('rematch-no');
+        this.redraw();
+      }, 10000);
+  };
+
   rematch(accept?: boolean): boolean {
     if (accept === undefined)
       return !!this.data.opponent.offeringRematch || !!this.data.player.offeringRematch;
