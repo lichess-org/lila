@@ -41,7 +41,7 @@ final class Env(
 
   lazy val automaticEmail = wire[AutomaticEmail]
 
-  scheduler.scheduleWithFixedDelay(10.seconds, 1.minute): () =>
+  scheduler.scheduleWithFixedDelay(1.minute, 1.minute): () =>
     lila.mon.email.secondaryPermille.update(mailerSecondaryPermilleSetting.get())
 
   wire[MailerCli]
