@@ -9,6 +9,7 @@ export type GamepadAction =
   | 'up'
   | 'down'
   | 'confirm'
+  | 'back'
   | 'next'
   | 'flip'
   | 'toggle'
@@ -19,6 +20,7 @@ export type GamepadAction =
 // "south" is A on Xbox, cross on PlayStation, and so on.
 const buttonActions: Readonly<Record<number, GamepadAction>> = {
   0: 'confirm', // south
+  1: 'back', // east
   2: 'toggle', // west
   3: 'flip', // north
   4: 'prevBranch', // left shoulder

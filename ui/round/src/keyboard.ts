@@ -1,3 +1,4 @@
+import { GamepadBoard } from 'lib/game/gamepadBoard';
 import { type GamepadAction, bindGamepad } from 'lib/gamepad';
 import { pubsub } from 'lib/pubsub';
 import { domDialog } from 'lib/view';
@@ -10,7 +11,16 @@ export const next = (ctrl: RoundController): void => ctrl.userJump(ctrl.ply + 1)
 
 export const init = (ctrl: RoundController): LichessMousetrap => {
   if (location.hash === '#keyboard') showHelp();
-  bindGamepad(action => onGamepad(ctrl, action));
+  const board = new GamepadBoard({
+    get chessground() {
+      return ctrl.chessground; // created after this, so read it when needed
+    },
+    promotion: ctrl.promotion,
+    canPlay: () => ctrl.isPlaying() && !ctrl.replaying(),
+    antichess: () => ctrl.data.game.variant.key === 'antichess',
+    redraw: ctrl.redraw,
+  });
+  bindGamepad(action => board.handle(action) || onGamepad(ctrl, action));
   return site.mousetrap
     .bind(['left', 'k'], () => {
       prev(ctrl);
