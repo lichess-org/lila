@@ -1,3 +1,4 @@
+import { type GamepadAction, bindGamepad } from 'lib/gamepad';
 import { pubsub } from 'lib/pubsub';
 import { domDialog } from 'lib/view';
 import * as xhr from 'lib/xhr';
@@ -25,14 +26,10 @@ export const bind = (ctrl: AnalyseCtrl) => {
       ctrl.redraw();
     })
     .bind(['up', '0', 'home'], e => {
-      if (e.key === 'ArrowUp' && ctrl.fork.select('prev')) ctrl.setAutoShapes();
-      else ctrl.navigate.first();
-      ctrl.redraw();
+      upOrFirst(ctrl, e.key === 'ArrowUp');
     })
     .bind(['down', '$', 'end'], e => {
-      if (e.key === 'ArrowDown' && ctrl.fork.select('next')) ctrl.setAutoShapes();
-      else ctrl.navigate.last();
-      ctrl.redraw();
+      downOrLast(ctrl, e.key === 'ArrowDown');
     })
     .bind('shift+c', () => {
       ctrl.showComments = !ctrl.showComments;
@@ -41,13 +38,10 @@ export const bind = (ctrl: AnalyseCtrl) => {
     })
     .bind('shift+i', () => ctrl.settings.set('inline', !ctrl.settings.inline));
   kbd.bind('space', () => {
-    const gb = ctrl.gamebookPlay();
-    if (gb) gb.onSpace();
-    else if (ctrl.practice || ctrl.study?.practice || ctrl.retro?.isSolving()) return undefined;
-    else if (ctrl.cevalEnabled()) ctrl.playBestMove();
-    else if (ctrl.isCevalAllowed() && ctrl.ceval.analysable) ctrl.cevalEnabled(!ctrl.cevalEnabled());
+    onSpace(ctrl);
     return undefined;
   });
+  bindGamepad(action => onGamepad(ctrl, action));
 
   if (ctrl.study?.practice) return;
 
@@ -95,6 +89,61 @@ export const bind = (ctrl: AnalyseCtrl) => {
       ?.getAttribute('data-uci');
     if (move) ctrl.explorerMove(move);
   });
+};
+
+const upOrFirst = (ctrl: AnalyseCtrl, selectFork: boolean) => {
+  if (selectFork && ctrl.fork.select('prev')) ctrl.setAutoShapes();
+  else ctrl.navigate.first();
+  ctrl.redraw();
+};
+
+const downOrLast = (ctrl: AnalyseCtrl, selectFork: boolean) => {
+  if (selectFork && ctrl.fork.select('next')) ctrl.setAutoShapes();
+  else ctrl.navigate.last();
+  ctrl.redraw();
+};
+
+const onSpace = (ctrl: AnalyseCtrl) => {
+  const gb = ctrl.gamebookPlay();
+  if (gb) gb.onSpace();
+  else if (ctrl.practice || ctrl.study?.practice || ctrl.retro?.isSolving()) {
+    // no hints while practicing
+  } else if (ctrl.cevalEnabled()) ctrl.playBestMove();
+  else if (ctrl.isCevalAllowed() && ctrl.ceval.analysable) ctrl.cevalEnabled(!ctrl.cevalEnabled());
+};
+
+// Game controller: same moves as the keyboard. The d-pad and left stick are the arrow keys,
+// the shoulder buttons are shift+arrows, south (A/cross) is space, north (Y/triangle) flips the board,
+// west (X/square) toggles the computer analysis.
+const onGamepad = (ctrl: AnalyseCtrl, action: GamepadAction) => {
+  switch (action) {
+    case 'left':
+      ctrl.navigate.prev();
+      ctrl.redraw();
+      return;
+    case 'right':
+      ctrl.navigate.next();
+      ctrl.redraw();
+      return;
+    case 'up':
+      return upOrFirst(ctrl, true);
+    case 'down':
+      return downOrLast(ctrl, true);
+    case 'prevBranch':
+      ctrl.navigate.previousBranch();
+      ctrl.redraw();
+      return;
+    case 'nextBranch':
+      ctrl.navigate.nextBranch();
+      ctrl.redraw();
+      return;
+    case 'confirm':
+      return onSpace(ctrl);
+  }
+  if (ctrl.study?.practice) return;
+  if (action === 'flip') ctrl.flip();
+  else if (action === 'toggle' && ctrl.isCevalAllowed() && ctrl.ceval.analysable)
+    ctrl.cevalEnabled(!ctrl.cevalEnabled());
 };
 
 export const showHelp = (ctrl: AnalyseCtrl) => {
