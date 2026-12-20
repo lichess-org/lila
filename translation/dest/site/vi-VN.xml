@@ -855,12 +855,12 @@ Bạn bè đang chơi: %2$s</string>
   <string name="skipThisMove">Bỏ qua nước này</string>
   <string name="next">Tiếp</string>
   <string name="xWasPlayed">Đã chơi %s</string>
-  <string name="findBetterMoveForWhite">Tìm nước đi tốt hơn cho bên trắng</string>
-  <string name="findBetterMoveForBlack">Tìm nước đi tốt hơn cho đen</string>
+  <string name="findBetterMoveForWhite">Tìm nước cờ tốt hơn cho bên trắng</string>
+  <string name="findBetterMoveForBlack">Tìm nước cờ tốt hơn cho bên đen</string>
   <string name="resumeLearning">Tiếp tục học</string>
   <string name="youCanDoBetter">Bạn có thể làm tốt hơn</string>
-  <string name="tryAnotherMoveForWhite">Tìm nước đi khác cho bên trắng</string>
-  <string name="tryAnotherMoveForBlack">Tìm nước đi khác cho bên đen</string>
+  <string name="tryAnotherMoveForWhite">Tìm nước cờ khác cho bên trắng</string>
+  <string name="tryAnotherMoveForBlack">Tìm nước cờ khác cho bên đen</string>
   <string name="solution">Đáp án</string>
   <string name="waitingForAnalysis">Đang chờ phân tích</string>
   <string name="noMistakesFoundForWhite">Bên trắng không mắc sai lầm nào</string>
