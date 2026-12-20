@@ -850,7 +850,7 @@ final class StudyApi(
               .so: settings =>
                 val newStudy = study.copy(
                   name = data.studyName | study.name,
-                  flair = data.flair.pp.flatMap(flairApi.set).pp,
+                  flair = data.flair.flatMap(flairApi.set),
                   settings = settings,
                   visibility = data.visibility,
                   description = settings.description.option:
