@@ -15,26 +15,35 @@ final class Limiters(using Executor, lila.core.config.RateLimit):
 
   import RateLimit.*
 
-  private given (using ctx: Context): Req = ctx.req
+  private given (using ctx: lila.core.Context): Req = ctx.req
 
   def authOrIp(key: String)(
       period: FiniteDuration,
-      credits: RateLimit.Credits,
-      anon: ReqLimiter
+      credits: Credits,
+      anon: Either[Credits, ReqLimiter]
   ): ReqLimiter =
     def authCost(using ctx: lila.core.Context) =
       if Granter.opt(_.ApiHog)(using ctx.me) then 2
       else if ctx.userIs(_.isVerified) then 3
       else 10
     val auth = RateLimit[UserId](credits * 10, period, s"$key.auth")
+    val anonLimiter: ReqLimiter = anon.fold(
+      credits =>
+        val limit = RateLimit[IpAddress](credits * 2, period, s"$key.anon")
+        (cost, limited) =>
+          compute =>
+            ctx ?=>
+              val deviceCost = if ClientName(ctx.req).isMobile then 1 else 2
+              limit(HTTPRequest.ipAddress(ctx.req), limited, cost * deviceCost)(compute)
+      ,
+      identity
+    )
     (cost, limited) =>
       compute =>
         ctx ?=>
           ctx.me match
-            case Some(me) =>
-              auth(me.userId, limited, cost * authCost)(compute)
-            case None =>
-              anon(cost, limited)(compute)
+            case Some(me) => auth(me.userId, limited, cost * authCost)(compute)
+            case None => anonLimiter(cost, limited)(compute)
 
   object GlobalConcurrencyLimitPerIP:
 
@@ -235,27 +244,6 @@ final class Limiters(using Executor, lila.core.config.RateLimit):
         case Some(me) if me.isVerified => verified(me.userId)
         case Some(me) => auth(me.userId)
 
-    object apiGet:
-      private val authLimit = 120 // per minute
-      private val auth = RateLimit[UserId]((authLimit * 10 * 3), 3.minutes, "broadcast.api.get.auth")
-      private val mobile = RateLimit[IpAddress](20 * 3, 3.minutes, "broadcast.api.get.mobile")
-      private val anon = RateLimit[IpAddress](10 * 3, 3.minutes, "broadcast.api.get.anon")
-      def apply[A](limited: String => Fu[A], cost: Int = 1)(using
-          ctx: Context,
-          client: ClientName
-      )(res: => Fu[A]): Fu[A] =
-        ctx.me match
-          case Some(me) =>
-            val finalCost = cost * {
-              if Granter.of(_.ApiHog)(me) then 2 else if me.isVerified then 5 else 10
-            }
-            auth(me.userId, limited(limitMessage), finalCost)(res)
-          case None if client.isMobile => mobile(ctx.ip, limited(limitMessage), cost)(res)
-          case None => anon(ctx.ip, limited(limitMessage), cost)(res)
-      private def limitMessage(using ctx: Context) =
-        if ctx.isAuth then "Too many requests from your account"
-        else s"Use an oauth token to get $authLimit requests per minute. Contact us for more."
-
   object enumeration:
 
     private val maxCost = 3
@@ -288,7 +276,7 @@ final class Limiters(using Executor, lila.core.config.RateLimit):
         default =>
           f =>
             if proxy.no || me.isDefined || HTTPRequest.ipTier(req).yes then f
-            else HTTPRequest.asn(req).fold(f)(asn => limiter(asn, default, cost, msg = s"ASN $asn")(f))
+            else HTTPRequest.asn(req).fold(f)(asn => limiter(asn, default, cost)(f))
 
     private def defaultCost(using proxy: IsProxy): Int =
       if proxy.isFloodish then maxCost

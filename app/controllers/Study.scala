@@ -33,6 +33,12 @@ final class Study(
 
   private def pgnDump = env.study.pgnDump
 
+  val apiGetLimit = limit.authOrIp("study.api.get")(
+    period = 3.minutes,
+    credits = 120 * 3,
+    anon = Left(15 * 3)
+  )
+
   def search(text: String, page: Int, order: Option[StudyOrder]) =
     OpenOrScopedBody(parse.anyContent)(_.Study.Read, _.Web.Mobile):
       Reasonable(page):

@@ -26,7 +26,8 @@ final class Api(env: Env, gameC: => Game) extends LilaController(env):
   private val userShowApiLimit = limit.authOrIp("user.show.api")(
     period = 1.day,
     credits = 10_000,
-    anon = env.security.ipTrust.rateLimit(10_000, 1.day, "user.show.api.ip", _.proxyMultiplier(4)).ofReq
+    anon = Right:
+      env.security.ipTrust.rateLimit(10_000, 1.day, "user.show.api.ip", _.proxyMultiplier(4)).ofReq
   )
 
   def user(name: UserStr) = AnonOrScoped(): ctx ?=>
