@@ -18,9 +18,8 @@ object limit:
   type FuResult = Fu[Result]
   type WithCtx[C <: Context] = C ?=> FuResult
   type CtxDefault = WithCtx
-  type CtxCompute = WithCtx
   type CtxResult = WithCtx
   type Cost = Int
 
-  type ReqLimiterReady[C <: Context] = Cost => CtxCompute[C] => CtxResult[C]
+  type ReqLimiterReady[C <: Context] = Cost => (=> FuResult) => CtxResult[C]
   type ReqLimiter[C <: Context] = CtxDefault[C] => ReqLimiterReady[C]
