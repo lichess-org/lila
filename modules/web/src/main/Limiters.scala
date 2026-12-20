@@ -3,6 +3,7 @@ package lila.web
 import chess.format.pgn.PgnStr
 
 import lila.common.{ ClientName, HTTPRequest }
+import lila.core.limit.*
 import lila.core.net.{ ASN, IpAddress }
 import lila.core.perm.Granter
 import lila.core.security.IsProxy
@@ -16,15 +17,38 @@ final class Limiters(using Executor, lila.core.config.RateLimit):
 
   private given (using ctx: Context): Req = ctx.req
 
+  def authOrIp[C <: Context](
+      key: String,
+      limited: String => CtxDefault[C]
+  )(
+      period: FiniteDuration,
+      credits: RateLimit.Credits,
+      anonLimiter: ReqLimiter[C]
+  ): ReqLimiterReady[C] =
+    def authCost(using ctx: C) =
+      if Granter.opt(_.ApiHog)(using ctx.me) then 2
+      else if ctx.userIs(_.isVerified) then 3
+      else 10
+    val auth = RateLimit[UserId](credits * 10, period, s"$key.auth")
+    val anon: ReqLimiterReady[C] =
+      anonLimiter(limited("Use an oauth token to get more requests per minute."))
+    ctxCost =>
+      compute =>
+        ctx ?=>
+          ctx.me match
+            case Some(me) =>
+              auth(me.userId, limited("Too many requests from your account"), ctxCost * authCost)(compute)
+            case None => anon(ctxCost)(compute)
+
   object GlobalConcurrencyLimitPerIP:
 
     def events(using ctx: Context): ConcurrencyLimit[IpAddress] =
       if !ctx.isAuth then eventsForAnon
-      else if ctx.me.exists(_.isVerified) then eventsForVerifiedUser
+      else if ctx.userIs(_.isVerified) then eventsForVerifiedUser
       else eventsForUser
 
     def download(using ctx: Context): ConcurrencyLimit[IpAddress] =
-      if ctx.me.exists(_.isVerified) then downloadForVerifiedUser
+      if ctx.userIs(_.isVerified) then downloadForVerifiedUser
       else downloadBase
 
     private val eventsForAnon = ConcurrencyLimit[IpAddress](4, "api.ip.events.anon")
@@ -61,22 +85,6 @@ final class Limiters(using Executor, lila.core.config.RateLimit):
 
   val apiMe = RateLimit[UserId](30, 5.minutes, "api.account.user")
   val apiMobileHome = RateLimit[UserId | IpAddress](30, 3.minutes, "api.mobile.home")
-
-  object apiUsers:
-    val byIp = RateLimit.composite[IpAddress](key = "users.api.ip")(
-      ("fast", 1500, 10.minutes),
-      ("slow", 20000, 1.day)
-    )
-    val byUser = RateLimit.composite[UserId](key = "users.api.user")(
-      ("fast", 1500, 10.minutes),
-      ("slow", 20000, 1.day)
-    )
-    def limiter[A](rateLimited: => Fu[A], cost: Int)(using
-        me: Option[Me],
-        ip: IpAddress
-    )(op: => Fu[A]): Fu[A] =
-      byIp(ip, rateLimited, cost):
-        byUser.option(me.map(_.userId), rateLimited, cost)(op)
 
   val userGames = RateLimit[IpAddress](500, 10.minutes, "user_games.web.ip")
 

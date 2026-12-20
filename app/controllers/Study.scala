@@ -224,7 +224,7 @@ final class Study(
           division = division
         )
       )
-      withMembers = !study.isRelay || isGrantedOpt(_.StudyAdmin) || ctx.me.exists(study.isMember)
+      withMembers = !study.isRelay || isGrantedOpt(_.StudyAdmin) || ctx.userIs(study.isMember)
       studyJson <- env.study.jsonView.full(study, chapter, previews, withMembers = withMembers)
       lichobile = HTTPRequest.isLichobile
     yield WithChapter(study, chapter) -> JsData(
@@ -515,7 +515,7 @@ final class Study(
       then ctx.me.fold(UserName("me"))(_.username)
       else username.into(UserName)
     val userId = name.id
-    val isMe = ctx.me.exists(_.is(userId))
+    val isMe = ctx.is(userId)
     val makeStream = env.study.studyRepo
       .sourceByOwner(userId, isMe)
       .flatMapConcat(pgnDump.chaptersOf(_, _ => pgnDump.requestPgnFlags()))

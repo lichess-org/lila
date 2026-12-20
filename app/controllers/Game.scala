@@ -140,7 +140,7 @@ final class Game(env: Env, apiC: => Api) extends LilaController(env):
   }
 
   def exportByIds = AnonOrScopedBody(parse.tolerantText)(): ctx ?=>
-    val (max, perSec) = if ctx.me.exists(_.isVerifiedOrChallengeAdmin) then (600, 100) else (300, 30)
+    val (max, perSec) = if ctx.userIs(_.isVerifiedOrChallengeAdmin) then (600, 100) else (300, 30)
     val config = ByIdsConfig(
       ids = GameId.from(ctx.body.body.split(',').view.take(max).toSeq),
       format = Format.byRequest,

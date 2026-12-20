@@ -3,19 +3,16 @@ package lila.ui
 import play.api.i18n.Lang
 import scalalib.model.Language
 
-import lila.core.i18n.{ Translate, defaultLanguage, toLanguage }
+import lila.core.i18n.{ Translate, defaultLanguage, toLanguage, playAcceptLanguages }
 import lila.core.net.IpAddress
 import lila.core.notify.UnreadCount
 import lila.core.pref.Pref
 import lila.core.user.KidMode
 
 /* Data available in every HTTP request */
-trait Context:
-  val req: Req
-  val lang: Lang
+trait Context extends lila.core.Context:
   def isAuth: Boolean
   def isOAuth: Boolean
-  def me: Option[Me]
   def user: Option[User]
   def userId: Option[UserId]
   def translate: Translate
@@ -34,7 +31,7 @@ trait Context:
   def speechSynthesis = pref.hasSpeech || blind
   inline def noBot = !isBot
   lazy val acceptLanguages: Set[Language] =
-    lila.core.i18n.playAcceptLanguages(req).view.map(toLanguage).toSet + defaultLanguage ++
+    playAcceptLanguages(req).view.map(toLanguage).toSet + defaultLanguage ++
       user.flatMap(_.realLang.map(toLanguage)).toSet
 
 object Context:

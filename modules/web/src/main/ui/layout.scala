@@ -315,7 +315,7 @@ final class layout(helpers: Helpers, assetHelper: lila.web.ui.AssetFullHelper)(
           (!isAppealUser).option(
             frag(
               topnav,
-              (ctx.kid.no && !ctx.me.exists(_.isPatron) && !zenable).option(
+              (ctx.kid.no && !ctx.userIs(_.isPatron) && !zenable).option(
                 a(cls := "site-title-nav__donate")(href := routes.Plan.index())(trans.patron.donate())
               )
             )

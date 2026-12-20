@@ -594,7 +594,7 @@ final class Clas(env: Env, authC: Auth) extends LilaController(env):
       else Redirect(routes.Clas.studentShow(clas.id, s.user.username)).toFuccess
 
   private def SafeTeacher(f: => Fu[Result])(using Context): Fu[Result] =
-    if ctx.me.exists(!_.marks.isolate) && ctx.noBot then f
+    if ctx.userIs(!_.marks.isolate) && ctx.noBot then f
     else Redirect(routes.Clas.index)
 
   private def redirectTo(c: lila.clas.Clas): Result = redirectTo(c.id)

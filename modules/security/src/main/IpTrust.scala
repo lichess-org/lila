@@ -3,6 +3,7 @@ package lila.security
 import lila.common.HTTPRequest
 import lila.core.net.IpAddress
 import lila.core.security.{ Ip2ProxyApi, IsProxy }
+import lila.ui.Context
 
 final class IpTrust(proxyApi: Ip2ProxyApi, geoApi: GeoIP, firewall: Firewall)(using
     Executor,
@@ -27,31 +28,34 @@ final class IpTrust(proxyApi: Ip2ProxyApi, geoApi: GeoIP, firewall: Firewall)(us
       case IsProxy.public | IsProxy.tor => true
       case _ => false
 
-  final class rateLimit(
+  final class rateLimit[C <: Context](
       credits: Int,
       duration: FiniteDuration,
       key: String,
       strategy: IpTrust.type => RateLimitStrategy = _.defaultRateLimitStrategy
   ):
+    import lila.core.limit.*
     import lila.memo.RateLimit as RL
     private val limiter = RL[IpAddress](credits, duration, key)
 
-    def apply[A](default: => Fu[A], cost: RL.Cost = 1, msg: => String = "")(
-        op: => Fu[A]
-    )(using req: Req)(using Executor): Fu[A] =
-      proxyApi
-        .ofReq(req)
-        .flatMap: proxy =>
-          knownProxy(default, cost, msg)(op)(using req, proxy)
+    def ofReq: ReqLimiter[C] = default =>
+      cost =>
+        handle =>
+          ctx ?=>
+            proxyApi
+              .ofReq(ctx.req)
+              .flatMap: proxy =>
+                knownProxy(using proxy)(default)(cost)(handle)
 
-    def knownProxy[A](default: => Fu[A], cost: RL.Cost = 1, msg: => String = "")(
-        op: => Fu[A]
-    )(using req: Req, proxy: IsProxy): Fu[A] =
-      val ip = HTTPRequest.ipAddress(req)
-      val ipCostFactor =
-        if HTTPRequest.ipTier(req).yes then 1
-        else strategy(IpTrust)(proxy)
-      limiter[Fu[A]](ip, default, (cost * ipCostFactor).toInt, s"$msg proxy:$proxy")(op)
+    def knownProxy(using proxy: IsProxy): ReqLimiter[C] = default =>
+      cost =>
+        handle =>
+          ctx ?=>
+            val ip = HTTPRequest.ipAddress(ctx.req)
+            val ipCostFactor =
+              if HTTPRequest.ipTier(ctx.req).yes then 1
+              else strategy(IpTrust)(proxy)
+            limiter[FuResult](ip, default, (cost * ipCostFactor).toInt, s"proxy:$proxy")(handle)
 
   def rateLimitCostFactor(
       req: Req,

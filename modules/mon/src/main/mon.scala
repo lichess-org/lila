@@ -720,7 +720,6 @@ object study:
   object pgn:
     val time = timer("study.pgn.time").withoutTags()
 object api:
-  val users = counter("api.cost").withTag("endpoint", "users")
   object challenge:
     object bulk:
       def scheduleNb(by: UserId) = counter("api.challenge.bulk.schedule.nb").withTag("by", by)
