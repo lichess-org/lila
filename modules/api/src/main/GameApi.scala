@@ -174,7 +174,7 @@ final private[api] class GameApi(
             .add("blurs" -> withFlags.blurs.option(p.blurs.nb))
             .add(
               "analysis" -> analysisOption
-                .flatMap(analysisJson.player(g.pov(p.color).sideAndStart)(_, accuracy = none))
+                .flatMap(analysisJson.player(g.pov(p.color).sideAndStart)(_, g.variant, accuracy = none))
             )
         }),
         "moves" -> withFlags.moves.option(g.sans.mkString(" ")),
@@ -188,7 +188,7 @@ final private[api] class GameApi(
         "winner" -> g.winnerColor.map(_.name),
         "url" -> makeUrl(g)
       )
-      .add("analysis", analysisOption.ifTrue(withFlags.analysis).map(analysisJson.moves(_)))
+      .add("analysis", analysisOption.ifTrue(withFlags.analysis).map(analysisJson.moves(_, g.variant)))
       .add("opening", withFlags.opening.so(gameOpening.quickAtPly(g)))
       .noNull
 

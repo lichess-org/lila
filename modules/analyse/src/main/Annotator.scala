@@ -14,7 +14,7 @@ final class Annotator(netDomain: lila.core.config.NetDomain) extends lila.tree.A
       annotateOpening(opening) {
         annotateTurns(
           annotateDrawOffers(p, game.drawOffers),
-          analysis.so(_.advices)
+          analysis.so(_.advices(game.variant))
         )
       }.copy(
         tags = p.tags + Tag(_.Annotator, netDomain)

@@ -13,11 +13,20 @@ private object UciToSan:
 
   type WithErrors[A] = (A, List[Exception])
 
-  def apply(positions: List[Position], startedAt: Ply, analysis: Analysis): WithErrors[Analysis] =
+  def apply(
+      positions: List[Position],
+      startedAt: Ply,
+      analysis: Analysis,
+      variant: chess.variant.Variant
+  ): WithErrors[Analysis] =
 
-    val pliesWithAdviceAndVariation: Set[Ply] = analysis.advices.view.collect {
-      case a if a.info.hasVariation => a.ply
-    }.toSet
+    val pliesWithAdviceAndVariation: Set[Ply] = analysis
+      .advices(variant)
+      .view
+      .collect {
+        case a if a.info.hasVariation => a.ply
+      }
+      .toSet
 
     val onlyMeaningfulVariations: List[Info] = analysis.infos.map: info =>
       if pliesWithAdviceAndVariation(info.ply) then info

@@ -59,7 +59,8 @@ final private class AnalysisBuilder(evalCache: IFishnetEvalCache)(using Executor
                   ),
                   engineVersion.getOrElse(Engine.unknownVersion)
                 )
-              )
+              ),
+              work.game.variant
             )
             errors.foreach(e => logger.debug(s"[UciToPgn] $debug $e"))
             if analysis.valid then

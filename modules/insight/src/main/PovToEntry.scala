@@ -65,7 +65,7 @@ final private class PovToEntry(
                     .flatMap(_ => lila.game.GameExt.computeMoveTimes(game, pov.color))
                     .map(_.toVector),
                   clockStates = game.clockHistory.map(_(pov.color)),
-                  advices = an.so(_.advices.mapBy(_.info.ply))
+                  advices = an.so(_.advices(game.variant).mapBy(_.info.ply))
                 )
           }
 

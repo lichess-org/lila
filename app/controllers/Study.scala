@@ -232,8 +232,12 @@ final class Study(
       analysis = baseData
         .add("treeParts" -> partitionTreeWriter(chapter.root, lichobile = lichobile).some)
         .add("analysis" -> analysis.map:
-          env.analyse.jsonView
-            .bothPlayers(chapter.root.ply, _, division = division.getOrElse(chess.Division.empty)))
+          env.analyse.jsonView.bothPlayers(
+            chapter.root.ply,
+            _,
+            chapter.setup.variant,
+            division = division.getOrElse(chess.Division.empty)
+          ))
     )
 
   private def chapterAnalysis(sc: WithChapter) =
@@ -497,7 +501,8 @@ final class Study(
               analysisJson <- getBool("analysisHeader").so:
                 chapterAnalysis(sc).map2: analysis =>
                   val division = env.study.serverEvalMerger.divisionOf(chapter)
-                  env.analyse.jsonView.analysisHeader(sc.chapter.root, division, analysis)
+                  env.analyse.jsonView
+                    .analysisHeader(sc.chapter.root, division, analysis, chapter.setup.variant)
               filename = s"${pgnDump.filename(study, chapter)}.pgn"
               res = Ok(pgn).asAttachment(filename)
               resWithAnalysis = analysisJson.fold(res): a =>

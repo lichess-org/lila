@@ -4,31 +4,42 @@ import type { WinningChances } from './types';
 
 const toPov = (color: Color, diff: number): number => (color === 'white' ? diff : -diff);
 
-/**
- * https://github.com/lichess-org/lila/pull/11148
- */
-const rawWinningChances = (cp: number): WinningChances => {
-  const MULTIPLIER = -0.00368208; // https://github.com/lichess-org/lila/pull/11148
-  return 2 / (1 + Math.exp(MULTIPLIER * cp)) - 1;
+const DEFAULT_K = 0.00368208; // https://github.com/lichess-org/lila/pull/11148
+
+// k fitted per variant for move judgements (inaccuracy, mistake, blunder)
+// must stay in sync with modules/tree/src/main/WinningChances.scala
+const judgementKs: Partial<Record<VariantKey, number>> = {
+  chess960: 0.00507,
+  horde: 0.00315,
+  racingKings: 0.00245,
+  atomic: 0.00195,
+  kingOfTheHill: 0.00186,
+  threeCheck: 0.00151,
+  antichess: 0.00112,
+  crazyhouse: 0.00104,
 };
 
-export const cpWinningChances = (cp: number): WinningChances =>
-  rawWinningChances(Math.min(Math.max(-1000, cp), 1000));
+export const judgementK = (variant: VariantKey): number => judgementKs[variant] ?? 0.00361;
 
-const mateWinningChances = (mate: number): WinningChances => {
+const rawWinningChances = (cp: number, k: number): WinningChances => 2 / (1 + Math.exp(-k * cp)) - 1;
+
+export const cpWinningChances = (cp: number, k: number = DEFAULT_K): WinningChances =>
+  rawWinningChances(Math.min(Math.max(-1000, cp), 1000), k);
+
+const mateWinningChances = (mate: number, k: number): WinningChances => {
   const cp = (21 - Math.min(10, Math.abs(mate))) * 100;
   const signed = cp * (mate > 0 ? 1 : -1);
-  return rawWinningChances(signed);
+  return rawWinningChances(signed, k);
 };
 
-export const evalWinningChances = (ev: EvalScore): WinningChances =>
-  typeof ev.mate !== 'undefined' ? mateWinningChances(ev.mate) : cpWinningChances(ev.cp!);
+export const evalWinningChances = (ev: EvalScore, k: number = DEFAULT_K): WinningChances =>
+  typeof ev.mate !== 'undefined' ? mateWinningChances(ev.mate, k) : cpWinningChances(ev.cp!, k);
 
 // winning chances for a color
 // 1  infinitely winning
 // -1 infinitely losing
-export const povChances = (color: Color, ev: EvalScore): WinningChances =>
-  toPov(color, evalWinningChances(ev));
+export const povChances = (color: Color, ev: EvalScore, k: number = DEFAULT_K): WinningChances =>
+  toPov(color, evalWinningChances(ev, k));
 
 // computes the difference, in winning chances, between two evaluations
 // 1  = e1 is infinitely better than e2
