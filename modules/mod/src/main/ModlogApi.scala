@@ -142,6 +142,9 @@ final class ModlogApi(repo: ModlogRepo, userRepo: UserRepo, ircApi: IrcApi, pres
   def reopenAccount(user: UserId)(using Me) = add:
     Modlog(user.some, Modlog.reopenAccount)
 
+  def selfReopenAccount(user: UserId) = add:
+    Modlog(UserId.lichess.into(ModId), user.some, Modlog.selfReopenAccount)
+
   def setTitle(user: UserId, title: String)(using Me) = add:
     Modlog(user.some, Modlog.setTitle, title.some)
 
