@@ -22,6 +22,8 @@ describe('pressedActions', () => {
     assert.deepEqual([...pressedActions(pad([13]))], ['down']);
     assert.deepEqual([...pressedActions(pad([0]))], ['confirm']);
     assert.deepEqual([...pressedActions(pad([3]))], ['flip']);
+    assert.deepEqual([...pressedActions(pad([9]))], ['next']);
+    assert.equal(pressedActions(pad([1])).size, 0, 'east is left alone');
     assert.deepEqual([...pressedActions(pad([4, 5]))].sort(), ['nextBranch', 'prevBranch']);
   });
 

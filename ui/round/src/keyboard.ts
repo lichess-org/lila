@@ -1,3 +1,4 @@
+import { type GamepadAction, bindGamepad } from 'lib/gamepad';
 import { pubsub } from 'lib/pubsub';
 import { domDialog } from 'lib/view';
 
@@ -9,6 +10,7 @@ export const next = (ctrl: RoundController): void => ctrl.userJump(ctrl.ply + 1)
 
 export const init = (ctrl: RoundController): LichessMousetrap => {
   if (location.hash === '#keyboard') showHelp();
+  bindGamepad(action => onGamepad(ctrl, action));
   return site.mousetrap
     .bind(['left', 'k'], () => {
       prev(ctrl);
@@ -32,6 +34,18 @@ export const init = (ctrl: RoundController): LichessMousetrap => {
     .bind('G', ctrl.googlyEyesStart)
     .bind('?', showHelp)
     .bind('h', ctrl.menu.toggle);
+};
+
+// Game controller: the d-pad and left stick are the arrow keys (move through the game's moves),
+// north (Y/triangle) flips the board.
+const onGamepad = (ctrl: RoundController, action: GamepadAction) => {
+  if (action === 'left') prev(ctrl);
+  else if (action === 'right') next(ctrl);
+  else if (action === 'up') ctrl.userJump(0);
+  else if (action === 'down') ctrl.userJump(ctrl.data.steps.length - 1);
+  else if (action === 'flip') return ctrl.flipNow();
+  else return;
+  ctrl.redraw();
 };
 
 const showHelp = () =>
