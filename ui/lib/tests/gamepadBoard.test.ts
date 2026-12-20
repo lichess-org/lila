@@ -31,6 +31,7 @@ describe('GamepadBoard', () => {
   const setup = (orientation: Color = 'white') => {
     const calls: string[] = [];
     const state: { selected?: Key; orientation: Color } = { orientation };
+    let focused = true;
     let promoting = false;
     let playing = true;
     const host: GamepadBoardHost = {
@@ -59,6 +60,8 @@ describe('GamepadBoard', () => {
         },
       },
       canPlay: () => playing,
+      boardFocused: () => focused,
+      focusBoard: () => calls.push('focus board'),
       antichess: () => false,
       redraw: () => {},
     };
@@ -68,6 +71,7 @@ describe('GamepadBoard', () => {
       board: new GamepadBoard(host),
       setPromoting: (v: boolean) => (promoting = v),
       setPlaying: (v: boolean) => (playing = v),
+      setFocused: (v: boolean) => (focused = v),
     };
   };
 
@@ -80,6 +84,15 @@ describe('GamepadBoard', () => {
     assert.equal(board.handle('confirm'), true);
     assert.equal(board.isActive(), true);
     assert.deepEqual(calls, ['shapes e2']);
+  });
+
+  test('only enters when the board has the focus', () => {
+    const { board, setFocused } = setup();
+    setFocused(false);
+    assert.equal(board.handle('confirm'), false, 'south then presses whatever has the focus');
+    assert.equal(board.isActive(), false);
+    setFocused(true);
+    assert.equal(board.handle('confirm'), true);
   });
 
   test('does not enter outside a running game', () => {
@@ -126,7 +139,7 @@ describe('GamepadBoard', () => {
     calls.length = 0;
     assert.equal(board.handle('back'), true);
     assert.equal(board.isActive(), false);
-    assert.equal(calls.at(-1), 'shapes ');
+    assert.deepEqual(calls.slice(-2), ['shapes ', 'focus board']);
     assert.equal(board.handle('left'), false, 'navigation is back to the page');
   });
 

@@ -27,12 +27,14 @@ export interface GamepadBoardHost {
     cancel(): void;
   };
   canPlay(): boolean; // the player is in a running game
+  boardFocused(): boolean; // the board is where the Tab-style focus is
+  focusBoard(): void;
   antichess(): boolean;
   redraw(): void;
 }
 
 /**
- * Playing with a game controller. South (A / cross) enters the board mode, where the d-pad and
+ * Playing with a game controller. South (A / cross) on the focused board enters the board mode, where the d-pad and
  * left stick move a highlighted square and south picks a piece up and puts it down. East (B / circle)
  * puts a piece back, or leaves the mode when nothing is picked up. While choosing a promotion piece
  * the d-pad cycles the choices, south confirms and east cancels.
@@ -50,7 +52,7 @@ export class GamepadBoard {
     const { chessground: cg, promotion } = this.host;
     if (this.active && !this.host.canPlay()) this.leave();
     if (!this.active) {
-      if (action !== 'confirm' || !this.host.canPlay()) return false;
+      if (action !== 'confirm' || !this.host.boardFocused() || !this.host.canPlay()) return false;
       this.active = true;
       this.cursor ??= cg.state.orientation === 'white' ? 'e2' : 'e7';
       this.draw();
@@ -84,6 +86,7 @@ export class GamepadBoard {
     this.active = false;
     this.host.chessground.cancelMove();
     this.host.chessground.setShapes([]);
+    this.host.focusBoard();
   };
 
   private readonly draw = (): void => {

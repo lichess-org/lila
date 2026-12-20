@@ -3,6 +3,8 @@
 //
 // Usage: `const stop = bindGamepad(action => ...)`; call `stop()` to unbind.
 
+import { isTextEntry } from './gamepadFocus';
+
 export type GamepadAction =
   | 'left'
   | 'right'
@@ -108,12 +110,9 @@ export class GamepadRepeater {
   }
 }
 
-const typingInto = (el: Element | null): boolean =>
-  !!el && (el.matches('input, textarea, select') || (el as HTMLElement).isContentEditable);
-
 /**
  * Starts listening for controllers. Polling only runs while a controller is connected,
- * the page is visible, and the user is not typing. Returns a function that stops it.
+ * the page is visible, and the user is not typing (B leaves a text field). Returns a function that stops it.
  */
 export function bindGamepad(onAction: (action: GamepadAction) => void): () => void {
   if (!('getGamepads' in navigator)) return () => {};
@@ -127,10 +126,17 @@ export function bindGamepad(onAction: (action: GamepadAction) => void): () => vo
     return all;
   };
 
+  let backWasDown = false;
   const frame = (now: number) => {
     raf = 0;
-    if (!document.hidden && !typingInto(document.activeElement)) repeater.update(pressedOnAnyPad(), now);
-    else repeater.reset();
+    if (document.hidden) repeater.reset();
+    else if (isTextEntry(document.activeElement)) {
+      // typing: stay out of the way, except that east (B / circle) leaves the field
+      repeater.reset();
+      const backDown = pressedOnAnyPad().has('back');
+      if (backDown && !backWasDown) (document.activeElement as HTMLElement).blur();
+      backWasDown = backDown;
+    } else repeater.update(pressedOnAnyPad(), now);
     if (navigator.getGamepads?.().some(Boolean)) raf = requestAnimationFrame(frame);
   };
   const start = () => {
