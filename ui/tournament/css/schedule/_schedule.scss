@@ -170,10 +170,6 @@ $c-tour-variant: #7c5133;
     letter-spacing: -1px;
   }
 
-  span {
-    margin-inline-end: 4px;
-  }
-
   icon {
     font-size: 2em;
     line-height: 1;
@@ -205,6 +201,7 @@ $c-tour-variant: #7c5133;
 
   .infos {
     display: inline-flex;
+    gap: 4px;
 
     .text {
       @extend %ellipsis;
@@ -216,6 +213,10 @@ $c-tour-variant: #7c5133;
 
     .nb-players {
       flex: 0 0 auto;
+      display: inline-flex;
+      line-height: 1;
+      align-items: center;
+      gap: 3px;
 
       &::before {
         margin-inline-end: 2px;

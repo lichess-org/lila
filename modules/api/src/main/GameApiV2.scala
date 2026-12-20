@@ -373,6 +373,7 @@ final class GameApiV2(
       ))
     .add("lastFen" -> flags.lastFen.option(Fen.write(g.chess.position)))
     .add("lastMove" -> flags.lastFen.option(g.lastMoveKeys))
+    .add("abortedBy" -> g.abortedBy)
     .add("division" -> division)
     .add("bookmarked" -> bookmarked)
     .add("import" -> g.pgnImport.map: i =>

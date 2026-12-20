@@ -123,12 +123,11 @@ final private[api] class GameApi(
     val allAnalysis =
       if withFlags.analysis then analysisRepo.byIds(games.map(g => Analysis.Id(g.id)))
       else fuccess(List.fill(games.size)(none[Analysis]))
-    allAnalysis.flatMap { analysisOptions =>
-      gameRepo.initialFens(games).map { initialFens =>
-        games.zip(analysisOptions).map { case (g, analysisOption) =>
-          gameToJson(g, analysisOption, initialFens.get(g.id), checkToken(withFlags))
-        }
-      }
+    for
+      analysisOptions <- allAnalysis
+      initialFens <- gameRepo.initialFens(games)
+    yield games.zip(analysisOptions).map { (g, analysisOption) =>
+      gameToJson(g, analysisOption, initialFens.get(g.id), checkToken(withFlags))
     }
 
   private def checkToken(withFlags: WithFlags) = withFlags.applyToken(apiToken.value)
@@ -190,6 +189,7 @@ final private[api] class GameApi(
       )
       .add("analysis", analysisOption.ifTrue(withFlags.analysis).map(analysisJson.moves(_, g.variant)))
       .add("opening", withFlags.opening.so(gameOpening.quickAtPly(g)))
+      .add("abortedBy" -> g.abortedBy)
       .noNull
 
 object GameApi:
