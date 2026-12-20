@@ -406,6 +406,7 @@ final class Account(
           notFound
         case Some(user) =>
           for
+            _ <- env.mod.logApi.selfReopenAccount(user.id)
             _ <- env.report.api.reopenReports(lila.report.Suspect(user))
             result <- auth.authenticateUser(user, remember = true, pwned = IsPwned.No)
             _ = lila.mon.user.auth.reopenConfirm("success").increment()
