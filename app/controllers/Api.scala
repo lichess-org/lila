@@ -23,15 +23,14 @@ final class Api(env: Env, gameC: => Game) extends LilaController(env):
   val version = Anon:
     Ok(Json.obj("server" -> env.web.lilaVersion)).publicCache(1.minute)
 
-  private val userShowApiLimit = limit.authOrIp("user.show.api", rateLimited)(
+  private val userShowApiLimit = limit.authOrIp("user.show.api")(
     period = 1.day,
     credits = 10_000,
-    anonLimiter =
-      env.security.ipTrust.rateLimit(10_000, 1.day, "user.show.api.ip", _.proxyMultiplier(4)).ofReq
+    anon = env.security.ipTrust.rateLimit(10_000, 1.day, "user.show.api.ip", _.proxyMultiplier(4)).ofReq
   )
 
   def user(name: UserStr) = AnonOrScoped(): ctx ?=>
-    userShowApiLimit(if env.socket.isOnline.exec(name.id) then 1 else 2):
+    userShowApiLimit(if env.socket.isOnline.exec(name.id) then 1 else 2, rateLimited):
       userApi
         .extended(
           name,
@@ -49,7 +48,7 @@ final class Api(env: Env, gameC: => Game) extends LilaController(env):
 
   def usersByIds = AnonOrScopedBody(parse.tolerantText)(): ctx ?=>
     val usernames = ctx.body.body.replace("\n", "").split(',').take(300).flatMap(UserStr.read).toList
-    userShowApiLimit((usernames.size / 3).atLeast(1)):
+    userShowApiLimit((usernames.size / 3).atLeast(1), rateLimited):
       val withRanks = getBool("rank")
       env.user.api
         .listWithPerfs(usernames, includeClosed = true)
@@ -189,7 +188,7 @@ final class Api(env: Env, gameC: => Game) extends LilaController(env):
       WithProxy: proxy ?=>
         limit.enumeration.cloudEval(rateLimited):
           val cost = if ctx.isAuth then 1 else if UserAgentParser.trust.isSuspicious then 5 else 2
-          rateLimit.knownProxy(rateLimited)(cost):
+          rateLimit.knownProxy(cost, rateLimited):
             get("fen")
               .fold[Fu[Result]](notFoundJson("Missing FEN")): fen =>
                 import chess.variant.Variant
@@ -317,7 +316,7 @@ final class Api(env: Env, gameC: => Game) extends LilaController(env):
     json.fold[ApiResult](ApiResult.NoData)(ApiResult.Data.apply)
   def toApiResult(json: Seq[JsValue]): ApiResult = ApiResult.Data(JsArray(json))
 
-  val toHttp: ApiResult => Result =
+  def toHttp(using Context): ApiResult => Result =
     case ApiResult.Limited => rateLimitedJson
     case ApiResult.ClientError(msg) => BadRequest(jsonError(msg))
     case ApiResult.NoData => notFoundJson()

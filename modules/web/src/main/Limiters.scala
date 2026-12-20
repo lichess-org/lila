@@ -17,28 +17,24 @@ final class Limiters(using Executor, lila.core.config.RateLimit):
 
   private given (using ctx: Context): Req = ctx.req
 
-  def authOrIp[C <: Context](
-      key: String,
-      limited: String => CtxDefault[C]
-  )(
+  def authOrIp(key: String)(
       period: FiniteDuration,
       credits: RateLimit.Credits,
-      anonLimiter: ReqLimiter[C]
-  ): ReqLimiterReady[C] =
-    def authCost(using ctx: C) =
+      anon: ReqLimiter
+  ): ReqLimiter =
+    def authCost(using ctx: lila.core.Context) =
       if Granter.opt(_.ApiHog)(using ctx.me) then 2
       else if ctx.userIs(_.isVerified) then 3
       else 10
     val auth = RateLimit[UserId](credits * 10, period, s"$key.auth")
-    val anon: ReqLimiterReady[C] =
-      anonLimiter(limited("Use an oauth token to get more requests per minute."))
-    ctxCost =>
+    (cost, limited) =>
       compute =>
         ctx ?=>
           ctx.me match
             case Some(me) =>
-              auth(me.userId, limited("Too many requests from your account"), ctxCost * authCost)(compute)
-            case None => anon(ctxCost)(compute)
+              auth(me.userId, limited, cost * authCost)(compute)
+            case None =>
+              anon(cost, limited)(compute)
 
   object GlobalConcurrencyLimitPerIP:
 

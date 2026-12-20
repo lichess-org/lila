@@ -57,7 +57,7 @@ trait ResponseBuilder(using Executor)
       .flatMap(_.fold(notFound("No such user".some))(op))
 
   def rateLimited(using Context): Fu[Result] = rateLimited(rateLimitedMsg)
-  def rateLimited(msg: String = rateLimitedMsg): Context ?=> Fu[Result] = ctx ?=>
+  def rateLimited(using ctx: Context)(msg: String = rateLimitedMsg): Fu[Result] =
     negotiate(
       html =
         if HTTPRequest.isSynchronousHttp(ctx.req)

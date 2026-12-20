@@ -164,7 +164,7 @@ final class Report(env: Env, userC: => User, modC: => Mod) extends LilaControlle
       data =>
         if me.is(data.user.id) then BadRequest("You cannot report yourself")
         else
-          reportRateLimit.ofReq(rateLimited)(1):
+          reportRateLimit.ofReq(1, rateLimited):
             for
               _ <- api.create(data, Reporter(me), Nil)
               _ <- api.isAutoBlock(data).so(env.relation.api.block(me, data.user.id))

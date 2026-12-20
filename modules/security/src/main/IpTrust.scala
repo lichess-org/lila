@@ -3,7 +3,6 @@ package lila.security
 import lila.common.HTTPRequest
 import lila.core.net.IpAddress
 import lila.core.security.{ Ip2ProxyApi, IsProxy }
-import lila.ui.Context
 
 final class IpTrust(proxyApi: Ip2ProxyApi, geoApi: GeoIP, firewall: Firewall)(using
     Executor,
@@ -28,7 +27,7 @@ final class IpTrust(proxyApi: Ip2ProxyApi, geoApi: GeoIP, firewall: Firewall)(us
       case IsProxy.public | IsProxy.tor => true
       case _ => false
 
-  final class rateLimit[C <: Context](
+  final class rateLimit(
       credits: Int,
       duration: FiniteDuration,
       key: String,
@@ -38,24 +37,22 @@ final class IpTrust(proxyApi: Ip2ProxyApi, geoApi: GeoIP, firewall: Firewall)(us
     import lila.memo.RateLimit as RL
     private val limiter = RL[IpAddress](credits, duration, key)
 
-    def ofReq: ReqLimiter[C] = default =>
-      cost =>
-        handle =>
-          ctx ?=>
-            proxyApi
-              .ofReq(ctx.req)
-              .flatMap: proxy =>
-                knownProxy(using proxy)(default)(cost)(handle)
+    def ofReq: ReqLimiter = (cost, default) =>
+      handle =>
+        ctx ?=>
+          proxyApi
+            .ofReq(ctx.req)
+            .flatMap: proxy =>
+              knownProxy(using proxy)(cost, default)(handle)
 
-    def knownProxy(using proxy: IsProxy): ReqLimiter[C] = default =>
-      cost =>
-        handle =>
-          ctx ?=>
-            val ip = HTTPRequest.ipAddress(ctx.req)
-            val ipCostFactor =
-              if HTTPRequest.ipTier(ctx.req).yes then 1
-              else strategy(IpTrust)(proxy)
-            limiter[FuResult](ip, default, (cost * ipCostFactor).toInt, s"proxy:$proxy")(handle)
+    def knownProxy(using proxy: IsProxy): ReqLimiter = (cost, default) =>
+      handle =>
+        ctx ?=>
+          val ip = HTTPRequest.ipAddress(ctx.req)
+          val ipCostFactor =
+            if HTTPRequest.ipTier(ctx.req).yes then 1
+            else strategy(IpTrust)(proxy)
+          limiter[FuResult](ip, default, (cost * ipCostFactor).toInt, s"proxy:$proxy")(handle)
 
   def rateLimitCostFactor(
       req: Req,
