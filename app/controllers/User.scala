@@ -185,7 +185,7 @@ final class User(
     else
       def notFound(canCreate: Boolean) = negotiate(
         NotFound.page(views.user.show.page.deleted(canCreate)),
-        NotFound(jsonError("No such player, or account closed"))
+        NotFound(jsonError("No such player"))
       )
       meOrFetch(username).flatMap:
         case None =>
@@ -201,7 +201,11 @@ final class User(
                 )
               case None => notFound(true)
         case Some(u) if u.enabled.yes || isGrantedOpt(_.AccountInfo) => f(u)
-        case u => notFound(u.isEmpty)
+        case Some(_) =>
+          negotiate(
+            NotFound.page(views.user.show.page.closed),
+            NotFound(jsonError("Account closed"))
+          )
 
   def showMini(username: UserStr) = Open:
     Found(env.user.api.withPerfs(username)): user =>
