@@ -201,7 +201,7 @@ Mã = 3
 Tốt = 1</string>
   <string name="checkInTwo">Chiếu trong 2 nước</string>
   <string name="twoMovesToGiveCheck">Hai nước để chiếu</string>
-  <string name="checkInTwoIntro">Tìm sự kết hợp chính xác 2 nước đi để chiếu Vua đối phương!</string>
+  <string name="checkInTwoIntro">Tìm 2 nước cờ kết hợp chính xác để chiếu Vua của đối phương!</string>
   <string name="checkInTwoGoal">Đe dọa Vua đối phương
 trong 2 nước!</string>
   <string name="checkInTwoComplete">Chúc mừng! Bạn đang chiếu, bắt buộc đối thủ phải phòng thủ quân Vua!</string>
