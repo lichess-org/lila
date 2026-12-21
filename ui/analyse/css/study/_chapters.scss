@@ -47,6 +47,10 @@ $span-width: 1.5em;
     }
   }
 
+  .study-list {
+    overflow-anchor: none;
+  }
+
   .study-list > button {
     &.selected {
       background: color-mix(in oklab, $c-primary 25%, $c-bg);
