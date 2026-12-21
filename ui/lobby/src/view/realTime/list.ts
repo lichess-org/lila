@@ -1,3 +1,4 @@
+import { isTouchDevice } from 'lib/device';
 import { perfName } from 'lib/game/perf';
 import perfIcons from 'lib/game/perfIcons';
 import { licon } from 'lib/licon';
@@ -109,6 +110,7 @@ export const render = (ctrl: LobbyController, allHooks: Hook[]) => {
           'click',
           async e => {
             let el = e.target as HTMLElement;
+            if (isTouchDevice() && el.closest('.mobile-powertip')) return;
             do {
               el = el.parentNode as HTMLElement;
               if (el.nodeName === 'TR') return ctrl.clickHook(el.dataset['id']!);
