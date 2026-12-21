@@ -16,9 +16,10 @@ class PrometheusReporter(configPath: String = DefaultConfigPath, initialConfig: 
 
   import kamon.prometheus.PrometheusSettings.environmentTags
 
-  private val stalePeriod = Duration.ofSeconds(2 * 24 * 60 * 60 + 1) // 2 days + 1 second
+  private val period = Duration.ofSeconds(24 * 60 * 60 + 1)
+  private val stalePeriod = Duration.ofSeconds(60 * 60 + 1)
   private val _snapshotAccumulator =
-    PeriodSnapshot.accumulator(stalePeriod, Duration.ZERO, stalePeriod)
+    PeriodSnapshot.accumulator(period, Duration.ZERO, stalePeriod)
 
   @volatile private var _preparedScrapeData: String =
     "# The kamon-prometheus module didn't receive any data just yet.\n"

@@ -33,6 +33,12 @@ final class Study(
 
   private def pgnDump = env.study.pgnDump
 
+  val apiGetLimit = limit.authOrIp("study.api.get")(
+    period = 3.minutes,
+    credits = 120 * 3,
+    anon = Left(15 * 3)
+  )
+
   def search(text: String, page: Int, order: Option[StudyOrder]) =
     OpenOrScopedBody(parse.anyContent)(_.Study.Read, _.Web.Mobile):
       Reasonable(page):
@@ -224,7 +230,7 @@ final class Study(
           division = division
         )
       )
-      withMembers = !study.isRelay || isGrantedOpt(_.StudyAdmin) || ctx.me.exists(study.isMember)
+      withMembers = !study.isRelay || isGrantedOpt(_.StudyAdmin) || ctx.userIs(study.isMember)
       studyJson <- env.study.jsonView.full(study, chapter, previews, withMembers = withMembers)
       lichobile = HTTPRequest.isLichobile
     yield WithChapter(study, chapter) -> JsData(
@@ -240,9 +246,8 @@ final class Study(
     sc.chapter.serverEval
       .filter(_.done)
       .so: eval =>
-        env.analyse.repo.byId(
+        env.analyse.repo.byId:
           eval.fromGameId.fold(Analysis.Id(sc.study.id, sc.chapter.id))(Analysis.Id(_))
-        )
 
   private def WithStudyContributor(id: Analysis.Id)(
       f: => Fu[Result]
@@ -328,7 +333,7 @@ final class Study(
   private def createStudy(data: StudyForm.importGame.Data)(using ctx: Context, me: Me) =
     val cost = if !data.isNewStudy then 0 else if coachOrTitled then 1 else 2
     limit.studyCreate(me.userId, rateLimited, cost):
-      Found(env.study.api.importGame(lila.study.StudyMaker.ImportGame(data), me, ctx.pref.showRatings)): sc =>
+      Found(env.study.api.importGame(lila.study.StudyMaker.ImportGame(data), ctx.pref.showRatings)): sc =>
         Redirect(routes.Study.chapter(sc.study.id, sc.chapter.id))
 
   def apiCreate = ScopedBody(_.Study.Write, _.Web.Mobile) { _ ?=> me ?=>
@@ -463,7 +468,7 @@ final class Study(
       Ok.chunked(pgnSource.throttle(limit.studyDownload.perSecond, 1.second))
         .asAttachmentStream(s"${pgnDump.filename(study)}.pgn")
         .as(PGN)
-        .publicCache(pgnResultCache(study))
+        .publicCache(pgnResultCache(study, 15))
 
   def chapterPgn(id: StudyId, chapterId: StudyChapterId) = Open:
     doChapterPgn(id, chapterId, notFound, privateUnauthorizedFu, privateForbiddenFu)
@@ -493,7 +498,7 @@ final class Study(
             for
               flags = pgnDump.requestPgnFlags()
               pgn <- study.isRelay
-                .so(env.relay.pgnStream.ofChapter(sc, flags))
+                .so(env.relay.pgnExport.ofChapter(sc, flags))
                 .getOrElse(pgnDump.ofChapter(study, flags)(chapter))
               analysisJson <- getBool("analysisHeader").so:
                 chapterAnalysis(sc).map2: analysis =>
@@ -503,11 +508,12 @@ final class Study(
               res = Ok(pgn).asAttachment(filename)
               resWithAnalysis = analysisJson.fold(res): a =>
                 res.withHeaders("X-Lichess-Analysis" -> Json.stringify(a))
-            yield resWithAnalysis.publicCache(pgnResultCache(study))
+            yield resWithAnalysis.publicCache(pgnResultCache(study, 2))
           }(studyUnauthorized(study), studyForbidden(study))
         }
 
-  private def pgnResultCache(study: StudyModel) = Option.unless(study.isPrivate)(10.seconds)
+  private def pgnResultCache(study: StudyModel, seconds: Int) =
+    Option.unless(study.isPrivate)(seconds.seconds)
 
   def apiExportPgn(username: UserStr) = OpenOrScoped(_.Study.Read, _.Web.Mobile): ctx ?=>
     val name =
@@ -515,7 +521,7 @@ final class Study(
       then ctx.me.fold(UserName("me"))(_.username)
       else username.into(UserName)
     val userId = name.id
-    val isMe = ctx.me.exists(_.is(userId))
+    val isMe = ctx.is(userId)
     val makeStream = env.study.studyRepo
       .sourceByOwner(userId, isMe)
       .flatMapConcat(pgnDump.chaptersOf(_, _ => pgnDump.requestPgnFlags()))

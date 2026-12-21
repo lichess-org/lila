@@ -154,6 +154,15 @@ export function make(send: RoundSocketSend, ctrl: RoundController): RoundSocket 
         location.href = '/game/' + gameId;
       }
     },
+    simulScore(score) {
+      $(`.round__now-playing .now-playing a[href*="/${score.gameId}"]`).remove();
+      if (ctrl.data.simul?.id !== score.id) return;
+      const $header = $('.round__now-playing .simul');
+      $header.find('.win').text(`${score.wins} W`);
+      $header.find('.draw').text(`${score.draws} D`);
+      $header.find('.loss').text(`${score.losses} L`);
+      $header.find('.ongoing').text(`${score.ongoing}`);
+    },
     simulEnd(simul: Simul) {
       domDialog({
         closeButton: true,

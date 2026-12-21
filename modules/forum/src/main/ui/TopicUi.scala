@@ -95,7 +95,7 @@ final class TopicUi(helpers: Helpers, bits: ForumBits, postUi: PostUi)(
       replyBlocked: Boolean = false,
       plaintext: Boolean = false
   )(using ctx: Context) =
-    val isDiagnostic = categ.isDiagnostic && (canModCateg || ctx.me.exists(topic.isAuthor))
+    val isDiagnostic = categ.isDiagnostic && (canModCateg || ctx.userIs(topic.isAuthor))
     val headerText = if isDiagnostic then "Diagnostics" else topic.name
     val backUrl =
       if isDiagnostic && !canModCateg then routes.ForumCateg.index.url
@@ -149,7 +149,7 @@ final class TopicUi(helpers: Helpers, bits: ForumBits, postUi: PostUi)(
                     trans.site.joinTheTeamXToPost:
                       a(href := routes.Team.show(teamId))(trans.site.teamNamedX(teamLink(teamId, true)))
                 .orElse:
-                  if ctx.me.exists(_.isBot) then
+                  if ctx.userIs(_.isBot) then
                     stateInfo(Icon.NotAllowed)("Bots cannot post in the forum.").some
                   else if replyBlocked then
                     stateInfo(Icon.NotAllowed)(trans.ublog.youBlockedByBlogAuthor()).some
@@ -168,7 +168,7 @@ final class TopicUi(helpers: Helpers, bits: ForumBits, postUi: PostUi)(
                   button(cls := "button button-empty text off", dataIcon := Icon.Eye, bits.dataUnsub := "on"):
                     trans.site.unsubscribe()
                 ),
-              (canModCateg || ctx.me.exists(me => topic.isAuthor(me) && topic.open)).option(
+              (canModCateg || ctx.userIs(me => topic.isAuthor(me) && topic.open)).option(
                 postForm(action := routes.ForumTopic.close(categ.id, topic.slug))(
                   button(cls := "button button-empty button-red yes-no-confirm")(
                     if topic.closed then trans.site.reopen() else trans.site.close()
@@ -182,7 +182,7 @@ final class TopicUi(helpers: Helpers, bits: ForumBits, postUi: PostUi)(
                       span(title := trans.site.by.txt(usernameOrId(by)))("Unsticky")
                 )
               ,
-              (canModCateg || ctx.me.exists(topic.isAuthor)).option(deleteModal),
+              (canModCateg || ctx.userIs(topic.isAuthor)).option(deleteModal),
               canModCateg.option(relocateModal(categ))
             )
           ),

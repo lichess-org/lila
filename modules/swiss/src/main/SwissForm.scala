@@ -8,6 +8,7 @@ import play.api.data.*
 import play.api.data.Forms.*
 
 import lila.common.Form.{ *, given }
+import lila.core.i18n.{ I18nKey as trans, Translate }
 import lila.core.perm.Granter
 
 final class SwissForm(using mode: play.api.Mode):
@@ -110,13 +111,13 @@ object SwissForm:
     (120 to 480 by 60) ++ (600 to 2700 by 300) ++ (3000 to 10800 by 600)
   })
 
-  val clockLimitChoices = options(
-    LimitSeconds.raw(clockLimits),
-    l =>
-      s"${chess.Clock.Config(LimitSeconds(l), IncrementSeconds(0)).limitString}${
-          if l <= 1 then " minute" else " minutes"
-        }"
-  )
+  def clockLimitChoices(using Translate) =
+    options(
+      LimitSeconds.raw(clockLimits),
+      l =>
+        if l % 60 == 0 then trans.site.nbMinutes.pluralSameTxt(l / 60)
+        else trans.site.nbSeconds.pluralSameTxt(l)
+    )
 
   val roundIntervals: Seq[Int] =
     Seq(
@@ -142,16 +143,17 @@ object SwissForm:
       Swiss.RoundInterval.manual
     )
 
-  val roundIntervalChoices = options(
-    roundIntervals,
-    s =>
-      if s == Swiss.RoundInterval.auto then s"Automatic"
-      else if s == Swiss.RoundInterval.manual then s"Manually schedule each round"
-      else if s < 60 then s"$s seconds"
-      else if s < 3600 then s"${s / 60} minute(s)"
-      else if s < 24 * 3600 then s"${s / 3600} hour(s)"
-      else s"${s / 24 / 3600} days(s)"
-  )
+  def roundIntervalChoices(using Translate) =
+    options(
+      roundIntervals,
+      s =>
+        if s == Swiss.RoundInterval.auto then trans.study.automatic.txt()
+        else if s == Swiss.RoundInterval.manual then trans.swiss.roundsAreStartedManually.txt()
+        else if s < 60 then trans.site.nbSeconds.pluralSameTxt(s)
+        else if s < 3600 then trans.site.nbMinutes.pluralSameTxt(s / 60)
+        else if s < 24 * 3600 then trans.site.nbHours.pluralSameTxt(s / 3600)
+        else trans.site.nbDays.pluralSameTxt(s / (24 * 3600))
+    )
 
   val chatForChoices = List(
     Swiss.ChatFor.NONE -> "No chat",

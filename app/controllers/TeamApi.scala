@@ -132,7 +132,7 @@ final class TeamApi(env: Env, apiC: => Api) extends LilaController(env):
 
   private def WithOwnedTeamEnabled(teamId: TeamId, perm: TeamSecurity.Permission.Selector)(
       f: TeamModel => Fu[ApiResult]
-  )(using Me): Fu[Result] =
+  )(using Context, Me): Fu[Result] =
     api
       .teamEnabled(teamId)
       .flatMap:

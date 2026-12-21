@@ -116,7 +116,7 @@ final class Ublog(env: Env) extends LilaController(env):
       ctx: Context
   ): Fu[Result] =
     WithBlogOf(u): (user, blog) =>
-      if !ctx.me.exists(env.ublog.api.canBlog) then
+      if !ctx.userIs(env.ublog.api.canBlog) then
         Unauthorized.page:
           views.site.message.notYet:
             "Please play a few games and wait 2 days before you can create blog posts."

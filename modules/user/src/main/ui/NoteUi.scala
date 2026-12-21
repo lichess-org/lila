@@ -45,7 +45,7 @@ final class NoteUi(helpers: Helpers)(using NetDomain):
           note.dox.option("dox "),
           if Granter.opt(_.ModNote) then pastMomentServer(note.date)
           else momentFromNow(note.date),
-          (ctx.me.exists(note.isFrom) && !note.mod).option(
+          (ctx.userIs(note.isFrom) && !note.mod).option(
             frag(
               br,
               postForm(action := routes.User.deleteNote(note._id))(

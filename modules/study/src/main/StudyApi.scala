@@ -129,36 +129,34 @@ final class StudyApi(
 
   def importGame(
       data: StudyMaker.ImportGame,
-      user: User,
       withRatings: Boolean
-  ): Fu[Option[Study.WithChapter]] = data.form.as match
+  )(using me: Me): Fu[Option[Study.WithChapter]] = data.form.as match
     case StudyForm.importGame.As.NewStudy =>
-      create(data, user, withRatings).addEffect:
+      create(data, withRatings).addEffect:
         _.so: sc =>
           Bus.pub(hub.StartStudy(sc.study.id))
     case StudyForm.importGame.As.ChapterOf(studyId) =>
       byId(studyId)
         .flatMap:
-          case Some(study) if study.canContribute(user.id) =>
+          case Some(study) if study.canContribute(me.userId) =>
             allow:
               addSingleChapter(
                 studyId = study.id,
                 data = data.form.toChapterData,
                 sticky = study.settings.sticky,
                 withRatings
-              )(Who(user.id, Sri(""))) >> byIdWithLastChapter(studyId)
+              )(Who(me.userId, Sri(""))) >> byIdWithLastChapter(studyId)
             .rescue: _ =>
               fuccess(none)
           case _ => fuccess(none)
-        .orElse(importGame(data.copy(form = data.form.copy(asStr = none)), user, withRatings))
+        .orElse(importGame(data.copy(form = data.form.copy(asStr = none)), withRatings))
 
   def create(
       data: StudyMaker.ImportGame,
-      user: User,
       withRatings: Boolean,
       transform: Study => Study = identity
-  ): Fu[Option[Study.WithChapter]] = for
-    pre <- studyMaker(data, user, withRatings)
+  )(using me: Me): Fu[Option[Study.WithChapter]] = for
+    pre <- studyMaker(data, withRatings)
     chapter <- linkGameAnalysis(pre.chapter)
     sc = pre.copy(study = transform(pre.study), chapter = chapter)
     _ <- chapterRepo.insert(sc.chapter)
@@ -181,7 +179,7 @@ final class StudyApi(
 
   def create(data: StudyForm.FormData)(using Me): Fu[Study.WithChapter] =
     for
-      sc = studyMaker(data).focus(_.study.flair).replace(data.flair.flatMap(flairApi.find))
+      sc = studyMaker(data).focus(_.study.flair).replace(data.flair.flatMap(flairApi.set))
       _ <- chapterRepo.insert(sc.chapter)
       _ <- studyRepo.insert(sc.study)
     yield sc
@@ -843,21 +841,24 @@ final class StudyApi(
   def editStudy(studyId: StudyId, data: StudyForm.FormData)(who: Who) =
     sequenceStudy(studyId): study =>
       canActAsOwner(study, who.u).flatMap: asOwner =>
-        asOwner
-          .option(data.settings)
-          .so: settings =>
-            val newStudy = study
-              .copy(
-                name = data.studyName | study.name,
-                flair = data.flair.flatMap(flairApi.find),
-                settings = settings,
-                visibility = data.visibility,
-                description = settings.description.option:
-                  study.description.filter(_.nonEmpty) | "-"
-              )
-            (newStudy != study).so:
-              for _ <- studyRepo.updateSomeFields(newStudy)
-              yield sendTo(study.id)(_.reloadAll)
+        userApi
+          .me(who.u)
+          .flatMapz: me =>
+            given Me = me
+            asOwner
+              .option(data.settings)
+              .so: settings =>
+                val newStudy = study.copy(
+                  name = data.studyName | study.name,
+                  flair = data.flair.flatMap(flairApi.set),
+                  settings = settings,
+                  visibility = data.visibility,
+                  description = settings.description.option:
+                    study.description.filter(_.nonEmpty) | "-"
+                )
+                (newStudy != study).so:
+                  for _ <- studyRepo.updateSomeFields(newStudy)
+                  yield sendTo(study.id)(_.reloadAll)
 
   def delete(study: Study) =
     sequenceStudy(study.id): study =>

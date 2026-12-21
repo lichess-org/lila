@@ -106,7 +106,7 @@ final class User(
           if isGrantedOpt(_.UserModView) then 0
           else if env.socket.isOnline.exec(u.id) then 1
           else 2
-        userShowHtmlRateLimit.knownProxy(rateLimited, cost = cost):
+        userShowHtmlRateLimit.knownProxy(cost, rateLimited):
           for
             as <- fetchActivity
             nbs <- showActivityAndGames

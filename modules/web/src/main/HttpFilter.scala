@@ -132,9 +132,7 @@ private object HttpFilter:
   private def logger = lila.log("http")
 
   def apiAgent(req: Req, client: ClientName): Option[String] =
-    val isApiAgent = !client.isMobile && !client.isLichobile && {
-      HTTPRequest.isApi(req) || req.path.endsWith(".pgn")
-    }
+    val isApiAgent = !client.isMobile && !client.isLichobile && HTTPRequest.isApiOrPgn(req)
     isApiAgent.option:
       val ua = apiAgentFromUa(HTTPRequest.userAgent(req))
       (ua == "mozilla").so(HTTPRequest.origin(req).map(apiAgentFromOrigin)) | ua
