@@ -182,7 +182,7 @@ function onListUpdate({ chapters, members, redraw }: StudyCtrl, vnode: VNode) {
         },
         onMove: e => {
           const group: HTMLElement[] = vData.dragged ?? [];
-          if (group.length < 2) return;
+          if (group.length < 2) return true;
           // move the block until the grabbed chapter reaches the hovered one, instead of letting sortable do it
           const rows = Array.from(el.children);
           const steps = rows.indexOf(e.related) - rows.indexOf(e.dragged);
