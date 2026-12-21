@@ -11,6 +11,39 @@ import type { RoundData } from '../interfaces';
 
 export const pieceRoles: Exclude<Role, 'king'>[] = ['pawn', 'knight', 'bishop', 'rook', 'queen'];
 
+type PocketPiece = { color: Color; role: Role };
+
+let activeCursor: string | undefined;
+// the piece armed by a plain click on the pocket, as opposed to a held number key
+let clickDropPiece: PocketPiece | undefined;
+
+function setCursor(cursor?: string) {
+  if (activeCursor) document.body.classList.remove(activeCursor);
+  activeCursor = cursor;
+  if (cursor) document.body.classList.add(cursor);
+}
+
+function armDrop(ctrl: RoundController, piece?: PocketPiece) {
+  setDropMode(ctrl.chessground.state, piece);
+  setCursor(piece && `cursor-${piece.color}-${piece.role}`);
+}
+
+function disarmDrop(ctrl: RoundController) {
+  cancelDropMode(ctrl.chessground.state);
+  setCursor(undefined);
+}
+
+function eventPos(e: MouchEvent): [number, number] | undefined {
+  const touch = e.touches?.[0];
+  if (touch) return [touch.clientX, touch.clientY];
+  if (typeof e.clientX === 'number' && typeof e.clientY === 'number') return [e.clientX, e.clientY];
+  return undefined;
+}
+
+// A plain click (no movement) arms drop mode on this piece, so the next click on the
+// board drops it there - matching lishogi.org/pychess.org pocket behavior. An actual
+// drag (movement past the board's own drag threshold) falls back to the previous
+// drag-and-drop behavior.
 export function drag(ctrl: RoundController, e: MouchEvent): void {
   if (e.button !== undefined && e.button !== 0) return; // only touch or left click
   if (ctrl.replaying() || !ctrl.isPlaying()) return;
@@ -21,7 +54,44 @@ export function drag(ctrl: RoundController, e: MouchEvent): void {
   if (!role || !color || number === '0') return;
   e.stopPropagation();
   e.preventDefault();
-  dragNewPiece(ctrl.chessground.state, { color, role }, e);
+
+  if (clickDropPiece && clickDropPiece.color === color && clickDropPiece.role === role) {
+    clickDropPiece = undefined;
+    disarmDrop(ctrl);
+    return;
+  }
+
+  const start = eventPos(e);
+  const threshold = ctrl.chessground.state.draggable.distance || 3;
+  let moved = false;
+
+  const unbind = () => {
+    document.removeEventListener('mousemove', onMove as EventListener);
+    document.removeEventListener('touchmove', onMove as EventListener);
+    document.removeEventListener('mouseup', onUp);
+    document.removeEventListener('touchend', onUp);
+  };
+  const onMove = (moveEv: MouchEvent) => {
+    const pos = eventPos(moveEv);
+    if (!start || !pos) return;
+    const dx = pos[0] - start[0];
+    const dy = pos[1] - start[1];
+    if (dx * dx + dy * dy < threshold * threshold) return;
+    moved = true;
+    unbind();
+    dragNewPiece(ctrl.chessground.state, { color, role }, moveEv);
+  };
+  const onUp = () => {
+    unbind();
+    if (!moved) {
+      clickDropPiece = { color, role };
+      armDrop(ctrl, clickDropPiece);
+    }
+  };
+  document.addEventListener('mousemove', onMove as EventListener);
+  document.addEventListener('touchmove', onMove as EventListener);
+  document.addEventListener('mouseup', onUp);
+  document.addEventListener('touchend', onUp);
 }
 
 let dropWithKey = false;
@@ -63,10 +133,7 @@ export const crazyKeys: Array<number> = [];
 export function init(ctrl: RoundController): void {
   const k = site.mousetrap;
 
-  let activeCursor: string | undefined;
-
   const setDrop = () => {
-    if (activeCursor) document.body.classList.remove(activeCursor);
     if (crazyKeys.length > 0) {
       const role = pieceRoles[crazyKeys[crazyKeys.length - 1] - 1];
       const color = ctrl.data.player.color;
@@ -74,13 +141,8 @@ export function init(ctrl: RoundController): void {
       if (!crazyData) return;
 
       const nb = crazyData.pockets[color === 'white' ? 0 : 1][role];
-      setDropMode(ctrl.chessground.state, nb ? { color, role } : undefined);
-      activeCursor = `cursor-${color}-${role}`;
-      document.body.classList.add(activeCursor);
-    } else {
-      cancelDropMode(ctrl.chessground.state);
-      activeCursor = undefined;
-    }
+      armDrop(ctrl, nb ? { color, role } : undefined);
+    } else if (!clickDropPiece) disarmDrop(ctrl);
   };
 
   // This case is needed if the pocket piece becomes available while
@@ -90,8 +152,16 @@ export function init(ctrl: RoundController): void {
   // chessground.setDropMove(state, undefined) is called, which means
   // clicks on the board will not drop a piece.
   // If the piece becomes available, we call into chessground again.
+  //
+  // A piece armed by a plain click has no keyup to disarm it, so clear it
+  // once a ply has happened (either it was just dropped, or the position
+  // moved on and the click-armed piece should not stay valid).
   pubsub.on('ply', () => {
     if (crazyKeys.length > 0) setDrop();
+    else if (clickDropPiece) {
+      clickDropPiece = undefined;
+      disarmDrop(ctrl);
+    }
   });
 
   for (let i = 1; i <= 5; i++) {
