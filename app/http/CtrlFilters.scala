@@ -27,9 +27,6 @@ trait CtrlFilters(using Executor) extends ControllerHelpers with ResponseBuilder
   def WithProxy[A](res: IsProxy ?=> Fu[A])(using req: Req): Fu[A] =
     env.security.ip2proxy.ofReq(req).flatMap(res(using _))
 
-  def WithProxyIfAnon[A](res: IsProxy ?=> Fu[A])(using ctx: Context): Fu[A] =
-    if ctx.isAnon then WithProxy(res) else res(using IsProxy.empty)
-
   def couldBeEnum(using ctx: Context): Fu[Boolean] =
     if ctx.isAuth then fuFalse
     else env.security.ip2proxy.ofReq(ctx.req).dmap(_.couldBeEnum)

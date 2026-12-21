@@ -59,7 +59,7 @@ final class Study(
                 )
               yield res
             case Some(clean) =>
-              limit.enumeration.search(pageCost(page), rateLimited):
+              apiGetLimit(pageCost(page), rateLimited):
                 env
                   .studySearch(clean.take(100), order | StudyOrder.relevant, page)
                   .flatMap: pag =>

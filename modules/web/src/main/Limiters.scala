@@ -33,7 +33,7 @@ final class Limiters(using Executor, lila.core.config.RateLimit):
 
     val anonLimiter: ReqLimiter = anon.fold(
       credits =>
-        val asnLimit = RateLimit[ASN](credits * 10 * 5, period, s"$key.asn")
+        val asnLimit = RateLimit[ASN](200, 3.minutes, s"$key.asn")
         val ipLimit = RateLimit[IpAddress](credits * 10, period, s"$key.anon")
         (cost, limited) =>
           compute =>
@@ -219,13 +219,6 @@ final class Limiters(using Executor, lila.core.config.RateLimit):
   val teamKick =
     RateLimit.composite[MyId](key = "team.kick.api.user")(("fast", 10, 2.minutes), ("slow", 50, 1.day))
 
-  def userProfileLimiter(rateLimited: => FuResult)(using
-      me: Option[Me]
-  )(using IsProxy, Context)(op: => FuResult): FuResult =
-    val myCost = if Granter.opt(_.UserModView) then 0 else 1
-    enumeration.userProfile(myCost, rateLimited):
-      anyPageByUser.option(me.map(_.myId), rateLimited, myCost)(op)
-
   object relay:
 
     val roundCreate = combine(
@@ -257,33 +250,3 @@ final class Limiters(using Executor, lila.core.config.RateLimit):
         case None => anon(ctx.ip)
         case Some(me) if me.isVerified => verified(me.userId)
         case Some(me) => auth(me.userId)
-
-  object enumeration:
-
-    private val maxCost = 3
-
-    private val openingLimiter = RateLimit[ASN](15 * maxCost, 1.minute, "opening.byKeyAndMoves.proxy")
-    def opening[A]: AsnLimit = asnLimit(openingLimiter)
-
-    private val userProfileLimiter = RateLimit[ASN](60 * maxCost, 1.minute, "user.profile.page.proxy")
-    def userProfile[A]: AsnLimit = asnLimit(userProfileLimiter)
-
-    private val searchLimiter = RateLimit[ASN](15 * maxCost, 1.minute, "search.proxy")
-    def search[A]: AsnLimit = asnLimit(searchLimiter)
-
-    private val cloudEvalLimiter = RateLimit[ASN](30 * maxCost, 1.minute, "cloudEval.proxy")
-    def cloudEval[A]: AsnLimit = asnLimit(cloudEvalLimiter)
-
-    private type AsnLimit = (IsProxy, Context) ?=> ReqLimiter
-
-    private def asnLimit(limiter: RateLimiter[ASN]): AsnLimit =
-      (proxy, ctx) ?=>
-        (reqCost, default) =>
-          f =>
-            if proxy.no || ctx.isAuth || HTTPRequest.ipTier(ctx.req).yes then f
-            else HTTPRequest.asn(ctx.req).fold(f)(asn => limiter(asn, default, defaultCost * reqCost)(f))
-
-    private def defaultCost(using proxy: IsProxy): Int =
-      if proxy.isFloodish then maxCost
-      else if proxy.isVpn then 1
-      else 0
