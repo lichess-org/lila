@@ -201,12 +201,19 @@
   <string name="correspondence">Krogadoù war hir dermen</string>
   <string name="daysPerTurn">Deizioù dre fiñvadenn</string>
   <string name="oneDay">Un deiz</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s deiz</item>
-    <item quantity="two">%s zeiz</item>
-    <item quantity="few">%s deiz</item>
-    <item quantity="many">%s deiz</item>
-    <item quantity="other">%s deiz</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s eilenn</item>
+    <item quantity="two">%s eilenn</item>
+    <item quantity="few">%s eilenn</item>
+    <item quantity="many">%s eilenn</item>
+    <item quantity="other">%s eilenn</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s vunutenn</item>
+    <item quantity="two">%s vunutenn</item>
+    <item quantity="few">%s munutenn</item>
+    <item quantity="many">%s munutenn</item>
+    <item quantity="other">%s munutenn</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s eur</item>
@@ -215,12 +222,12 @@
     <item quantity="many">%s eur</item>
     <item quantity="other">%s eur</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s vunutenn</item>
-    <item quantity="two">%s vunutenn</item>
-    <item quantity="few">%s munutenn</item>
-    <item quantity="many">%s munutenn</item>
-    <item quantity="other">%s munutenn</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s deiz</item>
+    <item quantity="two">%s zeiz</item>
+    <item quantity="few">%s deiz</item>
+    <item quantity="many">%s deiz</item>
+    <item quantity="other">%s deiz</item>
   </plurals>
   <string name="time">Amzer</string>
   <string name="rating">Renkad</string>
@@ -848,13 +855,6 @@
   <string name="reviewWhiteMistakes">Studiañ fazioù ar re wenn</string>
   <string name="reviewBlackMistakes">Studiañ fazioù ar re zu</string>
   <string name="advantage">Splet</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s eilenn</item>
-    <item quantity="two">%s eilenn</item>
-    <item quantity="few">%s eilenn</item>
-    <item quantity="many">%s eilenn</item>
-    <item quantity="other">%s eilenn</item>
-  </plurals>
   <string name="opening">Digoradur</string>
   <string name="middlegame">Kreiz ar bartienn</string>
   <string name="endgame">Fin ar c\'hrogad</string>

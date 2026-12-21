@@ -146,13 +146,17 @@
   <string name="correspondence">Correspondentia</string>
   <string name="daysPerTurn">Dies per torno</string>
   <string name="oneDay">Un die</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s dies</item>
-    <item quantity="other">%s dies</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s secunda</item>
+    <item quantity="other">%s secundas</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s horas</item>
     <item quantity="other">%s horas</item>
+  </plurals>
+  <plurals name="nbDays">
+    <item quantity="one">%s dies</item>
+    <item quantity="other">%s dies</item>
   </plurals>
   <string name="time">Tempore</string>
   <string name="rating">Classification</string>
@@ -656,10 +660,6 @@
   <string name="reviewWhiteMistakes">Revider le errores del blanco</string>
   <string name="reviewBlackMistakes">Revider le errores del nigro</string>
   <string name="advantage">Avantage</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s secunda</item>
-    <item quantity="other">%s secundas</item>
-  </plurals>
   <string name="opening">Initio de joco</string>
   <string name="middlegame">Medio del joco</string>
   <string name="endgame">Fin del joco</string>

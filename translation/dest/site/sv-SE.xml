@@ -206,17 +206,21 @@
   <string name="correspondence">Korrespondens</string>
   <string name="daysPerTurn">Dagar per drag</string>
   <string name="oneDay">En dag</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s dag</item>
-    <item quantity="other">%s dagar</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s sekund</item>
+    <item quantity="other">%s sekunder</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s minut</item>
+    <item quantity="other">%s minuter</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s timme</item>
     <item quantity="other">%s timmar</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minut</item>
-    <item quantity="other">%s minuter</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s dag</item>
+    <item quantity="other">%s dagar</item>
   </plurals>
   <string name="time">Tid</string>
   <string name="rating">Rating</string>
@@ -878,10 +882,6 @@
   <string name="reviewWhiteMistakes">Granska vits misstag</string>
   <string name="reviewBlackMistakes">Granska svarts misstag</string>
   <string name="advantage">Fördel</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s sekund</item>
-    <item quantity="other">%s sekunder</item>
-  </plurals>
   <string name="opening">Öppning</string>
   <string name="middlegame">Mittparti</string>
   <string name="endgame">Slutspel</string>

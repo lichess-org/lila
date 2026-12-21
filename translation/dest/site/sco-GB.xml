@@ -190,17 +190,17 @@
   <string name="correspondence">Lang-Screedit Chess</string>
   <string name="daysPerTurn">Days per turn</string>
   <string name="oneDay">Wan day</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s day</item>
-    <item quantity="other">%s days</item>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s meenit</item>
+    <item quantity="other">%s meenits</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s oor</item>
     <item quantity="other">%s oors</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s meenit</item>
-    <item quantity="other">%s meenits</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s day</item>
+    <item quantity="other">%s days</item>
   </plurals>
   <string name="time">Time</string>
   <string name="rating">Gree</string>

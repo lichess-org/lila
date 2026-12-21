@@ -218,17 +218,21 @@
   <string name="correspondence">Korrespondencë</string>
   <string name="daysPerTurn">Ditë për lëvizje</string>
   <string name="oneDay">Një ditë</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s ditë</item>
-    <item quantity="other">%s ditë</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s sekondë</item>
+    <item quantity="other">%s sekonda</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s minutë</item>
+    <item quantity="other">%s minuta</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s orë</item>
     <item quantity="other">%s orë</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minutë</item>
-    <item quantity="other">%s minuta</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s ditë</item>
+    <item quantity="other">%s ditë</item>
   </plurals>
   <string name="time">Koha</string>
   <string name="rating">Vlerësimi</string>
@@ -898,10 +902,6 @@ Shokë që po luajnë: %2$s</string>
   <string name="reviewWhiteMistakes">Shqyrtoni gabimet e të bardhit</string>
   <string name="reviewBlackMistakes">Shqyrtoni gabimet e të ziut</string>
   <string name="advantage">Avantazh</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s sekondë</item>
-    <item quantity="other">%s sekonda</item>
-  </plurals>
   <string name="opening">Hapje</string>
   <string name="middlegame">Lojë e mesme</string>
   <string name="endgame">Fund loje</string>

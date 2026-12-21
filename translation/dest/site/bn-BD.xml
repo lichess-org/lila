@@ -218,17 +218,21 @@
   <string name="correspondence">দীর্ঘ খেলা</string>
   <string name="daysPerTurn">প্রতিটি চালের জন্য বরাদ্দ দিন</string>
   <string name="oneDay">একদিন</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s দিন</item>
-    <item quantity="other">%s দিনগুলো</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s সেকেন্ড</item>
+    <item quantity="other">%s সেকেন্ড</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s মিনিট</item>
+    <item quantity="other">%s মিনিট</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s ঘন্টা</item>
     <item quantity="other">%s ঘন্টা</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s মিনিট</item>
-    <item quantity="other">%s মিনিট</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s দিন</item>
+    <item quantity="other">%s দিনগুলো</item>
   </plurals>
   <string name="time">সময়</string>
   <string name="rating">অনুপাত</string>
@@ -856,10 +860,6 @@
   <string name="reviewWhiteMistakes">সাদার ভুল পর্যালোচনা</string>
   <string name="reviewBlackMistakes">কালোর ভুল পর্যালোচনা</string>
   <string name="advantage">সুবিধা</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s সেকেন্ড</item>
-    <item quantity="other">%s সেকেন্ড</item>
-  </plurals>
   <string name="opening">উদ্বোধন</string>
   <string name="middlegame">মাধ্যমখেলা</string>
   <string name="endgame">খেলাশেষ</string>

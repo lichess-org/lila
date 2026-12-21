@@ -192,17 +192,21 @@
   <string name="correspondence">Хат-хабарлы</string>
   <string name="daysPerTurn">Күн бір жүріске</string>
   <string name="oneDay">Бір күн</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s күн</item>
-    <item quantity="other">%s күн</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s секунд</item>
+    <item quantity="other">%s секунд</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s минут</item>
+    <item quantity="other">%s минут</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s сағат</item>
     <item quantity="other">%s сағат</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s минут</item>
-    <item quantity="other">%s минут</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s күн</item>
+    <item quantity="other">%s күн</item>
   </plurals>
   <string name="time">Уақыт</string>
   <string name="rating">Рейтинг</string>
@@ -815,10 +819,6 @@
   <string name="reviewWhiteMistakes">Ақтардың қателерін қарау</string>
   <string name="reviewBlackMistakes">Қаралардың қателерін қарау</string>
   <string name="advantage">Басымдылық</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s секунд</item>
-    <item quantity="other">%s секунд</item>
-  </plurals>
   <string name="opening">Бастау</string>
   <string name="middlegame">Ойын ортасы</string>
   <string name="endgame">Ойынсоңы</string>

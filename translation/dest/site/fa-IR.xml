@@ -3,7 +3,7 @@
   <string name="challengeAFriend" comment="be mindful how 'friend' translates in gendered languages. look for a more neutral term if there's an issue, or base your translation on a different phrase like 'invite to a game'. keep it short and convey the button's meaning without offense.">دعوت به بازی</string>
   <string name="playAgainstComputer">بازی مقابلِ رایانه</string>
   <string name="gameMode">حالتِ بازی</string>
-  <string name="createLobbyGame">ایجاد بازی در لابی</string>
+  <string name="createLobbyGame">ایجاد بازی در سَرسَرا</string>
   <string name="toInviteSomeoneToPlayGiveThisUrl">برای دعوت یک نفر به بازی، این آدرس را به او بدهید</string>
   <string name="gameOver">پایان بازی</string>
   <string name="waitingForOpponent">در انتظار حریف</string>
@@ -221,17 +221,21 @@
   <string name="correspondence">مکاتبه‌ای</string>
   <string name="daysPerTurn">روز برای هر حرکت</string>
   <string name="oneDay">یک روز</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s روز</item>
-    <item quantity="other">%s روز</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s ثانیه</item>
+    <item quantity="other">%s ثانیه</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s دقیقه</item>
+    <item quantity="other">%s دقیقه</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s ساعت</item>
     <item quantity="other">%s ساعت</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s دقیقه</item>
-    <item quantity="other">%s دقیقه</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s روز</item>
+    <item quantity="other">%s روز</item>
   </plurals>
   <string name="time">زمان</string>
   <string name="rating">درجه‌بندی</string>
@@ -337,6 +341,10 @@
   <string name="incrementInSeconds">پاداش زمانی(به ثانیه)</string>
   <string name="freeOnlineChess">شطرنج بَرخط رایگان</string>
   <plurals name="nbRated">
+    <item quantity="one">%s بازی رسمی</item>
+    <item quantity="other">%s بازی رسمی</item>
+  </plurals>
+  <plurals name="nbRatedGames">
     <item quantity="one">%s بازی رسمی</item>
     <item quantity="other">%s بازی رسمی</item>
   </plurals>
@@ -911,10 +919,6 @@
   <string name="reviewWhiteMistakes">بررسی اشتباهات سفید</string>
   <string name="reviewBlackMistakes">بررسی اشتباهات سیاه</string>
   <string name="advantage">برتری</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s ثانیه</item>
-    <item quantity="other">%s ثانیه</item>
-  </plurals>
   <string name="opening">گشایش</string>
   <string name="middlegame">وسط بازی</string>
   <string name="endgame">آخربازی</string>

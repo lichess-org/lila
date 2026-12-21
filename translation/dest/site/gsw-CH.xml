@@ -221,17 +221,21 @@ Au vum Erschtelle vu mehrere Konte wird dringend abgrate - übermässigs Multiko
   <string name="correspondence">Fernschach</string>
   <string name="daysPerTurn">Täg pro Zug</string>
   <string name="oneDay">Ein Tag</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s Tag</item>
-    <item quantity="other">%s Täg</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s Sekunde</item>
+    <item quantity="other">%s Sekunde</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s Minute</item>
+    <item quantity="other">%s Minute</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s Schtund</item>
     <item quantity="other">%s Schtunde</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s Minute</item>
-    <item quantity="other">%s Minute</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s Tag</item>
+    <item quantity="other">%s Täg</item>
   </plurals>
   <string name="time">Zit</string>
   <string name="rating">Wertig</string>
@@ -918,10 +922,6 @@ gits nöd und es isch nie g\'wertet.</string>
   <string name="reviewWhiteMistakes">Fähler vu Wiss werded prüeft</string>
   <string name="reviewBlackMistakes">Fähler vu Schwarz werded prüeft</string>
   <string name="advantage">Vorteil</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s Sekunde</item>
-    <item quantity="other">%s Sekunde</item>
-  </plurals>
   <string name="opening">Eröffnig</string>
   <string name="middlegame">Mittelschpil</string>
   <string name="endgame">Ändschpil</string>

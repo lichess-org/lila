@@ -103,14 +103,17 @@
   <string name="correspondence">Ҫыру ҫӳретни</string>
   <string name="daysPerTurn">Пӗрре ҫӳрессишӗн вӑхӑт</string>
   <string name="oneDay">Пӗр кун</string>
-  <plurals name="nbDays">
-    <item quantity="other">%s кун</item>
+  <plurals name="nbSeconds">
+    <item quantity="other">%s ҫеккунт</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="other">%s минут</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="other">%s сехет</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="other">%s минут</item>
+  <plurals name="nbDays">
+    <item quantity="other">%s кун</item>
   </plurals>
   <string name="time">Вӑхӑт</string>
   <string name="rating">Рейтинг</string>
@@ -436,9 +439,6 @@
     <item quantity="other">1-ш хускану тумашкӑн  %s ҫ йулчӗ</item>
   </plurals>
   <string name="practiceWithComputer">Машинпа практикӑла</string>
-  <plurals name="nbSeconds">
-    <item quantity="other">%s ҫеккунт</item>
-  </plurals>
   <string name="opening">Пуҫӑнни</string>
   <string name="endgame">Ендшпил</string>
   <string name="sorry">Каҫар :(</string>

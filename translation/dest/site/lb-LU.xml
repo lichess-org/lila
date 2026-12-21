@@ -207,17 +207,21 @@
   <string name="correspondence">Fernschach</string>
   <string name="daysPerTurn">Deeg pro Zuch</string>
   <string name="oneDay">Een Dag</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s Dag</item>
-    <item quantity="other">%s Deeg</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s Sekonn</item>
+    <item quantity="other">%s Sekonnen</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s Minutt</item>
+    <item quantity="other">%s Minutten</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s Stonn</item>
     <item quantity="other">%s Stonnen</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s Minutt</item>
-    <item quantity="other">%s Minutten</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s Dag</item>
+    <item quantity="other">%s Deeg</item>
   </plurals>
   <string name="time">Zäit</string>
   <string name="rating">Wäertung</string>
@@ -858,10 +862,6 @@ Kolleegen am Spillen: %2$s</string>
   <string name="reviewWhiteMistakes">Feeler vun Wäiss iwwerpréifen</string>
   <string name="reviewBlackMistakes">Feeler vun Schwaarz iwwerpréifen</string>
   <string name="advantage">Virdeel</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s Sekonn</item>
-    <item quantity="other">%s Sekonnen</item>
-  </plurals>
   <string name="opening">Eröffnung</string>
   <string name="middlegame">Mëttelspill</string>
   <string name="endgame">Endspill</string>

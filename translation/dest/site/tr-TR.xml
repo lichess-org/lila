@@ -220,17 +220,21 @@
   <string name="correspondence">Yazışma</string>
   <string name="daysPerTurn">Hamle başına gün</string>
   <string name="oneDay">Bir gün</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s gün</item>
-    <item quantity="other">%s gün</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s saniye</item>
+    <item quantity="other">%s saniye</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s dakika</item>
+    <item quantity="other">%s dakika</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s saat</item>
     <item quantity="other">%s saat</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s dakika</item>
-    <item quantity="other">%s dakika</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s gün</item>
+    <item quantity="other">%s gün</item>
   </plurals>
   <string name="time">Zaman</string>
   <string name="rating">Puan</string>
@@ -338,6 +342,10 @@
   <plurals name="nbRated">
     <item quantity="one">%s puanlı</item>
     <item quantity="other">%s dereceli</item>
+  </plurals>
+  <plurals name="nbRatedGames">
+    <item quantity="one">%s puanlı oyun</item>
+    <item quantity="other">%s puanlı oyun</item>
   </plurals>
   <plurals name="nbWins">
     <item quantity="one">%s galibiyet</item>
@@ -910,10 +918,6 @@ Oynayan arkadaşlar: %2$s</string>
   <string name="reviewWhiteMistakes">Beyazın hatalarını gözden geçirin</string>
   <string name="reviewBlackMistakes">Siyahın hatalarını gözden geçirin</string>
   <string name="advantage">Avantaj</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s saniye</item>
-    <item quantity="other">%s saniye</item>
-  </plurals>
   <string name="opening">Açılış</string>
   <string name="middlegame">Oyun ortası</string>
   <string name="endgame">Oyun sonu</string>
