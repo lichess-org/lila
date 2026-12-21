@@ -99,6 +99,14 @@ object Streamer:
 
   given UserIdOf[Streamer] = _.id.userId
 
+  case class Channels(
+      @Key("_id") id: Id,
+      youtube: Option[String],
+      twitch: Option[lila.streamer.Twitch.TwitchId]
+  )
+  object Channels:
+    given OWrites[Channels] = Json.writes
+
   val maxNameLength = 30
 
   object imageDimensions:
@@ -200,3 +208,4 @@ private object BsonHandlers:
   given BSONDocumentHandler[Streamer.Twitch] = Macros.handler
   given BSONDocumentHandler[Streamer.Approval] = Macros.handler
   given BSONDocumentHandler[Streamer] = Macros.handler
+  given BSONDocumentReader[Streamer.Channels] = Macros.reader
