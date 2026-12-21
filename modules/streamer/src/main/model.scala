@@ -101,6 +101,7 @@ object Streamer:
 
   case class Channels(
       @Key("_id") id: Id,
+      tier: Int,
       youtube: Option[String],
       twitch: Option[lila.streamer.Twitch.TwitchId]
   )
