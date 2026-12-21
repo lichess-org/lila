@@ -18,7 +18,7 @@ final class Limiters(using Executor, lila.core.config.RateLimit):
 
   private given (using ctx: lila.core.Context): Req = ctx.req
 
-  def authOrAsnIp(key: String)(period: FiniteDuration, credits: Credits)(using
+  def authOrAsnIp(key: String)(credits: Credits, period: FiniteDuration)(using
       reqProxy: ReqProxy
   ): ReqLimiter =
 
@@ -30,7 +30,7 @@ final class Limiters(using Executor, lila.core.config.RateLimit):
     val authLimiter = RateLimit[UserId](credits * 10, period, s"$key.auth")
 
     val anonLimiter: ReqLimiter =
-      val strategy = defaultRateLimitStrategy
+      val strategy = lila.common.constants.defaultRateLimitStrategy
       val asnLimit = RateLimit[ASN](200, 3.minutes, s"$key.asn")
       val ipLimit = RateLimit[IpAddress](credits * 10, period, s"$key.anon")
       (cost, limited) =>
@@ -55,20 +55,6 @@ final class Limiters(using Executor, lila.core.config.RateLimit):
           ctx.me match
             case Some(me) => authLimiter(me.userId, limited, cost * authCost)(compute)
             case None => anonLimiter(cost, limited)(compute)
-
-  // https://blog.ip2location.com/knowledge-base/what-are-the-proxy-types-supported-in-ip2proxy/
-  private val defaultRateLimitStrategy: IsProxy => Float =
-    case IsProxy.vpn => 3
-    case IsProxy.privacy => 3
-    case IsProxy.tor => 4
-    case IsProxy.server => 1.5f
-    case IsProxy.enterprise => 1.5f
-    case IsProxy.public => 5
-    case IsProxy.web => 3
-    case IsProxy.search => 0.5f
-    case IsProxy.residential => 3
-    case IsProxy.http1 => 2
-    case _ => 1
 
   object GlobalConcurrencyLimitPerIP:
 

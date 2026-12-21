@@ -176,7 +176,7 @@ final class Api(env: Env, gameC: => Game) extends LilaController(env):
         source => jsOptToNdJson(ndJson.addKeepAlive(source))
       )
 
-  private val cloudEvalApiLimit = limit.authOrAsnIp("cloudEval.api")(1.day, 3_000)
+  private val cloudEvalApiLimit = limit.authOrAsnIp("cloudEval.api")(3_000, 1.day)
 
   val cloudEval = AnonOrScoped():
     cloudEvalApiLimit(1, rateLimited):

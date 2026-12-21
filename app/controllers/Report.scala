@@ -147,8 +147,7 @@ final class Report(env: Env, userC: => User, modC: => Mod) extends LilaControlle
     }
   }
 
-  private val reportRateLimit =
-    env.security.ipTrust.rateLimit(30, 3.hours, "report.create", _.proxyMultiplier(3))
+  private val reportRateLimit = limit.authOrAsnIp("report.create")(30, 3.hours)
 
   def create = AuthOrScopedBody(_.Web.Mobile) { ctx ?=> me ?=>
     bindForm(env.report.forms.create)(

@@ -1,6 +1,22 @@
 package lila.common
 
+import lila.core.security.IsProxy
+
 object constants:
+
+  // https://blog.ip2location.com/knowledge-base/what-are-the-proxy-types-supported-in-ip2proxy/
+  val defaultRateLimitStrategy: IsProxy => Float =
+    case IsProxy.vpn => 3
+    case IsProxy.privacy => 3
+    case IsProxy.tor => 4
+    case IsProxy.server => 1.5f
+    case IsProxy.enterprise => 1.5f
+    case IsProxy.public => 5
+    case IsProxy.web => 3
+    case IsProxy.search => 0.5f
+    case IsProxy.residential => 3
+    case IsProxy.http1 => 2
+    case _ => 1
 
   val bannedYoutubeIds = List(
     "7UpltimWY_E",
