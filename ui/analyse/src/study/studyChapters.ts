@@ -53,6 +53,7 @@ export default class StudyChaptersCtrl {
   editForm: StudyChapterEditForm;
   localPaths: LocalPaths = {};
   scroller = new StudyChapterScroller();
+  selection: ChapterSelection;
 
   constructor(
     initChapters: ChapterPreviewFromServer[],
@@ -61,9 +62,10 @@ export default class StudyChaptersCtrl {
     setTab: () => void,
     chapterConfig: (id: string) => Promise<StudyChapterConfig>,
     root: AnalyseCtrl,
-    currentChapter: () => StudyChapter,
+    private readonly currentChapter: () => StudyChapter,
   ) {
     this.list = new StudyChapters(this.store);
+    this.selection = new ChapterSelection(this.list, () => this.currentChapter().id);
     this.loadFromServer(initChapters);
     this.newForm = new StudyChapterNewForm(send, this.list, isBroadcast, setTab, root, currentChapter);
     this.editForm = new StudyChapterEditForm(send, chapterConfig, isBroadcast, root.redraw);
@@ -78,7 +80,7 @@ export default class StudyChaptersCtrl {
         `You have reached the limit of ${this.list.maxChapters} chapters per study. Please create a new study.`,
       );
   };
-  loadFromServer = (chapters: ChapterPreviewFromServer[]) =>
+  loadFromServer = (chapters: ChapterPreviewFromServer[]) => {
     this.store(
       chapters.map(c => ({
         ...c,
@@ -89,6 +91,8 @@ export default class StudyChaptersCtrl {
         lastMoveAt: defined(c.thinkTime) ? Date.now() - 1000 * c.thinkTime : undefined,
       })),
     );
+    this.selection.prune();
+  };
   private readonly convertPlayersFromServer = (players: PairOf<StudyPlayerFromServer>) => {
     const conv: StudyPlayer[] = players.map(convertPlayerFromServer);
     return { white: conv[0], black: conv[1] };
@@ -160,7 +164,7 @@ export const gameLinksListener = (select: ChapterSelect) => (elm: HTMLElement) =
     { passive: false },
   );
 
-function onListUpdate({ chapters, members }: StudyCtrl, vnode: VNode) {
+function onListUpdate({ chapters, members, redraw }: StudyCtrl, vnode: VNode) {
   const vData = vnode.data!.li!;
   const el = vnode.elm as HTMLElement;
 
@@ -171,11 +175,46 @@ function onListUpdate({ chapters, members }: StudyCtrl, vnode: VNode) {
       vData.sortable = s.create(el, {
         draggable: '.draggable',
         handle: 'ontouchstart' in window ? 'span' : undefined,
-        onSort: () => chapters.sort(vData.sortable.toArray()),
+        onStart: e => {
+          vData.order = vData.sortable.toArray();
+          vData.dragged = draggedGroup(el, chapters.selection, e.item);
+          for (const c of vData.dragged) if (c !== e.item) c.classList.add('dragged-along');
+        },
+        onMove: e => {
+          const group: HTMLElement[] = vData.dragged ?? [];
+          if (group.length < 2) return;
+          // move the block until the grabbed chapter reaches the hovered one, instead of letting sortable do it
+          const rows = Array.from(el.children);
+          const steps = rows.indexOf(e.related) - rows.indexOf(e.dragged);
+          for (let i = 0; i < Math.abs(steps); i++) shiftBlock(el, group, steps > 0);
+          return false;
+        },
+        onEnd: () => {
+          const group: HTMLElement[] = vData.dragged ?? [];
+          vData.dragged = undefined;
+          for (const c of group) c.classList.remove('dragged-along');
+          if (group.length < 2 && chapters.selection.clear()) redraw();
+          const order: string[] = vData.sortable.toArray();
+          if (order.join(',') !== vData.order?.join(',')) chapters.sort(order);
+        },
       });
     });
   }
 }
+
+const draggedGroup = (list: HTMLElement, selection: ChapterSelection, item: HTMLElement): HTMLElement[] => {
+  const id = item.dataset['id'];
+  if (!id || !selection.has(id) || selection.size() < 2) return [item];
+  return Array.from(list.children).filter(c =>
+    selection.has((c as HTMLElement).dataset['id'] ?? ''),
+  ) as HTMLElement[];
+};
+
+export const shiftBlock = (list: HTMLElement, group: HTMLElement[], down: boolean) => {
+  const last = group[group.length - 1];
+  const neighbor = down ? last.nextElementSibling : group[0].previousElementSibling;
+  if (neighbor) list.insertBefore(neighbor, down ? group[0] : last.nextSibling);
+};
 
 export function view(ctrl: StudyCtrl): VNode {
   const canContribute = ctrl.members.canContribute();
@@ -209,10 +248,23 @@ export function view(ctrl: StudyCtrl): VNode {
           {
             key: chapter.id,
             attrs: { 'data-id': chapter.id },
-            class: { active, editing, draggable: canContribute },
+            class: {
+              active,
+              editing,
+              draggable: canContribute,
+              selected: canContribute && ctrl.chapters.selection.has(chapter.id),
+            },
             on: {
               click: e => {
-                ctrl.setChapter(chapter.id);
+                const selection = ctrl.chapters.selection;
+                if (canContribute && (e.shiftKey || e.ctrlKey || e.metaKey)) {
+                  if (e.shiftKey) selection.extendTo(chapter.id);
+                  else selection.toggle(chapter.id);
+                  ctrl.redraw();
+                } else {
+                  if (selection.reset(chapter.id)) ctrl.redraw();
+                  ctrl.setChapter(chapter.id);
+                }
                 blurIfPrimaryClick(e);
               },
             },
@@ -227,6 +279,7 @@ export function view(ctrl: StudyCtrl): VNode {
                 {
                   on: {
                     click: e => {
+                      if (ctrl.chapters.selection.reset(chapter.id)) ctrl.redraw();
                       ctrl.chapters.editForm.toggle(chapter);
                       e.stopPropagation();
                       blurIfPrimaryClick(e);
@@ -255,6 +308,58 @@ export function view(ctrl: StudyCtrl): VNode {
         [icon(licon.PlusButton)(), hl('h3', i18n.study.addNewChapter)],
       ),
   ]);
+}
+
+export class ChapterSelection {
+  private readonly ids = new Set<ChapterId>();
+  private anchor?: ChapterId;
+
+  constructor(
+    private readonly list: StudyChapters,
+    private readonly current: () => ChapterId,
+  ) {}
+
+  has = (id: ChapterId) => this.ids.has(id);
+  size = () => this.ids.size;
+  // returns whether anything was deselected
+  clear = () => {
+    const some = this.ids.size > 0;
+    this.ids.clear();
+    return some;
+  };
+  reset = (anchor: ChapterId) => {
+    this.anchor = anchor;
+    return this.clear();
+  };
+  // ignored if it would leave a gap in the selection
+  toggle = (id: ChapterId) => {
+    const next = new Set(this.ids);
+    // the open chapter counts as selected when starting from nothing
+    if (!next.size) next.add(this.current());
+    if (!this.ids.size && id === this.current()) next.add(id);
+    else if (!next.delete(id)) next.add(id);
+    if (!this.isContiguous(next)) return;
+    this.ids.clear();
+    for (const i of next) this.ids.add(i);
+    this.anchor = id;
+  };
+  extendTo = (id: ChapterId) => {
+    const ids = this.list.all().map(c => c.id);
+    const to = ids.indexOf(id);
+    if (to === -1) return;
+    const from = Math.max(ids.indexOf(this.anchor ?? this.current()), 0);
+    this.ids.clear();
+    for (let i = Math.min(from, to); i <= Math.max(from, to); i++) this.ids.add(ids[i]);
+    this.anchor ??= ids[from];
+  };
+  prune = () => {
+    for (const id of this.ids) if (!this.list.all().some(c => c.id === id)) this.ids.delete(id);
+    if (!this.isContiguous(this.ids)) this.ids.clear();
+  };
+  private readonly isContiguous = (ids: Set<ChapterId>) => {
+    const at = this.list.all().flatMap((c, i) => (ids.has(c.id) ? [i] : []));
+    return at.length < 2 || at[at.length - 1] - at[0] === at.length - 1;
+  };
 }
 
 export class StudyChapterScroller {

@@ -47,6 +47,20 @@ $span-width: 1.5em;
     }
   }
 
+  .study-list > button {
+    &.selected {
+      background: color-mix(in oklab, $c-primary 25%, $c-bg);
+
+      &:not(.active) {
+        color: $c-font-clear;
+      }
+    }
+
+    &.dragged-along {
+      opacity: 0.5;
+    }
+  }
+
   .sortable-ghost {
     &,
     span {
