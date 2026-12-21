@@ -71,7 +71,7 @@ final class StreamerRepo(
   def approvedChannels: Source[Streamer.Channels, ?] =
     coll
       .find(
-        bdoc("approval.granted" -> true, or("youtube.channelId".exists(true), "twitch.id".exists(true))),
+        bdoc("approval.granted" -> true),
         bdoc("tier" -> "$approval.tier", "youtube" -> "$youtube.channelId", "twitch" -> "$twitch.id").some
       )
       .cursor[Streamer.Channels](ReadPref.sec)
