@@ -31,9 +31,9 @@ final class Study(
     apiC: => Api
 ) extends LilaController(env):
 
-  private def pgnDump = env.study.pgnDump
+  import env.study.pgnDump
 
-  val apiGetLimit = limit.authOrIp("study.api.get")(
+  val apiGetLimit = limit.authOrAsnIp("study.api.get")(
     period = 3.minutes,
     credits = 120 * 3,
     anon = Left(15 * 3)

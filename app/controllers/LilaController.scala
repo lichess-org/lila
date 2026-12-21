@@ -10,7 +10,7 @@ import scalalib.model.Language
 import lila.app.{ *, given }
 import lila.core.perf.UserWithPerfs
 import lila.core.perm.Permission
-import lila.core.security.TurnstilePublicConfig
+import lila.core.security.{ ReqProxy, TurnstilePublicConfig }
 import lila.i18n.LangPicker
 import lila.oauth.{ EndpointScopes, OAuthScope, OAuthScopes, OAuthServer, TokenScopes }
 import lila.ui.{ Page, Snippet }
@@ -35,6 +35,7 @@ abstract private[controllers] class LilaController(val env: Env)
   given FormBinding = parse.formBinding(parse.DefaultMaxTextLength)
   given lila.core.i18n.Translator = env.translator
   given reqBody(using r: BodyContext[?]): Request[?] = r.body
+  given ReqProxy = env.security.ip2proxy.ofReq
 
   given (using codec: Codec, pc: PageContext): Writeable[Page] =
     Writeable(page => codec.encode(views.base.page(page).html))
