@@ -211,14 +211,17 @@
   <string name="correspondence">통신 대국</string>
   <string name="daysPerTurn">수당 일 수</string>
   <string name="oneDay">1일</string>
-  <plurals name="nbDays">
-    <item quantity="other">%s일</item>
+  <plurals name="nbSeconds">
+    <item quantity="other">%s초</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="other">%s분</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="other">%s시간</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="other">%s분</item>
+  <plurals name="nbDays">
+    <item quantity="other">%s일</item>
   </plurals>
   <string name="time">시간</string>
   <string name="rating">레이팅</string>
@@ -322,6 +325,9 @@
   <string name="freeOnlineChess">무료 온라인 체스</string>
   <plurals name="nbRated">
     <item quantity="other">%s번의 레이팅 반영 대국</item>
+  </plurals>
+  <plurals name="nbRatedGames">
+    <item quantity="other">레이팅전 %s 국</item>
   </plurals>
   <plurals name="nbWins">
     <item quantity="other">%s번 승리</item>
@@ -871,9 +877,6 @@
   <string name="reviewWhiteMistakes">백의 실수 탐색하기</string>
   <string name="reviewBlackMistakes">흑의 실수 탐색하기</string>
   <string name="advantage">이점</string>
-  <plurals name="nbSeconds">
-    <item quantity="other">%s초</item>
-  </plurals>
   <string name="opening">오프닝</string>
   <string name="middlegame">미들게임</string>
   <string name="endgame">엔드게임</string>

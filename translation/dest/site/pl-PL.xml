@@ -238,11 +238,17 @@
   <string name="correspondence">Korespondencyjne</string>
   <string name="daysPerTurn">Dni na ruch</string>
   <string name="oneDay">1 dzień</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s dzień</item>
-    <item quantity="few">%s dni</item>
-    <item quantity="many">%s dni</item>
-    <item quantity="other">%s dni</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s sekunda</item>
+    <item quantity="few">%s sekundy</item>
+    <item quantity="many">%s sekund</item>
+    <item quantity="other">%s sekund</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s minuta</item>
+    <item quantity="few">%s minuty</item>
+    <item quantity="many">%s minut</item>
+    <item quantity="other">%s minut</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s godzina</item>
@@ -250,11 +256,11 @@
     <item quantity="many">%s godzin</item>
     <item quantity="other">%s godzin</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minuta</item>
-    <item quantity="few">%s minuty</item>
-    <item quantity="many">%s minut</item>
-    <item quantity="other">%s minut</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s dzień</item>
+    <item quantity="few">%s dni</item>
+    <item quantity="many">%s dni</item>
+    <item quantity="other">%s dni</item>
   </plurals>
   <string name="time">Tempo</string>
   <string name="rating">Ranking</string>
@@ -370,6 +376,12 @@
     <item quantity="few">%s rankingowe</item>
     <item quantity="many">%s rankingowych</item>
     <item quantity="other">%s rankingowych</item>
+  </plurals>
+  <plurals name="nbRatedGames">
+    <item quantity="one">%s partia rankingowa</item>
+    <item quantity="few">%s partie rankingowe</item>
+    <item quantity="many">%s partii rankingowych</item>
+    <item quantity="other">%s partii rankingowych</item>
   </plurals>
   <plurals name="nbWins">
     <item quantity="one">%s wygrana</item>
@@ -988,12 +1000,6 @@ Znajomi grający: %2$s</string>
   <string name="reviewWhiteMistakes">Przejrzyj błędy białych</string>
   <string name="reviewBlackMistakes">Przejrzyj błędy czarnych</string>
   <string name="advantage">Przewaga</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s sekunda</item>
-    <item quantity="few">%s sekundy</item>
-    <item quantity="many">%s sekund</item>
-    <item quantity="other">%s sekund</item>
-  </plurals>
   <string name="opening">Otwarcie</string>
   <string name="middlegame">Gra środkowa</string>
   <string name="endgame">Końcówka</string>

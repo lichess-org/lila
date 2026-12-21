@@ -220,17 +220,21 @@
   <string name="correspondence">Correspondència</string>
   <string name="daysPerTurn">Dies per torn</string>
   <string name="oneDay">Un dia</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s dia</item>
-    <item quantity="other">%s dies</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s segon</item>
+    <item quantity="other">%s segon</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s minut</item>
+    <item quantity="other">%s minuts</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s hora</item>
     <item quantity="other">%s hores</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minut</item>
-    <item quantity="other">%s minuts</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s dia</item>
+    <item quantity="other">%s dies</item>
   </plurals>
   <string name="time">Temps</string>
   <string name="rating">Puntuació</string>
@@ -910,10 +914,6 @@ Amics jugant: %2$s</string>
   <string name="reviewWhiteMistakes">Revisar errors de les blanques</string>
   <string name="reviewBlackMistakes">Revisar errors de les negres</string>
   <string name="advantage">Avantatge</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s segon</item>
-    <item quantity="other">%s segon</item>
-  </plurals>
   <string name="opening">Obertura</string>
   <string name="middlegame">Joc mitjà</string>
   <string name="endgame">Final</string>

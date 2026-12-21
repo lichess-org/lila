@@ -174,17 +174,21 @@
   <string name="correspondence">Epistularis</string>
   <string name="daysPerTurn">Dies per motum</string>
   <string name="oneDay">Unus dies</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s dies</item>
-    <item quantity="other">%s dies</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s secunda</item>
+    <item quantity="other">%s secundae</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s temporis punctum</item>
+    <item quantity="other">%s temporis puncta</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s hora</item>
     <item quantity="other">%s horae</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s temporis punctum</item>
-    <item quantity="other">%s temporis puncta</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s dies</item>
+    <item quantity="other">%s dies</item>
   </plurals>
   <string name="time">Tempus</string>
   <string name="rating">Ordo</string>
@@ -663,10 +667,6 @@
   <string name="reviewWhiteMistakes">Retractari errores album</string>
   <string name="reviewBlackMistakes">Retractari errores occaecat</string>
   <string name="advantage">Commodum</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s secunda</item>
-    <item quantity="other">%s secundae</item>
-  </plurals>
   <string name="opening">Principium</string>
   <string name="endgame">Finem ludum</string>
   <string name="playX">Lude %s</string>

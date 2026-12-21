@@ -211,14 +211,17 @@
   <string name="correspondence">通讯棋</string>
   <string name="daysPerTurn">每步允许天数</string>
   <string name="oneDay">1 天</string>
-  <plurals name="nbDays">
-    <item quantity="other">%s 天</item>
+  <plurals name="nbSeconds">
+    <item quantity="other">%s 秒</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="other">%s 分钟</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="other">%s 小时</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="other">%s 分钟</item>
+  <plurals name="nbDays">
+    <item quantity="other">%s 天</item>
   </plurals>
   <string name="time">时间</string>
   <string name="rating">等级分</string>
@@ -871,9 +874,6 @@
   <string name="reviewWhiteMistakes">回顾白方失误</string>
   <string name="reviewBlackMistakes">回顾黑方失误</string>
   <string name="advantage">优势</string>
-  <plurals name="nbSeconds">
-    <item quantity="other">%s 秒</item>
-  </plurals>
   <string name="opening">开局</string>
   <string name="middlegame">中局</string>
   <string name="endgame">残局</string>

@@ -195,17 +195,21 @@
   <string name="correspondence">Bréfskák</string>
   <string name="daysPerTurn">Dagar á leik</string>
   <string name="oneDay">Einn dagur</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s dagur</item>
-    <item quantity="other">%s dagar</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s sekúnda</item>
+    <item quantity="other">%s sekúndur</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s mínúta</item>
+    <item quantity="other">%s mínútur</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s klukkustund</item>
     <item quantity="other">%s klukkustundir</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s mínúta</item>
-    <item quantity="other">%s mínútur</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s dagur</item>
+    <item quantity="other">%s dagar</item>
   </plurals>
   <string name="time">Tími</string>
   <string name="rating">Skákstig</string>
@@ -826,10 +830,6 @@
   <string name="reviewWhiteMistakes">Skoða mistök hvíts</string>
   <string name="reviewBlackMistakes">Skoða mistök svarts</string>
   <string name="advantage">Yfirhönd</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s sekúnda</item>
-    <item quantity="other">%s sekúndur</item>
-  </plurals>
   <string name="opening">Byrjun</string>
   <string name="middlegame">Miðtafl</string>
   <string name="endgame">Endatafl</string>

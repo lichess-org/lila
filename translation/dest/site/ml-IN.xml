@@ -192,17 +192,21 @@
   <string name="correspondence">ദീർഘകാലകളി</string>
   <string name="daysPerTurn">ഓരോ നീക്കത്തിനും വേണ്ട ദിവസങ്ങള്‍</string>
   <string name="oneDay">ഒരു ദിവസം</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s ദിവസങ്ങള്‍</item>
-    <item quantity="other">%s ദിവസങ്ങള്‍</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s നിമിഷം</item>
+    <item quantity="other">%s നിമിഷങ്ങൾ</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s മിനിറ്റ്</item>
+    <item quantity="other">%s മിനിറ്റുകൾ</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s മണിക്കുറുകള്‍</item>
     <item quantity="other">%s മണിക്കുറുകള്‍</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s മിനിറ്റ്</item>
-    <item quantity="other">%s മിനിറ്റുകൾ</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s ദിവസങ്ങള്‍</item>
+    <item quantity="other">%s ദിവസങ്ങള്‍</item>
   </plurals>
   <string name="time">സമയം</string>
   <string name="rating">നിലവാരം (റേറ്റിംഗ്)</string>
@@ -821,10 +825,6 @@
   <string name="reviewWhiteMistakes">വെള്ളയുടെ തെറ്റുകൾ പരിശോധിക്കുക</string>
   <string name="reviewBlackMistakes">കറുപ്പിന്റെ തെറ്റുകൾ പരിശോധിക്കുക</string>
   <string name="advantage">മേൽകൈ</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s നിമിഷം</item>
-    <item quantity="other">%s നിമിഷങ്ങൾ</item>
-  </plurals>
   <string name="opening">ഓപ്പണിങ്</string>
   <string name="middlegame">മിഡിൽഗെയിം</string>
   <string name="endgame">എൻഡ്ഗെയിം</string>

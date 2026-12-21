@@ -81,14 +81,14 @@
 	<string name="thanksTitle">Thank you for playing on Lichess!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">We\'re glad you\'re here. Have a great %s!</string>
 	<string name="shareableTitleLichess" comment="%s is the current year">My %s Lichess Recap</string>
-	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">spent playing</string>
-	<string name="shareableMostPlayedOpponent">most played opponent</string>
-	<string name="shareableFavouriteVariant">favorite variant</string>
-	<string name="shareableFavouriteTimeControl">favorite time control</string>
-	<string name="shareableFavouriteFirstMove">favorite first move</string>
+	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">Spent playing</string>
+	<string name="shareableMostPlayedOpponent">Most played opponent</string>
+	<string name="shareableFavouriteVariant">Favorite variant</string>
+	<string name="shareableFavouriteTimeControl">Favorite time control</string>
+	<string name="shareableFavouriteFirstMove">Favorite first move</string>
 	<plurals name="shareableNbPuzzlesSolved">
-		<item quantity="one">%s puzzle solved</item>
-		<item quantity="other">%s puzzles solved</item>
+		<item quantity="one">%s Puzzle solved</item>
+		<item quantity="other">%s Puzzles solved</item>
 	</plurals>
 	<string name="donateOneMoreThing">One more thing…</string>
 	<string name="donateAlreadyPatron">You’re already a Patron, thank you! Just one more thing…</string>
@@ -101,24 +101,24 @@
 	<string name="donateConsiderMonthlyNoGames" comment="For players who did not play this year. %s is a duration e.g. '5 minutes'">Please consider donating %s of global uptime each month:</string>
 	<string name="donateConsiderOnceNoGames" comment="For players who did not play this year. %s is a duration e.g. '60 minutes'">Please consider donating %s of Lichess\'s global uptime:</string>
 	<plurals name="donateMinutesOfUptimePerMonth" comment="%s is a number of minutes, possibly with decimals e.g. 2.5">
-		<item quantity="one">%s minute of uptime per month</item>
-		<item quantity="other">%s minutes of uptime per month</item>
+		<item quantity="one">%s Minute of uptime per month</item>
+		<item quantity="other">%s Minutes of uptime per month</item>
 	</plurals>
 	<plurals name="donateMinutesOfUptime" comment="%s is a number of minutes">
-		<item quantity="one">%s minute of uptime</item>
-		<item quantity="other">%s minutes of uptime</item>
+		<item quantity="one">%s Minute of uptime</item>
+		<item quantity="other">%s Minutes of uptime</item>
 	</plurals>
 	<string name="donateNotToday">Not today</string>
 	<string name="donateAnotherAmount" comment="Link to the donation page, where any amount can be chosen">Donate other amount</string>
 	<string name="donateCharity">Lichess is a charity.</string>
 	<string name="donateUptimeCosts" comment="%1$s is a duration e.g. '5 minutes'. %2$s is an amount of money e.g. '$7.50'">Keeping Lichess running worldwide for %1$s costs us %2$s.</string>
 	<string name="donateSameAs" comment="%s is something that costs about the same, e.g. 'a Starbucks coffee in New York'">That\'s about equivalent to %s</string>
-	<string name="donateAnchorNewYork">a latte in New York City</string>
-	<string name="donateAnchorBerlin">a döner kebab in Berlin</string>
-	<string name="donateAnchorTokyo">a bowl of ramen in Tokyo</string>
+	<string name="donateAnchorNewYork">A latte in New York City</string>
+	<string name="donateAnchorBerlin">A done kebab in Berlin</string>
+	<string name="donateAnchorTokyo">A bowl of ramen in Tokyo</string>
 	<string name="donateAnchorSaoPaulo">a plate of feijoada in São Paulo</string>
-	<string name="donateAnchorCapeTown">a movie ticket in Cape Town</string>
-	<string name="donateAnchorMelbourne">a flat white and a pastry in Melbourne</string>
+	<string name="donateAnchorCapeTown">A movie ticket in Cape Town</string>
+	<string name="donateAnchorMelbourne">A flat white and a pastry in Melbourne</string>
 	<string name="donateInThoseMinutes" comment="%s is a duration e.g. '5 minutes'. Followed by numbers of moves, games, players and games analysed by Stockfish">During those %s, Lichess will see</string>
 	<string name="donateNoWorries">No worries! All forms of community support are vital to us, including simply being here.</string>
 	<string name="donateReplay">Replay my recap</string>

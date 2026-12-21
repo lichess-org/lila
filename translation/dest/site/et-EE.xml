@@ -218,17 +218,21 @@
   <string name="correspondence">Kirimale</string>
   <string name="daysPerTurn">Päevi käiguks</string>
   <string name="oneDay">Üks päev</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s päev</item>
-    <item quantity="other">%s päeva</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s sekund</item>
+    <item quantity="other">%s sekundit</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s minut</item>
+    <item quantity="other">%s minutit</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s tund</item>
     <item quantity="other">%s tundi</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minut</item>
-    <item quantity="other">%s minutit</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s päev</item>
+    <item quantity="other">%s päeva</item>
   </plurals>
   <string name="time">Aeg</string>
   <string name="rating">Reiting</string>
@@ -904,10 +908,6 @@ Sõbrad mängimas: %2$s</string>
   <string name="reviewWhiteMistakes">Vaata üle valge vead</string>
   <string name="reviewBlackMistakes">Vaata üle musta vead</string>
   <string name="advantage">Eelis</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s sekund</item>
-    <item quantity="other">%s sekundit</item>
-  </plurals>
   <string name="opening">Avang</string>
   <string name="middlegame">Keskmäng</string>
   <string name="endgame">Lõppmäng</string>

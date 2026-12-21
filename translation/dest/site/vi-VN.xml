@@ -211,14 +211,17 @@
   <string name="correspondence">Cờ qua thư</string>
   <string name="daysPerTurn">Số ngày cho mỗi nước đi</string>
   <string name="oneDay">Một ngày</string>
-  <plurals name="nbDays">
-    <item quantity="other">%s ngày</item>
+  <plurals name="nbSeconds">
+    <item quantity="other">%s giây</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="other">%s phút</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="other">%s giờ</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="other">%s phút</item>
+  <plurals name="nbDays">
+    <item quantity="other">%s ngày</item>
   </plurals>
   <string name="time">Thời gian</string>
   <string name="rating">Hệ số</string>
@@ -871,9 +874,6 @@ Bạn bè đang chơi: %2$s</string>
   <string name="reviewWhiteMistakes">Xem lại sai lầm của bên trắng</string>
   <string name="reviewBlackMistakes">Xem lại sai lầm của bên đen</string>
   <string name="advantage">Lợi thế</string>
-  <plurals name="nbSeconds">
-    <item quantity="other">%s giây</item>
-  </plurals>
   <string name="opening">Khai cuộc</string>
   <string name="middlegame">Trung cuộc</string>
   <string name="endgame">Tàn cuộc</string>

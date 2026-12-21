@@ -174,14 +174,17 @@
   <string name="correspondence">Хат алмашып уйнау</string>
   <string name="daysPerTurn">Бер йөреш вакыты</string>
   <string name="oneDay">Бер көн</string>
-  <plurals name="nbDays">
-    <item quantity="other">%s көн</item>
+  <plurals name="nbSeconds">
+    <item quantity="other">%s секунд</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="other">%s минут</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="other">%s сәгатъ</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="other">%s минут</item>
+  <plurals name="nbDays">
+    <item quantity="other">%s көн</item>
   </plurals>
   <string name="time">Вакыт</string>
   <string name="rating">Рейтинг</string>
@@ -701,9 +704,6 @@
   <string name="reviewWhiteMistakes">Тагын карарга аклар хаталарын</string>
   <string name="reviewBlackMistakes">Тагын карарга каралар хаталарын</string>
   <string name="advantage">Өстенлек</string>
-  <plurals name="nbSeconds">
-    <item quantity="other">%s секунд</item>
-  </plurals>
   <string name="opening">Башлагыч</string>
   <string name="middlegame">Урта уен</string>
   <string name="endgame">Уен азагы</string>

@@ -229,20 +229,25 @@
   <string name="correspondence">По писаню</string>
   <string name="daysPerTurn">Дню на ход</string>
   <string name="oneDay">Єден динь</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s динь</item>
-    <item quantity="few">%s дны</item>
-    <item quantity="other">%s дню</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s секунда</item>
+    <item quantity="few">%s секунды</item>
+    <item quantity="other">%s секунд</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s минута</item>
+    <item quantity="few">%s минуты</item>
+    <item quantity="other">%s минут</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s година</item>
     <item quantity="few">%s годины</item>
     <item quantity="other">%s годин</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s минута</item>
-    <item quantity="few">%s минуты</item>
-    <item quantity="other">%s минут</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s динь</item>
+    <item quantity="few">%s дны</item>
+    <item quantity="other">%s дню</item>
   </plurals>
   <string name="time">Час</string>
   <string name="rating">Рейтінґ</string>
@@ -883,11 +888,6 @@
   <string name="solution">Одвіт</string>
   <string name="doItAgain">Ищи раз</string>
   <string name="advantage">Лїпшина</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s секунда</item>
-    <item quantity="few">%s секунды</item>
-    <item quantity="other">%s секунд</item>
-  </plurals>
   <string name="opening">Дебют</string>
   <string name="endgame">Ендшпіль</string>
   <string name="playX">Зограти %s</string>

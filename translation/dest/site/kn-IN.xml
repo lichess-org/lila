@@ -205,17 +205,21 @@
   <string name="correspondence">ಒಪ್ಪಂದ</string>
   <string name="daysPerTurn">ಪ್ರತಿ ಸರದಿಗೆ ಇರುವ ದಿನಗಳು</string>
   <string name="oneDay">ಒಂದು ದಿನ</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s ದಿನ</item>
-    <item quantity="other">%s ದಿನಗಳು</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s ಸೆಕೆಂಡು</item>
+    <item quantity="other">%s ಸೆಕೆಂಡುಗಳು</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s ನಿಮಿಷ</item>
+    <item quantity="other">%s ನಿಮಿಷಗಳು</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s ಘಂಟೆ</item>
     <item quantity="other">%s ಘಂಟೆಗಳು</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s ನಿಮಿಷ</item>
-    <item quantity="other">%s ನಿಮಿಷಗಳು</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s ದಿನ</item>
+    <item quantity="other">%s ದಿನಗಳು</item>
   </plurals>
   <string name="time">ಅವಧಿ</string>
   <string name="rating">ಮಟ್ಟ</string>
@@ -782,10 +786,6 @@
   <string name="reviewWhiteMistakes">ಬಿಳಿ ದಳದ ತಪ್ಪುಗಳನ್ನು ವಿಮರ್ಶಿಸಿ</string>
   <string name="reviewBlackMistakes">ಕಪ್ಪು ದಳದ ತಪ್ಪುಗಳನ್ನು ವಿಮರ್ಶಿಸಿ</string>
   <string name="advantage">ಮೇಲುಗೈ</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s ಸೆಕೆಂಡು</item>
-    <item quantity="other">%s ಸೆಕೆಂಡುಗಳು</item>
-  </plurals>
   <string name="opening">ಪ್ರಾರಂಭಿಕ ಘಟ್ಟ</string>
   <string name="middlegame">ಮಧ್ಯಮ ಘಟ್ಟ</string>
   <string name="endgame">ಅಂತಿಮ ಘಟ್ಟ</string>
