@@ -28,7 +28,7 @@ final class Opening(env: Env) extends LilaController(env):
   def byKeyAndMoves(key: String, moves: String) = Open:
     WithProxy: proxy ?=>
       RequireAuthIf((moves.sizeIs > 10 && req.client.isCrawler) || (moves.sizeIs > 6 && proxy.couldBeEnum)):
-        limit.enumeration.opening(rateLimited):
+        limit.enumeration.opening(1, rateLimited):
           val cost = if ctx.isAuth then 1 else if UserAgentParser.trust.isSuspicious then 5 else 2
           ipRateLimit.knownProxy(cost, rateLimited):
             env.opening.api

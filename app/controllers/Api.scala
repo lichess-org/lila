@@ -9,7 +9,7 @@ import lila.common.HTTPRequest
 import lila.common.Json.given
 import lila.core.net.IpAddress
 import lila.core.{ LightUser, id }
-import lila.security.{ Mobile, UserAgentParser }
+import lila.security.Mobile
 import lila.web.ConcurrencyLimit
 
 final class Api(env: Env, gameC: => Game) extends LilaController(env):
@@ -183,26 +183,30 @@ final class Api(env: Env, gameC: => Game) extends LilaController(env):
         source => jsOptToNdJson(ndJson.addKeepAlive(source))
       )
 
-  val cloudEval =
-    val rateLimit = env.security.ipTrust.rateLimit(3_000, 1.day, "cloudEval.api.ip", _.proxyMultiplier(3))
-    AnonOrScoped():
-      WithProxy: proxy ?=>
-        limit.enumeration.cloudEval(rateLimited):
-          val cost = if ctx.isAuth then 1 else if UserAgentParser.trust.isSuspicious then 5 else 2
-          rateLimit.knownProxy(cost, rateLimited):
-            get("fen")
-              .fold[Fu[Result]](notFoundJson("Missing FEN")): fen =>
-                import chess.variant.Variant
-                import lila.core.chess.MultiPv
-                env.evalCache.api
-                  .getEvalJson(
-                    Variant.orDefault(getAs[Variant.LilaKey]("variant")),
-                    chess.format.Fen.Full.clean(fen),
-                    getIntAs[MultiPv]("multiPv") | MultiPv(1)
-                  )
-                  .map:
-                    _.fold[Result](notFoundJson("No cloud evaluation available for that position"))(Ok(_))
-              .map(_.publicCache(1.day))
+  private val cloudEvalApiLimit = limit.authOrIp("cloudEval.api")(
+    period = 1.day,
+    credits = 3_000,
+    anon = Right:
+      env.security.ipTrust.rateLimit(3_000, 1.day, "cloudEval.api.ip", _.proxyMultiplier(3)).ofReq
+  )
+
+  val cloudEval = AnonOrScoped():
+    WithProxyIfAnon:
+      cloudEvalApiLimit(1, rateLimited):
+        limit.enumeration.cloudEval(1, rateLimited):
+          get("fen")
+            .fold[Fu[Result]](notFoundJson("Missing FEN")): fen =>
+              import chess.variant.Variant
+              import lila.core.chess.MultiPv
+              env.evalCache.api
+                .getEvalJson(
+                  Variant.orDefault(getAs[Variant.LilaKey]("variant")),
+                  chess.format.Fen.Full.clean(fen),
+                  getIntAs[MultiPv]("multiPv") | MultiPv(1)
+                )
+                .map:
+                  _.fold[Result](notFoundJson("No cloud evaluation available for that position"))(Ok(_))
+            .map(_.publicCache(1.day))
 
   val eventStream =
     Scoped(_.Bot.Play, _.Board.Play, _.Challenge.Read) { _ ?=> me ?=>

@@ -208,11 +208,11 @@ final class Limiters(using Executor, lila.core.config.RateLimit):
   val teamKick =
     RateLimit.composite[MyId](key = "team.kick.api.user")(("fast", 10, 2.minutes), ("slow", 50, 1.day))
 
-  def userProfileLimiter[A](rateLimited: => Fu[A])(using
+  def userProfileLimiter(rateLimited: => FuResult)(using
       me: Option[Me]
-  )(using IsProxy, Context)(op: => Fu[A]): Fu[A] =
-    enumeration.userProfile(rateLimited):
-      val myCost = if Granter.opt(_.UserModView) then 0 else 1
+  )(using IsProxy, Context)(op: => FuResult): FuResult =
+    val myCost = if Granter.opt(_.UserModView) then 0 else 1
+    enumeration.userProfile(myCost, rateLimited):
       anyPageByUser.option(me.map(_.myId), rateLimited, myCost)(op)
 
   object relay:
@@ -252,39 +252,33 @@ final class Limiters(using Executor, lila.core.config.RateLimit):
     private val maxCost = 3
 
     private val openingLimiter = RateLimit[ASN](15 * maxCost, 1.minute, "opening.byKeyAndMoves.proxy")
-    def opening[A]: AsnLimit[A] = asnLimit(openingLimiter)
+    def opening[A]: AsnLimit = asnLimit(openingLimiter)
 
     private val userProfileLimiter = RateLimit[ASN](60 * maxCost, 1.minute, "user.profile.page.proxy")
-    def userProfile[A]: AsnLimit[A] = asnLimit(userProfileLimiter)
+    def userProfile[A]: AsnLimit = asnLimit(userProfileLimiter)
 
     private val searchLimiter = RateLimit[ASN](15 * maxCost, 1.minute, "search.proxy")
-    def search[A]: AsnLimit[A] = asnLimit(searchLimiter)
+    def search[A]: AsnLimit = asnLimit(searchLimiter)
 
     private val cloudEvalLimiter = RateLimit[ASN](30 * maxCost, 1.minute, "cloudEval.proxy")
-    def cloudEval[A]: AsnLimit[A] = asnLimit(cloudEvalLimiter)
+    def cloudEval[A]: AsnLimit = asnLimit(cloudEvalLimiter)
 
     private val fidePlayerLimiter = RateLimit[ASN](60 * maxCost, 1.minute, "fide.player.proxy")
-    def fidePlayer[A]: AsnLimit[A] = asnLimit(fidePlayerLimiter)
+    def fidePlayer[A]: AsnLimit = asnLimit(fidePlayerLimiter)
 
-    private val signupLimiter = RateLimit[ASN](20 * maxCost, 1.minute, "user.signup.proxy")
-    def signup[A]: AsnLimit[A] = asnLimit(signupLimiter, flatCost(maxCost))
+    private type AsnLimit = (IsProxy, Context) ?=> ReqLimiter
 
-    private type AsnLimit[A] = (IsProxy, Req, Option[MyId]) ?=> (=> Fu[A]) => (=> Fu[A]) => Fu[A]
-
-    private def asnLimit[A](
+    private def asnLimit(
         limiter: RateLimiter[ASN],
         cost: IsProxy ?=> Int = defaultCost
-    ): AsnLimit[A] =
-      (proxy, req, me) ?=>
-        default =>
+    ): AsnLimit =
+      (proxy, ctx) ?=>
+        (reqCost, default) =>
           f =>
-            if proxy.no || me.isDefined || HTTPRequest.ipTier(req).yes then f
-            else HTTPRequest.asn(req).fold(f)(asn => limiter(asn, default, cost)(f))
+            if proxy.no || ctx.isAuth || HTTPRequest.ipTier(ctx.req).yes then f
+            else HTTPRequest.asn(ctx.req).fold(f)(asn => limiter(asn, default, cost * reqCost)(f))
 
     private def defaultCost(using proxy: IsProxy): Int =
       if proxy.isFloodish then maxCost
       else if proxy.isVpn then 1
       else 0
-
-    private def flatCost(cost: Int)(using proxy: IsProxy): Int =
-      if proxy.yes then cost else 0
