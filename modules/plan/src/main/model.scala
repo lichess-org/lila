@@ -121,8 +121,9 @@ case class StripeCharge(
     id: StripeChargeId,
     amount: StripeAmount,
     currency: Currency,
-    customer: StripeCustomerId,
+    customer: Option[StripeCustomerId],
     billing_details: Option[StripeCharge.BillingDetails],
+    description: Option[String],
     metadata: Map[String, String]
 ):
   def country = billing_details.flatMap(_.address).flatMap(_.country)

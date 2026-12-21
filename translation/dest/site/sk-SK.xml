@@ -231,11 +231,17 @@
   <string name="correspondence">Korešpondenčný šach</string>
   <string name="daysPerTurn">Počet dní na ťah</string>
   <string name="oneDay">Jeden deň</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s deň</item>
-    <item quantity="few">%s dni</item>
-    <item quantity="many">%s dní</item>
-    <item quantity="other">%s dní</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s sekunda</item>
+    <item quantity="few">%s sekúnd</item>
+    <item quantity="many">%s sekúnd</item>
+    <item quantity="other">%s sekúnd</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s minúta</item>
+    <item quantity="few">%s minúty</item>
+    <item quantity="many">%s minút</item>
+    <item quantity="other">%s minút</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s hodina</item>
@@ -243,11 +249,11 @@
     <item quantity="many">%s hodín</item>
     <item quantity="other">%s hodín</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minúta</item>
-    <item quantity="few">%s minúty</item>
-    <item quantity="many">%s minút</item>
-    <item quantity="other">%s minút</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s deň</item>
+    <item quantity="few">%s dni</item>
+    <item quantity="many">%s dní</item>
+    <item quantity="other">%s dní</item>
   </plurals>
   <string name="time">Čas</string>
   <string name="rating">Rating</string>
@@ -541,7 +547,6 @@
   <string name="duration">Dĺžka</string>
   <string name="winner">Víťaz</string>
   <string name="standings">Poradie</string>
-  <string name="createANewTournament">Vytvoriť nový turnaj</string>
   <string name="tournamentCalendar">Kalendár turnajov</string>
   <string name="conditionOfEntry">Podmienka vstupu:</string>
   <string name="advancedSettings">Pokročilé nastavenia</string>
@@ -752,7 +757,6 @@
   <string name="hostColorX">Farba simultánneho hráča: %s</string>
   <string name="yourPendingSimuls">Vaše čakajúce simultánky</string>
   <string name="createdSimuls">Novovytvorené simultánky</string>
-  <string name="hostANewSimul">Vytvoriť novú simultánku</string>
   <string name="signUpToHostOrJoinASimul">Prihláste sa k zorganizovaniu alebo zapojeniu sa do simultánky</string>
   <string name="noSimulFound">Simultánka nenájdená</string>
   <string name="noSimulExplanation">Táto simultánna exhibícia neexistuje.</string>
@@ -936,12 +940,6 @@
   <string name="reviewWhiteMistakes">Preskúmať chyby bieleho</string>
   <string name="reviewBlackMistakes">Preskúmať chyby čierneho</string>
   <string name="advantage">Výhoda</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s sekunda</item>
-    <item quantity="few">%s sekúnd</item>
-    <item quantity="many">%s sekúnd</item>
-    <item quantity="other">%s sekúnd</item>
-  </plurals>
   <string name="opening">Otvorenie</string>
   <string name="middlegame">Stredná hra</string>
   <string name="endgame">Koncovka</string>

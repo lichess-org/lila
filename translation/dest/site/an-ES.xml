@@ -213,17 +213,21 @@
   <string name="correspondence">Correspondencia</string>
   <string name="daysPerTurn">Días per redolín</string>
   <string name="oneDay">Un día</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s día</item>
-    <item quantity="other">%s días</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s segundo</item>
+    <item quantity="other">%s segundos</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s minuto</item>
+    <item quantity="other">%s minutos</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s hora</item>
     <item quantity="other">%s horas</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minuto</item>
-    <item quantity="other">%s minutos</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s día</item>
+    <item quantity="other">%s días</item>
   </plurals>
   <string name="time">Tiempo</string>
   <string name="rating">Puntuación</string>
@@ -477,7 +481,6 @@
   <string name="duration">Duración</string>
   <string name="winner">Ganador</string>
   <string name="standings">Clasificación</string>
-  <string name="createANewTournament">Crear un nuevo torneyo</string>
   <string name="tournamentCalendar">Calandario de torneyos</string>
   <string name="conditionOfEntry">Requisito de dentrada:</string>
   <string name="advancedSettings">Configuración abanzada</string>
@@ -680,7 +683,6 @@
   <string name="hostColorX">Color de l\'anfitrión: %s</string>
   <string name="yourPendingSimuls">Las tuyas simultanias pendients</string>
   <string name="createdSimuls">Nuevas simultanias creadas</string>
-  <string name="hostANewSimul">Crear una nueva simultania</string>
   <string name="signUpToHostOrJoinASimul">Rechistra-te pa organizar u unir-te a una simultania</string>
   <string name="noSimulFound">Simultania no trobada</string>
   <string name="noSimulExplanation">Esta exhibición simultania no existe.</string>
@@ -858,10 +860,6 @@
   <string name="reviewWhiteMistakes">Revisar las errors d\'as blancas</string>
   <string name="reviewBlackMistakes">Revisar las errors d\'as negras</string>
   <string name="advantage">Avantache</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s segundo</item>
-    <item quantity="other">%s segundos</item>
-  </plurals>
   <string name="opening">Obridura</string>
   <string name="middlegame">Meyo chuego</string>
   <string name="endgame">Final</string>

@@ -1,6 +1,7 @@
 import 'chartjs-adapter-dayjs-4';
 import {
   type ChartDataset,
+  type ChartEvent,
   type Point,
   type ChartConfiguration,
   type PointStyle,
@@ -40,6 +41,8 @@ type ChartPerf = {
 };
 
 type TimeButton = 'all' | '1y' | 'YTD' | '6m' | '3m' | '1m';
+
+type RatingDataset = ChartDataset<'line'> & { baseColor: string; perfKey: PerfOrPuzzle };
 
 Chart.register(PointElement, LinearScale, TimeScale, Tooltip, LineController, LineElement, zoomPlugin);
 Chart.defaults.font = fontFamily();
@@ -106,6 +109,23 @@ function renderChart({ data, singlePerfName }: Opts) {
   const initial = startDate < threeMonthsAgo ? threeMonthsAgo : startDate;
   let zoomedOut = initial.isSame(threeMonthsAgo);
 
+  const canDim = allData.ds.length > 1;
+  let hoveredLine: number | undefined;
+  const applyDimming = (c: Chart<'line'>) => {
+    c.data.datasets.forEach((ds, i) => {
+      const base = (ds as RatingDataset).baseColor;
+      const color = hoveredLine === undefined || i === hoveredLine ? base : `${base}40`;
+      ds.borderColor = color;
+      ds.backgroundColor = color;
+    });
+  };
+  const setHoveredLine = (c: Chart<'line'>, line: number | undefined) => {
+    if (line === hoveredLine) return;
+    hoveredLine = line;
+    applyDimming(c);
+    c.update('none');
+  };
+
   const config: ChartConfiguration<'line'> = {
     type: 'line',
     data: {
@@ -117,6 +137,17 @@ function renderChart({ data, singlePerfName }: Opts) {
         axis: 'x',
         intersect: false,
       },
+      ...(canDim
+        ? {
+            onHover: (e: ChartEvent, _elements, c) =>
+              setHoveredLine(
+                c as Chart<'line'>,
+                e.type !== 'mouseout' && e.x !== null && e.y !== null
+                  ? nearestLine(c as Chart<'line'>, e.x, e.y)
+                  : undefined,
+              ),
+          }
+        : {}),
       parsing: false,
       normalized: true,
       spanGaps: true,
@@ -210,6 +241,16 @@ function renderChart({ data, singlePerfName }: Opts) {
   };
 
   const chart = new Chart($el[0] as HTMLCanvasElement, config);
+  if (canDim) {
+    $('.sub-ratings a[data-perf]')
+      .on('mouseenter', function (this: HTMLAnchorElement) {
+        const index = chart.data.datasets.findIndex(
+          ds => (ds as RatingDataset).perfKey === this.dataset.perf,
+        );
+        setHoveredLine(chart, index === -1 ? undefined : index);
+      })
+      .on('mouseleave', () => setHoveredLine(chart, undefined));
+  }
   const handlesSlider = $('#time-range-slider')[0];
   let yearPips = [];
   for (let i = startDate; i.isBefore(endDate); i = i.add(1, 'd')) {
@@ -249,7 +290,10 @@ function renderChart({ data, singlePerfName }: Opts) {
       if (Math.abs(chartYear - sliderYear) >= 1) {
         zoomedOut = sliderYear >= 2;
         const newDs = zoomedOut ? (sliderYear >= 4 ? biweeklyData.ds : weeklyData.ds) : allData.ds;
-        if (newDs !== chart.data.datasets) chart.data.datasets = newDs;
+        if (newDs !== chart.data.datasets) {
+          chart.data.datasets = newDs;
+          if (canDim) applyDimming(chart);
+        }
         chart.update('none');
       }
       if (chart.scales.x.min !== min || chart.scales.x.max !== max) chart.zoomScale('x', { min, max });
@@ -303,7 +347,7 @@ function makeDatasets(step: number, { data, singlePerfName }: Opts, singlePerfIn
   const dates = filteredData.filter(p => p.points.length).flatMap(minMax);
   let startDate = dayjs.utc(Math.min(...dates));
   let endDate = dayjs.utc(Math.max(...dates));
-  const ds: ChartDataset<'line'>[] = filteredData.map((serie, i) => {
+  const ds: RatingDataset[] = filteredData.map((serie, i) => {
     const originalDatesAndRatings = serie.points.map(r => ({
       ts: getDate(r),
       rating: r[3],
@@ -315,6 +359,8 @@ function makeDatasets(step: number, { data, singlePerfName }: Opts, singlePerfIn
       type: 'line',
       label: serie.name === 'puzzle' ? i18n.site.puzzles : perfName(serie.name),
       borderColor: perfStyle.color,
+      baseColor: perfStyle.color,
+      perfKey: serie.name,
       hoverBorderColor,
       backgroundColor: perfStyle.color,
       pointRadius: data.length === 1 ? 3 : 0,
@@ -355,6 +401,28 @@ function smoothDates(data: TsAndRating[], step: number, begin: number) {
     if (match) result.push({ x: allDates[j], y: match.rating });
   }
   return result;
+}
+
+function nearestLine(chart: Chart<'line'>, px: number, py: number): number | undefined {
+  let best: number | undefined;
+  let bestDist = 8; // px distance from cursor to a line to count as hovering it
+  chart.data.datasets.forEach((_, i) => {
+    const pts = chart.getDatasetMeta(i).data as unknown as { x: number; y: number }[];
+    for (let k = 0; k < pts.length; k++) {
+      const a = pts[k];
+      const b = pts[k + 1] ?? a;
+      const dx = b.x - a.x;
+      const dy = b.y - a.y;
+      const len2 = dx * dx + dy * dy;
+      const t = len2 ? Math.max(0, Math.min(1, ((px - a.x) * dx + (py - a.y) * dy) / len2)) : 0;
+      const dist = Math.hypot(a.x + t * dx - px, a.y + t * dy - py);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = i;
+      }
+    }
+  });
+  return best;
 }
 
 const toggleEvents = (chart: Chart<'line'>, stop: boolean) => {

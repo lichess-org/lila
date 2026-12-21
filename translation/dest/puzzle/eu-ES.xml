@@ -76,6 +76,7 @@
   <string name="lookupOfPlayer">Bilatu jokalari baten partidetatik ateratako ariketak</string>
   <string name="searchPuzzles">Ariketak bilatu</string>
   <string name="fromMyGamesNone">Ez duzu ariketarik datu-basean, hala ere Lichessek asko maite zaitu.
+
 Jokatu partida azkar eta arruntak zure partidetatik eratorritako ariketak izateko!</string>
   <plurals name="puzzlesFoundInUserGames">
     <item quantity="one">Ariketa bat aurkitu da %2$s erabiltzailearen partidetan</item>

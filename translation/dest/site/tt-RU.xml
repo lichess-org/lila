@@ -174,14 +174,17 @@
   <string name="correspondence">Хат алмашып уйнау</string>
   <string name="daysPerTurn">Бер йөреш вакыты</string>
   <string name="oneDay">Бер көн</string>
-  <plurals name="nbDays">
-    <item quantity="other">%s көн</item>
+  <plurals name="nbSeconds">
+    <item quantity="other">%s секунд</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="other">%s минут</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="other">%s сәгатъ</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="other">%s минут</item>
+  <plurals name="nbDays">
+    <item quantity="other">%s көн</item>
   </plurals>
   <string name="time">Вакыт</string>
   <string name="rating">Рейтинг</string>
@@ -380,7 +383,6 @@
   <string name="openTournaments">Ачык бәйгеләр</string>
   <string name="duration">Озаклыгы</string>
   <string name="winner">Җиңүче</string>
-  <string name="createANewTournament">Яңа бәйге башламак</string>
   <string name="tournamentCalendar">Бәйге календаре</string>
   <string name="conditionOfEntry">Керу тәлапләре:</string>
   <string name="advancedSettings">Кушылма көйләүләр</string>
@@ -557,7 +559,6 @@
   <string name="host">Хуҗа</string>
   <string name="hostColorX">Алып бару төсе %s</string>
   <string name="createdSimuls">Яңа гына ачылган симул</string>
-  <string name="hostANewSimul">Яңа симулның хуҗасы</string>
   <string name="noSimulFound">Симул табылмады</string>
   <string name="noSimulExplanation">Бер үк вакыттагы күргәзмә юк.</string>
   <string name="returnToSimulHomepage">Симул ал битенә кайтырга</string>
@@ -703,9 +704,6 @@
   <string name="reviewWhiteMistakes">Тагын карарга аклар хаталарын</string>
   <string name="reviewBlackMistakes">Тагын карарга каралар хаталарын</string>
   <string name="advantage">Өстенлек</string>
-  <plurals name="nbSeconds">
-    <item quantity="other">%s секунд</item>
-  </plurals>
   <string name="opening">Башлагыч</string>
   <string name="middlegame">Урта уен</string>
   <string name="endgame">Уен азагы</string>

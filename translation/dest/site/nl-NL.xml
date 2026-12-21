@@ -220,17 +220,21 @@
   <string name="correspondence">Correspondentie</string>
   <string name="daysPerTurn">Dagen per zet</string>
   <string name="oneDay">Eén dag</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s dag</item>
-    <item quantity="other">%s dagen</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s seconde</item>
+    <item quantity="other">%s seconden</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s minuut</item>
+    <item quantity="other">%s minuten</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s uur</item>
     <item quantity="other">%s uren</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minuut</item>
-    <item quantity="other">%s minuten</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s dag</item>
+    <item quantity="other">%s dagen</item>
   </plurals>
   <string name="time">Tijd</string>
   <string name="rating">Rating</string>
@@ -338,6 +342,10 @@
   <plurals name="nbRated">
     <item quantity="one">%s met rating</item>
     <item quantity="other">%s met rating</item>
+  </plurals>
+  <plurals name="nbRatedGames">
+    <item quantity="one">%s partij met rating</item>
+    <item quantity="other">%s partijen met rating</item>
   </plurals>
   <plurals name="nbWins">
     <item quantity="one">%s gewonnen</item>
@@ -496,7 +504,6 @@ Vrienden die spelen: %2$s</string>
   <string name="duration">Tijdsduur</string>
   <string name="winner">Winnaar</string>
   <string name="standings">Klassement</string>
-  <string name="createANewTournament">Start een nieuw toernooi</string>
   <string name="tournamentCalendar">Toernooikalender</string>
   <string name="conditionOfEntry">Voorwaarde voor deelname:</string>
   <string name="advancedSettings">Geavanceerde instellingen</string>
@@ -716,7 +723,7 @@ Vrienden die spelen: %2$s</string>
   <string name="hostColorX">Kleur simultaangever: %s</string>
   <string name="yourPendingSimuls">Jouw wachtende simultaans</string>
   <string name="createdSimuls">Nieuwe simultaans</string>
-  <string name="hostANewSimul">Geef een nieuwe simultaan</string>
+  <string name="newSimul">Nieuwe simultaan</string>
   <string name="signUpToHostOrJoinASimul">Meld je aan om een simul te geven of eraan deel te nemen</string>
   <string name="noSimulFound">Simultaan niet gevonden</string>
   <string name="noSimulExplanation">Deze simultaan bestaat niet.</string>
@@ -910,10 +917,6 @@ Vrienden die spelen: %2$s</string>
   <string name="reviewWhiteMistakes">Bekijk fouten van wit</string>
   <string name="reviewBlackMistakes">Bekijk fouten van zwart</string>
   <string name="advantage">Voordeel</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s seconde</item>
-    <item quantity="other">%s seconden</item>
-  </plurals>
   <string name="opening">Opening</string>
   <string name="middlegame">Middenspel</string>
   <string name="endgame">Eindspel</string>

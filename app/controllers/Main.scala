@@ -124,7 +124,7 @@ final class Main(env: Env, assetsC: ExternalAssets) extends LilaController(env):
 
   def uploadImage(realm: MarkdownRealm) = AuthBody(lila.web.HashedMultiPart(parse)) { ctx ?=> me ?=>
     lila.core.security
-      .canUploadImages(realm.key)
+      .canUploadImages(realm == MarkdownRealm.blog)
       .so:
         limit.imageUpload(rateLimited):
           ctx.body.body.file("image") match

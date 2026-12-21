@@ -16,6 +16,8 @@ final class Fide(env: Env) extends LilaController(env):
 
   given OWrites[Paginator[FidePlayer.WithFollow]] = scalalib.Json.paginatorWriteNoNbResults
 
+  private val getLimit = limit.authOrAsnIp("fide.player")(3.minutes, 40)
+
   def index(page: Int, q: Option[String] = None) = OpenOrScoped(_.Web.Mobile):
     Reasonable(page):
       val order = get("order").flatMap(FidePlayerOrder.byKey.get) | FidePlayerOrder.default
@@ -34,36 +36,35 @@ final class Fide(env: Env) extends LilaController(env):
             )
 
   def show(id: chess.FideId, slug: String, page: Int) = OpenOrScoped(_.Web.Mobile):
-    WithProxy:
-      limit.enumeration.fidePlayer(rateLimited):
-        env.fide.playerApi
-          .get(id)
-          .flatMap:
-            case None => negotiate(NotFound.page(views.fide.player.notFound(id)), notFound)
-            case Some(player) =>
-              negotiate(
-                html =
-                  if player.slug != slug then Redirect(playerUrl(player))
-                  else
-                    for
-                      user <- env.title.api.publicUserOf(player.id)
-                      tours <- env.relay.playerTour.playerTours(player, page)
-                      isFollowing <- ctx.userId.so(env.fide.repo.follower.isFollowing(_, id))
-                      ratings <- env.fide.repo.rating.get(player.id)
-                      rendered <- renderPage(
-                        views.fide.player.show(player, user, tours, ratings, isFollowing)
-                      )
-                    yield Ok(rendered)
-                ,
-                json = for
-                  user <- env.title.api.publicUserOf(player.id)
-                  isFollowing <- ctx.userId.so(env.fide.repo.follower.isFollowing(_, id))
-                  ratings <- env.fide.repo.rating.get(player.id)
-                yield JsonOk:
-                  Json
-                    .toJsObject(FidePlayer.WithFollow(player, isFollowing))
-                    .add("user" -> user.map(_.light)) ++ Json.obj("ratings" -> ratings.toJson)
-              )
+    getLimit(1, rateLimited):
+      env.fide.playerApi
+        .get(id)
+        .flatMap:
+          case None => negotiate(NotFound.page(views.fide.player.notFound(id)), notFound)
+          case Some(player) =>
+            negotiate(
+              html =
+                if player.slug != slug then Redirect(playerUrl(player))
+                else
+                  for
+                    user <- env.title.api.publicUserOf(player.id)
+                    tours <- env.relay.playerTour.playerTours(player, page)
+                    isFollowing <- ctx.userId.so(env.fide.repo.follower.isFollowing(_, id))
+                    ratings <- env.fide.repo.rating.get(player.id)
+                    rendered <- renderPage(
+                      views.fide.player.show(player, user, tours, ratings, isFollowing)
+                    )
+                  yield Ok(rendered)
+              ,
+              json = for
+                user <- env.title.api.publicUserOf(player.id)
+                isFollowing <- ctx.userId.so(env.fide.repo.follower.isFollowing(_, id))
+                ratings <- env.fide.repo.rating.get(player.id)
+              yield JsonOk:
+                Json
+                  .toJsObject(FidePlayer.WithFollow(player, isFollowing))
+                  .add("user" -> user.map(_.light)) ++ Json.obj("ratings" -> ratings.toJson)
+            )
 
   def follow(fideId: chess.FideId, follow: Boolean) = AuthOrScopedBody(_.Web.Mobile): _ ?=>
     me ?=>
@@ -71,14 +72,11 @@ final class Fide(env: Env) extends LilaController(env):
       for _ <- f(me.userId, fideId) yield NoContent
 
   def apiShow(id: chess.FideId) = Anon:
-    WithProxy:
-      limit.enumeration.fidePlayer(rateLimited):
-        Found(env.fide.playerApi.withFollow(id))(JsonOk(_).publicCache(1.hour))
+    getLimit(1, rateLimited):
+      Found(env.fide.playerApi.withFollow(id))(JsonOk(_).publicCache(1.hour))
 
   def apiRatings(id: chess.FideId) = AnonOrScoped():
-    def proceed = JsonOk(env.fide.playerApi.getRatings(id).map(_.toJson))
-    if isGrantedOpt(_.ApiHog) then proceed
-    else WithProxy(limit.enumeration.fidePlayer(rateLimited)(proceed))
+    getLimit(1, rateLimited)(JsonOk(env.fide.playerApi.getRatings(id).map(_.toJson)))
 
   def apiSearch(q: String) = Anon:
     env.fide.search(q.some, 1, FidePlayerOrder.default).map(_.fold(Seq(_), _.currentPageResults)).map(JsonOk)

@@ -79,7 +79,7 @@ final class Puzzle(env: Env, apiC: => Api) extends LilaController(env):
       if ctx.isMobileOauth then ids.length / 10
       else if HTTPRequest.isLichessMobile then ids.length / 5
       else ids.length
-    fetchRateLimit(rateLimited, cost = cost.atLeast(1)):
+    fetchRateLimit(cost.atLeast(1), rateLimited):
       WithPuzzlePerf:
         for
           puzzles <- env.puzzle.api.puzzle.findMany(ids)
@@ -309,7 +309,7 @@ final class Puzzle(env: Env, apiC: => Api) extends LilaController(env):
     env.security.ipTrust.rateLimit(400, 1.hour, "puzzle.fetch.ip", _.antiScraping(dch = 5, others = 1))
 
   def apiNext = AnonOrScoped(_.Puzzle.Read):
-    fetchRateLimit(rateLimited, cost = if ctx.isAuth then 1 else 5):
+    fetchRateLimit(if ctx.isAuth then 1 else 5, rateLimited):
       PuzzleSettings.validate.fold(
         JsonBadRequest,
         (angle, settings) =>
@@ -388,7 +388,7 @@ final class Puzzle(env: Env, apiC: => Api) extends LilaController(env):
       else if HTTPRequest.isLichessMobile then (nb / 5).atLeast(1)
       else if ctx.isAuth then (nb / 3).atLeast(1)
       else nb
-    fetchRateLimit(rateLimited, cost = cost):
+    fetchRateLimit(cost, rateLimited):
       PuzzleAngle
         .find(angleStr)
         .fold(fuccess(notFoundJson(s"No $angleStr puzzles found"))): angle =>
@@ -414,7 +414,7 @@ final class Puzzle(env: Env, apiC: => Api) extends LilaController(env):
             val cost = data.solutions.size * {
               if ctx.isMobileOauth then 1 else if ctx.isAuth then 2 else 5
             }
-            solveRateLimit(rateLimited, cost = cost):
+            solveRateLimit(cost, rateLimited):
               val angle = PuzzleAngle.find(angleStr) | PuzzleAngle.mix
               for
                 rounds <- ctx.me match

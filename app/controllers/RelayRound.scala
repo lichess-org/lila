@@ -116,7 +116,7 @@ final class RelayRound(env: Env, studyC: => Study) extends LilaController(env):
 
   def apiShow(@nowarn ts: String, @nowarn rs: String, id: RelayRoundId) =
     AnonOrScoped(_.Study.Read, _.Web.Mobile):
-      limit.relay.apiGet(rateLimited):
+      studyC.apiGetLimit(1, rateLimited):
         doApiShow(id)
 
   def embedShow(@nowarn ts: String, @nowarn rs: String, id: RelayRoundId): EssentialAction =

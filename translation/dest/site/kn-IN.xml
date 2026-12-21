@@ -205,17 +205,21 @@
   <string name="correspondence">ಒಪ್ಪಂದ</string>
   <string name="daysPerTurn">ಪ್ರತಿ ಸರದಿಗೆ ಇರುವ ದಿನಗಳು</string>
   <string name="oneDay">ಒಂದು ದಿನ</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s ದಿನ</item>
-    <item quantity="other">%s ದಿನಗಳು</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s ಸೆಕೆಂಡು</item>
+    <item quantity="other">%s ಸೆಕೆಂಡುಗಳು</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s ನಿಮಿಷ</item>
+    <item quantity="other">%s ನಿಮಿಷಗಳು</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s ಘಂಟೆ</item>
     <item quantity="other">%s ಘಂಟೆಗಳು</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s ನಿಮಿಷ</item>
-    <item quantity="other">%s ನಿಮಿಷಗಳು</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s ದಿನ</item>
+    <item quantity="other">%s ದಿನಗಳು</item>
   </plurals>
   <string name="time">ಅವಧಿ</string>
   <string name="rating">ಮಟ್ಟ</string>
@@ -451,7 +455,6 @@
   <string name="openTournaments">ಮುಕ್ತ ಪಂದ್ಯಾವಳಿಗಳು</string>
   <string name="duration">ಕಾಲಾವಧಿ</string>
   <string name="winner">ಜಯಶಾಲಿ</string>
-  <string name="createANewTournament">ಹೊಸ ಪಂದ್ಯಾವಳಿ ರಚಿಸಿ</string>
   <string name="tournamentCalendar">ಪಂದ್ಯಾವಳಿಯ ವೇಳಾಪಟ್ಟಿ</string>
   <string name="conditionOfEntry">ಪ್ರವೇಶಾರ್ಹತೆ:</string>
   <string name="advancedSettings">ಹೆಚ್ಚಿನ ಅಳವಡಿಕೆಗಳು</string>
@@ -635,7 +638,6 @@
   <string name="host">ಆತಿಥೇಯ</string>
   <string name="hostColorX">ಆತಿಥೇಯರ ದಳದ ಬಣ್ಣ: %s</string>
   <string name="createdSimuls">ಹೊಸದಾಗಿ ರಚಿಸಿದ simul ಗಳು</string>
-  <string name="hostANewSimul">ಹೊಸ simul ಅನ್ನು ರಚಿಸಿರಿ</string>
   <string name="noSimulFound">Simul ಸಿಗುತ್ತಿಲ್ಲ</string>
   <string name="noSimulExplanation">ಈ simul ಅಂದರೆ ಏಕಕಾಲಿಕ ಆಟದ ಪ್ರದರ್ಶನ ಅಸ್ತಿತ್ವದಲ್ಲಿಲ್ಲ.</string>
   <string name="returnToSimulHomepage">Simul ನ ಮುಖಪುಟಕ್ಕೆ ಹಿಂದಿರುಗಿ</string>
@@ -784,10 +786,6 @@
   <string name="reviewWhiteMistakes">ಬಿಳಿ ದಳದ ತಪ್ಪುಗಳನ್ನು ವಿಮರ್ಶಿಸಿ</string>
   <string name="reviewBlackMistakes">ಕಪ್ಪು ದಳದ ತಪ್ಪುಗಳನ್ನು ವಿಮರ್ಶಿಸಿ</string>
   <string name="advantage">ಮೇಲುಗೈ</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s ಸೆಕೆಂಡು</item>
-    <item quantity="other">%s ಸೆಕೆಂಡುಗಳು</item>
-  </plurals>
   <string name="opening">ಪ್ರಾರಂಭಿಕ ಘಟ್ಟ</string>
   <string name="middlegame">ಮಧ್ಯಮ ಘಟ್ಟ</string>
   <string name="endgame">ಅಂತಿಮ ಘಟ್ಟ</string>

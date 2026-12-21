@@ -13,8 +13,6 @@ case class Crosstable(
 
   lazy val size = results.size
 
-  def fillSize = Crosstable.maxGames - size
-
 object Crosstable:
 
   val maxGames = 20

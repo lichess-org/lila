@@ -220,11 +220,17 @@
   <string name="correspondence">Korespondencija</string>
   <string name="daysPerTurn">Dienų ėjimui</string>
   <string name="oneDay">Viena diena</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s diena</item>
-    <item quantity="few">%s dienos</item>
-    <item quantity="many">%s dienų</item>
-    <item quantity="other">%s dienų</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s sekundė</item>
+    <item quantity="few">%s sekundės</item>
+    <item quantity="many">%s sekundžių</item>
+    <item quantity="other">%s sekundžių</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s minutė</item>
+    <item quantity="few">%s minutės</item>
+    <item quantity="many">%s minutės</item>
+    <item quantity="other">%s minučių</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s valanda</item>
@@ -232,11 +238,11 @@
     <item quantity="many">%s valandų</item>
     <item quantity="other">%s valandų</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minutė</item>
-    <item quantity="few">%s minutės</item>
-    <item quantity="many">%s minutės</item>
-    <item quantity="other">%s minučių</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s diena</item>
+    <item quantity="few">%s dienos</item>
+    <item quantity="many">%s dienų</item>
+    <item quantity="other">%s dienų</item>
   </plurals>
   <string name="time">Laikas</string>
   <string name="rating">Reitingas</string>
@@ -529,7 +535,6 @@ kompiuterinę analizę, partijos pokalbį bei URL dalinimuisi.</string>
   <string name="duration">Trukmė</string>
   <string name="winner">Nugalėtojas</string>
   <string name="standings">Rezultatai</string>
-  <string name="createANewTournament">Sukurti naują turnyrą</string>
   <string name="tournamentCalendar">Turnyrų kalendorius</string>
   <string name="conditionOfEntry">Dalyvavimo sąlyga:</string>
   <string name="advancedSettings">Papildomos nuostatos</string>
@@ -736,7 +741,6 @@ kompiuterinę analizę, partijos pokalbį bei URL dalinimuisi.</string>
   <string name="hostColorX">Šeimininko spalva: %s</string>
   <string name="yourPendingSimuls">Jūsų laukiantys simulai</string>
   <string name="createdSimuls">Naujai sukurti simultanai</string>
-  <string name="hostANewSimul">Kurti nauji simultaną</string>
   <string name="signUpToHostOrJoinASimul">Prisijunkite norėdami sukurti ar prisijungti prie simulo</string>
   <string name="noSimulFound">Simultanas nerastas</string>
   <string name="noSimulExplanation">Šis simultanas neegzistuoja.</string>
@@ -918,12 +922,6 @@ kompiuterinę analizę, partijos pokalbį bei URL dalinimuisi.</string>
   <string name="reviewWhiteMistakes">Peržiūrėti baltųjų klaidas</string>
   <string name="reviewBlackMistakes">Peržiūrėti juodųjų klaidas</string>
   <string name="advantage">Pranašumas</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s sekundė</item>
-    <item quantity="few">%s sekundės</item>
-    <item quantity="many">%s sekundžių</item>
-    <item quantity="other">%s sekundžių</item>
-  </plurals>
   <string name="opening">Debiutas</string>
   <string name="middlegame">Mitelšpilis</string>
   <string name="endgame">Endšpilis</string>

@@ -257,6 +257,15 @@
         width: 40px;
       }
 
+      &.game-players {
+        width: 100%;
+        max-width: 0;
+      }
+
+      &:last-child {
+        padding-inline-end: 7px;
+      }
+
       &.game-type {
         width: 28px;
       }

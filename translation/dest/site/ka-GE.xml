@@ -182,17 +182,21 @@
   <string name="correspondence">საკორესპონდენტო</string>
   <string name="daysPerTurn">დღეების რაოდენობა თითო სვლისთვის</string>
   <string name="oneDay">ერთი დღე</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s დღე</item>
-    <item quantity="other">%s დღე</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s წამი</item>
+    <item quantity="other">%s წამი</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s წუთი</item>
+    <item quantity="other">%s წუთი</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s საათი</item>
     <item quantity="other">%s საათი</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s წუთი</item>
-    <item quantity="other">%s წუთი</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s დღე</item>
+    <item quantity="other">%s დღე</item>
   </plurals>
   <string name="time">დრო</string>
   <string name="rating">რეიტინგი</string>
@@ -427,7 +431,6 @@
   <string name="openTournaments">გახსენით ტურნირი</string>
   <string name="duration">ხანგრძლივობა</string>
   <string name="winner">გამარჯვებული</string>
-  <string name="createANewTournament">შექმენით ახალი ტურნირი</string>
   <string name="tournamentCalendar">ტურნირის კალენდარი</string>
   <string name="conditionOfEntry">შესვლის პირობები:</string>
   <string name="advancedSettings">ღრმა პარამეტრები</string>
@@ -612,7 +615,6 @@
   <string name="host">მასპინძელი</string>
   <string name="hostColorX">მასპინძლის ფერი: %s</string>
   <string name="createdSimuls">ახლად შექმნილი ერთდროული თამაშები</string>
-  <string name="hostANewSimul">უმასპინძლეთ ახალ ერთდროულ თამაშებს</string>
   <string name="noSimulFound">ერთდროული თამაშები არ მოიძებნა</string>
   <string name="noSimulExplanation">აღნიშნული ერთდროული საჩვენებელი თამაში არ არსებობს</string>
   <string name="returnToSimulHomepage">დაუბრუნდით ერთდროული თამაშების მთავარ გვერდს</string>
@@ -764,10 +766,6 @@
   <string name="reviewWhiteMistakes">განვიხილოთ თეთრის შეცდომები</string>
   <string name="reviewBlackMistakes">განვიხილოთ შავის შეცდომები</string>
   <string name="advantage">უპირატესობა</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s წამი</item>
-    <item quantity="other">%s წამი</item>
-  </plurals>
   <string name="opening">დებიუტი</string>
   <string name="middlegame">შუათამაში</string>
   <string name="endgame">ენდშპილი</string>

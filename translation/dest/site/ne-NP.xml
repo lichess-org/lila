@@ -178,17 +178,21 @@
   <string name="correspondence">पत्राचार</string>
   <string name="daysPerTurn">दिन प्रति चाल</string>
   <string name="oneDay">एक दिन</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s दिन</item>
-    <item quantity="other">%s दिन</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s सेकेण्ड</item>
+    <item quantity="other">%s सेकेण्ड</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s मिनेट</item>
+    <item quantity="other">%s मिनेट</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s घण्टा</item>
     <item quantity="other">%s घण्टा</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s मिनेट</item>
-    <item quantity="other">%s मिनेट</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s दिन</item>
+    <item quantity="other">%s दिन</item>
   </plurals>
   <string name="time">समय</string>
   <string name="rating">रेटिङ</string>
@@ -413,7 +417,6 @@
   <string name="openTournaments">खुल्ला प्रतियोगिताहरु</string>
   <string name="duration">अवधि</string>
   <string name="winner">विजेता</string>
-  <string name="createANewTournament">नयाँ प्रतियोगिता रचना गरौं</string>
   <string name="tournamentCalendar">प्रतियोगिताको पात्रो</string>
   <string name="conditionOfEntry">प्रवेश गर्ने शर्तहरु:</string>
   <string name="advancedSettings">उन्नत सेटिङहरू</string>
@@ -573,7 +576,6 @@
   <string name="host">आयोजक</string>
   <string name="hostColorX">आयोजकको रङ्ग: %s</string>
   <string name="createdSimuls">भखर श्रीजना गरिएका समकालिक प्रदर्शनहरु</string>
-  <string name="hostANewSimul">नयाँ समकालिक प्रदर्शन आयोजना गरौँ</string>
   <string name="noSimulFound">समकालिक प्रदर्शन भेटिएन</string>
   <string name="noSimulExplanation">यो समकालिक प्रदर्शन छैन।</string>
   <string name="returnToSimulHomepage">समकालिक प्रदर्शन मुख्य पृष्ठमा फर्कौं</string>
@@ -710,10 +712,6 @@
   <string name="reviewWhiteMistakes">सेतोको गल्तिहरु समिक्षा गरौं</string>
   <string name="reviewBlackMistakes">कालोको गल्तिहरु समिक्षा गरौं</string>
   <string name="advantage">अग्रता</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s सेकेण्ड</item>
-    <item quantity="other">%s सेकेण्ड</item>
-  </plurals>
   <string name="opening">प्रारम्भिक चालहरु</string>
   <string name="middlegame">बीचको खेल</string>
   <string name="endgame">खेलको समाप्ति</string>

@@ -75,6 +75,7 @@ Luani shpejt dhe kthehuni në holl, që të luani më shumë lojëra dhe të fit
   <string name="pointsSum">Shumë pikësh</string>
   <string name="rankAvg">Mesatare renditjeje</string>
   <string name="tournamentWinners">Fitues turnesh</string>
+  <string name="marathon">Maratonë</string>
   <string name="onlyTitled">Vetëm lojtarë me titull</string>
   <string name="onlyTitledHelp">Për të marrë pjesë në turne, kërko doemos një titull zyrtar</string>
   <string name="tournamentPairingsAreNowClosed">Çiftimet e turneut tani janë mbyllur.</string>

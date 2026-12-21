@@ -200,12 +200,19 @@
   <string name="correspondence">Comhfhreagras</string>
   <string name="daysPerTurn">Laethanta sa bheart</string>
   <string name="oneDay">Lá amháin</string>
-  <plurals name="nbDays">
-    <item quantity="one">Lá amháin</item>
-    <item quantity="two">%s lá</item>
-    <item quantity="few">%s lá</item>
-    <item quantity="many">%s lá</item>
-    <item quantity="other">%s laethanta</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s soicind</item>
+    <item quantity="two">%s shoicind</item>
+    <item quantity="few">%s soicind</item>
+    <item quantity="many">%s soicind</item>
+    <item quantity="other">%s soicind</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s nóiméad</item>
+    <item quantity="two">%s nóiméad</item>
+    <item quantity="few">%s nóiméad</item>
+    <item quantity="many">%s nóiméad</item>
+    <item quantity="other">%s nóiméad</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s uair</item>
@@ -214,12 +221,12 @@
     <item quantity="many">%s uair</item>
     <item quantity="other">%s uair</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s nóiméad</item>
-    <item quantity="two">%s nóiméad</item>
-    <item quantity="few">%s nóiméad</item>
-    <item quantity="many">%s nóiméad</item>
-    <item quantity="other">%s nóiméad</item>
+  <plurals name="nbDays">
+    <item quantity="one">Lá amháin</item>
+    <item quantity="two">%s lá</item>
+    <item quantity="few">%s lá</item>
+    <item quantity="many">%s lá</item>
+    <item quantity="other">%s laethanta</item>
   </plurals>
   <string name="time">Am</string>
   <string name="rating">Rátáil</string>
@@ -508,7 +515,6 @@ anailís ríomhaire, comhrá cluiche agus URL inroinnte.</string>
   <string name="openTournaments">Comórtais oscailte</string>
   <string name="duration">Fad</string>
   <string name="winner">Buaiteoir</string>
-  <string name="createANewTournament">Cruthaigh comórtas nua</string>
   <string name="tournamentCalendar">Féilire na gcomórtas</string>
   <string name="conditionOfEntry">Riachtanais iontrála:</string>
   <string name="advancedSettings">Ardsocruithe</string>
@@ -704,7 +710,6 @@ anailís ríomhaire, comhrá cluiche agus URL inroinnte.</string>
   <string name="host">Óstach</string>
   <string name="hostColorX">Dath an óstaigh: %s</string>
   <string name="createdSimuls">Cluichí comhuaineacha nua-chruthaithe</string>
-  <string name="hostANewSimul">Óstáil cluiche comhuaineach nua</string>
   <string name="noSimulFound">Ní bhfuarthas cluiche comhuaineach</string>
   <string name="noSimulExplanation">Níl an taispeántas comhuaineach seo ann.</string>
   <string name="returnToSimulHomepage">Pill ar leathanach baile na gcluichí comhuaineach</string>
@@ -860,13 +865,6 @@ anailís ríomhaire, comhrá cluiche agus URL inroinnte.</string>
   <string name="reviewWhiteMistakes">Athbhreithnigh botúin bhána</string>
   <string name="reviewBlackMistakes">Athbhreithnigh botúin dhubha</string>
   <string name="advantage">Buntáiste</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s soicind</item>
-    <item quantity="two">%s shoicind</item>
-    <item quantity="few">%s soicind</item>
-    <item quantity="many">%s soicind</item>
-    <item quantity="other">%s soicind</item>
-  </plurals>
   <string name="opening">Oscailt</string>
   <string name="middlegame">Lár an chluiche</string>
   <string name="endgame">Cor deiridh</string>

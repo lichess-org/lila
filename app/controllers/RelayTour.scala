@@ -10,7 +10,8 @@ import lila.core.id.{ RelayGroupId, RelayTourId }
 import lila.relay.ui.FormNavigation
 import lila.relay.{ RelayCalendar, RelayGroup, RelayJsonView, RelayPlayer, RelayTour as TourModel }
 
-final class RelayTour(env: Env, apiC: => Api, roundC: => RelayRound) extends LilaController(env):
+final class RelayTour(env: Env, apiC: => Api, roundC: => RelayRound, studyC: => Study)
+    extends LilaController(env):
 
   import env.relay.{ jsonView, api }
 
@@ -23,7 +24,7 @@ final class RelayTour(env: Env, apiC: => Api, roundC: => RelayRound) extends Lil
     Reasonable(page, Max(20)):
       q.trim.take(100).nonEmptyOption match
         case Some(query) =>
-          limit.relay.apiGet(rateLimited, cost = searchPageCost(page)):
+          studyC.apiGetLimit(pageCost(page), rateLimited):
             env.relay.pager
               .search(query, page)
               .flatMap: pager =>
@@ -242,7 +243,7 @@ final class RelayTour(env: Env, apiC: => Api, roundC: => RelayRound) extends Lil
   yield page
 
   def apiShow(id: RelayTourId) = OpenOrScoped(_.Study.Read, _.Web.Mobile):
-    limit.relay.apiGet(rateLimited):
+    studyC.apiGetLimit(1, rateLimited):
       Found(api.tourById(id)): tour =>
         if !tour.canView && !isGrantedOpt(_.StudyAdmin)
         then Unauthorized(jsonError("This tournament is private"))
@@ -284,7 +285,7 @@ final class RelayTour(env: Env, apiC: => Api, roundC: => RelayRound) extends Lil
     Reasonable(page, Max(20)):
       q.trim.take(100).nonEmptyOption match
         case Some(query) =>
-          limit.relay.apiGet(rateLimited, cost = searchPageCost(page)):
+          studyC.apiGetLimit(pageCost(page), rateLimited):
             for
               tour <- env.relay.pager.search(query, page)
               res <- JsonOk(jsonView.search(tour))
@@ -302,8 +303,6 @@ final class RelayTour(env: Env, apiC: => Api, roundC: => RelayRound) extends Lil
           user <- fideId.so(env.title.api.publicUserOf)
         yield player.map(RelayPlayer.json.full(tour)(_, fp.map(_.player), user, fp.map(_.follow)))
       Found(json)(JsonOk)
-
-  private def searchPageCost(page: Int) = (page / 2).atLeast(1)
 
   private given (using Req): RelayJsonView.Config = RelayJsonView.Config(html = getBool("html"))
 

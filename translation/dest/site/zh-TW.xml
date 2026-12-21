@@ -211,14 +211,17 @@
   <string name="correspondence">通信棋局</string>
   <string name="daysPerTurn">每步允許天數</string>
   <string name="oneDay">一天</string>
-  <plurals name="nbDays">
-    <item quantity="other">%s天</item>
+  <plurals name="nbSeconds">
+    <item quantity="other">%s 秒</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="other">%s 分鐘</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="other">%s小時</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="other">%s 分鐘</item>
+  <plurals name="nbDays">
+    <item quantity="other">%s天</item>
   </plurals>
   <string name="time">時間</string>
   <string name="rating">評級</string>
@@ -464,7 +467,6 @@
   <string name="duration">持續時間</string>
   <string name="winner">贏家</string>
   <string name="standings">排行榜</string>
-  <string name="createANewTournament">建立新的錦標賽</string>
   <string name="tournamentCalendar">錦標賽日程</string>
   <string name="conditionOfEntry">加入限制:</string>
   <string name="advancedSettings">進階設定</string>
@@ -680,7 +682,6 @@
   <string name="hostColorX">主持人所使用旗子顏色：%s</string>
   <string name="yourPendingSimuls">正在載入比賽</string>
   <string name="createdSimuls">觀看最近開始的車輪戰</string>
-  <string name="hostANewSimul">主持車輪戰</string>
   <string name="signUpToHostOrJoinASimul">註冊以舉辦或參與車輪戰</string>
   <string name="noSimulFound">找不到該車輪戰</string>
   <string name="noSimulExplanation">此車輪戰不存在。</string>
@@ -872,9 +873,6 @@
   <string name="reviewWhiteMistakes">複習白方失誤</string>
   <string name="reviewBlackMistakes">複習黑方失誤</string>
   <string name="advantage">優勢</string>
-  <plurals name="nbSeconds">
-    <item quantity="other">%s 秒</item>
-  </plurals>
   <string name="opening">開局</string>
   <string name="middlegame">中場</string>
   <string name="endgame">殘局</string>

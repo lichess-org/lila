@@ -87,15 +87,12 @@ private final class ClasUserCache(name: String)(
 
   private def rebuildBloomFilter(): Unit =
     val nextBackend = makeCacheBackend(estimatedCount)
-    def logNb(nb: Int) = lila.log.system.info(s"ClasUserCache.$name.rebuild $nb")
     source
       .runWith:
         Sink.fold[Int, UserId](0): (counter, userId) =>
-          if counter % 5_000 == 0 then logNb(counter)
           nextBackend.add(userId.value)
           counter + 1
       .addEffect: nb =>
-        logNb(nb)
         lila.mon.clas.bloomFilter(name).count.update(nb)
         backend = nextBackend
       .monSuccess(lila.mon.clas.bloomFilter(name).fu)

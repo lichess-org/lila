@@ -220,17 +220,21 @@
   <string name="correspondence">Fernschach</string>
   <string name="daysPerTurn">Tage pro Zug</string>
   <string name="oneDay">Ein Tag</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s Tag</item>
-    <item quantity="other">%s Tage</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s Sekunde</item>
+    <item quantity="other">%s Sekunden</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s Minute</item>
+    <item quantity="other">%s Minuten</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s Stunde</item>
     <item quantity="other">%s Stunden</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s Minute</item>
-    <item quantity="other">%s Minuten</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s Tag</item>
+    <item quantity="other">%s Tage</item>
   </plurals>
   <string name="time">Zeit</string>
   <string name="rating">Wertungszahl</string>
@@ -338,6 +342,10 @@
   <plurals name="nbRated">
     <item quantity="one">%s gewertet</item>
     <item quantity="other">%s gewertet</item>
+  </plurals>
+  <plurals name="nbRatedGames">
+    <item quantity="one">%s gewertete Partie</item>
+    <item quantity="other">%s gewertete Partien</item>
   </plurals>
   <plurals name="nbWins">
     <item quantity="one">%s Sieg</item>
@@ -496,7 +504,6 @@ Freunde am Spielen: %2$s</string>
   <string name="duration">Dauer</string>
   <string name="winner">Gewinner</string>
   <string name="standings">Tabelle</string>
-  <string name="createANewTournament">Neues Turnier erstellen</string>
   <string name="tournamentCalendar">Turnierkalender</string>
   <string name="conditionOfEntry">Teilnahmebedingung:</string>
   <string name="advancedSettings">Erweiterte Einstellungen</string>
@@ -716,7 +723,7 @@ Freunde am Spielen: %2$s</string>
   <string name="hostColorX">Farbe des Ausrichters: %s</string>
   <string name="yourPendingSimuls">Deine ausstehenden Simultanpartien</string>
   <string name="createdSimuls">Neue Simultanspiele</string>
-  <string name="hostANewSimul">Ein Simultan veranstalten</string>
+  <string name="newSimul">Neues Simultanschach-Turnier</string>
   <string name="signUpToHostOrJoinASimul">Melde dich an, um eine Simultanpartie auszutragen oder sich einer anzuschließen</string>
   <string name="noSimulFound">Simultan nicht gefunden</string>
   <string name="noSimulExplanation">Dieses Simultan existiert nicht.</string>
@@ -911,10 +918,6 @@ Freunde am Spielen: %2$s</string>
   <string name="reviewWhiteMistakes">Fehler von Weiß überprüfen</string>
   <string name="reviewBlackMistakes">Fehler von Schwarz überprüfen</string>
   <string name="advantage">Vorteil</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s Sekunde</item>
-    <item quantity="other">%s Sekunden</item>
-  </plurals>
   <string name="opening">Eröffnung</string>
   <string name="middlegame">Mittelspiel</string>
   <string name="endgame">Endspiel</string>

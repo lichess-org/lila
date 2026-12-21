@@ -34,10 +34,14 @@
   <string name="weAreSmallTeam">Vi är ett litet team, så ditt stöd gör en enorm skillnad!</string>
   <string name="celebratedPatrons">De berömda Patronerna som gör Lichess möjligt</string>
   <string name="whereMoneyGoes">Vart går pengarna?</string>
+  <string name="serversAndDeveloper">Först och främst,  kraftfulla servrar.
+Sedan betalar vi en heltidsutvecklare: %s, grundaren av Lichess.</string>
   <string name="costBreakdown">Se den detaljerade kostnadsfördelningen</string>
   <string name="officialNonProfit">Är Lichess en officiell ideell organisation?</string>
   <string name="actOfCreation">Ja, här är den skapande handlingen (på franska)</string>
   <string name="changeMonthlySupport">Kan jag ändra/avbryta mitt månatliga bidrag?</string>
+  <string name="changeSupport">Om dina betalningar behandlas av PayPal, kan du avbryta/ändra ditt stöd via ditt eget PayPal-konto, eller så kan du %1$s och vi kan göra det åt dig. Om du inte använde PayPal behandlas dina betalningar av Stripe, och du avbryter din donation eller ändrar beloppet på %2$s.</string>
+  <string name="patronPage">donator sidan</string>
   <string name="contactSupport">kontakta Lichess support</string>
   <string name="otherMethods">Andra metoder för donation?</string>
   <string name="lichessIsRegisteredWith">Lichess är registrerad till %s.</string>
@@ -80,4 +84,5 @@ Men beskyddare får skryta med rätten till en cool ny profilikon.</string>
   <string name="paymentDetails">Betalningsuppgifter</string>
   <string name="updatePaymentMethod">Uppdatera betalningsmetod</string>
   <string name="stripeManageSub">Hantera din prenumeration och ladda ner dina fakturor och kvitton</string>
+  <string name="coverFees">Jag lägger till %s för att hjälpa till att täcka kostnaden för behandlingen av denna transaktion</string>
 </resources>

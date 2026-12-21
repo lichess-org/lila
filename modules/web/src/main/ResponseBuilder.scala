@@ -6,6 +6,8 @@ import play.api.libs.json.*
 import play.api.mvc.*
 
 import lila.memo.RateLimit.Limited
+import lila.ui.Context
+import lila.common.HTTPRequest
 
 trait ResponseBuilder(using Executor)
     extends ControllerHelpers
@@ -18,8 +20,14 @@ trait ResponseBuilder(using Executor)
 
   given Conversion[Result, Fu[Result]] = fuccess(_)
 
-  val rateLimitedMsg = "Too many requests. Try again later."
-  val rateLimitedJson = TooManyRequests(jsonError(rateLimitedMsg))
+  def pageCost(page: Int, step: Int = 3) = (page / step).atLeast(1)
+
+  def rateLimitedMsg(using ctx: Context) =
+    if !ctx.isAuth && HTTPRequest.isApiOrPgn(ctx.req)
+    then "Use an oauth token to get more requests per minute."
+    else "Too many requests. Try again later."
+
+  def rateLimitedJson(using ctx: Context) = TooManyRequests(jsonError(rateLimitedMsg))
 
   val jsonOkBody = Json.obj("ok" -> true)
   val jsonOkResult = JsonOk(jsonOkBody)

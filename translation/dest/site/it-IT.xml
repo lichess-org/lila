@@ -214,17 +214,21 @@
   <string name="correspondence">Corrispondenza</string>
   <string name="daysPerTurn">Giorni per mossa</string>
   <string name="oneDay">Un giorno</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s giorno</item>
-    <item quantity="other">%s giorni</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s secondo</item>
+    <item quantity="other">%s secondi</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s minuto</item>
+    <item quantity="other">%s minuti</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s ora</item>
     <item quantity="other">%s ore</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minuto</item>
-    <item quantity="other">%s minuti</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s giorno</item>
+    <item quantity="other">%s giorni</item>
   </plurals>
   <string name="time">Tempo</string>
   <string name="rating">Punteggio</string>
@@ -483,7 +487,6 @@ analizzarla con il computer, commentarla in chat, e condividerla tramite un indi
   <string name="duration">Durata</string>
   <string name="winner">Vincitore</string>
   <string name="standings">Classifica</string>
-  <string name="createANewTournament">Crea un nuovo torneo</string>
   <string name="tournamentCalendar">Elenco dei Tornei</string>
   <string name="conditionOfEntry">Condizioni di accesso:</string>
   <string name="advancedSettings">Impostazioni Avanzate</string>
@@ -690,7 +693,6 @@ analizzarla con il computer, commentarla in chat, e condividerla tramite un indi
   <string name="hostColorX">Colore del simultaneista: %s</string>
   <string name="yourPendingSimuls">Le tue simultanee in attesa</string>
   <string name="createdSimuls">Simultanee recenti</string>
-  <string name="hostANewSimul">Crea una nuova simultanea</string>
   <string name="signUpToHostOrJoinASimul">Registrati per organizzare, o unirti a, un\'esibizione simultanea</string>
   <string name="noSimulFound">Simultanea non trovata</string>
   <string name="noSimulExplanation">Questa esibizione simultanea non esiste.</string>
@@ -873,10 +875,6 @@ analizzarla con il computer, commentarla in chat, e condividerla tramite un indi
   <string name="reviewWhiteMistakes">Analizza gli errori del Bianco</string>
   <string name="reviewBlackMistakes">Analizza gli errori del Nero</string>
   <string name="advantage">Vantaggio</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s secondo</item>
-    <item quantity="other">%s secondi</item>
-  </plurals>
   <string name="opening">Apertura</string>
   <string name="middlegame">Mediogioco</string>
   <string name="endgame">Finale</string>

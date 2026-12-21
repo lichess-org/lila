@@ -17,6 +17,7 @@
   <string name="permAdminName">Administració</string>
   <string name="permAdminDesc">Gestiona els permisos dels líders</string>
   <string name="demoteLeaderNote">Per degradar un líder, elimineu tots els seus permisos.</string>
+  <string name="editTeam">Edita l\'equip</string>
   <string name="manuallyReviewAdmissionRequests">Comprovar manualment peticions d\'admissió</string>
   <string name="manuallyReviewAdmissionRequestsHelp">Si està marcat, els jugadors necessitaran fer una petició per unir-se a l\'equip, la qual pots acceptar o rebutjar.</string>
   <string name="hideMembersDesc" comment="Checkbox label: option to hide the team member list from non-members">Amaga la llista de membres de l\'equip per als que no siguin membres.</string>

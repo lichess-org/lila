@@ -175,17 +175,21 @@
   <string name="correspondence">Currispundenza</string>
   <string name="daysPerTurn">Ghjorni per ghjucà</string>
   <string name="oneDay">Un ghjornu</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s ghjornu</item>
-    <item quantity="other">%s ghjorni</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s seconda</item>
+    <item quantity="other">%s seconde</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s minutu</item>
+    <item quantity="other">%s minuti</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s ora</item>
     <item quantity="other">%s ore</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minutu</item>
-    <item quantity="other">%s minuti</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s ghjornu</item>
+    <item quantity="other">%s ghjorni</item>
   </plurals>
   <string name="time">Tempu</string>
   <string name="rating">Classifica</string>
@@ -393,7 +397,6 @@
   <string name="openTournaments">Ghjustre aperte</string>
   <string name="duration">Durata</string>
   <string name="winner">Vincidore</string>
-  <string name="createANewTournament">Creà un turneu novu</string>
   <string name="tournamentCalendar">Almanancu di i turnei</string>
   <string name="conditionOfEntry">Cundizioni pè ghjunghje:</string>
   <string name="advancedSettings">Uzzioni avanzati</string>
@@ -575,7 +578,6 @@
   <string name="host">Oste</string>
   <string name="hostColorX">Culore di l\' ostu: %s</string>
   <string name="createdSimuls">Nove simultanee create</string>
-  <string name="hostANewSimul">Accoglie una simultanea nova</string>
   <string name="noSimulFound">A simulatanea ùn hè truvata</string>
   <string name="noSimulExplanation">Issa esibizione simultanea ùn esista.</string>
   <string name="returnToSimulHomepage">Turnà in a pagina d\' accoglie di e simultanee</string>
@@ -718,10 +720,6 @@
   <string name="reviewWhiteMistakes">Riesaminà i sbagli di i bianchi</string>
   <string name="reviewBlackMistakes">Riesaminà i sbagli di i neri</string>
   <string name="advantage">Vantaghju</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s seconda</item>
-    <item quantity="other">%s seconde</item>
-  </plurals>
   <string name="opening">Apertura</string>
   <string name="middlegame">Core di a partita</string>
   <string name="endgame">Finale</string>

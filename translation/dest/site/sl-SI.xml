@@ -230,11 +230,17 @@
   <string name="correspondence">Dopisno</string>
   <string name="daysPerTurn">Število dni na potezo</string>
   <string name="oneDay">En dan</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s dan</item>
-    <item quantity="two">%s dneva</item>
-    <item quantity="few">%s dni</item>
-    <item quantity="other">%s dni</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s sekunda</item>
+    <item quantity="two">%s sekundi</item>
+    <item quantity="few">%s sekund</item>
+    <item quantity="other">%s sekunde</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s minuta</item>
+    <item quantity="two">%s minuti</item>
+    <item quantity="few">%s minute</item>
+    <item quantity="other">%s minut</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s ura</item>
@@ -242,11 +248,11 @@
     <item quantity="few">%s ure</item>
     <item quantity="other">%s ur</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minuta</item>
-    <item quantity="two">%s minuti</item>
-    <item quantity="few">%s minute</item>
-    <item quantity="other">%s minut</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s dan</item>
+    <item quantity="two">%s dneva</item>
+    <item quantity="few">%s dni</item>
+    <item quantity="other">%s dni</item>
   </plurals>
   <string name="time">Čas</string>
   <string name="rating">Ocena</string>
@@ -361,6 +367,12 @@
     <item quantity="two">%s rangirana</item>
     <item quantity="few">%s rangirani</item>
     <item quantity="other">%s rangiranih</item>
+  </plurals>
+  <plurals name="nbRatedGames">
+    <item quantity="one">%s rangirana partija</item>
+    <item quantity="two">%s rangirani partiji</item>
+    <item quantity="few">%s rangirane partije</item>
+    <item quantity="other">%s rangiranih partij</item>
   </plurals>
   <plurals name="nbWins">
     <item quantity="one">%s zmaga</item>
@@ -549,7 +561,6 @@ Igranje rangiranih iger bo povečalo stabilnost.</string>
   <string name="duration">Trajanje</string>
   <string name="winner">Zmagovalec</string>
   <string name="standings">Lestvica</string>
-  <string name="createANewTournament">Ustvari turnir</string>
   <string name="tournamentCalendar">Turnirski koledar</string>
   <string name="conditionOfEntry">Vstopni pogoji:</string>
   <string name="advancedSettings">Napredne nastavitve</string>
@@ -766,7 +777,7 @@ Igranje rangiranih iger bo povečalo stabilnost.</string>
   <string name="hostColorX">Gostiteljeva barva:%s</string>
   <string name="yourPendingSimuls">Vaše čakajoče simultanke</string>
   <string name="createdSimuls">Novo ustvarjene simultanke</string>
-  <string name="hostANewSimul">Gostuj novo simultanko</string>
+  <string name="newSimul">Nova simultanka</string>
   <string name="signUpToHostOrJoinASimul">Prijavite se za gostovanje ali se pridružite simultanki</string>
   <string name="noSimulFound">Simultanka ni najdena</string>
   <string name="noSimulExplanation">Ta simultanka ne obstaja.</string>
@@ -957,12 +968,6 @@ Igranje rangiranih iger bo povečalo stabilnost.</string>
   <string name="reviewWhiteMistakes">Pregled napak belega</string>
   <string name="reviewBlackMistakes">Pregled napak črnega</string>
   <string name="advantage">Prednost</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s sekunda</item>
-    <item quantity="two">%s sekundi</item>
-    <item quantity="few">%s sekund</item>
-    <item quantity="other">%s sekunde</item>
-  </plurals>
   <string name="opening">Otvoritev</string>
   <string name="middlegame">Sredina igre</string>
   <string name="endgame">Končnica</string>

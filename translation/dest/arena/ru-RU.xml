@@ -81,6 +81,11 @@
   <string name="rankAvg">Среднее занятое место</string>
   <string name="tournamentWinners">Победители турнира</string>
   <string name="tournamentShields">Щиты турниров</string>
+  <string name="yearly">Ежегодный</string>
+  <string name="monthly">Ежемесячный</string>
+  <string name="weekly">Еженедельный</string>
+  <string name="daily">Ежедневный</string>
+  <string name="marathon">Марафон</string>
   <string name="onlyTitled">Только игроки со званиями</string>
   <string name="onlyTitledHelp">Требуется официальное звание для участия в турнире</string>
   <string name="tournamentPairingsAreNowClosed">Жеребьёвка турнира закончена</string>

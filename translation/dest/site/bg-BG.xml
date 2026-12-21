@@ -211,17 +211,21 @@
   <string name="correspondence">Кореспондентски</string>
   <string name="daysPerTurn">Дни за ход</string>
   <string name="oneDay">Един ден</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s ден</item>
-    <item quantity="other">%s дни</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s секунда</item>
+    <item quantity="other">%s секунди</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s минута</item>
+    <item quantity="other">%s минути</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s час</item>
     <item quantity="other">%s часа</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s минута</item>
-    <item quantity="other">%s минути</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s ден</item>
+    <item quantity="other">%s дни</item>
   </plurals>
   <string name="time">Време</string>
   <string name="rating">Рейтинг</string>
@@ -476,7 +480,6 @@
   <string name="duration">Времетраене</string>
   <string name="winner">Победител</string>
   <string name="standings">Класиране</string>
-  <string name="createANewTournament">Създаване на нов турнир</string>
   <string name="tournamentCalendar">Календар с турнирите</string>
   <string name="conditionOfEntry">Условие за участие:</string>
   <string name="advancedSettings">Разширени настройки</string>
@@ -679,7 +682,6 @@
   <string name="hostColorX">Домакин: %s</string>
   <string name="yourPendingSimuls">Предстоящите ви сеанси</string>
   <string name="createdSimuls">Нови сеанси</string>
-  <string name="hostANewSimul">Бъди домакин на сеанс</string>
   <string name="signUpToHostOrJoinASimul">Регистрация за участие в сеанс</string>
   <string name="noSimulFound">Сеансът не е намерен</string>
   <string name="noSimulExplanation">Този сеанс не съществува.</string>
@@ -855,10 +857,6 @@
   <string name="reviewWhiteMistakes">Преглед на грешки при белите</string>
   <string name="reviewBlackMistakes">Преглед на грешки при черните</string>
   <string name="advantage">Предимство</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s секунда</item>
-    <item quantity="other">%s секунди</item>
-  </plurals>
   <string name="opening">Дебют</string>
   <string name="middlegame">Мителшпил</string>
   <string name="endgame">Ендшпил</string>

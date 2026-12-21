@@ -211,14 +211,17 @@
   <string name="correspondence">Cờ qua thư</string>
   <string name="daysPerTurn">Số ngày cho mỗi nước đi</string>
   <string name="oneDay">Một ngày</string>
-  <plurals name="nbDays">
-    <item quantity="other">%s ngày</item>
+  <plurals name="nbSeconds">
+    <item quantity="other">%s giây</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="other">%s phút</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="other">%s giờ</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="other">%s phút</item>
+  <plurals name="nbDays">
+    <item quantity="other">%s ngày</item>
   </plurals>
   <string name="time">Thời gian</string>
   <string name="rating">Hệ số</string>
@@ -465,7 +468,6 @@ Bạn bè đang chơi: %2$s</string>
   <string name="duration">Thời lượng</string>
   <string name="winner">Người chiến thắng</string>
   <string name="standings">Bảng xếp hạng</string>
-  <string name="createANewTournament">Tạo giải đấu mới</string>
   <string name="tournamentCalendar">Lịch giải đấu</string>
   <string name="conditionOfEntry">Điều kiện tham gia:</string>
   <string name="advancedSettings">Cài đặt nâng cao</string>
@@ -681,7 +683,7 @@ Bạn bè đang chơi: %2$s</string>
   <string name="hostColorX">Màu quân của người chủ trì: %s</string>
   <string name="yourPendingSimuls">Sự kiện đồng loạt đang chờ xử lý của bạn</string>
   <string name="createdSimuls">Sự kiện cờ đồng loạt mới tạo</string>
-  <string name="hostANewSimul">Chủ trì một sự kiện cờ đồng loạt mới</string>
+  <string name="newSimul">Tạo sự kiện đồng loạt mới</string>
   <string name="signUpToHostOrJoinASimul">Đăng kí để tham gia hoặc chủ trì một sự kiện đồng loạt</string>
   <string name="noSimulFound">Không tìm thấy sự kiện cờ đồng loạt nào</string>
   <string name="noSimulExplanation">Sự kiện cờ đồng loạt này không tồn tại.</string>
@@ -856,12 +858,12 @@ Bạn bè đang chơi: %2$s</string>
   <string name="skipThisMove">Bỏ qua nước này</string>
   <string name="next">Tiếp</string>
   <string name="xWasPlayed">Đã chơi %s</string>
-  <string name="findBetterMoveForWhite">Tìm nước đi tốt hơn cho bên trắng</string>
-  <string name="findBetterMoveForBlack">Tìm nước đi tốt hơn cho đen</string>
+  <string name="findBetterMoveForWhite">Tìm nước cờ tốt hơn cho bên trắng</string>
+  <string name="findBetterMoveForBlack">Tìm nước cờ tốt hơn cho bên đen</string>
   <string name="resumeLearning">Tiếp tục học</string>
   <string name="youCanDoBetter">Bạn có thể làm tốt hơn</string>
-  <string name="tryAnotherMoveForWhite">Tìm nước đi khác cho bên trắng</string>
-  <string name="tryAnotherMoveForBlack">Tìm nước đi khác cho bên đen</string>
+  <string name="tryAnotherMoveForWhite">Tìm nước cờ khác cho bên trắng</string>
+  <string name="tryAnotherMoveForBlack">Tìm nước cờ khác cho bên đen</string>
   <string name="solution">Đáp án</string>
   <string name="waitingForAnalysis">Đang chờ phân tích</string>
   <string name="noMistakesFoundForWhite">Bên trắng không mắc sai lầm nào</string>
@@ -872,9 +874,6 @@ Bạn bè đang chơi: %2$s</string>
   <string name="reviewWhiteMistakes">Xem lại sai lầm của bên trắng</string>
   <string name="reviewBlackMistakes">Xem lại sai lầm của bên đen</string>
   <string name="advantage">Lợi thế</string>
-  <plurals name="nbSeconds">
-    <item quantity="other">%s giây</item>
-  </plurals>
   <string name="opening">Khai cuộc</string>
   <string name="middlegame">Trung cuộc</string>
   <string name="endgame">Tàn cuộc</string>

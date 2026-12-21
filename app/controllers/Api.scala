@@ -7,10 +7,9 @@ import play.api.mvc.*
 import lila.app.{ *, given }
 import lila.common.HTTPRequest
 import lila.common.Json.given
-import lila.core.chess.MultiPv
 import lila.core.net.IpAddress
 import lila.core.{ LightUser, id }
-import lila.security.{ Mobile, UserAgentParser }
+import lila.security.Mobile
 import lila.web.ConcurrencyLimit
 
 final class Api(env: Env, gameC: => Game) extends LilaController(env):
@@ -24,14 +23,8 @@ final class Api(env: Env, gameC: => Game) extends LilaController(env):
   val version = Anon:
     Ok(Json.obj("server" -> env.web.lilaVersion)).publicCache(1.minute)
 
-  private val userShowApiRateLimit =
-    env.security.ipTrust.rateLimit(8_000 * 2, 1.day, "user.show.api.ip", _.proxyMultiplier(4))
-
-  def user(name: UserStr) = OpenOrScoped(): ctx ?=>
-    val cost =
-      if ctx.me.exists(_.isVerified) then 1
-      else (if env.socket.isOnline.exec(name.id) then 2 else 4) + ctx.isAnon.so(3)
-    userShowApiRateLimit(rateLimited, cost = cost):
+  def user(name: UserStr) = AnonOrScoped(): ctx ?=>
+    userShowLimit(if env.socket.isOnline.exec(name.id) then 1 else 2, rateLimited):
       userApi
         .extended(
           name,
@@ -49,14 +42,8 @@ final class Api(env: Env, gameC: => Game) extends LilaController(env):
 
   def usersByIds = AnonOrScopedBody(parse.tolerantText)(): ctx ?=>
     val usernames = ctx.body.body.replace("\n", "").split(',').take(300).flatMap(UserStr.read).toList
-    val cost = usernames.size / {
-      if ctx.me.exists(_.isVerified) then 30
-      else if ctx.isAuth then 9
-      else 3
-    }
-    val withRanks = getBool("rank")
-    limit.apiUsers.limiter(rateLimited, cost = cost.atLeast(1)):
-      lila.mon.api.users.increment(cost.toLong)
+    userShowLimit((usernames.size / 3).atLeast(1), rateLimited):
+      val withRanks = getBool("rank")
       env.user.api
         .listWithPerfs(usernames, includeClosed = true)
         .map:
@@ -189,25 +176,23 @@ final class Api(env: Env, gameC: => Game) extends LilaController(env):
         source => jsOptToNdJson(ndJson.addKeepAlive(source))
       )
 
-  val cloudEval =
-    val rateLimit = env.security.ipTrust.rateLimit(3_000, 1.day, "cloud-eval.api.ip", _.proxyMultiplier(3))
-    AnonOrScoped():
-      WithProxy: proxy ?=>
-        limit.enumeration.cloudEval(rateLimited):
-          val cost = if ctx.isAuth then 1 else if UserAgentParser.trust.isSuspicious then 5 else 2
-          rateLimit.knownProxy(rateLimited, cost = cost):
-            get("fen")
-              .fold[Fu[Result]](notFoundJson("Missing FEN")): fen =>
-                import chess.variant.Variant
-                env.evalCache.api
-                  .getEvalJson(
-                    Variant.orDefault(getAs[Variant.LilaKey]("variant")),
-                    chess.format.Fen.Full.clean(fen),
-                    getIntAs[MultiPv]("multiPv") | MultiPv(1)
-                  )
-                  .map:
-                    _.fold[Result](notFoundJson("No cloud evaluation available for that position"))(Ok(_))
-              .map(_.publicCache(1.day))
+  private val cloudEvalApiLimit = limit.authOrAsnIp("cloudEval.api")(1.day, 3_000)
+
+  val cloudEval = AnonOrScoped():
+    cloudEvalApiLimit(1, rateLimited):
+      get("fen")
+        .fold[Fu[Result]](notFoundJson("Missing FEN")): fen =>
+          import chess.variant.Variant
+          import lila.core.chess.MultiPv
+          env.evalCache.api
+            .getEvalJson(
+              Variant.orDefault(getAs[Variant.LilaKey]("variant")),
+              chess.format.Fen.Full.clean(fen),
+              getIntAs[MultiPv]("multiPv") | MultiPv(1)
+            )
+            .map:
+              _.fold[Result](notFoundJson("No cloud evaluation available for that position"))(Ok(_))
+        .map(_.publicCache(1.day))
 
   val eventStream =
     Scoped(_.Bot.Play, _.Board.Play, _.Challenge.Read) { _ ?=> me ?=>
@@ -322,7 +307,7 @@ final class Api(env: Env, gameC: => Game) extends LilaController(env):
     json.fold[ApiResult](ApiResult.NoData)(ApiResult.Data.apply)
   def toApiResult(json: Seq[JsValue]): ApiResult = ApiResult.Data(JsArray(json))
 
-  val toHttp: ApiResult => Result =
+  def toHttp(using Context): ApiResult => Result =
     case ApiResult.Limited => rateLimitedJson
     case ApiResult.ClientError(msg) => BadRequest(jsonError(msg))
     case ApiResult.NoData => notFoundJson()
@@ -352,7 +337,7 @@ final class Api(env: Env, gameC: => Game) extends LilaController(env):
       about: Option[U]
   )(makeSource: => Source[T, ?])(makeResult: Source[T, ?] => Result)(using ctx: Context): Result =
     val ipLimiter =
-      if ctx.me.exists(u => about.exists(u.is(_)))
+      if ctx.userIs(u => about.exists(u.is(_)))
       then limit.GlobalConcurrencyLimitPerIP.generous
       else limit.GlobalConcurrencyLimitPerIP.download
     ipLimiter

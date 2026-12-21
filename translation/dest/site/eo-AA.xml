@@ -218,17 +218,21 @@
   <string name="correspondence">Korespondo</string>
   <string name="daysPerTurn">Tagoj pomovaj</string>
   <string name="oneDay">Unu tago</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s tago</item>
-    <item quantity="other">%s tagoj</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s sekundo</item>
+    <item quantity="other">%s sekundoj</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s minuto</item>
+    <item quantity="other">%s minutoj</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s horo</item>
     <item quantity="other">%s horoj</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minuto</item>
-    <item quantity="other">%s minutoj</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s tago</item>
+    <item quantity="other">%s tagoj</item>
   </plurals>
   <string name="time">Tempo</string>
   <string name="rating">Rango</string>
@@ -491,7 +495,6 @@ Amikoj ludantaj: %2$s</string>
   <string name="duration">Daŭro</string>
   <string name="winner">Venkinto</string>
   <string name="standings">Pozicioj</string>
-  <string name="createANewTournament">Krei novan turniron</string>
   <string name="tournamentCalendar">Turnira kalendaro</string>
   <string name="conditionOfEntry">Kondiĉo de eniro:</string>
   <string name="advancedSettings">Spertulaj agordoj</string>
@@ -710,7 +713,6 @@ Amikoj ludantaj: %2$s</string>
   <string name="hostColorX">Koloro de gastiganto: %s</string>
   <string name="yourPendingSimuls">Viaj okazontaj samtempludoj</string>
   <string name="createdSimuls">Antaŭ nelonge kreitaj samtempludoj</string>
-  <string name="hostANewSimul">Gastigi novan samtempludon</string>
   <string name="signUpToHostOrJoinASimul">Subscribi por gastigi aŭ aliĝi samtempludon</string>
   <string name="noSimulFound">Ne trovis samtempludon</string>
   <string name="noSimulExplanation">Ĉi tiu samtempluda ekspocizio ne ekzistas.</string>
@@ -902,10 +904,6 @@ Amikoj ludantaj: %2$s</string>
   <string name="reviewWhiteMistakes">Revui blankajn erarojn</string>
   <string name="reviewBlackMistakes">Revui nigrajn erarojn</string>
   <string name="advantage">Avantaĝo</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s sekundo</item>
-    <item quantity="other">%s sekundoj</item>
-  </plurals>
   <string name="opening">Malfermo</string>
   <string name="middlegame">Mezaĵo</string>
   <string name="endgame">Finaĵo</string>

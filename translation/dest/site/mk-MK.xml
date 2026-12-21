@@ -182,17 +182,21 @@
   <string name="correspondence">Дописен шах</string>
   <string name="daysPerTurn">Денови по потег</string>
   <string name="oneDay">Еден ден</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s денови</item>
-    <item quantity="other">%s денови</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s секунда</item>
+    <item quantity="other">%s секунди</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s минута</item>
+    <item quantity="other">%s минути</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s часови</item>
     <item quantity="other">%s часови</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s минута</item>
-    <item quantity="other">%s минути</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s денови</item>
+    <item quantity="other">%s денови</item>
   </plurals>
   <string name="time">Време</string>
   <string name="rating">рејтинг</string>
@@ -428,7 +432,6 @@
   <string name="openTournaments">Отворени турнири</string>
   <string name="duration">Времетраење</string>
   <string name="winner">Победник</string>
-  <string name="createANewTournament">Отвори нов турнир</string>
   <string name="tournamentCalendar">Календар на турнири</string>
   <string name="conditionOfEntry">Услови за влез:</string>
   <string name="advancedSettings">Напредни поставки</string>
@@ -612,7 +615,6 @@
   <string name="host">Хост</string>
   <string name="hostColorX">Боја на домаќинот: %s</string>
   <string name="createdSimuls">Нови креирани симултанки</string>
-  <string name="hostANewSimul">Создади нова симултана партија</string>
   <string name="noSimulFound">Не е најдена симултаната игра</string>
   <string name="noSimulExplanation">Симултаната партија не постои.</string>
   <string name="returnToSimulHomepage">Врати се на страната со симултани партии</string>
@@ -760,10 +762,6 @@
   <string name="reviewWhiteMistakes">Прегледај ги грешките на белите</string>
   <string name="reviewBlackMistakes">Прегледај ги грешките на црните</string>
   <string name="advantage">Предност</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s секунда</item>
-    <item quantity="other">%s секунди</item>
-  </plurals>
   <string name="opening">Отворање</string>
   <string name="middlegame">Средишница</string>
   <string name="endgame">Завршница</string>

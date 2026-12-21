@@ -218,17 +218,21 @@
   <string name="correspondence">Correspondência</string>
   <string name="daysPerTurn">Dias por lance</string>
   <string name="oneDay">Um dia</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s dias</item>
-    <item quantity="other">%s dias</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s segundo</item>
+    <item quantity="other">%s segundos</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s minuto</item>
+    <item quantity="other">%s minutos</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s hora</item>
     <item quantity="other">%s horas</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minuto</item>
-    <item quantity="other">%s minutos</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s dias</item>
+    <item quantity="other">%s dias</item>
   </plurals>
   <string name="time">Tempo</string>
   <string name="rating">Rating</string>
@@ -492,7 +496,6 @@ Amigos jogando: %2$s</string>
   <string name="duration">Duração</string>
   <string name="winner">Vencedor</string>
   <string name="standings">Classificação</string>
-  <string name="createANewTournament">Criar novo torneio</string>
   <string name="tournamentCalendar">Calendário do torneio</string>
   <string name="conditionOfEntry">Condições de participação:</string>
   <string name="advancedSettings">Configurações avançadas</string>
@@ -712,7 +715,7 @@ Amigos jogando: %2$s</string>
   <string name="hostColorX">Cor do simultanista: %s</string>
   <string name="yourPendingSimuls">Suas simultâneas pendentes</string>
   <string name="createdSimuls">Simultâneas criadas recentemente</string>
-  <string name="hostANewSimul">Iniciar nova simultânea</string>
+  <string name="newSimul">Nova simultânea</string>
   <string name="signUpToHostOrJoinASimul">Entre em uma ou crie uma conta para hospedar</string>
   <string name="noSimulFound">Simultânea não encontrada</string>
   <string name="noSimulExplanation">Esta exibição simultânea não existe.</string>
@@ -905,10 +908,6 @@ Amigos jogando: %2$s</string>
   <string name="reviewWhiteMistakes">Rever erros das Brancas</string>
   <string name="reviewBlackMistakes">Rever erros das Pretas</string>
   <string name="advantage">Vantagem</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s segundo</item>
-    <item quantity="other">%s segundos</item>
-  </plurals>
   <string name="opening">Abertura</string>
   <string name="middlegame">Meio-jogo</string>
   <string name="endgame">Finais</string>

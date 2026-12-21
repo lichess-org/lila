@@ -166,17 +166,21 @@
   <string name="correspondence">Бодит цагт тоглогдохгүй өрөг</string>
   <string name="daysPerTurn">Нэг нүүдэл хийх өдөр</string>
   <string name="oneDay">Нэг өдөр</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s өдөр</item>
-    <item quantity="other">%s өдөр</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s секунд</item>
+    <item quantity="other">%s секунд</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s минут</item>
+    <item quantity="other">%s минут</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s цаг</item>
     <item quantity="other">%s цаг</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s минут</item>
-    <item quantity="other">%s минут</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s өдөр</item>
+    <item quantity="other">%s өдөр</item>
   </plurals>
   <string name="time">Хугацаа</string>
   <string name="rating">Чансаа</string>
@@ -396,7 +400,6 @@
   <string name="openTournaments">Бүгдэд нээлттэй тэмцээнүүд</string>
   <string name="duration">Үргэлжлэх хугацаа</string>
   <string name="winner">Ялагч</string>
-  <string name="createANewTournament">Шинэ тэмцээн үүсгэх</string>
   <string name="tournamentCalendar">Тэмцээний хуанли</string>
   <string name="conditionOfEntry">Нэвтрэх нөхцөл:</string>
   <string name="advancedSettings">Нарийвчилсан тохиргоо</string>
@@ -577,7 +580,6 @@
   <string name="host">Зэрэгцээ өрөг үүсгэгч</string>
   <string name="hostColorX">Хостын өнгө: %s</string>
   <string name="createdSimuls">Сүүлд үүсгэгдсэн зэрэгцээ өргүүд</string>
-  <string name="hostANewSimul">Шинэ зэрэгцээ  өрөг үүсгэх</string>
   <string name="noSimulFound">Зэрэгцээ өрөг олдсонгүй</string>
   <string name="noSimulExplanation">Энэ зэрэгцээ өрөг олдсонгүй.</string>
   <string name="returnToSimulHomepage">Зэрэгцээ өргийн үндсэн хуудас руу буцах</string>
@@ -714,10 +716,6 @@
   <string name="reviewWhiteMistakes">Цагааны алдааг хянах</string>
   <string name="reviewBlackMistakes">Харын алдааг хянах</string>
   <string name="advantage">Давуу тал</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s секунд</item>
-    <item quantity="other">%s секунд</item>
-  </plurals>
   <string name="opening">Гараа</string>
   <string name="middlegame">Тоглолтын дунд үе</string>
   <string name="endgame">Төгсгөл үе</string>

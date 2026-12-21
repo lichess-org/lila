@@ -83,6 +83,11 @@ Et ranggennemsnit på 3 % betyder for eksempel, at du typisk ender blandt de øv
   <string name="rankAvg">Gennemsnitlig rangering</string>
   <string name="tournamentWinners">Turneringsvindere</string>
   <string name="tournamentShields">Turneringsskjold</string>
+  <string name="yearly">Årlig</string>
+  <string name="monthly">Månedlig</string>
+  <string name="weekly">Ugentlig</string>
+  <string name="daily">Daglig</string>
+  <string name="marathon">Maraton</string>
   <string name="onlyTitled">Kun spillere med titel</string>
   <string name="onlyTitledHelp">Kræv en officiel titel for at deltage i turneringen</string>
   <string name="tournamentPairingsAreNowClosed">Pardannelsen til turneringen er nu lukket.</string>

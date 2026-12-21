@@ -211,17 +211,21 @@ jo musi pi awen ala</string>
   <string name="correspondence">tenpo suno mute</string>
   <string name="daysPerTurn">jan musi li tawa kepeken tenpo suno seme</string>
   <string name="oneDay">tenpo suno wan</string>
-  <plurals name="nbDays">
-    <item quantity="one">tenpo suno wan</item>
-    <item quantity="other">tenpo suno %s</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">tenpo Sekunta %s</item>
+    <item quantity="other">tenpo Sekunta %s</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">tenpo Minuta %s</item>
+    <item quantity="other">tenpo Minuta %s</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">tenpo Ola wan</item>
     <item quantity="other">tenpo Ola %s</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">tenpo Minuta %s</item>
-    <item quantity="other">tenpo Minuta %s</item>
+  <plurals name="nbDays">
+    <item quantity="one">tenpo suno wan</item>
+    <item quantity="other">tenpo suno %s</item>
   </plurals>
   <string name="time">tenpo</string>
   <string name="rating">nanpa wawa</string>
@@ -482,7 +486,6 @@ o musi lon lipu pona. sina wile ala pana e nimi li wile ala e ilo. sitelen esun 
   <string name="duration">tenpo</string>
   <string name="winner">jan li pini pona</string>
   <string name="standings">kama nanpa</string>
-  <string name="createANewTournament">pali e musi sin</string>
   <string name="tournamentCalendar">lipu tenpo pi utala musi</string>
   <string name="conditionOfEntry">sina wile musi lon utala musi ni la, sina wile e ni:</string>
   <string name="advancedSettings">ante nasin mute</string>
@@ -686,7 +689,6 @@ o musi lon lipu pona. sina wile ala pana e nimi li wile ala e ilo. sitelen esun 
   <string name="hostColorX">kule pi jan musi lawa li %s</string>
   <string name="yourPendingSimuls">musi sina pi tenpo sama pi tenpo ni</string>
   <string name="createdSimuls">musi pi tenpo sama sin</string>
-  <string name="hostANewSimul">o pali e musi mute pi tenpo sama</string>
   <string name="signUpToHostOrJoinASimul">o open e musi pi tenpo sama</string>
   <string name="noSimulFound">musi pi tenpo sama lon ala</string>
   <string name="noSimulExplanation">musi mute pi tenpo sama ni li lon ala.</string>
@@ -856,10 +858,6 @@ o musi lon lipu pona. sina wile ala pana e nimi li wile ala e ilo. sitelen esun 
   <string name="reviewWhiteMistakes">o lukin e tawa ike pi jan walo</string>
   <string name="reviewBlackMistakes">o lukin e tawa ike pi jan pimeja</string>
   <string name="advantage">ante pi suli pona pi jan musi tu</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">tenpo Sekunta %s</item>
-    <item quantity="other">tenpo Sekunta %s</item>
-  </plurals>
   <string name="opening">musi open</string>
   <string name="middlegame">musi insa</string>
   <string name="endgame">musi pi pini poka</string>

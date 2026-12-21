@@ -60,7 +60,7 @@ final class Gamify(
       .sequence
       .map(_.flatten)
       .flatMap:
-        _.parallelVoid: month =>
+        _.sequentiallyVoid: month =>
           historyRepo.coll.update.one(bdoc("_id" -> month._id), month, upsert = true).void
 
   def leaderboards = leaderboardsCache.getUnit

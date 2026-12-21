@@ -117,13 +117,13 @@
   <string name="variant">Variant</string>
   <string name="timeControl">Fanaraha-maso ny fotoana</string>
   <string name="oneDay">Iray andro</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s andro</item>
-    <item quantity="other">%s andro</item>
-  </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s ora</item>
     <item quantity="other">%s ora</item>
+  </plurals>
+  <plurals name="nbDays">
+    <item quantity="one">%s andro</item>
+    <item quantity="other">%s andro</item>
   </plurals>
   <string name="time">Fotoana</string>
   <string name="usernameOrEmail">Solon\'anarana</string>
@@ -301,7 +301,6 @@
   <string name="openTournaments">Fifaninanana misokatra</string>
   <string name="duration">Halavany</string>
   <string name="winner">Mpandresy</string>
-  <string name="createANewTournament">Mamorona fifaninanana vaovao</string>
   <string name="join">Miditra</string>
   <string name="withdraw">Miala an-daharana</string>
   <string name="points">Isa</string>

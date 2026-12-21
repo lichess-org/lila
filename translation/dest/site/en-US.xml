@@ -220,17 +220,21 @@
   <string name="correspondence">Correspondence</string>
   <string name="daysPerTurn">Days per turn</string>
   <string name="oneDay">One day</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s day</item>
-    <item quantity="other">%s days</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s second</item>
+    <item quantity="other">%s seconds</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s minute</item>
+    <item quantity="other">%s minutes</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s hour</item>
     <item quantity="other">%s hours</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minute</item>
-    <item quantity="other">%s minutes</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s day</item>
+    <item quantity="other">%s days</item>
   </plurals>
   <string name="time">Time</string>
   <string name="rating">Rating</string>
@@ -496,7 +500,6 @@ Friends playing: %2$s</string>
   <string name="duration">Duration</string>
   <string name="winner">Winner</string>
   <string name="standings">Standings</string>
-  <string name="createANewTournament">Create a new tournament</string>
   <string name="tournamentCalendar">Tournament calendar</string>
   <string name="conditionOfEntry">Entry requirements:</string>
   <string name="advancedSettings">Advanced settings</string>
@@ -716,7 +719,7 @@ Friends playing: %2$s</string>
   <string name="hostColorX">Host color: %s</string>
   <string name="yourPendingSimuls">Your pending simuls</string>
   <string name="createdSimuls">Newly created simuls</string>
-  <string name="hostANewSimul">Host a new simul</string>
+  <string name="newSimul">New simultaneous exhibition</string>
   <string name="signUpToHostOrJoinASimul">Register to join or host a simul</string>
   <string name="noSimulFound">Simul not found</string>
   <string name="noSimulExplanation">This simultaneous exhibition does not exist.</string>
@@ -911,10 +914,6 @@ Friends playing: %2$s</string>
   <string name="reviewWhiteMistakes">Review white\'s mistakes</string>
   <string name="reviewBlackMistakes">Review black\'s mistakes</string>
   <string name="advantage">Advantage</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s second</item>
-    <item quantity="other">%s seconds</item>
-  </plurals>
   <string name="opening">Opening</string>
   <string name="middlegame">Middlegame</string>
   <string name="endgame">Endgame</string>

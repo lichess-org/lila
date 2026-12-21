@@ -1,21 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="permPublicName">Offentlig</string>
-  <string name="permSettingsName">Inställn.</string>
+  <string name="permPublicDesc">Visas som en ledare på lagsidan</string>
+  <string name="permSettingsName">Inställningar</string>
+  <string name="permSettingsDesc">Redigera laginställningar och beskrivning</string>
   <string name="permTourName">Turneringar</string>
+  <string name="permTourDesc">Skapa, hantera och delta i lagturneringar</string>
+  <string name="permCommName">Moderering</string>
+  <string name="permCommDesc">Moderera forumet och lagchatten</string>
+  <string name="permRequestName">Förfrågningar</string>
+  <string name="permRequestDesc">Acceptera eller avböj gå med förfrågningar</string>
+  <string name="permPmAllName">Uppdateringar</string>
+  <string name="permPmAllDesc">Skicka uppdateringar till lagmedlemmar</string>
+  <string name="permRemoveName">Ta bort</string>
+  <string name="permRemoveDesc">Ta bort medlemmar från laget</string>
+  <string name="permAdminName">Administratör</string>
+  <string name="permAdminDesc">Hantera ledares behörigheter</string>
+  <string name="demoteLeaderNote">För att degradera en ledare, återkalla alla deras tillstånd.</string>
+  <string name="editTeam">Redigera lag</string>
   <string name="manuallyReviewAdmissionRequests">Granska antagningsförfrågningar manuellt</string>
+  <string name="manuallyReviewAdmissionRequestsHelp">Om detta markeras måste spelarna begära att gå med i laget, vilket du kan acceptera eller avböja.</string>
+  <string name="hideMembersDesc" comment="Checkbox label: option to hide the team member list from non-members">Dölj gruppmedlemslista från icke-medlemmar.</string>
   <string name="onlyLeaderLeavesTeam">Var god lägg till en ny lagledare innan du lämnar eller stäng laget.</string>
+  <string name="removeSomeone">Ta bort någon</string>
+  <string name="whoToRemove">Vem vill du ta bort från laget?</string>
+  <string name="blockedUsers">Blockerade användare</string>
+  <string name="blockedUsersDesc">Ange ett användarnamn per rad. Dessa spelare kommer att blockeras från att gå med i laget.</string>
   <plurals name="xJoinRequests">
     <item quantity="one">%s förfrågan att gå med</item>
     <item quantity="other">%s förfrågan att gå med</item>
   </plurals>
   <string name="declinedRequests">Avvisa förfrågningar</string>
+  <string name="newTeamUpdate">Ny laguppdatering</string>
+  <string name="teamUpdatesPerWeek">Du kan skicka upp till %1$s laguppdateringar per vecka. &lt;strong&gt;%2$s&lt;/strong&gt; uppdateringar kvar till %3$s.</string>
   <string name="youWayWantToLinkOneOfTheseTournaments">Du kanske vill länka en av dessa kommande turneringar?</string>
+  <string name="teamIntroductionHelp">Kort beskrivning synlig i laglistor. Upp till 200 tecken.</string>
+  <string name="teamDescriptionHelp">Fullständig beskrivning synlig på lagsidan.</string>
   <string name="closeTeam">Avsluta lag</string>
   <string name="closeTeamDescription">Stänger laget för evigt.</string>
+  <string name="forumVisibilityHelp">Vem kan se lagforumet på lagsidan?&lt;br&gt;Endast lagmedlemmar kan posta i lagforumet.</string>
+  <string name="forumVisibilityNone">Dölj forumet</string>
   <string name="listTheTeamsThatWillCompete">Lista de lag som kommer att tävla.</string>
   <string name="thisTeamBattleIsOver">Denna turnering är slut, och lagen kan inte längre uppdateras.</string>
   <string name="oneTeamPerLine">Ett lag per rad. Använd automatisk komplettering.</string>
+  <string name="oneTeamPerLineHelp">Du kan kopiera-klistra in denna listan från en turnering till en annan!
+
+Du kan inte ta bort ett lag om en spelare redan har gått med i turneringen.</string>
   <string name="numberOfLeadsPerTeam">Antal ledare per lag. Summan av deras poäng blir lagets poäng.</string>
   <string name="numberOfLeadsPerTeamHelp">Du borde verkligen inte ändra detta värde efter att turneringen har börjat!</string>
+  <string name="teamIntroPrompt">Berätta för andra om ditt lag!</string>
 </resources>

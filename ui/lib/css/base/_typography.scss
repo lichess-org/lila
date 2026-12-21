@@ -18,6 +18,8 @@ h4 {
 h1 {
   @include fluid-size('font-size', 19px, 38px);
 
+  font-weight: 500;
+
   a {
     color: $c-link-dim;
 
@@ -29,6 +31,8 @@ h1 {
 
 h2 {
   @include fluid-size('font-size', 16px, 30px);
+
+  font-weight: 400;
 }
 
 .monospace {

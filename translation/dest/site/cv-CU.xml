@@ -103,14 +103,17 @@
   <string name="correspondence">Ҫыру ҫӳретни</string>
   <string name="daysPerTurn">Пӗрре ҫӳрессишӗн вӑхӑт</string>
   <string name="oneDay">Пӗр кун</string>
-  <plurals name="nbDays">
-    <item quantity="other">%s кун</item>
+  <plurals name="nbSeconds">
+    <item quantity="other">%s ҫеккунт</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="other">%s минут</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="other">%s сехет</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="other">%s минут</item>
+  <plurals name="nbDays">
+    <item quantity="other">%s кун</item>
   </plurals>
   <string name="time">Вӑхӑт</string>
   <string name="rating">Рейтинг</string>
@@ -244,7 +247,6 @@
   <string name="openTournaments">Уҫӑ турнирсем</string>
   <string name="duration">Вӑрӑмӑш</string>
   <string name="winner">Ҫӗнтерӳҫӗ</string>
-  <string name="createANewTournament">Ҫӗнӗ турнир йӗркеле</string>
   <string name="tournamentCalendar">Турнир календарӗ</string>
   <string name="join">Хутшӑнас</string>
   <string name="withdraw">Тухасси</string>
@@ -368,7 +370,6 @@
   <string name="simultaneousExhibitions">Пӗр вӑхӑтри вӑйӑсем</string>
   <string name="host">Хост</string>
   <string name="createdSimuls">Тин йӗркеленӗ пӗр вӑхӑтри вӑйӑсем</string>
-  <string name="hostANewSimul">Ҫӗнӗ пӗр вӑхӑтри вӑййа вырӑнӑҫтар</string>
   <string name="noSimulFound">Пӗр вӑхӑтри вӑйӑ тупӑнман</string>
   <string name="noSimulExplanation">Ку пӗр вӑхӑтри вӑйӑ ҫук вӑл.</string>
   <string name="returnToSimulHomepage">Пӗр вӑхӑтри вӑйӑ патнелле</string>
@@ -438,9 +439,6 @@
     <item quantity="other">1-ш хускану тумашкӑн  %s ҫ йулчӗ</item>
   </plurals>
   <string name="practiceWithComputer">Машинпа практикӑла</string>
-  <plurals name="nbSeconds">
-    <item quantity="other">%s ҫеккунт</item>
-  </plurals>
   <string name="opening">Пуҫӑнни</string>
   <string name="endgame">Ендшпил</string>
   <string name="sorry">Каҫар :(</string>

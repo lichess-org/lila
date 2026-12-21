@@ -209,17 +209,21 @@
   <string name="correspondence">Levelező</string>
   <string name="daysPerTurn">Nap lépésenként</string>
   <string name="oneDay">Egy nap</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s nap</item>
-    <item quantity="other">%s nap</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s másodperc</item>
+    <item quantity="other">%s másodperc</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s perc</item>
+    <item quantity="other">%s perc</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s óra</item>
     <item quantity="other">%s óra</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s perc</item>
-    <item quantity="other">%s perc</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s nap</item>
+    <item quantity="other">%s nap</item>
   </plurals>
   <string name="time">Játékidő</string>
   <string name="rating">Értékszám</string>
@@ -472,7 +476,6 @@
   <string name="duration">Időtartam</string>
   <string name="winner">Győztes</string>
   <string name="standings">Állás</string>
-  <string name="createANewTournament">Új verseny indítása</string>
   <string name="tournamentCalendar">Versenynaptár</string>
   <string name="conditionOfEntry">Nevezés feltétele:</string>
   <string name="advancedSettings">Haladó beállítások</string>
@@ -674,7 +677,6 @@
   <string name="hostColorX">Szimultánt adó színe: %s</string>
   <string name="yourPendingSimuls">Folyamatban lévő szimultánjaid</string>
   <string name="createdSimuls">Új szimultán játékok</string>
-  <string name="hostANewSimul">Új szimultán csata létrehozása</string>
   <string name="signUpToHostOrJoinASimul">Új szimultán indításához vagy egy már futóba becsatlakozáshoz regisztrálnod szükséges</string>
   <string name="noSimulFound">Szimultán csata nem található</string>
   <string name="noSimulExplanation">Ez a szimultán játék nem létezik.</string>
@@ -851,10 +853,6 @@ Jelszavad megváltoztatásához kattints az üzenetben lévő linkre.</string>
   <string name="reviewWhiteMistakes">Világos hibáinak áttekintése</string>
   <string name="reviewBlackMistakes">Sötét hibáinak áttekintése</string>
   <string name="advantage">Előny</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s másodperc</item>
-    <item quantity="other">%s másodperc</item>
-  </plurals>
   <string name="opening">Megnyitás</string>
   <string name="middlegame">Középjáték</string>
   <string name="endgame">Végjáték</string>

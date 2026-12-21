@@ -102,8 +102,10 @@ object IsProxy extends OpaqueString[IsProxy]:
   val http1 = IsProxy("HT1") // not found in proxy lists, but uses http 1.x
   val empty = IsProxy("")
 
+type ReqProxy = RequestHeader => Fu[IsProxy]
+
 trait Ip2ProxyApi:
-  def ofReq(req: RequestHeader): Fu[IsProxy]
+  def ofReq: ReqProxy
   def ofIp(ip: IpAddress): Fu[IsProxy]
   def keepProxies(ips: Seq[IpAddress]): Fu[Map[IpAddress, String]]
 
@@ -112,8 +114,8 @@ object UserTrust extends YesNo[UserTrust]
 trait UserTrustApi:
   def get(id: UserId): Fu[UserTrust]
 
-def canUploadImages(toRel: String)(using me: Me) = !me.marks.troll && me.kid.no && {
+def canUploadImages(allowNewAccounts: Boolean)(using me: Me) = !me.marks.troll && me.kid.no && {
   me.isVerified ||
-  toRel.startsWith("ublog") ||
+  allowNewAccounts ||
   (me.createdSinceDays(7) && !me.marks.alt)
 }

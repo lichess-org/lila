@@ -229,20 +229,25 @@
   <string name="correspondence">Corespondență</string>
   <string name="daysPerTurn">Zile pentru o mutare</string>
   <string name="oneDay">O zi</string>
-  <plurals name="nbDays">
-    <item quantity="one">o zi</item>
-    <item quantity="few">%s zile</item>
-    <item quantity="other">%s de zile</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s secundă</item>
+    <item quantity="few">%s secunde</item>
+    <item quantity="other">%s secunde</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s minut</item>
+    <item quantity="few">%s minute</item>
+    <item quantity="other">%s de minute</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">o oră</item>
     <item quantity="few">%s ore</item>
     <item quantity="other">%s de ore</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minut</item>
-    <item quantity="few">%s minute</item>
-    <item quantity="other">%s de minute</item>
+  <plurals name="nbDays">
+    <item quantity="one">o zi</item>
+    <item quantity="few">%s zile</item>
+    <item quantity="other">%s de zile</item>
   </plurals>
   <string name="time">Timp</string>
   <string name="rating">Clasament</string>
@@ -528,7 +533,6 @@ Prieteni jucând: %2$s</string>
   <string name="duration">Durată</string>
   <string name="winner">Câștigător</string>
   <string name="standings">Clasament</string>
-  <string name="createANewTournament">Creați un turneu nou</string>
   <string name="tournamentCalendar">Calendarul competiției</string>
   <string name="conditionOfEntry">Condiții de intrare:</string>
   <string name="advancedSettings">Setări avansate</string>
@@ -752,7 +756,7 @@ Prieteni jucând: %2$s</string>
   <string name="hostColorX">Culoarea gazdei: %s</string>
   <string name="yourPendingSimuls">Simultanele tale în așteptare</string>
   <string name="createdSimuls">Simultan nou creat</string>
-  <string name="hostANewSimul">Găzduiește un nou simultan</string>
+  <string name="newSimul">Simultan nou</string>
   <string name="signUpToHostOrJoinASimul">Înregistrează-te pentru a găzdui sau pentru participarea la un simultan</string>
   <string name="noSimulFound">Simultanul nu a fost găsit</string>
   <string name="noSimulExplanation">Acest simultan nu există.</string>
@@ -950,11 +954,6 @@ Prieteni jucând: %2$s</string>
   <string name="reviewWhiteMistakes">Analizează greșelile albelor</string>
   <string name="reviewBlackMistakes">Analizează greșelile negrelor</string>
   <string name="advantage">Avantaj</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s secundă</item>
-    <item quantity="few">%s secunde</item>
-    <item quantity="other">%s secunde</item>
-  </plurals>
   <string name="opening">Deschidere</string>
   <string name="middlegame">Mijlocul jocului</string>
   <string name="endgame">Sfârșitul jocului</string>

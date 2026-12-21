@@ -191,17 +191,21 @@
   <string name="correspondence">இசைவு</string>
   <string name="daysPerTurn">ஒரு முறைக்கு எத்தனை நாட்கள்</string>
   <string name="oneDay">ஒரு நாள்</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s நாள்</item>
-    <item quantity="other">%s நாட்கள்</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s நொடி</item>
+    <item quantity="other">%s நொடிகள்</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s மணித்துளி</item>
+    <item quantity="other">%s மணித்துளிகள்</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s மணித்தியாலம்</item>
     <item quantity="other">%s மணித்தியாலங்கள்</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s மணித்துளி</item>
-    <item quantity="other">%s மணித்துளிகள்</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s நாள்</item>
+    <item quantity="other">%s நாட்கள்</item>
   </plurals>
   <string name="time">காலம்</string>
   <string name="rating">மதிப்பீடு</string>
@@ -441,7 +445,6 @@
   <string name="duration">காலம்</string>
   <string name="winner">வெற்றியாளர்</string>
   <string name="standings">நிலைகள்</string>
-  <string name="createANewTournament">புதுப்பந்தயம் ஒன்றைப் படை</string>
   <string name="tournamentCalendar">பந்தயங்களுக்கான நாட்காட்டி</string>
   <string name="conditionOfEntry">நுழைவிற்கு தேவை:</string>
   <string name="advancedSettings">மேற்பட்ட அமைப்புகள்</string>
@@ -640,7 +643,6 @@
   <string name="hostColorX">தொகுப்பாளர் நிறம்: %s</string>
   <string name="yourPendingSimuls">நிலுவையில் உள்ள உங்கள் ஒருங்கமை விளையாட்டுக்கள்</string>
   <string name="createdSimuls">புதிதாக உருவாக்கப்பட்ட ஒருங்கமை</string>
-  <string name="hostANewSimul">புதிய, ஒருங்கமை நடத்துங்கள்</string>
   <string name="signUpToHostOrJoinASimul">ஒரு ஹோஸ்டை சேர நீங்கள் உங்களைப் பதிவு செய்யவும் அல்லது ஒருங்கமை யில் சேரவும்</string>
   <string name="noSimulFound">சிமுல் கண்டுபிடிக்க முடியவில்லை</string>
   <string name="noSimulExplanation">இந்த ஒருங்கமை இல்லை.</string>
@@ -812,10 +814,6 @@
   <string name="reviewWhiteMistakes">வெள்ளை தவறுகளை மதிப்பாய்வு செய்யவும்</string>
   <string name="reviewBlackMistakes">கருப்பு தவறுகளை மதிப்பாய்வு செய்யவும்</string>
   <string name="advantage">ஆதாயம்</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s நொடி</item>
-    <item quantity="other">%s நொடிகள்</item>
-  </plurals>
   <string name="opening">திறப்பு</string>
   <string name="middlegame">இடைப்பட்ட ஆட்டம்</string>
   <string name="endgame">கடையாட்டம்</string>

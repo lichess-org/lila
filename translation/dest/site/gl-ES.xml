@@ -220,17 +220,21 @@
   <string name="correspondence">Postal</string>
   <string name="daysPerTurn">Días por xogada</string>
   <string name="oneDay">Un día</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s día</item>
-    <item quantity="other">%s días</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s segundo</item>
+    <item quantity="other">%s segundos</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s minuto</item>
+    <item quantity="other">%s minutos</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s hora</item>
     <item quantity="other">%s horas</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minuto</item>
-    <item quantity="other">%s minutos</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s día</item>
+    <item quantity="other">%s días</item>
   </plurals>
   <string name="time">Tempo</string>
   <string name="rating">Puntuación</string>
@@ -338,6 +342,10 @@
   <plurals name="nbRated">
     <item quantity="one">%s puntuada</item>
     <item quantity="other">%s puntuadas</item>
+  </plurals>
+  <plurals name="nbRatedGames">
+    <item quantity="one">%s partida puntuada</item>
+    <item quantity="other">%s partidas puntuadas</item>
   </plurals>
   <plurals name="nbWins">
     <item quantity="one">%s vitoria</item>
@@ -496,7 +504,6 @@ Amizades xogando: %2$s</string>
   <string name="duration">Duración</string>
   <string name="winner">Gañador</string>
   <string name="standings">Clasificación</string>
-  <string name="createANewTournament">Crear un novo torneo</string>
   <string name="tournamentCalendar">Calendario de torneos</string>
   <string name="conditionOfEntry">Condicións de participación:</string>
   <string name="advancedSettings">Axustes avanzados</string>
@@ -716,7 +723,7 @@ Amizades xogando: %2$s</string>
   <string name="hostColorX">Cor do anfitrión: %s</string>
   <string name="yourPendingSimuls">As túas simultáneas pendentes</string>
   <string name="createdSimuls">Simultáneas creadas recentemente</string>
-  <string name="hostANewSimul">Crear unha nova simultánea</string>
+  <string name="newSimul">Nova exhibición de simultáneas</string>
   <string name="signUpToHostOrJoinASimul">Rexístrate para crear ou unirte a unhas simultáneas</string>
   <string name="noSimulFound">Simultánea non atopada</string>
   <string name="noSimulExplanation">Esta exhibición simultánea non existe.</string>
@@ -911,10 +918,6 @@ Amizades xogando: %2$s</string>
   <string name="reviewWhiteMistakes">Revisar os erros das brancas</string>
   <string name="reviewBlackMistakes">Revisar os erros das negras</string>
   <string name="advantage">Vantaxe</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s segundo</item>
-    <item quantity="other">%s segundos</item>
-  </plurals>
   <string name="opening">Apertura</string>
   <string name="middlegame">Medio xogo</string>
   <string name="endgame">Final</string>

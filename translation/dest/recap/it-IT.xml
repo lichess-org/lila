@@ -6,16 +6,35 @@
 	<string name="noGamesText">Non hai giocato nessuna partita quest\'anno.</string>
 	<string name="gamesYouWon" comment="%s is the number of games won">E hai vinto %s!</string>
 	<string name="gamesNextQuestion">Che cosa è stato necessario per raggiungere questo obiettivo?</string>
+	<string name="timeSpentPlaying" comment="Title above a clock and the time the user spent playing chess this year">Tempo passato a giocare</string>
+	<string name="timeWellSpent" comment="Shown to players who played less than 5 days of chess this year">Tempo ben trascorso, una mossa alla volta.</string>
+	<plurals name="timeLordOfTheRings" comment="%s is a number. The Lord of the Rings extended trilogy lasts about 11 hours and 26 minutes">
+		<item quantity="one">Potresti aver guardato la trilogia estesa del Signore Degli Anelli %s volta</item>
+		<item quantity="other">Potresti aver guardato la trilogia estesa del Signore Degli Anelli %s volte</item>
+	</plurals>
 	<string name="timeHowManyMoves">Quante mosse hai giocato in tutto questo tempo?</string>
 	<plurals name="nbMovesPlayed">
-		<item quantity="one">%s mossa giocata</item>
-		<item quantity="other">%s mosse giocate</item>
+		<item quantity="one">%s mossa fatta</item>
+		<item quantity="other">%s mosse fatte</item>
 	</plurals>
 	<string name="movesOfWoodPushed" comment="%s is a weight in grams, kilograms, ounces or pounds">Sono %s di legno che hai spinto!</string>
 	<string name="movesStandardPiecesWeight">I pezzi classici pesano circa 40g ciascuno</string>
+	<string name="movesStandardPiecesWeightImperial">I pezzi standard pesano circa 40g ognuna</string>
+	<plurals name="movesGrandPianos" comment="%s is a number of grand pianos weighing about 450kg each">
+		<item quantity="one">Circa il peso di %s pianoforte</item>
+		<item quantity="other">Circa il peso di %s pianoforti</item>
+	</plurals>
 	<plurals name="nbMoves">
 		<item quantity="one">%s mossa</item>
 		<item quantity="other">%s mosse</item>
+	</plurals>
+	<plurals name="nbGamesAnalysedByStockfish" comment="%s is a number of games that got a computer analysis, shown with how many moves, games and players Lichess sees in a few minutes">
+		<item quantity="one">%s partita analizzata da Stockfish</item>
+		<item quantity="other">%s partite analizzate da Stockfish</item>
+	</plurals>
+	<plurals name="nbNewGames" comment="%s is a number of games started, shown with how many moves, players and students Lichess sees in a few minutes">
+		<item quantity="one">%s nuova partita</item>
+		<item quantity="other">%s nuove partite</item>
 	</plurals>
 	<plurals name="nbGrams">
 		<item quantity="one">%s grammo</item>
@@ -31,15 +50,22 @@
 		<item quantity="other">Grazie per aver votato in %s puzzle</item>
 	</plurals>
 	<string name="puzzlesHelpedTagging" comment="%s is a number e.g. 5">Hai anche aiutato a distinguere %s di quelli.</string>
+	<string name="puzzlesYouSolvedOnFirstTry" comment="%s is a number of puzzles">Ne hai risolto %s al primo tentativo!</string>
+	<string name="puzzlesFirstTry" comment="Legend of a chart: puzzles solved on the first try">Primo tentativo</string>
+	<string name="puzzlesAnotherGo" comment="Legend of a chart: puzzles that were not solved on the first try">Avevano bisogno di un altro tentativo</string>
 	<string name="sourcesTitle">Dove hai trovato le partite?</string>
 	<string name="perfsTitle">Che tipo di partite a tempo e varianti hai giocato?</string>
 	<string name="malwareNoneLoaded" comment="%s is 0">%s annunci e tracker caricati</string>
+	<string name="malwareAds" comment="Label of something Lichess blocks or doesn't do">Pubblicità</string>
+	<string name="malwarePopups" comment="Label of something Lichess blocks or doesn't do">Pop-up</string>
 	<string name="malwareNoSell">Non abbiamo venduto i tuoi dati personali</string>
 	<string name="malwareNoAbuse">Non abbiamo usato il tuo dispositivo contro di te</string>
 	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s partite giocate su Lichess nel %2$s</string>
 	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">Il %s di partite erano tue.</string>
+	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">tu</string>
 	<string name="thanksTitle">Grazie per aver giocato su Lichess!</string>
 	<string name="thanksHaveAGreat" comment="%s is the next year">Siamo contenti che tu sia qui. Ti auguriamo un buon %s!</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">Il mio Lichess Recap del %s</string>
 	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">passate a giocare</string>
 	<string name="shareableMostPlayedOpponent">avversario sfidato più volte</string>
 	<string name="shareableFavouriteVariant">variante preferita</string>
@@ -48,5 +74,22 @@
 		<item quantity="one">%s problema risolto</item>
 		<item quantity="other">%s problemi risolti</item>
 	</plurals>
+	<string name="donateOneMoreThing">E un\'altra cosa...</string>
+	<string name="donateAlreadyPatron">Sei già un Donatore, grazie! Un\'altra cosa...</string>
+	<plurals name="donateYouPlayedMinutes" comment="%s is the number of minutes the user played this year">
+		<item quantity="one">Quest\'anno hai giocato per circa %s minuto su Lichess!</item>
+		<item quantity="other">Quest\'anno hai giocato per circa %s minuti su Lichess!</item>
+	</plurals>
+	<string name="donateSameAs" comment="%s is something that costs about the same, e.g. 'a Starbucks coffee in New York'">Ha circa lo stesso costo di %s</string>
+	<string name="donateAnchorNewYork">un caffè col latte a New York</string>
+	<string name="donateAnchorLondon">una tazza di birra nel centro di London</string>
+	<string name="donateAnchorParis">un calice di vino di casa a Parigi</string>
+	<string name="donateAnchorBerlin">un döner kebab a Berlino</string>
+	<string name="donateAnchorTokyo">una porzione di ramen a Tokyo</string>
+	<string name="donateAnchorSaoPaulo">un piatto di feijoada a São Paulo</string>
+	<string name="donateAnchorCapeTown">un biglietto per il cinema a Cape Town</string>
+	<string name="donateAnchorMelbourne">un flat white e un pasticcino in Melbourne</string>
+	<string name="donateNoWorries">Non preoccuparti! Tutte le forme di supporto dalla comunità sono vitali per noi, e quello include anche semplicemente stare qui.</string>
+	<string name="donateChangedMyMind">Ho cambiato idea</string>
 	<string name="recapReady" comment="%s is the year of the recap">Il riassunto del tuo %s è pronto!</string>
 </resources>

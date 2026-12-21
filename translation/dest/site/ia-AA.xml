@@ -146,13 +146,17 @@
   <string name="correspondence">Correspondentia</string>
   <string name="daysPerTurn">Dies per torno</string>
   <string name="oneDay">Un die</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s dies</item>
-    <item quantity="other">%s dies</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s secunda</item>
+    <item quantity="other">%s secundas</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s horas</item>
     <item quantity="other">%s horas</item>
+  </plurals>
+  <plurals name="nbDays">
+    <item quantity="one">%s dies</item>
+    <item quantity="other">%s dies</item>
   </plurals>
   <string name="time">Tempore</string>
   <string name="rating">Classification</string>
@@ -355,7 +359,6 @@
   <string name="openTournaments">Torneos aperte</string>
   <string name="duration">Duration</string>
   <string name="winner">Vincitor</string>
-  <string name="createANewTournament">Crear un nove torneo</string>
   <string name="tournamentCalendar">Calendario del torneo</string>
   <string name="conditionOfEntry">Condition de entrata:</string>
   <string name="advancedSettings">Configurationes avantiate</string>
@@ -520,7 +523,6 @@
   <string name="host">Hospite</string>
   <string name="hostColorX">Color del hospite: %s</string>
   <string name="createdSimuls">Exhibitiones simultanee create recentemente</string>
-  <string name="hostANewSimul">Crear un nove exhibition simultanee</string>
   <string name="noSimulFound">Exhibition simultanee non trovate</string>
   <string name="noSimulExplanation">Iste exhibition simultanee non existe.</string>
   <string name="returnToSimulHomepage">Retornar al pagina initial de exhibitiones simultanee</string>
@@ -658,10 +660,6 @@
   <string name="reviewWhiteMistakes">Revider le errores del blanco</string>
   <string name="reviewBlackMistakes">Revider le errores del nigro</string>
   <string name="advantage">Avantage</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s secunda</item>
-    <item quantity="other">%s secundas</item>
-  </plurals>
   <string name="opening">Initio de joco</string>
   <string name="middlegame">Medio del joco</string>
   <string name="endgame">Fin del joco</string>

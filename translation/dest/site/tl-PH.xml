@@ -200,17 +200,21 @@
   <string name="correspondence">Pagsusulatan</string>
   <string name="daysPerTurn">Araw kada paggalaw</string>
   <string name="oneDay">Isang Araw</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s araw</item>
-    <item quantity="other">%s mga araw</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s segundo</item>
+    <item quantity="other">%s mga segundo</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s minuto</item>
+    <item quantity="other">%s minuto</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s oras</item>
     <item quantity="other">%s mga oras</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minuto</item>
-    <item quantity="other">%s minuto</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s araw</item>
+    <item quantity="other">%s mga araw</item>
   </plurals>
   <string name="time">Oras</string>
   <string name="rating">Marka</string>
@@ -439,7 +443,6 @@
   <string name="duration">Tagal</string>
   <string name="winner">Nanalo</string>
   <string name="standings">Mga Standing</string>
-  <string name="createANewTournament">Gumawa ng baong torneo</string>
   <string name="tournamentCalendar">Kalendaryo ng mga paligsahan</string>
   <string name="conditionOfEntry">Kondisyon para makapasok:</string>
   <string name="advancedSettings">Masulong na mga setting</string>
@@ -634,7 +637,6 @@
   <string name="host">Host</string>
   <string name="hostColorX">Kulay ng Host: %s</string>
   <string name="createdSimuls">Bagong ginawang mga simul</string>
-  <string name="hostANewSimul">Maghost ng bagong simul</string>
   <string name="noSimulFound">Hindi makita ang simul</string>
   <string name="noSimulExplanation">Ang pagsasabay na eksibisyong ito ay hindi umiiral.</string>
   <string name="returnToSimulHomepage">Bumalik sa pahina ng home ng simul</string>
@@ -791,10 +793,6 @@
   <string name="reviewWhiteMistakes">Tingnan muli ang mga pagkakamali ng puti</string>
   <string name="reviewBlackMistakes">Tingnan muli ang mga pagkakamali ng itim</string>
   <string name="advantage">Kalamangan</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s segundo</item>
-    <item quantity="other">%s mga segundo</item>
-  </plurals>
   <string name="opening">Bukasan</string>
   <string name="middlegame">Sa gitna ng laro</string>
   <string name="endgame">Taposin ang laro</string>

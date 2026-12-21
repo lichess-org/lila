@@ -188,17 +188,21 @@
   <string name="correspondence">Korrespondensie</string>
   <string name="daysPerTurn">Dae per beurt</string>
   <string name="oneDay">Een dag</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s dag</item>
-    <item quantity="other">%s dae</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s sekonde</item>
+    <item quantity="other">%s sekondes</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s minuut</item>
+    <item quantity="other">%s minute</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s uur</item>
     <item quantity="other">%s ure</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minuut</item>
-    <item quantity="other">%s minute</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s dag</item>
+    <item quantity="other">%s dae</item>
   </plurals>
   <string name="time">Tyd</string>
   <string name="rating">Gradering</string>
@@ -438,7 +442,6 @@ rekenaar analise, kletskamer en deelbare URL te kry.</string>
   <string name="openTournaments">Oop toernooie</string>
   <string name="duration">Duur</string>
   <string name="winner">Wenner</string>
-  <string name="createANewTournament">Skep \'n nuwe toernooi</string>
   <string name="tournamentCalendar">Toernooidagboek</string>
   <string name="conditionOfEntry">Inskrywing vereistes:</string>
   <string name="advancedSettings">Gevorderde instellings</string>
@@ -633,7 +636,6 @@ rekenaar analise, kletskamer en deelbare URL te kry.</string>
   <string name="host">Gasheer</string>
   <string name="hostColorX">Gasheer kleur: %s</string>
   <string name="createdSimuls">Nuwe simuls</string>
-  <string name="hostANewSimul">Bied \'n nuwe simul aan</string>
   <string name="noSimulFound">Simul nie gevind nie</string>
   <string name="noSimulExplanation">Dit gelyktydige uitstalling(simul) bestaan ​​nie.</string>
   <string name="returnToSimulHomepage">Terug na simul tuisblad</string>
@@ -799,10 +801,6 @@ rekenaar analise, kletskamer en deelbare URL te kry.</string>
   <string name="reviewWhiteMistakes">Hersien wit se foute</string>
   <string name="reviewBlackMistakes">Hersien swart se foute</string>
   <string name="advantage">Voordeel</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s sekonde</item>
-    <item quantity="other">%s sekondes</item>
-  </plurals>
   <string name="opening">Opening</string>
   <string name="middlegame">Middelspel</string>
   <string name="endgame">Eindspel</string>

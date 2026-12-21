@@ -214,20 +214,25 @@
   <string name="correspondence">Дописна</string>
   <string name="daysPerTurn">Дана по потезу</string>
   <string name="oneDay">Један дан</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s дан</item>
-    <item quantity="few">%s дана</item>
-    <item quantity="other">%s дана</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s секунд</item>
+    <item quantity="few">%s секунде</item>
+    <item quantity="other">%s секунди</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s минут</item>
+    <item quantity="few">%s минута</item>
+    <item quantity="other">%s минута</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s сат</item>
     <item quantity="few">%s сати</item>
     <item quantity="other">%s сати</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s минут</item>
-    <item quantity="few">%s минута</item>
-    <item quantity="other">%s минута</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s дан</item>
+    <item quantity="few">%s дана</item>
+    <item quantity="other">%s дана</item>
   </plurals>
   <string name="time">Време</string>
   <string name="rating">Рејтинг</string>
@@ -496,7 +501,6 @@
   <string name="duration">Трајање</string>
   <string name="winner">Победник</string>
   <string name="standings">Пласман</string>
-  <string name="createANewTournament">Направи нови турнир</string>
   <string name="tournamentCalendar">Календар турнира</string>
   <string name="conditionOfEntry">Услови за улаз:</string>
   <string name="advancedSettings">Напредна подешавања</string>
@@ -706,7 +710,6 @@
   <string name="hostColorX">Боја домаћина: %s</string>
   <string name="yourPendingSimuls">Незавршене симултанке</string>
   <string name="createdSimuls">Новостворене симултанке</string>
-  <string name="hostANewSimul">Организуј нову симултанку</string>
   <string name="signUpToHostOrJoinASimul">Пријави се да би организовао или учествовао у симултанци</string>
   <string name="noSimulFound">Симултанка није пронађена</string>
   <string name="noSimulExplanation">Ова симултанка не постоји.</string>
@@ -886,11 +889,6 @@
   <string name="reviewWhiteMistakes">Прегледај беле грешке</string>
   <string name="reviewBlackMistakes">Прегледај црне грешке</string>
   <string name="advantage">Предност</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s секунд</item>
-    <item quantity="few">%s секунде</item>
-    <item quantity="other">%s секунди</item>
-  </plurals>
   <string name="opening">Отварање</string>
   <string name="middlegame">Средишњица</string>
   <string name="endgame">Завршница</string>

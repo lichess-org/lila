@@ -218,17 +218,21 @@
   <string name="correspondence">दीर्घकालीन</string>
   <string name="daysPerTurn">दिवस / चाल</string>
   <string name="oneDay">एक दिवस</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s  दिवस</item>
-    <item quantity="other">%s  दिवस</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s सेकंद</item>
+    <item quantity="other">%s सेकंद</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s मिनिट</item>
+    <item quantity="other">%s मिनीटे</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s तास</item>
     <item quantity="other">%s तास</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s मिनिट</item>
-    <item quantity="other">%s मिनीटे</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s  दिवस</item>
+    <item quantity="other">%s  दिवस</item>
   </plurals>
   <string name="time">वेळ</string>
   <string name="rating">मानांकन</string>
@@ -493,7 +497,6 @@
   <string name="duration">कालावधी</string>
   <string name="winner">विजेता</string>
   <string name="standings">स्थिती</string>
-  <string name="createANewTournament">नवीन क्रीडासत्र तयार करा</string>
   <string name="tournamentCalendar">क्रीडासत्र दिनदर्शिका</string>
   <string name="conditionOfEntry">प्रवेशाच्या आवश्यकता:</string>
   <string name="advancedSettings">प्रगत  प्राधान्ये</string>
@@ -713,7 +716,6 @@
   <string name="hostColorX">यजमानाचा रंग: %s</string>
   <string name="yourPendingSimuls">तुमचे प्रलंबित प्रदर्शन</string>
   <string name="createdSimuls">नवीन तयार केलेले प्रदर्शने</string>
-  <string name="hostANewSimul">नवीन प्रदर्शन यजमान करा</string>
   <string name="signUpToHostOrJoinASimul">प्रदर्शनात भाग घेण्यासाठी व बनवण्यासाठी नोंदणी करा</string>
   <string name="noSimulFound">प्रदर्शन सापडले नाही</string>
   <string name="noSimulExplanation">हे प्रदर्शन अस्तित्त्वात नाही.</string>
@@ -907,10 +909,6 @@
   <string name="reviewWhiteMistakes">पांढऱ्याच्या चुकांची समीक्षा करा</string>
   <string name="reviewBlackMistakes">काळ्याच्या चुकांची समीक्षा करा</string>
   <string name="advantage">सरस</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s सेकंद</item>
-    <item quantity="other">%s सेकंद</item>
-  </plurals>
   <string name="opening">प्रारंभ</string>
   <string name="middlegame">मध्यखेळ</string>
   <string name="endgame">अंत्यखेळ</string>

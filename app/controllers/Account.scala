@@ -341,12 +341,6 @@ final class Account(
         )
   }
 
-  def apiKidPost = Scoped(_.Preference.Write) { ctx ?=> me ?=>
-    getBoolOptAs[KidMode]("v") match
-      case None => BadRequest(jsonError("Missing v parameter"))
-      case Some(v) => env.user.api.setKid(me, v).inject(jsonOkResult)
-  }
-
   def security = Auth { _ ?=> me ?=>
     for
       _ <- env.security.api.dedup(me, req)
@@ -412,6 +406,7 @@ final class Account(
           notFound
         case Some(user) =>
           for
+            _ <- env.mod.logApi.selfReopenAccount(user.id)
             _ <- env.report.api.reopenReports(lila.report.Suspect(user))
             result <- auth.authenticateUser(user, remember = true, pwned = IsPwned.No)
             _ = lila.mon.user.auth.reopenConfirm("success").increment()

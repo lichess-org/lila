@@ -87,6 +87,11 @@ De exemplu, o medie de clasament de 3% înseamnă că terminați de obicei în t
   <string name="rankAvg">Media rangului</string>
   <string name="tournamentWinners">Câștigători de turnee</string>
   <string name="tournamentShields">Scuturi turneu</string>
+  <string name="yearly">Anual</string>
+  <string name="monthly">Lunar</string>
+  <string name="weekly">Săptămânal</string>
+  <string name="daily">Zilnic</string>
+  <string name="marathon">Maraton</string>
   <string name="onlyTitled">Doar jucători titrați</string>
   <string name="onlyTitledHelp">Solicitați un titlu oficial pentru a se alătura turneului</string>
   <string name="tournamentPairingsAreNowClosed">Cuplările în turneu sunt acum încheiate.</string>

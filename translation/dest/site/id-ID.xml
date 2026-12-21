@@ -7,7 +7,6 @@
   <string name="gameOver">Permainan Berakhir</string>
   <string name="waitingForOpponent">Menunggu lawan</string>
   <string name="orLetYourOpponentScanQrCode">Atau minta lawan Anda memindai kode QR ini</string>
-  <string name="permanentLinkForAnyoneToChallengeYou">Tautan permanen bagi siapa saja untuk menantang Anda dengan pengaturan yang tepat ini.</string>
   <string name="waiting">Menunggu</string>
   <string name="yourTurn">Giliran Anda</string>
   <string name="aiNameLevelAiLevel">%1$s level %2$s</string>
@@ -91,7 +90,6 @@
   <string name="database">Basis Data</string>
   <string name="whiteDrawBlack">Putih / Remis / Hitam</string>
   <string name="averageRatingX">Rata-rata rating: %s</string>
-  <string name="maxRatingX">Peringkat maksimum %s</string>
   <string name="recentGames">Permainan terkini</string>
   <string name="topGames">Permaninan kelas atas</string>
   <string name="masterDbExplanation">Permainan OTB dua juta %1$s + FIDE dinilai pemain dari tahun %2$s untuk %3$s</string>
@@ -188,14 +186,17 @@
   <string name="correspondence">Korespondensi</string>
   <string name="daysPerTurn">Hari per langkah</string>
   <string name="oneDay">Satu hari</string>
-  <plurals name="nbDays">
-    <item quantity="other">%s hari</item>
+  <plurals name="nbSeconds">
+    <item quantity="other">%s detik</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="other">%s menit</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="other">%s jam</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="other">%s menit</item>
+  <plurals name="nbDays">
+    <item quantity="other">%s hari</item>
   </plurals>
   <string name="time">Waktu</string>
   <string name="rating">Rating</string>
@@ -423,7 +424,6 @@
   <string name="duration">Durasi</string>
   <string name="winner">Pemenang</string>
   <string name="standings">Klasemen</string>
-  <string name="createANewTournament">Buat turnamen baru</string>
   <string name="tournamentCalendar">Jadwal turnamen</string>
   <string name="conditionOfEntry">Persyaratan masuk:</string>
   <string name="advancedSettings">Pengaturan lanjutan</string>
@@ -617,7 +617,6 @@
   <string name="hostColorX">Warna host: %s</string>
   <string name="yourPendingSimuls">Simul anda yang tertunda</string>
   <string name="createdSimuls">Membuat Simultan baru</string>
-  <string name="hostANewSimul">Penyedia Simultan baru</string>
   <string name="signUpToHostOrJoinASimul">Daftar untuk membuat atau bergabung pada simul</string>
   <string name="noSimulFound">Simultan tidak ada</string>
   <string name="noSimulExplanation">Eksibisi simultan ini tidak ada</string>
@@ -785,9 +784,6 @@
   <string name="reviewWhiteMistakes">Review kesalahan putih</string>
   <string name="reviewBlackMistakes">Review kesalahan hitam</string>
   <string name="advantage">Keuntungan</string>
-  <plurals name="nbSeconds">
-    <item quantity="other">%s detik</item>
-  </plurals>
   <string name="opening">Pembuka</string>
   <string name="middlegame">Setengah permainan</string>
   <string name="endgame">Akhir permainan</string>

@@ -186,14 +186,17 @@
   <string name="correspondence">ເກມແບບສົ່ງຕໍ່</string>
   <string name="daysPerTurn">ຈຳນວນມື້ຕໍ່ຕາເດີນ</string>
   <string name="oneDay">ມື້ດຽວ</string>
-  <plurals name="nbDays">
-    <item quantity="other">%s ມື້</item>
+  <plurals name="nbSeconds">
+    <item quantity="other">%s ວິນາທີ</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="other">%s ນາທີ</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="other">%s ຊົ່ວໂມງ</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="other">%s ນາທີ</item>
+  <plurals name="nbDays">
+    <item quantity="other">%s ມື້</item>
   </plurals>
   <string name="time">ເວລາ</string>
   <string name="rating">ຄະແນນ</string>
@@ -422,7 +425,6 @@
   <string name="duration">ໄລຍະເວລາ</string>
   <string name="winner">ຜູ້ຊະນະ</string>
   <string name="standings">ອັນດັບຄະແນນ</string>
-  <string name="createANewTournament">ສ້າງລາຍການແຂ່ງຂັນໃໝ່</string>
   <string name="tournamentCalendar">ປະຕິທິນການແຂ່ງຂັນ</string>
   <string name="conditionOfEntry">ເງື່ອນໄຂການເຂົ້າຮ່ວມ:</string>
   <string name="advancedSettings">ການຕັ້ງຄ່າຂັ້ນສູງ</string>
@@ -617,7 +619,6 @@
   <string name="hostColorX">ສີຂອງຜູ້ຈັດ: %s</string>
   <string name="yourPendingSimuls">ການຫຼິ້ນ Simul ຂອງທ່ານທີ່ກຳລັງລໍຖ້າ</string>
   <string name="createdSimuls">ການຫຼິ້ນ Simul ທີ່ສ້າງຂຶ້ນໃໝ່</string>
-  <string name="hostANewSimul">ຈັດການຫຼິ້ນ Simul ໃໝ່</string>
   <string name="signUpToHostOrJoinASimul">ລົງທະບຽນເພື່ອຈັດ ຫຼື ເຂົ້າຮ່ວມການຫຼິ້ນ Simul</string>
   <string name="noSimulFound">ບໍ່ພົບການຫຼິ້ນ Simul</string>
   <string name="noSimulExplanation">ການຫຼິ້ນແບບພ້ອມກັນຫຼາຍກະດານນີ້ບໍ່ມີຢູ່.</string>
@@ -789,9 +790,6 @@
   <string name="reviewWhiteMistakes">ກວດສອບຂໍ້ຜິດພາດຂອງຝ່າຍຂາວ</string>
   <string name="reviewBlackMistakes">ກວດສອບຂໍ້ຜິດພາດຂອງຝ່າຍດຳ</string>
   <string name="advantage">ຄວາມໄດ້ປຽບ</string>
-  <plurals name="nbSeconds">
-    <item quantity="other">%s ວິນາທີ</item>
-  </plurals>
   <string name="opening">ການເປີດເກມ</string>
   <string name="middlegame">ກາງເກມ</string>
   <string name="endgame">ປາຍເກມ</string>

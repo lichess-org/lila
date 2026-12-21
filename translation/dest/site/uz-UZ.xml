@@ -220,17 +220,21 @@
   <string name="correspondence">Yozişmali öyin</string>
   <string name="daysPerTurn">Har bir yuriş uçun beriladigan vaqt (kunlarda)</string>
   <string name="oneDay">Bir kun</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s kun</item>
-    <item quantity="other">%s kun</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s sekund</item>
+    <item quantity="other">%s sekund</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s minut</item>
+    <item quantity="other">%s minut</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s soat</item>
     <item quantity="other">%s soat</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minut</item>
-    <item quantity="other">%s minut</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s kun</item>
+    <item quantity="other">%s kun</item>
   </plurals>
   <string name="time">Vaqt</string>
   <string name="rating">Reyting</string>
@@ -338,6 +342,10 @@
   <plurals name="nbRated">
     <item quantity="one">%s reytingli</item>
     <item quantity="other">%s reytingli</item>
+  </plurals>
+  <plurals name="nbRatedGames">
+    <item quantity="one">%s ta reytingli öyin</item>
+    <item quantity="other">%s ta reytingli öyin</item>
   </plurals>
   <plurals name="nbWins">
     <item quantity="one">%s ğalaba</item>
@@ -496,7 +504,6 @@ Reytingli öyinlar öynasangiz reyting barqarorligi oşadi.</string>
   <string name="duration">Davomiyligi</string>
   <string name="winner">Ğolib</string>
   <string name="standings">Turnir jadvali</string>
-  <string name="createANewTournament">Yangi turnir yaratiş</string>
   <string name="tournamentCalendar">Turnirlar taqvimi</string>
   <string name="conditionOfEntry">Iştirok etiş şartlari:</string>
   <string name="advancedSettings">Kengaytirilgan sozlaşlar</string>
@@ -716,7 +723,7 @@ Reytingli öyinlar öynasangiz reyting barqarorligi oşadi.</string>
   <string name="hostColorX">Seans ötkazuvçi rangi: %s</string>
   <string name="yourPendingSimuls">Kutilayotgan seanslaringiz</string>
   <string name="createdSimuls">Yangi sinxron seanslar</string>
-  <string name="hostANewSimul">Yangi sinxron seans yaratiş</string>
+  <string name="newSimul">Yangi sinxron seans</string>
   <string name="signUpToHostOrJoinASimul">Sinxron seans ötkaziş yoki seansda qatnaşiş uçun röyxatdan öting</string>
   <string name="noSimulFound">Sinxron seans topilmadi</string>
   <string name="noSimulExplanation">Usbu sinxron seans mavjud emas.</string>
@@ -911,10 +918,6 @@ Reytingli öyinlar öynasangiz reyting barqarorligi oşadi.</string>
   <string name="reviewWhiteMistakes">Oqlarning xatolarini körib çiqiş</string>
   <string name="reviewBlackMistakes">Qoralarning xatolarini körib çiqiş</string>
   <string name="advantage">Ustunlik</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s sekund</item>
-    <item quantity="other">%s sekund</item>
-  </plurals>
   <string name="opening">Debyut</string>
   <string name="middlegame">Mittelşpil</string>
   <string name="endgame">Endşpil</string>

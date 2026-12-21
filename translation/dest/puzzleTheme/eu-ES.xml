@@ -10,13 +10,13 @@
   <string name="arabianMateDescription">Zaldi eta gaztelu banak elkarrekin lan egiten dute aurkariaren erregea xake-taularen bazter baten harrapatzeko.</string>
   <string name="attackingF2F7">f2 edo f7 erasotu</string>
   <string name="attackingF2F7Description">f2 edo f7ko peoia helburu duen erasoa.</string>
-  <string name="attraction">Erakarmena</string>
+  <string name="attraction">Erakarpena</string>
   <string name="attractionDescription">Aurkariaren pieza bat ondorengo erasoa erraztuko duen lauki batera mugitzeko pieza-aldaketa edo sakrifizioa.</string>
   <string name="backRankMate">Azken lerroko matea</string>
   <string name="backRankMateDescription">Bere piezekin trabatuta dagoenean erregeari bere errenkadan matea ematea.</string>
   <string name="balestraMate">Balestra matea</string>
   <string name="balestraMateDescription">Damak ihes egiteko laukiak babesten dituenean alfilak mate ematen du</string>
-  <string name="blindSwineMate">Txerri itxuaren matea</string>
+  <string name="blindSwineMate">Txerri itsuaren matea</string>
   <string name="blindSwineMateDescription">Bi gazteluk elkarrekin egiten dute lana 2x2 laukiko azalearen erregeari mate emateko.</string>
   <string name="bishopEndgame">Alfilen bukaera</string>
   <string name="bishopEndgameDescription">Alfilak eta peoiak bakarrik dituen partida-bukaera.</string>
@@ -27,7 +27,7 @@
   <string name="capturingDefender">Defendatzailea harrapatu</string>
   <string name="capturingDefenderDescription">Beste pieza bat defendatzeko funtsezkoa den pieza kentzea, hurrengo jokaldietan lehenengo pieza hori harrapatzeko.</string>
   <string name="collinearMove">Jokaldi kolinearra</string>
-  <string name="collinearMoveDescription">Elkarren aurrean bi pieza dadude, eta bata eraso lerroan zehar mugitzen da aurkariaren pieza harrapatu gabe.</string>
+  <string name="collinearMoveDescription">Elkarren aurrean bi pieza daude, eta bata eraso lerroan zehar mugitzen da aurkariaren pieza harrapatu gabe.</string>
   <string name="cornerMate">Bazterreko matea</string>
   <string name="cornerMateKnightDeliversDescription" comment="Description for the &quot;Corner mate&quot; puzzle theme.">Baztertu erregea gaztelua edo dama eta zaldia erabiliz matea emateko.</string>
   <string name="crushing">Zapalketa</string>
@@ -46,7 +46,7 @@
   <string name="clearanceDescription">Lauki, errenkada edo diagonala garbitzen duen jokaldia, ondoren beste ideia taktiko bat erabiltzeko.</string>
   <string name="defensiveMove">Defentsa-jokaldia</string>
   <string name="defensiveMoveDescription">Materiala edo beste edozein abantaila galtzea ekiditeko jokaldi edo jokaldi-multzoa.</string>
-  <string name="deflection">Desbideraketa</string>
+  <string name="deflection">Desbideratzea</string>
   <string name="deflectionDescription">Aurkariaren pieza berezkoa duen betebehar batetik desbideratzea, adibidez lauki bat babestetik. Batzuetan \"gainkarga\" ere deitzen zaio.</string>
   <string name="discoveredAttack">Ageriko erasoa</string>
   <string name="discoveredAttackDescription">Beste pieza baten erasoa blokeatzen duen pieza bat mugitzea.</string>
@@ -66,7 +66,7 @@
   <string name="hangingPieceDescription">Defentsarik ez duen edo defendatzaile gutxi dituen aurkariaren pieza baten ingurukoak.</string>
   <string name="hookMate">Hooken matea</string>
   <string name="hookMateOpposingPawnDescription">Gaztelua, zaldia eta peoia erabiliz ematen den matea, aurkariaren peoiak erregeak ihes egitea ekiditen du.</string>
-  <string name="interference">Tartean sartzea</string>
+  <string name="interference">Interferentzia</string>
   <string name="interferenceDescription">Aurkariaren bi piezaren artean pieza bat jartzea, horrela aurkariaren piezetako bat edo biak defentsarik gabe utziz.</string>
   <string name="intermezzo">Tarteko-jokaldia</string>
   <string name="intermezzoDescription">Esperotako jokaldia egin beharrean, aurkariari mehatxu bat eginez beste jokaldi bat egin aurkaria jokaldi horri erantzutera derrigortuz.</string>
@@ -106,10 +106,10 @@
   <string name="middlegameDescription">Partidaren bigarren faseko taktika.</string>
   <string name="oneMove">Jokaldi bakarreko ariketa</string>
   <string name="oneMoveDescription">Jokaldi bakarrean ebazten den ariketa.</string>
-  <string name="opening">Hasiera</string>
+  <string name="opening">Irekiera</string>
   <string name="openingDescription">Partidaren lehenengo faseko taktika.</string>
   <string name="operaMate">Opera matea</string>
-  <string name="operaMateDescription">Eman xake erregeari gazteluarekine ta erabili alfila gaztelua defendatzeko.</string>
+  <string name="operaMateDescription">Eman xake erregeari gazteluarekin eta erabili alfila gaztelua defendatzeko.</string>
   <string name="pawnEndgame">Peoien finala</string>
   <string name="pawnEndgameDescription">Peoiak bakarrik dituen finala.</string>
   <string name="pin">Iltzaketa</string>
@@ -138,7 +138,7 @@
   <string name="superGMDescription">Munduko jokalari onenek jokatutako partidetatik ateratako ariketak.</string>
   <string name="trappedPiece">Harrapatutako pieza</string>
   <string name="trappedPieceDescription">Bere jokaldiak mugatuta dituelako ihes egin ezin duen pieza.</string>
-  <string name="underPromotion">Sustapen txikia</string>
+  <string name="underPromotion">Azpipromozioa</string>
   <string name="underPromotionDescription">Zaldia, alfila edo gaztelua sustatzea.</string>
   <string name="veryLong">Ariketa oso luzea</string>
   <string name="veryLongDescription">Irabazteko lau jokaldi edo gehiago.</string>

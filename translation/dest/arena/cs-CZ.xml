@@ -87,6 +87,8 @@ Například průměrné umístění 3 % znamená, že jste obvykle skončili mez
   <string name="rankAvg">Průměrný rank</string>
   <string name="tournamentWinners">Turnajoví vítězové</string>
   <string name="tournamentShields">Turnajové štíty</string>
+  <string name="weekly">Týdenně</string>
+  <string name="marathon">Maraton</string>
   <string name="onlyTitled">Pouze hráči s titulem</string>
   <string name="onlyTitledHelp">Požadovat oficiální titul k připojení se do turnaje</string>
   <string name="tournamentPairingsAreNowClosed">Turnajové rozlosování je nyní uzavřeno.</string>

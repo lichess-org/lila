@@ -179,11 +179,13 @@
   <string name="drawByMutualAgreement">Remis etter semje</string>
   <string name="fiftyMovesWithoutProgress">Femti trekk utan framgang</string>
   <string name="currentGames">Parti som blir spela no</string>
+  <string name="joined">Tiltredd</string>
   <string name="joinedX">Vart med %s</string>
   <plurals name="nbGames">
     <item quantity="one">%s parti</item>
     <item quantity="other">%s parti</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (%2$s rata)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="one">%1$s rating over %2$s parti</item>
     <item quantity="other">%1$s rating over %2$s parti</item>
@@ -218,17 +220,21 @@
   <string name="correspondence">Fjernsjakk</string>
   <string name="daysPerTurn">Dagar per trekk</string>
   <string name="oneDay">Ein dag</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s dag</item>
-    <item quantity="other">%s dagar</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s sekund</item>
+    <item quantity="other">%s sekund</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s minutt</item>
+    <item quantity="other">%s minutt</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s time</item>
     <item quantity="other">%s timar</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minutt</item>
-    <item quantity="other">%s minutt</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s dag</item>
+    <item quantity="other">%s dagar</item>
   </plurals>
   <string name="time">Tid</string>
   <string name="rating">Rating</string>
@@ -281,6 +287,7 @@
     <item quantity="other">%s sjakknøtt</item>
   </plurals>
   <string name="gamesPlayed">Spelte parti</string>
+  <string name="timeSpentPlaying">Total speletid</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">%s parti med deg</item>
     <item quantity="other">%s parti med deg</item>
@@ -335,6 +342,10 @@
   <plurals name="nbRated">
     <item quantity="one">%s rangert</item>
     <item quantity="other">%s rangerte</item>
+  </plurals>
+  <plurals name="nbRatedGames">
+    <item quantity="one">%s rangert parti</item>
+    <item quantity="other">%s rangerte parti</item>
   </plurals>
   <plurals name="nbWins">
     <item quantity="one">%s siger</item>
@@ -493,7 +504,6 @@ Vener som spelar: %2$s</string>
   <string name="duration">Tidslengd</string>
   <string name="winner">Vinnar</string>
   <string name="standings">Stilllingar</string>
-  <string name="createANewTournament">Lag ei ny turnering</string>
   <string name="tournamentCalendar">Turneringskalender</string>
   <string name="conditionOfEntry">Vilkår for å delta:</string>
   <string name="advancedSettings">Avanserte innstillingar</string>
@@ -713,7 +723,7 @@ Vener som spelar: %2$s</string>
   <string name="hostColorX">Vertsfarge: %s</string>
   <string name="yourPendingSimuls">Dine ventande simultanar</string>
   <string name="createdSimuls">Nyleg laga simultanarrangement</string>
-  <string name="hostANewSimul">Lag ei ny simultanframsyning</string>
+  <string name="newSimul">Ny simultansjakkturnering</string>
   <string name="signUpToHostOrJoinASimul">Registrer deg for å bli vert eller deltakar i ein simultan</string>
   <string name="noSimulFound">Finn ikkje simultanframsyning</string>
   <string name="noSimulExplanation">Denne simultanframsyninga finst ikkje.</string>
@@ -829,6 +839,7 @@ Vener som spelar: %2$s</string>
   <string name="quickPairing">Snøgt parti</string>
   <string name="lobby">Lobby</string>
   <string name="anonymous">Anonym</string>
+  <string name="yourScoreLabel">Din poengsum</string>
   <string name="yourScore">Din poengsum: %s</string>
   <string name="language">Språk</string>
   <string name="allLanguages">Alle språk</string>
@@ -850,6 +861,8 @@ Vener som spelar: %2$s</string>
   <string name="hue">Fargetone</string>
   <string name="boardReset">Sttendestill til standardfargar</string>
   <string name="pieceSet">Brikkesett</string>
+  <string name="showLess">Vis mindre</string>
+  <string name="showMore">Vis meir</string>
   <string name="embedInYourWebsite">Bygg inn i nettsida di</string>
   <string name="usernameAlreadyUsed">Dette brukarnamnet er allereie i bruk, ver venleg og prøv eit anna.</string>
   <string name="usernamePrefixInvalid">Det første teiknet i brukarnamnet må vera ein bokstav.</string>
@@ -905,10 +918,6 @@ Vener som spelar: %2$s</string>
   <string name="reviewWhiteMistakes">Gå gjennom kvit sine feil</string>
   <string name="reviewBlackMistakes">Gå gjennom svart sine feil</string>
   <string name="advantage">Fordel</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s sekund</item>
-    <item quantity="other">%s sekund</item>
-  </plurals>
   <string name="opening">Opning</string>
   <string name="middlegame">Midtspel</string>
   <string name="endgame">Sluttspel</string>

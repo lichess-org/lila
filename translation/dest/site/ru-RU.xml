@@ -238,11 +238,17 @@
   <string name="correspondence">Игра по переписке</string>
   <string name="daysPerTurn">Дней на ход</string>
   <string name="oneDay">Один день</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s день</item>
-    <item quantity="few">%s дня</item>
-    <item quantity="many">%s дней</item>
-    <item quantity="other">%s дней</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s секунда</item>
+    <item quantity="few">%s секунды</item>
+    <item quantity="many">%s секунд</item>
+    <item quantity="other">%s секунд</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s минута</item>
+    <item quantity="few">%s минуты</item>
+    <item quantity="many">%s минут</item>
+    <item quantity="other">%s минут</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s час</item>
@@ -250,11 +256,11 @@
     <item quantity="many">%s часов</item>
     <item quantity="other">%s часов</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s минута</item>
-    <item quantity="few">%s минуты</item>
-    <item quantity="many">%s минут</item>
-    <item quantity="other">%s минут</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s день</item>
+    <item quantity="few">%s дня</item>
+    <item quantity="many">%s дней</item>
+    <item quantity="other">%s дней</item>
   </plurals>
   <string name="time">Время</string>
   <string name="rating">Рейтинг</string>
@@ -321,7 +327,7 @@
   <string name="ok">ОК</string>
   <string name="cancel">Отменить</string>
   <string name="whiteRanOutOfTime" comment="whiteTimeOut&#10;&#10;Shows when White's time has run out. Is followed by the end condition, for example&#10;'White ran out of time · Draw'">У белых закончилось время</string>
-  <string name="blackRanOutOfTime" comment="blackTimeOut&#10;&#10;Shows when Black's time has run out. Is followed by the end condition, for example&#10;'Black ran out of time · Draw'">У черных закончилось время</string>
+  <string name="blackRanOutOfTime" comment="blackTimeOut&#10;&#10;Shows when Black's time has run out. Is followed by the end condition, for example&#10;'Black ran out of time · Draw'">Чёрные просрочили время</string>
   <string name="drawOfferSent">Предложение ничьей отправлено</string>
   <string name="drawOfferAccepted">Предложение ничьей принято</string>
   <string name="whiteOffersDraw">Белые предлагают ничью</string>
@@ -370,6 +376,12 @@
     <item quantity="few">%s рейтинговые</item>
     <item quantity="many">%s рейтинговых</item>
     <item quantity="other">%s рейтинговых</item>
+  </plurals>
+  <plurals name="nbRatedGames">
+    <item quantity="one">%s рейтинговая игра</item>
+    <item quantity="few">%s рейтинговые игры</item>
+    <item quantity="many">%s рейтинговых игр</item>
+    <item quantity="other">%s рейтинговых игр</item>
   </plurals>
   <plurals name="nbWins">
     <item quantity="one">%s победа</item>
@@ -560,7 +572,6 @@
   <string name="duration">Длительность</string>
   <string name="winner">Победитель</string>
   <string name="standings">Турнирная таблица</string>
-  <string name="createANewTournament">Создать турнир</string>
   <string name="tournamentCalendar">Турнирный календарь</string>
   <string name="conditionOfEntry">Условия участия:</string>
   <string name="advancedSettings">Дополнительные настройки</string>
@@ -788,7 +799,7 @@
   <string name="hostColorX">Цвет сеансёра: %s</string>
   <string name="yourPendingSimuls">Ваши предстоящие сеансы</string>
   <string name="createdSimuls">Недавно созданные сеансы</string>
-  <string name="hostANewSimul">Создать новый сеанс</string>
+  <string name="newSimul">Новый сеанс одновременной игры</string>
   <string name="signUpToHostOrJoinASimul">Зарегистрируйтесь, чтобы организовать сеанс или присоединиться к нему</string>
   <string name="noSimulFound">Сеанс не найден</string>
   <string name="noSimulExplanation">Этот сеанс одновременной игры не существует.</string>
@@ -989,12 +1000,6 @@
   <string name="reviewWhiteMistakes">Разобрать ошибки белых</string>
   <string name="reviewBlackMistakes">Разобрать ошибки чёрных</string>
   <string name="advantage">Преимущество</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s секунда</item>
-    <item quantity="few">%s секунды</item>
-    <item quantity="many">%s секунд</item>
-    <item quantity="other">%s секунд</item>
-  </plurals>
   <string name="opening">Дебют</string>
   <string name="middlegame">Миттельшпиль</string>
   <string name="endgame">Эндшпиль</string>

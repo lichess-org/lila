@@ -211,17 +211,21 @@
   <string name="correspondence">Lîstika bi nivîs</string>
   <string name="daysPerTurn">Rojên ji bo her dorekê</string>
   <string name="oneDay">Yek roj</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s roj</item>
-    <item quantity="other">%s roj</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s çirke</item>
+    <item quantity="other">%s çirke</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s deqe</item>
+    <item quantity="other">%s deqe</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s demjimêr</item>
     <item quantity="other">%s demjimêr</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s deqe</item>
-    <item quantity="other">%s deqe</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s roj</item>
+    <item quantity="other">%s roj</item>
   </plurals>
   <string name="time">Dem</string>
   <string name="rating">Pile</string>
@@ -475,7 +479,6 @@
   <string name="duration">Mawe</string>
   <string name="winner">Yê biserketî</string>
   <string name="standings">Rêzbendî</string>
-  <string name="createANewTournament">Pêşbirkeke nû çêbike</string>
   <string name="tournamentCalendar">Salnameya pêşbirkan</string>
   <string name="conditionOfEntry">Şertên tevlîbûnê:</string>
   <string name="advancedSettings">Sazkariyên pêşketî</string>
@@ -678,7 +681,6 @@
   <string name="hostColorX">Rengê hewangerê: %s</string>
   <string name="yourPendingSimuls">Sîmûleyên te yên li bendê</string>
   <string name="createdSimuls">Pêşangehên nûçêkirî</string>
-  <string name="hostANewSimul">Pêşangeheke nû bihewîne</string>
   <string name="signUpToHostOrJoinASimul">Ji bo tevlîbûnê an mêvandariya sîmûleyekê xwe qeyd bike</string>
   <string name="noSimulFound">Pêşangeha hevdemî nehate peydakirin</string>
   <string name="noSimulExplanation">Pêşangeha hevdemî ne mewcûd e.</string>
@@ -856,10 +858,6 @@
   <string name="reviewWhiteMistakes">Şaşiyên spî binirxîne</string>
   <string name="reviewBlackMistakes">Şaşiyên reş binirxîne</string>
   <string name="advantage">Pêşwendî</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s çirke</item>
-    <item quantity="other">%s çirke</item>
-  </plurals>
   <string name="opening">Destpêk</string>
   <string name="middlegame">Nîvlîstik</string>
   <string name="endgame">Dawiya lîstikê</string>

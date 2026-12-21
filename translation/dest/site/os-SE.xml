@@ -158,13 +158,13 @@
   <string name="correspondence">Фæсаууон</string>
   <string name="daysPerTurn">Бонты цыдæн</string>
   <string name="oneDay">Иу бон</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s бон</item>
-    <item quantity="other">%s боны</item>
-  </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s сахат</item>
     <item quantity="other">%s сахаты</item>
+  </plurals>
+  <plurals name="nbDays">
+    <item quantity="one">%s бон</item>
+    <item quantity="other">%s боны</item>
   </plurals>
   <string name="time">Рæстæг</string>
   <string name="rating">Рейтинг</string>
@@ -367,7 +367,6 @@
   <string name="openTournaments">Гом турниртæ</string>
   <string name="duration">Даргъад</string>
   <string name="winner">Уæлахиздзау</string>
-  <string name="createANewTournament">Саразын турнир</string>
   <string name="tournamentCalendar">Турнирон къæлиндар</string>
   <string name="conditionOfEntry">Хайады домæнтæ:</string>
   <string name="advancedSettings">Баххæстæг настройкæтæ</string>

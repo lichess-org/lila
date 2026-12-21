@@ -210,11 +210,17 @@
   <string name="correspondence">Па ліставанні</string>
   <string name="daysPerTurn">Дзён на ход</string>
   <string name="oneDay">Aдзін дзень</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s дзень</item>
-    <item quantity="few">%s дні</item>
-    <item quantity="many">%s дзён</item>
-    <item quantity="other">%s дзён</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s секунда</item>
+    <item quantity="few">%s секунды</item>
+    <item quantity="many">%s секунд</item>
+    <item quantity="other">%s секунд</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s хвіліна</item>
+    <item quantity="few">%s хвіліны</item>
+    <item quantity="many">%s хвілін</item>
+    <item quantity="other">%s хвілін</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s гадзіна</item>
@@ -222,11 +228,11 @@
     <item quantity="many">%s гадзін</item>
     <item quantity="other">%s гадзін</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s хвіліна</item>
-    <item quantity="few">%s хвіліны</item>
-    <item quantity="many">%s хвілін</item>
-    <item quantity="other">%s хвілін</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s дзень</item>
+    <item quantity="few">%s дні</item>
+    <item quantity="many">%s дзён</item>
+    <item quantity="other">%s дзён</item>
   </plurals>
   <string name="time">Час</string>
   <string name="rating">Рэйтынг</string>
@@ -501,7 +507,6 @@
   <string name="openTournaments">Адкрытыя турніры</string>
   <string name="duration">Працягласць</string>
   <string name="winner">Пераможца</string>
-  <string name="createANewTournament">Стварыць новы турнір</string>
   <string name="tournamentCalendar">Каляндар турніру</string>
   <string name="conditionOfEntry">Умовы ўваходу:</string>
   <string name="advancedSettings">Дадатковыя налады</string>
@@ -699,7 +704,6 @@
   <string name="host">Арганізатар</string>
   <string name="hostColorX">Колер арганізатара: %s</string>
   <string name="createdSimuls">Нядаўна створаныя сеансы</string>
-  <string name="hostANewSimul">Арганізаваць новы сеанс</string>
   <string name="noSimulFound">Сеанс не знойдзены</string>
   <string name="noSimulExplanation">Не атрымалася знайсці такі сеанс.</string>
   <string name="returnToSimulHomepage">Вярнуцца да асноўнай старонкі сеансу</string>
@@ -868,12 +872,6 @@
   <string name="reviewWhiteMistakes">Разабраць памылкі белых</string>
   <string name="reviewBlackMistakes">Разабраць памылкі чорных</string>
   <string name="advantage">Перавага</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s секунда</item>
-    <item quantity="few">%s секунды</item>
-    <item quantity="many">%s секунд</item>
-    <item quantity="other">%s секунд</item>
-  </plurals>
   <string name="opening">Дэбют</string>
   <string name="middlegame">Мітальшпіль</string>
   <string name="endgame">Эндшпіль</string>

@@ -190,17 +190,21 @@
   <string name="correspondence">Yazışmalı</string>
   <string name="daysPerTurn">Gediş başına gün</string>
   <string name="oneDay">Bir gün</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s gün</item>
-    <item quantity="other">%s gün</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s saniyə</item>
+    <item quantity="other">%s saniyə</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s dəqiqə</item>
+    <item quantity="other">%s dəqiqələr</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s saat</item>
     <item quantity="other">%s saat</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s dəqiqə</item>
-    <item quantity="other">%s dəqiqələr</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s gün</item>
+    <item quantity="other">%s gün</item>
   </plurals>
   <string name="time">Vaxt</string>
   <string name="rating">Reytinq</string>
@@ -445,7 +449,6 @@
   <string name="openTournaments">Mövcud turnirlər</string>
   <string name="duration">Vaxt</string>
   <string name="winner">Qalib</string>
-  <string name="createANewTournament">Yeni turnir yaradın</string>
   <string name="tournamentCalendar">Turnir təqvimi</string>
   <string name="conditionOfEntry">Qatılma şərtləri:</string>
   <string name="advancedSettings">Ətraflı tənzimləmələr</string>
@@ -621,7 +624,6 @@
   <string name="host">Ev sahibi</string>
   <string name="hostColorX">Ev sahibi rəngi: %s</string>
   <string name="createdSimuls">Yeni yaradılmış sinxron seanslar</string>
-  <string name="hostANewSimul">Yeni sinxron seansa ev sahibliyi edin</string>
   <string name="noSimulFound">Sinxron seans tapılmadı</string>
   <string name="noSimulExplanation">Bu sinxron seans mövcud deyil.</string>
   <string name="returnToSimulHomepage">Sinxron seansın ana səhifəsinə qayıdın</string>
@@ -760,10 +762,6 @@
   <string name="reviewWhiteMistakes">Ağların səhvlərini nəzərdən keçirin</string>
   <string name="reviewBlackMistakes">Qaraların səhvlərini nəzərdən keçirin</string>
   <string name="advantage">Üstünlük</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s saniyə</item>
-    <item quantity="other">%s saniyə</item>
-  </plurals>
   <string name="opening">Debüt</string>
   <string name="middlegame">Mittelşpil</string>
   <string name="endgame">Endşpil</string>

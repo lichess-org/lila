@@ -87,6 +87,11 @@
   <string name="rankAvg">Середнє місце</string>
   <string name="tournamentWinners">Переможці турніру</string>
   <string name="tournamentShields">Турнірні щити</string>
+  <string name="yearly">Річний</string>
+  <string name="monthly">Місячний</string>
+  <string name="weekly">Тижневий</string>
+  <string name="daily">Щоденний</string>
+  <string name="marathon">Марафон</string>
   <string name="onlyTitled">Тільки титуловані гравці</string>
   <string name="onlyTitledHelp">Необхідний офіційний титул, щоб приєднатися до турніру</string>
   <string name="tournamentPairingsAreNowClosed">Формування пар у турнірі завершено.</string>

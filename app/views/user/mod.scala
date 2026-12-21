@@ -111,7 +111,7 @@ object mod:
           othersWithEmail.others.map {
             case other @ UserLogins.OtherUser(log @ UserWithModlog(o, _), _, _, _) =>
               val userNotes = notes.filter: n =>
-                n.to.is(o.id) && (ctx.me.exists(n.isFrom) || Granter.opt(_.Admin))
+                n.to.is(o.id) && (ctx.userIs(n.isFrom) || Granter.opt(_.Admin))
               val userAppeals = appeals.filter(_.user.is(o.id))
               tr(
                 dataUsername := o.username,

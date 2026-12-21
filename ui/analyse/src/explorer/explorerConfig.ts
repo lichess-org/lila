@@ -21,6 +21,7 @@ export const allSpeeds: ExplorerSpeed[] = [
   'classical',
   'correspondence',
 ];
+export const broadcastsSpeeds: ExplorerSpeed[] = ['bullet', 'blitz', 'rapid', 'classical'];
 export const allModes: ExplorerMode[] = ['casual', 'rated'];
 export const allRatings = [400, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2500];
 const minYear = 1952;
@@ -63,7 +64,10 @@ export class ExplorerConfigCtrl {
     this.participants = [root.data.player.user?.username, root.data.opponent.user?.username].filter(
       name => name && name !== this.myName,
     );
-    if (variant === 'standard') this.allDbs.unshift('masters');
+    if (variant === 'standard') {
+      this.allDbs.unshift('masters');
+      this.allDbs.push('broadcasts');
+    }
     const byDbData = {} as ByDbSettings;
     for (const db of this.allDbs) {
       byDbData[db] = {
@@ -142,17 +146,24 @@ export class ExplorerConfigCtrl {
   fullHouse = () =>
     this.data.byDb().since() <= `${minYear}-01` &&
     (!this.data.byDb().until() || new Date().toISOString().slice(0, 7) <= this.data.byDb().until()) &&
-    (this.data.db() === 'masters' || this.data.speed().length === allSpeeds.length) &&
-    (this.data.db() !== 'lichess' || this.data.rating().length === allRatings.length) &&
+    (this.data.db() === 'masters' ||
+      (this.data.db() === 'broadcasts'
+        ? broadcastsSpeeds.every(s => this.data.speed().includes(s))
+        : this.data.speed().length === allSpeeds.length)) &&
+    (!['lichess', 'broadcasts'].includes(this.data.db()) ||
+      this.data.rating().length === allRatings.length) &&
     (this.data.db() !== 'player' || this.data.mode().length === allModes.length);
 }
 
+const dbViews: Record<ExplorerDb, (ctrl: ExplorerConfigCtrl) => VNode> = {
+  masters: ctrl => masterDb(ctrl),
+  lichess: ctrl => lichessDb(ctrl),
+  player: ctrl => playerDb(ctrl),
+  broadcasts: ctrl => broadcastsDb(ctrl),
+};
+
 export const view = (ctrl: ExplorerConfigCtrl): VNode[] => [
-  ctrl.data.db() === 'masters'
-    ? masterDb(ctrl)
-    : ctrl.data.db() === 'lichess'
-      ? lichessDb(ctrl)
-      : playerDb(ctrl),
+  (dbViews[ctrl.data.db()] || dbViews.lichess)(ctrl),
   h(
     'section.save',
     h(
@@ -222,19 +233,21 @@ const radioButton =
     );
 
 const lichessDb = (ctrl: ExplorerConfigCtrl) =>
-  h('div', [
-    speedSection(ctrl),
-    h('section.rating', [
-      h('label', i18n.site.averageElo),
-      h('div.choices', allRatings.map(radioButton(ctrl, ctrl.data.rating, r => r.toString()))),
-    ]),
-    monthSection(ctrl),
+  h('div', [speedSection(ctrl), ratingSection(ctrl), monthSection(ctrl)]);
+
+const broadcastsDb = (ctrl: ExplorerConfigCtrl) =>
+  h('div', [speedSection(ctrl, broadcastsSpeeds), ratingSection(ctrl), monthSection(ctrl)]);
+
+const ratingSection = (ctrl: ExplorerConfigCtrl) =>
+  h('section.rating', [
+    h('label', i18n.site.averageElo),
+    h('div.choices', allRatings.map(radioButton(ctrl, ctrl.data.rating, r => r.toString()))),
   ]);
 
-const speedSection = (ctrl: ExplorerConfigCtrl) =>
+const speedSection = (ctrl: ExplorerConfigCtrl, speeds: ExplorerSpeed[] = allSpeeds) =>
   h('section.speed', [
     h('label', i18n.site.timeControl),
-    h('div.choices', allSpeeds.map(radioButton(ctrl, ctrl.data.speed, s => icon(perfIcons[s])()))),
+    h('div.choices', speeds.map(radioButton(ctrl, ctrl.data.speed, s => icon(perfIcons[s])()))),
   ]);
 
 const modeSection = (ctrl: ExplorerConfigCtrl) =>

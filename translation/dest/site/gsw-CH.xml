@@ -221,17 +221,21 @@ Au vum Erschtelle vu mehrere Konte wird dringend abgrate - übermässigs Multiko
   <string name="correspondence">Fernschach</string>
   <string name="daysPerTurn">Täg pro Zug</string>
   <string name="oneDay">Ein Tag</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s Tag</item>
-    <item quantity="other">%s Täg</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s Sekunde</item>
+    <item quantity="other">%s Sekunde</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s Minute</item>
+    <item quantity="other">%s Minute</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s Schtund</item>
     <item quantity="other">%s Schtunde</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s Minute</item>
-    <item quantity="other">%s Minute</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s Tag</item>
+    <item quantity="other">%s Täg</item>
   </plurals>
   <string name="time">Zit</string>
   <string name="rating">Wertig</string>
@@ -498,7 +502,6 @@ Fründe am Schpille: %2$s</string>
   <string name="duration">Dur</string>
   <string name="winner">Sieger</string>
   <string name="standings">Ranglischte</string>
-  <string name="createANewTournament">Erschtell es neus Turnier</string>
   <string name="tournamentCalendar">Turnier Kaländer</string>
   <string name="conditionOfEntry">Teilnahme Bedingige:</string>
   <string name="advancedSettings">Erwiterti Ischtellige</string>
@@ -718,7 +721,7 @@ Fründe am Schpille: %2$s</string>
   <string name="hostColorX">Farb Simultanschpiler*i: %s</string>
   <string name="yourPendingSimuls">Dini usstehende Simultanschachs</string>
   <string name="createdSimuls">Neu kreierts Simultanschach</string>
-  <string name="hostANewSimul">Mach dir es Simultanschach</string>
+  <string name="newSimul">Neus Simultan</string>
   <string name="signUpToHostOrJoinASimul">Mäld dich - als Simultanschpiler*i oder Simultangägner*i</string>
   <string name="noSimulFound">Simultan Event nöd g\'funde</string>
   <string name="noSimulExplanation">De Simultan Event exischtiert nöd.</string>
@@ -919,10 +922,6 @@ gits nöd und es isch nie g\'wertet.</string>
   <string name="reviewWhiteMistakes">Fähler vu Wiss werded prüeft</string>
   <string name="reviewBlackMistakes">Fähler vu Schwarz werded prüeft</string>
   <string name="advantage">Vorteil</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s Sekunde</item>
-    <item quantity="other">%s Sekunde</item>
-  </plurals>
   <string name="opening">Eröffnig</string>
   <string name="middlegame">Mittelschpil</string>
   <string name="endgame">Ändschpil</string>

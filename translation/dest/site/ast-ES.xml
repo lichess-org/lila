@@ -195,17 +195,21 @@
   <string name="correspondence">Correspondencia</string>
   <string name="daysPerTurn">Díes per vez</string>
   <string name="oneDay">Un día</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s día</item>
-    <item quantity="other">%s díes</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s segundu</item>
+    <item quantity="other">%s segundos</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s minutu</item>
+    <item quantity="other">%s minutos</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s hora</item>
     <item quantity="other">%s hores</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minutu</item>
-    <item quantity="other">%s minutos</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s día</item>
+    <item quantity="other">%s díes</item>
   </plurals>
   <string name="time">Tiempu</string>
   <string name="rating">Rating</string>
@@ -454,7 +458,6 @@
   <string name="duration">Duración</string>
   <string name="winner">Ganador</string>
   <string name="standings">Clasificaciones</string>
-  <string name="createANewTournament">Crear un nueu tornéu</string>
   <string name="tournamentCalendar">Calendariu de tornéu</string>
   <string name="conditionOfEntry">Requisitos d\'entrada:</string>
   <string name="advancedSettings">Axustes avanzaos</string>
@@ -653,7 +656,6 @@
   <string name="hostColorX">Color d\'agospiu: %s</string>
   <string name="yourPendingSimuls">Les tus simultánees pendientes</string>
   <string name="createdSimuls">Simultanees nueves</string>
-  <string name="hostANewSimul">Crear nueva simultánea</string>
   <string name="signUpToHostOrJoinASimul">Rexistrate pa crear o entrar a una simultánea</string>
   <string name="noSimulFound">Simultánea nun alcontrada</string>
   <string name="noSimulExplanation">Esta simultánea nun esiste.</string>
@@ -828,10 +830,6 @@
   <string name="reviewWhiteMistakes">Revisar los erros del blancu</string>
   <string name="reviewBlackMistakes">Revisar los erros del prietu</string>
   <string name="advantage">Ventaya</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s segundu</item>
-    <item quantity="other">%s segundos</item>
-  </plurals>
   <string name="opening">Apertura</string>
   <string name="middlegame">Mediu xuegu</string>
   <string name="endgame">Final</string>

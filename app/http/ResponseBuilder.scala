@@ -57,13 +57,14 @@ trait ResponseBuilder(using Executor)
       .flatMap(_.fold(notFound("No such user".some))(op))
 
   def rateLimited(using Context): Fu[Result] = rateLimited(rateLimitedMsg)
-  def rateLimited(msg: String = rateLimitedMsg)(using ctx: Context): Fu[Result] = negotiate(
-    html =
-      if HTTPRequest.isSynchronousHttp(ctx.req)
-      then TooManyRequests.page(views.site.message.rateLimited(msg))
-      else TooManyRequests(msg).toFuccess,
-    json = TooManyRequests(jsonError(msg))
-  )
+  def rateLimited(using ctx: Context)(msg: String = rateLimitedMsg): Fu[Result] =
+    negotiate(
+      html =
+        if HTTPRequest.isSynchronousHttp(ctx.req)
+        then TooManyRequests.page(views.site.message.rateLimited(msg))
+        else TooManyRequests(msg).toFuccess,
+      json = TooManyRequests(jsonError(msg))
+    )
 
   def negotiateApi(html: => Fu[Result], api: ApiVersion => Fu[Result])(using ctx: Context): Fu[Result] =
     lila.security.Mobile.Api

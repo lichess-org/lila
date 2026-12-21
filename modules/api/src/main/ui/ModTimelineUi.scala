@@ -140,7 +140,7 @@ final class ModTimelineUi(helpers: Helpers)(
 
   private def renderModlog(user: User)(e: Modlog)(using Translate) =
     val author: Frag =
-      if e.action == Modlog.selfCloseAccount then renderUser(user.id)
+      if e.action == Modlog.selfCloseAccount || e.action == Modlog.selfReopenAccount then renderUser(user.id)
       else renderMod(e.mod)
     frag(
       author,

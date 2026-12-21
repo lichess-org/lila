@@ -17,6 +17,7 @@
   <string name="permAdminName">مسؤول</string>
   <string name="permAdminDesc">إدارة صلاحيات قادة الفريق</string>
   <string name="demoteLeaderNote">لخفض رتبة أحد القادة، ألغِ جميع صلاحياته.</string>
+  <string name="editTeam">تعديل الفريق</string>
   <string name="manuallyReviewAdmissionRequests">مراجعة طلبات القبول يدويًا</string>
   <string name="manuallyReviewAdmissionRequestsHelp">إذا تم تفعيل هذا الخِيار، فسيتعين على اللاعبين طلب الانضمام إلى الفريق، ويمكنك قَبُول طلباتهم أو رفضها.</string>
   <string name="hideMembersDesc" comment="Checkbox label: option to hide the team member list from non-members">إخفاء قائمة أعضاء الفريق عن غير الأعضاء.</string>

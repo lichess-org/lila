@@ -208,20 +208,25 @@
   <string name="correspondence">Dopisni šah</string>
   <string name="daysPerTurn">Dana po potezu</string>
   <string name="oneDay">Jedan dan</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s dan</item>
-    <item quantity="few">%s dana</item>
-    <item quantity="other">%s dana</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s sekunda</item>
+    <item quantity="few">%s sekunde</item>
+    <item quantity="other">%s sekundi</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s minuta</item>
+    <item quantity="few">%s minute</item>
+    <item quantity="other">%s minuta</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s sat</item>
     <item quantity="few">%s sata</item>
     <item quantity="other">%s sati</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minuta</item>
-    <item quantity="few">%s minute</item>
-    <item quantity="other">%s minuta</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s dan</item>
+    <item quantity="few">%s dana</item>
+    <item quantity="other">%s dana</item>
   </plurals>
   <string name="time">Vrijeme</string>
   <string name="rating">Rejting</string>
@@ -482,7 +487,6 @@ računalnu analizu, chat partije i URL za dijeljenje.</string>
   <string name="duration">Trajanje</string>
   <string name="winner">Pobjednik</string>
   <string name="standings">Tablica</string>
-  <string name="createANewTournament">Kreiraj novi turnir</string>
   <string name="tournamentCalendar">Kalendar turnira</string>
   <string name="conditionOfEntry">Uvjet za sudjelovanje:</string>
   <string name="advancedSettings">Napredne postavke</string>
@@ -683,7 +687,6 @@ računalnu analizu, chat partije i URL za dijeljenje.</string>
   <string name="hostColorX">Boja domaćina: %s</string>
   <string name="yourPendingSimuls">Vaše simultanke u čekanju</string>
   <string name="createdSimuls">Novokreirane simultanke</string>
-  <string name="hostANewSimul">Kreiraj novu simultanku</string>
   <string name="signUpToHostOrJoinASimul">Registrirajte se kako bi organizirali ili sudjelovali u simultanki</string>
   <string name="noSimulFound">Simultanka nije pronađena</string>
   <string name="noSimulExplanation">Ova simultanka ne postoji.</string>
@@ -851,11 +854,6 @@ računalnu analizu, chat partije i URL za dijeljenje.</string>
   <string name="reviewWhiteMistakes">Pregled grešaka bijelog</string>
   <string name="reviewBlackMistakes">Pregled grešaka crnog</string>
   <string name="advantage">Prednost</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s sekunda</item>
-    <item quantity="few">%s sekunde</item>
-    <item quantity="other">%s sekundi</item>
-  </plurals>
   <string name="opening">Otvaranje</string>
   <string name="middlegame">Središnjica</string>
   <string name="endgame">Završnica</string>

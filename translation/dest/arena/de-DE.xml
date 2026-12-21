@@ -85,6 +85,11 @@ Zum Beispiel bedeutet ein Tabellenplatz-Durchschnitt von 3% typischerweise das E
   <string name="rankAvg">Platzierungs-Durchschnitt</string>
   <string name="tournamentWinners">Turniersieger</string>
   <string name="tournamentShields">Turnier-Schilde</string>
+  <string name="yearly">Jährlich</string>
+  <string name="monthly">Monatlich</string>
+  <string name="weekly">Wöchentlich</string>
+  <string name="daily">Täglich</string>
+  <string name="marathon">Marathon</string>
   <string name="onlyTitled">Nur Spieler mit Titel</string>
   <string name="onlyTitledHelp">Für die Teilnahme am Turnier ist ein offizieller Titel erforderlich</string>
   <string name="tournamentPairingsAreNowClosed">Die Turnierpaarungen sind jetzt geschlossen.</string>
