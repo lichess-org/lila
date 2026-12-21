@@ -66,8 +66,8 @@ export function drag(ctrl: RoundController, e: MouchEvent): void {
   let moved = false;
 
   const unbind = () => {
-    document.removeEventListener('mousemove', onMove as EventListener);
-    document.removeEventListener('touchmove', onMove as EventListener);
+    document.removeEventListener('mousemove', onMove);
+    document.removeEventListener('touchmove', onMove);
     document.removeEventListener('mouseup', onUp);
     document.removeEventListener('touchend', onUp);
   };
@@ -88,8 +88,8 @@ export function drag(ctrl: RoundController, e: MouchEvent): void {
       armDrop(ctrl, clickDropPiece);
     }
   };
-  document.addEventListener('mousemove', onMove as EventListener);
-  document.addEventListener('touchmove', onMove as EventListener);
+  document.addEventListener('mousemove', onMove);
+  document.addEventListener('touchmove', onMove);
   document.addEventListener('mouseup', onUp);
   document.addEventListener('touchend', onUp);
 }
