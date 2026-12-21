@@ -87,7 +87,7 @@
   <string name="variantLoss">Прыйгравучый ход</string>
   <string name="variantWin">Побідоносный ход</string>
   <string name="insufficientMaterial">Не вустане матеріала на мат</string>
-  <string name="pawnMove">Худ пішака</string>
+  <string name="pawnMove">Ход пішака</string>
   <string name="capture">Битя</string>
   <string name="close">Закрыти</string>
   <string name="winning">Вугравут</string>
@@ -304,7 +304,7 @@
     <item quantity="other">%s бавок из вами</item>
   </plurals>
   <string name="ok">Йов</string>
-  <string name="cancel">Удмінити</string>
+  <string name="cancel">Вудмінити</string>
   <string name="whiteRanOutOfTime" comment="whiteTimeOut&#10;&#10;Shows when White's time has run out. Is followed by the end condition, for example&#10;'White ran out of time · Draw'">У білых ся кунчив час</string>
   <string name="blackRanOutOfTime" comment="blackTimeOut&#10;&#10;Shows when Black's time has run out. Is followed by the end condition, for example&#10;'Black ran out of time · Draw'">У чорных ся кунчив час</string>
   <string name="drawOfferSent">Понука ремізы загната</string>
@@ -315,7 +315,7 @@
   <string name="blackDeclinesDraw">Чорні удвергли ремізу</string>
   <string name="yourOpponentOffersADraw">Ваш противник понукує ремізу</string>
   <string name="accept">Прияти</string>
-  <string name="decline">Удхылити</string>
+  <string name="decline">Вудхылити</string>
   <string name="playingRightNow">Бавит ся типирь</string>
   <string name="eventInProgress">Бавит ся типирь</string>
   <string name="finished">Довершеный</string>
@@ -527,7 +527,6 @@
   <string name="duration">Триманя</string>
   <string name="winner">Побідник</string>
   <string name="standings">Турнірна табула</string>
-  <string name="createANewTournament">Учинити турнір</string>
   <string name="tournamentCalendar">Турнірный календарь</string>
   <string name="conditionOfEntry">Мусайно:</string>
   <string name="advancedSettings">Доповнителні штімованя</string>
@@ -616,10 +615,10 @@
   <string name="posts">Уповісткы</string>
   <string name="lastPost">Послід. публікація</string>
   <string name="views">Позирань</string>
-  <string name="replies">Удвіты</string>
+  <string name="replies">Вудвіты</string>
   <string name="replyToThisTopic">Удповісти в сюй тимі</string>
-  <string name="reply">Удвітити</string>
-  <string name="reopen">Удперти зась</string>
+  <string name="reply">Вудвітити</string>
+  <string name="reopen">Переудкрыти</string>
   <string name="quote">Цітовати</string>
   <string name="postEdited">едітовано</string>
   <string name="message">Уповістка</string>
@@ -751,7 +750,6 @@
   <string name="hostColorX">Світ творитиля: %s</string>
   <string name="yourPendingSimuls">Чекавучі на вас сеансы</string>
   <string name="createdSimuls">Недавно учинені сеансы</string>
-  <string name="hostANewSimul">Учинити новый сеанс</string>
   <string name="signUpToHostOrJoinASimul">Зайдіт, убы учинити сеанс вадь прикапчати ся д ньому</string>
   <string name="noSimulFound">Сеанс не найденый</string>
   <string name="noSimulExplanation">Сього сеанса єдночасної бавкы ниє.</string>

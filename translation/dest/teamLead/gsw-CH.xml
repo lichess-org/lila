@@ -17,6 +17,7 @@
   <string name="permAdminName">Adminischtrator</string>
   <string name="permAdminDesc">Füerer Berächtigunge verwalte</string>
   <string name="demoteLeaderNote">Zum Füerigslüt degradiere, entziehsch alli Berächtigunge.</string>
+  <string name="editTeam">Team bearbeite</string>
   <string name="manuallyReviewAdmissionRequests">Bitritts Afrage manuell prüefe</string>
   <string name="manuallyReviewAdmissionRequestsHelp">Wänn das aktiv isch, müend d\'Schpiler*ine afröge, um em Team biz\'träte - du chasch ablähne oder akzeptiere.</string>
   <string name="hideMembersDesc" comment="Checkbox label: option to hide the team member list from non-members">Team Mitglieder Lischte für Nichtmitglieder verstecke.</string>

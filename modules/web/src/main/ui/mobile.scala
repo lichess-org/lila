@@ -55,7 +55,7 @@ def mobile(helpers: Helpers)(using Translate) =
   </a>
   """
 
-  val appStructuredData = lila.ui.bits.structuredDataTrusted("MobileApplication"):
+  val appStructuredData = lila.ui.bits.structuredData("MobileApplication"):
     def storeOffer(name: String, url: Url) =
       Json.obj("@type" -> "Offer", "name" -> name, "url" -> url, "price" -> 0)
     Json.obj(
@@ -64,17 +64,11 @@ def mobile(helpers: Helpers)(using Translate) =
       "applicationCategory" -> "GameApplication",
       "url" -> routeUrl(routes.Main.app),
       "releaseNotes" -> "https://github.com/lichess-org/mobile/releases",
-      "screenshot" -> assetPath("images/mobile/lichess-mobile-screen.webp"),
+      "screenshot" -> assetFullUrl("images/mobile/lichess-mobile-screen.webp"),
       "offers" -> List(
         storeOffer("Google Play", StaticContent.mobileAndroidUrl),
         storeOffer("F-Droid", StaticContent.mobileFdroidUrl),
         storeOffer("App Store", StaticContent.mobileIosUrl)
-      ),
-      // weighted average of the App Store and Google Play ratings, as of 2026-10-08
-      "aggregateRating" -> Json.obj(
-        "@type" -> "AggregateRating",
-        "ratingValue" -> 4.2,
-        "ratingCount" -> 2895
       )
     )
 

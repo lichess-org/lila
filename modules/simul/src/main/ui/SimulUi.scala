@@ -61,6 +61,6 @@ final class SimulUi(helpers: Helpers):
       " / ",
       span(cls := "loss")(s.losses, " L"),
       " / ",
-      s.ongoing,
+      span(cls := "ongoing")(s.ongoing),
       " ongoing"
     )

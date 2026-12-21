@@ -10,4 +10,14 @@
   <string name="downloadOnGooglePlay">Deskargatu Google Playn</string>
   <string name="downloadOnFdroid">Deskargatu F-Droiden</string>
   <string name="lichessMobileScreen" comment="Alt text for screenshot of the Lichess mobile app">Lichess mugikorretako pantaila</string>
+  <string name="asFreeAsLichess">Lichess bezain librea</string>
+  <string name="builtForTheLoveOfChessNotMoney">Xakearekiko maitasunagatik egina, ez diruagatik</string>
+  <string name="noAdsNoTracking">Iragarkirik ez, jarraipenik ere ez</string>
+  <string name="entirelyOpenSource" comment="Link to the mobile app source code">Erabat kode irekia</string>
+  <string name="fullyFeatured">Ezaugarri guztiak ditu</string>
+  <string name="phoneAndTablet">Telefonoa eta tableta</string>
+  <string name="bulletBlitzClassicalVariants">Bullet, blitz, klasikoa, aldaerak</string>
+  <string name="correspondenceChess">Posta bidezko xakea</string>
+  <string name="unlimitedPuzzles">Ariketa mugagabeak</string>
+  <string name="gameAnalysis">Partiden analisia</string>
 </resources>

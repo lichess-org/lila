@@ -1,11 +1,9 @@
 package lila.web
 
-import scalalib.net.UserAgent
-
 class HttpFilterTest extends munit.FunSuite:
 
   def agent(ua: String, client: String)(using munit.Location): Unit =
-    assertEquals(HttpFilter.apiAgent(UserAgent(ua)), client)
+    assertEquals(HttpFilter.apiAgent(ua), client)
 
   test("api agent"):
     agent(
@@ -34,3 +32,4 @@ class HttpFilterTest extends munit.FunSuite:
     agent("38298", "-")
     agent("...", "-")
     agent("""{"u":"something","t":"abc","d":true}""", "u")
+    agent("ornicar.github.io/recipes/", "ornicar.github.io")

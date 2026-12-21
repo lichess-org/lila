@@ -26,12 +26,17 @@
   <string name="teamTournament">Turnering inom laget</string>
   <string name="teamTournamentOverview">En arena-turnering som endast medlemmar i ditt lag kan delta i</string>
   <string name="swissTournamentOverview">En schweizerturnering som endast medlemmar i ditt lag kan gå med</string>
+  <string name="teamUpdates">Lag uppdateringar</string>
+  <string name="subToTeamUpdates">Prenumerera på teamuppdateringar</string>
+  <string name="teamEvents">Lag evenemang</string>
+  <string name="upcomingTeamEvents">Uppkommande lag evenemang</string>
   <string name="teamsIlead">Lag jag leder</string>
   <string name="leadersChat">Lagledarchatt</string>
   <string name="introduction">Introduktion</string>
   <string name="entryCode">Lagets inträdeskod</string>
   <string name="entryCodeDescriptionForLeader">(Valfritt) En inträdeskod som nya medlemmar måste veta för att gå med i detta lag.</string>
   <string name="incorrectEntryCode">Felaktig kod.</string>
+  <string name="forumLabel">Lag forum</string>
   <string name="teamAlreadyExists">Det här lagnamnet finns redan.</string>
   <string name="upcomingTournaments">Kommande turneringar</string>
   <string name="completedTourns">Avslutade turneringar</string>

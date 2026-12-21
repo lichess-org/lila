@@ -55,7 +55,7 @@ final class RelayFormUi(helpers: Helpers, ui: RelayUi, pageMenu: RelayMenuUi):
               else Icon.DiscOutline
             )
           )(r.name.translate),
-        (Granter.opt(_.StudyAdmin) || ctx.me.exists(nav.tour.isOwnedBy)).option(
+        (Granter.opt(_.StudyAdmin) || ctx.userIs(nav.tour.isOwnedBy)).option(
           a(
             href := routes.RelayRound.create(nav.tour.id),
             cls := List(
@@ -154,7 +154,7 @@ final class RelayFormUi(helpers: Helpers, ui: RelayUi, pageMenu: RelayMenuUi):
                 title := trb.deleteAllGamesOfThisRound.txt()
               )(strong(trb.resetRound()))
             ),
-            (Granter.opt(_.StudyAdmin) || ctx.me.exists(nav.tour.isOwnedBy)).option:
+            (Granter.opt(_.StudyAdmin) || ctx.userIs(nav.tour.isOwnedBy)).option:
               postForm(action := routes.Study.delete(r.studyId))(
                 submitButton(
                   cls := "button button-red button-empty yes-no-confirm",

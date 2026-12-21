@@ -21,15 +21,17 @@ Berserk erabiltzen baduzu denbora gehigarria ematen duten denbora kontroletan, h
 
 Berserk ezin da erabili hasierako denbora zero den denbora kontroletan (0+1, 0+2).
 
-Berserk-ek puntu gehigarria emango dizu paridan gutxienez 7 jokaldi egiten badituzu.</string>
+Berserk-ek puntu gehigarria emango dizu partidan gutxienez 7 jokaldi egiten badituzu.</string>
   <string name="howIsTheWinnerDecided">Nola erabakitzen da garailea?</string>
-  <string name="howIsTheWinnerDecidedAnswer">Txapelketari ezarritako denbora-muga heltzean puntu gehien duten jokalariak, garaile izendatuko dira.</string>
+  <string name="howIsTheWinnerDecidedAnswer">Txapelketari ezarritako denbora-muga heltzean puntu gehien duten jokalariak, garaile izendatuko dira.
+
+Bi jokalari edo gehiago puntu berdinekin badaude, txapelketako errendimendua izango da berdinketa hausteko irizpidea.</string>
   <string name="howArePlayersPaired">Nola parekatzen dira jokalariak?</string>
   <string name="howDoesPairingWorkAnswer">Txapelketaren hasieran jokalariak beren sailkapenaren arabera parekatuko dira.
 Partida bat bukatu bezain laster, itzuli txapelketaren egongelara: jarraian zure sailkapenaren antzekoa duen beste jokalari baten aurka jokatuko duzu. Horrela ahalik eta denbora gutxien itxarotea lortzen da nahiz eta ez jokatu txapelketako beste jokalari guztiekin.
 Jokatu azkar, itzuli egongelara partida gehiago jokatu eta puntu gehiago irabazteko.</string>
   <string name="howDoesItEnd">Nola bukatzen da?</string>
-  <string name="howDoesItEndAnswer">Txapelketak atzerako kontagailua du. Zerora iristean, txapelketaren sailkapena bere horretan gordeko da eta irabazlea nor den jakinaraziko da. Jokoan daduden partidak bukatu egin beharko dira nahiz eta ez duten txapelketarako kontatuko.</string>
+  <string name="howDoesItEndAnswer">Txapelketak atzerako kontagailua du. Zerora iristean, txapelketaren sailkapena bere horretan gordeko da eta irabazlea nor den jakinaraziko da. Jokoan dauden partidak bukatu egin beharko dira nahiz eta ez duten txapelketarako kontatuko.</string>
   <string name="otherRules">Beste arau garrantzitsu batzuk</string>
   <string name="thereIsACountdown">Lehenengo jokaldia egiteko denbora muga dago. Jokaldia denbora hori igaro aurretik egiten ez baduzu, partida galdutzat emango dizugu.</string>
   <plurals name="drawingWithinNbMoves">
@@ -51,7 +53,7 @@ Jokatu azkar, itzuli egongelara partida gehiago jokatu eta puntu gehiago irabazt
   <string name="startDate">Hasiera-data</string>
   <string name="entryConditions">Sartzeko baldintzak</string>
   <string name="customStartDate">Pertsonalizatutako hasiera data</string>
-  <string name="customStartDateHelp">Zure ordu-zonan. Honek \"Txapeketa hasi aurreko denbora\" ezarpena gainidazten du</string>
+  <string name="customStartDateHelp">Zure ordu-zonan. Honek \"Txapelketa hasi aurreko denbora\" ezarpena gainidazten du</string>
   <string name="allowBerserk">Berserk onartu</string>
   <string name="allowBerserkHelp">Utzi jokalariei beren denbora erdira jaisten puntu gehigarri bat lortzeko</string>
   <string name="allowChatHelp">Utzi jokalariei txatean hitz egiten</string>
@@ -84,6 +86,11 @@ Adibidez, %3ko batez besteko mailak esan nahi du normalean lehen %3an bukatzen d
   <string name="rankAvg">Sailkapenaren batez bestekoa</string>
   <string name="tournamentWinners">Txapelketaren irabazleak</string>
   <string name="tournamentShields">Txapelketen garaikurrak</string>
+  <string name="yearly">Urterokoa</string>
+  <string name="monthly">Hilerokoa</string>
+  <string name="weekly">Astekoa</string>
+  <string name="daily">Egunekoa</string>
+  <string name="marathon">Maratoia</string>
   <string name="onlyTitled">Tituludun jokalariak bakarrik</string>
   <string name="onlyTitledHelp">Eskatu titulu ofiziala izatea txapelketan sartzeko</string>
   <string name="tournamentPairingsAreNowClosed">Txapelketaren parekatzeak itxita daude jada.</string>

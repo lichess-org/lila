@@ -86,6 +86,11 @@ Así, unha clasificación media do 3% significa que tipicamente ficas no 3% supe
   <string name="rankAvg">Clasificación media</string>
   <string name="tournamentWinners">Gañadores do torneo</string>
   <string name="tournamentShields">Torneos de Escudo</string>
+  <string name="yearly">Anual</string>
+  <string name="monthly">Mensual</string>
+  <string name="weekly">Semanal</string>
+  <string name="daily">Diaria</string>
+  <string name="marathon">Maratón</string>
   <string name="onlyTitled">Só xogadores titulados</string>
   <string name="onlyTitledHelp">Esixir un título oficial para unirse ó torneo</string>
   <string name="tournamentPairingsAreNowClosed">Os emparellamentos do torneo están pechados.</string>

@@ -175,7 +175,26 @@ final class SimulApi(
         .flatMapz: simul =>
           val simul2 = simul.updatePairing(gameId, _.finish(status, winner))
           for _ <- update(simul2)
-          yield if simul2.isFinished then onComplete(simul2)
+          yield
+            sendScoreToHost(simul2, gameId)
+            if simul2.isFinished then onComplete(simul2)
+
+  private def sendScoreToHost(simul: Simul, finishedGameId: GameId): Unit =
+    Bus.pub:
+      lila.core.socket.SendTo(
+        simul.hostId,
+        lila.core.socket.makeMessage(
+          "simulScore",
+          Json.obj(
+            "id" -> simul.id,
+            "gameId" -> finishedGameId,
+            "wins" -> simul.wins,
+            "draws" -> simul.draws,
+            "losses" -> simul.losses,
+            "ongoing" -> simul.ongoing
+          )
+        )
+      )
 
   private def onComplete(simul: Simul): Unit =
     currentHostIdsCache.invalidateUnit()

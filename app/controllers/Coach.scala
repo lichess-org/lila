@@ -60,7 +60,7 @@ final class Coach(env: Env) extends LilaController(env):
         yield res
 
   private def WithVisibleCoach(c: CoachModel.WithUser)(f: Fu[Result])(using ctx: Context) =
-    if c.isListed || ctx.me.exists(_.is(c.coach)) || isGrantedOpt(_.Admin) then f
+    if c.isListed || ctx.is(c.coach) || isGrantedOpt(_.Admin) then f
     else notFound
 
   def edit = Secure(_.Coach) { ctx ?=> me ?=>

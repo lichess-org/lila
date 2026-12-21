@@ -49,10 +49,12 @@ final class UblogPostUi(helpers: Helpers, ui: UblogUi, structured: UblogStructur
                 href := routes.Ublog.index(user.username),
                 dataHref := routes.User.show(user.username)
               )(userLinkContent(user)),
-              iconTag(Icon.InfoCircle)(
-                cls := "ublog-post__meta__disclaimer",
-                st.title := trans.ublog.opinionsExpressedByContributorsAreTheirOwn.txt()
-              ),
+              (!UserId.isOfficial(user)).option:
+                iconTag(Icon.InfoCircle)(
+                  cls := "ublog-post__meta__disclaimer",
+                  st.title := trans.ublog.opinionsExpressedByContributorsAreTheirOwn.txt()
+                )
+              ,
               post.lived.map: live =>
                 span(cls := "ublog-post__meta__date")(semanticDate(live.at)),
               post.live.option(likeButton(post, liked, showText = false)),

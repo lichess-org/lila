@@ -162,7 +162,7 @@ final class TournamentForm(val helpers: Helpers, showUi: TournamentShow)(
       ),
       form3.split(
         allowList(form.prefix("conditions.allowList")),
-        (ctx.me.exists(_.hasTitle) || Granter.opt(_.ManageTournament)).option:
+        (ctx.userIs(_.hasTitle) || Granter.opt(_.ManageTournament)).option:
           titled(form.prefix("conditions.titled"))
         ,
         bots(form.prefix("conditions.bots"), fields.disabledAfterStart)

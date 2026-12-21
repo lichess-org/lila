@@ -355,7 +355,7 @@ final class Challenge(env: Env) extends LilaController(env):
 
   def openCreate = AnonOrScopedBody(parse.anyContent)(_.Challenge.Write, _.Web.Mobile, _.Web.Takex3): ctx ?=>
     bindForm(
-      env.setup.forms.api.open(isAdmin = isGrantedOpt(_.ApiChallengeAdmin) || ctx.me.exists(_.isVerified))
+      env.setup.forms.api.open(isAdmin = isGrantedOpt(_.ApiChallengeAdmin) || ctx.userIs(_.isVerified))
     )(
       jsonFormError,
       config =>

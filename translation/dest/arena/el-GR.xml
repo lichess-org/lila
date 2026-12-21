@@ -85,6 +85,11 @@ To Berserk δεν ισχύει για παρτίδες με μηδενικό α�
   <string name="rankAvg">Μέσος όρος κατάταξης</string>
   <string name="tournamentWinners">Νικητές τουρνουά</string>
   <string name="tournamentShields">Ασπίδες τουρνουά</string>
+  <string name="yearly">Ετήσιο</string>
+  <string name="monthly">Μηνιαίο</string>
+  <string name="weekly">Εβδομαδιαίο</string>
+  <string name="daily">Ημερήσιο</string>
+  <string name="marathon">Μαραθώνιος</string>
   <string name="onlyTitled">Μόνο τιτλούχοι παίκτες</string>
   <string name="onlyTitledHelp">Μόνο οι παίκτες με έναν επίσημο τίτλο θα έχουν δυνατότητα συμμετοχής στο τουρνουά</string>
   <string name="tournamentPairingsAreNowClosed">Οι κληρώσεις του τουρνουά έχουν κλείσει.</string>

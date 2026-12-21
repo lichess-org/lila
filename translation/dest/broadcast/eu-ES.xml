@@ -27,18 +27,20 @@
   <string name="fullDescriptionHelp">Emanaldiaren azalpen luzea, hautazkoa da. %1$s badago. Luzera %2$s karaktere edo laburragoa izan behar da.</string>
   <string name="sourceSingleUrl">PGNaren jatorrizko URLa</string>
   <string name="sourceUrlHelp">Lichessek PGNaren eguneraketak jasoko dituen URLa. Interneteko helbide bat izan behar da.</string>
-  <string name="sourceGameIds">Gehienez ere Lichesseko 64 partidren idak, espazioekin banatuta.</string>
+  <string name="sourceGameIds">Gehienez ere Lichesseko 64 partiden idak, espazioekin banatuta.</string>
   <string name="startDateTimeZone">Txapelketaren hasiera ordua ordu-zona lokalean: %s</string>
   <string name="startDateHelp">Hautazkoa, ekitaldia noiz hasten den baldin badakizu</string>
   <string name="currentGameUrl">Uneko partidaren URL helbidea</string>
   <string name="downloadAllRounds">Deskargatu txanda guztiak</string>
+  <string name="shareThisBroadcastByUrl">Partekatu emanaldi hau URL bidez</string>
+  <string name="downloadPgn">Deskargatu PGNa</string>
   <string name="resetRound">Berrezarri txanda hau</string>
   <string name="deleteRound">Ezabatu txanda hau</string>
   <string name="permanentlyDeleteRound" comment="Refers to live tournaments being broadcast on Lichess (https://lichess.org/broadcast).&#10;&#10;Description (also translateable): Delete all games of this round. The source will need to be active in order to re-create them. This string has been amended since its initial publication; it didn't say &quot;all its games&quot; at the time.">Txanda hau eta bere partida guztiak betiko ezabatu nahi dituzu?</string>
   <string name="deleteAllGamesOfThisRound">Ezabatu txanda honetako partida guztiak. Jatorria aktibo egon behar da berriz sortzeko.</string>
   <string name="editRoundStudy">Editatu txandako azterlana</string>
   <string name="deleteTournament">Ezabatu txapelketa hau</string>
-  <string name="permanentlyDeleteTournament" comment="definitivelyDeleteTournament&#10;&#10;Confirmation prompt, when attempting to delete a broadcast on https://lichess.org/broadcast">Txapelketa hau ete bere txanda eta partida guztiak betirako ezabatu?</string>
+  <string name="permanentlyDeleteTournament" comment="definitivelyDeleteTournament&#10;&#10;Confirmation prompt, when attempting to delete a broadcast on https://lichess.org/broadcast">Txapelketa hau eta bere txanda eta partida guztiak betirako ezabatu?</string>
   <string name="showScores">Erakutsi jokalarien puntuazioak partiden emaitzen arabera</string>
   <string name="replacePlayerTags">Hautazkoa: aldatu jokalarien izen, puntuazio eta tituluak</string>
   <string name="fideFederations">FIDE federazioak</string>
@@ -65,8 +67,8 @@
   <string name="officialWebsite">Webgune ofiziala</string>
   <string name="officialStandings">Sailkapen ofiziala</string>
   <string name="regulations">Arauak</string>
-  <string name="iframeHelp" comment="%s is 'webmasters page'">Aukera gehiago %sean</string>
-  <string name="webmastersPage">webmasterraren webgune</string>
+  <string name="iframeHelp" comment="%s is 'webmasters page'">Aukera gehiago %sean.</string>
+  <string name="webmastersPage">Webmasterren orria</string>
   <string name="embedThisBroadcast">Txertatu zuzeneko hau zure webgunean</string>
   <string name="ratingDiff">Elo diferentzia</string>
   <string name="gamesThisTournament">Txapelketa honetako partidak</string>
@@ -109,6 +111,8 @@
   <string name="gameX">%s partida</string>
   <string name="knockouts">Kanporaketak</string>
   <string name="pinPlayer">Iltzatu jokalaria</string>
+  <string name="pinned">Iltzatuta</string>
+  <string name="pinPlayersHint">Iltzatu emanaldiko jokalariak, haien partidak soilik hemen erakusteko</string>
   <string name="underXAgeTournament" comment="%s is the maximum age set by the organiser for a tournament. e.g.  'U18' will mean it is an tournament for under-18 years.  Please use your language's conventions in sporting activities for how the 'U' should be translated and keep it short.">&lt;%s</string>
   <string name="underXEloTournament" comment="%s is the maximum Elo rating set by the organiser for a tournament.  e.g. 'U2000' will mean it is an tournament for players with Elo under 2000.  Please use your language's conventions in sporting activities for how the 'U' should be translated and keep it short.">&lt;%s</string>
   <string name="mentionPositionInChat" comment="Title of a button next to the broadcast chat input. It adds the board number and current move, e.g. &quot;board 5 23... Nf6&quot;, to the chat message, so others can click it to see that move.">Aipatu posizio hau txatean</string>

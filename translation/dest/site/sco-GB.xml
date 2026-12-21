@@ -403,7 +403,6 @@
   <string name="openTournaments">Appen kemps</string>
   <string name="duration">Duration</string>
   <string name="winner">Gainer</string>
-  <string name="createANewTournament">Creaut a new kemp</string>
   <string name="tournamentCalendar">Kemp calendar</string>
   <string name="conditionOfEntry">Entry perconnons:</string>
   <string name="advancedSettings">Pernicketie sets</string>
@@ -485,7 +484,6 @@
   <string name="host">Host</string>
   <string name="hostColorX">Host colour: %s</string>
   <string name="createdSimuls">Newlins creautit thrangkemps</string>
-  <string name="hostANewSimul">Host a thrangkemp</string>
   <string name="noSimulFound">Thrangkemp no fund</string>
   <string name="noSimulExplanation">This thrangkemp disnae bide.</string>
   <string name="returnToSimulHomepage">Backlins-come tae thrangkemp hamepage</string>

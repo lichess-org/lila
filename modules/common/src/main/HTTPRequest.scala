@@ -37,7 +37,8 @@ object HTTPRequest:
         reqOrigin == appOrigin || reqOrigin.value.startsWith(s"$appOrigin:")
 
   def isApi(req: Req) = req.path.startsWith("/api/")
-  def isApiOrApp(req: Req) = isApi(req) || appOrigin(req).isDefined
+  def isApiOrPgn(req: Req) = isApi(req) || req.path.endsWith(".pgn")
+  def isApiOrApp(req: Req) = isApiOrPgn(req) || appOrigin(req).isDefined
 
   def isAssets(req: Req) = req.path.startsWith("/assets/")
 

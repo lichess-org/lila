@@ -137,7 +137,7 @@ final class CoachUi(helpers: Helpers)(
             a(cls := "button button-empty", href := routes.User.show(c.user.username))(
               trc.viewXProfile(c.user.username)
             ),
-            if ctx.me.exists(_.is(c.coach)) then
+            if ctx.is(c.coach) then
               frag(
                 if c.coach.listed.value then p("This page is now public.")
                 else "This page is not public yet. ",
@@ -217,7 +217,7 @@ final class CoachUi(helpers: Helpers)(
             p(
               trc.areYouCoach(trc.nmOrFideTitle()),
               br,
-              if !ctx.me.exists(_.hasTitle) then a(href := routes.TitleVerify.index)(trc.confirmTitle())
+              if !ctx.userIs(_.hasTitle) then a(href := routes.TitleVerify.index)(trc.confirmTitle())
               else trc.sendApplication(a(href := s"mailto:${contactEmail.value}")(contactEmail.value))
             )
           ),

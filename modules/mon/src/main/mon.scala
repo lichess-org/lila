@@ -366,6 +366,7 @@ object email:
     val welcome = c.withTag("type", "welcome")
     def time(mailer: String) = future("email.send.time", tags("mailer" -> mailer))
   val disposableDomain = gauge("email.disposableDomain").withoutTags()
+  val secondaryPermille = gauge("email.secondaryPermille").withoutTags()
 object security:
   val torNodes = gauge("security.tor.node").withoutTags()
   object firewall:
@@ -379,8 +380,6 @@ object security:
       counter("security.proxy.hit").withTags(tags("proxy" -> prox, "action" -> action))
   def rateLimit(key: String) = counter("security.rateLimit.count").withTag("key", key)
   def concurrencyLimit(key: String) = counter("security.concurrencyLimit.count").withTag("key", key)
-  def concurrencyLevel(key: String, client: String) =
-    gauge("security.concurrencyLimit.level").withTags(tags("key" -> key, "client" -> client))
   object dnsApi:
     val mx = future("security.dnsApi.mx.time")
   object verifyMailApi:
@@ -721,7 +720,6 @@ object study:
   object pgn:
     val time = timer("study.pgn.time").withoutTags()
 object api:
-  val users = counter("api.cost").withTag("endpoint", "users")
   object challenge:
     object bulk:
       def scheduleNb(by: UserId) = counter("api.challenge.bulk.schedule.nb").withTag("by", by)

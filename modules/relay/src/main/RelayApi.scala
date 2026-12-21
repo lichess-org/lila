@@ -293,7 +293,6 @@ final class RelayApi(
     study <- studyApi
       .create(
         importGame,
-        me,
         withRatings = true,
         _.copy(
           visibility = tour.visibility,

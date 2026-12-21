@@ -1,7 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="arena">Арена</string>
+  <string name="arenaTournaments">Турніры Арена</string>
+  <string name="isItRated">Се на рейтінґ?</string>
+  <string name="willBeNotified">Вы дустанете уповістку за начало турніра, завто годні сьте удкрыти другу вкладку.</string>
+  <string name="isRated">Се рейтінґовый турнір и ун вплыне на рейтінґ.</string>
+  <string name="isNotRated">Се *не* рейтінґовый турнір и ун *не* вплыне на рейтінґ.</string>
+  <string name="someRated">Даякі турніры рейтінґові и вплывавут на ваш рейтінґ.</string>
+  <string name="howAreScoresCalculated">Як ся давут очкы?</string>
   <string name="berserk">Берсерк</string>
+  <string name="howIsTheWinnerDecided">Як ся вызначат побідитиль?</string>
+  <string name="howArePlayersPaired">Як ся чинят пары?</string>
+  <string name="howDoesItEnd">Як ся завершит турнір?</string>
   <string name="variant">Варіант</string>
   <string name="created">Учиненый</string>
   <string name="medians">медіаны</string>

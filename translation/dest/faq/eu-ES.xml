@@ -3,13 +3,13 @@
   <string name="faqAbbreviation">SEG / FAQ</string>
   <string name="frequentlyAskedQuestions">Maiz egiten diren galderak</string>
   <string name="whyIsLichessCalledLichess">Zergatik da Lichess Lichessen izena?</string>
-  <string name="lichessCombinationLiveLightLibrePronounced">Lichess inglesezko live/light/libre eta chessen arteko konbinazioa da. Xakea zuzenean/arina/librea. %1$s ahoskatzen da.</string>
+  <string name="lichessCombinationLiveLightLibrePronounced">Lichess ingelesezko live/light/libre eta chessen arteko konbinazioa da. Xakea zuzenean/arina/librea. %1$s ahoskatzen da.</string>
   <string name="leechess">li-txes</string>
   <string name="hearItPronouncedBySpecialist">Entzun espezialista batek nola ahoskatzen duen.</string>
   <string name="whyLiveLightLibre">Zuzenean, partidak denbora errealean 24 orduz, astean 7 egunez jokatu eta ikusten direlako; arina eta librea, Lichess kode-irekikoa delako eta ez duelako programa jabedunik erabiltzen, beste webgune batzuek bezala.</string>
   <string name="whyIsLilaCalledLila">Antzera, Lichessen iturburuko kodeak, %1$s, li[chess in sca]la esan nahi du, %2$s izeneko programazio lengoaian idatzita dagoelako.</string>
   <string name="howCanIContributeToLichess">Nola lagundu dezaket Lichess?</string>
-  <string name="lichessPoweredByDonationsAndVolunteers">Lichessek dohaintzen bidez eta bolondres taldearen lanarekin funtzionatzen du.</string>
+  <string name="lichessPoweredByDonationsAndVolunteers">Lichessek dohaintzen bidez eta boluntario taldearen lanarekin funtzionatzen du.</string>
   <string name="findMoreAndSeeHowHelp">%1$s buruzko informazio gehiago (%2$s barne). Lichessi laguntza eman nahi badiozu zure denbora edo laguntza emanez, hainbat %3$s.</string>
   <string name="beingAPatron">Babesletzari buruzko</string>
   <string name="breakdownOfOurCosts">gure gastuak</string>
@@ -20,8 +20,7 @@
   <string name="keyboardShortcutsExplanation">Lichesseko orri batzuk lasterteklak dituzte. \'?\' tekla azterlan, analisi, ariketa eta partida baten pantailan sakatuz gero, zerrendatuta agertuko dira.</string>
   <string name="fairPlay">Joko Garbia</string>
   <string name="whenAmIEligibleRatinRefund">Noiz jaso dezaket tranpa egin didaten jokalarien aurkako partidetako puntuazioa?</string>
-  <string name="ratingRefundExplanation">Jokalari bat markatu eta minutu bat pasatu ostean, bere azken 3 egunetako puntuatutako azken 40 partidak hartzen dira. Partida horietako aurkariren bat zu bazara, puntuazioa galdu bazenuen (porrot edo berdinketagatik), eta zure puntuazioa behin-behinekoa ez bazen, zure puntuazioa bueltan lortuko duzu. Puntuazioaren itzulera zure puntuazio altuenarekin eta partidaren osteko zure eboluzioarekin mugatuta egongo da.
-  (adibidez, zure puntuazioa partida horien ostean asko igo bada, agian ez duzu puntuazio osoa berreskuratuko). Itzulera ez da inoiz 150 puntutik pasatuko.</string>
+  <string name="ratingRefundExplanation">Jokalari bat markatu eta minutu bat pasatu ostean, bere azken 3 egunetako puntuatutako azken 40 partidak hartzen dira. Partida horietako aurkariren bat zu bazara, puntuazioa galdu bazenuen (porrot edo berdinketagatik), eta zure puntuazioa behin-behinekoa ez bazen, zure puntuazioa bueltan lortuko duzu. Puntuazioaren itzulera zure puntuazio altuenarekin eta partidaren osteko zure eboluzioarekin mugatuta egongo da. (adibidez, zure puntuazioa partida horien ostean asko igo bada, agian ez duzu puntuazio osoa berreskuratuko). Itzulera ez da inoiz 150 puntutik pasatuko.</string>
   <string name="preventLeavingGameWithoutResigning">Zer egiten da partidak amore eman gabe uzten dituzten jokalariekin?</string>
   <string name="leavingGameWithoutResigningExplanation">Zure aurkariek sarri partidak bertan behera utzi edo joan egiten badira, \"jokatzeko debekua\" jasoko dute eta horrekin ezingo dute denbora baterako partidarik jokatu. Hau ez da beren profilean publikoki agertuko. Jarrera honek aurrera jarraitzen badu, jokatzeko debekuaren iraupena luzatu egingo da, eta horrelako jarrera iraunkorrak kontua ixtea ekar lezake.</string>
   <string name="howCanIBecomeModerator">Nola bihur naiteke moderatzaile?</string>
@@ -31,7 +30,7 @@
   <string name="fairPlayPage">joko garbiari buruzko orria</string>
   <string name="youCanUseOpeningBookNoEngine">Lichessen posta bidezko xakearen arauen desberdintasun handiena, hasiera liburua erabili daitekeela da. Analisi-motoreak erabiltzea debekatuta dago eta laguntza erabiltzeagatik markatuko ditugu hori egiten duten jokalariak. Nahiz eta ICCFk analisi-motoreak erabiltzea uztean duen, Lichessek ez.</string>
   <string name="gameplay">Jokoa</string>
-  <string name="howBulletBlitzEtcDecided">Nola erabakizen da zer diren Bullet, Blitz edo beste erritmo batzuk?</string>
+  <string name="howBulletBlitzEtcDecided">Nola erabakitzen da zer diren Bullet, Blitz edo beste erritmo batzuk?</string>
   <string name="basedOnGameDuration">Lichesseko joko erritmoak partiden ustezko iraupenaren arabera ezartzen dira = %1$s
   Adibidez, 5+3 partida baten ustezko iraupena hauxe da: 5 * 60 + 40 * 3 = 420 segundo.</string>
   <string name="durationFormula">(erlojuaren hasierako denbora) + 40 * (denbora gehigarria)</string>
@@ -77,22 +76,22 @@ Ikusi jokaldi honen inguruko %3$s eta praktikatu bertan.</string>
   <string name="threeFoldHasToBeClaimed">Errepikapenagatiko berdinketa jokalarietako batek eskatu behar du. Horretarako agertuko den botoia sakatu behar duzu edo errepikapena egiten duen azken jokaldia egin aurretik berdinketa eskaini behar duzu. Lichess %1$s dezakezu berdinketak zure ordez eskatzeko. Gainera, posizioa bost aldiz errepikatzen bada, partida berdinketarekin amaituko da edozein kasutan.</string>
   <string name="configure">konfiguratu</string>
   <string name="accounts">Kontuak</string>
-  <string name="titlesAvailableOnLichess">Zein titulo daude Lichessen?</string>
-  <string name="lichessRecognizeAllOTBtitles">Lichessek FIDEren taula gaineko titulo guztiak onartzen ditu eta baita %1$s ere. Hauexek dira FIDEren tituluak:</string>
-  <string name="showYourTitle">Taularen gaineko tituloren bat baduzu, datu hori zure fitxan agertzea eskatu dezakezu %1$s beteta eta zure tituloa, identifikazioa agiria eta zu zeu agertzen zaren argazki bat bidalita.
+  <string name="titlesAvailableOnLichess">Zein titulu daude Lichessen?</string>
+  <string name="lichessRecognizeAllOTBtitles">Lichessek FIDEren taula gaineko titulu guztiak onartzen ditu eta baita %1$s ere. Hauexek dira FIDEren tituluak:</string>
+  <string name="showYourTitle">Taularen gaineko tituluren bat baduzu, datu hori zure fitxan agertzea eskatu dezakezu %1$s beteta eta zure titulua, identifikazio-agiria eta zu zeu agertzen zaren argazki bat bidalita.
 
-  Lichessen zure tituloa erakusteak Titled Arena txapelketetan parte hartzeko aukera ematen dizu.
+  Lichessen zure titulua erakusteak Titled Arena txapelketetan parte hartzeko aukera ematen dizu.
 
-  Azkenik ohorezko %2$s tituloa ere badago.</string>
-  <string name="asWellAsManyNMtitles">hainbat titulo nazional ere</string>
+  Azkenik ohorezko %2$s titulua ere badago.</string>
+  <string name="asWellAsManyNMtitles">hainbat titulu nazional ere</string>
   <string name="verificationForm">egiaztapen formularioa</string>
-  <string name="canIbecomeLM">Lortu dezaket Lichess Maisu (LM) tituloa?</string>
+  <string name="canIbecomeLM">Lortu dezaket Lichess Maisu (LM) titulua?</string>
   <string name="noUpperCaseDot">Ez.</string>
-  <string name="lMtitleComesToYouDoNotRequestIt">Titulo hau ez da ofiziala eta Lichessen bakarrik agertzen da.
+  <string name="lMtitleComesToYouDoNotRequestIt">Titulu hau ez da ofiziala eta Lichessen bakarrik agertzen da.
 
-  Normalean ez diogu inori ematen eta ematen badugu Lichessen hiritar onak direneri bakarrik, eta beti ere hala nahi badugu. Zuk ez duzu LM tituloa lortzen, LM tituloak aurkituko zaitu zu. Gure ustezko merituak lortzen badituzu jakinarazi egingo dizugu eta zeuk erabakiko duzu onartu ala ez.
+  Normalean ez diogu inori ematen eta ematen badugu Lichessen hiritar onak direnei bakarrik, eta beti ere hala nahi badugu. Zuk ez duzu LM titulua lortzen, LM tituluak aurkituko zaitu zu. Gure ustezko merituak lortzen badituzu jakinarazi egingo dizugu eta zeuk erabakiko duzu onartu ala ez.
 
-  Ez eskatu LM tituloa ematerik.</string>
+  Ez eskatu LM titulua ematerik.</string>
   <string name="whatUsernameCanIchoose">Zer izan daiteke erabiltzaile-izena?</string>
   <string name="usernamesNotOffensive">Normalean erabiltzaile-izenak ez dira izan behar iraingarriak, beste norbaiten izenak edo iragarkiak. %1$s irakurri dezakezu gehiago honi buruz.</string>
   <string name="guidelines">Gidalerroetan</string>
@@ -116,7 +115,7 @@ Kontutan hartu beharreko beste gauza bat denbora pasatu ahala konfiantza tartea 
   <string name="notPlayedEnoughRatedGamesAgainstX">Jokalariak ez ditu puntuaziorako balio duten behar adina partida jokatu %1$s aurka.</string>
   <string name="similarOpponents">puntuazio beretsuko aurkarien</string>
   <string name="notPlayedRecently">Jokalariak ez ditu oraintsu puntuaziorako balio duten partida nahikoa jokatu. Jokatutako partida kopuruaren arabera, urtebeteren buruan zure puntuazioa behin-behineko bihurtu daiteke berriro.</string>
-  <string name="ratingDeviationMorethanOneHundredTen">Zehazki, Glicko-2ren desbideratzea 110 baino handiagoa dela esan nahi du. Desbideratzea sistemak puntuazioan duen konfidantza da. Zenbat eta desbideratze txikiagoa, hainbat eta egonkorragoa da puntuazioa.</string>
+  <string name="ratingDeviationMorethanOneHundredTen">Zehazki, Glicko-2ren desbideratzea 110 baino handiagoa dela esan nahi du. Desbideratzea sistemak puntuazioan duen konfidantza da. Zenbat eta desbideratze txikiagoa, orduan eta egonkorragoa da puntuazioa.</string>
   <string name="howDoLeaderoardsWork">Nola funtzionatzen dute sailkapenek?</string>
   <string name="inOrderToAppearsYouMust">%1$s lortzeko zera behar duzu:</string>
   <string name="ratingLeaderboards">Puntuazio tauletako lidergoa</string>
@@ -126,9 +125,9 @@ Kontutan hartu beharreko beste gauza bat denbora pasatu ahala konfiantza tartea 
   <string name="beInTopTen">puntuazio honetan 10 onenen artean egotea.</string>
   <string name="secondRequirementToStopOldPlayersTrustingLeaderboards">2. eskakizuna beren kontuak erabiltzen ez dituzten jokalariek puntuazio zerrendak ez betetzeko da.</string>
   <string name="whyAreRatingHigher">Zergatik dira puntuazioak FIDE, USCF, ICC edo beste erakundeenak baino altuagoak?</string>
-  <string name="whyAreRatingHigherExplanation">Hobe da puntuazioak zenbaki absoluto gisa ez ulertzea edo beste erakunde batzuenekin alderatzea. Erakunde desberdinek jokalari maila eta puntuazio sistema desberdinak (Elo, Glicko, Glicko-2 edo besteren bat) erabiltzen dituzte. Arrazoi hauek puntuazioaren zenbaki absolutoetan eragin zuzena dute.
+  <string name="whyAreRatingHigherExplanation">Hobe da puntuazioak zenbaki absolutu gisa ez ulertzea edo beste erakunde batzuenekin alderatzea. Erakunde desberdinek jokalari maila eta puntuazio sistema desberdinak (Elo, Glicko, Glicko-2 edo besteren bat) erabiltzen dituzte. Arrazoi hauek puntuazioaren zenbaki absolutuetan eragin zuzena dute.
 
-Hobe da puntuazioak zenbaki \"erlatibo\" gisa ulertzea: jokalari multzo bat hartuta, euren arteko diferentzia erlatiboek lagunduko dizute nork irabazi/berdindu/galduko duen estimatzen. \"Nik Xeko puntuazioa dut\" esateak ez du ezer esan nahi, ez baduzu hori beste jokalari batzuekin alderatzen.</string>
+Hobe da puntuazioak zenbaki \"erlatibo\" gisa ulertzea: jokalari multzo bat hartuta, euren arteko diferentzia erlatiboek lagunduko dizute nork irabazi/berdindu/galduko duen estimatzen. \"Nik Xakeko puntuazioa dut\" esateak ez du ezer esan nahi, ez baduzu hori beste jokalari batzuekin alderatzen.</string>
   <string name="howToHideRatingWhilePlaying">Nola ezkutatu ditzaket puntuazioak jokatzen ari naizen artean?</string>
   <string name="enableZenMode">Aktibatu Zen-modua %1$s, edo partidan zehar %2$s sakatuz.</string>
   <string name="displayPreferences">ezarpenetan</string>
@@ -143,16 +142,15 @@ Egin klik zure nabigatzailean lichess.org dioen helbide barraren ondoan dagoen g
 
 Ondoren aukeratu Lichessen jakinarazpenak blokeatu nahi dituzun ala ez.</string>
   <string name="enableAutoplayForSoundsQ">Aktibatu soinuak automatikoki hastea?</string>
-  <string name="mostBrowsersPreventSoundAutoplay">Nabigatzaile gehienek, erabiltzaileak babesteko asmoarekin, kargatu berri diren orrialdeetan soinuak desaktibatu egiten dituzte. Imaginatu webgune guztiak soinua joten hasiko balira!
+  <string name="mostBrowsersPreventSoundAutoplay">Nabigatzaile gehienek, erabiltzaileak babesteko asmoarekin, kargatu berri diren orrialdeetan soinuak desaktibatu egiten dituzte. Imaginatu webgune guztiak soinua jotzen hasiko balira!
 
-Bozgorailu gorri bat agertzen da zure nabigatzaileak lichess.org-i horrelako soinu bat jotea galarazten dionean. Normalean debeku hau nonbaiten klik egin ostean desaktibatzen da. 
-
+Bozgorailu gorri bat agertzen da zure nabigatzaileak lichess.org-i horrelako soinu bat jotzea galarazten dionean. Normalean debeku hau nonbaiten klik egin ostean desaktibatzen da.
 Eskuko gailuetako nabigatzaile batzuetan, pieza mugitzeko keinuak ez dira klik gisa ulertzen. Horrelako kasuetan taula sakatu beharko duzu partida hasi bezain laster soinua baimentzeko.
 
 Ikono gorria zu ohartarazteko erakusten dugu. Sarri lichess.org baimendu dezakezu soinuak entzun ahal izateko. Hemen dituzu horretarako argibideak:</string>
   <string name="desktop">mahaigaina</string>
   <string name="enableAutoplayForSoundsFirefox">1. Joan lichess.org webgunera
-2. Sakatu Ctrl-i Linux/Windowsesn edo cmd-i MacOSen
+2. Sakatu Ctrl-i Linux/Windowsen edo cmd-i MacOSen
 3. Sakatu Baimenen fitxa
 4. Baimendu Audioa eta Bideoa lichess.org-en</string>
   <string name="enableAutoplayForSoundsChromeSiteInformation" comment="Guidance for Google Chrome users on how to enable audio auto-play if they have sound issues.">1. Joan lichess.org-era

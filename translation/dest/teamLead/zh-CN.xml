@@ -17,6 +17,7 @@
   <string name="permAdminName">管理</string>
   <string name="permAdminDesc">管理领导权限</string>
   <string name="demoteLeaderNote">若要降级领导，请撤销其所有权限。</string>
+  <string name="editTeam">编辑团队</string>
   <string name="manuallyReviewAdmissionRequests">手动审查接纳请求</string>
   <string name="manuallyReviewAdmissionRequestsHelp">如果勾选，棋手将需要申请加入团队，您可以接受或拒绝。</string>
   <string name="hideMembersDesc" comment="Checkbox label: option to hide the team member list from non-members">向非成员隐藏团队成员列表。</string>

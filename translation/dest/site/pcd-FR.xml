@@ -495,7 +495,6 @@ Amis jouant : %2$s</string>
   <string name="duration">Durée</string>
   <string name="winner">Vainqueur</string>
   <string name="standings">Classement</string>
-  <string name="createANewTournament">Créer un nouveau tournoi</string>
   <string name="tournamentCalendar">Calendrier des tournois</string>
   <string name="conditionOfEntry">Condition d\'admission :</string>
   <string name="advancedSettings">Paramètres avancés</string>
@@ -715,7 +714,7 @@ Amis jouant : %2$s</string>
   <string name="hostColorX">Couleur de l’hôte : %s</string>
   <string name="yourPendingSimuls">Vos simultanées en attente</string>
   <string name="createdSimuls">Nouvelles simultanées</string>
-  <string name="hostANewSimul">Créer une nouvelle simultanée</string>
+  <string name="newSimul">Nouvelle simultanée</string>
   <string name="signUpToHostOrJoinASimul">Inscrivez-vous pour organiser une simultanée ou y participer</string>
   <string name="noSimulFound">Simultanée introuvable</string>
   <string name="noSimulExplanation">Cette simultanée n\'existe pas.</string>

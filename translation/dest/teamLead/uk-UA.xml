@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="permPublicName">Публічне</string>
-  <string name="permPublicDesc">Відображатися як лідер на сторінці команди</string>
-  <string name="permSettingsName">Налашт.</string>
+  <string name="permPublicDesc">Показуватися як лідер на сторінці команди</string>
+  <string name="permSettingsName">Налаштування</string>
   <string name="permSettingsDesc">Редагувати налаштування та опис команди</string>
   <string name="permTourName">Турніри</string>
   <string name="permTourDesc">Створювати, керувати та брати участь у командних турнірах</string>
@@ -17,6 +17,7 @@
   <string name="permAdminName">Адміністратор</string>
   <string name="permAdminDesc">Керувати дозволами лідерів</string>
   <string name="demoteLeaderNote">Щоб понизити лідера, зніміть всі їхні дозволи.</string>
+  <string name="editTeam">Редагувати Команду</string>
   <string name="manuallyReviewAdmissionRequests">Огляд запитів на вступ вручну</string>
   <string name="manuallyReviewAdmissionRequestsHelp">Якщо відмічено, гравці повинні будуть подати заявку на вступ до команди, яку ви зможете прийняти або відхилити.</string>
   <string name="hideMembersDesc" comment="Checkbox label: option to hide the team member list from non-members">Приховати список учасників команди від осіб, які не є її членами.</string>

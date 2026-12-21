@@ -90,6 +90,11 @@
   <string name="rankAvg">متوسط الترتيب</string>
   <string name="tournamentWinners">الفائزون في المسابقة</string>
   <string name="tournamentShields">درع البطولة</string>
+  <string name="yearly">سنويّ</string>
+  <string name="monthly">شهريّ</string>
+  <string name="weekly">أسبوعيّ</string>
+  <string name="daily">يوميّ</string>
+  <string name="marathon">ماراثون</string>
   <string name="onlyTitled">فقط اللاعبين حملة الألقاب</string>
   <string name="onlyTitledHelp">يتطلب لقب رسمي للمشاركة</string>
   <string name="tournamentPairingsAreNowClosed">انتهت منافسات البطولة.</string>

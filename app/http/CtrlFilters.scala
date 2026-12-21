@@ -39,12 +39,12 @@ trait CtrlFilters(using Executor) extends ControllerHelpers with ResponseBuilder
         else res
 
   def NoEngine[A <: Result](a: => Fu[A])(using ctx: Context): Fu[Result] =
-    if ctx.me.exists(_.marks.engine)
+    if ctx.userIs(_.marks.engine)
     then Forbidden.page(views.site.message.noEngine)
     else a
 
   def NoBooster[A <: Result](a: => Fu[A])(using ctx: Context): Fu[Result] =
-    if ctx.me.exists(_.marks.boost)
+    if ctx.userIs(_.marks.boost)
     then Forbidden.page(views.site.message.noBooster)
     else a
 
@@ -64,7 +64,7 @@ trait CtrlFilters(using Executor) extends ControllerHelpers with ResponseBuilder
     else a
 
   def NoShadowban[A <: Result](a: => Fu[A])(using ctx: Context): Fu[Result] =
-    if ctx.me.exists(_.marks.troll) then notFound else a
+    if ctx.userIs(_.marks.troll) then notFound else a
 
   def NoPlayban(a: => Fu[Result])(using ctx: Context): Fu[Result] =
     ctx.userId
