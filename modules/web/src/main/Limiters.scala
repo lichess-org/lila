@@ -18,11 +18,9 @@ final class Limiters(using Executor, lila.core.config.RateLimit):
 
   private given (using ctx: lila.core.Context): Req = ctx.req
 
-  def authOrAsnIp(key: String)(
-      period: FiniteDuration,
-      credits: Credits,
-      anon: Either[Credits, ReqLimiter]
-  )(using reqProxy: ReqProxy): ReqLimiter =
+  def authOrAsnIp(key: String)(period: FiniteDuration, credits: Credits)(using
+      reqProxy: ReqProxy
+  ): ReqLimiter =
 
     def authCost(using ctx: lila.core.Context) =
       if Granter.opt(_.ApiHog)(using ctx.me) then 2
@@ -31,26 +29,25 @@ final class Limiters(using Executor, lila.core.config.RateLimit):
 
     val authLimiter = RateLimit[UserId](credits * 10, period, s"$key.auth")
 
-    val anonLimiter: ReqLimiter = anon.fold(
-      credits =>
-        val asnLimit = RateLimit[ASN](200, 3.minutes, s"$key.asn")
-        val ipLimit = RateLimit[IpAddress](credits * 10, period, s"$key.anon")
-        (cost, limited) =>
-          compute =>
-            ctx ?=>
+    val anonLimiter: ReqLimiter =
+      val strategy = defaultRateLimitStrategy
+      val asnLimit = RateLimit[ASN](200, 3.minutes, s"$key.asn")
+      val ipLimit = RateLimit[IpAddress](credits * 10, period, s"$key.anon")
+      (cost, limited) =>
+        compute =>
+          ctx ?=>
+            reqProxy(ctx.req).flatMap: proxy =>
               val multiplier =
-                if HTTPRequest.ipTier(ctx.req).yes then 1 else if ClientName(ctx.req).isMobile then 5 else 10
-              val reqCost = cost * multiplier
+                if HTTPRequest.ipTier(ctx.req).yes then 1
+                else if ClientName(ctx.req).isMobile then 5
+                else 10
+              val reqCost = (cost * multiplier * strategy(proxy)).toInt
               def postAsn = ipLimit(HTTPRequest.ipAddress(ctx.req), limited, reqCost)(compute)
               HTTPRequest
                 .asn(ctx.req)
                 .fold(postAsn): asn =>
-                  reqProxy(ctx.req).flatMap: proxy =>
-                    val asnCost = if proxy.isFloodish then 3 else if proxy.isVpn then 1 else 0
-                    asnLimit(asn, limited, reqCost * asnCost)(compute)
-      ,
-      identity
-    )
+                  val asnCost = if proxy.isFloodish then 3 else if proxy.isVpn then 1 else 0
+                  asnLimit(asn, limited, reqCost * asnCost)(compute)
 
     (cost, limited) =>
       compute =>
@@ -58,6 +55,20 @@ final class Limiters(using Executor, lila.core.config.RateLimit):
           ctx.me match
             case Some(me) => authLimiter(me.userId, limited, cost * authCost)(compute)
             case None => anonLimiter(cost, limited)(compute)
+
+  // https://blog.ip2location.com/knowledge-base/what-are-the-proxy-types-supported-in-ip2proxy/
+  private val defaultRateLimitStrategy: IsProxy => Float =
+    case IsProxy.vpn => 3
+    case IsProxy.privacy => 3
+    case IsProxy.tor => 4
+    case IsProxy.server => 1.5f
+    case IsProxy.enterprise => 1.5f
+    case IsProxy.public => 5
+    case IsProxy.web => 3
+    case IsProxy.search => 0.5f
+    case IsProxy.residential => 3
+    case IsProxy.http1 => 2
+    case _ => 1
 
   object GlobalConcurrencyLimitPerIP:
 

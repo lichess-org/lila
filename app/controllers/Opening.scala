@@ -18,15 +18,9 @@ final class Opening(env: Env) extends LilaController(env):
       FoundPage(env.opening.api.index): page =>
         isGrantedOpt(_.OpeningWiki)
           .so(env.opening.wiki.popularOpeningsWithShortWiki)
-          .map:
-            views.opening.ui.index(page, _)
+          .map(views.opening.ui.index(page, _))
 
-  val limiter = limit.authOrAsnIp("opening.byKeyAndMoves")(
-    period = 10.minutes,
-    credits = 60,
-    anon = Right:
-      env.security.ipTrust.rateLimit(60, 10.minutes, "opening.byKeyAndMoves", _.proxyMultiplier(4)).ofReq
-  )
+  val limiter = limit.authOrAsnIp("opening.byKeyAndMoves")(10.minutes, 60)
 
   def byKeyAndMoves(key: String, moves: String) = Open:
     WithProxy: proxy ?=>

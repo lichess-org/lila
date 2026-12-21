@@ -51,12 +51,7 @@ abstract private[controllers] class LilaController(val env: Env)
 
   val limit = lila.web.Limiters(using env.executor, env.net.rateLimit)
 
-  val userShowLimit = limit.authOrAsnIp("user.show")(
-    period = 1.day,
-    credits = 5_000,
-    anon = Right:
-      env.security.ipTrust.rateLimit(5_000, 1.day, "user.show", _.proxyMultiplier(4)).ofReq
-  )
+  val userShowLimit = limit.authOrAsnIp("user.show")(1.day, 5_000)
 
   /* Anonymous requests */
   def Anon(f: Context ?=> Fu[Result]): EssentialAction =
