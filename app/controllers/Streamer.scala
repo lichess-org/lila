@@ -1,5 +1,6 @@
 package controllers
 
+import play.api.libs.json.Json
 import play.api.mvc.*
 
 import lila.app.{ *, given }
@@ -124,6 +125,10 @@ final class Streamer(env: Env, apiC: => Api) extends LilaController(env):
     else
       for _ <- limit.streamerOnlineCheck(uid -> ctx.ip, rateLimited)(api.forceCheck(uid))
       yield redir.flashSuccess(s"Please wait one minute while we check, then reload the page.")
+  }
+
+  def apiChannels = SecuredScoped(_.Streamers) { _ ?=> _ ?=>
+    jsToNdJson(env.streamer.repo.approvedChannels.map(Json.toJsObject))
   }
 
   def onTwitchEventSub = AnonBodyOf(parse.tolerantText): body =>

@@ -366,6 +366,7 @@ GET   /$lang<\w\w\w?>/practice                    controllers.Practice.indexLang
 # Streamer
 GET   /streamer                        controllers.Streamer.index(page: Int ?= 1)
 GET   /api/streamer/live               controllers.Streamer.live
+GET   /api/streamer/channels           controllers.Streamer.apiChannels
 POST  /api/x/streamer/youtube-pubsub   controllers.Streamer.onYoutubeVideo
 GET   /api/x/streamer/youtube-pubsub   controllers.Streamer.youtubePubSubChallenge
 POST  /api/streamer/twitch-eventsub    controllers.Streamer.onTwitchEventSub
