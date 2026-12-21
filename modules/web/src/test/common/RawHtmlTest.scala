@@ -84,6 +84,13 @@ class RawHtmlTest extends munit.FunSuite:
       addLinks(s"""link to $url here"""),
       s"""link to <a rel="nofollow noreferrer" href="$url" target="_blank">$url</a> here"""
     )
+  test("lichess image URL".only):
+    val path = "/files/assets/banners/lichess-org-profile-banner.png"
+    val url = "https://lichess.org/files/assets/banners/lichess-org-profile-banner.png"
+    assertEquals(
+      addLinks(s"""img to $url here"""),
+      s"""img to <img class="embed" src="$path" alt="$path"/> here"""
+    )
 
   test("internal links"):
     assertEquals(
