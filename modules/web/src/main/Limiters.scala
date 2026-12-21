@@ -29,12 +29,15 @@ final class Limiters(using Executor, lila.core.config.RateLimit):
     val auth = RateLimit[UserId](credits * 10, period, s"$key.auth")
     val anonLimiter: ReqLimiter = anon.fold(
       credits =>
-        val limit = RateLimit[IpAddress](credits * 2, period, s"$key.anon")
+        val limit = RateLimit[IpAddress](credits * 10, period, s"$key.anon")
         (cost, limited) =>
           compute =>
             ctx ?=>
-              val deviceCost = if ClientName(ctx.req).isMobile then 1 else 2
-              limit(HTTPRequest.ipAddress(ctx.req), limited, cost * deviceCost)(compute)
+              val multiplier =
+                if HTTPRequest.ipTier(ctx.req).yes then 1
+                else if ClientName(ctx.req).isMobile then 5
+                else 10
+              limit(HTTPRequest.ipAddress(ctx.req), limited, cost * multiplier)(compute)
       ,
       identity
     )

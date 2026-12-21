@@ -184,7 +184,7 @@ final class Api(env: Env, gameC: => Game) extends LilaController(env):
       )
 
   val cloudEval =
-    val rateLimit = env.security.ipTrust.rateLimit(3_000, 1.day, "cloud-eval.api.ip", _.proxyMultiplier(3))
+    val rateLimit = env.security.ipTrust.rateLimit(3_000, 1.day, "cloudEval.api.ip", _.proxyMultiplier(3))
     AnonOrScoped():
       WithProxy: proxy ?=>
         limit.enumeration.cloudEval(rateLimited):
