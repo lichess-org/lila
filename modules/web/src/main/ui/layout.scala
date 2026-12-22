@@ -63,33 +63,16 @@ final class layout(helpers: Helpers, assetHelper: lila.web.ui.AssetFullHelper)(
   <div id="notify-app" class="dropdown"></div>
 </div>"""
 
-  private def friendBox(username: UserName)(using Translate) =
+  private def friendBox(using Translate) =
     val titleTxt = trans.site.friends.txt()
-    val seeAllTitle = trans.site.showMore.txt()
-    div(id := "friend_box")(
+    div(id := "friend_box"):
       button(
         tpe := "button",
         cls := "friend_box_button toggle link",
         title := titleTxt,
         aria.label := titleTxt,
         dataIcon := Icon.Friends
-      ),
-      div(cls := "content_wrap dropdown")(
-        div(cls := "friend_box_header")(
-          div(cls := "friend_box_count")(
-            span(cls := "friend_box_count_label")(trans.site.nbFriendsOnline.plural(0, ""))
-          ),
-          a(
-            cls := "friend_box_see_all",
-            href := routes.Relation.following(username),
-            title := seeAllTitle,
-            aria.label := seeAllTitle,
-            dataIcon := Icon.GreaterThan
-          )
-        ),
-        div(cls := "content list")
       )
-    )
 
   def clinput(using ctx: Context) =
     val label = trans.search.search.txt()
@@ -344,7 +327,7 @@ final class layout(helpers: Helpers, assetHelper: lila.web.ui.AssetFullHelper)(
             ctx.me
               .map: me =>
                 frag(
-                  me.enabled.yes.option(friendBox(me.username)),
+                  me.enabled.yes.option(friendBox),
                   allNotifications(challenges, notifications),
                   dasher(me)
                 )

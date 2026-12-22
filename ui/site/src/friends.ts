@@ -1,3 +1,4 @@
+import { frag } from 'lib';
 import { api } from 'lib/api';
 import { licon } from 'lib/licon';
 import { profileUrl } from 'lib/view/userLink';
@@ -14,31 +15,42 @@ interface Friend {
 
 export default class OnlineFriends {
   titleEl: HTMLElement;
-  countEl: HTMLElement;
-  loaded = false;
+  countEl: HTMLElement | null;
   receivedOnlineFriends = false;
-  users: Map<string, Friend>;
+  users: Map<string, Friend> = new Map();
 
   constructor(readonly el: HTMLElement) {
-    this.titleEl = this.el.querySelector('.friend_box_button') as HTMLElement;
-    this.countEl = this.el.querySelector('.friend_box_count_label') as HTMLElement;
+    this.titleEl = this.el.querySelector<HTMLElement>('.friend_box_button')!;
     this.titleEl.addEventListener('click', this.load);
     this.titleEl.addEventListener('mouseover', this.load);
-    this.users = new Map();
-    api.onlineFriends.events.on('onlines', this.receive);
-    api.onlineFriends.events.on('enters', this.enters);
-    api.onlineFriends.events.on('leaves', this.leaves);
-    api.onlineFriends.events.on('playing', this.playing);
-    api.onlineFriends.events.on('stopped_playing', this.stoppedPlaying);
   }
 
   load = () => {
-    if (!this.loaded) {
-      this.updateTitle(0, 0);
+    if (!this.countEl) {
+      this.mountHtml();
+      this.countEl = this.el.querySelector<HTMLElement>('.friend_box_count_label');
       this.setCount(0, '-');
-      this.loaded = true;
       api.onlineFriends.request();
+      api.onlineFriends.events.on('onlines', this.receive);
+      api.onlineFriends.events.on('enters', this.enters);
+      api.onlineFriends.events.on('leaves', this.leaves);
+      api.onlineFriends.events.on('playing', this.playing);
+      api.onlineFriends.events.on('stopped_playing', this.stoppedPlaying);
     }
+  };
+
+  private readonly mountHtml = () => {
+    const wrap = $html`
+      <div class="content_wrap dropdown">
+        <div class="friend_box_header">
+          <div class="friend_box_count">
+            <span class="friend_box_count_label"></span>
+          </div>
+          <a class="friend_box_see_all" href="/@/me/following" title="${i18n.site.showMore}" aria-label="${i18n.site.showMore}" data-icon="${licon.GreaterThan}"></a>
+        </div>
+        <div class="content list"></div>
+      </div>`;
+    this.el.append(frag<HTMLElement>(wrap));
   };
 
   receive = (friends: TitleName[], msg: { playing: string[]; patronColors: PatronColor[] }) => {
@@ -67,7 +79,7 @@ export default class OnlineFriends {
   };
 
   setCount = (online: number, display: string) => {
-    this.countEl.innerHTML = i18n.site.nbFriendsOnline(online, display);
+    if (this.countEl) this.countEl.innerHTML = i18n.site.nbFriendsOnline(online, display);
   };
 
   updateTitle = (online: number, onTv: number) => {
