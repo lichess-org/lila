@@ -145,6 +145,17 @@ export function view(ctrl: StudyShare): VNode {
         {
           attrs: {
             ...dataIcon(licon.Download),
+            href: `/study/${studyId}/${chapter.id}.pgn?clocks=false&comments=false&variations=false`,
+            download: true,
+          },
+        },
+        'PGN raw',
+      ),
+      hl(
+        'a.button.text',
+        {
+          attrs: {
+            ...dataIcon(licon.Download),
             href: xhrUrl(site.asset.baseUrl() + '/export/fen.gif', {
               fen: currentNode.fen,
               color: ctrl.bottomColor(),
