@@ -330,7 +330,7 @@ final class Puzzle(env: Env, apiC: => Api) extends LilaController(env):
       before = getTimestamp("before"),
       since = getTimestamp("since")
     )
-    apiC.GlobalConcurrencyLimitPerIpAndUserOption(me.some)(env.puzzle.activity.stream(config))(jsToNdJson)
+    apiC.jsonDownload(env.puzzle.activity.stream(config))
   }
 
   def apiDashboard(days: Days) = AuthOrScoped(_.Puzzle.Read, _.Web.Mobile) { _ ?=> me ?=>

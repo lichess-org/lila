@@ -131,14 +131,14 @@ final class Api(env: Env, gameC: => Game) extends LilaController(env):
     val max = ctx.me.fold(300): u =>
       if u.is(UserId.lichess4545) then 900 else 500
     withIdsFromReqBody[UserId](ctx.body, max, id => UserStr.read(id).map(_.id)): ids =>
-      limit.GlobalConcurrencyLimitPerIP.events.use(
+      limit.globalConcurrency.events.use(
         ndJson.addKeepAlive:
           env.game.gamesByUsersStream(userIds = ids, withCurrentGames = getBool("withCurrentGames"))
       )(jsOptToNdJson)
 
   def gamesByIdsStream(streamId: String) = AnonOrScopedBody(parse.tolerantText)(): ctx ?=>
     withIdsFromReqBody[GameId](ctx.body, gamesByIdsMax, GameId.from): ids =>
-      limit.GlobalConcurrencyLimitPerIP.events.use(
+      limit.globalConcurrency.events.use(
         ndJson.addKeepAlive:
           env.game.gamesByIdsStream(
             streamId,
@@ -316,10 +316,10 @@ final class Api(env: Env, gameC: => Game) extends LilaController(env):
     case ApiResult.Data(json) => Ok(json)
 
   def jsonDownload(makeSource: => Source[JsValue, ?])(using ctx: Context): Result =
-    limit.GlobalConcurrencyLimitPerIP.download.use(makeSource)(jsToNdJson)
+    limit.globalConcurrency.download(makeSource)(jsToNdJson)
 
   def csvDownload(makeSource: => Source[String, ?])(using ctx: Context): Result =
-    limit.GlobalConcurrencyLimitPerIP.download.use(makeSource)(sourceToCsv)
+    limit.globalConcurrency.download(makeSource)(sourceToCsv)
 
   private def sourceToCsv(source: Source[String, ?]): Result =
     Ok.chunked(source.map(_ + "\n")).as(CSV).noProxyBuffer
@@ -332,21 +332,6 @@ final class Api(env: Env, gameC: => Game) extends LilaController(env):
     ctx.me.fold(some[SourceIdentity[T]](identity)): me =>
       val limiter = if ctx.isMobileOauth then GlobalConcurrencyLimitUserMobile else GlobalConcurrencyLimitUser
       limiter.compose[T](me.userId)
-
-  private[controllers] def GlobalConcurrencyLimitPerIpAndUserOption[T, U: UserIdOf](
-      about: Option[U]
-  )(makeSource: => Source[T, ?])(makeResult: Source[T, ?] => Result)(using ctx: Context): Result =
-    val ipLimiter =
-      if ctx.userIs(u => about.exists(u.is(_)))
-      then limit.GlobalConcurrencyLimitPerIP.generous
-      else limit.GlobalConcurrencyLimitPerIP.download
-    ipLimiter
-      .compose[T](req.ipAddress)
-      .flatMap: limitIp =>
-        GlobalConcurrencyLimitPerUserOption[T].map: limitUser =>
-          makeResult(limitIp(limitUser(makeSource)))
-      .getOrElse:
-        lila.web.ConcurrencyLimit.limitedDefault(1)
 
   private type SourceIdentity[T] = Source[T, ?] => Source[T, ?]
 

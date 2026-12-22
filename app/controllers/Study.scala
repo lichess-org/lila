@@ -522,7 +522,7 @@ final class Study(
       .sourceByOwner(userId, isMe)
       .flatMapConcat(pgnDump.chaptersOf(_, _ => pgnDump.requestPgnFlags()))
       .throttle(if isMe then 20 else 10, 1.second)
-    apiC.GlobalConcurrencyLimitPerIpAndUserOption(userId.some)(makeStream): source =>
+    limit.globalConcurrency.download(makeStream): source =>
       Ok.chunked(source)
         .asAttachmentStream(s"${name}-${if isMe then "all" else "public"}-studies.pgn")
         .as(PGN)

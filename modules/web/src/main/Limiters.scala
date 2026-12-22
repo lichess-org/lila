@@ -56,24 +56,25 @@ final class Limiters(using Executor, lila.core.config.RateLimit):
             case Some(me) => authLimiter(me.userId, limited, cost * authCost)(compute)
             case None => anonLimiter(cost, limited)(compute)
 
-  object GlobalConcurrencyLimitPerIP:
+  object globalConcurrency:
 
     def events(using ctx: Context): ConcurrencyLimit[IpAddress] =
       if !ctx.isAuth then eventsForAnon
       else if ctx.userIs(_.isVerified) then eventsForVerifiedUser
       else eventsForUser
 
-    def download(using ctx: Context): ConcurrencyLimit[IpAddress] =
-      if ctx.userIs(_.isVerified) then downloadForVerifiedUser
-      else downloadBase
+    object download:
+      private val anonIp = ConcurrencyLimit[IpAddress](2, "api.download.anon")
+      private val user = ConcurrencyLimit[UserId](3, "api.download.user")
+      private val userVerified = ConcurrencyLimit[UserId](8, "api.download.verified")
+      def apply[T](using ctx: Context): ConcurrencyLimit.Limiter[T] = ctx.me match
+        case None => anonIp(ctx.ip)
+        case Some(me) if me.isVerified => userVerified(me.userId)
+        case Some(me) => user(me.userId)
 
     private val eventsForAnon = ConcurrencyLimit[IpAddress](4, "api.ip.events.anon")
     private val eventsForUser = ConcurrencyLimit[IpAddress](8, "api.ip.events.user")
     private val eventsForVerifiedUser = ConcurrencyLimit[IpAddress](16, "api.ip.events.verified")
-
-    private val downloadBase = ConcurrencyLimit[IpAddress](2, "api.ip.download")
-    private val downloadForVerifiedUser = ConcurrencyLimit[IpAddress](8, "api.ip.download")
-    val generous = ConcurrencyLimit[IpAddress](20, "api.ip.generous")
 
   val setupPost = RateLimit[IpAddress](5, 1.minute, "setup.post", log = false)
 

@@ -37,7 +37,7 @@ final class BulkPairing(env: Env) extends LilaController(env):
             flags = requestPgnFlags(extended = false, delayMoves = false),
             perSecond = MaxPerSecond(50)
           )
-          limit.GlobalConcurrencyLimitPerIP.download.use(env.api.gameApiV2.exportByIds(config)): source =>
+          limit.globalConcurrency.download(env.api.gameApiV2.exportByIds(config)): source =>
             Ok.chunked(source).as(config.contentType).noProxyBuffer
   }
 
