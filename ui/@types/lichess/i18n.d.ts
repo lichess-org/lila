@@ -399,6 +399,8 @@ interface I18n {
     noPlayersYet: string;
     /** The broadcast has not yet started. */
     notYetStarted: string;
+    /** Official */
+    official: string;
     /** Official standings */
     officialStandings: string;
     /** Official website */
