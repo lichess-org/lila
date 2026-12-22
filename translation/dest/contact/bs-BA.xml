@@ -25,7 +25,7 @@
   <string name="cantChangeMore">Ne možemo promijeniti ništa drugo osim veličine slova. Zbog tehničkih razloga, sve ostale promijene su nemoguće.</string>
   <string name="orCloseAccount">Međutim, možete zatvoriti trenutni korisnički račun i kreirati novi.</string>
   <string name="wantClearHistory">Želim da obrišem moju istoriju ili rejting</string>
-  <string name="cantClearHistory">Nije moguće obrisati Vašu istoriju partija, istoriju problema ili rejting.</string>
+  <string name="cantClearHistoryOrResetRatings">Nije moguće obrisati vašu historiju partija, historiju zagonetki, ili resetovati rejtinge.</string>
   <string name="wantReport">Želim prijaviti igrača</string>
   <string name="toReportAPlayerUseForm">Da biste prijavili igrača, upotrijebite obrazac za prijavu</string>
   <string name="youCanAlsoReachReportPage">Možete doći do te stranice i klikom na %s report opciju na profilnoj stranici.</string>
@@ -54,7 +54,6 @@
   <string name="ratedGame">Potvrdite da ste igrali partiju za rejting bodove. Prijateljske partije na utiču na rejting igrača.</string>
   <string name="botRatingAbuse">U određenim slučajevima kad igrate protiv bot računa, možda vam ocijenjena igra neće nagraditi poene ako se ustanovi da je igrač zloupotrebljavao bota da bi dobili poene.</string>
   <string name="errorPage">Stranica u slučaju greške</string>
-  <string name="reportErrorPage">Ukoliko ste dobili stranicu u slučaju greške, možete je prijaviti:</string>
   <string name="learnHowToMakeBroadcasts">Naučite kako napraviti vlastita emitiranja na Lichessu</string>
   <string name="banAppeal">Žalba na zabranu ili ograničenje IP adrese</string>
   <string name="engineAppeal">Oznaka za varalice ili za one koji koriste računar</string>
@@ -62,7 +61,6 @@
   <string name="falsePositives">Ponekad lažni rezultat analize dovede do blokiranja računa, i izvinjavamo se zbog toga.</string>
   <string name="ifLegit">Ako se vaša žalba uvaži, zabrana će biti hitno uklonjena.</string>
   <string name="accountLost">Međutim, ako ste zaista koristili pomoć računara, čak i samo jednom, Vaš je račun nažalost izgubljen.</string>
-  <string name="doNotDeny">Ne poričite da ste varali. Ako želite da vam se dozvoli da kreirate novi korisnički račun, samo priznajte šta ste učinili i pokažite da ste shvatili da je to bila greška.</string>
   <string name="otherRestriction">Neko drugo ograničenje</string>
   <string name="collaboration">Saradnja, pravna, komercijalna</string>
   <string name="monetizing">Unovčenje Lichess-a</string>

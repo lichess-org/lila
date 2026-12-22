@@ -1,7 +1,7 @@
 import { parseFen } from 'chessops/fen';
 import { h } from 'snabbdom';
 
-import { defined } from 'lib';
+import { defined, isComposing } from 'lib';
 import { renderEval as normalizeEval } from 'lib/ceval';
 import { dispatchChessgroundResize } from 'lib/chessgroundResize';
 import { isMobile } from 'lib/device';
@@ -79,7 +79,7 @@ export function viewContext(ctrl: AnalyseCtrl, deps?: typeof studyDeps): ViewCon
     playerBars,
     playerStrips: playerBars ? undefined : renderPlayerStrips(ctrl),
     gaugeOn: ctrl.showEvalGauge(),
-    needsInnerCoords: ctrl.data.pref.showCaptured || ctrl.showEvalGauge() || !!playerBars,
+    needsInnerCoords: ctrl.showEvalGauge() || !!playerBars,
     hasRelayTour: ctrl.study?.relay?.tourShow() || false,
   };
 }
@@ -111,7 +111,7 @@ export function renderMain(
         },
       },
       class: {
-        'comp-off': !ctrl.settings.showStaticAnalysis,
+        'comp-off': !ctrl.settings.showMainlineAnalysis,
         'gauge-on': gaugeOn,
         'has-players': !!playerBars,
         'gamebook-play': !!gamebookPlayView,
@@ -210,7 +210,15 @@ export function renderInputs(ctrl: AnalyseCtrl): VNode | undefined {
               el.addEventListener('input', () => (ctrl.pgnInput = el.value));
 
               el.addEventListener('keypress', (e: KeyboardEvent) => {
-                if (e.key !== 'Enter' || e.shiftKey || e.ctrlKey || e.altKey || e.metaKey || isMobile())
+                if (
+                  e.key !== 'Enter' ||
+                  isComposing(e) ||
+                  e.shiftKey ||
+                  e.ctrlKey ||
+                  e.altKey ||
+                  e.metaKey ||
+                  isMobile()
+                )
                   return undefined;
                 else if (changePgnIfDifferent()) e.preventDefault();
                 return undefined;
@@ -290,10 +298,11 @@ export function renderMoveNodes(
       : ev?.mate !== undefined
         ? `#${ev.mate}`
         : '';
-  const nodes = [h('san', fixCrazySan(node.san!))];
-  const relevantGlyphs = glyphs ?? node.glyphs;
-  if (withGlyphs && relevantGlyphs)
-    relevantGlyphs.forEach(g => nodes.push(h('glyph', { attrs: { title: g.name } }, g.symbol)));
+  const attrs = !withEval && ev ? { title: `${evalText} · ${evalInfo(ev)}` } : undefined;
+  const nodes = [h('san', { attrs }, fixCrazySan(node.san!))];
+  const dedupedGlyphs = new Map<number, Glyph>();
+  (glyphs ?? node.glyphs)?.forEach(g => dedupedGlyphs.set(g.id, g));
+  if (withGlyphs) dedupedGlyphs.forEach(g => nodes.push(h('glyph', { attrs: { title: g.name } }, g.symbol)));
   if (withEval && node.shapes?.length) nodes.push(h('shapes'));
   if (withEval && evalText && ev)
     nodes.push(h('eval', { attrs: { title: evalInfo(ev) } }, evalText.replace('-', '−')));
@@ -349,9 +358,9 @@ function renderPlayerStrips(ctrl: AnalyseCtrl): [VNode, VNode] | undefined {
   const renderPlayerStrip = (cls: string, materialDiff: VNode, clock?: VNode): VNode =>
     hl('div.analyse__player_strip.' + cls, [materialDiff, clock]);
 
-  const clocks = renderClocks(ctrl, ctrl.path),
-    whitePov = ctrl.bottomIsWhite(),
-    materialDiffs = renderMaterialDiffs(ctrl);
+  const clocks = renderClocks(ctrl, ctrl.path);
+  const whitePov = ctrl.bottomIsWhite();
+  const materialDiffs = renderMaterialDiffs(ctrl);
 
   return [
     renderPlayerStrip('top', materialDiffs[0], clocks?.[whitePov ? 1 : 0]),

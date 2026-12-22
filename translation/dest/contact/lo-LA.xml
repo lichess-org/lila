@@ -25,7 +25,6 @@
   <string name="cantChangeMore">ພວກເຮົາບໍ່ສາມາດປ່ຽນຫຍັງໄດ້ນອກຈາກຕົວອັກສອນໃຫຍ່-ນ້ອຍ. ດ້ວຍເຫດຜົນທາງເຕັກນິກ, ມັນເປັນໄປບໍ່ໄດ້ເລີຍ.</string>
   <string name="orCloseAccount">ເຖິງຢ່າງໃດກໍຕາມ, ທ່ານສາມາດປິດບັນຊີປັດຈຸບັນ ແລະ ສ້າງບັນຊີໃໝ່ໄດ້.</string>
   <string name="wantClearHistory">ຂ້ອຍຕ້ອງການລຶບປະຫວັດ ຫຼື ຄະແນນ (Rating)</string>
-  <string name="cantClearHistory">ບໍ່ສາມາດລຶບປະຫວັດການຫຼິ້ນ, ປະຫວັດການແກ້ປິດສະໜາ ຫຼື ຄະແນນໄດ້.</string>
   <string name="wantReport">ຂ້ອຍຕ້ອງການລາຍງານຜູ້ຫຼິ້ນ</string>
   <string name="toReportAPlayerUseForm">ເພື່ອລາຍງານຜູ້ຫຼິ້ນ, ໃຫ້ໃຊ້ແບບຟອມລາຍງານ</string>
   <string name="youCanAlsoReachReportPage">ທ່ານຍັງສາມາດເຂົ້າເຖິງໜ້ານັ້ນໄດ້ໂດຍການຄລິກປຸ່ມລາຍງານ %s ໃນໜ້າໂປຣໄຟລ໌.</string>
@@ -54,7 +53,6 @@
   <string name="ratedGame">ກວດສອບໃຫ້ແນ່ໃຈວ່າທ່ານຫຼິ້ນໃນເກມທີ່ມີການຄິດໄລ່ຄະແນນ (Rated). ເກມທົ່ວໄປ (Casual) ຈະບໍ່ມີຜົນຕໍ່ຄະແນນຂອງຜູ້ຫຼິ້ນ.</string>
   <string name="botRatingAbuse">ໃນບາງກໍລະນີເມື່ອຫຼິ້ນກັບບັນຊີບັອດ (Bot), ເກມທີ່ຄິດໄລ່ຄະແນນອາດຈະບໍ່ໃຫ້ຄະແນນ ຫາກພົບວ່າຜູ້ຫຼິ້ນມີພຶດຕິກຳປັ່ນຄະແນນຈາກບັອດ.</string>
   <string name="errorPage">ໜ້າທີ່ເກີດຂໍ້ຜິດພາດ</string>
-  <string name="reportErrorPage">ຫາກທ່ານພົບໜ້າທີ່ເກີດຂໍ້ຜິດພາດ, ທ່ານສາມາດລາຍງານໄດ້ທີ່:</string>
   <string name="learnHowToMakeBroadcasts">ຮຽນຮູ່ວິທີການສ້າງການຖ່າຍທອດສົດ (Broadcast) ຂອງທ່ານເອງໃນ Lichess</string>
   <string name="banAppeal">ການອຸທອນການຖືກແບນ ຫຼື ການຈຳກັດ IP</string>
   <string name="engineAppeal">ຖືກໝາຍວ່າໃຊ້ໂປຣແກຣມຊ່ວຍຫຼິ້ນ (Engine) ຫຼື ໂກງ</string>
@@ -62,7 +60,6 @@
   <string name="falsePositives">ບາງຄັ້ງອາດມີການກວດສອບຜິດພາດເກີດຂຶ້ນ, ພວກເຮົາຕ້ອງຂໍອະໄພນຳ.</string>
   <string name="ifLegit">ຫາກການອຸທອນຂອງທ່ານມີເຫດຜົນພຽງພໍ, ພວກເຮົາຈະປົດແບນໃຫ້ໂດຍໄວທີ່ສຸດ.</string>
   <string name="accountLost">ເຖິງຢ່າງໃດກໍຕາມ, ຫາກທ່ານໃຊ້ໂປຣແກຣມຊ່ວຍຫຼິ້ນແທ້, ເຖິງຈະພຽງຄັ້ງດຽວ, ບັນຊີຂອງທ່ານກໍບໍ່ສາມາດກູ້ຄືນໄດ້.</string>
-  <string name="doNotDeny">ຢ່າປະຕິເສດຫາກທ່ານໄດ້ໂກງແທ້. ຫາກທ່ານຕ້ອງການສ້າງບັນຊີໃໝ່, ພຽງແຕ່ຍອມຮັບໃນສິ່ງທີ່ເຮັດລົງໄປ ແລະ ສະແດງໃຫ້ເຫັນວ່າທ່ານເຂົ້າໃຈແລ້ວວ່າມັນເປັນຄວາມຜິດ.</string>
   <string name="otherRestriction">ການຈຳກັດອື່ນໆ</string>
   <string name="collaboration">ການຮ່ວມມື, ທາງກົດໝາຍ, ທາງການຄ້າ</string>
   <string name="monetizing">ການສ້າງລາຍໄດ້ຈາກ Lichess</string>

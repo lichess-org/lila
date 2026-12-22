@@ -91,25 +91,13 @@
   <string name="blunder">Qopal qáte</string>
   <string name="mistake">Qátelik</string>
   <string name="inaccuracy">Túnisiniksizlik</string>
-  <plurals name="nbBlunders">
-    <item quantity="one">%s qopal qáte</item>
-    <item quantity="other">%s qopal qáte</item>
-  </plurals>
   <plurals name="numberBlunders">
     <item quantity="one">%s Qopal qáte</item>
     <item quantity="other">%s Qopal qáte</item>
   </plurals>
-  <plurals name="nbMistakes">
-    <item quantity="one">%s qáte</item>
-    <item quantity="other">%s qáte</item>
-  </plurals>
   <plurals name="numberMistakes">
     <item quantity="one">%s Qáte</item>
     <item quantity="other">%s Qáte</item>
-  </plurals>
-  <plurals name="nbInaccuracies">
-    <item quantity="one">%s túsiniksizlik</item>
-    <item quantity="other">%s túsiniksizlik</item>
   </plurals>
   <plurals name="numberInaccuracies">
     <item quantity="one">%s Túsiniksizlik</item>
@@ -151,17 +139,17 @@
   <string name="variants">Variantlar</string>
   <string name="timeControl">Waqıttı basqarıw</string>
   <string name="oneDay">Bir kún</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s kún</item>
-    <item quantity="other">%s kún</item>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s minut</item>
+    <item quantity="other">%s minut</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s kún</item>
     <item quantity="other">%s kún</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minut</item>
-    <item quantity="other">%s minut</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s kún</item>
+    <item quantity="other">%s kún</item>
   </plurals>
   <string name="time">Waqıt</string>
   <string name="username">Paydalanıwshı atı</string>
@@ -191,8 +179,6 @@
     <item quantity="other">Siz benen %s oyın</item>
   </plurals>
   <string name="cancel">Biykarlaw</string>
-  <string name="whiteTimeOut">Aqtıń waqtı tawsıldı</string>
-  <string name="blackTimeOut">Qaranıń waqtı tawsıldı</string>
   <string name="drawOfferSent">Pat usınısı jiberildi</string>
   <string name="drawOfferAccepted">Pat usınısı qabıllandı</string>
   <string name="whiteOffersDraw">Aqlar pattı usınıs etpekte</string>
@@ -256,7 +242,6 @@
   <string name="openTournaments">Ashıq turnirler</string>
   <string name="duration">Uzaqlıq</string>
   <string name="winner">Jeńimpaz</string>
-  <string name="createANewTournament">Jańa turnir jaratıw</string>
   <string name="tournamentCalendar">Turnir kalendarı</string>
   <string name="conditionOfEntry">Qatnasıw shártleri:</string>
   <string name="advancedSettings">Qosımsha sazlawlar</string>
@@ -303,8 +288,6 @@
   <string name="onlyFriends">Tek ǵana doslar</string>
   <string name="menu">Menyu</string>
   <string name="castling">Rokirovka</string>
-  <string name="whiteCastlingKingside">Aqlar O-O</string>
-  <string name="blackCastlingKingside">Qaralar O-O</string>
   <string name="videoLibrary">Videoxana</string>
   <string name="mobileApp">Mobil baǵdarlama</string>
   <string name="about">Haqqında</string>

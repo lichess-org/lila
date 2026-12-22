@@ -1,7 +1,9 @@
 import { type Toggle, toggle } from 'lib';
+import { currentThemeVariant } from 'lib/device';
 import { licon } from 'lib/licon';
 import { pubsub } from 'lib/pubsub';
 import { bind, hl, onInsert, type VNode } from 'lib/view';
+import { radioGroup } from 'lib/view/radio';
 import { text as xhrText, form as xhrForm } from 'lib/xhr';
 
 import type { DasherCtrl } from '@/ctrl';
@@ -32,26 +34,15 @@ export class BoardCtrl extends PaneCtrl {
   render = (): VNode =>
     hl(`div.sub.board.${this.dimension}`, [
       header(i18n.site.board, this.close),
-      hl('div.selector.large', [
-        hl(
-          'button.text',
-          {
-            class: { active: !this.is3d },
-            attrs: { 'data-icon': licon.Checkmark, type: 'button' },
-            hook: bind('click', () => this.set3d(false)),
-          },
-          '2D',
-        ),
-        hl(
-          'button.text',
-          {
-            class: { active: this.is3d },
-            attrs: { 'data-icon': licon.Checkmark, type: 'button' },
-            hook: bind('click', () => this.set3d(true)),
-          },
-          '3D',
-        ),
-      ]),
+      radioGroup({
+        name: 'board-dimension',
+        active: this.is3d ? '3d' : '2d',
+        onChange: key => this.set3d(key === '3d'),
+        buttons: [
+          { key: '2d', content: '2D' },
+          { key: '3d', content: '3D' },
+        ],
+      }),
       this.propSliders(),
       this.showReset() &&
         hl(
@@ -73,7 +64,7 @@ export class BoardCtrl extends PaneCtrl {
               attrs: { title: t, type: 'button' },
               class: { active: this.current === t },
             },
-            hl('span.' + t),
+            hl('span.preview', hl('span.' + t)),
           ),
         ),
       ),
@@ -128,8 +119,8 @@ export class BoardCtrl extends PaneCtrl {
       site.announce({ msg: 'Failed to save preference' }),
     );
 
-    if (v) await site.asset.loadCssPath('lib.board-3d');
-    else site.asset.removeCssPath('lib.board-3d');
+    if (v) await site.asset.loadCss({ key: 'lib.board-3d' });
+    else site.asset.removeCss({ key: 'lib.board-3d' });
     $('#main-wrap')
       .removeClass(v ? 'is2d' : 'is3d')
       .addClass(v ? 'is3d' : 'is2d');
@@ -158,12 +149,11 @@ export class BoardCtrl extends PaneCtrl {
     const sliders = [];
     if (!Number.isNaN(this.getVar('zoom')))
       sliders.push(this.propSlider('zoom', i18n.site.size, { min: 0, max: 100, step: 1 }));
-    if (document.body.dataset.theme === 'transp')
+    if (currentThemeVariant() === 'transparent')
       sliders.push(this.propSlider('board-opacity', i18n.site.opacity, { min: 0, max: 100, step: 1 }));
-    else
-      sliders.push(this.propSlider('board-brightness', i18n.site.brightness, { min: 20, max: 140, step: 1 }));
-    sliders.push(this.propSlider('board-contrast', i18n.site.contrast, { min: 40, max: 200, step: 2 }));
     sliders.push(
+      this.propSlider('board-brightness', i18n.site.brightness, { min: 20, max: 140, step: 1 }),
+      this.propSlider('board-contrast', i18n.site.contrast, { min: 40, max: 200, step: 2 }),
       this.propSlider(
         'board-hue',
         i18n.site.hue,

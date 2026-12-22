@@ -1,7 +1,7 @@
 package lila.api
 
-import org.apache.pekko.actor.*
 import com.softwaremill.macwire.*
+import org.apache.pekko.actor.*
 import play.api.Mode
 
 import lila.chat.{ GetLinkCheck, IsChatFresh }
@@ -52,13 +52,15 @@ final class Env(
     picfitUrl: lila.memo.PicfitUrl,
     cacheApi: lila.memo.CacheApi,
     webConfig: lila.web.WebConfig,
+    websocketConfig: lila.web.WebSocketConfig,
     manifest: lila.web.AssetManifest,
     tokenApi: lila.oauth.AccessTokenApi,
     tv: lila.tv.Tv,
     activityRead: lila.activity.ActivityReadApi,
     activityJson: lila.activity.JsonView,
     clasApi: lila.clas.ClasApi,
-    recapEnv: lila.recap.Env
+    recapEnv: lila.recap.Env,
+    playerCounter: lila.web.PlayerCounter
 )(using scheduler: Scheduler)(using
     Mode,
     Executor,
@@ -119,7 +121,7 @@ final class Env(
   Bus.sub[lila.core.playban.RageSitClose]: close =>
     accountTermination.lichessDisable(close.userId)
 
-  lila.common.Cli.handle:
+  lila.common.Cli.handle():
     case "push" :: "recap" :: user :: year :: Nil =>
       for
         (title, body) <- recapEnv.translateNotif(UserId(user), year)

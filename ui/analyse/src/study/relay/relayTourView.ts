@@ -9,6 +9,7 @@ import { pubsub } from 'lib/pubsub';
 import { innerHTML, richHTML } from 'lib/richText';
 import { bind, dataIcon, onInsert, hl, type LooseVNode, copyMeInput } from 'lib/view';
 import { cmnToggleWrap } from 'lib/view/cmn-toggle';
+import { radioGroup } from 'lib/view/radio';
 import { userLink } from 'lib/view/userLink';
 import { verticalResize } from 'lib/view/verticalResize';
 import { watchers } from 'lib/view/watchers';
@@ -22,7 +23,7 @@ import { view as multiBoardView } from '../multiBoard';
 import { gameLinksListener } from '../studyChapters';
 import type StudyCtrl from '../studyCtrl';
 import type { RelayGroup, RelayRound, RelayTourDates, RelayTourInfo, RelayTourPreview } from './interfaces';
-import RelayCtrl, { type RelayTab } from './relayCtrl';
+import RelayCtrl from './relayCtrl';
 import { gamesLists } from './relayGames';
 import { playersView } from './relayPlayers';
 import { statsView } from './relayStats';
@@ -90,7 +91,7 @@ export const tourSide = (ctx: RelayViewContext, kid: LooseVNode) => {
                 }),
               hl('button.relay-tour__side__search', {
                 attrs: dataIcon(licon.Search),
-                hook: bind('click', study.search.open.toggle),
+                hook: bind('click', study.search.open),
               }),
             ]),
           ],
@@ -120,9 +121,9 @@ export const tourSide = (ctx: RelayViewContext, kid: LooseVNode) => {
 };
 
 const startCountdown = (relay: RelayCtrl) => {
-  const round = relay.round,
-    startsAt = defined(round.startsAt) && new Date(round.startsAt),
-    date = startsAt && hl('time', commonDateFormat(startsAt));
+  const round = relay.round;
+  const startsAt = defined(round.startsAt) && new Date(round.startsAt);
+  const date = startsAt && hl('time', commonDateFormat(startsAt));
   return hl('div.relay-tour__side__empty', { attrs: dataIcon(licon.RadioTower) }, [
     hl('strong', round.name),
     startsAt
@@ -215,13 +216,13 @@ const share = (ctx: RelayViewContext) => {
     },
     [
       hl('fieldset.relay-tour__share.toggle-box.toggle-box--toggle', [
-        hl('legend', { attrs: { tabindex: 0 } }, 'Share this broadcast by URL'),
+        hl('legend', { attrs: { tabindex: 0 } }, i18n.broadcast.shareThisBroadcastByUrl),
         group && link(group.name, `/broadcast/${group.slug}/${group.id}`),
         link(tour.name, ctx.relay.tourPath()),
         link(tour.name + ' | ' + roundName, ctx.relay.roundPath()),
       ]),
       hl('fieldset.relay-tour__share.toggle-box.toggle-box--toggle.toggle-box--toggle-off', [
-        hl('legend', { attrs: { tabindex: 0 } }, 'Download PGN'),
+        hl('legend', { attrs: { tabindex: 0 } }, i18n.broadcast.downloadPgn),
         hl('p.form-group', [
           'We offer full PGN downloads for all our broadcasts.',
           hl('br'),
@@ -270,19 +271,13 @@ const tourSelect = (ctx: RelayViewContext, group: RelayGroup) => {
   const { relay, study } = ctx;
   const inputId = 'mselect-relay-tour';
 
-  const updateCheckboxAndToggle = () => {
-    const checkbox = document.querySelector<HTMLInputElement>(`#${inputId}`);
-    if (checkbox) checkbox.checked = false;
-    relay.tourSelectShow(!checkbox);
-  };
-
   return hl(
     'div.mselect.relay-tour__mselect.relay-tour__tour-select',
     {
       class: { mselect__active: relay.tourSelectShow() },
     },
     [
-      hl('input.mselect__toggle', {
+      hl('input.mselect__toggle.mselect__toggle--mask', {
         attrs: { type: 'checkbox', id: inputId },
         on: { change: relay.tourSelectShow.toggle },
       }),
@@ -291,8 +286,7 @@ const tourSelect = (ctx: RelayViewContext, group: RelayGroup) => {
         { attrs: { for: inputId } },
         group.tours.find(t => t.id === relay.data.tour.id)?.name || relay.data.tour.name,
       ),
-      relay.tourSelectShow() && [
-        hl('label.fullscreen-mask', { on: { click: updateCheckboxAndToggle } }),
+      relay.tourSelectShow() &&
         hl(
           'nav.mselect__list',
           group.tours.map(tour =>
@@ -308,7 +302,6 @@ const tourSelect = (ctx: RelayViewContext, group: RelayGroup) => {
             ),
           ),
         ),
-      ],
     ],
   );
 };
@@ -353,7 +346,7 @@ const roundSelect = (relay: RelayCtrl, study: StudyCtrl) => {
       class: { mselect__active: relay.roundSelectShow() },
     },
     [
-      hl('input.mselect__toggle', {
+      hl('input.mselect__toggle.mselect__toggle--mask', {
         attrs: { type: 'checkbox', id: inputId },
         on: { change: relay.roundSelectShow.toggle },
       }),
@@ -367,8 +360,7 @@ const roundSelect = (relay: RelayCtrl, study: StudyCtrl) => {
           hl('span.relay-tour__round-select__status', icon || (!!round.startsAt && timeago(round.startsAt))),
         ],
       ),
-      relay.roundSelectShow() && [
-        hl('label.fullscreen-mask', { on: { click: updateCheckboxAndToggle } }),
+      relay.roundSelectShow() &&
         hl(
           'div.relay-tour__round-select__list.mselect__list',
           {
@@ -411,7 +403,6 @@ const roundSelect = (relay: RelayCtrl, study: StudyCtrl) => {
             ),
           ),
         ),
-      ],
     ],
   );
 };
@@ -448,9 +439,9 @@ const renderNote = (title: VNode, desc?: VNode) => hl('div.relay-tour__note', hl
 
 const header = (ctx: RelayViewContext) => {
   const { ctrl, relay } = ctx;
-  const d = relay.data,
-    group = d.group,
-    studyD = ctrl.study?.data.description;
+  const d = relay.data;
+  const group = d.group;
+  const studyD = ctrl.study?.data.description;
 
   return [
     hl('div.relay-tour__header', [
@@ -515,40 +506,40 @@ const subscribe = (relay: RelayCtrl, ctrl: AnalyseCtrl) =>
       ]
     : [];
 
-const makeTabs = (ctrl: AnalyseCtrl) => {
-  const study = ctrl.study,
-    relay = study?.relay;
+const makeTabs = ({ study, isEmbed }: AnalyseCtrl) => {
+  const relay = study?.relay;
   if (!relay) return undefined;
+  const canViewStats = study.members.myMember() && !!relay.data.tour.tier;
 
-  const makeTab = (key: RelayTab, name: string) =>
-    hl(
-      `button.relay-tour__tabs--${key}`,
-      {
-        class: { active: relay.tab() === key },
-        attrs: { role: 'tab' },
-        on: {
-          click: () => relay.openTab(key),
-        },
+  return [
+    radioGroup({
+      name: 'relay-tour-tab',
+      active: relay.tab(),
+      onChange: relay.openTab,
+      onClick: key => {
+        if (key === 'players' && relay.tab() === 'players' && relay.players.show) relay.openTab('players');
+        if (key === 'team-results' && relay.tab() === 'team-results' && relay.teamLeaderboard.teamToShow)
+          relay.openTab('team-results');
       },
-      name,
-    );
-  return hl('nav.relay-tour__tabs', { attrs: { role: 'tablist' } }, [
-    makeTab('overview', i18n.broadcast.overview),
-    makeTab('boards', i18n.broadcast.boards),
-    makeTab('players', i18n.site.players),
-    relay.teams && makeTab('teams', i18n.broadcast.teams),
-    relay.data.tour.showTeamScores && makeTab('team-results', i18n.broadcast.teamResults),
-    study.members.myMember() && !!relay.data.tour.tier
-      ? makeTab('stats', i18n.site.stats)
-      : ctrl.isEmbed &&
-        hl(
-          'a.relay-tour__tabs--open.text',
-          {
-            attrs: { href: relay.tourPath(), target: '_blank', 'data-icon': licon.Expand },
-          },
-          i18n.broadcast.openLichess,
-        ),
-  ]);
+      buttons: [
+        { key: 'overview', content: i18n.broadcast.overview },
+        { key: 'boards', content: i18n.broadcast.boards },
+        { key: 'players', content: i18n.site.players },
+        relay.teams && { key: 'teams', content: i18n.broadcast.teams },
+        relay.data.tour.showTeamScores && { key: 'team-results', content: i18n.broadcast.teamResults },
+        canViewStats && { key: 'stats', content: i18n.site.stats },
+      ],
+    }),
+    isEmbed &&
+      !canViewStats &&
+      hl(
+        'a.text',
+        {
+          attrs: { href: relay.tourPath(), target: '_blank', 'data-icon': licon.Expand },
+        },
+        i18n.broadcast.openLichess,
+      ),
+  ];
 };
 
 const roundStateIcon = (round: RelayRound, titleAsText: boolean) =>
@@ -558,7 +549,7 @@ const roundStateIcon = (round: RelayRound, titleAsText: boolean) =>
         { attrs: { ...dataIcon(licon.DiscBig), title: !titleAsText && i18n.broadcast.ongoing } },
         titleAsText && i18n.broadcast.ongoing,
       )
-    : round.finished &&
+    : round.finishedAt &&
       hl(
         'span.round-state.finished',
         { attrs: { ...dataIcon(licon.Checkmark), title: !titleAsText && i18n.site.finished } },
@@ -567,8 +558,8 @@ const roundStateIcon = (round: RelayRound, titleAsText: boolean) =>
 
 const broadcastImageOrStream = (ctx: RelayViewContext) => {
   const { relay, allowVideo } = ctx;
-  const d = relay.data,
-    embedVideo = (d.videoUrls || relay.isPinnedStreamOngoing()) && allowVideo;
+  const d = relay.data;
+  const embedVideo = (d.videoUrls || relay.isPinnedStreamOngoing()) && allowVideo;
 
   return hl(
     `div.relay-tour__header__image${embedVideo ? '.video' : ''}`,

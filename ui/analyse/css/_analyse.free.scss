@@ -1,5 +1,7 @@
 /* free analysis on /analysis */
 @import 'analyse.base';
+@import 'retro'; // now available via local analysis
+@import 'round-training';
 
 $label-width: 5ch;
 
@@ -17,6 +19,8 @@ $label-width: 5ch;
   }
 
   .copyable {
+    @include backdrop-blur-if-transparent;
+
     flex: 1 1 auto;
   }
 
@@ -36,12 +40,12 @@ $label-width: 5ch;
   }
 
   .bottom-item {
+    @include transition;
+
     position: absolute;
     top: 100%;
     visibility: hidden;
     opacity: 0;
-
-    @include transition;
 
     @media (prefers-reduced-motion: reduce) {
       // Keep the button visible until it was focused

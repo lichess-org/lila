@@ -1,15 +1,15 @@
 package lila.fide
 
+import chess.FideId
 import com.softwaremill.macwire.*
 import play.api.Configuration
 import play.api.libs.ws.StandaloneWSClient
-import chess.FideId
+import scalalib.paginator.Paginator
 
+import lila.common.autoconfig.given
 import lila.core.config.CollName
 import lila.core.fide.*
-import lila.common.autoconfig.given
 import lila.memo.{ CacheApi, PicfitApi, PicfitUrl }
-import scalalib.paginator.Paginator
 
 @Module
 final class Env(
@@ -65,20 +65,27 @@ final class Env(
 
   given Federation.Guess = lila.fide.Federation.find
 
-  private lazy val fideSync =
-    FidePlayerSync(repo, ws, httpProxy, appConfig.get[Url]("fide.players.url"))
+  private lazy val fideSync = FidePlayerSync(
+    repo,
+    ws,
+    httpProxy,
+    appConfig.get[Url]("fide.players.url"),
+    appConfig.get[Url]("fide.ratings.url")
+  )
 
   if mode.isProd then
     scheduler.scheduleWithFixedDelay(1.hour, 1.hour): () =>
       if nowDateTime.getHour == 4
       then fideSync()
 
-  lila.common.Cli.handle:
+  lila.common.Cli.handle(_.FidePlayer):
     case "fide" :: "player" :: "sync" :: Nil =>
       fideSync()
       fuccess("Updating the player database in the background.")
     case "fide" :: "player" :: "delete" :: id :: Nil =>
       FideId.from(id.toIntOption).so(playerApi.delete).inject("done")
+    case "fide" :: "player" :: "year" :: "delete" :: id :: Nil =>
+      FideId.from(id.toIntOption).so(repo.player.unsetYear).inject("done")
     case "fide" :: "player" :: "rip" :: fideId :: year :: Nil =>
       FideId
         .from(fideId.toIntOption)

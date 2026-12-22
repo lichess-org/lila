@@ -3,10 +3,9 @@ export function initModule(args: {
   href: string;
   result: string | Record<string, string>;
 }): void {
-  if (window.opener && !window.opener.closed) {
-    window.opener.postMessage({ ...args, ok: true }, window.location.origin);
-    window.close();
-  } else {
-    window.location.href = args.href;
-  }
+  const msg = { ...args, ok: true };
+  if (window.opener && !window.opener.closed) window.opener.postMessage(msg, window.location.origin);
+  else new BroadcastChannel('streamer-oauth').postMessage(msg);
+  window.close();
+  setTimeout(() => window.location.replace(args.href), 500);
 }

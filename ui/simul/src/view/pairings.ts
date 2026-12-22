@@ -2,7 +2,7 @@ import { opposite } from '@lichess-org/chessground/util';
 import { h } from 'snabbdom';
 
 import { onInsert, renderClock } from 'lib/view';
-import { userFlair } from 'lib/view/userLink';
+import { profileUrl, userFlair } from 'lib/view/userLink';
 
 import type SimulCtrl from '@/ctrl';
 import type { Pairing } from '@/interfaces';
@@ -27,7 +27,7 @@ const miniPairing = (ctrl: SimulCtrl) => (pairing: Pairing) => {
     },
     [
       h('span.mini-game__player', [
-        h('a.mini-game__user.ulpt', { attrs: { href: `/@/${player.name}` } }, [
+        h('a.mini-game__user.ulpt', { attrs: { href: profileUrl(player.name) } }, [
           h(
             'span.name',
             player.title ? [h('span.utitle', player.title), ' ', player.name, flair] : [player.name, flair],
@@ -38,7 +38,7 @@ const miniPairing = (ctrl: SimulCtrl) => (pairing: Pairing) => {
           ? renderClock(opposite(game.orient), game.clock[opposite(game.orient)])
           : h('span.mini-game__result', game.winner ? (game.winner === game.orient ? 0 : 1) : '½'),
       ]),
-      h('a.cg-wrap', { attrs: { href: `/${game.id}/${game.orient}` } }),
+      h('a.cg-wrap', { attrs: { href: `/game/${game.id}/${game.orient}` } }),
       h('span.mini-game__player', [
         h('span'),
         game.clock

@@ -2,14 +2,21 @@ package lila.markdown
 
 import chess.format.pgn.PgnStr
 
+import lila.core.config.NetDomain
 import lila.core.lilaism.Lilaism.*
-import lila.core.config.{ AssetDomain, NetDomain }
 import lila.core.misc.lpv.LpvEmbed
 
 class MarkdownTest extends munit.FunSuite:
 
+  given NetDomain = NetDomain("l.org")
+
   val render: Markdown => Html =
-    new MarkdownRender(assetDomain = AssetDomain("lichess1.org").some, header = true, list = true)("test")
+    new MarkdownRender(
+      netDomain = NetDomain("lichess.org").some,
+      header = true,
+      headerAnchorLink = true,
+      list = true
+    )("test")
 
   test("autolinks add rel"):
     val md = Markdown("https://example.com")
@@ -39,7 +46,7 @@ class MarkdownTest extends munit.FunSuite:
   val chapterUrl = s"http://l.org/study/$studyId/$chapterId"
   val pgns =
     Map(gameId.value -> LpvEmbed.PublicPgn(gamePgn), chapterId.value -> LpvEmbed.PublicPgn(chapterPgn))
-  val expander = MarkdownRender.PgnSourceExpand(domain, pgns.get)
+  val expander = MarkdownRender.PgnSourceExpand(pgns.get)
   val mdRender = MarkdownRender(pgnExpand = expander.some)("test")
 
   test("markdown dont embed explicit links"):
@@ -47,7 +54,7 @@ class MarkdownTest extends munit.FunSuite:
     assertEquals(
       mdRender(md),
       Html:
-        s"""<p>foo <a href="$gameUrl">game</a> bar</p>
+        s"""<p>foo <a href="$gameUrl" target="_self" rel="nofollow noreferrer">game</a> bar</p>
 """
     )
   test("markdown game embeds auto link"):
@@ -66,10 +73,10 @@ class MarkdownTest extends munit.FunSuite:
         s"""<p>prefix <div data-pgn="$gamePgn" class="lpv--autostart is2d" data-ply="1">$gameUrl#1</div> suffix</p>
 """
     )
-  test("markdown image whitelist pass - exact domain match to AssetDomain conf"):
+  test("markdown image whitelist pass - exact domain match to NetDomain conf"):
     assertEquals(
-      render(Markdown("![image](https://lichess1.org/image.png)")),
-      Html("""<p><img src="https://lichess1.org/image.png" alt="image" /></p>
+      render(Markdown("![image](https://lichess.org/image.png)")),
+      Html("""<p><img src="https://lichess.org/image.png" alt="image" /></p>
 """)
     )
   test("markdown image whitelist pass - exact domain match to one from list"):
@@ -86,7 +93,7 @@ class MarkdownTest extends munit.FunSuite:
     )
   test("markdown image whitelist pass - local dev site with port"):
     val render: Markdown => Html =
-      new MarkdownRender(assetDomain = AssetDomain("localhost:8080").some, header = true)("test")
+      new MarkdownRender(netDomain = NetDomain("localhost:8080").some, header = true)("test")
 
     assertEquals(
       render(Markdown("![image](http://localhost:8080/image.png)")),
@@ -175,6 +182,18 @@ Line 2""")
 > > > > > Second line""")
     )
 
+  // https://github.com/vsch/flexmark-java/issues/648
+  test("stack overflow detection"):
+    val flood = "A" * 6000
+    val text = s"""[b]: <https://example.com/$flood>"""
+    assertEquals(
+      render(Markdown(text)),
+      Html(
+        s"""<p>[b]: <a href="https://example.com/$flood" target="_blank" rel="nofollow noreferrer">https://example.com/$flood</a></p>
+"""
+      )
+    )
+
   test("markdown 5 quotes to 4 escaped quotes with spaces"):
     assertEquals(
       render(Markdown(">>>>> Hi")),
@@ -236,16 +255,15 @@ Line 2""")
 """)
     )
 
+  val renderTimestamp: Markdown => Html =
+    new MarkdownRender(
+      netDomain = NetDomain("lichess.org").some,
+      header = true,
+      list = true,
+      timestamp = true
+    )("test")
+
   test("markdown datetime rendering"):
-    val renderTimestamp: Markdown => Html =
-      new MarkdownRender(
-        assetDomain = AssetDomain("lichess1.org").some,
-        header = true,
-        list = true,
-        timestamp = true
-      )(
-        "test"
-      )
     val formats = List(
       "d" -> "2025-12-15",
       "D" -> "2025-12-15",
@@ -273,6 +291,23 @@ Line 2""")
         """<p>2 per line: <time datetime="2025-12-15T18:32:01Z" format="d" title="2025-12-15">2025-12-15</time> <time datetime="2025-12-15T18:32:01Z" format="d" title="2025-12-15">2025-12-15</time></p>
 """
       )
+    )
+
+  test("markdown datetime invalid"):
+    assertEquals(
+      renderTimestamp(Markdown("Tourney at <t:31556889832780800:f>")),
+      Html("""<p>Tourney at &lt;t:31556889832780800:f&gt;</p>
+""")
+    )
+    assertEquals(
+      renderTimestamp(Markdown("Tourney at <t:99999999999999999999:f>")),
+      Html("""<p>Tourney at &lt;t:99999999999999999999:f&gt;</p>
+""")
+    )
+    assertEquals(
+      renderTimestamp(Markdown("Tourney at <t:23948928374928:Ii>")),
+      Html("""<p>Tourney at &lt;t:23948928374928:Ii&gt;</p>
+""")
     )
 
   test("remove html entities"):

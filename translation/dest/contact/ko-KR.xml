@@ -25,7 +25,7 @@
   <string name="cantChangeMore">기술적인 이유로 완전히 불가능합니다. 대소문자만 변경할 수 있습니다.</string>
   <string name="orCloseAccount">그러나 현재 계정을 폐쇄하고 새 계정을 만들 수 있습니다.</string>
   <string name="wantClearHistory">레이팅과 기록을 초기화하고 싶습니다</string>
-  <string name="cantClearHistory">게임 이력, 퍼즐 이력, 레이팅을 초기화 할 수 없습니다.</string>
+  <string name="cantClearHistoryOrResetRatings">게임 이력 및 퍼즐 이력을 지우거나 레이팅을 초기화할 수 없습니다.</string>
   <string name="wantReport">이용자 신고하기</string>
   <string name="toReportAPlayerUseForm">플레이어를 신고하려면 신고 양식을 사용하세요</string>
   <string name="youCanAlsoReachReportPage">프로필 페이지에서 %s 신고 버튼을 눌러 해당 페이지로 이동할 수도 있습니다.</string>
@@ -54,7 +54,9 @@
   <string name="ratedGame">레이팅 게임을 했는지 다시 한번 확인하십시오. 캐주얼 게임은 레이팅에 영향을 미치지 않습니다.</string>
   <string name="botRatingAbuse">특정 상황에서 봇 계정을 상대로 플레이할 때, 플레이어가 레이팅을 얻기 위해 부정행위를 하는 것으로 판단될 경우 레이팅 포인트가 부여되지 않을 수 있습니다.</string>
   <string name="errorPage">에러 페이지</string>
-  <string name="reportErrorPage">에러 페이지가 나온 경우 여기에서 신고해주세요:</string>
+  <string name="reportTheBug">이곳에서 제보할 수 있습니다:</string>
+  <string name="securityVulnerability">보안 취약점</string>
+  <string name="otherBug">기타 버그</string>
   <string name="learnHowToMakeBroadcasts">Lichess에서 나만의 방송을 하는 방법을 알아보세요</string>
   <string name="banAppeal">차단 또는 IP 제한에 대한 이의를 제기하고 싶습니다</string>
   <string name="engineAppeal">엔진 또는 부정행위 표시</string>
@@ -62,7 +64,7 @@
   <string name="falsePositives">종종 잘못된 탐지가 있을 수 있으며, 이에 대해서는 죄송하게 생각합니다.</string>
   <string name="ifLegit">이의가 정당하다면 즉시 차단을 해제할 것입니다.</string>
   <string name="accountLost">하지만, 단 한번이라도, 실제로 엔진의 도움을 받은 경우 아쉽지만 차단은 되돌릴 수 없습니다.</string>
-  <string name="doNotDeny">잘못을 부인하지 마세요. 새 계정을 다시 만들고 싶다면 자신이 한 일을 인정하고 그것이 실수임을 이해했음을 보여주세요.</string>
+  <string name="admitMistakeForNewAccount">새 계정을 만드는 것을 허락받고 싶다면, 치팅을 했다는 것을 부인하지 마십시오. 대신, 저지른 일을 인정하고 그것이 실수였다는 것을 보이세요.</string>
   <string name="otherRestriction">다른 제한</string>
   <string name="collaboration">협찬, 법률, 광고</string>
   <string name="monetizing">Lichess로 수익창출을 하고 싶습니다</string>

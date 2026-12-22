@@ -1,10 +1,11 @@
 package lila.notify
 
 import com.softwaremill.macwire.*
+
 import lila.common.Bus
-import lila.db.dsl.Coll
 import lila.core.config.CollName
-import lila.core.notify.{ NotificationContent, GetNotifyAllows }
+import lila.core.notify.{ GetNotifyAllows, NotificationContent }
+import lila.db.dsl.Coll
 
 @Module
 final class Env(
@@ -28,9 +29,9 @@ final class Env(
 
   val getAllows = GetNotifyAllows(api.prefs.allows)
 
-  // api actor
   Bus.sub[lila.core.notify.NotifiedBatch]: batch =>
     api.markAllRead(batch.userIds)
+
   Bus.sub[lila.core.game.CorresAlarmEvent]:
     case lila.core.game.CorresAlarmEvent(userId, pov, opponent) =>
       api.notifyOne(userId, NotificationContent.CorresAlarm(pov.game.id, opponent))

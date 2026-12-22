@@ -44,16 +44,17 @@ export const ratingDifferenceSliders = ({ setupCtrl, me, data }: LobbyController
       class: { disabled: isProvisional },
     },
     isProvisional
-      ? hl('span', i18n.site.ratingRangeIsDisabledBecauseYourRatingIsProvisional)
+      ? hl('span', i18n.site.cannotFilterByUnstableRating)
       : [
           i18n.site.ratingFilter,
           hl('div.rating-range', [
             ratingInput('min'),
-            !site.blindMode && [
-              hl('span.rating-min', '-' + Math.abs(setupCtrl.ratingMin())),
-              '/',
-              hl('span.rating-max', '+' + setupCtrl.ratingMax()),
-            ],
+            !site.blindMode &&
+              hl('div.rating-range-values', [
+                hl('span.rating-min', '-' + Math.abs(setupCtrl.ratingMin())),
+                '/',
+                hl('span.rating-max', '+' + setupCtrl.ratingMax()),
+              ]),
             ratingInput('max'),
           ]),
         ],

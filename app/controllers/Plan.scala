@@ -4,6 +4,7 @@ import play.api.libs.json.*
 import play.api.mvc.*
 
 import lila.app.{ *, given }
+import lila.common.HTTPRequest
 import lila.plan.{
   CustomerInfo,
   Freq,
@@ -16,11 +17,11 @@ import lila.plan.{
   StripeCustomer,
   StripeCustomerId
 }
-import lila.common.HTTPRequest
 
 final class Plan(env: Env) extends LilaController(env):
 
   import lila.plan.logger
+  import env.plan.currencyApi.guessCurrency
 
   def index(page: Int = 1) = Open:
     pageHit
@@ -56,7 +57,7 @@ final class Plan(env: Env) extends LilaController(env):
   private def indexAnon(using Context) = renderIndex(email = none, patron = none)
 
   private def indexFreeUser(using ctx: Context, me: Me) =
-    env.user.repo.email(me).flatMap { renderIndex(_, patron = none) }
+    env.user.repo.email(me).flatMap(renderIndex(_, patron = none))
 
   private def renderIndex(email: Option[EmailAddress], patron: Option[lila.plan.Patron])(using
       Context
@@ -65,7 +66,7 @@ final class Plan(env: Env) extends LilaController(env):
       recentIds <- env.plan.api.recentChargeUserIds
       _ <- env.user.lightUserApi.preloadMany(recentIds)
       bestScores <- env.plan.api.paginator(1)
-      pricing <- env.plan.priceApi.pricingOrDefault(myCurrency)
+      pricing <- env.plan.priceApi.pricingOrDefault(guessCurrency)
       page <- renderPage:
         views.plan.index(
           stripePublicKey = env.plan.stripePublicKey,
@@ -82,7 +83,7 @@ final class Plan(env: Env) extends LilaController(env):
       ctx: Context,
       me: Me
   ) = for
-    pricing <- env.plan.priceApi.pricingOrDefault(myCurrency)
+    pricing <- env.plan.priceApi.pricingOrDefault(guessCurrency)
     info <- env.plan.api.stripe.customerInfo(me, customer)
     gifts <- env.plan.api.giftsFrom(me)
     res <- info match
@@ -90,7 +91,7 @@ final class Plan(env: Env) extends LilaController(env):
         Ok.page(views.plan.indexStripe(me, info, env.plan.stripePublicKey, pricing, gifts))
           .map(_.withHeaders(crossOriginPolicy.unsafe*))
       case Some(CustomerInfo.OneTime(cus)) =>
-        renderIndex(cus.email.map { EmailAddress(_) }, patron.some)
+        renderIndex(cus.email.map(EmailAddress(_)), patron.some)
       case None =>
         env.user.repo
           .email(me)
@@ -100,7 +101,7 @@ final class Plan(env: Env) extends LilaController(env):
 
   private def indexPayPalPatron(sub: PayPalSubscription)(using ctx: Context, me: Me) =
     Ok.async:
-      env.plan.api.giftsFrom(me).map { views.plan.indexPayPal(me, sub, _) }
+      env.plan.api.giftsFrom(me).map(views.plan.indexPayPal(me, sub, _))
     .map:
         _.withHeaders(crossOriginPolicy.unsafe*)
 
@@ -110,17 +111,13 @@ final class Plan(env: Env) extends LilaController(env):
 
   def switch = AuthBody { ctx ?=> me ?=>
     for
-      pricing <- env.plan.priceApi.pricingOrDefault(myCurrency)
+      pricing <- env.plan.priceApi.pricingOrDefault(guessCurrency)
       _ <- bindForm(lila.plan.Switch.form(pricing))(
         _ => funit,
         data => env.plan.api.switch(me, data.money)
       )
     yield Redirect(routes.Plan.index())
   }
-
-  private def myCurrency(using ctx: Context) =
-    def ipCountry = env.security.geoIP(ctx.ip).flatMap(_.countryCode)
-    env.plan.currencyApi.guessCurrency(get("currency"), ipCountry)
 
   def cancel = AuthBody { _ ?=> me ?=>
     env.plan.api.cancel(me).inject(Redirect(routes.Plan.index()))
@@ -130,9 +127,9 @@ final class Plan(env: Env) extends LilaController(env):
     // wait for the payment data from stripe or paypal
     lila.common.LilaFuture.delay(2.seconds):
       for
-        patron <- ctx.me.so { env.plan.api.userPatron(_) }
+        patron <- ctx.me.so(env.plan.api.userPatron(_))
         customer <- patron.so(env.plan.api.stripe.patronCustomer)
-        gift <- ctx.me.so { env.plan.api.recentGiftFrom(_) }
+        gift <- ctx.me.so(env.plan.api.recentGiftFrom(_))
         page <- renderPage(views.planPages.thanks(patron, customer, gift))
       yield Ok(page)
   }
@@ -166,7 +163,7 @@ final class Plan(env: Env) extends LilaController(env):
   )(using Context, Me) =
     env.plan.api.stripe
       .createSession(checkout, customerId, giftTo)
-      .fold(badStripeApiCall, JsonOk)
+      .fold(badStripeApiCall, Ok(_))
 
   def switchStripePlan(money: Money)(using me: Me) =
     env.plan.api
@@ -183,9 +180,9 @@ final class Plan(env: Env) extends LilaController(env):
   }
 
   def doStripeCheckout(using ctx: BodyContext[?], me: Me) =
-    limit.planCheckout(ctx.ip, rateLimited):
+    limit.planCheckout.use(rateLimited):
       env.plan.priceApi
-        .pricingOrDefault(myCurrency)
+        .pricingOrDefault(guessCurrency)
         .flatMap: pricing =>
           bindForm(env.plan.checkoutForm.form(pricing))(
             err =>
@@ -211,10 +208,10 @@ final class Plan(env: Env) extends LilaController(env):
           )
 
   def apiCurrencies = Anon:
-    env.plan.priceApi.stripePricesAsJson(myCurrency).map(JsonStrOk)
+    env.plan.priceApi.stripePricesAsJson(guessCurrency).map(JsonStrOk)
 
   def updatePayment = AuthBody { ctx ?=> me ?=>
-    limit.planCapture(ctx.ip, rateLimited):
+    limit.planCapture.use(rateLimited):
       env.plan.api.stripe
         .userCustomer(me)
         .flatMap:
@@ -228,7 +225,7 @@ final class Plan(env: Env) extends LilaController(env):
                     routeUrl(routes.Plan.updatePaymentCallback).map(_ + "?session={CHECKOUT_SESSION_ID}")
                 )
               )
-              .map(session => JsonOk(Json.obj("session" -> Json.obj("id" -> session.id.value))))
+              .map(session => Ok(Json.obj("session" -> Json.obj("id" -> session.id.value))))
               .recover(badStripeApiCall)
           }
   }
@@ -245,8 +242,8 @@ final class Plan(env: Env) extends LilaController(env):
   }
 
   def payPalCheckout = AuthBody { ctx ?=> me ?=>
-    limit.planCheckout(ctx.ip, rateLimited):
-      env.plan.priceApi.pricingOrDefault(myCurrency).flatMap { pricing =>
+    limit.planCheckout.use(rateLimited):
+      env.plan.priceApi.pricingOrDefault(guessCurrency).flatMap { pricing =>
         bindForm(env.plan.checkoutForm.form(pricing))(
           err =>
             logger.info(s"Plan.payPalCheckout 400: $err")
@@ -259,25 +256,25 @@ final class Plan(env: Env) extends LilaController(env):
               env.plan.api.payPal
                 .createSubscription(checkout, me)
                 .map: sub =>
-                  JsonOk(Json.obj("subscription" -> Json.obj("id" -> sub.id.value)))
+                  Ok(Json.obj("subscription" -> Json.obj("id" -> sub.id.value)))
             else
               for
                 gifted <- checkout.giftTo.filterNot(ctx.is(_)).so(env.user.repo.enabledById)
                 // customer <- env.plan.api.userCustomer(me)
                 order <- env.plan.api.payPal.createOrder(checkout, me, gifted)
-              yield JsonOk(Json.obj("order" -> Json.obj("id" -> order.id.value)))
+              yield Ok(Json.obj("order" -> Json.obj("id" -> order.id.value)))
         )
       }
   }
 
   def payPalCapture(orderId: String) = Auth { ctx ?=> me ?=>
-    limit.planCapture(ctx.ip, rateLimited):
+    limit.planCapture.use(rateLimited):
       get("sub")
         .map(PayPalSubscriptionId.apply)
         .match
-          case None => env.plan.api.payPal.captureOrder(PayPalOrderId(orderId), ctx.ip)
+          case None => env.plan.api.payPal.captureOrder(PayPalOrderId(orderId))
           case Some(subId) =>
-            env.plan.api.payPal.captureSubscription(PayPalOrderId(orderId), subId, me, ctx.ip)
+            env.plan.api.payPal.captureSubscription(PayPalOrderId(orderId), subId, me)
         .inject(jsonOkResult)
   }
 
@@ -292,12 +289,5 @@ final class Plan(env: Env) extends LilaController(env):
           logger.error(s"Plan.payPalIpn invalid data ${err.toString}")
           BadRequest
       ,
-      ipn =>
-        env.plan.api.payPal
-          .onLegacyCharge(
-            ipn,
-            ip = req.ipAddress,
-            key = get("key") | "N/A"
-          )
-          .inject(Ok)
+      ipn => env.plan.api.payPal.onLegacyCharge(ipn, key = get("key") | "N/A").inject(Ok)
     )

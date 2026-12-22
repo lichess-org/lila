@@ -1,10 +1,10 @@
 import { h } from 'snabbdom';
 
 import { option } from 'lib/setup/option';
-import type { MaybeVNode } from 'lib/view';
+import { onChange, type MaybeVNode } from 'lib/view';
+import { radioGroup } from 'lib/view/radio';
 
 import type LobbyController from '@/ctrl';
-import type { GameMode } from '@/interfaces';
 import { gameModes } from '@/options';
 
 export const gameModeButtons = ({ setupCtrl, me }: LobbyController): MaybeVNode => {
@@ -12,40 +12,24 @@ export const gameModeButtons = ({ setupCtrl, me }: LobbyController): MaybeVNode 
 
   return site.blindMode
     ? h('div', [
-        h('label', { attrs: { for: 'sf_mode' } }, i18n.site.mode),
+        h('label', { attrs: { for: 'game-mode' } }, i18n.site.mode),
         h(
-          'select#sf_mode',
-          {
-            on: {
-              change: (e: Event) => setupCtrl.gameMode((e.target as HTMLSelectElement).value as GameMode),
-            },
-          },
-          gameModes.map(({ key, name }) => option({ key, name }, setupCtrl.gameMode())),
+          'select#game-mode',
+          { on: onChange(setupCtrl.gameMode) },
+          gameModes.map(gm => option({ key: gm, name: i18n.site[gm] }, setupCtrl.gameMode())),
         ),
       ])
-    : h('div.config-group', [
+    : h('div.config-group.game-mode', [
         h('div.label', i18n.site.gameMode),
-        h(
-          'group.radio',
-          gameModes.map(({ key, name }) => {
-            const disabled = key === 'rated' && setupCtrl.ratedModeDisabled();
-            return h('div', [
-              h(`input#sf_mode_${key}.checked_${key === setupCtrl.gameMode()}`, {
-                attrs: {
-                  name,
-                  type: 'radio',
-                  value: key,
-                  checked: key === setupCtrl.gameMode(),
-                  disabled,
-                  tabindex: disabled ? -1 : 0,
-                },
-                on: {
-                  change: (e: Event) => setupCtrl.gameMode((e.target as HTMLInputElement).value as GameMode),
-                },
-              }),
-              h('label', { class: { disabled }, attrs: { for: `sf_mode_${key}` } }, name),
-            ]);
-          }),
-        ),
+        radioGroup({
+          name: 'game-mode',
+          active: setupCtrl.gameMode(),
+          onChange: setupCtrl.gameMode,
+          buttons: gameModes.map(gm => ({
+            key: gm,
+            content: i18n.site[gm],
+            disabled: gm === 'rated' && setupCtrl.ratedModeDisabled(),
+          })),
+        }),
       ]);
 };

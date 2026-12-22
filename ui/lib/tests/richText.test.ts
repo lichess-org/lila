@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 
-import { each } from '../../.test/helpers.mts';
-import { enhance, EnhanceOpts, linkRegex, movePattern, userPattern } from '../src/richText';
+import { each } from '#/helpers';
+
+import { enhance, type EnhanceOpts, linkRegex, movePattern, userPattern } from '../src/richText';
 
 describe('test regex patterns', () => {
   test('username mentions', () => {
@@ -41,6 +42,35 @@ describe('test regex patterns', () => {
     assert.strictEqual(enhance('game 64', opts), '<a data-board="64">game 64</a>');
     assert.strictEqual(enhance('game 65', opts), '<a data-board="65">game 65</a>');
     assert.strictEqual(enhance('game 100', opts), '<a data-board="100">game 100</a>');
+  });
+
+  test('move on a board', () => {
+    const opts: EnhanceOpts = { boards: true, plies: true };
+    assert.strictEqual(
+      enhance('board 5 23... Nf6 wow', opts),
+      '<a data-board="5" data-ply="46">board 5 23... Nf6</a> wow',
+    );
+    assert.strictEqual(
+      enhance('board 5 23... Nf6 or 23... Ne4', opts),
+      '<a data-board="5" data-ply="46">board 5 23... Nf6</a> or <a class="jump" data-ply="46">23... Ne4</a>',
+    );
+  });
+
+  test('move links without board links', () => {
+    assert.strictEqual(
+      enhance('board 5 23. Nf3', { plies: true }),
+      'board 5 <a class="jump" data-ply="45">23. Nf3</a>',
+    );
+  });
+
+  test('moves next to other links', () => {
+    const opts: EnhanceOpts = { plies: true };
+    assert.strictEqual(
+      enhance('@bob 23... Nf6', opts),
+      '<a target="_blank" rel="nofollow noreferrer" href="/@/bob">@bob</a> <a class="jump" data-ply="46">23... Nf6</a>',
+    );
+    const url = 'lichess.org/analysis/pgn/1.e4';
+    assert.strictEqual(enhance(url, opts), enhance(url));
   });
 
   test('boards out of range should not be linked', () => {

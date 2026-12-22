@@ -2,9 +2,9 @@ package lila.team
 
 import com.softwaremill.macwire.*
 
+import lila.common.Bus
 import lila.core.config.*
 import lila.core.socket.{ GetVersion, SocketVersion }
-import lila.common.Bus
 
 @Module
 final class Env(
@@ -54,7 +54,7 @@ final class Env(
 
   wire[TeamClasSync]
 
-  lila.common.Cli.handle:
+  lila.common.Cli.handle(_.ManageTeam):
     case "team" :: "members" :: "add" :: teamId :: members :: Nil =>
       for
         team <- teamRepo.byId(TeamId(teamId)).orFail(s"Team $teamId not found")

@@ -4,10 +4,10 @@ import com.softwaremill.macwire.*
 import com.softwaremill.tagging.*
 import play.api.libs.ws.StandaloneWSClient
 
-import lila.core.config.*
 import lila.common.Bus
-import lila.core.id.RelayRoundId
+import lila.core.config.*
 import lila.core.fide.{ Federation, Tokenize }
+import lila.core.id.RelayRoundId
 
 @Module
 final class Env(
@@ -25,6 +25,7 @@ final class Env(
     gameProxy: lila.core.game.GameProxy,
     guessPlayer: lila.core.fide.GuessPlayer,
     getPlayer: lila.core.fide.GetPlayer,
+    federationsOf: lila.core.fide.Federation.FedsOf,
     getPlayerFollowers: lila.core.fide.GetPlayerFollowers,
     getPhotosJson: lila.core.fide.PhotosJson.Get,
     cacheApi: lila.memo.CacheApi,
@@ -85,6 +86,8 @@ final class Env(
   lazy val calendar = wire[RelayCalendar]
 
   lazy val push = wire[RelayPush]
+
+  lazy val pgnExport = wire[RelayPgnExport]
 
   lazy val pgnStream = wire[RelayPgnStream]
 
@@ -160,7 +163,7 @@ final class Env(
   Bus.sub[lila.core.relay.GetActiveRounds]:
     _.promise.completeWith(listing.active.map(_.map(_.asIdName)))
 
-  lila.common.Cli.handle:
+  lila.common.Cli.handle(_.StudyAdmin):
     case "relay" :: "owner" :: id :: user :: Nil =>
       UserStr
         .read(user)

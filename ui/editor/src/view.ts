@@ -1,14 +1,37 @@
-import { dragNewPiece } from '@lichess-org/chessground/drag';
 import type { MouchEvent, NumberPair } from '@lichess-org/chessground/types';
 import { eventPosition, opposite } from '@lichess-org/chessground/util';
+import { COLORS } from 'chessops';
 import { lichessRules } from 'chessops/compat';
 import { parseFen } from 'chessops/fen';
 import { parseSquare, makeSquare } from 'chessops/util';
-import { h, type VNode } from 'snabbdom';
+import type { On } from 'snabbdom';
 
+import { view as cevalView } from 'lib/ceval';
+import { displayColumns, isTouchDevice, hasFeature, isAndroid, isChrome } from 'lib/device';
 import { fenToEpd } from 'lib/game/chess';
+import { variants } from 'lib/game/perf';
 import { licon, type LiconValue } from 'lib/licon';
-import { copyMeInput, dataIcon, domDialog, enter, optgroup } from 'lib/view';
+import {
+  copyMeInput,
+  dataIcon,
+  domDialog,
+  enter,
+  input,
+  optgroup,
+  label,
+  form,
+  button,
+  option,
+  div,
+  select,
+  strong,
+  a,
+  span,
+  p,
+  makeExoticTag,
+  type VNode,
+  type MaybeVNode,
+} from 'lib/view';
 import { url as xhrUrl } from 'lib/xhr';
 
 import { fenToChess960Id, isValidPositionId } from './chess960';
@@ -16,32 +39,38 @@ import chessground from './chessground';
 import type EditorCtrl from './ctrl';
 import type { Selected, CastlingToggle, EditorState, EndgamePosition, OpeningPosition } from './interfaces';
 
-function castleCheckBox(ctrl: EditorCtrl, id: CastlingToggle, label: string, reversed: boolean): VNode {
-  const input = h('input', {
-    class: { 'not-allowed': !ctrl.enabledCastlingToggles[id] },
-    attrs: { type: 'checkbox' },
-    props: {
-      checked: ctrl.castlingToggles[id] && ctrl.enabledCastlingToggles[id],
-      disabled: !ctrl.enabledCastlingToggles[id],
-    },
-    on: {
-      change(e) {
-        ctrl.setCastlingToggle(id, (e.target as HTMLInputElement).checked);
-      },
-    },
-  });
-  return h('label', reversed ? [input, label] : [label, input]);
+function castleCheckBox(ctrl: EditorCtrl, id: CastlingToggle, notation: string, ariaLabel: string): VNode {
+  const inputId = `editor-castling-${id}`;
+  return div('.castling-check', [
+    span('.form-check__input', [
+      input('checkbox')(`#${inputId}`, {
+        attrs: { 'aria-label': ariaLabel },
+        props: {
+          checked: ctrl.castlingToggles[id] && ctrl.enabledCastlingToggles[id],
+          disabled: !ctrl.enabledCastlingToggles[id],
+        },
+        on: {
+          change(e) {
+            ctrl.setCastlingToggle(id, (e.target as HTMLInputElement).checked);
+          },
+        },
+      }),
+      label('.form-check__label', { for: inputId }),
+    ]),
+    label('.castling-label', { for: inputId }, notation),
+  ]);
 }
 
 function studyButton(ctrl: EditorCtrl, state: EditorState): VNode {
-  return h('form', { attrs: { method: 'post', action: '/study/as' } }, [
-    h('input', { attrs: { type: 'hidden', name: 'orientation', value: ctrl.bottomColor() } }),
-    h('input', { attrs: { type: 'hidden', name: 'variant', value: lichessRules(ctrl.variant) } }),
-    h('input', { attrs: { type: 'hidden', name: 'fen', value: state.legalFen || '' } }),
-    h(
-      'button',
+  return form({ method: 'post', action: '/study/as' }, [
+    input('hidden')({ name: 'orientation', value: ctrl.bottomColor() }),
+    input('hidden')({ name: 'variant', value: lichessRules(ctrl.variant) }),
+    input('hidden')({ name: 'fen', value: state.legalFen || '' }),
+    button(
       {
-        attrs: { type: 'submit', 'data-icon': licon.StudyBoard, disabled: !state.legalFen },
+        type: 'submit',
+        ...dataIcon(licon.StudyBoard),
+        disabled: !state.legalFen,
         class: { button: true, 'button-empty': true, text: true, disabled: !state.legalFen },
       },
       i18n.site.toStudy,
@@ -49,74 +78,69 @@ function studyButton(ctrl: EditorCtrl, state: EditorState): VNode {
   ]);
 }
 
-function variant2option(key: VariantKey, name: string, ctrl: EditorCtrl): VNode {
-  return h(
-    'option',
-    { attrs: { value: key, selected: key === ctrl.variant } },
-    `${i18n.site.variant} | ${name}`,
+function variantOption(key: VariantKey, current: VariantKey): VNode {
+  return option({ value: key, selected: key === current }, `${i18n.site.variant} | ${i18n.variant[key]}`);
+}
+
+function endgamePositionOption(pos: EndgamePosition): VNode {
+  return option({ value: pos.epd || pos.fen, 'data-fen': pos.fen }, pos.name);
+}
+
+function positionOption(pos: OpeningPosition): VNode {
+  return option(
+    { value: pos.epd || pos.fen, 'data-fen': pos.fen },
+    pos.eco ? `${pos.eco} ${pos.name}` : pos.name,
   );
 }
 
-const allVariants: Array<[VariantKey, string]> = [
-  ['standard', i18n.variant.standard],
-  ['chess960', i18n.variant.chess960],
-  ['kingOfTheHill', i18n.variant.kingOfTheHill],
-  ['threeCheck', i18n.variant.threeCheck],
-  ['crazyhouse', i18n.variant.crazyhouse],
-  ['antichess', i18n.variant.antichess],
-  ['atomic', i18n.variant.atomic],
-  ['horde', i18n.variant.horde],
-  ['racingKings', i18n.variant.racingKings],
-];
+function controlsButtonStart(ctrl: EditorCtrl, icon?: LiconValue) {
+  return button(
+    `.button.button-empty${icon ? '.text' : ''}`,
+    {
+      title: 'Hotkey: p',
+      on: {
+        click(e) {
+          e.preventDefault();
+          ctrl.startPosition();
+        },
+      },
+      type: 'button',
+      ...(icon ? dataIcon(icon) : {}),
+    },
+    i18n.site.startPosition,
+  );
+}
+
+function controlsButtonClear(ctrl: EditorCtrl, icon?: LiconValue) {
+  return button(
+    `.button.button-empty${icon ? '.text' : ''}`,
+    {
+      title: 'Hotkey: c',
+      on: {
+        click(e) {
+          e.preventDefault();
+          ctrl.clearBoard();
+        },
+      },
+      type: 'button',
+      ...(icon ? dataIcon(icon) : {}),
+    },
+    i18n.site.clearBoard,
+  );
+}
 
 function controls(ctrl: EditorCtrl, state: EditorState): VNode {
-  const endgamePosition2option = function (pos: EndgamePosition): VNode {
-    return h('option', { attrs: { value: pos.epd || pos.fen, 'data-fen': pos.fen } }, pos.name);
-  };
-
-  const buttonStart = (icon?: LiconValue) =>
-    h(
-      `button.button.button-empty${icon ? '.text' : ''}`,
-      {
-        on: {
-          click(e) {
-            e.preventDefault();
-            ctrl.startPosition();
-          },
-        },
-        attrs: { type: 'button', ...(icon ? dataIcon(icon) : {}) },
-      },
-      i18n.site.startPosition,
-    );
-  const buttonClear = (icon?: LiconValue) =>
-    h(
-      `button.button.button-empty${icon ? '.text' : ''}`,
-      {
-        on: {
-          click(e) {
-            e.preventDefault();
-            ctrl.clearBoard();
-          },
-        },
-        attrs: { type: 'button', ...(icon ? dataIcon(icon) : {}) },
-      },
-      i18n.site.clearBoard,
-    );
-
   const chess960PositionIdSelector =
     ctrl.variant !== 'chess960'
       ? null
-      : h('div.metadata', [
-          h('div.chess960-position-row', [
-            h(
-              'label.form-label',
-              {
-                attrs: { for: 'chess960-position-id' },
-              },
-              'Chess960 position',
-            ),
-            h('input#chess960-position-id', {
-              attrs: { minlength: 1, maxlength: 3, type: 'number', min: '0', max: '959' },
+      : div('.metadata', [
+          div('.chess960-position-row', [
+            label('.form-label', { for: 'chess960-position-id' }, 'Chess960 position'),
+            input('number')('#chess960-position-id', {
+              minlength: 1,
+              maxlength: 3,
+              min: '0',
+              max: '959',
               props: {
                 value: ctrl.chess960PositionId,
               },
@@ -131,8 +155,10 @@ function controls(ctrl: EditorCtrl, state: EditorState): VNode {
                 keydown: enter(target => target.blur()),
               },
             }),
-            h('button.button.button-empty', {
-              attrs: { type: 'button', title: i18n.site.randomChess960Position, ...dataIcon(licon.DieSix) },
+            button('.button.button-empty', {
+              type: 'button',
+              title: i18n.site.randomChess960Position,
+              ...dataIcon(licon.DieSix),
               on: {
                 click(e) {
                   e.preventDefault();
@@ -143,12 +169,12 @@ function controls(ctrl: EditorCtrl, state: EditorState): VNode {
           ]),
         ]);
 
-  return h('div.board-editor__tools', [
-    h('div.metadata', [
-      h(
-        'div.color',
-        h(
-          'select',
+  return div('.board-editor__tools', [
+    ...(ctrl.cfg.embed ? [] : [div('.ceval-wrap', [cevalView.renderCeval(ctrl), cevalView.renderPvs(ctrl)])]),
+    div('.metadata', [
+      div(
+        '.color',
+        select(
           {
             on: {
               change(e) {
@@ -157,35 +183,32 @@ function controls(ctrl: EditorCtrl, state: EditorState): VNode {
             },
             props: { value: ctrl.turn },
           },
-          (['whitePlays', 'blackPlays'] as const).map(function (key) {
-            return h(
-              'option',
+          COLORS.map(c =>
+            option(
               {
-                attrs: {
-                  value: key.startsWith('w') ? 'white' : 'black',
-                  selected: key.startsWith(ctrl.turn[0]),
-                },
+                value: c,
+                selected: c === ctrl.turn,
               },
-              i18n.site[key],
-            );
-          }),
+              i18n.site[`${c}Plays`],
+            ),
+          ),
         ),
       ),
-      h('div.castling', [
-        h('strong', i18n.site.castling),
-        h('div', [
-          castleCheckBox(ctrl, 'K', i18n.site.whiteCastlingKingside, !!ctrl.options.inlineCastling),
-          castleCheckBox(ctrl, 'Q', 'O-O-O', true),
-        ]),
-        h('div', [
-          castleCheckBox(ctrl, 'k', i18n.site.blackCastlingKingside, !!ctrl.options.inlineCastling),
-          castleCheckBox(ctrl, 'q', 'O-O-O', true),
-        ]),
+      div('.castling', [
+        strong(i18n.site.castling),
+        div(
+          '.castling-table',
+          COLORS.flatMap(c => [
+            span('.castling-color-name', i18n.site[c]),
+            castleCheckBox(ctrl, c === 'white' ? 'K' : 'k', 'O-O', `${i18n.site[c]} O-O`),
+            castleCheckBox(ctrl, c === 'white' ? 'Q' : 'q', 'O-O-O', `${i18n.site[c]} O-O-O`),
+          ]),
+        ),
       ]),
-      h('div.enpassant', [
-        h('label', { attrs: { for: 'enpassant-select' } }, i18n.site.enPassant),
-        h(
-          'select#enpassant-select',
+      div('.enpassant', [
+        label({ for: 'enpassant-select' }, i18n.site.enPassant),
+        select(
+          '#enpassant-select',
           {
             on: {
               change(e) {
@@ -196,15 +219,12 @@ function controls(ctrl: EditorCtrl, state: EditorState): VNode {
           },
           ['', ...[ctrl.turn === 'black' ? 3 : 6].flatMap(r => 'abcdefgh'.split('').map(f => f + r))].map(
             key =>
-              h(
-                'option',
+              option(
                 {
-                  attrs: {
-                    value: key,
-                    selected: (key ? parseSquare(key) : undefined) === ctrl.epSquare,
-                    hidden: Boolean(key && !state.enPassantOptions.includes(key)),
-                    disabled: Boolean(key && !state.enPassantOptions.includes(key)) /*Safari*/,
-                  },
+                  value: key,
+                  selected: (key ? parseSquare(key) : undefined) === ctrl.epSquare,
+                  hidden: Boolean(key && !state.enPassantOptions.includes(key)),
+                  disabled: Boolean(key && !state.enPassantOptions.includes(key)) /*Safari*/,
                 },
                 key,
               ),
@@ -216,20 +236,14 @@ function controls(ctrl: EditorCtrl, state: EditorState): VNode {
       ? []
       : [
           (() => {
-            const positionOption = (pos: OpeningPosition): VNode =>
-              h(
-                'option',
-                { attrs: { value: pos.epd || pos.fen, 'data-fen': pos.fen } },
-                pos.eco ? `${pos.eco} ${pos.name}` : pos.name,
-              );
             const epd = fenToEpd(state.fen);
             const value =
               (
                 ctrl.cfg.positions.find(p => p.fen.startsWith(epd)) ||
                 ctrl.cfg.endgamePositions.find(p => p.epd === epd)
               )?.epd || '';
-            return h(
-              'select.positions',
+            return select(
+              '.positions',
               {
                 props: { value },
                 on: {
@@ -244,21 +258,27 @@ function controls(ctrl: EditorCtrl, state: EditorState): VNode {
                 },
               },
               [
-                h('option', { attrs: { value: '' } }, i18n.site.setTheBoard),
+                option({ value: '' }, i18n.site.setTheBoard),
                 optgroup(i18n.site.popularOpenings)(ctrl.cfg.positions.map(positionOption)),
-                optgroup(i18n.site.endgamePositions)(ctrl.cfg.endgamePositions.map(endgamePosition2option)),
+                optgroup(i18n.site.endgamePositions)(ctrl.cfg.endgamePositions.map(endgamePositionOption)),
               ],
             );
           })(),
         ]),
     ...(ctrl.cfg.embed
-      ? [h('div.actions', [chess960PositionIdSelector, buttonStart(), buttonClear()])]
+      ? [
+          div('.actions', [
+            chess960PositionIdSelector,
+            fromImageButton(ctrl, licon.Eye),
+            controlsButtonStart(ctrl, licon.Reload),
+            controlsButtonClear(ctrl, licon.Trash),
+          ]),
+        ]
       : [
-          h('div', [
-            h(
-              'select',
+          div([
+            select(
               {
-                attrs: { id: 'variants' },
+                id: 'variants',
                 on: {
                   change(e) {
                     const value = (e.target as HTMLSelectElement).value;
@@ -267,17 +287,19 @@ function controls(ctrl: EditorCtrl, state: EditorState): VNode {
                   },
                 },
               },
-              allVariants.map(x => variant2option(x[0], x[1], ctrl)),
+              variants.map(variant => variantOption(variant, ctrl.variant)),
             ),
           ]),
           chess960PositionIdSelector,
-          h('div.actions', [
-            buttonStart(licon.Reload),
-            buttonClear(licon.Trash),
-            h(
-              'button.button.button-empty.text',
+          div('.actions', [
+            fromImageButton(ctrl, licon.Eye),
+            controlsButtonStart(ctrl, licon.Reload),
+            controlsButtonClear(ctrl, licon.Trash),
+            button(
+              '.button.button-empty.text',
               {
-                attrs: { 'data-icon': licon.ChasingArrows },
+                ...dataIcon(licon.ChasingArrows),
+                title: 'Hotkey: f',
                 on: {
                   click() {
                     ctrl.chessground!.toggleOrientation();
@@ -287,16 +309,11 @@ function controls(ctrl: EditorCtrl, state: EditorState): VNode {
               },
               i18n.site.flipBoard,
             ),
-            h(
-              'a',
+            a(state.legalFen ? ctrl.makeAnalysisUrl(state.legalFen, ctrl.bottomColor()) : '')(
               {
-                attrs: {
-                  'data-icon': licon.Microscope,
-                  rel: 'nofollow',
-                  ...(state.legalFen
-                    ? { href: ctrl.makeAnalysisUrl(state.legalFen, ctrl.bottomColor()) }
-                    : {}),
-                },
+                ...dataIcon(licon.Microscope),
+                rel: 'nofollow',
+                title: 'Hotkey: a',
                 class: {
                   button: true,
                   'button-empty': true,
@@ -306,17 +323,15 @@ function controls(ctrl: EditorCtrl, state: EditorState): VNode {
               },
               i18n.site.analysis,
             ),
-            h(
-              'button',
+            button(
               {
                 class: { button: true, 'button-empty': true, disabled: !state.playable },
-                attrs: {
-                  disabled: !state.playable,
-                },
+                disabled: !state.playable,
                 on: {
                   click: () => {
                     if (state.playable)
                       domDialog({
+                        closeButton: true,
                         cash: $('.continue-with'),
                         modal: true,
                         easyClose: 'clickOutside',
@@ -325,19 +340,19 @@ function controls(ctrl: EditorCtrl, state: EditorState): VNode {
                   },
                 },
               },
-              [h('span.text', { attrs: dataIcon(licon.Swords) }, i18n.site.continueFromHere)],
+              [span('.text', dataIcon(licon.Swords), i18n.site.continueFromHere)],
             ),
             studyButton(ctrl, state),
           ]),
-          h('div.continue-with.none', [
-            h(
-              'a.button',
-              { attrs: { href: '/?fen=' + state.legalFen + '#ai', rel: 'nofollow' } },
+          div('.continue-with.none', [
+            a('/?fen=' + state.legalFen + '#ai')(
+              '.button',
+              { rel: 'nofollow' },
               i18n.site.playAgainstComputer,
             ),
-            h(
-              'a.button',
-              { attrs: { href: '/?fen=' + state.legalFen + '#friend', rel: 'nofollow' } },
+            a('/?fen=' + state.legalFen + '#friend')(
+              '.button',
+              { rel: 'nofollow' },
               i18n.site.challengeAFriend,
             ),
           ]),
@@ -345,12 +360,12 @@ function controls(ctrl: EditorCtrl, state: EditorState): VNode {
   ]);
 }
 
-function inputs(ctrl: EditorCtrl, fen: FEN): VNode | undefined {
+function inputs(ctrl: EditorCtrl, fen: FEN): MaybeVNode {
   if (ctrl.cfg.embed) return undefined;
 
-  return h('div.copyables', [
-    h('p', [
-      h('strong', 'FEN'),
+  return div('.copyables', [
+    p([
+      strong('FEN'),
       copyMeInput(fen, {
         inputAttrs: { enterkeyhint: 'done' },
         on: {
@@ -379,24 +394,22 @@ function inputs(ctrl: EditorCtrl, fen: FEN): VNode | undefined {
         },
       }),
     ]),
-    h('p', [
-      h('strong.name', 'URL'),
+    p([
+      strong('.name', 'URL'),
       copyMeInput(ctrl.makeEditorUrl(fen, ctrl.bottomColor()), { inputAttrs: { readonly: true } }),
     ]),
-    h(
-      'a',
+    a(
+      xhrUrl(`${site.asset.baseUrl()}/export/fen.gif`, {
+        fen: ctrl.urlFen(fen),
+        color: ctrl.bottomColor(),
+        theme: document.body.dataset.board,
+        piece: document.body.dataset.pieceSet,
+      }),
+    )(
       {
-        attrs: {
-          href: xhrUrl(`${site.asset.baseUrl()}/export/fen.gif`, {
-            fen: ctrl.urlFen(fen),
-            color: ctrl.bottomColor(),
-            theme: document.body.dataset.board,
-            piece: document.body.dataset.pieceSet,
-          }),
-          download: true,
-        },
+        download: true,
       },
-      'SCREENSHOT',
+      i18n.site.positionAsImage,
     ),
   ]);
 }
@@ -407,17 +420,20 @@ function selectedToClass(s: Selected): string {
 }
 
 let lastTouchMovePos: NumberPair | undefined;
+const piece = makeExoticTag('piece');
 
-function sparePieces(ctrl: EditorCtrl, color: Color, _orientation: Color, position: 'top' | 'bottom'): VNode {
+function sparePieces(ctrl: EditorCtrl, color: Color, position: 'top' | 'bottom'): VNode {
   const selectedClass = selectedToClass(ctrl.selected());
+  const pieces = ['king', 'queen', 'rook', 'bishop', 'knight', 'pawn'].map(role => [color, role]);
 
-  const pieces = ['king', 'queen', 'rook', 'bishop', 'knight', 'pawn'].map(function (role) {
-    return [color, role];
-  });
-
-  return h(
-    'div',
-    { attrs: { class: ['spare', 'spare-' + position, 'spare-' + color].join(' ') } },
+  return div(
+    {
+      class: {
+        spare: true,
+        ['spare-' + position]: true,
+        ['spare-' + color]: true,
+      },
+    },
     ['pointer', ...pieces, 'trash'].map((s: Selected) => {
       const className = selectedToClass(s);
       const attrs = {
@@ -431,8 +447,7 @@ function sparePieces(ctrl: EditorCtrl, color: Color, _orientation: Color, positi
       };
       const selectedSquare =
         selectedClass === className && !ctrl.chessground?.state.draggable.current?.newPiece;
-      return h(
-        'div',
+      return div(
         {
           class: {
             'no-square': true,
@@ -448,7 +463,7 @@ function sparePieces(ctrl: EditorCtrl, color: Color, _orientation: Color, positi
             },
           },
         },
-        [h('div', [h('piece', { attrs })])],
+        div(piece({ attrs })),
       );
     }),
   );
@@ -463,7 +478,7 @@ function onSelectSparePiece(ctrl: EditorCtrl, s: Selected, upEvent: string): (e:
     } else {
       ctrl.selected('pointer');
 
-      dragNewPiece(ctrl.chessground!.state, { color: s[0], role: s[1] }, e, true);
+      ctrl.chessground?.dragNewPiece({ color: s[0], role: s[1] }, e, true);
 
       document.addEventListener(
         upEvent,
@@ -492,11 +507,66 @@ export default function (ctrl: EditorCtrl): VNode {
   const state = ctrl.getState();
   const color = ctrl.bottomColor();
 
-  return h(`div.board-editor.board-editor--${ctrl.variant}`, [
-    sparePieces(ctrl, opposite(color), color, 'top'),
-    h('div.main-board', { attrs: { style: `cursor: ${makeCursor(ctrl.selected())}` } }, [chessground(ctrl)]),
-    sparePieces(ctrl, color, color, 'bottom'),
+  return div(`.board-editor.board-editor--${ctrl.variant}`, { on: imageDropEvents(ctrl) }, [
+    sparePieces(ctrl, opposite(color), 'top'),
+    div('.main-board', { attrs: { style: `cursor: ${makeCursor(ctrl.selected())}` } }, chessground(ctrl)),
+    sparePieces(ctrl, color, 'bottom'),
     controls(ctrl, state),
     inputs(ctrl, state.legalFen || state.fen),
   ]);
+}
+
+const imageDropEvents = (ctrl: EditorCtrl): On => ({
+  dragover(e: DragEvent) {
+    if (Array.from(e.dataTransfer?.items || []).some(item => item.type.startsWith('image/'))) {
+      e.preventDefault();
+      (e.currentTarget as HTMLElement).classList.add('image-dragover');
+    }
+  },
+  dragleave(e: DragEvent) {
+    if (!(e.currentTarget as HTMLElement).contains(e.relatedTarget as Node))
+      (e.currentTarget as HTMLElement).classList.remove('image-dragover');
+  },
+  drop(e: DragEvent) {
+    (e.currentTarget as HTMLElement).classList.remove('image-dragover');
+    const file = Array.from(e.dataTransfer?.files || []).find(file => file.type.startsWith('image/'));
+    if (file) {
+      e.preventDefault();
+      ctrl.loadFromImage(file);
+    }
+  },
+});
+
+function fromImageButton(ctrl: EditorCtrl, icon?: LiconValue): MaybeVNode {
+  if (!hasFeature('simd') || !hasFeature('dynamicImportFromWorker')) return null;
+  return button(
+    '.button.button-empty',
+    {
+      type: 'button',
+      ...(icon ? dataIcon(icon) : {}),
+      class: { text: Boolean(icon) },
+      on: {
+        async click(e) {
+          e.preventDefault();
+          const file = await new Promise<File | undefined>(resolve => {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = isAndroid() && isChrome() ? 'image/*,application/x-nonexistent' : 'image/*';
+            input.multiple = false;
+            input.addEventListener('change', () => resolve(input.files?.[0]), { once: true });
+            input.addEventListener('cancel', () => resolve(undefined), { once: true });
+            input.click();
+          });
+          if (!file) return;
+
+          await ctrl.loadFromImage(file);
+          if (displayColumns() === 1 && isTouchDevice())
+            document
+              .querySelector<HTMLElement>('.main-board')
+              ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        },
+      },
+    },
+    'From image',
+  );
 }

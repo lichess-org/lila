@@ -1,7 +1,17 @@
 .security {
-  .revoke-all,
-  .revoke-all button {
-    display: inline;
+  &__header {
+    @extend %flex-between;
+
+    @media (min-width: at-least($x-small)) {
+      flex-wrap: nowrap;
+    }
+
+    margin-bottom: 3em;
+    gap: 2em;
+
+    .button {
+      white-space: nowrap;
+    }
   }
 
   .ua {
@@ -50,6 +60,8 @@
 }
 
 .oauth {
+  max-width: 100dvw;
+
   table em,
   table .date {
     font-size: 90%;
@@ -152,6 +164,10 @@
   &-used {
     margin-bottom: 4em;
   }
+
+  &__prefill-help a {
+    @extend %break-word-hard;
+  }
 }
 
 .account {
@@ -185,6 +201,11 @@
   h2 {
     margin-bottom: 1.3rem;
     font-size: 1.3em;
+
+    &:target {
+      color: $c-accent;
+      font-weight: bold;
+    }
 
     @media (min-width: at-least($x-small)) {
       overflow: hidden;
@@ -270,9 +291,24 @@
     }
   }
 
-  .active-soft,
-  .active-soft:hover {
-    @extend %active-soft;
+  group.toggles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(22ch, 1fr));
+    gap: 1ch;
+
+    > label {
+      @extend %flex-center-nowrap, %box-neat, %metal-bg;
+
+      overflow: hidden;
+      flex: 1 1 auto;
+      position: relative;
+      padding: 10px;
+      height: 100%;
+
+      &:hover {
+        background: linear-gradient(to bottom, $c-metal-top-hover, $c-metal-bottom-hover);
+      }
+    }
   }
 
   @media (max-width: at-most($xx-small)) {

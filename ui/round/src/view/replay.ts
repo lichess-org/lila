@@ -1,7 +1,9 @@
+import { h } from 'snabbdom';
+
 import { blurIfPrimaryClick, repeater } from 'lib';
 import { throttle } from 'lib/async';
 import { displayColumns } from 'lib/device';
-import { finished, aborted, userAnalysable, playable } from 'lib/game';
+import { finished, aborted, userAnalysable, playable, capitalize } from 'lib/game';
 import { game as gameRoute } from 'lib/game/router';
 import viewStatus from 'lib/game/view/status';
 import { licon, type LiconKey } from 'lib/licon';
@@ -21,13 +23,13 @@ import type { Step } from '../interfaces';
 import * as util from '../util';
 import boardMenu from './boardMenu';
 
-const scrollMax = 99999,
-  moveTag = 'Z7yx',
-  indexTag = 'qZM',
-  indexTagUC = indexTag.toUpperCase(),
-  movesTag = 'aPp',
-  rmovesTag = 'i5d',
-  rbuttonsTag = 'bo3';
+const scrollMax = 99999;
+const moveTag = 'aux8';
+const indexTag = 'UkxZ';
+const indexTagUC = indexTag.toUpperCase();
+const movesTag = 'DV2X';
+const rmovesTag = 'r7lV';
+const rbuttonsTag = 'MaXN';
 
 const autoScroll = throttle(100, (movesEl: HTMLElement, ctrl: RoundController) =>
   window.requestAnimationFrame(() => {
@@ -36,7 +38,7 @@ const autoScroll = throttle(100, (movesEl: HTMLElement, ctrl: RoundController) =
     if (ctrl.ply < 3) st = 0;
     else if (ctrl.ply === util.lastPly(ctrl.data)) st = scrollMax;
     else {
-      const plyEl = movesEl.querySelector<HTMLElement>('.a1t');
+      const plyEl = movesEl.querySelector<HTMLElement>('.bfCf');
       if (plyEl)
         st =
           displayColumns() === 1
@@ -55,11 +57,11 @@ const renderDrawOffer = () => hl('draw', { attrs: { title: 'Draw offer' } }, '½
 
 const renderMove = (step: Step, curPly: number, orEmpty: boolean, drawOffers: Set<number>) =>
   step
-    ? hl(moveTag, { class: { a1t: step.ply === curPly } }, [
+    ? h(moveTag, { class: { bfCf: step.ply === curPly } }, [
         step.san.startsWith('P') ? step.san.slice(1) : step.san,
         drawOffers.has(step.ply) ? renderDrawOffer() : undefined,
       ])
-    : orEmpty && hl(moveTag, '…');
+    : orEmpty && h(moveTag, '…');
 
 export function renderResult(ctrl: RoundController): VNode | undefined {
   let result: string | undefined;
@@ -93,12 +95,12 @@ export function renderResult(ctrl: RoundController): VNode | undefined {
 }
 
 function renderMoves(ctrl: RoundController): LooseVNodes {
-  const pending = ctrl.pendingStep(),
-    steps = pending ? [...ctrl.data.steps, pending] : ctrl.data.steps,
-    firstPly = util.firstPly(ctrl.data),
-    lastPly = util.lastPly(ctrl.data),
-    indexOffset = Math.trunc(firstPly / 2) + 1,
-    drawPlies = new Set(ctrl.data.game.drawOffers || []);
+  const pending = ctrl.pendingStep();
+  const steps = pending ? [...ctrl.data.steps, pending] : ctrl.data.steps;
+  const firstPly = util.firstPly(ctrl.data);
+  const lastPly = util.lastPly(ctrl.data);
+  const indexOffset = Math.trunc(firstPly / 2) + 1;
+  const drawPlies = new Set(ctrl.data.game.drawOffers || []);
 
   if (typeof lastPly === 'undefined') return [];
 
@@ -110,12 +112,14 @@ function renderMoves(ctrl: RoundController): LooseVNodes {
   }
   for (let i = startAt; i < steps.length; i += 2) pairs.push([steps[i], steps[i + 1]]);
 
-  const els: LooseVNodes = [],
-    curPly = pending ? pending.ply : ctrl.ply;
+  const els: LooseVNodes = [];
+  const curPly = pending ? pending.ply : ctrl.ply;
   for (let i = 0; i < pairs.length; i++) {
-    els.push(hl(indexTag, i + indexOffset));
-    els.push(renderMove(pairs[i][0], curPly, true, drawPlies));
-    els.push(renderMove(pairs[i][1], curPly, false, drawPlies));
+    els.push(
+      h(indexTag, i + indexOffset),
+      renderMove(pairs[i][0], curPly, true, drawPlies),
+      renderMove(pairs[i][1], curPly, false, drawPlies),
+    );
   }
   els.push(renderResult(ctrl));
 
@@ -155,8 +159,8 @@ const goThroughMoves = (ctrl: RoundController, e: Event) => {
 };
 
 function renderButtons(ctrl: RoundController) {
-  const firstPly = util.firstPly(ctrl.data),
-    lastPly = util.lastPly(ctrl.data);
+  const firstPly = util.firstPly(ctrl.data);
+  const lastPly = util.lastPly(ctrl.data);
   return hl(rbuttonsTag, [
     analysisButton(ctrl) || hl('div.noop'),
     [
@@ -193,7 +197,7 @@ function initMessage(ctrl: RoundController) {
     !d.player.spectator &&
     hl('div.message', { attrs: dataIcon(licon.InfoCircle) }, [
       hl('div', [
-        i18n.site[d.player.color === 'white' ? 'youPlayTheWhitePieces' : 'youPlayTheBlackPieces'],
+        i18n.site[`youPlayThe${capitalize(ctrl.data.player.color)}Pieces`],
         d.player.color === 'white' && [hl('br'), hl('strong', i18n.site.itsYourTurn)],
       ]),
     ])
@@ -207,39 +211,39 @@ const col1Button = (ctrl: RoundController, dir: number, icon: string, disabled: 
   });
 
 export function render(ctrl: RoundController): LooseVNode {
-  const d = ctrl.data,
-    moves =
-      ctrl.replayEnabledByPref() &&
-      hl(
-        movesTag,
-        {
-          hook: onInsert(el => {
-            el.addEventListener('mousedown', e => {
-              let node = e.target as HTMLElement,
-                offset = -2;
-              if (node.tagName !== moveTag.toUpperCase()) return;
-              while ((node = node.previousSibling as HTMLElement)) {
-                offset++;
-                if (node.tagName === indexTagUC) {
-                  if (ctrl.toSubmit) ctrl.submitMove(false);
-                  ctrl.userJump(2 * parseInt(node.textContent || '') + offset);
-                  ctrl.redraw();
-                  break;
-                }
+  const d = ctrl.data;
+  const moves =
+    ctrl.replayEnabledByPref() &&
+    hl(
+      movesTag,
+      {
+        hook: onInsert(el => {
+          el.addEventListener('mousedown', e => {
+            let node = e.target as HTMLElement;
+            let offset = -2;
+            if (node.tagName !== moveTag.toUpperCase()) return;
+            while ((node = node.previousSibling as HTMLElement)) {
+              offset++;
+              if (node.tagName === indexTagUC) {
+                if (ctrl.toSubmit) ctrl.submitMove(false);
+                ctrl.userJump(2 * parseInt(node.textContent || '') + offset);
+                ctrl.redraw();
+                break;
               }
-            });
-            ctrl.autoScroll = () => autoScroll(el, ctrl);
-            if (ctrl.ply > 2) {
-              ctrl.autoScroll();
-              if (displayColumns() === 1) ctrl.autoScroll();
-              /* On a phone, the first `autoScroll()` sometimes doesn't fully show the current move. It's possible this
+            }
+          });
+          ctrl.autoScroll = () => autoScroll(el, ctrl);
+          if (ctrl.ply > 2) {
+            ctrl.autoScroll();
+            if (displayColumns() === 1) ctrl.autoScroll();
+            /* On a phone, the first `autoScroll()` sometimes doesn't fully show the current move. It's possible this
                is due to some needed data not loading in time. The second `autoScroll()` fixes the issue, since the throttle
                ensures a min wait of 100ms. */
-            }
-          }),
-        },
-        renderMoves(ctrl),
-      );
+          }
+        }),
+      },
+      renderMoves(ctrl),
+    );
   const renderMovesOrResult = moves ? moves : renderResult(ctrl);
   return (
     !ctrl.nvui &&

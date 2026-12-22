@@ -5,8 +5,8 @@ import play.api.Configuration
 
 import lila.common.autoconfig.{ *, given }
 import lila.core.config.*
-import lila.db.AsyncColl
 import lila.core.i18n.Translate
+import lila.db.AsyncColl
 
 @Module
 private class PuzzleConfig(
@@ -106,7 +106,7 @@ final class Env(
       jsonView.streak(puzzle = puzzle, ids = ids).dmap(some)
     }
 
-  lila.common.Cli.handle:
+  lila.common.Cli.handle():
     case "puzzle" :: "opening" :: "recompute" :: "all" :: Nil =>
       opening.recomputeAll
       fuccess("started in background")

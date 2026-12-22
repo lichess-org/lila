@@ -25,7 +25,6 @@
   <string name="cantChangeMore">Nun podemos camudar más que les mayúscules/minúscules. Por razones técniques, ye totalmente imposible.</string>
   <string name="orCloseAccount">Sin embargo, puedes zarrar la to cuenta actual y crear una nueva.</string>
   <string name="wantClearHistory">Quiero borrar el mio historial o puntuación</string>
-  <string name="cantClearHistory">Nun puedes borrar el to historial de partíes, exercicios o puntuaciones.</string>
   <string name="wantReport">Quiero denunciar a un xugador</string>
   <string name="toReportAPlayerUseForm">Pa denunciar a un xugador utiliza el formulariu de denuncia</string>
   <string name="youCanAlsoReachReportPage">Tamién puedes aportar a esa páxina pulsiando el botón de denuncia %s nun perfil.</string>
@@ -54,7 +53,6 @@
   <string name="ratedGame">Asegúrate de xugar una partida por puntuación. Les partíes amistoses nun afecten a les puntuaciones de los xugadores.</string>
   <string name="botRatingAbuse">Al xugar contra una cuenta de bot, pue que una partida por puntos nun se contabilice si determinese que\'l xugador abusa del bot pa consiguir puntos.</string>
   <string name="errorPage">Páxina d\'error</string>
-  <string name="reportErrorPage">Si una páxina date error, puedes reportala:</string>
   <string name="learnHowToMakeBroadcasts">Apriende cómo facer les tos propies emisiones en Lichess</string>
   <string name="banAppeal">Apelar por un bloquéu o una restricción de IP</string>
   <string name="engineAppeal">Motor o marca de trampa</string>
@@ -62,7 +60,6 @@
   <string name="falsePositives">Dacuando asoceden falsos positivos, y lamentamoslo.</string>
   <string name="ifLegit">Si la to apelación ye lexítima, vamos llevantar la prohibición lo antes posible.</string>
   <string name="accountLost">Sin embargo, si realmente utilizasti asistencia del motor, inclusive una sola vegada, la to cuenta ta lamentablemente perdida.</string>
-  <string name="doNotDeny">Nun niegues facer trampes. Si quies que se te dexe crear una nueva cuenta, namás tienes qu\'almitir lo que fixisti, y amosar qu\'entendisti que se trataba d\'un error.</string>
   <string name="otherRestriction">Otra restricción</string>
   <string name="collaboration">Collaboración, llegal, comercial</string>
   <string name="monetizing">Monetizar Lichess</string>

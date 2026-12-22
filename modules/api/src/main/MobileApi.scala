@@ -1,15 +1,16 @@
 package lila.api
 
-import play.api.libs.json.{ Json, JsObject }
 import play.api.i18n.Lang
-import play.api.mvc.RequestHeader
+import play.api.libs.json.{ JsObject, Json }
 import scalalib.data.Preload
 
+import lila.common.ClientName
 import lila.common.Json.given
 import lila.core.i18n.Translate
+import lila.core.perf.UserWithPerfs
 import lila.core.user.KidMode
 import lila.oauth.TokenScopes
-import lila.core.perf.UserWithPerfs
+import lila.web.WebSocketConfig
 
 final class MobileApi(
     userApi: UserApi,
@@ -31,16 +32,20 @@ final class MobileApi(
     picfitUrl: lila.memo.PicfitUrl,
     isOnline: lila.core.socket.IsOnline,
     playing: lila.round.PlayingUsers,
-    relationStream: lila.relation.RelationStream
+    relationStream: lila.relation.RelationStream,
+    playerCounter: lila.web.PlayerCounter,
+    websockets: WebSocketConfig
 )(using Executor):
 
   private given (using trans: Translate): Lang = trans.lang
 
   def home(oauth: Option[TokenScopes])(using
       me: Option[Me]
-  )(using RequestHeader, Translate, KidMode): Fu[JsObject] =
+  )(using Req, Translate, KidMode): Fu[JsObject] =
     val myUser = me.map(_.value)
-    val takex3 = oauth.exists(_.takex3)
+    val takex3 = oauth.exists(_.has(_.Web.Takex3))
+    if takex3 then playerCounter.takex3.hit()
+    else playerCounter.mobile.hit()
     for
       withPerfs <- myUser.traverse(userApi.withPerfs)
       urgentGames <- myUser.traverse(gameProxy.urgentGames)
@@ -74,7 +79,10 @@ final class MobileApi(
       json <- spotlight.sequentially(tourApiJson.fullJson)
     yield Json.obj("featured" -> json)
 
-  def tournaments(using me: Option[Me])(using Translate): Fu[JsObject] =
+  def tournaments(using me: Option[Me], client: ClientName)(using Req, Translate): Fu[JsObject] =
+    // lichobile and mobile anon players hit this
+    if client.isLichobile then playerCounter.lichobile.hit()
+    else if client.isMobile then playerCounter.mobile.hit()
     for
       withPerfs <- me.so(userApi.withPerfs)
       tours <- tournamentsOf(withPerfs)
@@ -101,7 +109,12 @@ final class MobileApi(
       Json.toJsObject(user) ++
         lila.streamer.Stream.toLichessJson(picfitUrl, stream)
 
-  def profile(user: User)(using me: Option[Me])(using Lang): Fu[JsObject] =
+  def sockets = Json.obj(
+    "main" -> websockets.mainDomains.get().value,
+    "alt" -> websockets.altDomains.get().value
+  )
+
+  def profile(user: User)(using me: Option[Me])(using Translate): Fu[JsObject] =
     for
       withPerfs <- userApi.withPerfs(user)
       prof <- userApi.mobile(withPerfs, Preload.none)

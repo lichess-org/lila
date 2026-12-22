@@ -25,7 +25,7 @@
   <string name="cantChangeMore">Av tekniske årsakar er det ikkje mogleg å endre anna enn små bokstavar (minuskler) til/frå store bokstavar (majuskler). Til dømes kan brukarnamnet \"jacquematt\" endrast til \"JacqueMatt\" men ikkje til \"sjakkmatt\".</string>
   <string name="orCloseAccount">Du kan likevel stenge kontoen din og opprette ein ny.</string>
   <string name="wantClearHistory">Jeg vil slette historikken eller ratinga mi</string>
-  <string name="cantClearHistory">Det er ikkje mogleg å slette historikken din for parti, taktikkøvingar eller ratingar.</string>
+  <string name="cantClearHistoryOrResetRatings">Det er ikke mogleg å sletta spelhistorikken, oppgåvestatistikken eller nulstilla rangeringa di.</string>
   <string name="wantReport">Eg vil rapportere ein spelar</string>
   <string name="toReportAPlayerUseForm">Bruk meldeskjemaet om du vil rapportera ein spelar</string>
   <string name="youCanAlsoReachReportPage">Du kan også kome til den sida ved å klikke på %s meldingsknappen på ei brukerside.</string>
@@ -54,7 +54,9 @@
   <string name="ratedGame">Forsikre deg om at partiet du spela var rangert. Uforpliktande parti påverkar ikkje ratinga til spelarane.</string>
   <string name="botRatingAbuse">Dersom det vert slått fast at ein spelar misbrukar ein bot-konto for å manipulera ratingpoeng, kan det hende det ikkje vert gjeven poeng for spelet.</string>
   <string name="errorPage">Feilside</string>
-  <string name="reportErrorPage">Dersom du støtte på ei feilside kan du rapportere det:</string>
+  <string name="reportTheBug">Du kan rapportere det:</string>
+  <string name="securityVulnerability">Tryggleiksårbarheit</string>
+  <string name="otherBug">Fleire feil</string>
   <string name="learnHowToMakeBroadcasts">Lær deg korleis du lagar eigne sendingar på Lichess</string>
   <string name="banAppeal">Protest ved utestenging eller IP-restriksjon</string>
   <string name="engineAppeal">Merknad om juks eller bruk av sjakkcomputer</string>
@@ -62,7 +64,7 @@
   <string name="falsePositives">Vi er lei for at falske positiv kan skje.</string>
   <string name="ifLegit">Dersom appellen din er legitim vil utestenginga bli oppheva så snart som mogleg.</string>
   <string name="accountLost">Men dersom det viser seg at du faktisk fekk computerhjelp, sjølv om det berre skjedde éin gong, er kontoen din diverre tapt.</string>
-  <string name="doNotDeny">Ikke nekt for at du fuska. Om du ynskjer løyve til å opprette ein ny konto, må du vedgå det du gjorde og syne at du forstår at det var eit mistak.</string>
+  <string name="admitMistakeForNewAccount">Dersom du vil ha tillatelse til å laga ein ny konto, må du ikkje nekte for å ha juksa. Innrøm heller kva du gjorde, og vis at du no forstår at å jukse feil.</string>
   <string name="otherRestriction">Andre avgrensingar</string>
   <string name="collaboration">Samarbeid, juridisk, kommersielt</string>
   <string name="monetizing">Tene pengar på Lichess</string>

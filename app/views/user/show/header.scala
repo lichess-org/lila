@@ -28,7 +28,8 @@ object header:
             u.light,
             relation = social.relation,
             followable = social.followable,
-            blocked = social.blocked
+            blocked = social.blocked,
+            messageable = social.messageable
           )
       ,
       ctx.useMe(lila.mod.canImpersonate(u.id))
@@ -171,7 +172,7 @@ object header:
                         span(cls := List("muted" -> muted))(l),
                     profile.flagInfo.map: c =>
                       frag(
-                        img(cls := "flag", src := assetUrl(s"flags/${c.code}.webp")),
+                        img(cls := "flag", src := assetPath(s"flags/${c.code}.webp")),
                         c.name
                       )
                   ),

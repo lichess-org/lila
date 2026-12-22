@@ -1,15 +1,16 @@
 package lila.team
 
-import java.time.Period
 import scalalib.actor.AsyncActorSequencers
-import play.api.mvc.RequestHeader
+
+import java.time.Period
 
 import lila.common.Bus
+import lila.core.i18n.I18nKey
+import lila.core.notify.{ NotificationContent, NotifyApi }
 import lila.core.perm.Granter
 import lila.core.team.*
 import lila.core.timeline as tl
 import lila.core.userId.UserSearch
-import lila.core.notify.{ NotifyApi, NotificationContent }
 import lila.db.dsl.{ *, given }
 import lila.memo.CacheApi.*
 
@@ -28,7 +29,7 @@ final class TeamApi(
 
   import BSONHandlers.given
 
-  export teamRepo.{ filterHideForum, onUserDelete, deleteNewlyCreatedBy, creatorOf }
+  export teamRepo.{ filterHideForum, onUserDelete, creatorOf, prizeRecipient }
 
   private val workQueue = AsyncActorSequencers[TeamId](
     maxSize = Max(8),
@@ -42,7 +43,7 @@ final class TeamApi(
 
   def teamEnabled(id: TeamId) = teamRepo.enabled(id)
 
-  def leaderTeam(id: TeamId) = teamRepo.coll.byId[LightTeam](id, $doc("name" -> true))
+  def leaderTeam(id: TeamId) = teamRepo.coll.byId[LightTeam](id, bdoc("name" -> true))
 
   def lightsByTourLeader[U: UserIdOf](leader: U): Fu[List[LightTeam]] =
     memberRepo.teamsLedBy(leader, Some(_.Tour)).flatMap(teamRepo.lightsByIds)
@@ -95,24 +96,26 @@ final class TeamApi(
     cached.invalidateTeamIds(me.userId)
     team
 
-  def update(old: Team, edit: TeamEdit)(using me: Me): Fu[String] = update:
-    old.copy(
-      password = edit.password,
-      intro = edit.intro,
-      description = edit.description.map(spam.replace),
-      descPrivate = edit.descPrivate.map(_.map(spam.replace)),
-      open = edit.isOpen,
-      chat = edit.chat,
-      forum = edit.forum,
-      hideMembers = Some(edit.hideMembers),
-      flair = edit.flair
-    )
+  def update(old: Team, edit: TeamEdit)(using me: Me): Fu[String] =
+    update:
+      old.copy(
+        password = edit.password,
+        intro = edit.intro,
+        description = edit.description.map(spam.replace),
+        descPrivate = edit.descPrivate.map(_.map(spam.replace)),
+        open = edit.isOpen,
+        chat = edit.chat,
+        forum = edit.forum,
+        hideMembers = Some(edit.hideMembers),
+        flair = edit.flair,
+        prizeClaimant = edit.prizeClaimant
+      )
 
   def update(team: Team)(using me: Me): Fu[String] =
     import reactivemongo.api.bson.*
     for
       blocklist <- blocklist.get(team)
-      _ <- teamRepo.coll.update.one($id(team.id), bsonWriteDoc(team) ++ $doc("blocklist" -> blocklist))
+      _ <- teamRepo.coll.update.one(bid(team.id), bsonWriteDoc(team) ++ bdoc("blocklist" -> blocklist))
       isLeader <- hasPerm(team.id, _.Settings)
     yield
       cached.forumAccess.invalidate(team.id)
@@ -120,7 +123,7 @@ final class TeamApi(
       Bus.pub(TeamUpdate(team.data, byMod = !isLeader))
       team.automodText
 
-  def mine(using me: Me): Fu[List[Team.WithMyLeadership]] =
+  def mine(using me: MyId): Fu[List[Team.WithMyLeadership]] =
     cached.teamIdsList(me).flatMap(teamRepo.byIdsSortPopular).flatMap(memberRepo.addMyLeadership)
 
   def countTeamsOf(me: Me) =
@@ -207,16 +210,21 @@ final class TeamApi(
       )
       for _ <- requestRepo.coll.insert.one(request) yield cached.nbRequests.invalidate(team.createdBy)
 
-  def cancelRequestOrQuit(team: Team)(using me: Me): Funit =
-    requestRepo
-      .cancel(team.id, me)
-      .flatMap:
-        if _ then funit
-        else quit(team, me)
+  def cancelRequestOrQuit(team: Team)(using me: Me): Fu[Option[I18nKey]] =
+    withLeaders(team).flatMap: t =>
+      val admins = t.leaders.filter(_.hasPerm(_.Admin))
+      if team.isClas then fuccess(I18nKey.unchecked("Can't leave a class team").some)
+      else if admins.nonEmpty && admins.forall(_.is(me))
+      then fuccess(I18nKey.teamLead.onlyLeaderLeavesTeam.some)
+      else
+        requestRepo
+          .cancel(team.id, me)
+          .flatMap(if _ then funit else quit(team, me))
+          .inject(none)
 
   def processRequest(team: Team, request: TeamRequest, decision: String): Funit = workQueue(team.id) {
     if decision == "decline"
-    then requestRepo.coll.updateField($id(request.id), "declined", true).void
+    then requestRepo.coll.updateField(bid(request.id), "declined", true).void
     else if decision == "accept"
     then
       for
@@ -269,32 +277,36 @@ final class TeamApi(
     teamRepo.coll.byIds[Team, TeamId](ids, _.sec)
 
   def quit(team: Team, userId: UserId): Funit = workQueue(team.id):
-    doQuit(team, userId)
+    doQuit(team.id, userId)
 
-  private def doQuit(team: Team, userId: UserId): Funit =
+  private def doQuit(teamId: TeamId, userId: UserId): Funit =
     for
-      res <- memberRepo.remove(team.id, userId)
+      res <- memberRepo.remove(teamId, userId)
       _ <- (res.n == 1).so:
-        teamRepo.incMembers(team.id, -1)
+        teamRepo.incMembers(teamId, -1)
     yield
-      Bus.pub(LeaveTeam(teamId = team.id, userId = userId))
+      Bus.pub(LeaveTeam(teamId = teamId, userId = userId))
       cached.invalidateTeamIds(userId)
 
   def quitAllOnAccountClosure(userId: UserId): Fu[List[TeamId]] = for
-    teamIds <- cached.teamIdsList(userId)
-    _ <- memberRepo.removeByUser(userId)
+    teamIds <- memberRepo.teamIdsByUser(userId)
     _ <- requestRepo.removeByUser(userId)
-    _ <- teamIds.sequentially(teamRepo.incMembers(_, -1))
-    _ = cached.invalidateTeamIds(userId)
-  yield teamIds
+    _ <- teamIds.sequentially: teamId =>
+      workQueue(teamId):
+        doQuit(teamId, userId)
+  yield
+    cached.invalidateTeamIds(userId)
+    teamIds
 
-  def searchMembersAs(teamId: TeamId, term: UserSearch, nb: Int)(using me: Option[MyId]): Fu[List[UserId]] =
+  def searchMembersAs(teamId: TeamId, term: UserSearch, nb: Int, showHidden: Boolean)(using
+      me: Option[MyId]
+  ): Fu[List[UserId]] =
     team(teamId).flatMapz: team =>
-      val canSee = fuccess(team.publicMembers) >>| me.soUse(cached.isMember(teamId))
+      val canSee = fuccess(team.publicMembers) >>| me.ifTrue(showHidden).soUse(cached.isMember(teamId))
       canSee.flatMapz:
         memberRepo.coll.primitive[UserId](
-          selector = memberRepo.teamQuery(teamId) ++ $doc("user".$startsWith(term.value)),
-          sort = $sort.desc("user"),
+          selector = memberRepo.teamQuery(teamId) ++ bdoc("user".regexStart(term.value)),
+          sort = sort.desc("user"),
           nb = nb,
           field = "user"
         )
@@ -310,23 +322,23 @@ final class TeamApi(
         // create a request to set declined in order to prevent kicked use to rejoin
         val request = TeamRequest.make(team.id, userId, "Kicked from team", declined = true)
         for
-          _ <- requestRepo.coll.update.one($id(request.id), request, upsert = true)
-          _ <- doQuit(team, userId)
+          _ <- requestRepo.coll.update.one(bid(request.id), request, upsert = true)
+          _ <- doQuit(team.id, userId)
         yield Bus.pub(KickFromTeam(teamId = team.id, teamName = team.name, userId = userId))
     yield ()
 
-  def kickMembers(team: Team, users: List[UserId])(using me: Me, req: RequestHeader): Funit =
-    val client = lila.common.HTTPRequest.printClient(req)
+  def kickMembers(team: Team, users: List[UserId])(using me: Me)(using Req): Funit =
+    val client = lila.common.HTTPRequest.printClient
     logger.info:
       s"kick members ${users.size} by ${me.username} from lichess.org/team/${team.slug} $client | ${users.mkString(" ")}"
     users.sequentiallyVoid(kick(team, _))
 
   object blocklist:
     def set(team: Team, list: String): Funit =
-      teamRepo.coll.updateOrUnsetField($id(team.id), "blocklist", list.nonEmpty.option(list)).void
+      teamRepo.coll.updateOrUnsetField(bid(team.id), "blocklist", list.nonEmpty.option(list)).void
     def get(team: Team): Fu[String] =
       teamRepo.coll
-        .primitiveOne[String]($id(team.id), "blocklist")
+        .primitiveOne[String](bid(team.id), "blocklist")
         .dmap(~_)
     def has(team: Team, user: UserId): Fu[Boolean] =
       get(team).map: list =>
@@ -368,10 +380,18 @@ final class TeamApi(
   export cached.isMember
 
   // delete forever, with members but not forums
-  def delete(team: Team, by: User, explain: String): Funit = for
-    _ <- teamRepo.coll.delete.one($id(team.id))
+  def delete(team: Team, by: UserId, explain: String): Funit = for
+    userIds <- memberRepo.userIdsByTeam(team.id)
+    _ <- teamRepo.coll.delete.one(bid(team.id))
     _ <- memberRepo.removeByTeam(team.id)
-  yield logger.info(s"delete team ${team.id} by @${by.id}: $explain")
+    _ <- requestRepo.removeByTeam(team.id)
+    _ = userIds.foreach(cached.invalidateTeamIds)
+  yield logger.info(s"delete team ${team.id} by @$by: $explain")
+
+  def deleteNewlyCreatedBy(userId: UserId): Funit = for
+    teams <- teamRepo.findNewlyCreatedBy(userId)
+    _ <- teams.sequentially(delete(_, UserId.lichess, "newly created"))
+  yield ()
 
   def syncBelongsTo(teamId: TeamId, userId: UserId): Boolean =
     cached.syncTeamIds(userId).contains(teamId)
@@ -413,16 +433,16 @@ final class TeamApi(
     memberRepo.leaders(team.id).map(Team.WithLeaders(team, _))
 
   def filterExistingIdsNoClas(ids: Set[TeamId]): Fu[Set[TeamId]] =
-    teamRepo.coll.distinctEasy[TeamId, Set]("_id", $inIds(ids) ++ teamRepo.noClasSelect, _.sec)
+    teamRepo.coll.distinctEasy[TeamId, Set]("_id", inIds(ids) ++ teamRepo.noClasSelect, _.sec)
 
   def autocomplete(term: String, max: Int): Fu[List[Team]] =
     teamRepo.coll
       .find:
-        $doc(
-          "name".$startsWith(java.util.regex.Pattern.quote(term), "i"),
+        bdoc(
+          "name".regexStart(java.util.regex.Pattern.quote(term), "i"),
           "enabled" -> true
         )
-      .sort($sort.desc("nbMembers"))
+      .sort(sort.desc("nbMembers"))
       .cursor[Team](ReadPref.sec)
       .list(max)
 

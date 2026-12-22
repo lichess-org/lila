@@ -41,6 +41,6 @@ object RageSit:
   def redeem(game: Game) = Update.Inc:
     game.speed match
       case s if s < Speed.Bullet => 0
-      case Speed.Bullet => ThreadLocalRandom.nextInt(2)
+      case Speed.Bullet => ~ThreadLocalRandom.nextInt(2)
       case Speed.Blitz => 1
       case _ => 2

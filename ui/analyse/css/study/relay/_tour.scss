@@ -74,12 +74,11 @@
     }
 
     &__name {
-      @extend %nowrap-ellipsis;
-
       flex: 1;
       padding: 1em;
       gap: 0.7em;
       font-weight: bold;
+      line-height: 1.1em;
 
       &::before {
         @extend %data-icon;
@@ -91,10 +90,6 @@
 
       main.has-relay-tour &::before {
         content: $licon-RadioTower;
-      }
-
-      main.has-relay-tour & {
-        background: $c-bg-zebra;
       }
     }
 
@@ -154,7 +149,7 @@
     }
 
     .streamer-menu {
-      @extend %flex-column, %dropdown-shadow, %box-radius-bottom;
+      @extend %flex-column, %popup-shadow, %box-radius-bottom;
 
       position: absolute;
       max-height: 12em;
@@ -227,7 +222,7 @@
       > img {
         width: 100%;
 
-        @include broken-img(2 / 1);
+        @include broken-img(2);
       }
 
       .video-player-close {
@@ -292,19 +287,14 @@
   }
 
   &__mselect {
-    position: unset;
-    flex: auto;
-
     @include fluid-size('font-size', 12px, 19px);
 
+    position: unset;
+    flex: auto;
     white-space: wrap;
 
     &.mselect__active {
       overflow: visible;
-    }
-
-    .fullscreen-mask {
-      display: block;
     }
 
     .mselect__item {
@@ -457,30 +447,24 @@
 
   &__nav {
     @extend %flex-between, %tour-margin-horiz;
-
-    gap: 1em;
-
     @include prevent-select;
-  }
-
-  &__tabs {
-    @extend %flex-center;
 
     gap: 1em;
 
-    button {
-      @extend %box-radius;
-
-      cursor: pointer;
-      padding: 0.6em 1.5em;
+    .radio {
+      box-shadow: none;
       border: $border;
 
-      &:hover {
-        @extend %box-shadow;
+      label {
+        padding: 8px 12px;
       }
 
-      &.active {
-        border: 1px solid $c-brag;
+      input:checked + label {
+        background: $c-brag !important;
+
+        &:hover {
+          background: $c-brag-hover !important;
+        }
       }
     }
   }
@@ -614,6 +598,10 @@
           &.pinned {
             filter: none;
             transform: rotate(-45deg) translate(-2px, 2px);
+
+            &:hover {
+              transform: rotate(-25deg);
+            }
           }
         }
       }
@@ -681,6 +669,13 @@
         text-transform: uppercase;
         gap: 0.5ch;
         color: $c-font-dim;
+      }
+
+      .performances,
+      .diffs {
+        @extend %flex-column;
+
+        gap: 0.5em;
       }
 
       .performance,
@@ -770,21 +765,6 @@
           color: $c-primary;
         }
       }
-    }
-  }
-
-  %game-link-styles {
-    @extend %flex-center-nowrap, %box-radius;
-
-    padding: 0.4em 0.5em;
-
-    @media (min-width: at-least($medium)) {
-      font-size: 1.6em;
-    }
-
-    &:hover {
-      background: color-mix(in oklab, $c-primary 20%, $c-bg);
-      color: $c-font-clearer;
     }
   }
 
@@ -928,6 +908,12 @@
 
     @media (max-width: at-most($xxx-small)) {
       td.rating-diff {
+        display: none;
+      }
+    }
+
+    @media (max-width: at-most($xx-small)) {
+      td.fide-tc {
         display: none;
       }
     }

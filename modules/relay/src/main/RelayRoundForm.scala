@@ -1,21 +1,23 @@
 package lila.relay
 
+import scala.util.Try
+import chess.{ ByColor, Rated }
 import io.mola.galimatias.URL
-import chess.{ Rated, ByColor }
 import play.api.Mode
 import play.api.data.*
 import play.api.data.Forms.*
 import play.api.data.format.Formatter
 import scalalib.model.Seconds
+
 import lila.common.Form.{
-  cleanText,
+  LocalDateTimeOrTimestamp,
+  byColor,
   cleanNonEmptyText,
+  cleanText,
   formatter,
   into,
-  stringIn,
-  LocalDateTimeOrTimestamp,
   partial,
-  byColor
+  stringIn
 }
 import lila.core.perm.Granter
 import lila.relay.RelayRound.Sync
@@ -54,7 +56,7 @@ final class RelayRoundForm(using Mode):
       .filterOrElse(_.sizeIs <= max.value, s"Max: $max")
 
   private given Formatter[Upstream.Ids] = formatter.stringTryFormatter(
-    s => toIdList(s, RelayFetch.maxChaptersToShow, GameId.from).map(Upstream.Ids.apply),
+    s => toIdList(s, Max(100), GameId.from).map(Upstream.Ids.apply),
     _.ids.mkString(" ")
   )
   private given Formatter[Upstream.Users] = formatter.stringTryFormatter(
@@ -99,7 +101,8 @@ final class RelayRoundForm(using Mode):
       "rated" -> optional(boolean.into[Rated]),
       "customScoring" -> optional(byColor.mappingOf(customScoringMapping)),
       "teamCustomScoring" -> optional(customScoringMapping),
-      "fideTCOverride" -> optional(RelayTourForm.fideTCMapping)
+      "fideTCOverride" -> optional(RelayTourForm.fideTCMapping),
+      "move" -> optional(boolean)
     )(Data.apply)(unapply)
 
   def create(trs: RelayTour.WithRounds)(using Me) = Form(
@@ -127,6 +130,8 @@ object RelayRoundForm:
     "ids" -> "Lichess game IDs",
     "users" -> "Lichess usernames"
   )
+
+  type Move = Boolean // up: true, down: false
 
   private val roundNumberRegex = """(.*[^\d])(\d{1,2})([^\d]*)""".r
   private val roundNumberIn: String => Option[Int] =
@@ -208,10 +213,18 @@ object RelayRoundForm:
         if !sameAsBefore && url.isLichess && !Granter(_.Relay)
         then Left("Invalid source URL")
         else Right(url)
+      ip <- resolveIp(url).toRight("Could not resolve source URL to an IP address")
+      _ <- if validateIp(ip) then Right(()) else Left(s"Invalid source resolved IP: $ip")
     yield url
 
   private val validPorts = Set(-1, 80, 443, 8080, 8491)
   private def validSourcePort(url: URL)(using mode: Mode): Boolean = mode.notProd || validPorts(url.port)
+  private def resolveIp(url: URL): Option[java.net.InetAddress] =
+    Try(java.net.InetAddress.getByName(url.host.toHostString)).toOption
+  private def validateIp(ip: java.net.InetAddress)(using mode: Mode): Boolean =
+    mode.notProd || (
+      !ip.isLoopbackAddress && !ip.isAnyLocalAddress && !ip.isLinkLocalAddress && !ip.isSiteLocalAddress
+    )
 
   private val blocklist = List(
     "localhost",
@@ -228,7 +241,8 @@ object RelayRoundForm:
     "chessgames.com",
     "zoom.us",
     "facebook.com",
-    "herokuapp.com"
+    "herokuapp.com",
+    "lichess.ovh"
   )
 
   case class Data(
@@ -250,7 +264,8 @@ object RelayRoundForm:
       rated: Option[Rated] = None,
       customScoring: Option[ByColor[RelayRound.CustomScoring]] = None,
       teamCustomScoring: Option[RelayRound.CustomScoring] = None,
-      fideTCOverride: Option[chess.FideTC] = None
+      fideTCOverride: Option[chess.FideTC] = None,
+      move: Option[Move] = None
   ):
     def upstream: Option[Upstream] = syncSource.match
       case None => syncUrl.orElse(syncUrls).orElse(syncIds).orElse(syncUsers)

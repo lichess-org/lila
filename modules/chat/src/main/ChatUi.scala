@@ -3,10 +3,9 @@ package lila.chat
 import play.api.libs.json.*
 
 import lila.common.Json.given
-import lila.ui.*
-
-import ScalatagsTemplate.{ *, given }
 import lila.core.chat.PublicSource
+import lila.ui.*
+import lila.ui.ScalatagsTemplate.*
 
 object ChatUi:
 
@@ -89,7 +88,7 @@ object ChatUi:
           .add("shadowban" -> (public && Granter.opt(_.Shadowban)))
       )
       .add("kidMode" -> ctx.kid)
-      .add("kobold" -> ctx.me.exists(_.marks.troll))
+      .add("kobold" -> ctx.userIs(_.marks.troll))
       .add("blind" -> ctx.blind)
       .add("timeout" -> timeout)
       .add("noteId" -> noteId)

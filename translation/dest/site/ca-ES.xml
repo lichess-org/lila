@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="gameSetup">Configuració de la partida</string>
   <string name="challengeAFriend" comment="be mindful how 'friend' translates in gendered languages. look for a more neutral term if there's an issue, or base your translation on a different phrase like 'invite to a game'. keep it short and convey the button's meaning without offense.">Repta un amic</string>
   <string name="playAgainstComputer">Juga contra l\'ordinador</string>
   <string name="gameMode">Tipus de partida</string>
@@ -101,7 +100,7 @@
   <string name="maxRatingX">Puntuació màxima de %s</string>
   <string name="recentGames">Partides recents</string>
   <string name="topGames">Millors partides</string>
-  <string name="masterDbExplanation">Dos milions de partides OTB de jugadors amb ELO FIDE +%1$s des de %2$s fins a %3$s</string>
+  <string name="masterDbExplanation">Dos milions de partides OTB de jugadors amb Elo FIDE +%1$s des de %2$s fins a %3$s</string>
   <plurals name="mateInXHalfMoves">
     <item quantity="one">Mat en %s mig-moviment</item>
     <item quantity="other">Mat en %s jugades</item>
@@ -149,25 +148,13 @@
   <string name="blunder">Errada greu</string>
   <string name="mistake">Errada</string>
   <string name="inaccuracy">Imprecisió</string>
-  <plurals name="nbBlunders">
-    <item quantity="one">%s errada greu</item>
-    <item quantity="other">%s errades greus</item>
-  </plurals>
   <plurals name="numberBlunders">
     <item quantity="one">%s Errada greu</item>
     <item quantity="other">%s Errades greus</item>
   </plurals>
-  <plurals name="nbMistakes">
-    <item quantity="one">%s errada</item>
-    <item quantity="other">%s errades</item>
-  </plurals>
   <plurals name="numberMistakes">
     <item quantity="one">%s Errada</item>
     <item quantity="other">%s Errades</item>
-  </plurals>
-  <plurals name="nbInaccuracies">
-    <item quantity="one">%s imprecisió</item>
-    <item quantity="other">%s imprecisions</item>
   </plurals>
   <plurals name="numberInaccuracies">
     <item quantity="one">%s Imprecisió</item>
@@ -175,6 +162,11 @@
   </plurals>
   <string name="moveTimes">Temps dels moviments</string>
   <string name="flipBoard">Girar el tauler</string>
+  <string name="toggleLocalEngine">Activa/Desactiva motor d\'avaluació local</string>
+  <string name="engineSettings">Configuració del motor d\'avaluació</string>
+  <string name="engine">Motor</string>
+  <string name="enginesFromStrongestToWeakest">Motors d\'avaluació de més a menys potent</string>
+  <string name="illegalPosition">Posició il·legal</string>
   <string name="threefoldRepetition">Triple repetició</string>
   <string name="claimADraw">Reclamar taules</string>
   <string name="drawClaimed">Taules reclamades</string>
@@ -187,11 +179,13 @@
   <string name="drawByMutualAgreement">Taules per acord</string>
   <string name="fiftyMovesWithoutProgress">Cinquanta moviments sense captures ni moviments de peó</string>
   <string name="currentGames">Partides en joc</string>
+  <string name="joined">S\'ha unit</string>
   <string name="joinedX">Ha entrat a %s</string>
   <plurals name="nbGames">
     <item quantity="one">%s partida</item>
     <item quantity="other">%s partides</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (%2$s puntuat)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="one">%1$s puntuació en %2$s partida</item>
     <item quantity="other">%1$s puntuació en %2$s partides</item>
@@ -226,17 +220,21 @@
   <string name="correspondence">Correspondència</string>
   <string name="daysPerTurn">Dies per torn</string>
   <string name="oneDay">Un dia</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s dia</item>
-    <item quantity="other">%s dies</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s segon</item>
+    <item quantity="other">%s segon</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s minut</item>
+    <item quantity="other">%s minuts</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s hora</item>
     <item quantity="other">%s hores</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minut</item>
-    <item quantity="other">%s minuts</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s dia</item>
+    <item quantity="other">%s dies</item>
   </plurals>
   <string name="time">Temps</string>
   <string name="rating">Puntuació</string>
@@ -249,6 +247,7 @@
   <string name="signupUsernameHint">Assegureu-vos d\'escollir un nom d\'usuari amigable. No el podreu canviar més tard i qualsevol compte amb nom d\'usuaris inapropiats es tancarà!</string>
   <string name="signupEmailPromise">Només t\'enviarem correus sobre el teu compte i mai compartirem el teu correu electrònic.</string>
   <string name="password">Contrasenya</string>
+  <string name="showPassword">Mostra la contrasenya</string>
   <string name="changePassword">Canvia la contrasenya</string>
   <string name="changeEmail">Canvia el correu electrònic</string>
   <string name="email">Correu electrònic</string>
@@ -270,12 +269,11 @@
   <string name="emailSent">Hem enviat un correu electrònic a %s.</string>
   <string name="emailCanTakeSomeTime">Pot trigar una estona a arribar.</string>
   <string name="refreshInboxAfterFiveMinutes">Espera 5 minuts i refresca la bústia d\'entrada del teu correu.</string>
-  <string name="checkSpamFolder">Comprova també la carpeta de correu brossa, pot acabar allà. Si hi és, marca\'l com no brossa.</string>
-  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email Replaces old string checkSpamFolder">Si no heu rebut el vostre email de confirmació, reviseu la vostra carpeta de correu brossa. Assegureu-vos d\'indicar que els missatges de lichess són segurs i no són correu brossa així podreu estar informats de les comunicacions importants.</string>
+  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">Si no heu rebut el vostre email de confirmació, reviseu la vostra carpeta de correu brossa. Assegureu-vos d\'indicar que els missatges de lichess són segurs i no són correu brossa així podreu estar informats de les comunicacions importants.</string>
   <string name="sendEmailForAccountVerification">Si no pots trobar el teu correu electrònic de confirmació, envia\'ns un correu a %s i confirmarem el compte per tu.</string>
   <string name="accountConfirmed">L\'usuari %s està confirmat correctament.</string>
   <string name="accountCanLogin">Pots entrar ara com a %s.</string>
-  <string name="accountConfirmationEmailNotNeeded">No necestites un correu de confirmació.</string>
+  <string name="accountConfirmationEmailNotNeeded">No necesites un correu de confirmació.</string>
   <string name="accountClosed">El compte %s està tancat.</string>
   <string name="accountRegisteredWithoutEmail">El compte %s es va registrar sense correu electrònic.</string>
   <string name="rank">Classificació</string>
@@ -289,14 +287,15 @@
     <item quantity="other">%s problemes</item>
   </plurals>
   <string name="gamesPlayed">Partides jugades</string>
+  <string name="timeSpentPlaying">Temps dedicat a jugar</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">%s partida amb tu</item>
     <item quantity="other">%s partides amb tu</item>
   </plurals>
   <string name="ok">D\'acord</string>
   <string name="cancel">Cancel·lar</string>
-  <string name="whiteTimeOut">Les blanques han exhaurit el seu temps</string>
-  <string name="blackTimeOut">Les negres perden per temps</string>
+  <string name="whiteRanOutOfTime" comment="whiteTimeOut&#10;&#10;Shows when White's time has run out. Is followed by the end condition, for example&#10;'White ran out of time · Draw'">El blanc s\'ha quedat sense temps</string>
+  <string name="blackRanOutOfTime" comment="blackTimeOut&#10;&#10;Shows when Black's time has run out. Is followed by the end condition, for example&#10;'Black ran out of time · Draw'">El negre s\'ha quedat sense temps</string>
   <string name="drawOfferSent">S\'ha enviat l\'oferta de taules</string>
   <string name="drawOfferAccepted">Oferta de taules acceptada</string>
   <string name="whiteOffersDraw">Blanques ofereixen taules</string>
@@ -417,7 +416,8 @@
     <item quantity="other">Necessites jugar %s partides puntuades més</item>
   </plurals>
   <string name="yourPerfRatingIsProvisional">La teva puntuació de %s és provisional</string>
-  <string name="ratingRangeIsDisabledBecauseYourRatingIsProvisional" comment="Tooltip to explain why the control is disabled">El filtres de puntuació estan bloquejats perquè la teva puntuació no és estable. Juga més partides per incrementar l\'estabilitat.</string>
+  <string name="cannotFilterByUnstableRating" comment="Tooltip to explain why the control for filtering by rating is disabled">No és possible filtrar per puntuació perquè la teva puntuació no és estable. 
+Juga partides puntuades per augmentar l\'estabilitat.</string>
   <string name="yourPerfRatingIsTooHigh">La teva puntuació de %1$s (%2$s) és massa alta</string>
   <string name="yourTopWeeklyPerfRatingIsTooHigh">La teva puntuació setmanal de %1$s (%2$s) és massa alta</string>
   <string name="yourPerfRatingIsTooLow">La teva puntuació de %1$s (%2$s) és massa baixa</string>
@@ -438,13 +438,14 @@
   <string name="apply">Enviar</string>
   <string name="save">Desar</string>
   <string name="leaderboard">Tauló de líders</string>
-  <string name="screenshotCurrentPosition">Fes una captura de pantalla de la posició actual</string>
+  <string name="positionAsImage" comment="screenshotCurrentPosition&#10;&#10;Screenshot is used as a verb here.&#10;Download/share a picture of the current position.">Posició com a imatge</string>
   <string name="gameAsGIF">Partida com a GIF</string>
   <string name="playerNames">Noms dels jugadors</string>
   <string name="moveAnnotations">Anotacions de les jugades</string>
   <string name="pasteTheFenStringHere">Enganxa el text FEN aquí</string>
   <string name="pasteThePgnStringHere">Enganxa el text PGN aquí</string>
   <string name="orUploadPgnFile">O penja un arxiu PGN</string>
+  <string name="selectImage">Selecciona una imatge</string>
   <string name="continueFromHere">Continua des d\'aquí</string>
   <string name="toStudy">Estudiar</string>
   <string name="importGame">Importa una partida</string>
@@ -467,6 +468,8 @@
     <item quantity="one">%s amic connectat</item>
     <item quantity="other">%s amics connectats</item>
   </plurals>
+  <string name="friendsOnlineAndPlaying">Amics connectats: %1$s
+Amics jugant: %2$s</string>
   <string name="favoriteOpponents">Adversaris favorits</string>
   <string name="follow">Seguir</string>
   <string name="following">Seguint</string>
@@ -497,7 +500,6 @@
   <string name="duration">Durada</string>
   <string name="winner">Guanyador</string>
   <string name="standings">Classificacions</string>
-  <string name="createANewTournament">Crea un nou torneig</string>
   <string name="tournamentCalendar">Calendari de tornejos</string>
   <string name="conditionOfEntry">Requisit d\'entrada:</string>
   <string name="advancedSettings">Configuració avançada</string>
@@ -514,6 +516,7 @@
   <string name="standByX">Estigues a punt %s, emparellant jugadors, prepara\'t!</string>
   <string name="pause">Pausar</string>
   <string name="resume">Reprèn</string>
+  <string name="stop">Aturar</string>
   <string name="youArePlaying">Estàs jugant!</string>
   <string name="winRate">Percentatge de victòries</string>
   <string name="performance">Rendiment</string>
@@ -551,7 +554,7 @@
   <string name="oneUrlPerLine">Una URL per línia.</string>
   <string name="inlineNotation">Notació lineal</string>
   <string name="makeAStudy">Per salvaguardar i compartir, considera fer un estudi.</string>
-  <string name="clearSavedMoves">Netejar moviments</string>
+  <string name="clearLocalData">Eliminar les dades locals</string>
   <string name="previouslyOnLichessTV">Prèviament a Lichess TV</string>
   <string name="onlinePlayers">Jugadors connectats</string>
   <string name="activePlayers">Jugadors actius</string>
@@ -565,6 +568,11 @@
   <string name="autoSwitch">Canvi automàtic</string>
   <string name="puzzles">Problemes</string>
   <string name="onlineBots">Bots en línia</string>
+  <string name="aboutBotsOnLichess">Sobre els bots a Lichess</string>
+  <string name="featuredBots">Bots destacats</string>
+  <string name="tryPlayingTheseInnovativeChessEngines">Proveu de jugar contra aquests motors d\'escacs innovadors! Aquests són els nostres favorits.</string>
+  <string name="communityBots">Bots de la comunitat</string>
+  <string name="moreChessEnginesCreatedByTheLichessCommunity">Més motors d\'escacs creats per la comunitat de Lichess. Estan allotjats pels seus creadors i pot ser que no estiguin sempre disponibles.</string>
   <string name="name">Nom</string>
   <string name="description">Descripció</string>
   <string name="descPrivate">Descripció privada</string>
@@ -590,15 +598,12 @@
   <string name="reportAUser">Informa d\'un usuari</string>
   <string name="user">Usuari</string>
   <string name="reason">Raó</string>
-  <string name="whatIsIheMatter">Quin és el problema?</string>
   <string name="cheat">Trampós</string>
   <string name="troll">Troll</string>
   <string name="other">Altres</string>
   <string name="reportCheatBoostHelp">Enganxa l\'enllaç de la partida (o partides) i explica quin és el problema amb el comportament d\'aquest usuari. No et limitis a dir que \"fa trampes\", explica\'ns com has arribat a aquesta conclusió.</string>
   <string name="reportUsernameHelp">Explica quin és el comportament ofensiu d\'aquest usuari. No et limitis a dir simplement \"és ofensiu/inapropiat\", explica\'ns com has arribat a aquesta conclusió, especialment si l\'insult està ofuscat, en un idioma diferent de l\'anglès, és un barbarisme o és una referència històrica o cultural.</string>
-  <string name="reportProcessedFasterInEnglish">El teu informe serà tractat més ràpidament si està escrit en anglès.</string>
-  <string name="processReportFasterInEnglish" comment="Appears on the &quot;Report a user&quot; page https://lichess.org/report, to encourage users to write in English, so any Lichess moderator can process it. Replaces old string reportProcessedFasterInEnglish">Podrem processar els teus comentaris més ràpid si ho escrius en anglès.</string>
-  <string name="error.provideOneCheatedGameLink">Si us plau, proporcioneu com a mínim un enllaç a un joc on s\'han fet trampes.</string>
+  <string name="processReportFasterInEnglish" comment="Appears on the &quot;Report a user&quot; page https://lichess.org/report, to encourage users to write in English, so any Lichess moderator can process it.">Podrem processar els teus comentaris més ràpid si ho escrius en anglès.</string>
   <string name="by">per %s</string>
   <string name="importedByX">Importat per %s</string>
   <string name="thisTopicIsNowClosed">Aquest tema està tancat.</string>
@@ -613,6 +618,7 @@
   <string name="clearField">Neteja el camp</string>
   <string name="orSeparator">O</string>
   <string name="logInByEmail">Identificat amb el correu electrònic</string>
+  <string name="emailLoginInstructions">T\'enviarem un correu electrònic que conté un enllaç per identificar-t\'he.</string>
   <string name="emailMeALink">Envieu-me un enllaç per correu electrònic</string>
   <string name="currentPassword">Contrasenya actual</string>
   <string name="newPassword">Nova contrasenya</string>
@@ -637,6 +643,8 @@
   <string name="onSlowGames">En els jocs lents</string>
   <string name="always">Sempre</string>
   <string name="never">Mai</string>
+  <string name="defeatOnly">Només quan perdi</string>
+  <string name="drawAndDefeat">Quan perdi o faci taules</string>
   <string name="xCompetesInY">%1$s competeix a %2$s</string>
   <string name="victory">Victòria</string>
   <string name="defeat">Derrota</string>
@@ -683,8 +691,6 @@
   <string name="onlyFriends">Només amics</string>
   <string name="menu">Menú</string>
   <string name="castling">Enroc</string>
-  <string name="whiteCastlingKingside">Blanques O-O</string>
-  <string name="blackCastlingKingside">Negres O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s Missatge al Fòrum</item>
     <item quantity="other">%s Missatges al Fòrum</item>
@@ -701,16 +707,19 @@
   <string name="aboutX">En quant a %s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s es un servidor d\'escacs totalment gratuit creat amb codi obert, lliure (%2$s), sense publicitat.</string>
   <string name="really">realment</string>
+  <string name="lichessUpdates">Flux de Lichess</string>
   <string name="contribute">Contribuïu-hi</string>
+  <string name="changelog">Registre de canvis</string>
   <string name="termsOfService">Condicions del servei</string>
   <string name="titleVerification">Verificació del títol</string>
   <string name="sourceCode">Codi font</string>
+  <string name="blockAds">Bloqueja anuncis</string>
   <string name="simultaneousExhibitions">Exhibicions de simultànies</string>
   <string name="host">Amfitrió</string>
   <string name="hostColorX">Color d\'amfitrió: %s</string>
   <string name="yourPendingSimuls">Les teves simultànies pendents</string>
   <string name="createdSimuls">Últimes simultànies creades</string>
-  <string name="hostANewSimul">Organitza una simultània</string>
+  <string name="newSimul">Nova simultània</string>
   <string name="signUpToHostOrJoinASimul">Registra\'t per a organitzar o unir-se a una simultània</string>
   <string name="noSimulFound">Simultània no trobada</string>
   <string name="noSimulExplanation">Aquesta simultània no existeix.</string>
@@ -721,12 +730,11 @@
   <string name="aboutSimulRules">Quan comencen les simultànies, cada jugador comença la partida amb l\'amfitrió, que  té les blanques. L\'exibició acaba quan s\'han completat totes les partides.</string>
   <string name="aboutSimulSettings">Les simultànies són sempre amistoses. Les opcions de revenja, desfer la jugada i donar més temps estan desactivades.</string>
   <string name="create">Crea</string>
-  <string name="whenCreateSimul">Quan crees una exhibició de simultànies, has de jugar amb diversos jugadors alhora.</string>
-  <string name="creatingASimul" comment="A basic description of what a simul is like, on the form that lets you create a new simul https://lichess.org/simul/new Replaces old string whenCreateSimul">Creant una simultània podràs jugar contra múltiples oponents a la vegada.</string>
+  <string name="creatingASimul" comment="A basic description of what a simul is like, on the form that lets you create a new simul https://lichess.org/simul/new">Creant una simultània podràs jugar contra múltiples oponents a la vegada.</string>
   <string name="simulVariantsHint">Si selecciones diverses variants, cada jugador podrà escollir quina es jugarà.</string>
   <string name="simulClockHint">Sistema de Rellotge Fischer. Com més oponents tinguis, més temps et pot caldre.</string>
   <string name="simulAddExtraTime">Pots afegir temps extra al rellotge per ajudar-te amb les simultànies.</string>
-  <string name="simulHostExtraTime">Temps extra per a l\'amfitrió</string>
+  <string name="extraClockTimeForHost" comment="Appears on: https://lichess.org/simul/new&#10;&#10;Allows a simul host to select extra time for the simul.&#10;&#10;Please note this string used to state &quot;Host extra clock time&quot;, without the word &quot;initial&quot;">Temps extra per l\'amfitrió:</string>
   <string name="simulAddExtraTimePerPlayer">Afegir temps inicial al vostre rellotge per cada jugador que entri a la simultània.</string>
   <string name="simulHostExtraTimePerPlayer">Temps extra de l\'amfitrió per jugador</string>
   <string name="lichessTournaments">Tornejos de Lichess</string>
@@ -737,8 +745,10 @@
   <string name="keyboardShortcuts">Dreceres del teclat</string>
   <string name="keyMoveBackwardOrForward">moure enrere/davant</string>
   <string name="keyGoToStartOrEnd">anar a l\'inici/anar al final</string>
+  <string name="keyGoToPreviousOrNextLine">anar a la línia anterior/següent</string>
   <string name="keyCycleSelectedVariation">Canvia la variació seleccionada</string>
   <string name="keyShowOrHideComments">mostrar/ocultar comentaris</string>
+  <string name="keyShowOrHideCurrentVariation">mostra/amaga la variació actual</string>
   <string name="keyEnterOrExitVariation">entrar/sortir variació</string>
   <string name="keyPreviousBranch">Branca anterior</string>
   <string name="keyNextBranch">Branca següent</string>
@@ -783,7 +793,9 @@
   <string name="downloadAnnotated">Descàrrega anotada</string>
   <string name="downloadRaw">Descàrrega prima</string>
   <string name="downloadImported">Descàrrega importada</string>
+  <string name="downloadMyGames">Descarrega les meves partides</string>
   <string name="downloadAllGames">Descarrega totes les partides</string>
+  <string name="downloadResults">Descarregar resultats</string>
   <string name="crosstable">Taula creuada</string>
   <string name="youCanAlsoScrollOverTheBoardToMoveInTheGame">També pots desplaçar-te sobre el tauler per moure en el joc.</string>
   <string name="scrollOverComputerVariationsToPreviewThem">Mantingueu el ratolí sobre les variants d\'anàlisi per a previsualitzar-les.</string>
@@ -803,12 +815,14 @@
   <string name="enableKidMode">Activar el mode de nen</string>
   <string name="disableKidMode">Desactivar el mode de nen</string>
   <string name="security">Seguretat</string>
+  <string name="activeSessionsDescription">Aquesta és una llista dels dispositius i aplicacions que estan autentificades al vostre compte. Si detecteu alguna activitat sospitosa, assegureu-vos de &lt;a href=\'%1$s\'&gt;comprovar el vostre correu de recuperació&lt;/a&gt; i &lt;a href=\'%2$s\'&gt;canviar la vostra contrasenya&lt;/a&gt;.</string>
   <string name="sessions">Sessions</string>
   <string name="revokeAllSessions">tancar totes les sessions</string>
   <string name="playChessEverywhere">Jugueu a escacs a qualsevol lloc</string>
   <string name="everybodyGetsAllFeaturesForFree">Tothom accedeix gratuïtament a totes les funcions</string>
   <string name="viewTheSolution">Veure la solució</string>
   <string name="noChallenges">Sense desafiaments.</string>
+  <string name="browserNotificationsDenied">Les notificacions han estat desactivades per la configuració del navegador</string>
   <plurals name="availableInNbLanguages">
     <item quantity="one">Disponible en %s idiomes</item>
     <item quantity="other">Disponible en %s idiomes</item>
@@ -821,19 +835,20 @@
   <string name="quickPairing">Emparellament ràpid</string>
   <string name="lobby">Lobby</string>
   <string name="anonymous">Anònim</string>
-  <plurals name="nbAnonymous">
-    <item quantity="one">Anònim</item>
-    <item quantity="other">Anònims (%s)</item>
-  </plurals>
+  <string name="yourScoreLabel">La teva puntuació</string>
   <string name="yourScore">El seu resultat: %s</string>
   <string name="language">Llengua</string>
   <string name="allLanguages">Tots els idiomes</string>
   <string name="background">Fons</string>
+  <string name="theme">Tema</string>
   <string name="light">Clar</string>
   <string name="dark">Fosc</string>
-  <string name="transparent">Transparent</string>
+  <string name="picture">Imatge</string>
   <string name="deviceTheme">Tema del dispositiu</string>
+  <string name="roundness">Rodonesa</string>
+  <string name="backgroundImage">Imatge de fons</string>
   <string name="backgroundImageUrl">Imatge de fons URL:</string>
+  <string name="imageOpacity">Transparència de la imatge</string>
   <string name="board">Tauler</string>
   <string name="size">Mida</string>
   <string name="opacity">Opacitat</string>
@@ -842,6 +857,8 @@
   <string name="hue">Tonalitat</string>
   <string name="boardReset">Restableix els colors per defecte</string>
   <string name="pieceSet">Conjunt de peces</string>
+  <string name="showLess">Mostra\'n menys</string>
+  <string name="showMore">Mostra\'n més</string>
   <string name="embedInYourWebsite">Integrar en el seu lloc web</string>
   <string name="usernameAlreadyUsed">Aquest nom d\'usuari ja està en ús. Si us plau, tria un altre nom.</string>
   <string name="usernamePrefixInvalid">El nom d\'usuari ha de començar amb una lletra.</string>
@@ -856,7 +873,7 @@
   <string name="custom">Personalitzat</string>
   <string name="notifications">Avisos</string>
   <string name="notificationsX">Notificacions: %1$s</string>
-  <string name="perfRatingX">Classificació: %s</string>
+  <string name="perfRatingLabel">Puntuació: %s.</string>
   <string name="yourRatingIsX">La teva puntuació és de %s</string>
   <plurals name="nbSecondsToPlayTheFirstMove">
     <item quantity="one">%s segon per jugar el primer moviment</item>
@@ -897,10 +914,6 @@
   <string name="reviewWhiteMistakes">Revisar errors de les blanques</string>
   <string name="reviewBlackMistakes">Revisar errors de les negres</string>
   <string name="advantage">Avantatge</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s segon</item>
-    <item quantity="other">%s segon</item>
-  </plurals>
   <string name="opening">Obertura</string>
   <string name="middlegame">Joc mitjà</string>
   <string name="endgame">Final</string>
@@ -915,7 +928,7 @@
     <item quantity="other">i guardar %s línies anticipades</item>
   </plurals>
   <string name="showUnreadLichessMessage">Has rebut un missatge privat de Lichess.</string>
-  <string name="clickHereToReadIt">Fes clic aquí per llegir-lo</string>
+  <string name="readTheMessage" comment="'It' refers to a private message. This text follows after a different string which advises players they have received a private message from Lichess. For users, this is appears as a regular private message from the Lichess account: https://lichess.org/@/Lichess">Llegeix el missatge</string>
   <string name="sorry">Ho sentim :(</string>
   <string name="weHadToTimeYouOutForAWhile">Hem hagut de penalitzar-te una estona.</string>
   <string name="why">Perquè?</string>
@@ -988,6 +1001,8 @@ i impacten les puntuacions dels jugadors</string>
   <string name="onlyMembersOfTeam">Només membres de l\'equip</string>
   <string name="noRestriction">Sense restriccions</string>
   <string name="minimumRatedGames">Mínims partits puntuats</string>
+  <string name="minimumAccountAge">Edat mínima del compte</string>
+  <string name="titledPlayersBypassRestriction">Els jugadors titulats poden evitar aquesta restricció.</string>
   <string name="minimumRating">Puntuació mínima</string>
   <string name="maximumWeeklyRating">Puntuació màxima aquesta setmana</string>
   <string name="positionInputHelp">Enganxa un FEN vàlid per començar cada joc d\'una posició donada.
@@ -1001,16 +1016,14 @@ Deixa-ho en blanc per començar els jocs de la posició inicial.</string>
   <string name="simulFeaturedHelp">Mostra la teva simultània a tothom a %s. Desactiva-ho per a simultànies privades.</string>
   <string name="simulDescription">Descripció de la simultània</string>
   <string name="simulDescriptionHelp">Cap cosa per mencionar als participants?</string>
-  <string name="markdownIsAvailable">Es pot utilitzar %s per descriure el format.</string>
-  <string name="youCanFormatTextUsing" comment="%s is &quot;Markdown&quot;, a proper noun. As such, the word is intentionally kept as a variable.&#10;&#10;Markdown is a markup language - a type of code that lets you format text (e.g. to create bold text).&#10;&#10;The text links to a reference guide for using Markdown to format text. Replaces old string markdownIsAvailable">Pots formatar el text utilitzant %s.</string>
+  <string name="youCanFormatTextUsing" comment="%s is &quot;Markdown&quot;, a proper noun. As such, the word is intentionally kept as a variable.&#10;&#10;Markdown is a markup language - a type of code that lets you format text (e.g. to create bold text).&#10;&#10;The text links to a reference guide for using Markdown to format text.">Pots formatar el text utilitzant %s.</string>
   <string name="embedsAvailable">Enganxa un URL d\'un joc o d\'un capítol d\'estudi per incrustar-ho.</string>
   <string name="inYourLocalTimezone">El la teva zona horària</string>
   <string name="tournChat">Xat del tornament</string>
   <string name="noChat">Desactivar xat</string>
   <string name="onlyTeamLeaders">Només per líders de l\'equip</string>
   <string name="onlyTeamMembers">Només per a membres de l\'equip</string>
-  <string name="navigateMoveTree">Navega la llista de moviments</string>
-  <string name="moveListNavigation" comment="navigateMoveTree&#10;&#10;Appears in the keyboard shortcuts/help screen. The 'move tree' is simply the list of moves. Replaces old string navigateMoveTree">Navegació per la llista de moviments</string>
+  <string name="moveListNavigation" comment="navigateMoveTree&#10;&#10;Appears in the keyboard shortcuts/help screen. The 'move tree' is simply the list of moves.">Navegació per la llista de moviments</string>
   <string name="mouseTricks">Trucs amb el ratolí</string>
   <string name="toggleLocalAnalysis">Activa/desactiva l\'anàlisi d\'ordinador al navegador</string>
   <string name="toggleAllAnalysis">Activa/desactiva tot l\'anàlisi d\'ordinador</string>
@@ -1031,13 +1044,12 @@ Deixa-ho en blanc per començar els jocs de la posició inicial.</string>
   <string name="since">Des de</string>
   <string name="until">Fins</string>
   <string name="lichessDbExplanation">Mostra de partides puntuades de tots els jugadors de Lichess</string>
-  <string name="switchSides">Canviar de bandòl</string>
+  <string name="switchSides">Canviar de bàndol</string>
   <string name="closingAccountWithdrawAppeal">El tancament del vostre compte eliminarà la vostra queixa</string>
   <string name="ourEventTips">Els nostres consells per organitzar esdeveniments</string>
   <string name="instructions">Instruccions</string>
   <string name="showMeEverything">Mostrar tot</string>
-  <string name="lichessPatronInfo">Lichess és una entitat sense ànim de lucre i un programari totalment lliure i de codi obert.
-Les despeses de funcionament, desenvolupament i continguts es financen exclusivament amb donacions d\'usuaris.</string>
+  <string name="lichessPatronInfo">Lichess és una entitat sense ànims i un software completament lliure. Depenem de les donacions dels usuaris per a mantenir els nostres costos operatius, el desenvolupament i el contingut. Sense una comunitat generosa, no podríem mantenir el lloc en funcionament. Moltes gràcies per unir-t\'he a nosaltres!</string>
   <string name="nothingToSeeHere">Res a veure per aquí de moment.</string>
   <string name="stats">Estadístiques</string>
   <string name="accessibility">Accessibilitat</string>
@@ -1048,8 +1060,15 @@ Les despeses de funcionament, desenvolupament i continguts es financen exclusiva
   <string name="offline" comment="status of a user">fora de línia</string>
   <string name="search">Cerca</string>
   <string name="clearSearch">Neteja la cerca</string>
+  <string name="searchInX">Cerca a \"%s\"</string>
   <string name="thereAreNoResultsForX">No hi ha resultats per \"%s\"</string>
   <string name="tags">Etiquetes</string>
   <string name="enPassant">Captura al pas</string>
   <string name="settings">Configuració</string>
+  <string name="verifyingYourDevice">Verificant el teu dispositiu...</string>
+  <string name="chessOpenings">Obertures d\'escacs</string>
+  <string name="boards">Taulers</string>
+  <string name="write">Escriure</string>
+  <string name="preview">Previsualització</string>
+  <string name="done">Fet</string>
 </resources>

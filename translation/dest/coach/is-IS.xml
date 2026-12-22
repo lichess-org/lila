@@ -24,7 +24,6 @@
   <string name="teachingMethod">Kennsluaðferð</string>
   <string name="publicStudies">Opinberar stúderingar</string>
   <string name="youtubeVideos">YouTube-myndbönd</string>
-  <string name="allCountries">Öll lönd</string>
   <string name="lastLogin">Siðasta innskráning</string>
   <string name="lichessRating">Skákstig á Lichess</string>
 </resources>

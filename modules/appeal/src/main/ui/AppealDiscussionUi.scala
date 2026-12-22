@@ -3,10 +3,10 @@ package ui
 
 import play.api.data.Form
 
+import lila.core.config.NetDomain
+import lila.core.userId.ModId
 import lila.ui.*
 import lila.ui.ScalatagsTemplate.{ *, given }
-import lila.core.userId.ModId
-import lila.core.config.NetDomain
 
 case class ModData(
     mod: Me,
@@ -23,30 +23,32 @@ final class AppealDiscussionUi(helpers: Helpers, ui: AppealUi)(using NetDomain):
   import helpers.{ *, given }
 
   def userForm(topic: AppealTopic, form: Form[?], isNew: Boolean)(using Translate) =
-    form3.fieldset(if isNew then "Create an appeal" else "Add something to the appeal", toggle = false.some)(
-      cls := "form-toggle"
-    ):
-      postForm(st.action := routes.Appeal.post(topic))(
-        form3.globalError(form),
-        form3.group(
-          form("text"),
-          "",
-          help = frag("Please be concise. Maximum 1000 chars.").some
-        )(f =>
-          form3.textarea(f)(
-            rows := 6,
-            maxlength := Appeal.maxLength * 1.1
-          )
-        )(cls := "appeal-textarea"),
-        form3.action(form3.submit(trans.site.send()))
-      )
+    val formContent = postForm(st.action := routes.Appeal.post(topic))(
+      form3.globalError(form),
+      form3.group(
+        form("text"),
+        "",
+        help = frag("Please be concise. Maximum 1000 chars.").some
+      )(f =>
+        form3.textarea(f)(
+          rows := 6,
+          maxlength := Appeal.maxLength * 1.1
+        )
+      )(cls := "appeal-textarea"),
+      form3.action(form3.submit(trans.site.send()))
+    )
+    if isNew then formContent
+    else form3.fieldset("Add something to the appeal", toggle = false.some)(cls := "form-toggle")(formContent)
 
   def userShow(status: UserStatus, appeal: Appeal, form: Form[?], appeals: List[Appeal])(using Context, Me) =
     ui.page("Appeal"):
       main(cls := "page-small appeal")(
         div(cls := "box box-pad")(
           h1(cls := "box__top")(
-            div(cls := "title")(span(cls := "appeal-topic")(appeal.topic.key), " Appeal in progress")
+            div(cls := "title")(
+              span(cls := "appeal-topic")(topicLabel(appeal.topic)),
+              " Appeal in progress"
+            )
           ),
           AppealTopicApi
             .markMsg(status, appeal.topic)
@@ -63,14 +65,7 @@ final class AppealDiscussionUi(helpers: Helpers, ui: AppealUi)(using NetDomain):
                 appeal.isUnread.option(p(cls := "line-center-text")("Please wait for a moderator to reply.")),
                 userForm(appeal.topic, form, isNew = false)
               )
-          ),
-          appeal.isOpen.option:
-            postForm(cls := "appeal__withdraw", action := routes.Appeal.withdraw(appeal.topic))(
-              submitButton(
-                cls := "button button-red button-empty yes-no-confirm",
-                title := "Withdraw this appeal? This cannot be undone."
-              )("Withdraw appeal")
-            )
+          )
         ),
         userInactiveAppeals(appeals.filter(_ != appeal))
       )
@@ -79,6 +74,28 @@ final class AppealDiscussionUi(helpers: Helpers, ui: AppealUi)(using NetDomain):
     appeal.closedUntil.fold(frag("This appeal is now closed")): until =>
       frag("Appeal paused until ", showDate(until))
   )
+
+  private def renderAccountsDisclosure(accounts: AccountsDisclosure) =
+    def row(label: String, value: Frag) =
+      div(cls := "appeal__accounts__row")(
+        span(cls := "appeal__accounts__label")(label),
+        div(cls := "appeal__accounts__value")(value)
+      )
+    div(cls := "appeal__accounts")(
+      h3("Declared accounts"),
+      row(
+        "Additional accounts",
+        if accounts.onlyThisAccount then "None (only this account)"
+        else
+          accounts.otherUsernames.fold(em("None listed")):
+            pre(cls := "appeal__accounts__text")(_)
+      ),
+      accounts.moreForgotten.option:
+        row("", "Has additional accounts but has forgotten their usernames")
+      ,
+      accounts.household.map: household =>
+        row("Household accounts", pre(cls := "appeal__accounts__text")(household))
+    )
 
   private def userAppealMessages(appeal: Appeal)(using Context) =
     appeal.msgs.map: msg =>
@@ -90,6 +107,9 @@ final class AppealDiscussionUi(helpers: Helpers, ui: AppealUi)(using NetDomain):
         div(cls := "appeal__msg__text")(richText(msg.text, expandImg = false))
       )
 
+  private def topicLabel(topic: AppealTopic)(using Me): String =
+    if Granter(_.Appeals) then topic.key else AppealTopicApi.userLabel(topic)
+
   def userInactiveAppeals(appeals: List[Appeal])(using Context, Me) =
     appeals
       .sortBy(_.updatedAt)
@@ -99,7 +119,7 @@ final class AppealDiscussionUi(helpers: Helpers, ui: AppealUi)(using NetDomain):
         div(cls := "box box-pad appeal-closed")(
           div(cls := "box__top")(
             h1(
-              span(cls := "appeal-topic")(appeal.topic.key),
+              span(cls := "appeal-topic")(topicLabel(appeal.topic)),
               nbsp,
               titleTag:
                 if appeal.isClosed then
@@ -139,6 +159,7 @@ final class AppealDiscussionUi(helpers: Helpers, ui: AppealUi)(using NetDomain):
             )
           ),
           div(cls := "mod-zone mod-zone-full none"),
+          appeal.accounts.map(renderAccountsDisclosure),
           otherUsers(cls := "mod-zone communication__logins"),
           div(cls := "body")(
             appeal.msgs.map: msg =>

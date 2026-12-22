@@ -5,7 +5,7 @@ export type TreeNodeId = string;
 export type TreePath = string;
 
 interface ClientEvalBase extends EvalScore {
-  bestmove?: Uci;
+  bestmove?: Uci | '(none)';
   ponder?: Uci;
   fen: FEN;
   depth: number;
@@ -15,10 +15,12 @@ interface ClientEvalBase extends EvalScore {
 export interface CloudEval extends ClientEvalBase {
   cloud: true;
   millis?: undefined;
+  engineId?: string;
 }
 export interface LocalEval extends ClientEvalBase {
   cloud?: false;
   millis: number;
+  engineId: string;
 }
 export type ClientEval = CloudEval | LocalEval;
 
@@ -51,6 +53,7 @@ export interface TreeNodeBase {
   uci?: Uci;
   fen: FEN;
   comments?: TreeComment[];
+  startingComments?: TreeComment[];
   gamebook?: Gamebook;
   threat?: LocalEval;
   ceval?: ClientEval;
@@ -110,6 +113,7 @@ export interface TreeComment {
         name: string;
       };
   text: string;
+  comp?: boolean;
 }
 
 export interface Gamebook {
@@ -122,6 +126,7 @@ export type GlyphId = number;
 
 export interface Glyph {
   id: GlyphId;
+  comp?: boolean;
   name: string;
   symbol: string;
 }

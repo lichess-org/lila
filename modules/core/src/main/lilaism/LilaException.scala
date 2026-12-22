@@ -10,7 +10,7 @@ trait LilaException extends Exception:
 trait LilaExceptionNoStack extends LilaException:
   override def fillInStackTrace(): Throwable = this
 
-case class LilaInvalid(message: String) extends LilaException
+case class LilaInvalid(message: String) extends LilaExceptionNoStack
 case class LilaNoStackTrace(message: String) extends LilaExceptionNoStack
 
 object LilaException:

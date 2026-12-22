@@ -25,7 +25,6 @@
   <string name="cantChangeMore">Не можеме да смениме ништо повеќе од големината на знаците. Од технички причини, тоа е невозможно.</string>
   <string name="orCloseAccount">Меѓутоа, можете да ја затворите постоечката сметка и да создадете нова.</string>
   <string name="wantClearHistory">Сакам да ја избришам мојата историја или мојот рејтинг</string>
-  <string name="cantClearHistory">Не е возможно да ја избришете вашата историја на партии, загатки, или рејтинг.</string>
   <string name="wantReport">Сакам да пријавам играч</string>
   <string name="toReportAPlayerUseForm">За да пријавите играч, користете го формуларот за пријава</string>
   <string name="youCanAlsoReachReportPage">На страната можете да стигнете и преку кликање на %s копчето на нивниот профил.</string>
@@ -54,14 +53,12 @@
   <string name="ratedGame">Потврдете дека сте играле рангирана партија. Пријателските партии не влијаат на рејтингот на играчите.</string>
   <string name="botRatingAbuse">Во одредени околности кога се игра рангирана игра против компјутер, може да не се доделат поени доколку се утврди дека играчот ја злоупотребува играта за рејтинг поени.</string>
   <string name="errorPage">Страна за грешка</string>
-  <string name="reportErrorPage">Ако ја имате добиено страната за грешка, може да пријавите:</string>
   <string name="banAppeal">Жалба за забрана или ограничување на IP адресата</string>
   <string name="engineAppeal">Ознака за мамење или користење компјутерска помош</string>
   <string name="sendAppealTo">Може да се пожалите на %s.</string>
   <string name="falsePositives">Лажни резултати на нашата анализа понекогаш се случуваат, и ве молиме простете ни.</string>
   <string name="ifLegit">Ако вашата жалба е легитимна, веднаш ќе ја тргнеме забраната.</string>
   <string name="accountLost">Но, ако навистина сте користеле компјутерска помош, макар и еднаш, тогаш вашата сметка е загубена.</string>
-  <string name="doNotDeny">Не одрекувајте дека сте мамеле. За да ви биде дозволено да создадете нова сметка, признајте што сте направиле, и покажете дека разбирате како сте згрешиле.</string>
   <string name="otherRestriction">Некое друго ограничување</string>
   <string name="collaboration">Соработка - правна и комерцијална</string>
   <string name="monetizing">Монетизација на Lichess</string>

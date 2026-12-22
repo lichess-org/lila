@@ -10,4 +10,9 @@
   <string name="downloadOnGooglePlay">Baixar pelo Google Play</string>
   <string name="downloadOnFdroid">Baixar pelo F-Droid</string>
   <string name="lichessMobileScreen" comment="Alt text for screenshot of the Lichess mobile app">Tela do Lichess para celular</string>
+  <string name="fullyFeatured">Cheio de recursos</string>
+  <string name="phoneAndTablet">Celular e tablet</string>
+  <string name="correspondenceChess">Xadrez por correspondência</string>
+  <string name="unlimitedPuzzles">Problemas Ilimitados</string>
+  <string name="gameAnalysis">Análise da partida</string>
 </resources>

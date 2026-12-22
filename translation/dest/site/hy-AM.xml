@@ -125,25 +125,13 @@
   <string name="blunder">Վրիպում</string>
   <string name="mistake">Սխալ</string>
   <string name="inaccuracy">Անճշտություն</string>
-  <plurals name="nbBlunders">
-    <item quantity="one">%s վրիպում</item>
-    <item quantity="other">%s վրիպում</item>
-  </plurals>
   <plurals name="numberBlunders">
     <item quantity="one">%s Վրիպում</item>
     <item quantity="other">%s Վրիպում</item>
   </plurals>
-  <plurals name="nbMistakes">
-    <item quantity="one">%s սխալ</item>
-    <item quantity="other">%s սխալ</item>
-  </plurals>
   <plurals name="numberMistakes">
     <item quantity="one">%s Սխալ</item>
     <item quantity="other">%s Սխալ</item>
-  </plurals>
-  <plurals name="nbInaccuracies">
-    <item quantity="one">%s անճշտություն</item>
-    <item quantity="other">%s անճշտություն</item>
   </plurals>
   <plurals name="numberInaccuracies">
     <item quantity="one">%s Անճշտություն</item>
@@ -199,17 +187,21 @@
   <string name="correspondence">Նամակագրական</string>
   <string name="daysPerTurn">Օրեր քայլի համար</string>
   <string name="oneDay">Մեկ օր</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s օր</item>
-    <item quantity="other">%s օր</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s վայրկյան</item>
+    <item quantity="other">%s վարկյաններ</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s րոպե</item>
+    <item quantity="other">%s րոպե</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s ժամ</item>
     <item quantity="other">%s ժամ</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s րոպե</item>
-    <item quantity="other">%s րոպե</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s օր</item>
+    <item quantity="other">%s օր</item>
   </plurals>
   <string name="time">Ժամանակ</string>
   <string name="rating">Վարկանիշ</string>
@@ -242,7 +234,6 @@
   <string name="emailSent">Մենք նամակ ենք ուղարկել %s հասցեին:</string>
   <string name="emailCanTakeSomeTime">Հասնելու համար կարող է որոշ ժամանակ պահանջվել։</string>
   <string name="refreshInboxAfterFiveMinutes">Սպասեք 5 րոպե և թարմացրեք Ձեր էլփոստի մուտքային արկղը։</string>
-  <string name="checkSpamFolder">Ստուգեք նաև սպամի պանակը, նամակը կարող է հայտնվել այնտեղ: Եթե ​​այդպես է, այն նշեք որպես ոչ սպամ:</string>
   <string name="accountConfirmed">%s օգտատերը հաջողությամբ հաստատվել է:</string>
   <string name="accountCanLogin">Դուք կարող եք մուտք գործել հենց հիմա որպես %s:</string>
   <string name="accountConfirmationEmailNotNeeded">Ձեզ անհրաժեշտ չէ հաստատման նամակ։</string>
@@ -265,8 +256,6 @@
   </plurals>
   <string name="ok">Լավ</string>
   <string name="cancel">Հերքել</string>
-  <string name="whiteTimeOut">Սպիտակների ժամանակը սպառվեց</string>
-  <string name="blackTimeOut">Սևերի ժամանակը սպառվեց</string>
   <string name="drawOfferSent">Ոչ-ոքի առաջարկը ուղարկված է</string>
   <string name="drawOfferAccepted">Ոչ-ոքի առաջարկը ընդունվել է</string>
   <string name="whiteOffersDraw">Սպիտակներն առաջարկում են ոչ-ոքի</string>
@@ -397,7 +386,6 @@
   <string name="apply">Կիրառել</string>
   <string name="save">Պահպանել</string>
   <string name="leaderboard">Առաջատարներ</string>
-  <string name="screenshotCurrentPosition">Ստանալ այս դիրքի սքրինշոթը</string>
   <string name="gameAsGIF">Պարտիան GIF ձևաչափով</string>
   <string name="pasteTheFenStringHere">տեղադրել FEN տեքստը այստեղ</string>
   <string name="pasteThePgnStringHere">տեղադրել PGN-տողը այստեղ</string>
@@ -452,7 +440,6 @@
   <string name="openTournaments">Բաց մրցաշարեր</string>
   <string name="duration">Տևողություն</string>
   <string name="winner">Հաղթող</string>
-  <string name="createANewTournament">Ստեղծել նոր մրցաշար</string>
   <string name="tournamentCalendar">Մրցաշարի օրացույց</string>
   <string name="conditionOfEntry">Մուտքի պահանջներ՝</string>
   <string name="advancedSettings">Ընդլայնված կարգավորումներ</string>
@@ -504,7 +491,6 @@
   <string name="oneUrlPerLine">Տողում՝ մեկ URL։</string>
   <string name="inlineNotation">Տողային նոտագրություն</string>
   <string name="makeAStudy">Պահպանելու և կիսվելու համար դիտարկեք ստուդիա ստեղծելու հնարավորությունը։</string>
-  <string name="clearSavedMoves">Մաքրել քայլերը</string>
   <string name="previouslyOnLichessTV">Նախորդները Lichess TV-ով</string>
   <string name="onlinePlayers">Առցանց խաղացողներ</string>
   <string name="activePlayers">Ակտիվ խաղացողներ</string>
@@ -540,11 +526,9 @@
   <string name="reportAUser">Հաղորդել օգտատիրոջ մասին</string>
   <string name="user">Օգտատեր</string>
   <string name="reason">Պատճառ</string>
-  <string name="whatIsIheMatter">Ի՞նչ է պատահել</string>
   <string name="cheat">խաբեբա</string>
   <string name="troll">Թրոլինգ</string>
   <string name="other">այլ</string>
-  <string name="error.provideOneCheatedGameLink">Խնդրում ենք ավելացնել առնվազն մեկ խաղի հղում, որտեղ ձեր կարծիքով խախտվել են կանոնները:</string>
   <string name="by">ըստ %s</string>
   <string name="importedByX">Ներմուծվել է %s-ի կողմից</string>
   <string name="thisTopicIsNowClosed">Այս թեման այժմ փակ է։</string>
@@ -626,8 +610,6 @@
   <string name="onlyFriends">Միայն ընկերները</string>
   <string name="menu">Մենյու</string>
   <string name="castling">Փոխատեղում</string>
-  <string name="whiteCastlingKingside">Սպիտակները O-O</string>
-  <string name="blackCastlingKingside">Սևերը O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s հաղորդագրություն ֆորումում</item>
     <item quantity="other">%s հաղորդագրություն ֆորումում</item>
@@ -652,7 +634,6 @@
   <string name="hostColorX">Խաղաշար անցկացնողի գույնը` %s</string>
   <string name="yourPendingSimuls">Ձեր առաջիկա խաղաշարերը</string>
   <string name="createdSimuls">Վերջերս ստեղծված խաղաշարեր</string>
-  <string name="hostANewSimul">Ստեղծել նոր խաղաշար</string>
   <string name="signUpToHostOrJoinASimul">Գրանցվեք՝ խաղաշար կազմակերպելու կամ դրան միանալու համար</string>
   <string name="noSimulFound">Խաղաշարը չի գտնվել</string>
   <string name="noSimulExplanation">Այդ միաժամանակյա խաղաշարը գոյություն չունի։</string>
@@ -663,11 +644,9 @@
   <string name="aboutSimulRules">Երբ սկսվում է միաժամանակյա խաղաշարը, յուրաքանչյուր խաղացող սկսում է պարտիան խաղաշարն անցկացնողի հետ, որը խաղում է սպիտակներով։ Խաղաշարն ավարտվում է, երբ խաղացվում են բոլոր պարտիաները։</string>
   <string name="aboutSimulSettings">Միաժամանակյա խաղաշարերը չեն ենթադրում վարկանիշային պարտիաներ։ Վերախաղարկումները, քայլերի չեղարկումները և ժամանակի հավելումները արգելված են։</string>
   <string name="create">Ստեղծել</string>
-  <string name="whenCreateSimul">Եթե ստեղծեք միաժամանակյա խաղաշար, ստիպված կլինեք խաղալու միաժամանակ մի քանի խաղացողի դեմ։</string>
   <string name="simulVariantsHint">Եթե ընտրեք խաղի մի քանի տարբերակ, յուրաքանչյուր խաղացող կընտրի դրանցից այն մեկը, որը կցանկանա խաղալ ձեզ հետ։</string>
   <string name="simulClockHint">Ֆիշերի ժամացույցի կարգավորումներ։ Որքան շատ մրցակից ունենաք, այնքան շատ ժամանակ ձեզ պետք կգա։</string>
   <string name="simulAddExtraTime">Պարտիաներում մտորելու համար դուք կարող եք ստանալ լրացուցիչ ժամանակ։</string>
-  <string name="simulHostExtraTime">Խաղաշար անցկացնողի լրացուցիչ ժամանակը</string>
   <string name="simulAddExtraTimePerPlayer">Ձեր ժամացույցի վրա ավելացրեք մեկնարկային ժամանակը յուրաքանչյուր խաղացողի համար, ով մուտք է գործել Ձեր միաժամանակյա խաղի նստաշրջան:</string>
   <string name="simulHostExtraTimePerPlayer">Յուրաքանչյուր խաղացողի համար նստաշրջանի ժամանակի լրացում</string>
   <string name="lichessTournaments">Lichess մրցաշարեր</string>
@@ -749,7 +728,6 @@
   <string name="background">Ֆոն</string>
   <string name="light">Բաց</string>
   <string name="dark">Մուգ</string>
-  <string name="transparent">Թափանցիկ</string>
   <string name="deviceTheme">Սարքի թեման</string>
   <string name="backgroundImageUrl">Հետնաշերտի պատկերի հղում`</string>
   <string name="pieceSet">Խաղաքարերի ձևավորումը</string>
@@ -767,7 +745,6 @@
   <string name="custom">Սեփական խաղ</string>
   <string name="notifications">Ծանուցումներ</string>
   <string name="notificationsX">Ծանուցումներ: %1$s</string>
-  <string name="perfRatingX">Վարկանիշ՝ %s</string>
   <plurals name="nbSecondsToPlayTheFirstMove">
     <item quantity="one">%s վայրկյան առաջին քայլի համար</item>
     <item quantity="other">%s վայրկյան առաջին քայլի համար</item>
@@ -807,10 +784,6 @@
   <string name="reviewWhiteMistakes">Վերլուծել սպիտակների սխալները</string>
   <string name="reviewBlackMistakes">Վերլուծել սևերի սխալները</string>
   <string name="advantage">Առավելություն</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s վայրկյան</item>
-    <item quantity="other">%s վարկյաններ</item>
-  </plurals>
   <string name="opening">Սկզբնախաղ</string>
   <string name="middlegame">Միջնախաղ</string>
   <string name="endgame">Վերջնախաղ</string>
@@ -910,7 +883,6 @@
   <string name="noChat">Առանց զրուցարանի</string>
   <string name="onlyTeamLeaders">Միայն թիմի կազմակերպիչները</string>
   <string name="onlyTeamMembers">Միայն թիմի անդամները</string>
-  <string name="navigateMoveTree">Անցում ըստ քայլերի</string>
   <string name="mouseTricks">Շարժումներ մկնիկով</string>
   <string name="toggleLocalAnalysis">Միացնել համակարգչային վերլուծությունը</string>
   <string name="toggleAllAnalysis">Փոխել համակարգչային վերլուծության բոլոր եղանակները</string>
@@ -932,6 +904,4 @@
   <string name="switchSides">Փոխել կողմը</string>
   <string name="closingAccountWithdrawAppeal">Ձեր մասնակցային հաշվի փակումը կչեղարկի Ձեր դիմումը</string>
   <string name="ourEventTips">Մեր խորհուրդները միջոցառումներ կազմակերպելու հարցում</string>
-  <string name="lichessPatronInfo">Lichess-ը բարեգործական կազմակերպություն է, որը տրամադրում է բաց նախնական կոդով ազատ և անվճար ծրագրային ապահովում։
-Օպերացիոն բոլոր ծախսերը, մշակումները և կոնտենտը ֆինանսավորվում են բացառապես օգտատերերի նվիրաբերությունների հաշվին։</string>
 </resources>

@@ -113,7 +113,7 @@
   <string name="intermediate">متوسط</string>
   <string name="boardSetup">بَرپایِشِ تخته</string>
   <string name="howTheGameStarts">بازی چگونه می‌آغازد</string>
-  <string name="boardSetupIntro">دو لشکر باهم رودررو می‌شوند و آماده نَبَردند.</string>
+  <string name="boardSetupIntro">دو ارتش باهم رودررو می‌شوند و آماده نَبَردند.</string>
   <string name="thisIsTheInitialPosition">این وضعیت آغازینِ هر
 بازی شطرنج است!
 برای ادامه حرکتی کنید.</string>
@@ -131,6 +131,7 @@
 برای ادامه حرکتی کنید.</string>
   <string name="boardSetupComplete">شادبادش! شما می‌دانید چطور میزِ شطرنج را بچینید.</string>
   <string name="castling">قلعه‌روی</string>
+  <string name="enPassant">گرفتن هنگامِ عبور</string>
   <string name="theSpecialKingMove">حرکت ویژه شاه</string>
   <string name="castlingIntro">شاه‌تان را جای امنی ببرید و رخ‌تان را برای حمله به پا دارید!</string>
   <string name="castleKingSide">برای قلعه‌ی کوچک
@@ -208,7 +209,7 @@
   <string name="whatNext">گام بعدی چیست؟</string>
   <string name="youKnowHowToPlayChess">اکنون شما می دانید چطور شطرنج بازی کنید, تبریک می گوییم! ایا می خواهید تبدیل به یک بازیکن قوی شوید؟</string>
   <string name="register">نام نویسی</string>
-  <string name="getAFreeLichessAccount">گرفتن یک حساب Lichess رایگان</string>
+  <string name="getAFreeLichessAccount">گرفتن حساب رایگانِ Lichess</string>
   <string name="practice">تمرین</string>
   <string name="learnCommonChessPositions">یادگیریِ وضعیت‌های رایج شطرنج</string>
   <string name="puzzles">معماها</string>

@@ -25,7 +25,6 @@
   <string name="cantChangeMore">Non possiamo cambiare altro oltre alle maiuscole/minuscole. Per motivi tecnici, è assolutamente impossibile.</string>
   <string name="orCloseAccount">Tuttavia, puoi eliminare il tuo account corrente e crearne uno nuovo.</string>
   <string name="wantClearHistory">Voglio cancellare la mia cronologia o il mio punteggio</string>
-  <string name="cantClearHistory">Non è possibile cancellare la cronologia delle partite, la cronologia dei problemi né i punteggi.</string>
   <string name="wantReport">Voglio segnalare un giocatore</string>
   <string name="toReportAPlayerUseForm">Per segnalare un giocatore, usa il modulo di segnalazione</string>
   <string name="youCanAlsoReachReportPage">Puoi raggiungere quella pagina anche cliccando sul pulsante %s segnala in una pagina di profilo.</string>
@@ -54,7 +53,6 @@
   <string name="ratedGame">Assicurati di aver giocato a un gioco classificato. Le partite occasionali non influenzano il rating dei giocatori.</string>
   <string name="botRatingAbuse">In certe circostanze giocando contro un profilo bot, un gioco valutato potrebbe non ricompensare punti se è determinato che il giocatore stia abusando del bot per i punti di valutazione.</string>
   <string name="errorPage">Pagina di errore</string>
-  <string name="reportErrorPage">Se hai riscontrato una pagina di errore, puoi segnalarla:</string>
   <string name="learnHowToMakeBroadcasts">Impara come fare le tue trasmissioni su Lichess</string>
   <string name="banAppeal">Reclamo per un ban o una restrizione IP</string>
   <string name="engineAppeal">Motore o cheat mark</string>
@@ -62,7 +60,6 @@
   <string name="falsePositives">Talvolta si verificano falsi positivi, e ce ne dispiace.</string>
   <string name="ifLegit">Se il tuo ricorso è legittimo, sospenderemo il ban il prima possibile.</string>
   <string name="accountLost">Tuttavia, se hai effettivamente utilizzato l\'assistenza del motore, anche solo una volta, il tuo account purtroppo va perso.</string>
-  <string name="doNotDeny">Non negare di aver imbrogliato. Se vuoi essere autorizzato a creare un nuovo account, devi solo ammettere ciò che hai fatto, e mostrare che hai capito che era un errore.</string>
   <string name="otherRestriction">Altre restrizioni</string>
   <string name="collaboration">Collaborazione, legale, commerciale</string>
   <string name="monetizing">Monetizzando Lichess</string>

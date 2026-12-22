@@ -24,6 +24,5 @@
   <string name="teachingMethod">教學方法</string>
   <string name="publicStudies">公開研究</string>
   <string name="youtubeVideos">在 Youtube 上的影片</string>
-  <string name="allCountries">所有國家和地區</string>
   <string name="lichessRating">Lichess 評分</string>
 </resources>

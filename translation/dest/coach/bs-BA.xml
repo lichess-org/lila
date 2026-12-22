@@ -24,7 +24,6 @@
   <string name="teachingMethod">Metodologija predavanja</string>
   <string name="publicStudies">Javne studije</string>
   <string name="youtubeVideos">Youtube videozapisi</string>
-  <string name="allCountries">Sve zemlje</string>
   <string name="lastLogin">Posljednja prijava</string>
   <string name="lichessRating">Lichess ocjena</string>
 </resources>

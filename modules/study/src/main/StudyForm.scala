@@ -7,7 +7,7 @@ import play.api.data.*
 import play.api.data.Forms.*
 import play.api.data.format.Formatter
 
-import lila.common.Form.{ cleanNonEmptyText, defaulting, formatter, into, typeIn, tagifyValues, given }
+import lila.common.Form.{ cleanNonEmptyText, defaulting, formatter, into, tagifyValues, typeIn, given }
 import lila.core.study.Visibility
 
 object StudyForm:
@@ -37,7 +37,7 @@ object StudyForm:
       sticky: Option[Boolean],
       description: Option[Boolean]
   ):
-    def studyName = StudyName(lila.common.String.fullCleanUp(name).take(100))
+    def studyName = StudyName.from(lila.common.String.fullCleanUp(name).take(100).nonEmptyOption)
     def settings = Settings(computer, explorer, cloneable, shareable, chat, sticky | true, ~description)
 
   val form: Form[FormData] = Form:

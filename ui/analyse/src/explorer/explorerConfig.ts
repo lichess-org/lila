@@ -2,19 +2,28 @@ import { opposite } from '@lichess-org/chessground/util';
 import { h, type VNode } from 'snabbdom';
 
 import { myUsername, type Prop, prop } from 'lib';
+import { capitalize } from 'lib/game';
 import perfIcons from 'lib/game/perfIcons';
 import { licon } from 'lib/licon';
 import { storedProp, storedJsonProp, type StoredProp, storedStringProp } from 'lib/storage';
-import { type Dialog, snabDialog, bind, dataIcon, icon, onInsert } from 'lib/view';
+import { snabDialog, bind, dataIcon, icon, onInsert } from 'lib/view';
 import { userComplete } from 'lib/view/userComplete';
 
 import type AnalyseCtrl from '../ctrl';
 import { ucfirst } from './explorerUtil';
 import type { ExplorerDb, ExplorerSpeed, ExplorerMode } from './interfaces';
 
-const allSpeeds: ExplorerSpeed[] = ['ultraBullet', 'bullet', 'blitz', 'rapid', 'classical', 'correspondence'];
-const allModes: ExplorerMode[] = ['casual', 'rated'];
-const allRatings = [400, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2500];
+export const allSpeeds: ExplorerSpeed[] = [
+  'ultraBullet',
+  'bullet',
+  'blitz',
+  'rapid',
+  'classical',
+  'correspondence',
+];
+export const broadcastsSpeeds: ExplorerSpeed[] = ['bullet', 'blitz', 'rapid', 'classical'];
+export const allModes: ExplorerMode[] = ['casual', 'rated'];
+export const allRatings = [400, 1000, 1200, 1400, 1600, 1800, 2000, 2200, 2500];
 const minYear = 1952;
 
 type Month = string;
@@ -32,7 +41,6 @@ export interface ExplorerConfigData {
   mode: Prop<ExplorerMode[]>;
   byDbData: ByDbSettings;
   playerName: {
-    open: Prop<boolean>;
     value: StoredProp<string>;
     previous: Prop<string[]>;
   };
@@ -56,7 +64,10 @@ export class ExplorerConfigCtrl {
     this.participants = [root.data.player.user?.username, root.data.opponent.user?.username].filter(
       name => name && name !== this.myName,
     );
-    if (variant === 'standard') this.allDbs.unshift('masters');
+    if (variant === 'standard') {
+      this.allDbs.unshift('masters');
+      this.allDbs.push('broadcasts');
+    }
     const byDbData = {} as ByDbSettings;
     for (const db of this.allDbs) {
       byDbData[db] = {
@@ -73,7 +84,6 @@ export class ExplorerConfigCtrl {
       mode: storedJsonProp<ExplorerMode[]>('explorer.mode', () => allModes),
       byDbData,
       playerName: {
-        open: prevData?.playerName.open || prop(false),
         value: storedStringProp('analyse.explorer.player.name', this.myName || ''),
         previous: storedJsonProp<string[]>('explorer.player.name.previous', () => []),
       },
@@ -136,17 +146,24 @@ export class ExplorerConfigCtrl {
   fullHouse = () =>
     this.data.byDb().since() <= `${minYear}-01` &&
     (!this.data.byDb().until() || new Date().toISOString().slice(0, 7) <= this.data.byDb().until()) &&
-    (this.data.db() === 'masters' || this.data.speed().length === allSpeeds.length) &&
-    (this.data.db() !== 'lichess' || this.data.rating().length === allRatings.length) &&
+    (this.data.db() === 'masters' ||
+      (this.data.db() === 'broadcasts'
+        ? broadcastsSpeeds.every(s => this.data.speed().includes(s))
+        : this.data.speed().length === allSpeeds.length)) &&
+    (!['lichess', 'broadcasts'].includes(this.data.db()) ||
+      this.data.rating().length === allRatings.length) &&
     (this.data.db() !== 'player' || this.data.mode().length === allModes.length);
 }
 
+const dbViews: Record<ExplorerDb, (ctrl: ExplorerConfigCtrl) => VNode> = {
+  masters: ctrl => masterDb(ctrl),
+  lichess: ctrl => lichessDb(ctrl),
+  player: ctrl => playerDb(ctrl),
+  broadcasts: ctrl => broadcastsDb(ctrl),
+};
+
 export const view = (ctrl: ExplorerConfigCtrl): VNode[] => [
-  ctrl.data.db() === 'masters'
-    ? masterDb(ctrl)
-    : ctrl.data.db() === 'lichess'
-      ? lichessDb(ctrl)
-      : playerDb(ctrl),
+  (dbViews[ctrl.data.db()] || dbViews.lichess)(ctrl),
   h(
     'section.save',
     h(
@@ -162,7 +179,6 @@ const selectText = 'Select a Lichess player';
 const playerDb = (ctrl: ExplorerConfigCtrl) => {
   const name = ctrl.data.playerName.value();
   return h('div.player-db', [
-    ctrl.data.playerName.open() ? playerModal(ctrl) : undefined,
     h('section.name', [
       h('label', i18n.site.player),
       h('div', [
@@ -171,7 +187,7 @@ const playerDb = (ctrl: ExplorerConfigCtrl) => {
           h(
             `button.player-name${name ? '.active' : ''}`,
             {
-              hook: bind('click', () => ctrl.data.playerName.open(true), ctrl.root.redraw),
+              hook: bind('click', () => playerModal(ctrl)),
               attrs: name ? { title: selectText } : undefined,
             },
             name || selectText,
@@ -183,7 +199,7 @@ const playerDb = (ctrl: ExplorerConfigCtrl) => {
             attrs: dataIcon(licon.ChasingArrows),
             hook: bind('click', ctrl.toggleColor, ctrl.root.redraw),
           },
-          ` ${i18n.site[ctrl.data.color() === 'white' ? 'asWhite' : 'asBlack']}`,
+          ` ${i18n.site[`as${capitalize(ctrl.data.color())}`]}`,
         ),
       ]),
     ]),
@@ -205,37 +221,39 @@ const masterDb = (ctrl: ExplorerConfigCtrl) =>
   ]);
 
 const radioButton =
-  <T>(ctrl: ExplorerConfigCtrl, storage: Prop<T[]>, render?: (t: T) => VNode) =>
+  <T>(ctrl: ExplorerConfigCtrl, storage: Prop<T[]>, render: (t: T) => VNode | string) =>
   (v: T) =>
     h(
       'button',
       {
-        attrs: { 'aria-pressed': `${storage().includes(v)}`, title: render ? ucfirst(String(v)) : '' },
+        attrs: { 'aria-pressed': `${storage().includes(v)}`, title: ucfirst(String(v)) },
         hook: bind('click', _ => ctrl.toggleMany(storage)(v), ctrl.root.redraw),
       },
-      render ? render(v) : i18n(v as string),
+      render(v),
     );
 
 const lichessDb = (ctrl: ExplorerConfigCtrl) =>
-  h('div', [
-    speedSection(ctrl),
-    h('section.rating', [
-      h('label', i18n.site.averageElo),
-      h('div.choices', allRatings.map(radioButton(ctrl, ctrl.data.rating))),
-    ]),
-    monthSection(ctrl),
+  h('div', [speedSection(ctrl), ratingSection(ctrl), monthSection(ctrl)]);
+
+const broadcastsDb = (ctrl: ExplorerConfigCtrl) =>
+  h('div', [speedSection(ctrl, broadcastsSpeeds), ratingSection(ctrl), monthSection(ctrl)]);
+
+const ratingSection = (ctrl: ExplorerConfigCtrl) =>
+  h('section.rating', [
+    h('label', i18n.site.averageElo),
+    h('div.choices', allRatings.map(radioButton(ctrl, ctrl.data.rating, r => r.toString()))),
   ]);
 
-const speedSection = (ctrl: ExplorerConfigCtrl) =>
+const speedSection = (ctrl: ExplorerConfigCtrl, speeds: ExplorerSpeed[] = allSpeeds) =>
   h('section.speed', [
     h('label', i18n.site.timeControl),
-    h('div.choices', allSpeeds.map(radioButton(ctrl, ctrl.data.speed, s => icon(perfIcons[s])()))),
+    h('div.choices', speeds.map(radioButton(ctrl, ctrl.data.speed, s => icon(perfIcons[s])()))),
   ]);
 
 const modeSection = (ctrl: ExplorerConfigCtrl) =>
   h('section.mode', [
     h('label', i18n.site.mode),
-    h('div.choices', allModes.map(radioButton(ctrl, ctrl.data.mode))),
+    h('div.choices', allModes.map(radioButton(ctrl, ctrl.data.mode, m => i18n.site[m]))),
   ]);
 
 const monthInput = (prop: StoredProp<Month>, after: () => Month, redraw: Redraw) => {
@@ -311,11 +329,6 @@ const monthSection = (ctrl: ExplorerConfigCtrl) => {
 };
 
 const playerModal = (ctrl: ExplorerConfigCtrl) => {
-  let dlg: Dialog;
-  const onSelect = (name?: string) => {
-    ctrl.selectPlayer(name);
-    dlg.close();
-  };
   const nameToOptionalColor = (name?: string) => {
     if (!name) return '';
     else if (name === ctrl.myName) return '.button-green';
@@ -324,51 +337,56 @@ const playerModal = (ctrl: ExplorerConfigCtrl) => {
   };
 
   return snabDialog({
+    closeButton: true,
     class: 'explorer__config__player__choice',
-    onClose() {
-      ctrl.data.playerName.open(false);
-      ctrl.root.redraw();
-    },
-    onInsert: dialog => (dlg = dialog).show(),
+    show: true,
     modal: true,
+    noScrollable: true,
     easyClose: 'clickOutside',
-    vnodes: [
-      h('h2', 'Personal opening explorer'),
-      h('div.input-wrapper', [
-        h('input', {
-          attrs: {
-            placeholder: i18n.study.searchByUsername,
-            spellcheck: 'false',
-          },
-          hook: onInsert<HTMLInputElement>(input =>
-            userComplete({ input, focus: true, tag: 'span', onSelect: v => onSelect(v.name) }),
-          ),
-        }),
-      ]),
-      h(
-        'div.previous',
-        [
-          ...new Set([
-            ...(ctrl.myName ? [ctrl.myName] : []),
-            ...ctrl.participants,
-            ...ctrl.data.playerName.previous(),
-          ]),
-        ].map(name =>
-          h('div', { key: name }, [
-            h(
-              `button.button${nameToOptionalColor(name)}`,
-              { hook: bind('click', () => onSelect(name)) },
-              name,
+    render: (redraw, dlg) => {
+      const onSelect = (name?: string) => {
+        ctrl.selectPlayer(name);
+        ctrl.root.redraw();
+        dlg.close();
+      };
+      return [
+        h('h2', 'Personal opening explorer'),
+        h('div.input-wrapper', [
+          h('input', {
+            attrs: {
+              placeholder: i18n.study.searchByUsername,
+              spellcheck: 'false',
+            },
+            hook: onInsert<HTMLInputElement>(input =>
+              userComplete({ input, focus: true, tag: 'span', onSelect: v => onSelect(v.name) }),
             ),
-            name && ctrl.data.playerName.previous().includes(name)
-              ? h('button.remove', {
-                  attrs: dataIcon(licon.X),
-                  hook: bind('click', () => ctrl.removePlayer(name), ctrl.root.redraw),
-                })
-              : null,
-          ]),
+          }),
+        ]),
+        h(
+          'div.previous',
+          [
+            ...new Set([
+              ...(ctrl.myName ? [ctrl.myName] : []),
+              ...ctrl.participants,
+              ...ctrl.data.playerName.previous(),
+            ]),
+          ].map(name =>
+            h('div', { key: name }, [
+              h(
+                `button.button${nameToOptionalColor(name)}`,
+                { hook: bind('click', () => onSelect(name)) },
+                name,
+              ),
+              name && ctrl.data.playerName.previous().includes(name)
+                ? h('button.remove', {
+                    attrs: dataIcon(licon.X),
+                    hook: bind('click', () => ctrl.removePlayer(name), redraw),
+                  })
+                : null,
+            ]),
+          ),
         ),
-      ),
-    ],
+      ];
+    },
   });
 };

@@ -2,7 +2,8 @@ import { frag } from 'lib';
 import { initMiniBoard } from 'lib/view';
 
 export function initModule(): void {
-  if (document.querySelector('#fake-tv, .lobby__tv .mini-game')) return;
+  if (!document.querySelector('main.lobby') || document.querySelector('#fake-tv, .lobby__tv .mini-game'))
+    return;
 
   const ds = document.body.dataset;
   const tv = frag<HTMLElement>($html`
@@ -11,7 +12,7 @@ export function initModule(): void {
         <span class="mini-game__user">
           <span class="utitle" title="Candidate Master">CM</span>
           &nbsp;Tester1
-          <img class="uflair" src="${ds.assetUrl}/assets/______4/flair/img/activity.lichess-horsey.webp">
+          <img class="uflair" src="${ds.assetUrl}/assets/______5/flair/img/activity.lichess-horsey.webp">
           <span class="rating">2649</span>
         </span>
         <span class="mini-game__clock mini-game__clock--black clock--run" data-time="60">0:26</span>
@@ -21,7 +22,7 @@ export function initModule(): void {
         <span class="mini-game__user">
           <span class="utitle" title="FIDE Master">FM</span>
           &nbsp;tester2
-          <img class="uflair" src="${ds.assetUrl}/assets/______4/flair/img/activity.lichess-berserk.webp">
+          <img class="uflair" src="${ds.assetUrl}/assets/______5/flair/img/activity.lichess-berserk.webp">
           <span class="rating">2760</span>
         </span>
         <span class="mini-game__clock mini-game__clock--white" data-time="60">0:19</span>

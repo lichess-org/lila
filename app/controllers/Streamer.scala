@@ -4,7 +4,7 @@ import play.api.mvc.*
 
 import lila.app.{ *, given }
 import lila.core.perm.Granter
-import lila.streamer.{ Streamer as StreamerModel, StreamerForm, Platform }
+import lila.streamer.{ Platform, Streamer as StreamerModel, StreamerForm }
 
 final class Streamer(env: Env, apiC: => Api) extends LilaController(env):
 
@@ -25,17 +25,18 @@ final class Streamer(env: Env, apiC: => Api) extends LilaController(env):
   def live = apiC.ApiRequest:
     env.api.mobile.featuredStreamers.map(apiC.toApiResult)
 
-  def show(username: UserStr, redirect: Boolean) = Open:
+  def show(username: UserStr, redirect: Boolean) = Open: ctx ?=>
     Found(api.forSubscriber(username)): s =>
       WithVisibleStreamer(s):
+        val liveStreamer = env.streamer.liveApi.of(s)
         redirect
-          .so(env.streamer.liveApi.of(s).map(_.stream.flatMap(_.redirectToLiveUrl)))
+          .so(liveStreamer.map(_.stream.flatMap(_.redirectToLiveUrl)))
           .flatMap:
             case Some(url) => Redirect(url.value)
             case None =>
               for
-                sws <- env.streamer.liveApi.of(s)
-                activity <- env.activity.read.recentAndPreload(sws.user)
+                sws <- liveStreamer
+                activity <- ctx.isAuth.so(env.activity.read.recentAndPreload(sws.user))
                 perfs <- env.user.perfsRepo.perfsOf(sws.user)
                 page <- renderPage(views.streamer.show(sws, perfs, activity))
               yield Ok(page)
@@ -79,8 +80,8 @@ final class Streamer(env: Env, apiC: => Api) extends LilaController(env):
               .flatMap:
                 case Some(change) =>
                   if change.decline then logApi.streamerDecline(s.user.id, change.reason)
-                  change.list.foreach { logApi.streamerList(s.user.id, _) }
-                  change.tier.foreach { logApi.streamerTier(s.user.id, _) }
+                  change.list.foreach(logApi.streamerList(s.user.id, _))
+                  change.tier.foreach(logApi.streamerTier(s.user.id, _))
                   if data.approval.quick.isDefined
                   then
                     env.streamer.pager.nextRequestId.map: nextId =>
@@ -124,6 +125,9 @@ final class Streamer(env: Env, apiC: => Api) extends LilaController(env):
       for _ <- limit.streamerOnlineCheck(uid -> ctx.ip, rateLimited)(api.forceCheck(uid))
       yield redir.flashSuccess(s"Please wait one minute while we check, then reload the page.")
   }
+
+  def apiChannels = SecuredScoped(_.Streamers):
+    jsToNdJson(env.streamer.repo.approvedChannels)
 
   def onTwitchEventSub = AnonBodyOf(parse.tolerantText): body =>
     env.streamer.twitchApi
@@ -192,7 +196,7 @@ final class Streamer(env: Env, apiC: => Api) extends LilaController(env):
             twitchUser <- oauth.twitchUser(code, redirectUri)
             result <- env.streamer.repo.oauth.linkTwitch(streamer, twitchUser)
           yield Ok
-            .snip(views.streamer.oauth("twitch", redirectUri, Left(result)))
+            .snip(views.streamer.oauth(oauth.popupJson("twitch", Left(result))))
             .discardingCookies(oauth.cookie.unset("twitch"))
       case _ => fuccess(BadRequest)
   }
@@ -206,21 +210,21 @@ final class Streamer(env: Env, apiC: => Api) extends LilaController(env):
   }
 
   def oauthYoutubeRedirect = Auth { _ ?=> me ?=>
-    (get("code"), get("state"), oauth.cookie.get("youtube")) match
-      case (Some(code), Some(state), Some(expected)) if expected == state =>
+    oauth.youtubeRedirect.fold(
+      BadRequest(_),
+      (code, state) =>
         Found(myStreamer): streamer =>
-          val redirectUri = routeUrl(routes.Streamer.oauthYoutubeRedirect)
           for
-            idsMap <- oauth.youtubeChannels(code, redirectUri)
+            idsMap <- oauth.youtubeChannels(code, routeUrl(routes.Streamer.oauthYoutubeRedirect))
             result <- idsMap.keys.toList match
-              case id :: Nil => env.streamer.repo.oauth.linkYoutube(streamer, id).dmap(Left(_))
+              case id :: Nil => api.oauthLinkYoutube(streamer, id).dmap(Left(_))
               case _ =>
                 oauth.youtubeChannelCache.put(state, idsMap)
                 fuccess(Right(idsMap))
-            page = Ok.snip(views.streamer.oauth("youtube", redirectUri, result))
+            page = Ok.snip(views.streamer.oauth(oauth.popupJson("youtube", result)))
           // oauth won't pick the channel, if there's more than one, leave the cookie to do that securely
           yield if result.isLeft then page.discardingCookies(oauth.cookie.unset("youtube")) else page
-      case _ => fuccess(BadRequest)
+    )
   }
 
   def oauthYoutubeChannel(channelId: String) = AuthBody { _ ?=> me ?=>
@@ -228,6 +232,6 @@ final class Streamer(env: Env, apiC: => Api) extends LilaController(env):
       oauth.youtubeChannelCache
         .find(channelId)
         .so: _ =>
-          env.streamer.repo.oauth.linkYoutube(streamer, channelId).map(Ok(_))
+          api.oauthLinkYoutube(streamer, channelId).map(Ok(_))
         .map(_.discardingCookies(oauth.cookie.unset("youtube")))
   }

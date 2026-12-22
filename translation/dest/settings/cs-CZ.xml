@@ -7,4 +7,12 @@
   <string name="cancelKeepAccount">Zrušit a zachovat můj účet</string>
   <string name="closeAccountAreYouSure">Opravdu chcete uzavřít svůj účet?</string>
   <string name="thisAccountIsClosed">Tento účet je zrušen.</string>
+  <string name="wereSorryToSeeYouGo">Je nám líto, že odcházíte.</string>
+  <string name="closeAccountForeverLabel">Uzavřít trvale: znemožnit znovuotevření</string>
+  <string name="closeAccountForeverWarning">Znemožnit pozdější opětovné otevření. Zaškrtnutím tohoto políčka způsobíte, že ani správci Lichess Vám nebudou schopni Váš účet na Vaši žádost opětovně otevřít.</string>
+  <string name="deleteYourAccount">Smazat účet</string>
+  <string name="deleteAccountWarning">Jakmile si zrušíte účet, bude odebrán z Lichess a ani naši správci ho nebudou schopni obnovit.</string>
+  <string name="wouldYouLikeToXInstead" comment="%s is close your account">Chtěli byste namísto toho %s?</string>
+  <string name="closeYourAccount">zavřít účet</string>
+  <string name="deleteAccountConfirmText">Rozumím, že smazané účty nelze obnovit</string>
 </resources>

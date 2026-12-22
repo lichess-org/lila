@@ -6,8 +6,8 @@ import play.api.mvc.Result
 
 import lila.app.{ *, given }
 import lila.appeal.{ Appeal as AppealModel, AppealTopicApi }
-import lila.report.Suspect
 import lila.core.misc.AppealTopic
+import lila.report.Suspect
 
 final class Appeal(env: Env, reportC: => report.Report, userC: => User) extends LilaController(env):
 
@@ -17,12 +17,13 @@ final class Appeal(env: Env, reportC: => report.Report, userC: => User) extends 
     Ok.async(renderAppealOrTree()).map(_.hasPersonalData)
   }
 
-  def landing = Auth { ctx ?=> _ ?=>
-    if ctx.isAppealUser || isGranted(_.Appeals) then
-      FoundPage(env.cms.renderKey("appeal-landing")):
-        views.cms.lone
-      .map(_.hasPersonalData)
-    else notFound
+  def landing = Auth { ctx ?=> me ?=>
+    if isGranted(_.Appeals) then Redirect(routes.Appeal.modQueue)
+    else
+      Found(env.mod.logApi.closedByMod(me)):
+        FoundPage(env.cms.renderKey("appeal-landing")):
+          views.cms.lone
+        .map(_.hasPersonalData)
   }
 
   def closedByTeacher = Auth { ctx ?=> _ ?=>
@@ -33,7 +34,7 @@ final class Appeal(env: Env, reportC: => report.Report, userC: => User) extends 
   }
 
   private def renderAppealOrTree(
-      err: Option[Form[String]] = None
+      err: Option[Form[lila.appeal.AppealForm.Data]] = None
   )(using Context)(using me: Me) = for
     appeals <- env.appeal.api.byTopic(me)
     status <- makeStatus(me)
@@ -47,7 +48,8 @@ final class Appeal(env: Env, reportC: => report.Report, userC: => User) extends 
     playban <- env.playban.api.currentBan(user).dmap(_.isDefined)
     blogHidden <- env.ublog.api.isHiddenWithPosts(user)
     modActions <- env.mod.logApi.recentActionsOf(user.id)
-  yield lila.appeal.UserStatus(user, playban, blogHidden, modActions)
+    modClosed <- env.mod.logApi.closedByMod(user)
+  yield lila.appeal.UserStatus(user, playban, blogHidden, modActions, modClosed)
 
   def post(topic: AppealTopic) = AuthBody { ctx ?=> me ?=>
     for
@@ -57,20 +59,12 @@ final class Appeal(env: Env, reportC: => report.Report, userC: => User) extends 
         if AppealTopicApi.select(status, appeals).exists(_ == topic) then
           bindForm(userForm)(
             err => BadRequest.async(renderAppealOrTree(err.some)),
-            text =>
-              for _ <- env.appeal.api.post(topic, text, muted = appeals.muted)
+            data =>
+              for _ <- env.appeal.api.post(topic, data, appeals)
               yield Redirect(routes.Appeal.home).flashSuccess
           )
         else fuccess(Redirect(routes.Appeal.home).flashFailure("You cannot post an appeal for this topic"))
     yield res
-  }
-
-  def withdraw(topic: AppealTopic) = Auth { _ ?=> me ?=>
-    Found(env.appeal.api.find(me, topic)): appeal =>
-      if !appeal.isOpen then Redirect(routes.Appeal.home)
-      else
-        for _ <- env.appeal.api.withdraw(appeal)
-        yield Redirect(routes.Appeal.home).flashSuccess
   }
 
   def modQueue = Secure(_.Appeals) { ctx ?=> me ?=>
@@ -86,7 +80,7 @@ final class Appeal(env: Env, reportC: => report.Report, userC: => User) extends 
   }
 
   def modHandle(username: UserStr, topic: AppealTopic) = Secure(_.Appeals) { ctx ?=> me ?=>
-    Found(env.user.repo.byId(username)): user =>
+    username.load: user =>
       Found(env.appeal.api.find(user, topic)): appeal =>
         env.report.api.inquiries
           .ongoingAppealOf(user.id)
@@ -175,7 +169,9 @@ final class Appeal(env: Env, reportC: => report.Report, userC: => User) extends 
 
   def sendToZulip(username: UserStr, topic: AppealTopic) = Secure(_.SendToZulip) { _ ?=> _ ?=>
     asMod(username, topic): (_, s) =>
-      for _ <- env.irc.api.userAppeal(s.user.light)
+      for
+        markers <- env.mod.logApi.markers(s.user.id)
+        _ <- env.irc.api.userAppeal(s.user.light, markers)
       yield NoContent
   }
 

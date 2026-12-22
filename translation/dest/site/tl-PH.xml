@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="challengeAFriend" comment="be mindful how 'friend' translates in gendered languages. look for a more neutral term if there's an issue, or base your translation on a different phrase like 'invite to a game'. keep it short and convey the button's meaning without offense.">Hamunin ang kaibigan</string>
+  <string name="playAgainstComputer">Makipaglaro sa kompyuter</string>
+  <string name="gameMode">Mode ng laro</string>
+  <string name="createLobbyGame">Gumawa ng laro sa lobby</string>
   <string name="toInviteSomeoneToPlayGiveThisUrl">Para mag-anyaya ng iba, ibigay itong URL</string>
   <string name="gameOver">Tapos</string>
   <string name="waitingForOpponent">Hinihintay ang Kalaban</string>
@@ -51,6 +55,8 @@
   <string name="blackLeftTheGame">Umalis sa laro ang Itim</string>
   <string name="whiteDidntMove">Hindi gumalaw ang Puti</string>
   <string name="blackDidntMove">Hindi gumalaw ang Itim</string>
+  <string name="whiteAborted">Itinigil ng Puti ang laro</string>
+  <string name="blackAborted">Itinigil ang Itim ang laro</string>
   <string name="requestAComputerAnalysis">Humingi ng pagsusuri ng kompyuter</string>
   <string name="computerAnalysis">Pagsusuri ng kompyuter</string>
   <string name="computerAnalysisAvailable">Magagamit na ang pagsusuri ng Kompyuter</string>
@@ -127,25 +133,13 @@
   <string name="blunder">Pagkakamali</string>
   <string name="mistake">Pagkakamali</string>
   <string name="inaccuracy">Hindi tama</string>
-  <plurals name="nbBlunders">
-    <item quantity="one">%s na malaking pagkakamali</item>
-    <item quantity="other">%s malaking pagkakamali</item>
-  </plurals>
   <plurals name="numberBlunders">
     <item quantity="one">%s Malaking pagkakamali</item>
     <item quantity="other">%s Malaking pagkakamali</item>
   </plurals>
-  <plurals name="nbMistakes">
-    <item quantity="one">%s pagkakamali</item>
-    <item quantity="other">%s pagkakamali</item>
-  </plurals>
   <plurals name="numberMistakes">
     <item quantity="one">%s Pagkakamali</item>
     <item quantity="other">%s Pagkakamali</item>
-  </plurals>
-  <plurals name="nbInaccuracies">
-    <item quantity="one">%s di-pagkakatama</item>
-    <item quantity="other">%s di-pagkakatama</item>
   </plurals>
   <plurals name="numberInaccuracies">
     <item quantity="one">%s Di-pagkakatama</item>
@@ -153,8 +147,12 @@
   </plurals>
   <string name="moveTimes">Mga bilang ng galaw</string>
   <string name="flipBoard">Baligtarin ang board</string>
+  <string name="toggleLocalEngine">I-toggle ang lokal na makina</string>
+  <string name="engineSettings">Mga setting ng makina</string>
+  <string name="engine">Makina</string>
   <string name="threefoldRepetition">Tatlong pag-uulit</string>
   <string name="claimADraw">Magdeklara ng tabla</string>
+  <string name="drawClaimed">Nag-claim ng tabla</string>
   <string name="offerDraw">Mag-alok ng tabla</string>
   <string name="draw">Tabla</string>
   <plurals name="nbPlayers">
@@ -171,7 +169,7 @@
   </plurals>
   <plurals name="ratingXOverYGames">
     <item quantity="one">%1$s marka sa %2$s laro</item>
-    <item quantity="other">%1$s marka sa %2$s mga laro</item>
+    <item quantity="other">%1$s marka sa %2$s (na) laro</item>
   </plurals>
   <plurals name="nbBookmarks">
     <item quantity="one">%s minarkahan sa libro</item>
@@ -202,17 +200,21 @@
   <string name="correspondence">Pagsusulatan</string>
   <string name="daysPerTurn">Araw kada paggalaw</string>
   <string name="oneDay">Isang Araw</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s araw</item>
-    <item quantity="other">%s mga araw</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s segundo</item>
+    <item quantity="other">%s mga segundo</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s minuto</item>
+    <item quantity="other">%s minuto</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s oras</item>
     <item quantity="other">%s mga oras</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minuto</item>
-    <item quantity="other">%s minuto</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s araw</item>
+    <item quantity="other">%s mga araw</item>
   </plurals>
   <string name="time">Oras</string>
   <string name="rating">Marka</string>
@@ -255,8 +257,8 @@
   </plurals>
   <string name="ok">OK</string>
   <string name="cancel">Ikansela</string>
-  <string name="whiteTimeOut">Puti oras na</string>
-  <string name="blackTimeOut">Itim oras na</string>
+  <string name="whiteRanOutOfTime" comment="whiteTimeOut&#10;&#10;Shows when White's time has run out. Is followed by the end condition, for example&#10;'White ran out of time · Draw'">Naubusan na ng oras ang Puti</string>
+  <string name="blackRanOutOfTime" comment="blackTimeOut&#10;&#10;Shows when Black's time has run out. Is followed by the end condition, for example&#10;'Black ran out of time · Draw'">Naubusan na ng oras ang Itim</string>
   <string name="drawOfferSent">Naipadala na ang alok na tabla</string>
   <string name="drawOfferAccepted">Tinanggap ang alok na tabla</string>
   <string name="whiteOffersDraw">Ang puti ay nag-alok ng tabla</string>
@@ -320,6 +322,7 @@
     <item quantity="other">%s naglalaro</item>
   </plurals>
   <string name="exportGames">I-export ang mga laro</string>
+  <string name="ratingFilter">Filter ng rating</string>
   <plurals name="giveNbSeconds">
     <item quantity="one">Magbigay ng %s segundo</item>
     <item quantity="other">Magbigay ng %s mga segundo</item>
@@ -339,8 +342,8 @@
     <item quantity="other">%s mga puntos ng paligsahan</item>
   </plurals>
   <plurals name="nbStudies">
-    <item quantity="one">%s pagaaral</item>
-    <item quantity="other">%s mga pagaaral</item>
+    <item quantity="one">%s pag-aaral</item>
+    <item quantity="other">%s (na) pag-aaral</item>
   </plurals>
   <plurals name="nbSimuls">
     <item quantity="one">%s simul</item>
@@ -386,7 +389,6 @@
   <string name="apply">Isumite</string>
   <string name="save">I-save</string>
   <string name="leaderboard">Board ng Pinuno</string>
-  <string name="screenshotCurrentPosition">I-screenshot ang kasalukuyang posisyon</string>
   <string name="gameAsGIF">Laro bilang GIF</string>
   <string name="pasteTheFenStringHere">I-paste ang FEN na sulat dito</string>
   <string name="pasteThePgnStringHere">I-paste ang PGN na sulat dito</string>
@@ -409,8 +411,8 @@
   <string name="reconnecting">Muling Kumukonekta</string>
   <string name="noNetwork">Offline</string>
   <plurals name="nbFriendsOnline">
-    <item quantity="one">%s kaibigan sa online</item>
-    <item quantity="other">%s mga kaibigan sa online</item>
+    <item quantity="one">%s kaibigan online</item>
+    <item quantity="other">%s (na) kaibigan online</item>
   </plurals>
   <string name="favoriteOpponents">Paboritong mga kalaban</string>
   <string name="follow">Sundan</string>
@@ -441,7 +443,6 @@
   <string name="duration">Tagal</string>
   <string name="winner">Nanalo</string>
   <string name="standings">Mga Standing</string>
-  <string name="createANewTournament">Gumawa ng baong torneo</string>
   <string name="tournamentCalendar">Kalendaryo ng mga paligsahan</string>
   <string name="conditionOfEntry">Kondisyon para makapasok:</string>
   <string name="advancedSettings">Masulong na mga setting</string>
@@ -486,7 +487,7 @@
   <string name="realName">Totoong pangalan</string>
   <string name="setFlair">Itakda ang iyong flair</string>
   <string name="flair">Flair</string>
-  <string name="youCanHideFlair">Mayroong isang kagustuhan upang itago ang lahat ng mga user flairs sa buong site. </string>
+  <string name="youCanHideFlair">Mayroong isang setting para itago ang lahat ng mga user flairs sa buong site.</string>
   <string name="biography">Talambuhay</string>
   <string name="countryRegion" comment="flag&#10;Appears when you edit your profile. Lets a player add a country/flag (not all flags are for countries) to their profile">Bansa o rehiyon</string>
   <string name="thankYou">Salamat!</string>
@@ -494,7 +495,6 @@
   <string name="oneUrlPerLine">Isang URL kada linya.</string>
   <string name="inlineNotation">Nakalinyang notasyon</string>
   <string name="makeAStudy">Para sa pag iingat at pagbabahagi, pag isipang gumawa ng pag-aaral.</string>
-  <string name="clearSavedMoves">Tangalin ang mga moves</string>
   <string name="previouslyOnLichessTV">Ang Nakaraan sa Lichess TV</string>
   <string name="onlinePlayers">Mga online na manlalaro</string>
   <string name="activePlayers">Aktibong manlalaro</string>
@@ -530,11 +530,9 @@
   <string name="reportAUser">I-report ang gumagamit</string>
   <string name="user">Gumagamit</string>
   <string name="reason">Dahilan</string>
-  <string name="whatIsIheMatter">Ano ang problema?</string>
   <string name="cheat">Pandaraya</string>
   <string name="troll">Awitin</string>
   <string name="other">Iba pa</string>
-  <string name="error.provideOneCheatedGameLink">Magbigay ng kahit na isang link sa dinayang laro.</string>
   <string name="by">sa pamamagitan ng %s</string>
   <string name="importedByX">Inimport ni %s</string>
   <string name="thisTopicIsNowClosed">Ang paksang itp ay sarado na.</string>
@@ -615,8 +613,6 @@
   <string name="onlyFriends">Mga kaibigan lamang</string>
   <string name="menu">Menu</string>
   <string name="castling">Pag-enrock</string>
-  <string name="whiteCastlingKingside">Puti O-O</string>
-  <string name="blackCastlingKingside">Itim O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s post ng forum</item>
     <item quantity="other">%s mga post ng forum</item>
@@ -631,7 +627,7 @@
   <string name="webmasters">Webmasters</string>
   <string name="about">Patungkol</string>
   <string name="aboutX">Tungkol sa %s</string>
-  <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s ay isang malaya(%2$s), libre, walang ads, open source chess server.</string>
+  <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s ay isang malaya (%2$s), libre, walang ads, open source chess server.</string>
   <string name="really">talaga</string>
   <string name="contribute">Mag-ambag</string>
   <string name="termsOfService">Termino ng Serbisyo</string>
@@ -641,7 +637,6 @@
   <string name="host">Host</string>
   <string name="hostColorX">Kulay ng Host: %s</string>
   <string name="createdSimuls">Bagong ginawang mga simul</string>
-  <string name="hostANewSimul">Maghost ng bagong simul</string>
   <string name="noSimulFound">Hindi makita ang simul</string>
   <string name="noSimulExplanation">Ang pagsasabay na eksibisyong ito ay hindi umiiral.</string>
   <string name="returnToSimulHomepage">Bumalik sa pahina ng home ng simul</string>
@@ -651,16 +646,14 @@
   <string name="aboutSimulRules">Kapag ang isang simul ay nagsimula, bawat manlalaro ay nagsisimula maglaro ng isang laro kasama ang host, kung sino ang makakalaro sa puting mga piraso. Ang simuls ay natatapos kapag ang lahat ng mga laro ay nakompleto.</string>
   <string name="aboutSimulSettings">Ang simuls ay palaging kaswal, Pagtutugma muli, pagbawi at \'maraming oras\" ay hindi pinagana.</string>
   <string name="create">Gumawa</string>
-  <string name="whenCreateSimul">Kapag ikaw ay gumawa ng isang Simul, ikaw ay makakapaglaro sa maraming mga manlalaro ng sabay-sabay.</string>
   <string name="simulVariantsHint">Kapag ikaw ay pumili ng maraming mga magkakaiba, bawat manlalaro ay pwedeng pumili kung sino ang kanyang makakalaro.</string>
   <string name="simulClockHint">Fischer na Orasan ng pagaayos. Mas maraming manlalaro na iyong nilaro, mas maraming oras ang iyong maaring kailanganin.</string>
   <string name="simulAddExtraTime">Maaring magdadag ng sobrang oras sa iyong orasan upang tumulong na makaya ang simul.</string>
-  <string name="simulHostExtraTime">Maghost ng sobrang oras sa orasan</string>
   <string name="lichessTournaments">Mga Paligsahan ng Lichess</string>
   <string name="tournamentFAQ">Lugar ng paligsahan na FAQ</string>
   <string name="timeBeforeTournamentStarts">Oras bago magsimula ang paligsahan</string>
   <string name="averageCentipawnLoss">Karaniwang nawawalang centipawn</string>
-  <string name="accuracy">Katumpakan</string>
+  <string name="accuracy">Accuracy</string>
   <string name="keyboardShortcuts">Shortcut sa Keyboard</string>
   <string name="keyMoveBackwardOrForward">gumalaw pabalik/pasulong</string>
   <string name="keyGoToStartOrEnd">pumunta sa simula/huli</string>
@@ -741,7 +734,6 @@
   <string name="background">Likuran</string>
   <string name="light">Liwanag</string>
   <string name="dark">Madilim</string>
-  <string name="transparent">Transparent</string>
   <string name="deviceTheme">Tema ng Device</string>
   <string name="backgroundImageUrl">URL ng Likurang imahe:</string>
   <string name="board">Board</string>
@@ -763,7 +755,6 @@
   <string name="custom">Pinasadya</string>
   <string name="notifications">Mga Notipikasyon</string>
   <string name="notificationsX">Mga Notification: %1$s</string>
-  <string name="perfRatingX">Marka: %s</string>
   <plurals name="nbSecondsToPlayTheFirstMove">
     <item quantity="one">%s segundo na gawin ang unang galaw</item>
     <item quantity="other">%s segundos na gawin ang unang galaw</item>
@@ -802,10 +793,6 @@
   <string name="reviewWhiteMistakes">Tingnan muli ang mga pagkakamali ng puti</string>
   <string name="reviewBlackMistakes">Tingnan muli ang mga pagkakamali ng itim</string>
   <string name="advantage">Kalamangan</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s segundo</item>
-    <item quantity="other">%s mga segundo</item>
-  </plurals>
   <string name="opening">Bukasan</string>
   <string name="middlegame">Sa gitna ng laro</string>
   <string name="endgame">Taposin ang laro</string>
@@ -819,7 +806,6 @@
     <item quantity="other">at i-save %s bago gumalaw na mga linya</item>
   </plurals>
   <string name="showUnreadLichessMessage">Nakatanggap ka ng pribadong mensahe mula kay Lichess.</string>
-  <string name="clickHereToReadIt">Mag-click dito upang basahin ito</string>
   <string name="sorry">Pasensya na :(</string>
   <string name="weHadToTimeYouOutForAWhile">Kinailangan naming tapusin ang oras mo pansamantala.</string>
   <string name="why">Bakit?</string>
@@ -843,7 +829,7 @@
   <string name="bullet" comment="Probably best left untranslated. Leave it as 'Bullet' unless your language has a better word for it.">Bullet</string>
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Blitz</string>
   <string name="rapid">Mabilisan</string>
-  <string name="classical">Klasikal</string>
+  <string name="classical">Klasiko</string>
   <string name="ultraBulletDesc">Napakabilis na mga laro: mas mababa sa 30 segundo</string>
   <string name="bulletDesc">Sobrang bilis na mga laro: mas mababa sa 3 minuto</string>
   <string name="blitzDesc">Mabibilis na mga laro: tatlo hanggang walong minuto</string>
@@ -908,7 +894,6 @@ Mag-iwan ng walang laman upang magsimula ng mga laro mula sa normal na paunang p
   <string name="noChat">Walang chat</string>
   <string name="onlyTeamLeaders">Mga namumuno lamang sa koponan</string>
   <string name="onlyTeamMembers">Mga miyembro lamang ng koponan</string>
-  <string name="navigateMoveTree">I-navigate ang puno ng paglipat</string>
   <string name="mouseTricks">Mga trick sa mouse</string>
   <string name="toggleLocalAnalysis">I-toggle ang lokal na pagtatasa ng computer</string>
   <string name="toggleAllAnalysis">I-toggle ang lahat ng pagtatasa ng computer</string>
@@ -931,8 +916,10 @@ Mag-iwan ng walang laman upang magsimula ng mga laro mula sa normal na paunang p
   <string name="closingAccountWithdrawAppeal">Ang pagsasara ng iyong account ay babawiin ang iyong apela</string>
   <string name="instructions">Mga Tagubilin</string>
   <string name="showMeEverything">Ipakita ang lahat sa akin</string>
-  <string name="lichessPatronInfo">Ang Lichess ay isang charity at buong libre / libre open source software.
-Ang lahat ng mga gastos sa pagpapatakbo, pag-unlad, at nilalaman ay pinopondohan lamang ng mga donasyon ng gumagamit.</string>
   <string name="enableBlindMode">Paganahin ang bulag mode</string>
   <string name="disableBlindMode">Huwag paganahin ang bulag mode</string>
+  <string name="online" comment="status of a user">online</string>
+  <string name="offline" comment="status of a user">offline</string>
+  <string name="settings">Mga setting</string>
+  <string name="boards">Mga Board</string>
 </resources>

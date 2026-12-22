@@ -2,8 +2,8 @@ package lila.appeal
 
 import com.softwaremill.macwire.*
 
-import lila.core.config.*
 import lila.common.Bus
+import lila.core.config.*
 
 @Module
 final class Env(db: lila.db.Db, cacheApi: lila.memo.CacheApi)(using Executor)(using scheduler: Scheduler):
@@ -13,6 +13,8 @@ final class Env(db: lila.db.Db, cacheApi: lila.memo.CacheApi)(using Executor)(us
   private lazy val snoozer = lila.memo.Snoozer[Appeal.SnoozeKey]("appeal.snooze", cacheApi)
 
   lazy val api: AppealApi = wire[AppealApi]
+
+  val appealCount = lila.core.misc.AppealCount(api.countByMods)
 
   scheduler.scheduleWithFixedDelay(55.minutes, 1.hour): () =>
     api.countUnread.foreach(lila.mon.mod.queueStatus("appeal", 40).update(_))

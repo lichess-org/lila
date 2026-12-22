@@ -24,7 +24,6 @@
   <string name="teachingMethod">Instrua metodologio</string>
   <string name="publicStudies">Publikaj studoj</string>
   <string name="youtubeVideos">Filmetoj de YouTube</string>
-  <string name="allCountries">Ĉiuj landoj</string>
   <string name="lastLogin">Lasta komenco de seanco</string>
   <string name="lichessRating">Rango en Lichess</string>
 </resources>

@@ -103,20 +103,11 @@
   <string name="blunder">lo nu srera sai</string>
   <string name="mistake">lo nu srera na\'oi</string>
   <string name="inaccuracy">lo nu srera ru\'e</string>
-  <plurals name="nbBlunders">
-    <item quantity="other">%s roi srera sai</item>
-  </plurals>
   <plurals name="numberBlunders">
     <item quantity="other">%s Roi srera sai</item>
   </plurals>
-  <plurals name="nbMistakes">
-    <item quantity="other">%s roi srera na\'oi</item>
-  </plurals>
   <plurals name="numberMistakes">
     <item quantity="other">%s Roi srera na\'oi</item>
-  </plurals>
-  <plurals name="nbInaccuracies">
-    <item quantity="other">%s roi srera ru\'e</item>
   </plurals>
   <plurals name="numberInaccuracies">
     <item quantity="other">%s Roi srera ru\'e</item>
@@ -161,11 +152,14 @@
   <string name="correspondence">masno</string>
   <string name="daysPerTurn">lo se djedi be lo kelka\'u</string>
   <string name="oneDay">djedi li pa</string>
-  <plurals name="nbDays">
-    <item quantity="other">djedi li %s</item>
+  <plurals name="nbSeconds">
+    <item quantity="other">snidu li %s</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="other">cacra li %s</item>
+  </plurals>
+  <plurals name="nbDays">
+    <item quantity="other">djedi li %s</item>
   </plurals>
   <string name="time">temci</string>
   <string name="rating">nilcre</string>
@@ -194,8 +188,6 @@
     <item quantity="other">%s roi jvikei do</item>
   </plurals>
   <string name="cancel">dicra</string>
-  <string name="whiteTimeOut">lo se caxmati cu xaksu lo temci</string>
-  <string name="blackTimeOut">lo te caxmati cu xaksu lo temci</string>
   <string name="drawOfferSent">lo se friti cu se benji</string>
   <string name="drawOfferAccepted">lo se friti cu se fitytu\'i</string>
   <string name="whiteOffersDraw">lo se caxmati cu friti lo nu no da cu jinga</string>
@@ -340,7 +332,6 @@
   <string name="openTournaments">zifre sezyjmina grinunjvi</string>
   <string name="duration">se mentu</string>
   <string name="winner">lo jinga</string>
-  <string name="createANewTournament">zbasu pa cnino grinunjvi</string>
   <string name="tournamentCalendar">lo detcartu be fi su\'o loi grinunjvi</string>
   <string name="conditionOfEntry">sarcu lozu\'o cmibi\'o</string>
   <string name="advancedSettings">certu gaftercu\'a</string>
@@ -406,7 +397,6 @@
   <string name="reportAUser">malzu\'e jungau</string>
   <string name="user">cmene</string>
   <string name="reason">mukti</string>
-  <string name="whatIsIheMatter">ma se mabla</string>
   <string name="cheat">lo ka toltinbe</string>
   <string name="troll">lo ka trolo</string>
   <string name="other">lo drata</string>
@@ -466,8 +456,6 @@
   <string name="onlyFriends">lo pendo ku po\'o</string>
   <string name="menu">cuxna uidje</string>
   <string name="castling">nolraitru joi sonci kelka\'u</string>
-  <string name="whiteCastlingKingside">lo se caxmati ka\'e pei nolraitru joi sonci cmalu bo kelka\'u muvgau</string>
-  <string name="blackCastlingKingside">lo te caxmati ka\'e pei nolraitru joi sonci cmalu bo kelka\'u muvgau</string>
   <plurals name="nbForumPosts">
     <item quantity="other">%s lo snustu selsku</item>
   </plurals>
@@ -490,7 +478,6 @@
   <string name="host">finti</string>
   <string name="hostColorX">lo ralkei cu skari lo ka %s</string>
   <string name="createdSimuls">puzi finti lo cabna cmicfu nunjvi</string>
-  <string name="hostANewSimul">finti lo cabna cmicfu nunjvi</string>
   <string name="noSimulFound">sispe\'i no cabna cmicfu nunjvi</string>
   <string name="noSimulExplanation">ti noi cabysi\'u nuntigni cu na zasti</string>
   <string name="returnToSimulHomepage">xrukla lo kibypapri pe lo\'i cabna cmicfu nunjvi</string>
@@ -499,7 +486,6 @@
   <string name="aboutSimulRules">ca lonu lo cabna cmicfu nunjvi ku cfari keiku co\'a caxmati lo finti loi ci\'erkei .i ca lonu ro loi nunjvi ku mulno keiku lo cabna cmicfu nunjvi cu mulno .i</string>
   <string name="aboutSimulSettings">ro lo cabna cmicfu nunjvi cu na nilcre cnegau .i lonu krefu jvikei .e lonu kelka\'u xruti .e lonu tcegau lo temci cu se tolcru .i</string>
   <string name="create">finti</string>
-  <string name="whenCreateSimul">lonu do finti lo cabna cmicfu nunjvi cu se jalge lonu jivna piso\'o loi ci\'erkei .i</string>
   <string name="lichessTournaments">lo grinunjvi be bu\'u la .litces.</string>
   <string name="tournamentFAQ">lo cafne se reisku preti be lo kelcrxarena zei grinunjvi</string>
   <string name="timeBeforeTournamentStarts">temci lo cabna lonu lo grinunjvi ku cfari</string>
@@ -551,7 +537,6 @@
   <string name="background">lo vinti\'e</string>
   <string name="light">tolmanku</string>
   <string name="dark">manku</string>
-  <string name="transparent">guskli</string>
   <string name="backgroundImageUrl">lo .urli be lo vinti\'e pixra</string>
   <string name="pieceSet">keirmu\'u morna</string>
   <string name="embedInYourWebsite">setca zo\'e lo kibystu po do</string>
@@ -567,7 +552,6 @@
   <string name="invalidFen">lo me la FEN. cu toldra</string>
   <string name="custom">cuxna</string>
   <string name="notifications">lo notci</string>
-  <string name="perfRatingX">nilcre fa li %s</string>
   <plurals name="nbSecondsToPlayTheFirstMove">
     <item quantity="other">zukte .ei lo pa moi kelka\'u ba nu\'i la\'u lo snidu be li su\'e %s</item>
   </plurals>
@@ -604,9 +588,6 @@
   <string name="reviewWhiteMistakes">catlu lo se srera be lo se caxmati</string>
   <string name="reviewBlackMistakes">catlu lo se srera be lo te caxmati</string>
   <string name="advantage">prali</string>
-  <plurals name="nbSeconds">
-    <item quantity="other">snidu li %s</item>
-  </plurals>
   <string name="opening">cfari kelka\'u</string>
   <string name="middlegame">nunjvi midju</string>
   <string name="endgame">nunjvi fanmo</string>

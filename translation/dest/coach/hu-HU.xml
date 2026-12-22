@@ -24,7 +24,6 @@
   <string name="teachingMethod">Oktatói módszertan</string>
   <string name="publicStudies">Nyilvános tanulmányok</string>
   <string name="youtubeVideos">YouTube videók</string>
-  <string name="allCountries">Az összes ország</string>
   <string name="lastLogin">Utolsó bejelentkezés</string>
   <string name="lichessRating">Lichess értékszám</string>
 </resources>

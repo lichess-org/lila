@@ -8,14 +8,13 @@ import scala.util.{ Failure, Success, Try }
 import lila.core.net.IpAddress
 
 case class Client(
-    _id: Client.Key, // API key used to authenticate and assign move or analysis
+    _id: FishnetKey, // API key used to authenticate and assign move or analysis
     userId: UserId, // lichess user ID
     skill: Client.Skill, // what can this client do
     instance: Option[Client.Instance], // last seen instance
     enabled: Boolean,
     createdAt: Instant
 ):
-
   def key = _id
 
   def fullId = s"$userId:$key"
@@ -38,7 +37,7 @@ object Client:
   given UserIdOf[Client] = _.userId
 
   val offline = Client(
-    _id = Key("offline"),
+    _id = FishnetKey("offline"),
     userId = UserId("offline"),
     skill = Skill.All,
     instance = None,
@@ -46,8 +45,6 @@ object Client:
     createdAt = nowInstant
   )
 
-  opaque type Key = String
-  object Key extends OpaqueString[Key]
   opaque type Version = String
   object Version extends OpaqueString[Version]:
     def readFromUA(using ua: scalalib.net.UserAgent): Option[Client.Version] =
@@ -90,4 +87,4 @@ object Client:
           )
         case Failure(error) => Failure(error)
 
-  private[fishnet] def makeKey = Key(SecureRandom.nextString(8))
+  private[fishnet] def makeKey = FishnetKey(SecureRandom.nextString(8))

@@ -84,13 +84,13 @@
   <string name="correspondence">Amyaru</string>
   <string name="daysPerTurn">Ussan s nnuba</string>
   <string name="oneDay">Yiwen n wass</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s n wussan</item>
-    <item quantity="other">%s n wussan</item>
-  </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s n yisragen</item>
     <item quantity="other">%s n yisragen</item>
+  </plurals>
+  <plurals name="nbDays">
+    <item quantity="one">%s n wussan</item>
+    <item quantity="other">%s n wussan</item>
   </plurals>
   <string name="time">Ukkud</string>
   <string name="rating">Asismel</string>
@@ -214,7 +214,6 @@
   <string name="openTournaments">Timzizelten ilden</string>
   <string name="duration">Tanzagt</string>
   <string name="winner">Amernay</string>
-  <string name="createANewTournament">Slal timenyugert</string>
   <string name="join">Ddukkel ed</string>
   <string name="withdraw">Eǧǧ</string>
   <string name="points">Tenqiḍin</string>

@@ -4,12 +4,12 @@ package ui
 import play.api.data.{ Field, Form }
 
 import lila.ui.*
-
-import ScalatagsTemplate.{ *, given }
+import lila.ui.ScalatagsTemplate.{ *, given }
 
 final class TeamAdminUi(helpers: Helpers, bits: TeamUi):
   import helpers.{ *, given }
   import trans.team as trt
+  import trans.teamLead as trl
   import bits.{ TeamPage, menu }
 
   def leaders(
@@ -32,8 +32,12 @@ final class TeamAdminUi(helpers: Helpers, bits: TeamUi):
             )(
               errMsg(addLeaderForm),
               div(cls := "team-add-leader__input")(
-                st.input(name := "name", attrData("team-id") := t.id, placeholder := "Add a new leader"),
-                form3.submit("Add")
+                st.input(
+                  name := "name",
+                  attrData("team-id") := t.id,
+                  placeholder := trans.site.username.txt()
+                ),
+                form3.submit(trans.site.apply())
               )
             ),
             postForm(cls := "team-permissions form3", action := routes.Team.permissions(t.id))(
@@ -54,8 +58,8 @@ final class TeamAdminUi(helpers: Helpers, bits: TeamUi):
                     TeamSecurity.Permission.values.toList.map: perm =>
                       tr(
                         th(
-                          strong(perm.name),
-                          p(perm.desc)
+                          strong(perm.name()),
+                          p(perm.desc())
                         ),
                         t.leaders.mapWithIndex: (l, li) =>
                           td(dataLabel := l.user):
@@ -69,7 +73,7 @@ final class TeamAdminUi(helpers: Helpers, bits: TeamUi):
                       )
                 )
               ,
-              p(cls := "form-help box__pad")("To remove a leader, remove all permissions."),
+              p(cls := "form-help box__pad")(trl.demoteLeaderNote()),
               form3.actions(cls := "box__pad")(
                 a(href := routes.Team.show(t.id))(trans.site.cancel()),
                 form3.submit(trans.site.save())
@@ -79,30 +83,30 @@ final class TeamAdminUi(helpers: Helpers, bits: TeamUi):
         )
 
   def kick(t: Team, form: Form[List[UserId]], blocklistForm: Form[String])(using Context) =
-    TeamPage(s"${t.name} • ${trans.team.kickSomeone.txt()}")
+    TeamPage(s"${t.name} • ${trl.removeSomeone.txt()}")
       .js(Esm("mod.teamAdmin"))
       .css("bits.tagify"):
         main(cls := "page-menu page-small")(
           menu(none),
           div(cls := "page-menu__content")(
             div(cls := "box box-pad")(
-              adminTop(t, trt.kickSomeone()),
+              adminTop(t, trl.removeSomeone()),
               postForm(action := routes.Team.kick(t.id))(
-                form3.group(form("members"), frag(trt.whoToKick()))(teamMembersAutoComplete(t)),
+                form3.group(form("members"), frag(trl.whoToRemove()))(teamMembersAutoComplete(t)),
                 form3.actions(
                   a(href := routes.Team.show(t.id))(trans.site.cancel()),
-                  form3.submit(lila.core.i18n.I18nKey.study.kick())
+                  form3.submit(trans.site.apply())
                 )
               )
             ),
             br,
             div(cls := "box box-pad")(
-              adminTop(t, "User blocklist"),
+              adminTop(t, trl.blockedUsers()),
               postForm(action := routes.Team.blocklist(t.id))(
                 form3
                   .group(
                     blocklistForm("names"),
-                    frag("List of usernames who cannot join the team. One per line.")
+                    frag(trl.blockedUsersDesc())
                   )(
                     form3.textarea(_)(rows := 4)
                   ),
@@ -119,71 +123,58 @@ final class TeamAdminUi(helpers: Helpers, bits: TeamUi):
       t: Team,
       form: Form[?],
       links: List[(Tag, Instant, Call)],
-      unsubs: Int,
-      limiter: (Int, Instant)
-  )(using
-      ctx: Context
-  ) =
-    TeamPage(s"${t.name} • ${trans.team.newTeamUpdate.txt()}").js(esmInitBit("pmAll")):
-      main(cls := "page-menu page-small")(
-        menu(none),
-        div(cls := "page-menu__content box box-pad")(
-          adminTop(t, trt.newTeamUpdate()),
-          links.nonEmpty.option:
-            div(cls := "tournaments")(
-              p(trans.team.youWayWantToLinkOneOfTheseTournaments()),
-              p:
-                ul:
-                  links.map: (link, startsAt, call) =>
-                    li(
-                      link,
-                      " ",
-                      momentFromNow(startsAt),
-                      " ",
-                      a(
-                        dataIcon := Icon.Forward,
-                        cls := "text copy-url-button",
-                        data.copyurl := routeUrl(call)
+      limiter: (remaining: Int, until: Instant)
+  )(using Context) =
+    TeamPage(s"${t.name} • ${trl.newTeamUpdate.txt()}")
+      .js(esmInitBit("pmAll"))
+      .markdownTextarea:
+        main(cls := "page-menu page-small")(
+          menu(none),
+          div(cls := "page-menu__content box box-pad")(
+            adminTop(t, trl.newTeamUpdate()),
+            links.nonEmpty.option:
+              div(cls := "tournaments")(
+                p(trl.youWayWantToLinkOneOfTheseTournaments()),
+                p:
+                  ul:
+                    links.map: (link, startsAt, call) =>
+                      li(
+                        link,
+                        " ",
+                        momentFromNow(startsAt),
+                        " ",
+                        a(
+                          dataIcon := Icon.Forward,
+                          cls := "text copy-url-button",
+                          data.copyurl := routeUrl(call)
+                        )
                       )
-                    )
+                ,
+                br
+              )
+            ,
+            postForm(cls := "form3", action := routes.Team.updateSend(t.id))(
+              form3.group(
+                form("message"),
+                emptyFrag
+              ): field =>
+                lila.ui.bits.markdownEditor(MarkdownRealm.teamUpdate):
+                  form3.textarea(field)(rows := 25)
               ,
-              br
-            )
-          ,
-          postForm(cls := "form3", action := routes.Team.updateSend(t.id))(
-            form3.group(
-              form("message"),
-              trans.site.message(),
-              help = frag(
-                pluralizeLocalize("member", unsubs),
-                " out of ",
-                t.nbMembers.localize,
-                " (",
-                f"${(unsubs * 100d) / t.nbMembers}%1.1f",
-                "%)",
-                " have unsubscribed from messages."
-              ).some
-            )(form3.textarea(_)(rows := 10)),
-            limiter match
-              case (remaining, until) =>
-                frag(
-                  p(cls := (remaining <= 0).option("error"))(
-                    "You can send up to ",
-                    TeamUpdateApi.credits,
-                    " team updates per week. ",
-                    strong(remaining),
-                    " updates remaining until ",
-                    momentFromNowOnce(until),
-                    "."
-                  ),
-                  form3.actions(
-                    a(href := routes.Team.show(t.slug))(trans.site.cancel()),
-                    (remaining > 0).option(form3.submit(trans.site.send()))
-                  )
+              p(cls := (limiter.remaining <= 0).option("error"))(
+                trl.teamUpdatesPerWeek.rawHtml(
+                  TeamUpdateApi.credits,
+                  limiter.remaining,
+                  momentFromNowOnce(limiter.until)
                 )
+              ),
+              form3.actions(
+                a(href := routes.Team.show(t.slug))(trans.site.cancel()),
+                (limiter.remaining > 0).option(form3.submit(trans.site.send()))
+              )
+            )
           )
         )
-      )
 
   private def teamMembersAutoComplete(team: Team)(field: Field) =
     form3.textarea(field)(rows := 2, dataRel := team.id)

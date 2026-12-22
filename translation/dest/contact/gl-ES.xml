@@ -25,7 +25,7 @@
   <string name="cantChangeMore">Non podemos cambiar máis que as maiúsculas/minúsculas. Por razóns técnicas, é totalmente imposible.</string>
   <string name="orCloseAccount">De todos os xeitos, podes pechar a túa conta actual e crear unha nova.</string>
   <string name="wantClearHistory">Quero eliminar o meu historial ou puntuación</string>
-  <string name="cantClearHistory">Non é posible eliminar o teu historial de partidas e de crebacabezas, nin a túa puntuación.</string>
+  <string name="cantClearHistoryOrResetRatings">Non é posible eliminar o teu historial de partidas ou de crebacabezas nin reiniciar a túa puntuación.</string>
   <string name="wantReport">Quero denunciar a un xogador</string>
   <string name="toReportAPlayerUseForm">Para denunciar a un xogador, emprega o formulario de denuncia</string>
   <string name="youCanAlsoReachReportPage">Tamén podes acceder a esa páxina pulsando no botón de denuncia %s nunha páxina de perfil.</string>
@@ -54,7 +54,9 @@
   <string name="ratedGame">Asegúrate de que xogaches unha partida puntuada. As partidas amistosas non afectan a túa puntuación.</string>
   <string name="botRatingAbuse">En certos casos, tras xogar unha partida puntuada contra unha conta de bot, pode suceder que non se concedan os puntos se determinamos que o xogador abusa do bot para conseguir puntos.</string>
   <string name="errorPage">Páxina de erro</string>
-  <string name="reportErrorPage">Se unha páxina dá erro, podes reportala:</string>
+  <string name="reportTheBug">Podes describilo:</string>
+  <string name="securityVulnerability">Vulnerabilidade de seguridade</string>
+  <string name="otherBug">Outro erro</string>
   <string name="learnHowToMakeBroadcasts">Aprende a facer as túas propias retransmisións en Lichess</string>
   <string name="banAppeal">Apelar por un bloqueo ou unha restrición do IP</string>
   <string name="engineAppeal">Marca de trampa ou de motor de xadrez</string>
@@ -62,7 +64,7 @@
   <string name="falsePositives">Ás veces ocorren falsos positivos, pedímosche desculpas.</string>
   <string name="ifLegit">Se a túa apelación é lexítima, eliminaremos a suspensión o antes posible.</string>
   <string name="accountLost">Porén, se realmente utilizaches un módulo, incluso unha soa vez, a túa conta está lamentablemente perdida.</string>
-  <string name="doNotDeny">Non negues ter feito unha trampullada. Se queres que se che permita crear unha nova conta, só tes que admitir o que fixeches e amosar que comprendiches que se trataba dun erro.</string>
+  <string name="admitMistakeForNewAccount">Se queres que se che permita crear unha nova conta, non negues ter feito unha trampullada. No seu lugar, admite o que fixeches e amosa que comprendes que se trataba dun erro.</string>
   <string name="otherRestriction">Outra restrición</string>
   <string name="collaboration">Colaboración, legal, comercial</string>
   <string name="monetizing">Monetizar Lichess</string>

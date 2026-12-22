@@ -11,6 +11,14 @@ cg-board {
   .manipulable & {
     cursor: pointer;
   }
+
+  /* 2D board images are opaque, so only blur where the backdrop shows through:
+     a translucent board, or the transparent edges of 3D boards. */
+  body:not(.simple-board) &,
+  .is3d .main-board &,
+  .is3d .preview-board & {
+    @include backdrop-blur-if-transparent;
+  }
 }
 
 cg-board::before {
@@ -28,7 +36,6 @@ cg-board::before {
 
     @include if-transp {
       opacity: calc(var(---board-opacity) / 100);
-      filter: hue-rotate(calc(var(---board-hue) * 3.6deg)) contrast(calc(var(---board-contrast) / 100));
     }
   }
 }
@@ -131,6 +138,7 @@ piece {
   z-index: $z-cg__piece-2;
   will-change: transform;
   pointer-events: none;
+  color-scheme: light only;
 
   &.dragging {
     cursor: move;

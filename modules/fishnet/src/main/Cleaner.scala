@@ -1,7 +1,7 @@
 package lila.fishnet
 
-import reactivemongo.pekkostream.cursorProducer
 import reactivemongo.api.bson.*
+import reactivemongo.pekkostream.cursorProducer
 
 import lila.db.dsl.{ *, given }
 
@@ -20,8 +20,8 @@ final private class Cleaner(
 
   private def cleanAnalysis: Funit =
     analysisColl
-      .find($doc("acquired.date".$lt(durationAgo(analysisTimeoutBase))))
-      .sort($sort.desc("acquired.date"))
+      .find(bdoc("acquired.date".lt(durationAgo(analysisTimeoutBase))))
+      .sort(sort.desc("acquired.date"))
       .cursor[Work.Analysis]()
       .documentSource()
       .filter: ana =>

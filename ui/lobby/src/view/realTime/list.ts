@@ -1,12 +1,14 @@
+import { isTouchDevice } from 'lib/device';
+import { perfName } from 'lib/game/perf';
 import perfIcons from 'lib/game/perfIcons';
 import { licon } from 'lib/licon';
 import { bind, dataIcon, tr, span, td, button, th, thead, tbody, icon, table } from 'lib/view';
+import { profileUrl } from 'lib/view/userLink';
 
 import type LobbyController from '@/ctrl';
-import * as hookRepo from '@/hookRepo';
+import { sort as sortHooks } from '@/hooks';
 import type { Hook } from '@/interfaces';
-
-import { perfNames } from '../util';
+import { variantOf } from '@/variant';
 
 function renderHook(ctrl: LobbyController, hook: Hook) {
   return tr(
@@ -18,14 +20,14 @@ function renderHook(ctrl: LobbyController, hook: Hook) {
       title: hook.disabled
         ? ''
         : hook.action === 'join'
-          ? i18n.site.joinTheGame + ' | ' + perfNames[hook.perf]
+          ? i18n.site.joinTheGame + ' | ' + perfName(hook.perf)
           : i18n.site.cancel,
       'data-id': hook.id,
     },
     [
       td(
-        ctrl.me
-          ? span('.ulink.ulpt.mobile-powertip', { 'data-href': '/@/' + hook.u }, hook.u)
+        ctrl.me && hook.u
+          ? span('.ulink.ulpt.mobile-powertip', { 'data-href': profileUrl(hook.u) }, hook.u)
           : i18n.site.anonymous,
       ),
       !ctrl.me ? null : td(!ctrl.opts.showRatings ? '' : [hook.rating + (hook.prov ? '?' : '')]),
@@ -35,7 +37,7 @@ function renderHook(ctrl: LobbyController, hook: Hook) {
   );
 }
 
-const isStandard = (value: boolean) => (hook: Hook) => (hook.variant === 'standard') === value;
+const isStandard = (value: boolean) => (hook: Hook) => (variantOf(hook) === 'standard') === value;
 
 const isMine = (hook: Hook) => hook.action === 'cancel';
 
@@ -55,13 +57,13 @@ export const render = (ctrl: LobbyController, allHooks: Hook[]) => {
   const hooks = allHooks.slice(0, max);
   const render = (hook: Hook) => renderHook(ctrl, hook);
   const standards = hooks.filter(isNotMine).filter(isStandard(true));
-  hookRepo.sort(ctrl, standards);
+  sortHooks(ctrl.sort, standards);
 
   const variants = hooks
     .filter(isNotMine)
     .filter(isStandard(false))
     .slice(0, Math.max(0, max - standards.length - 1));
-  hookRepo.sort(ctrl, variants);
+  sortHooks(ctrl.sort, variants);
 
   const renderedHooks = [
     ...standards.map(render),
@@ -103,11 +105,12 @@ export const render = (ctrl: LobbyController, allHooks: Hook[]) => {
     ),
     tbody(
       {
-        class: { stepping: ctrl.stepping },
+        class: { stepping: ctrl.hooks.stepping },
         hook: bind(
           'click',
           async e => {
             let el = e.target as HTMLElement;
+            if (isTouchDevice() && el.closest('.mobile-powertip')) return;
             do {
               el = el.parentNode as HTMLElement;
               if (el.nodeName === 'TR') return ctrl.clickHook(el.dataset['id']!);

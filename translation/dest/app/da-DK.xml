@@ -10,4 +10,14 @@
   <string name="downloadOnGooglePlay">Download på Google Play</string>
   <string name="downloadOnFdroid">Download på F-Droid</string>
   <string name="lichessMobileScreen" comment="Alt text for screenshot of the Lichess mobile app">Lichess-mobilskærm</string>
+  <string name="asFreeAsLichess">Gratis som Lichess</string>
+  <string name="builtForTheLoveOfChessNotMoney">Bygget af kærlighed til skak, ikke for pengenes skyld</string>
+  <string name="noAdsNoTracking">Ingen annoncer, ingen sporing</string>
+  <string name="entirelyOpenSource" comment="Link to the mobile app source code">Helt Open Source</string>
+  <string name="fullyFeatured">Alle funktioner inkluderet</string>
+  <string name="phoneAndTablet">Telefon og tablet</string>
+  <string name="bulletBlitzClassicalVariants">Bullet, lyn, klassisk, varianter</string>
+  <string name="correspondenceChess">Korrespondanceskak</string>
+  <string name="unlimitedPuzzles">Ubegrænset antal opgaver</string>
+  <string name="gameAnalysis">Partianalyse</string>
 </resources>

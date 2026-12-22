@@ -14,7 +14,7 @@ final class TextLpvExpand(
     studyApi: lila.study.StudyApi,
     pgnDump: PgnDump,
     studyPgnDump: lila.study.PgnDump,
-    relayPgnDump: lila.relay.RelayPgnStream,
+    relayPgnExport: lila.relay.RelayPgnExport,
     gameOpening: lila.game.GameOpening,
     cacheApi: CacheApi,
     net: lila.core.config.NetConfig
@@ -111,7 +111,7 @@ final class TextLpvExpand(
       .byChapterId(id)
       .flatMapz: sc =>
         if sc.study.isPrivate then fuccess(LpvEmbed.PrivateStudy.some)
-        else if sc.study.isRelay then relayPgnDump.ofChapter(sc).map2(LpvEmbed.PublicPgn.apply)
+        else if sc.study.isRelay then relayPgnExport.ofChapter(sc).map2(LpvEmbed.PublicPgn.apply)
         else studyPgnDump.ofChapter(sc.study, fullFlags)(sc.chapter).map(LpvEmbed.PublicPgn.apply).map(_.some)
 
   private def studyIdToPgn(id: StudyId): Fu[Option[LpvEmbed]] =
@@ -120,7 +120,7 @@ final class TextLpvExpand(
       .byId(id)
       .flatMapz: s =>
         if s.isPrivate then fuccess(LpvEmbed.PrivateStudy.some)
-        else if s.isRelay then relayPgnDump.ofFirstChapter(s).map2(LpvEmbed.PublicPgn.apply)
+        else if s.isRelay then relayPgnExport.ofFirstChapter(s).map2(LpvEmbed.PublicPgn.apply)
         else studyPgnDump.ofFirstChapter(s, fullFlags).map2(LpvEmbed.PublicPgn.apply)
 
 private final class LpvGameRegex(domain: NetDomain):
@@ -134,6 +134,6 @@ private final class LpvGameRegex(domain: NetDomain):
 
   val params = raw"""(?:#(?:last|\d{1,4}))?"""
 
-  val gamePgnRe = raw"^(/(\w{8})(?:\w{4}|/(?:white|black))?$params)$$".r
+  val gamePgnRe = raw"^(/(?:game/)?(\w{8})(?:\w{4}|/(?:white|black))?$params)$$".r
   val chapterPgnRe = raw"^(/study/(?:embed/)?(?:\w{8})/(\w{8})$params)$$".r
   val studyPgnRe = raw"^(/study/(?:embed/)?(\w{8})$params)$$".r

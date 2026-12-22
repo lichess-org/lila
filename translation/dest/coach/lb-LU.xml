@@ -24,7 +24,6 @@
   <string name="teachingMethod">Trainermethoden</string>
   <string name="publicStudies">Ëffentlech Etüd</string>
   <string name="youtubeVideos">Youtube Videoen</string>
-  <string name="allCountries">All Länner</string>
   <string name="lastLogin">Leschte Login</string>
   <string name="lichessRating">Lichess-Wäertung</string>
 </resources>

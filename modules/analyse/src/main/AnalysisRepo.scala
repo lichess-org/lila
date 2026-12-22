@@ -1,8 +1,9 @@
 package lila.analyse
 
+import reactivemongo.api.bson.*
+
 import lila.db.dsl.{ *, given }
 import lila.tree.Analysis
-import reactivemongo.api.bson.*
 
 final class AnalysisRepo(val coll: Coll)(using Executor):
 
@@ -23,18 +24,18 @@ final class AnalysisRepo(val coll: Coll)(using Executor):
       }
 
   def byHash(workHash: Array[Byte]): Fu[Option[Analysis]] =
-    coll.one[Analysis]($doc("hash" -> workHash))
+    coll.one[Analysis](bdoc("hash" -> workHash))
 
   private[analyse] def save(analysis: Analysis, workHash: Option[Array[Byte]]) =
-    val bson = toBdoc(analysis).get ++ workHash.so(h => $doc("hash" -> h))
-    coll.insert.one(bson).void
+    val bson = toBdoc(analysis).get ++ workHash.so(h => bdoc("hash" -> h))
+    coll.update.one(bid(analysis.id), bson, upsert = true).void
 
-  def remove(id: GameId) = coll.delete.one($id(Analysis.Id(id)))
+  def remove(id: GameId) = coll.delete.one(bid(Analysis.Id(id)))
 
-  def removeChapters(ids: Seq[StudyChapterId]) = coll.delete.one($inIds(ids.map(_.value)))
-  def setOrphans(id: Seq[StudyChapterId]) = coll.updateField($inIds(id.map(_.value)), "orphan", true)
+  def removeChapters(ids: Seq[StudyChapterId]) = coll.delete.one(inIds(ids.map(_.value)))
+  def setOrphans(id: Seq[StudyChapterId]) = coll.updateField(inIds(id.map(_.value)), "orphan", true)
 
-  def remove(ids: List[GameId]) = coll.delete.one($inIds(ids.map(Analysis.Id(_))))
+  def remove(ids: List[GameId]) = coll.delete.one(inIds(ids.map(Analysis.Id(_))))
 
-  def exists(id: GameId) = coll.exists($id(Analysis.Id(id)))
-  def chapterExists(id: StudyChapterId) = coll.exists($id(id.value))
+  def exists(id: GameId) = coll.exists(bid(Analysis.Id(id)))
+  def chapterExists(id: StudyChapterId) = coll.exists(bid(id.value))

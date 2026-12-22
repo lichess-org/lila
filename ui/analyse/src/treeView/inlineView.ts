@@ -1,6 +1,5 @@
 import type { Classes } from 'snabbdom';
 
-import { escapeHtml } from 'lib';
 import { isSafari } from 'lib/device';
 import { playable } from 'lib/game';
 import { enrichText, innerHTML } from 'lib/richText';
@@ -22,7 +21,7 @@ export function renderInlineView(ctrl: AnalyseCtrl): VNode {
     'div.tview2.tview2-inline',
     { class: { hidden: ctrl.treeView.hidden, anchor: !!parentDisclose } },
     [
-      renderer.commentNodes(parentNode),
+      renderer.commentNodes(parentNode, parentNode.comments),
       renderer.renderNodes(ctrl.visibleChildren(parentNode), {
         parentPath: '',
         parentNode,
@@ -54,41 +53,42 @@ export class InlineView {
     return child.forceVariation && isMainline
       ? hl('interrupt', this.lines([child, ...siblings], args))
       : [
+          parentDisclose !== 'collapsed' && this.commentNodes(child, child.startingComments, {}),
           this.moveNode(child, args),
           parentDisclose !== 'collapsed' && [
-            this.commentNodes(child),
+            this.commentNodes(child, child.comments),
             siblings[0] && hl('interrupt', this.lines(siblings, args)),
           ],
           this.renderNodes(this.ctrl.visibleChildren(child), this.childArgs(child, args, true)),
         ];
   }
 
-  commentNodes(node: TreeNode, classes: Classes = {}): LooseVNodes[] {
-    if (!this.ctrl.showComments || !node.comments) return [];
-    return node.comments
+  commentNodes(node: TreeNode, comments: TreeComment[] | undefined, classes: Classes = {}): LooseVNodes[] {
+    if (!this.ctrl.showComments || !comments) return [];
+    return comments
       .map(comment =>
-        this.ctrl.retro?.hideComputerLine(node) && this.isLichessComment(comment)
+        this.ctrl.retro?.hideComputerLine(node) && comment.comp
           ? hl('comment', i18n.site.learnFromThisMistake)
-          : (!this.isLichessComment(comment) || this.ctrl.settings.showStaticAnalysis) &&
-            hl('comment', {
-              class: {
-                inaccuracy: comment.text.startsWith('Inaccuracy.'),
-                mistake: comment.text.startsWith('Mistake.'),
-                blunder: comment.text.startsWith('Blunder.'),
-                ...classes,
+          : (!comment.comp || this.ctrl.settings.showMainlineAnalysis) &&
+            hl(
+              'comment',
+              {
+                class: {
+                  inaccuracy: comment.text.startsWith('Inaccuracy.'),
+                  mistake:
+                    comment.text.startsWith('Mistake.') ||
+                    comment.text.startsWith('Checkmate is now unavoidable.'),
+                  blunder: comment.text.startsWith('Blunder.'),
+                  ...classes,
+                },
               },
-              hook: innerHTML(comment.text, text =>
-                node.comments?.[1]
-                  ? `<span class="by">${escapeHtml(authorText(comment.by))}</span> ` + enrichText(text)
-                  : enrichText(text),
-              ),
-            }),
+              [
+                comments.length > 1 && [hl('span.by', authorText(comment.by)), ' '],
+                hl('span', { hook: innerHTML(comment.text, enrichText) }),
+              ],
+            ),
       )
       .filter(Boolean);
-  }
-
-  private isLichessComment(comment: TreeComment): boolean {
-    return comment.by === 'lichess' && comment.text.endsWith(' was best.');
   }
 
   protected lines(lines: TreeNode[], args: Args): LooseVNodes {
@@ -110,13 +110,15 @@ export class InlineView {
   private sidelineNodes([child, ...siblings]: TreeNode[], args: Args): LooseVNodes {
     if (!child) return undefined;
     const childArgs = this.childArgs(child, args, false);
+    const children = this.ctrl.visibleChildren(child);
     const sideline = [
+      this.commentNodes(child, child.startingComments, {}),
       this.moveNode(child, args),
-      this.commentNodes(child),
+      this.commentNodes(child, child.comments),
       args.parenthetical && this.lines(siblings, args),
-      this.ctrl.settings.disclosureMode || child.children.length < 2 || childArgs.parenthetical
-        ? this.sidelineNodes(child.children, childArgs)
-        : this.lines(child.children, childArgs),
+      this.ctrl.settings.disclosureMode || children.length < 2 || childArgs.parenthetical
+        ? this.sidelineNodes(children, childArgs)
+        : this.lines(children, childArgs),
       !args.parenthetical && this.lines(siblings, args),
     ];
     return this.ctrl.settings.disclosureMode && args.parentDisclose === 'expanded'
@@ -135,7 +137,7 @@ export class InlineView {
   }
 
   private parenthetical(node: TreeNode): boolean {
-    const [, second, third] = node.children;
+    const [, second, third] = this.ctrl.visibleChildren(node);
     return !third && second && !treeOps.hasBranching(second, 6);
   }
 
@@ -161,13 +163,14 @@ export class InlineView {
       hide: conceal === 'hide',
       active: path === ctrl.path,
       current: path === currentPath,
+      comp: Boolean(node.comp),
       nongame:
         !currentPath && !!ctrl.gamePath && treePath.contains(path, ctrl.gamePath) && path !== ctrl.gamePath,
       'context-menu': path === ctrl.contextMenuPath,
       'pending-deletion': path.startsWith(ctrl.pendingDeletionPath() || ' '),
-      'pending-copy': !!ctrl.pendingCopyPath()?.startsWith(path),
+      'pending-copy': ctrl.isPendingCopy(path, isMainline),
     };
-    const glyphs = [...(node.glyphs ?? [])];
+    const glyphs = ctrl.visibleGlyphs(node);
     const liveGlyph = ctrl.liveAnnotate?.get(path);
     if (liveGlyph && ctrl.settings.showLiveAnnotations && !glyphs.some(g => g.id <= this.glyphs.length))
       glyphs.push(liveGlyph);

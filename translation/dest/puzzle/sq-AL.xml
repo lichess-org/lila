@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="puzzles">Ushtrime</string>
-  <string name="puzzleThemes">Tema ushtrimesh</string>
+  <string name="puzzleThemes">Tema Ushtrimesh</string>
   <string name="recommended">Të rekomanduara</string>
   <string name="phases">Faza</string>
   <string name="motifs">Motive</string>
@@ -21,6 +21,7 @@
   <string name="toGetPersonalizedPuzzles">Për të marrë ushtrime të personalizuara:</string>
   <string name="puzzleId">Ushtrimi %s</string>
   <string name="puzzleOfTheDay">Ushtrimi i ditës</string>
+  <string name="dailyPuzzle">Ushtrim Ditor</string>
   <string name="clickToSolve">Klikoni për t’a zgjidhur</string>
   <string name="goodMove">Lëvizje e mirë</string>
   <string name="bestMove">Lëvizja më e mirë!</string>
@@ -28,6 +29,7 @@
   <string name="puzzleSuccess">Sukses!</string>
   <string name="puzzleComplete">Ushtrimi u plotësua!</string>
   <string name="byOpenings">Sipas hapjesh</string>
+  <string name="puzzlesByOpenings">Ushtrime sipas hapjesh</string>
   <string name="openingsYouPlayedTheMost">Hapje që bëtë në lojërat më të vlerësuara</string>
   <string name="useFindInPage">Që të gjeni hapen tuaj të parapëlqyer, përdorni “Gjej në faqe” te menuja e shfletuesit!</string>
   <string name="useCtrlF">Që të gjeni hapjen tuaj të parapëlqyer, përdorni Ctrl+f!</string>

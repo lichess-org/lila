@@ -2,20 +2,41 @@ package lila
 package appeal
 
 import play.api.mvc.Call
+
 import lila.core.i18n.I18nKey
 import lila.core.i18n.I18nKey.appeal as trans
 
 object AppealTopicApi:
 
-  val irrelevant = Set(AppealTopic.play, AppealTopic.chat, AppealTopic.legacy)
+  val irrelevant = Set(AppealTopic.play, AppealTopic.chat, AppealTopic.warning, AppealTopic.legacy)
   val relevant = AppealTopic.values.filterNot(irrelevant).toList
+
+  val userLabel: AppealTopic => String =
+    case AppealTopic.cheat => "Fair play"
+    case AppealTopic.boost => "Rating manipulation"
+    case AppealTopic.close => "Account closure"
+    case AppealTopic.comm => "Communication"
+    case AppealTopic.rank => "Rank"
+    case AppealTopic.arena => "Arena tournaments"
+    case AppealTopic.prize => "Prize tournaments"
+    case AppealTopic.report => "Reporting"
+    case AppealTopic.play => "Play restriction"
+    case AppealTopic.chat => "Chat timeout"
+    case AppealTopic.blog => "Blog"
+    case AppealTopic.streamer => "Streamer"
+    case AppealTopic.warning => "Warning"
+    case AppealTopic.legacy => "Legacy"
+
+  private val exemptFromAccountsQuestion =
+    Set(AppealTopic.warning, AppealTopic.blog, AppealTopic.arena, AppealTopic.report)
+  def requiresAccounts(topic: AppealTopic): Boolean = !exemptFromAccountsQuestion(topic)
 
   private[appeal] def candidatesFor(u: UserStatus): List[AppealTopic] =
     import AppealTopic.*
     List(
       u.marks.engine.option(cheat),
       u.marks.boost.option(boost),
-      u.enabled.no.option(close),
+      u.modClosed.option(close),
       u.marks.troll.option(comm),
       u.marks.rankban.option(rank),
       u.marks.arenaBan.option(arena),
@@ -23,15 +44,18 @@ object AppealTopicApi:
       u.marks.reportban.option(report),
       u.playban.option(play),
       u.chatTimeout.option(chat),
-      u.ublogHidden.option(blog)
+      u.ublogHidden.option(blog),
+      u.modMessage.option(warning)
     ).flatten
 
   def select(u: UserStatus, appeals: UserAppeals): Option[AppealTopic] =
     candidatesFor(u)
+      .pipe: topics =>
+        if u.user.enabled.no && appeals.get(AppealTopic.close).exists(_.isClosed)
+        then Nil
+        else topics
       .find: topic =>
         appeals.get(topic).forall(_.isOpen)
-      .orElse:
-        List(AppealTopic.warning).find(t => appeals.get(t).exists(_.isOpen))
 
   def unmark(user: UserStatus, topic: AppealTopic): Option[(String, Call)] =
     candidatesFor(user)
@@ -62,7 +86,7 @@ object AppealTopicApi:
           case AppealTopic.prize => trans.prizeBanned.some
           case AppealTopic.report => trans.reportBanned.some
           case AppealTopic.blog => trans.blogRestriction.some
-          case AppealTopic.chat => I18nKey("15 minutes chat timeout").some
+          case AppealTopic.chat => I18nKey.unchecked("15 minutes chat timeout").some
           case _ => none
 
   object topicFilter:

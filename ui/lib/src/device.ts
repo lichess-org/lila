@@ -11,7 +11,12 @@ export const prefersLightThemeQuery = (): MediaQueryList =>
 export const currentTheme = (): 'light' | 'dark' => {
   const dataTheme = document.body.dataset.theme!;
   if (dataTheme === 'system') return prefersLightThemeQuery().matches ? 'light' : 'dark';
-  return dataTheme === 'light' ? 'light' : 'dark';
+  return dataTheme.includes('light') ? 'light' : 'dark';
+};
+
+export const currentThemeVariant = (): 'regular' | 'transparent' => {
+  const dataTheme = document.body.dataset.theme!;
+  return dataTheme.includes('transp') ? 'transparent' : 'regular';
 };
 
 let colCache: number | undefined;
@@ -67,21 +72,13 @@ const webkitVersion = memoize<string | false>(
 
 export const shareIcon: () => LiconValue = () => (isApple() ? licon.ShareIos : licon.ShareAndroid);
 
-export type Feature =
-  | 'wasm'
-  | 'sharedMem'
-  | 'simd'
-  | 'relaxedSimd'
-  | 'dynamicImportFromWorker'
-  | 'bigint'
-  | 'structuredClone';
+export type Feature = 'wasm' | 'sharedMem' | 'simd' | 'relaxedSimd' | 'dynamicImportFromWorker' | 'bigint';
 
 export const hasFeature = (feat: Feature): boolean => features().includes(feat);
 
 export const features: () => readonly Feature[] = memoize<readonly Feature[]>(() => {
   const features: Feature[] = [];
   if (typeof BigInt === 'function') features.push('bigint');
-  if (typeof structuredClone !== 'undefined') features.push('structuredClone');
   if (
     typeof WebAssembly === 'object' &&
     typeof WebAssembly.validate === 'function' &&
@@ -115,10 +112,6 @@ export const features: () => readonly Feature[] = memoize<readonly Feature[]>(()
 });
 
 const hasMouse = memoize<boolean>(() => window.matchMedia('(hover: hover) and (pointer: fine)').matches);
-
-export const reducedMotion: () => boolean = memoize<boolean>(
-  () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-);
 
 function sharedMemoryTest(): boolean {
   // Avoid WebKit crash: https://bugs.webkit.org/show_bug.cgi?id=303387

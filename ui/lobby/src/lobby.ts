@@ -1,3 +1,4 @@
+import { idRegex } from 'lib/game';
 import { pubsub } from 'lib/pubsub';
 import { wsConnect, wsPingInterval } from 'lib/socket';
 import * as xhr from 'lib/xhr';
@@ -10,17 +11,17 @@ export function initModule(opts: LobbyOpts) {
   opts.tableElement = document.querySelector('.lobby__table') as HTMLElement;
   opts.pools = [
     // mirrors modules/pool/src/main/PoolList.scala
-    { id: '1+0', lim: 1, inc: 0, perf: i18n.site.bullet },
-    { id: '2+1', lim: 2, inc: 1, perf: i18n.site.bullet },
-    { id: '3+0', lim: 3, inc: 0, perf: i18n.site.blitz },
-    { id: '3+2', lim: 3, inc: 2, perf: i18n.site.blitz },
-    { id: '5+0', lim: 5, inc: 0, perf: i18n.site.blitz },
-    { id: '5+3', lim: 5, inc: 3, perf: i18n.site.blitz },
-    { id: '10+0', lim: 10, inc: 0, perf: i18n.site.rapid },
-    { id: '10+5', lim: 10, inc: 5, perf: i18n.site.rapid },
-    { id: '15+10', lim: 15, inc: 10, perf: i18n.site.rapid },
-    { id: '30+0', lim: 30, inc: 0, perf: i18n.site.classical },
-    { id: '30+20', lim: 30, inc: 20, perf: i18n.site.classical },
+    { id: '1+0', lim: 1, inc: 0 },
+    { id: '2+1', lim: 2, inc: 1 },
+    { id: '3+0', lim: 3, inc: 0 },
+    { id: '3+2', lim: 3, inc: 2 },
+    { id: '5+0', lim: 5, inc: 0 },
+    { id: '5+3', lim: 5, inc: 3 },
+    { id: '10+0', lim: 10, inc: 0 },
+    { id: '10+5', lim: 10, inc: 5 },
+    { id: '15+10', lim: 15, inc: 10 },
+    { id: '30+0', lim: 30, inc: 0 },
+    { id: '30+20', lim: 30, inc: 20 },
   ];
 
   opts.socketSend = wsConnect('/lobby/socket/v5', false, {
@@ -38,8 +39,8 @@ export function initModule(opts: LobbyOpts) {
         });
       },
       featured(o: { html: string }) {
-        const $tv = $('.lobby__tv'),
-          $game = $tv.find('.mini-game');
+        const $tv = $('.lobby__tv');
+        const $game = $tv.find('.mini-game');
         if ($game.length) $game.replaceWith(o.html);
         else $tv.append(o.html);
         pubsub.emit('content-loaded');
@@ -57,14 +58,13 @@ export function initModule(opts: LobbyOpts) {
   }).send;
   pubsub.after('socket.hasConnected').then(() => {
     const gameId = new URLSearchParams(location.search).get('hook_like');
-    if (!gameId) return;
+    if (!gameId || !idRegex.test(gameId)) return;
     const { ratingMin, ratingMax } = lobbyCtrl.setupCtrl.makeSetupStore('hook')();
-    xhr.text(
-      xhr.url(`/setup/hook/${site.sri}/like/${gameId}`, { deltaMin: ratingMin, deltaMax: ratingMax }),
-      {
+    xhr
+      .json(xhr.url(`/setup/hook/${site.sri}/like/${gameId}`, { deltaMin: ratingMin, deltaMax: ratingMax }), {
         method: 'post',
-      },
-    );
+      })
+      .then(lobbyCtrl.onHookCreate);
     lobbyCtrl.setTab('real_time');
     history.replaceState(null, '', '/');
   });

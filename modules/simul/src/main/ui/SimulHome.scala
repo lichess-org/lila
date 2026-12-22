@@ -4,8 +4,7 @@ package ui
 import scalalib.paginator.Paginator
 
 import lila.ui.*
-
-import ScalatagsTemplate.{ *, given }
+import lila.ui.ScalatagsTemplate.{ *, given }
 
 final class SimulHome(helpers: Helpers, ui: SimulUi):
   import helpers.{ *, given }
@@ -28,7 +27,7 @@ final class SimulHome(helpers: Helpers, ui: SimulUi):
         main(cls := "page-menu simul-list")(
           st.aside(cls := "page-menu__menu simul-list__help")(
             p(trans.site.aboutSimul()),
-            img(src := assetUrl("images/fischer-simul.jpg"), alt := "Simul IRL with Bobby Fischer")(
+            img(src := assetPath("images/fischer-simul.jpg"), alt := "Simul IRL with Bobby Fischer")(
               em("[1964] ", trans.site.aboutSimulImage()),
               p(trans.site.aboutSimulRealLife()),
               p(trans.site.aboutSimulRules()),
@@ -85,7 +84,7 @@ final class SimulHome(helpers: Helpers, ui: SimulUi):
           tr(cls := "create")(
             td(colspan := "4")(
               if ctx.isAuth then
-                a(href := routes.Simul.form, cls := "action button text")(trans.site.hostANewSimul())
+                a(href := routes.Simul.form, cls := "action button text")(trans.site.newSimul())
               else
                 a(href := routes.Auth.signup, cls := "action button text")(
                   trans.site.signUpToHostOrJoinASimul()

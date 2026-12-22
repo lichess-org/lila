@@ -24,7 +24,7 @@
   <string name="teachingMethod">교육 방법론</string>
   <string name="publicStudies">공개한 연구</string>
   <string name="youtubeVideos">YouTube 동영상</string>
-  <string name="allCountries">모든 국가</string>
+  <string name="allRegions">모든 지역</string>
   <string name="lastLogin">마지막 로그인</string>
   <string name="lichessRating">Lichess 레이팅</string>
 </resources>

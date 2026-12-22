@@ -45,6 +45,7 @@
 
   .explorer-title {
     @extend %flex-center-nowrap;
+    @include backdrop-blur-if-transparent;
 
     align-items: stretch;
     font-size: 0.9rem;
@@ -148,7 +149,6 @@
     }
 
     tbody tr.sum {
-      /* sum row */
       background: color-mix(in oklab, $c-primary 25%, $c-bg);
       font-weight: bold;
 
@@ -160,6 +160,8 @@
       }
 
       td {
+        @include backdrop-blur-if-transparent;
+
         cursor: default;
       }
     }
@@ -245,7 +247,7 @@
     td {
       @include padding-direction(5px, 0, 5px, 7px);
 
-      span {
+      div {
         @extend %ellipsis;
 
         display: block;
@@ -253,6 +255,15 @@
 
       &.game-rating {
         width: 40px;
+      }
+
+      &.game-players {
+        width: 100%;
+        max-width: 0;
+      }
+
+      &:last-child {
+        padding-inline-end: 7px;
       }
 
       &.game-type {

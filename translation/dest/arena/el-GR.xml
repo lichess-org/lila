@@ -26,7 +26,7 @@ To Berserk δεν ισχύει για παρτίδες με μηδενικό α�
   <string name="howIsTheWinnerDecidedAnswer">Ο παίκτης (ή οι παίκτες) με τους περισσότερους βαθμούς μετά τη λήξη του προκαθορισμένου χρόνου του τουρνουά αναδεικνύεται νικητής.
 
 Για την άρση ισοβαθμίας, χρησιμοποιείται ως μοναδικό κριτήριο η απόδοση στο τουρνουά.</string>
-  <string name="howDoesPairingWork">Πώς πραγματοποιούνται οι κληρώσεις;</string>
+  <string name="howArePlayersPaired">Πώς επιλέγονται οι αντίπαλοι;</string>
   <string name="howDoesPairingWorkAnswer">Στην αρχή του τουρνουά, οι παίκτες κληρώνονται με βάση τη βαθμολογία τους.
 Μόλις τελειώσετε την παρτίδα σας, επιστρέψτε στον χώρο αναμονής του τουρνουά — εκεί, θα κληρωθείτε με κάποιον παίκτη ο οποίος έχει παρόμοια κατάταξη με εσάς. Με αυτόν τον τρόπο, ο χρόνος αναμονής γίνεται ο ελάχιστος δυνατός, αλλά πάντως ενδέχεται να μην αντιμετωπίσετε όλους τους παίκτες που συμμετέχουν στο τουρνουά πριν τη λήξη του.
 Σας προτείνουμε να ολοκληρώνετε γρήγορα τις παρτίδες σας και να επιστρέφετε αμέσως στον χώρο αναμονής ώστε να παίζετε όσο το δυνατόν περισσότερες παρτίδες και να κερδίζετε όσο το δυνατόν περισσότερους βαθμούς.</string>
@@ -50,6 +50,8 @@ To Berserk δεν ισχύει για παρτίδες με μηδενικό α�
     <item quantity="other">Προβολή των %s ομάδων</item>
   </plurals>
   <string name="newTeamBattle">Νέα ομαδική μάχη</string>
+  <string name="startDate">Ημερομηνία έναρξης</string>
+  <string name="entryConditions">Όροι εισόδου</string>
   <string name="customStartDate">Ημερομηνία έναρξης</string>
   <string name="customStartDateHelp">Στην τοπική ζώνη ώρας σας. Η ρύθμιση αυτή υπερισχύει της ρύθμισης «Χρόνος πριν την έναρξη του τουρνουά»</string>
   <string name="allowBerserk">Να επιτρέπεται το Berserk</string>
@@ -64,7 +66,7 @@ To Berserk δεν ισχύει για παρτίδες με μηδενικό α�
   <string name="myTournaments">Τα τουρνουά μου</string>
   <string name="editTournament">Επεξεργασία τουρνουά</string>
   <string name="editTeamBattle">Επεξεργασία ομαδικής μάχης</string>
-  <string name="defender">Υπερασπιστής</string>
+  <string name="defenderLabel" comment="In this context, this is the current holder of a shield trophy, who is defending their trophy in the next shield tournament of that variant. https://lichess.org/tournament/shields">Υπερασπιστής:</string>
   <string name="pickYourTeam">Διαλέξτε την ομάδα σας</string>
   <string name="whichTeamWillYouRepresentInThisBattle">Ποια ομάδα θα αντιπροσωπεύσετε σε αυτή τη μάχη;</string>
   <string name="youMustJoinOneOfTheseTeamsToParticipate">Πρέπει να μπείτε σε μία από αυτές τις ομάδες για να συμμετάσχετε!</string>
@@ -72,10 +74,7 @@ To Berserk δεν ισχύει για παρτίδες με μηδενικό α�
   <string name="recentlyPlayed">Πρόσφατες συμμετοχές</string>
   <string name="bestResults">Καλύτερες συμμετοχές</string>
   <string name="tournamentStats">Στατιστικά τουρνουά</string>
-  <string name="rankAvgHelp">Ο μέσος όρος κατάταξης είναι ένα ποσοστό της θέσης σας. Όσο χαμηλότερος είναι ο μέσος όρος αυτός, τόσο καλύτερη ήταν η επίδοσή σας στο τουρνουά.
-
-Για παράδειγμα, αν είστε τρίτος σε ένα τουρνουά 100 παικτών το ποσοστό είναι 3%, ενώ αν είστε δέκατος σε ένα τουρνουά 1000 παικτών, το ποσοστό σας είναι 1%.</string>
-  <string name="rankAverageHelp" comment="Replaces old string rankAvgHelp">Η μέση κατάταξή σας δείχνει τη συνήθη θέση τερματισμού σας συγκριτικά με τον συνολικό αριθμό παικτών ενός τουρνουά. Πρόκειται για ένα μέτρο επίδοσής στα τουρνουά και όχι της γενικής βαθμολογίας σας.
+  <string name="rankAverageHelp">Η μέση κατάταξή σας δείχνει τη συνήθη θέση τερματισμού σας συγκριτικά με τον συνολικό αριθμό παικτών ενός τουρνουά. Πρόκειται για ένα μέτρο επίδοσής στα τουρνουά και όχι της γενικής βαθμολογίας σας.
 
 Για παράδειγμα, μία μέση κατάταξη 3% σημαίνει ότι συνήθως τερματίζετε στο κορυφαίο 3% των παικτών (π.χ. 30ος από 1.000 παίκτες).</string>
   <string name="medians">διάμεσες τιμές</string>
@@ -86,8 +85,14 @@ To Berserk δεν ισχύει για παρτίδες με μηδενικό α�
   <string name="rankAvg">Μέσος όρος κατάταξης</string>
   <string name="tournamentWinners">Νικητές τουρνουά</string>
   <string name="tournamentShields">Ασπίδες τουρνουά</string>
+  <string name="yearly">Ετήσιο</string>
+  <string name="monthly">Μηνιαίο</string>
+  <string name="weekly">Εβδομαδιαίο</string>
+  <string name="daily">Ημερήσιο</string>
+  <string name="marathon">Μαραθώνιος</string>
   <string name="onlyTitled">Μόνο τιτλούχοι παίκτες</string>
   <string name="onlyTitledHelp">Μόνο οι παίκτες με έναν επίσημο τίτλο θα έχουν δυνατότητα συμμετοχής στο τουρνουά</string>
   <string name="tournamentPairingsAreNowClosed">Οι κληρώσεις του τουρνουά έχουν κλείσει.</string>
   <string name="berserkRate">Ποσοστό berserk</string>
+  <string name="allowBotAccounts">Να επιτρέπονται οι λογαριασμοί bot</string>
 </resources>

@@ -93,11 +93,11 @@ export default class RoundController implements MoveRootCtrl {
   shouldSendMoveTime = false;
   preDrop?: Role;
   sign: string = Math.random().toString(36);
-  keyboardHelp: boolean = location.hash === '#keyboard';
   blindfoldStorage: LichessBooleanStorage;
   server: Server;
   nvui?: NvuiPlugin;
   vibration: Prop<boolean> = storedBooleanProp('vibration', false);
+  streamer: Prop<boolean> = storedBooleanProp('streamermode', false);
 
   constructor(
     readonly opts: RoundOpts,
@@ -114,7 +114,7 @@ export default class RoundController implements MoveRootCtrl {
       this.firstSeconds = false;
       this.redraw();
     }, 3000);
-    this.socket = d.local ?? makeSocket(opts.socketSend!, this);
+    this.socket = (d.local as unknown as RoundSocket) ?? makeSocket(opts.socketSend!, this);
     this.blindfoldStorage = storage.boolean(`blindfold.${this.data.player.user?.id ?? 'anon'}`);
 
     this.updateClockCtrl();
@@ -125,6 +125,7 @@ export default class RoundController implements MoveRootCtrl {
         xhr.reload(this.data).then(this.reload, site.reload);
       },
       this.redraw,
+      () => d.game.variant.key,
       d.pref.autoQueen,
     );
 
@@ -143,6 +144,8 @@ export default class RoundController implements MoveRootCtrl {
 
     setTimeout(this.showExpiration, 350);
 
+    if (this.streamer()) this.streamerMode(true);
+
     if (!document.referrer?.includes('/serviceWorker.')) setTimeout(this.showYourMoveNotification, 500);
 
     // at the end:
@@ -153,7 +156,10 @@ export default class RoundController implements MoveRootCtrl {
 
     pubsub.on('zen', toggleZenMode);
 
-    if (!this.opts.noab && this.isPlaying()) ab.init(this);
+    if (!this.opts.noab && this.isPlaying()) {
+      ab.init(this);
+      if (this.data.game.rated) util.cleanDom();
+    }
   }
 
   private readonly showExpiration = () => {
@@ -218,6 +224,10 @@ export default class RoundController implements MoveRootCtrl {
     return true;
   };
 
+  streamerMode = (v: boolean): void => {
+    $('main.round').toggleClass('round--streamer', this.streamer(v));
+  };
+
   lastPly = (): number => util.lastPly(this.data);
 
   makeCgHooks = (): any => ({
@@ -250,13 +260,14 @@ export default class RoundController implements MoveRootCtrl {
     this.ply = ply;
     this.justDropped = undefined;
     this.preDrop = undefined;
-    const s = this.stepAt(ply),
-      config: CgConfig = {
-        fen: s.fen,
-        lastMove: uciToMove(s.uci),
-        check: !!s.check,
-        turnColor: plyColor(this.ply),
-      };
+    const s = this.stepAt(ply);
+    const config: CgConfig = {
+      fen: s.fen,
+      lastMove: uciToMove(s.uci),
+      check: !!s.check,
+      turnColor: plyColor(this.ply),
+      drawable: { autoShapes: ground.endgameShapesForStep(this, s) },
+    };
     this.promotion.dismiss();
     if (this.replaying()) this.chessground.stop();
     else
@@ -353,7 +364,7 @@ export default class RoundController implements MoveRootCtrl {
     this.resign(false);
 
     if (!meta.preConfirmed && this.confirmMoveToggle() && !meta.premove) {
-      if (site.sound.speech()) {
+      if (site.sound.isSpeech()) {
         const spoken = `${speakable(almostSanOf(readFen(this.stepAt(this.ply).fen), move.u))}. confirm?`;
         site.sound.say(spoken, false, true);
       }
@@ -429,8 +440,8 @@ export default class RoundController implements MoveRootCtrl {
       else {
         // This block needs to be idempotent, even for castling moves in
         // Chess960.
-        const keys = uciToMove(o.uci)!,
-          pieces = this.chessground.state.pieces;
+        const keys = uciToMove(o.uci)!;
+        const pieces = this.chessground.state.pieces;
         if (
           !o.castle ||
           (pieces.get(o.castle.king[0])?.role === 'king' && pieces.get(o.castle.rook[0])?.role === 'rook')
@@ -473,8 +484,8 @@ export default class RoundController implements MoveRootCtrl {
     this.data.forecastCount = undefined;
     if (o.clock) {
       this.shouldSendMoveTime = true;
-      const oc = o.clock,
-        delay = playing && activeColor ? 0 : oc.lag || 1;
+      const oc = o.clock;
+      const delay = playing && activeColor ? 0 : oc.lag || 1;
       if (this.clock)
         this.clock.setClock({
           white: oc.white,
@@ -564,12 +575,14 @@ export default class RoundController implements MoveRootCtrl {
 
   endWithData = (o: ApiEnd): void => {
     const d = this.data;
+    const ply = this.lastPly();
+    const step = this.stepAt(ply);
     d.game.winner = o.winner;
     d.game.status = o.status;
     d.game.abortedBy = o.abortedBy;
     d.game.boosted = o.boosted;
     d.player.blindfold = false;
-    this.userJump(this.lastPly());
+    this.userJump(ply);
     d.game.fen = util.lastStep(this.data).fen;
     // If losing/drawing on time but locally it is the opponent's turn, move did not reach server before the end
     if (
@@ -611,7 +624,7 @@ export default class RoundController implements MoveRootCtrl {
     this.onChange();
     if (d.tv) setTimeout(site.reload, 10000);
     wakeLock.release();
-    if (this.data.game.status.name === 'started') site.sound.saySan(this.stepAt(this.ply).san, false);
+    if (this.data.game.status.name === 'started') site.sound.saySan(step.san, false);
     else site.sound.say(viewStatus(this.data), false, false, true);
     this.server.alive();
     if (
@@ -621,6 +634,7 @@ export default class RoundController implements MoveRootCtrl {
     ) {
       notify(viewStatus(this.data));
     }
+    ground.sync(this, step, false);
   };
 
   challengeRematch = async (): Promise<void> => {
@@ -630,7 +644,7 @@ export default class RoundController implements MoveRootCtrl {
       setTimeout(async () => {
         const [tour] = await Promise.all([
           site.asset.loadEsm<RoundTour>('round.tour'),
-          site.asset.loadCssPath('bits.shepherd'),
+          site.asset.loadCss({ key: 'bits.shepherd' }),
         ]);
         tour.corresRematchOffline();
       }, 1000);

@@ -3,15 +3,13 @@ package lila.relay
 import chess.format.UciPath
 import chess.format.pgn.{ Tag, Tags }
 
+import lila.common.Bus
 import lila.core.socket.Sri
 import lila.study.*
 import lila.tree.{ Branch, Node }
-import lila.study.AddNode
-import lila.common.Bus
 
 final private class RelaySync(
     studyApi: StudyApi,
-    preview: ChapterPreviewApi,
     chapterRepo: ChapterRepo,
     tourRepo: RelayTourRepo,
     groupRepo: RelayGroupRepo,
@@ -30,7 +28,7 @@ final private class RelaySync(
     updates <- plan.update.sequentially: (chapter, game) =>
       updateChapter(rt, study, chapter, game)
     allowedNbChapters <- plan.append.nonEmpty.so:
-      chapterRepo.countByStudyId(study.id).map(RelayFetch.maxChaptersToShow.value - _)
+      chapterRepo.countByStudyId(study.id).map(rt.tour.maxChaptersToShow.value - _)
     appends <- plan.append.take(allowedNbChapters).toList.sequentially(createChapter(rt, study, _))
     groupId <- groupRepo.idByTour(rt.tour.id)
     result = SyncResult.Ok(updates ::: appends.flatten, plan, rt.withStudy(study))
@@ -42,8 +40,7 @@ final private class RelaySync(
     // So, send them all the chapter preview with `reloadChapters`
     reloadChapters = updates.exists(_.newEnd) || plan.isJustInitialChapterUpdate
     _ = if reloadChapters then
-      preview.invalidate(study.id)
-      studyApi.sendChapterPreviews(study)
+      studyApi.invalidateAndSendChapterPreviews(study)
       players.invalidate(rt.tour.id)
       teamLeaderboard.invalidate(rt.tour.id)
   yield
@@ -73,7 +70,7 @@ final private class RelaySync(
     chapterRepo
       .countByStudyId(study.id)
       .flatMap: nb =>
-        (RelayFetch.maxChaptersToShow > nb).so:
+        (rt.tour.maxChaptersToShow > nb).so:
           for
             chapter <- createChapter(study, game)(using rt.tour)
             _ <- chapter.tags.outcome.isDefined.so:
@@ -110,7 +107,8 @@ final private class RelaySync(
     gameMainline.nonEmpty.so:
       chapter.root
         .nodeAt(gameMainline)
-        .map(_.children.toList.map(gameMainline + _.id))
+        .map:
+          _.children.toList.filterNot(_.forceVariation).map(gameMainline + _.id)
         .foldMap(_.sequentiallyVoid: childPath =>
           studyApi.forceVariation(
             studyId = chapter.studyId,

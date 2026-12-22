@@ -1,5 +1,3 @@
-import { parseUci } from 'chessops/util';
-
 import { type Prop, defined, prop } from 'lib';
 import { throttle } from 'lib/async';
 import { type WithGround } from 'lib/game/ground';
@@ -10,6 +8,7 @@ import { Combo } from 'lib/puz/combo';
 import CurrentPuzzle from 'lib/puz/current';
 import { PuzFilters } from 'lib/puz/filters';
 import type { PuzCtrl, Run } from 'lib/puz/interfaces';
+import { playAndTestUciMutatingPosition } from 'lib/puz/moveTest';
 import { makeCgOpts } from 'lib/puz/run';
 import { getNow, puzzlePov, sound } from 'lib/puz/util';
 import { wsConnect, wsSend } from 'lib/socket';
@@ -73,6 +72,7 @@ export default class RacerCtrl implements PuzCtrl {
     this.vm = {
       alreadyStarted: defined(opts.data.startsIn) && opts.data.startsIn <= 0,
     };
+    if (this.vm.alreadyStarted && this.race.practice) site.redirect('/racer');
     this.countdown = new Countdown(
       this.run.clock,
       () => {
@@ -102,7 +102,7 @@ export default class RacerCtrl implements PuzCtrl {
   serverUpdate = (data: UpdatableData) => {
     this.data.players = data.players;
     this.boost.setPlayers(data.players);
-    if (data.startsIn && this.status() === 'pre') {
+    if (data.startsIn !== undefined && this.status() === 'pre') {
       this.vm.startsAt = new Date(Date.now() + data.startsIn);
       this.run.current.startAt = getNow() + data.startsIn;
       if (data.startsIn > 0) this.countdown.start(this.vm.startsAt, this.isPlayer());
@@ -114,7 +114,9 @@ export default class RacerCtrl implements PuzCtrl {
 
   players = () => this.data.players;
 
-  isPlayer = () => !this.vm.alreadyStarted && this.data.players.some(p => p.name === this.data.player.name);
+  isPlayer = () =>
+    this.race.practice ||
+    (!this.vm.alreadyStarted && this.data.players.some(p => p.name === this.data.player.name));
 
   raceFull = () => this.data.players.length >= 10;
 
@@ -143,6 +145,7 @@ export default class RacerCtrl implements PuzCtrl {
       : undefined;
 
   end = (): void => {
+    this.run.unfinishedId = this.run.current.puzzle.id;
     this.pushToHistory(false); // add last unsolved puzzle
     this.setGround();
     this.redraw();
@@ -179,9 +182,8 @@ export default class RacerCtrl implements PuzCtrl {
     else {
       this.run.moves++;
       this.promotion.cancel();
-      const pos = puzzle.position();
-      pos.play(parseUci(uci)!);
-      if (pos.isCheckmate() || uci === puzzle.expectedMove()) {
+      const correct = playAndTestUciMutatingPosition(puzzle.position(), puzzle.expectedMove(), uci);
+      if (correct) {
         puzzle.moveIndex++;
         this.localScore++;
         this.run.combo.inc();

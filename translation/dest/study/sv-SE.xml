@@ -16,6 +16,7 @@
   <string name="recentlyUpdated">Nyligen uppdaterade</string>
   <string name="mostPopular">Mest populära</string>
   <string name="alphabetical">Alfabetisk</string>
+  <string name="relevant">Relevant</string>
   <string name="addNewChapter">Lägg till ett nytt kapitel</string>
   <plurals name="nbChapters">
     <item quantity="one">%s Kapitel</item>
@@ -35,7 +36,7 @@
   <string name="searchByUsername">Sök efter användarnamn</string>
   <string name="spectator">Åskådare</string>
   <string name="contributor">Bidragsgivare</string>
-  <string name="kick">Sparka</string>
+  <string name="remove">Ta bort</string>
   <string name="leaveTheStudy">Lämna studien</string>
   <string name="youAreNowAContributor">Du är nu bidragsgivare</string>
   <string name="youAreNowASpectator">Du är nu en åskådare</string>
@@ -47,7 +48,6 @@
   <string name="annotateWithGlyphs">Kommentera med glyfer</string>
   <string name="theChapterIsTooShortToBeAnalysed">Kapitlet är för kort för att analyseras.</string>
   <string name="onlyContributorsCanRequestAnalysis">Endast studiens bidragsgivare kan begära en datoranalys.</string>
-  <string name="getAFullComputerAnalysis">Hämta en fullständig serveranalys av huvudlinjen.</string>
   <string name="makeSureTheChapterIsComplete">Försäkra dig om att kapitlet är färdigt. Du kan bara begära analysen en gång.</string>
   <string name="allSyncMembersRemainOnTheSamePosition">Alla SYNC-medlemmar är kvar på samma position</string>
   <string name="shareChanges">Dela ändringar med åskådare och spara dem på servern</string>
@@ -60,10 +60,11 @@
   <string name="studyPgn">Studiens PGN</string>
   <string name="chapterPgn">Kapitel PGN</string>
   <string name="copyChapterPgn">Kopiera PGN</string>
+  <string name="copyRawChapterPgn">Kopiera rå PGN</string>
   <string name="downloadGame">Ladda ner parti</string>
   <string name="studyUrl">Studiens URL</string>
   <string name="currentChapterUrl">Aktuell kapitel URL</string>
-  <string name="youCanPasteThisInTheForumToEmbed">Du kan klistra in detta i forumet för att infoga</string>
+  <string name="pasteToEmbedChapterInForumOrBlog" comment="youCanPasteThisInTheForumToEmbed&#10;&#10;The thing you are pasting is a link to a study. This will make it appear in the correct section as well.&#10;&#10;Please note this used to say &quot;in the forum to embed&quot;. It was then changed to include &quot;or a Lichess Blog&quot;. A further update was made to say &quot;or your Lichess blog&quot;, since you can only create blog posts as an individual.">Du kan klistra in detta i forumet eller din Lichess blogg för att bädda in kapitlet.</string>
   <string name="startAtInitialPosition">Start vid ursprunglig position</string>
   <string name="startAtX">Börja på %s</string>
   <string name="embedInYourWebsite">Infoga på din hemsida eller blogg</string>
@@ -99,8 +100,12 @@
   <string name="loadAGameFromPgn">Importera ett spel med PGN-kod</string>
   <string name="automatic">Automatisk</string>
   <plurals name="pasteYourPgnTextHereUpToNbGames" comment="It is possible to create multiple chapters in one go. Please try to convey this using a short translation.">
-    <item quantity="one">Klistra in din PGN-kod här, upp till %s parti</item>
-    <item quantity="other">Klistra in din PGN-kod här, upp till %s partier</item>
+    <item quantity="one">Klistra in din PGN text här, upp till %s spel.</item>
+    <item quantity="other">Klistra in spel som PGN text här. För varje spel skapas ett nytt kapitel. Studien kan ha upp till %s kapitel.</item>
+  </plurals>
+  <plurals name="onlyFirstNbGamesCanBeImported">
+    <item quantity="one">Endast det första partiet kan importeras. Skapa en ny studie för att importera resten.</item>
+    <item quantity="other">Endast de första %s partien kan importeras. Skapa en ny studie för att importera resten.</item>
   </plurals>
   <string name="urlOfTheGame">URL till partiet</string>
   <string name="createChapter">Skapa kapitel</string>
@@ -121,16 +126,13 @@
   <string name="noLetPeopleBrowseFreely">Nej: låt alla bläddra fritt</string>
   <string name="pinnedStudyComment">Ständigt synlig studiekommentar</string>
   <string name="start">Starta</string>
-  <string name="save">Spara</string>
   <string name="clearChat">Rensa Chatten</string>
   <string name="deleteTheStudyChatHistory">Radera studiens chatthistorik? Detta går inte att ångra!</string>
   <string name="deleteStudy">Ta bort studie</string>
   <string name="confirmDeleteStudy" comment="%s is replaced with the name of the study">Radera hela studien? Detta går inte att ångra! Skriv namnet på studien för att bekräfta: %s</string>
   <string name="whereDoYouWantToStudyThat">Var vill du studera detta?</string>
   <string name="goodMove">Bra drag</string>
-  <string name="mistake">Misstag</string>
   <string name="brilliantMove">Lysande drag</string>
-  <string name="blunder">Blunder</string>
   <string name="interestingMove">Intressant drag</string>
   <string name="dubiousMove" comment="dubiousMove&#10;A questionable move.">Tvivelaktigt drag</string>
   <string name="onlyMove" comment="onlyMove&#10;The only possible move. This is a label that can be placed in a study of a past game. It may not technically be the only move, but the only feasible one.">Enda draget</string>
@@ -185,8 +187,8 @@
   <string name="fromInitialPositionText">Bara en bräduppställning för ett nytt parti.&lt;br&gt;Passar för att utforska öppningar.</string>
   <string name="customPositionTitle">Från position</string>
   <string name="customPositionText">Ställ in brädet sim di vill ha det.&lt;br&gt;Passar för att utforska slutspel.</string>
-  <string name="loadExistingLichessGameTitle">Ladda ett befintligt lichess-parti</string>
-  <string name="loadExistingLichessGameText">Klistra in en länk till ett lichess-parti&lt;br&gt;(som till exempel lichess.org/7fHIU0XI)&lt;br&gt;för att hämta partiets drag till kapitlet.</string>
+  <string name="loadGameFromTheWebTitle">Ladda ett parti från webben</string>
+  <string name="loadGameFromTheWebText" comment="The special text tags must be retained in exact order, for example &amp;lt;br&amp;gt; must stay exactly as-is. You do not need to add spaces or new lines before or after them.&#10;&#10;Note that &quot;br&quot; in particular means &quot;line break&quot;. In other words, it will start a new line in the final text.">Klistra in en parti URL&lt;br&gt;(som lichess.org/game/7fHIU0XI)&lt;br&gt;för att ladda parti drag i kapitlet.</string>
   <string name="fromFenStringTitle">Från en FEN-sträng</string>
   <string name="fromFenStringText">Klistra in en position i FEN-format&lt;br&gt;&lt;i&gt;4k3/4rb2/8/7p/8/5Q2/1PP5/1K6 w&lt;/i&gt;&lt;br&gt;för att starta kapitlet från en position.</string>
   <string name="fromPgnGameTitle">Från ett PGN-parti</string>
@@ -197,4 +199,11 @@
   <string name="doubleDefeat">Dubbel förlust</string>
   <string name="blackDefeatWhiteCanNotWin">Svart förlorar, men vit kan inte vinna</string>
   <string name="whiteDefeatBlackCanNotWin">Vitt förlorar, men svart kan inte vinna</string>
+  <string name="analysisEditor">Redigerare för analys</string>
+  <string name="clearLocal">Rensa lokal analys?</string>
+  <string name="clearPublished">Rensa publicerad analys?</string>
+  <string name="requestAServerAnalysis">Begär en serveranalys</string>
+  <string name="analyzeOnYourDevice">Analysera på din enhet</string>
+  <string name="searchChapters">Sök efter kapitel</string>
+  <string name="searchGames">Sök efter partier</string>
 </resources>

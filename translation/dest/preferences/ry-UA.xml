@@ -1,4 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="display">Указованя</string>
+  <string name="privacy">Пріватность</string>
+  <string name="zenMode" comment="zenMode&#10;&#10;This is not the religious meaning. Turning this option on takes away make elements of the user interface.&#10;&#10;Can also translate as 'Focus mode' as one example.">Режім зен</string>
   <string name="showPlayerRatings">Указовати рейтінґ бавляча</string>
+  <string name="bothClicksAndDrag">Авадь</string>
+  <string name="notifyWeb">Бровзер</string>
+  <string name="notifyDevice">Девайс</string>
+  <string name="generalSettings">Общі</string>
+  <string name="boardSettings">Дощка</string>
+  <string name="network">Сіть</string>
 </resources>

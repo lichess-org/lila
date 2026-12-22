@@ -1,8 +1,9 @@
 package lila.core
 
-import _root_.chess.{ Color, ByColor, PlayerTitle, IntRating }
 import _root_.chess.rating.IntRatingDiff
 import _root_.chess.rating.glicko.Glicko
+import _root_.chess.{ ByColor, Color, FideId, IntRating, PlayerTitle }
+import alleycats.Zero
 import play.api.i18n.Lang
 import play.api.libs.json.JsObject
 import reactivemongo.api.bson.Macros.Annotations.Key
@@ -10,13 +11,13 @@ import reactivemongo.api.bson.collection.BSONCollection
 import reactivemongo.api.bson.{ BSONDocument, BSONDocumentHandler, BSONDocumentReader }
 import scalalib.model.{ Days, LangTag }
 
+import lila.core.data.Url
 import lila.core.email.*
 import lila.core.id.Flair
 import lila.core.perf.{ KeyedPerf, Perf, PerfKey, UserPerfs, UserWithPerfs }
-import lila.core.userId.*
-import lila.core.plan.{ PatronMonths, PatronTier, PatronColorChoice }
+import lila.core.plan.{ PatronColorChoice, PatronMonths, PatronTier }
 import lila.core.rating.UserRankMap
-import lila.core.data.Url
+import lila.core.userId.*
 
 object user:
 
@@ -37,8 +38,7 @@ object user:
       plan: Plan,
       flair: Option[Flair] = None,
       totpSecret: Option[TotpSecret] = None,
-      marks: UserMarks = UserMarks(Nil),
-      hasEmail: Boolean
+      marks: UserMarks = UserMarks(Nil)
   ):
     import lila.core.user.UserMarks.*
     import lila.core.user.UserEnabled.*
@@ -63,13 +63,13 @@ object user:
 
     def profileOrDefault = profile | Profile.default
 
-    def realNameOrUsername = profileOrDefault.nonEmptyRealName | username.value
+    def realNameOrUsername: String = profileOrDefault.nonEmptyRealName | username.value
 
     def titleUsername: String = title.fold(username.value)(t => s"$t $username")
 
     def everLoggedIn = seenAt.exists(createdAt != _)
 
-    def lame = marks.boost || marks.engine
+    def lame = marks.lame
     def lameOrTroll = lame || marks.troll
 
     def withMarks(f: UserMarks => UserMarks) = copy(marks = f(marks))
@@ -109,6 +109,9 @@ object user:
   opaque type UserEnabled = Boolean
   object UserEnabled extends YesNo[UserEnabled]
 
+  opaque type RealName = String
+  object RealName extends OpaqueString[RealName]
+
   // in seconds
   case class PlayTime(
       total: Int,
@@ -133,7 +136,7 @@ object user:
       @Key("country") flag: Option[FlagCode] = None,
       location: Option[String] = None,
       bio: Option[String] = None,
-      realName: Option[String] = None,
+      realName: Option[RealName] = None,
       fideRating: Option[Int] = None,
       uscfRating: Option[Int] = None,
       ecfRating: Option[Int] = None,
@@ -142,7 +145,7 @@ object user:
       dsbRating: Option[Int] = None,
       links: Option[String] = None
   ):
-    def nonEmptyRealName = ne(realName)
+    def nonEmptyRealName: Option[RealName] = ne(realName)
 
     def nonEmptyLocation = ne(location)
 
@@ -186,6 +189,7 @@ object user:
     def byIds[U: UserIdOf](us: Iterable[U]): Fu[List[User]]
     def byIdAs[U: BSONDocumentReader](id: String, proj: BSONDocument): Fu[Option[U]]
     def me[U: UserIdOf](u: U): Fu[Option[Me]]
+    def meWithConfirmedEmail(u: UserId): Fu[Option[Either[Unit, Me]]]
     def email(id: UserId): Fu[Option[EmailAddress]]
     def withEmails[U: UserIdOf](user: U): Fu[Option[WithEmails]]
     def pair(x: UserId, y: UserId): Fu[Option[(User, User)]]
@@ -258,6 +262,8 @@ object user:
     def preloadMany(ids: Seq[UserId]): Funit
     def preloadUser(user: User): Unit
     def invalidate(id: UserId): Unit
+    def realName(id: UserId): Option[RealName]
+    def preloadRealNames(ids: Seq[UserId]): Funit
     val isBotSync: LightUser.IsBotSync
 
   case class Emails(current: Option[EmailAddress], previous: Option[NormalizedEmailAddress]):
@@ -296,6 +302,8 @@ object user:
       def prizeban: Boolean = hasMark(UserMark.prizeban)
       def arenaBan: Boolean = hasMark(UserMark.arenaban)
       def alt: Boolean = hasMark(UserMark.alt)
+      def lame: Boolean = boost || engine
+    given Zero[UserMarks] = Zero(Nil)
 
   abstract class UserRepo(val coll: BSONCollection):
     given userHandler: BSONDocumentHandler[User]
@@ -329,7 +337,7 @@ object user:
   trait FlairApi:
     val adminFlairs: Set[Flair]
     def formField(anyFlair: Boolean = false, asAdmin: Boolean = false): play.api.data.Mapping[Option[Flair]]
-    def find(name: String): Option[Flair]
+    def set(name: String)(using Me): Option[Flair]
 
   /* User who is currently logged in */
   opaque type Me = User
@@ -363,7 +371,9 @@ object user:
   type GameUser = Option[WithPerf]
   type GameUsers = ByColor[GameUser]
 
-  type PublicFideIdOf = LightUser => Fu[Option[_root_.chess.FideId]]
+  type PublicFideIdOf = LightUser => Fu[Option[FideId]]
+  type PublicTitle = (RealName, Option[FideId])
+  type PublicTitleOf = LightUser => Fu[Option[PublicTitle]]
 
   object TrophyKind:
     val marathonWinner = "marathonWinner"
@@ -386,4 +396,4 @@ object user:
         perfs: Option[UserPerfs | KeyedPerf],
         withProfile: Boolean,
         rankMap: Option[UserRankMap] = None
-    ): JsObject
+    )(using Option[Me]): JsObject

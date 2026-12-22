@@ -15,12 +15,13 @@ import ChartDataLabels from 'chartjs-plugin-datalabels';
 import { h, type VNode } from 'snabbdom';
 
 import { currentTheme } from 'lib/device';
+import { displayLocale } from 'lib/i18n';
 import { licon } from 'lib/licon';
 import { icon, spinnerHtml } from 'lib/view';
 
 import type Ctrl from './ctrl';
 import type { InsightChart, InsightData } from './interfaces';
-import { formatNumber } from './table';
+import { formatNumber, scalePercent } from './table';
 
 Chart.register(BarController, CategoryScale, LinearScale, BarElement, Tooltip, Legend, ChartDataLabels);
 Chart.defaults.font = fontFamily();
@@ -63,6 +64,9 @@ function insightChart(el: HTMLCanvasElement, data: InsightData) {
           backgroundColor: tooltipBgColor,
           borderColor: gridColor,
           borderWidth: 1,
+          position: 'average',
+          xAlign: 'center',
+          yAlign: 'bottom',
           titleFont: fontFamily(14, 'bold'),
           titleColor: tooltipFontColor,
           bodyFont: fontFamily(13),
@@ -105,11 +109,12 @@ function barBuilder(
   const percent = serie.dataType === 'percent';
   return {
     label: serie.name,
-    data: serie.data.map(nb => nb / (serie.dataType === 'percent' ? 100 : 1)),
+    data: serie.data.map(nb => scalePercent(serie.dataType, nb)),
     borderWidth: 1.5,
     yAxisID: id,
     backgroundColor: color,
-    borderColor: '#4a4a4a',
+    borderColor: light ? '#9a9a9a' : '#4a4a4a',
+    borderRadius: 4,
     stack: opts?.stack,
     minBarLength: !percent ? 5 : undefined,
     datalabels:
@@ -122,15 +127,14 @@ function barBuilder(
             textShadowColor: tooltipBgColor,
             textStrokeWidth: 1.2,
             font: fontFamily(12, 'bold'),
-            formatter: val =>
-              val === 0 && percent ? '' : formatNumber(serie.dataType, val * (percent ? 100 : 1)),
+            formatter: val => (val === 0 && percent ? '' : formatNumber(serie.dataType, val)),
           },
   };
 }
 
 function labelBuilder(d: InsightData) {
   return d.xAxis.categories.map(ts =>
-    d.xAxis.dataType === 'date' ? new Date(ts * 1000).toLocaleDateString() : ts,
+    d.xAxis.dataType === 'date' ? new Date(ts * 1000).toLocaleDateString(displayLocale) : ts,
   );
 }
 

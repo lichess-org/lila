@@ -3,7 +3,7 @@
 Lichess reads from this repository to get the list of available flairs.
 If you want to add a flair, please submit a pull request.
 
-The available flairs are visible at https://lichess1.org/assets/flair/index.html.
+The available flairs are visible at https://lichess.org/assets/flair/index.html.
 
 Lichess flairs are not animated.
 
@@ -16,7 +16,7 @@ Flair images must:
 - be webp, more on this below
 - not be animated
 - be square
-- have a width between 60px and 100px (most are 60px)
+- have a width between 60px and 100px (most are 100px)
 - have a transparent background
 - have a known license allowing use within Lichess
 - be nice, respectful, not controversial and not offensive
@@ -56,11 +56,23 @@ and wait for someone else to compile it before it comes online.
 
 [Save](https://github.com/lichess-org/lila/pull/18368#issuecomment-3385711626) https://emojipedia.org/google into bin/flair/emojipedia.html.
 
+```sh
+curl --location https://github.com/user-attachments/files/22797197/emojipedia.html > bin/flair/emojipedia.html
+```
+
 Run the generation script:
 
 ```shell
-pnpx tsx bin/flair/generate.ts
+pnpm node bin/flair/generate.ts
 ```
+
+Install ImageMagick, then run the generated download script to create 100x100 lossless WebP images:
+
+```shell
+bash bin/flair/download-flair.sh
+```
+
+The downloader uses Google set 481, with set 439 as a source fallback for 13 symbols unavailable in set 481.
 
 It will update the `public/flair/list.txt` file which you must commit along with the updated flair images.
 

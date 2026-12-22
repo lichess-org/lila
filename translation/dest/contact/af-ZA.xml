@@ -25,7 +25,6 @@
   <string name="cantChangeMore">Ons kan nie meer as die letters na groot of klein verander nie. Vir tegniese redes is dit onmoontlik.</string>
   <string name="orCloseAccount">Jy kan wel jou huidige rekening sluit en \'n nuwe rekening skep.</string>
   <string name="wantClearHistory">Ek wil my geskiedenis of my gradeering uitvee</string>
-  <string name="cantClearHistory">Dit is nie moontlik om jou spel geskiedenis, kopkrapper geskiedenis of gradeerings uit te vee nie.</string>
   <string name="wantReport">Ek wil \'n speler aankla</string>
   <string name="toReportAPlayerUseForm">Om \'n speler aan te meld, gebruik die aanmeldingsvorm</string>
   <string name="youCanAlsoReachReportPage">Jy kan ook daardie blad bereik deur die %s aanmeldingsblokkie op die profielblad te klik.</string>
@@ -54,14 +53,12 @@
   <string name="ratedGame">Maak seker dat jy \'n gegradeerde spel gespeel het. Vriendskaplike wedstryde beïnvloed nie jou gradeering nie.</string>
   <string name="botRatingAbuse">In sekere gevalle wanneer teen \'n robot rekening gespeel word, sal `n gegraderings spel nie punte toegereken word nie as dit bepaal is dat die speler die robot misbruik vir graderings punte.</string>
   <string name="errorPage">Foutblad</string>
-  <string name="reportErrorPage">As daar \'n foutblad opduik kan jy dit rapporteer:</string>
   <string name="banAppeal">Appéleer vir \'n ban of IP beperking</string>
   <string name="engineAppeal">Rekenaarhulp of vuilspel</string>
   <string name="sendAppealTo">Jy kan appélleer by %s.</string>
   <string name="falsePositives">Vals positiewe gebeur soms en ons vra onverskoning daarvoor.</string>
   <string name="ifLegit">As jou appél geldig is sal ons die ban so vinnig as moontlik lig.</string>
   <string name="accountLost">As jy wel van rekenaarhulp gebruik gemaak het, selfs net eenkeer, dan verloor jy jou rekening.</string>
-  <string name="doNotDeny">Moet nie probeer ontken dat jy gekroek het nie. As jy ooit weer \'n rekening wil hê, erken wat jy gedoen het en wys berou.</string>
   <string name="otherRestriction">Ander beperkings</string>
   <string name="collaboration">Samewerking, wettig, kommersieël</string>
   <string name="monetizing">Monetisering Lichess</string>

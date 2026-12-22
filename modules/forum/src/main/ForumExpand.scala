@@ -12,10 +12,11 @@ final class ForumTextExpand(markdown: lila.memo.MarkdownCache)(using Executor, S
     list = true,
     table = true,
     header = true,
+    headerAnchorLink = true,
     strikeThrough = true,
     blockQuote = true,
     code = true,
-    timestamp = false,
+    timestamp = true,
     sourceMap = true,
     removeHtmlEntities = true,
     maxPgns = lila.memo.Max(10)

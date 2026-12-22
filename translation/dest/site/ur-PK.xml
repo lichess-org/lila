@@ -107,23 +107,11 @@
   <string name="blunder">احمقانہ غلطی</string>
   <string name="mistake">غلطی</string>
   <string name="inaccuracy">کمزور چال</string>
-  <plurals name="nbBlunders">
-    <item quantity="one">%s غلطی</item>
-    <item quantity="other">%s غلطیاں</item>
-  </plurals>
   <plurals name="numberBlunders">
     <item quantity="one">%s غلطی</item>
     <item quantity="other">%s غلطیاں</item>
   </plurals>
-  <plurals name="nbMistakes">
-    <item quantity="one">%s غلطی</item>
-    <item quantity="other">%s غلطیاں</item>
-  </plurals>
   <plurals name="numberMistakes">
-    <item quantity="one">%s غلطی</item>
-    <item quantity="other">%s غلطیاں</item>
-  </plurals>
-  <plurals name="nbInaccuracies">
     <item quantity="one">%s غلطی</item>
     <item quantity="other">%s غلطیاں</item>
   </plurals>
@@ -175,13 +163,17 @@
   <string name="correspondence">طویل مدتی</string>
   <string name="daysPerTurn">چال کیلیے دن</string>
   <string name="oneDay">ایک دن</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s دن</item>
-    <item quantity="other">%s دن</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s سیکنڈ</item>
+    <item quantity="other">%s سیکنڈز</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s گھنٹے</item>
     <item quantity="other">%s گھنٹے</item>
+  </plurals>
+  <plurals name="nbDays">
+    <item quantity="one">%s دن</item>
+    <item quantity="other">%s دن</item>
   </plurals>
   <string name="time">دورانیہ</string>
   <string name="rating">درجہ</string>
@@ -213,8 +205,6 @@
     <item quantity="other">آپکے ساتھ %s مقابلے</item>
   </plurals>
   <string name="cancel">مسترد</string>
-  <string name="whiteTimeOut">سفید کا وقت ختم</string>
-  <string name="blackTimeOut">سیاہ کا وقت ختم</string>
   <string name="drawOfferSent">مقابلہ برابری پر ختم کرنے کی پیشکش بھیج دی گئی</string>
   <string name="drawOfferAccepted">مقابلہ برابری پر ختم کرنے کی پیشکش قبول کرلی گئي</string>
   <string name="whiteOffersDraw">سفید مقابلہ برابری پر ختم کرنا چاہتا ہے</string>
@@ -386,7 +376,6 @@
   <string name="openTournaments">جاری مسابقہ جات</string>
   <string name="duration">دورانیہ</string>
   <string name="winner">فاتح</string>
-  <string name="createANewTournament">نیا مسابقہ تشکیل کریں</string>
   <string name="tournamentCalendar">ٹورنامنٹ کیلنڈر</string>
   <string name="conditionOfEntry">داخلے کی ضروریات:</string>
   <string name="advancedSettings">اعلی ترتیبات</string>
@@ -459,11 +448,9 @@
   <string name="reportAUser">کسی کھلاڑی سے متعلق شکایت</string>
   <string name="user">شکایت کردہ کھلاڑی</string>
   <string name="reason">شکایت کی وجہ</string>
-  <string name="whatIsIheMatter">معاملہ؟</string>
   <string name="cheat">بدعنوانی</string>
   <string name="troll">سیاپہ فروشی</string>
   <string name="other">دیگر</string>
-  <string name="error.provideOneCheatedGameLink">کم از کم ایک بازی کا لنک دیں گس میں چیٹنگ کی گئی ہو.</string>
   <string name="by">منجانب: %s</string>
   <string name="thisTopicIsNowClosed">یہ موضوع مزید تبصروں کے لیے بند ہے</string>
   <string name="blog">بلاگ</string>
@@ -528,8 +515,6 @@
   <string name="onlyFriends">صرف دوست</string>
   <string name="menu">فہرست</string>
   <string name="castling">قلعہ بندی</string>
-  <string name="whiteCastlingKingside">سفید O-O</string>
-  <string name="blackCastlingKingside">سیاه O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">فورم میں شمولیت کا شمار %s</item>
     <item quantity="other">فورم میں شمولیت کا شمار %s</item>
@@ -553,7 +538,6 @@
   <string name="host">میزبان</string>
   <string name="hostColorX">میزبان کا رنگ: %s</string>
   <string name="createdSimuls">نئے نمائشی مقابلے</string>
-  <string name="hostANewSimul">نیا نمائشی مقابلہ شروع کریں</string>
   <string name="noSimulFound">نمائشی مقابلہ موجود نہیں</string>
   <string name="noSimulExplanation">نمائشی مقابلہ موجود نہیں</string>
   <string name="returnToSimulHomepage">نمائشی مقابلوں کے صفحہ اول کی جانب</string>
@@ -563,11 +547,9 @@
   <string name="aboutSimulRules">نمائشی مقابلہ شروع ہونے پر ہر کھلاڑی میزبان سے کھیلے گا۔ تمام مقابلے ختم ہونے پر نمائیش ختم ہو جائے گی۔</string>
   <string name="aboutSimulSettings">نمائشی مقابلے ہمیشہ غیررسمی ہوتے ہیں- آپ چال واپس، مزید وقت اور مقابلے کا اعادہ نہیں کر سکتے۔</string>
   <string name="create">شروع کریں</string>
-  <string name="whenCreateSimul">نمائشی مقابلے میں آپ ایک ساتھ کئی حریفوں سے کھیلیں گے۔</string>
   <string name="simulVariantsHint">متعدد انواع کی صورت میں ہر کھلاڑی اپنی پسند کی نوع اختیار کر سکے گا۔</string>
   <string name="simulClockHint">فشر کا نظام وقت۔ جتنے زیادہ حریف منتخب کریں گے اتنا زیادہ وقت درکار ہو گا۔</string>
   <string name="simulAddExtraTime">اپنے لیے اضافی وقت منتخب کر سکتے ہیں-</string>
-  <string name="simulHostExtraTime">میزبان کیلیے اضافی دورانیہ</string>
   <string name="lichessTournaments">مسابقہ جات</string>
   <string name="tournamentFAQ">مسابقے سے متعلق عمومی سوال و جواب</string>
   <string name="timeBeforeTournamentStarts">مسابقہ شروع ہونے میں باقی وقت</string>
@@ -639,7 +621,6 @@
   <string name="background">پس مظر</string>
   <string name="light">لائٹ</string>
   <string name="dark">ڈارک</string>
-  <string name="transparent">شفاف</string>
   <string name="backgroundImageUrl">پس منظر کی تصویر URL:</string>
   <string name="pieceSet">مہروں کا ڈیزائن</string>
   <string name="embedInYourWebsite">اپنی ویب سائٹ پرایمبیڈ کریں</string>
@@ -655,7 +636,6 @@
   <string name="invalidFen">ناقابل استعمال FEN</string>
   <string name="custom">من پسند</string>
   <string name="notifications">اطلاعات</string>
-  <string name="perfRatingX">درجہ: %s</string>
   <plurals name="nbSecondsToPlayTheFirstMove">
     <item quantity="one">پہلی چال چلنے کے لیے %s سیکنڈ</item>
     <item quantity="other">پہلی چال چلنے کے لیے %s سیکنڈز</item>
@@ -694,10 +674,6 @@
   <string name="reviewWhiteMistakes">سفید کی غلطیوں کا جائزہ لیں</string>
   <string name="reviewBlackMistakes">سیاہ کی غلطیوں کا جائزہ لیں</string>
   <string name="advantage">بہتر</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s سیکنڈ</item>
-    <item quantity="other">%s سیکنڈز</item>
-  </plurals>
   <string name="opening">ابتدا</string>
   <string name="middlegame">درمیان کی بازی</string>
   <string name="endgame">اختتامی بازی</string>

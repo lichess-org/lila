@@ -25,7 +25,7 @@
   <string name="cantChangeMore">Pour des raisons techniques, seule la casse peut être modifiée.</string>
   <string name="orCloseAccount">Cependant, vous pouvez fermer votre compte actuel et en créer un nouveau.</string>
   <string name="wantClearHistory">Je veux effacer mon historique ou mon classement</string>
-  <string name="cantClearHistory">Il n\'est pas possible d\'effacer votre historique de jeu, votre historique de problèmes ou vos classements.</string>
+  <string name="cantClearHistoryOrResetRatings">Il est impossible d\'effacer votre historique de parties ou de problèmes ou de réinitialiser vos classements (cotes).</string>
   <string name="wantReport">Je veux signaler un joueur</string>
   <string name="toReportAPlayerUseForm">Pour signaler un joueur, utilisez le formulaire de signalement.</string>
   <string name="youCanAlsoReachReportPage">Vous pouvez également atteindre cette page en cliquant sur le bouton de signalement %s sur une page de profil.</string>
@@ -54,7 +54,9 @@
   <string name="ratedGame">Seules les parties classées sont prises en compte dans le calcul du classement. Les parties amicales ne sont pas comptées.</string>
   <string name="botRatingAbuse">Dans certains cas, si vous jouez contre un bot, une partie classée ne vous donnera pas de points s\'il est déterminé que vous avez abusé du bot pour obtenir des points.</string>
   <string name="errorPage">Page d\'erreur</string>
-  <string name="reportErrorPage">Si un message d\'erreur s\'est affiché, vous pouvez le signaler :</string>
+  <string name="reportTheBug">Signaler un bogue :</string>
+  <string name="securityVulnerability">Faille de sécurité</string>
+  <string name="otherBug">Autre bogue</string>
   <string name="learnHowToMakeBroadcasts">Apprenez comment réaliser vos propres diffusions sur Lichess</string>
   <string name="banAppeal">Demande d\'appel pour un bannissement ou une restriction IP</string>
   <string name="engineAppeal">Tricherie ou utilisation d\'un programme</string>
@@ -62,7 +64,7 @@
   <string name="falsePositives">De faux positifs se produisent parfois et nous en sommes désolés.</string>
   <string name="ifLegit">Si votre demande d\'appel est légitime, nous annulerons le bannissement dès que possible.</string>
   <string name="accountLost">Cependant, si vous avez effectivement utilisé un programme, même une seule fois, alors votre compte est malheureusement perdu.</string>
-  <string name="doNotDeny">Si vous avez triché, ne le niez pas. Pour être autorisé à créer un nouveau compte, vous devez admettre ce que vous avez fait et comprendre que c\'était une erreur.</string>
+  <string name="admitMistakeForNewAccount">Si vous voulez avoir l\'autorisation de créer un nouveau compte, ne niez pas que vous avez triché. Reconnaissez ce que vous avez fait et admettez que c\'était une erreur.</string>
   <string name="otherRestriction">Autres restrictions</string>
   <string name="collaboration">Collaboration, aspects légaux et commerciaux</string>
   <string name="monetizing">Caractère gratuit de Lichess</string>

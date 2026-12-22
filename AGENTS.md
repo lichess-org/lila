@@ -1,12 +1,14 @@
 # Lila Development Guide for Coding Agents
 
+Before making any changes, read `AI_POLICY.md` and `CONTRIBUTING.md`.
+
 ## Repository Overview
 
 Lila (li[chess in sca]la) is the free, open-source chess server powering lichess.org - one of the world's largest chess platforms with 12+ billion games. This is a production-scale application serving millions of users with real-time gameplay, computer analysis, tournaments, and comprehensive chess features.
 
 **Technology Stack:**
 
-- **Backend**: Scala 3.8.2 with Play Framework 2.8, SBT build system
+- **Backend**: Scala 3.8.2 with Liplay 3.2 (Lichess Play Framework fork), SBT build system
 - **Frontend**: TypeScript with Snabbdom, PNPM workspace monorepo
 - **Database**: MongoDB with Elasticsearch indexing
 - **Real-time**: WebSocket connections via separate lila-ws server, Redis for communication
@@ -18,18 +20,20 @@ Lila (li[chess in sca]la) is the free, open-source chess server powering lichess
 **CRITICAL**: These exact versions are required - the build will fail without them:
 
 - **Java 21** (JDK, not JRE - needs jdk.compiler module)
-- **Node.js 24.15.0+** (specified in `.node-version`)
-- **PNPM 11.18.0+** (specified in `package.json`)
+- **Node.js 24.20+** (specified in `.node-version`)
+- **PNPM 12+** (specified in `package.json`)
 
 **Installation:**
 
 ```bash
 # Install PNPM globally
-npm install -g pnpm@11.18.0
+npm install -g pnpm@12.9.0
 
 # Install dependencies (always run this first)
 pnpm install
 ```
+
+**Nix development:** `devenv` is supported; its inputs and tools are configured in `devenv.yaml` and `devenv.nix`. Before bumping a tool version, confirm the required package/version is available in the selected Nixpkgs package set, or update the Nixpkgs input/configuration/lock as needed.
 
 ## Build & Development Commands
 
@@ -125,9 +129,9 @@ pnpm lint:fix
 
 ## Common Issues & Solutions
 
-**Node Version Error:** `Nodejs v24.15.0 or later is required`
+**Node Version Error:** `Nodejs v24.20.0 or later is required`
 
-- Install Node 24.15+ using nvm or package manager
+- Install Node 24.20+ using `nvm`, `volta` or a package manager
 - Check with: `node -v`
 
 **Java Version Issues:**
@@ -156,12 +160,18 @@ pnpm lint:fix
 3. **Styles**: Edit `.scss` files, included in UI build process
 4. **Configuration**: Edit `/conf/` files, may require server restart
 
+**Adding or updating i18n:**
+
+- Edit source strings in `translation/source/*.xml`; then run `pnpm i18n-file-gen` and `./ui/build --i18n` to regenerate Scala keys and UI typings/translation files.
+- Locale translations live in `translation/dest/` and are synchronized through Crowdin. Validate them with `./bin/trans-lint translation/dest/*/*.xml`.
+
 **Before Committing:**
 
 1. Run `pnpm check-format` and `pnpm lint`
 2. Run `./lila.sh scalafmtCheckAll`
 3. Run `pnpm test` for frontend tests
 4. Consider `./lila.sh test` for affected backend modules (can be slow)
+5. Do not add/commit new unit or Playwright tests unless the changes are complex and span across multiple files
 
 **Utility Scripts:**
 
@@ -190,8 +200,8 @@ pnpm lint:fix
 - **pnpm-workspace.yaml**: Defines workspace packages
 - **ui/.build/**: Custom frontend build system
 - **.scalafmt.conf**: Scala formatting rules
-- **ui/.oxlint.json**: TypeScript formatting rules (Oxlint)
-- **ui/.oxfmt.json**: TypeScript/CSS/JSON/MD formatting rules (Oxfmt)
+- **.oxlintrc.jsonc**: TypeScript formatting rules (Oxlint)
+- **.oxfmtrc.json**: TypeScript/CSS/JSON/MD formatting rules (Oxfmt)
 - **conf/routes**: HTTP route definitions
 - **conf/application.conf.default**: Main application configuration template
 
@@ -203,5 +213,8 @@ pnpm lint:fix
 - **Module dependencies**: Check `build.sbt` before adding cross-module dependencies
 - **Database**: Uses MongoDB - no migrations, but schema assumptions in code
 - **Performance**: This is a high-traffic production system - consider performance impact
+- **UI**:
+  - Snabbdom views can use tag helpers from `lib/view/snabbdomElements` (for example, `div()` or `a('/path')`) instead of `h` or `hl`.
+  - Snabbdom JSX syntax is also supported - import `jsx` from `lib/view`.
 
 **Trust these instructions** - they are validated and comprehensive. Only search for additional information if these instructions are incomplete or incorrect for your specific task.

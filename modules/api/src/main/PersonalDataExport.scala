@@ -69,11 +69,11 @@ final class PersonalDataExport(
             List(textTitle("Streamer profile")) :::
               List(
                 "name" -> s.name,
-                "image" -> s.picture.so(p => picfitUrl.thumbnail(p)(Streamer.imageDimensions).value),
-                "headline" -> s.headline.so(_.value),
-                "description" -> s.description.so(_.value),
-                "twitch" -> s.twitch.so(_.fullUrl),
-                "youtube" -> s.youtube.so(_.fullUrl),
+                "image" -> s.picture.so(p => picfitUrl.thumbnail(p)(Streamer.imageDimensions.pfp).value),
+                "headline" -> s.headline,
+                "description" -> s.description,
+                "twitch" -> s.twitch.so(_.minUrl),
+                "youtube" -> s.youtube.so(_.minUrl),
                 "createdAt" -> textDate(s.createdAt),
                 "updatedAt" -> textDate(s.updatedAt),
                 "seenAt" -> textDate(s.seenAt),
@@ -121,26 +121,26 @@ final class PersonalDataExport(
         .aggregateWith[Bdoc](readPreference = ReadPref.sec): framework =>
           import framework.*
           List(
-            Match($doc(Game.BSONFields.playerUids -> user.id)),
-            Project($id(true)),
+            Match(bdoc(Game.BSONFields.playerUids -> user.id)),
+            Project(bid(true)),
             PipelineOperator(lookup),
             Unwind("chat"),
             ReplaceRootField("chat"),
-            Project($doc("_id" -> false, "l" -> true)),
+            Project(bdoc("_id" -> false, "l" -> true)),
             Unwind("l"),
-            Match("l".$startsWith(s"${user.id} ", "i"))
+            Match("l".regexStart(s"${user.id} ", "i"))
           )
         .documentSource()
-        .map { _.string("l").so(_.drop(user.id.value.size + 1)) }
+        .map(_.string("l").so(_.drop(user.id.value.size + 1)))
         .throttle(heavyPerSecond, 1.second)
 
     val spectatorGameChats =
       Source(List(textTitle("Spectator game chat messages"))).concat(gameChatsLookup:
-        $lookup.pipelineFull(
+        lookup.pipelineFull(
           from = chatEnv.coll.name,
           as = "chat",
-          let = $doc("id" -> $doc("$concat" -> $arr("$_id", "/w"))),
-          pipe = List($doc("$match" -> $expr($doc("$eq" -> $arr("$_id", "$$id")))))
+          let = bdoc("id" -> bdoc("$concat" -> barr("$_id", "/w"))),
+          pipe = List(bdoc("$match" -> expr(bdoc("$eq" -> barr("$_id", "$$id")))))
         ))
 
     val gameNotes =
@@ -149,19 +149,19 @@ final class PersonalDataExport(
           .aggregateWith[Bdoc](readPreference = ReadPref.sec): framework =>
             import framework.*
             List(
-              Match($doc(Game.BSONFields.playerUids -> user.id)),
-              Project($id(true)),
+              Match(bdoc(Game.BSONFields.playerUids -> user.id)),
+              Project(bid(true)),
               PipelineOperator(
-                $lookup.pipelineFull(
+                lookup.pipelineFull(
                   from = noteApi.collName,
                   as = "note",
-                  let = $doc("id" -> $doc("$concat" -> $arr("$_id", user.id))),
-                  pipe = List($doc("$match" -> $expr($doc("$eq" -> $arr("$_id", "$$id")))))
+                  let = bdoc("id" -> bdoc("$concat" -> barr("$_id", user.id))),
+                  pipe = List(bdoc("$match" -> expr(bdoc("$eq" -> barr("$_id", "$$id")))))
                 )
               ),
               Unwind("note"),
               ReplaceRootField("note"),
-              Project($doc("_id" -> false, "t" -> true))
+              Project(bdoc("_id" -> false, "t" -> true))
             )
           .documentSource()
           .map(~_.string("t"))

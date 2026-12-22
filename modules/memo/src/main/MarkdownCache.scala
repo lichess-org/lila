@@ -3,16 +3,17 @@ package lila.memo
 import scalalib.future.TimeoutException
 
 import lila.common.Bus
+import lila.core.config
+import lila.core.misc.lpv.{ Lpv as LpvBus, LpvEmbed }
 import lila.markdown.{ MarkdownRender, MarkdownToastUi }
 import lila.mon.extensions.*
-import lila.core.config
-import lila.core.misc.lpv.{ LpvEmbed, Lpv as LpvBus }
 
 case class MarkdownOptions(
     autoLink: Boolean = false,
     list: Boolean = false,
     table: Boolean = false,
     header: Boolean = false,
+    headerAnchorLink: Boolean = false,
     strikeThrough: Boolean = false,
     blockQuote: Boolean = false,
     code: Boolean = false,
@@ -21,14 +22,14 @@ case class MarkdownOptions(
     toastUi: Boolean = false,
     sourceMap: Boolean = false,
     removeHtmlEntities: Boolean = false,
-    allowedTags: Set[String] = Set.empty
+    allowedTags: Set[String] = Set.empty,
+    linkRel: String = "noreferrer nofollow"
 )
 
-final class MarkdownCache(
-    cacheApi: CacheApi,
-    netDomain: config.NetDomain,
-    assetDomain: config.AssetDomain
-)(using Executor, Scheduler)(using mode: play.api.Mode):
+final class MarkdownCache(cacheApi: CacheApi)(using Executor, Scheduler)(using
+    mode: play.api.Mode,
+    netDomain: config.NetDomain
+):
 
   private val renderMap = scala.collection.concurrent.TrieMap[MarkdownOptions, MarkdownRender]()
 
@@ -44,13 +45,13 @@ final class MarkdownCache(
   def toHtml(key: RenderKey, markdown: Markdown, opts: MarkdownOptions) =
     cache.get((key, markdown, opts))
 
-  def toHtmlSyncWithoutPgnEmbeds(key: RenderKey, markdown: Markdown, opts: MarkdownOptions): Html =
+  def toHtmlSyncWithoutPgnEmbeds(key: RenderKey, markdown: Markdown, reqOpts: MarkdownOptions): Html =
+    val opts = reqOpts.copy(maxPgns = Max(0))
     cache
       .getIfPresent((key, markdown, opts))
       .flatMap(_.value.collect { case scala.util.Success(html) => html })
       .getOrElse:
-        val processor = bodyProcessor(key, opts)
-        val html = processor(markdown)
+        val html = bodyProcessor(key, opts)(markdown)
         cache.put((key, markdown, opts), fuccess(html))
         html
 
@@ -77,7 +78,7 @@ final class MarkdownCache(
           case TimeoutException(msg) => Future.failed(TimeoutException(msg.take(100)))
         .void
 
-    def expand = MarkdownRender.PgnSourceExpand(netDomain, cache.getIfPresent)
+    def expand = MarkdownRender.PgnSourceExpand(cache.getIfPresent)
 
   private def getRenderer(opts: MarkdownOptions): MarkdownRender =
     renderMap.getOrElseUpdate(
@@ -87,6 +88,7 @@ final class MarkdownCache(
         list = opts.list,
         strikeThrough = opts.strikeThrough,
         header = opts.header,
+        headerAnchorLink = opts.headerAnchorLink,
         blockQuote = opts.blockQuote,
         code = opts.code,
         timestamp = opts.timestamp,
@@ -94,8 +96,9 @@ final class MarkdownCache(
         sourceMap = opts.sourceMap,
         removeHtmlEntities = opts.removeHtmlEntities,
         allowedTags = opts.allowedTags,
-        pgnExpand = pgnCache.expand.some,
-        assetDomain = assetDomain.some
+        linkRel = opts.linkRel,
+        pgnExpand = (opts.maxPgns > 0).option(pgnCache.expand),
+        netDomain = netDomain.some
       )
     )
 

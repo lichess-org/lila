@@ -25,7 +25,6 @@
   <string name="cantChangeMore">Не можем да променим повече. По технически причини е направо невъзможно.</string>
   <string name="orCloseAccount">Обаче може да затворите текущия си акаунт и да създадете нов.</string>
   <string name="wantClearHistory">Искам да изчистя моята история или рейтинг</string>
-  <string name="cantClearHistory">Не е възможно да почистите в играта своите история, шахматни задачи или рейтинги.</string>
   <string name="wantReport">Искам да докладвам играч</string>
   <string name="toReportAPlayerUseForm">За да подадете сигнал за играч, използвайте формуляра</string>
   <string name="youCanAlsoReachReportPage">Също можете да посетите тази страница с натискането на %s бутона за докладване на страница на профил.</string>
@@ -54,7 +53,6 @@
   <string name="ratedGame">Уверете се, че сте играли игра с рейтинг. Приятелските игри не влияят на рейтинга на играчите.</string>
   <string name="botRatingAbuse">В някои случаи, игри с рейтинг срещу ботове могат да не донесат точки, ако система определи че играчът експлоатира бота за увеличаване на рейтинга си.</string>
   <string name="errorPage">Страница за грешката</string>
-  <string name="reportErrorPage">Ако сте се сблъскали с грешна страница, можете да съобщите за нея:</string>
   <string name="learnHowToMakeBroadcasts">Научете се как да правите излъчвания в Lichess</string>
   <string name="banAppeal">Жалба за бан или IP ограничение</string>
   <string name="engineAppeal">Програма или измама</string>
@@ -62,7 +60,6 @@
   <string name="falsePositives">Понякога се случват фалшиви положителни резултати и ние съжаляваме за това.</string>
   <string name="ifLegit">Ако жалбата ви е основателна, ще отменим забраната възможно най-скоро.</string>
   <string name="accountLost">Ако обаче наистина сте използвали помощ от двигател, дори само веднъж, тогава вашият акаунт е за съжаление загубен.</string>
-  <string name="doNotDeny">Не отричайте, че сте лъгали. Ако искате да ви бъде позволено да създадете нов акаунт, просто признайте какво сте направили и покажете, че сте разбрали, че е било грешка.</string>
   <string name="otherRestriction">Друго ограничение</string>
   <string name="collaboration">Сътрудничество, правно, търговско</string>
   <string name="monetizing">Монетизация на Lichess</string>

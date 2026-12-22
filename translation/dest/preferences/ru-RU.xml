@@ -36,7 +36,7 @@
   <string name="takebacksWithOpponentApproval">Возвраты (с согласия противника)</string>
   <string name="inCasualGamesOnly">Только в товарищеских играх</string>
   <string name="promoteToQueenAutomatically">Пешка превращается в ферзя автоматически</string>
-  <string name="explainPromoteToQueenAutomatically">Удерживайте клавишу &lt;ctrl&gt; во время превращения, чтобы временно отключить автопревращение в ферзя</string>
+  <string name="explainPromoteToQueenAutomatically">Удерживайте клавишу ctrl во время продвижения, чтобы временно отключить автоматическое продвижение</string>
   <string name="whenPremoving">Когда сделан предварительный ход</string>
   <string name="claimDrawOnThreefoldRepetitionAutomatically">Автоматически запрашивать ничью при трёхкратном повторении хода</string>
   <string name="whenTimeRemainingLessThanThirtySeconds">Когда остаётся меньше 30 секунд</string>
@@ -56,16 +56,12 @@
   <string name="scrollOnTheBoardToReplayMoves">Прокручивайте колесо мыши над доской, чтобы смотреть ходы</string>
   <string name="correspondenceEmailNotification">Ежедневно присылать на почту список ваших игр по переписке</string>
   <string name="notifyStreamStart">Стример начинает трансляцию</string>
-  <string name="notifyInboxMsg">Новое входящее сообщение</string>
-  <string name="notifyDirectMessage" comment="notifyInboxMsg&#10;&#10;A notification setting - notifies players when they receive a new message in their Lichess inbox Replaces old string notifyInboxMsg">Новое личное сообщение</string>
-  <string name="notifyForumMention">Вас упомянули в сообщении на форуме</string>
-  <string name="notifyForumMentions" comment="notifyForumMention&#10;&#10; A notification setting - notifies players when someone has @mentioned their name in the Lichess Forum (https://lichess.org/forum) Replaces old string notifyForumMention">Упоминания на форуме</string>
-  <string name="notifyInvitedStudy">Приглашение в Студию</string>
-  <string name="notifyStudyInvites" comment="notifyInvitedStudy&#10;&#10; A notification setting - notifies players about invites to studies (https://lichess.org/study/) Replaces old string notifyInvitedStudy">Приглашение в Студию</string>
+  <string name="notifyDirectMessage" comment="notifyInboxMsg&#10;&#10;A notification setting - notifies players when they receive a new message in their Lichess inbox">Новое личное сообщение</string>
+  <string name="notifyForumMentions" comment="notifyForumMention&#10;&#10; A notification setting - notifies players when someone has @mentioned their name in the Lichess Forum (https://lichess.org/forum)">Упоминания на форуме</string>
+  <string name="notifyStudyInvites" comment="notifyInvitedStudy&#10;&#10; A notification setting - notifies players about invites to studies (https://lichess.org/study/)">Приглашение в Студию</string>
   <string name="notifyGameEvent">Обновления, касающиеся игры по переписке</string>
   <string name="notifyChallenge">Вызовы на игру</string>
-  <string name="notifyTournamentSoon">Турнир скоро начнётся</string>
-  <string name="notifyTournamentStartReminders" comment="notifyTournamentSoon&#10;&#10;A notification setting - notifies players if a tournament is starting soon. Replaces old string notifyTournamentSoon">Напоминания о начале турниров</string>
+  <string name="notifyTournamentStartReminders" comment="notifyTournamentSoon&#10;&#10;A notification setting - notifies players if a tournament is starting soon.">Напоминания о начале турниров</string>
   <string name="notifyBroadcasts">Трансляции</string>
   <string name="notifyTimeAlarm">В игре по переписке скоро упадёт флажок</string>
   <string name="notifyBell">Звуковое оповещение на Личесс</string>
@@ -76,7 +72,7 @@
   <string name="blindfold" comment="As in Blindfold chess">Игра вслепую</string>
   <string name="showClockOnTheLeft" comment="During the game on a mobile device, show the clock on the left side of the screen. Only applies to mobile devices.">Показывать слева на мобильных устройствах</string>
   <string name="inlineNotation">Строчная нотация</string>
-  <string name="showServerAnalysis">Показывать серверный анализ</string>
+  <string name="showMainlineAnalysis">Показывать анализ основного варианта</string>
   <string name="showBestMoveArrows">Показывать стрелки лучших ходов</string>
   <string name="showManeuverArrows">Показывать стрелки возможных ходов</string>
   <string name="showGauge">Показывать шкалу оценки</string>
@@ -86,6 +82,7 @@
   <string name="showUndefendedPieces">Показывать незащищённые фигуры</string>
   <string name="showPinnedPieces">Показывать связанные фигуры</string>
   <string name="showCheckableKing">Показывать угрозу шаха</string>
+  <string name="showTrappedPieces">Показывать пойманные фигуры</string>
   <string name="disclosureMode">Включить скрытие вариантов</string>
   <string name="generalSettings">Общие</string>
   <string name="moveListSettings">Список ходов</string>
@@ -93,4 +90,10 @@
   <string name="analysisSettings">Настройки анализа</string>
   <string name="maneuverArrowsHelp">Последовательность предлагаемых движком ходов для одной фигуры</string>
   <string name="hoverOverSettingLabelsForHelp">Наведите поверх метки настройки для подсказки</string>
+  <string name="network">Сеть</string>
+  <string name="youAreCurrentlyUsingDirectRouting">В настоящее время Вы используете прямую маршрутизацию.</string>
+  <string name="youAreCurrentlyUsingCdnRouting">В настоящее время Вы используете маршрутизацию через сеть доставки контента (CDN).</string>
+  <string name="frequentDisconnectsAdvice">Если у Вы часто происходят обрывы соединения, попробуйте изменить маршрутизацию.</string>
+  <string name="useDirectRouting">Использовать прямую маршрутизацию</string>
+  <string name="useCdnRouting">Использовать маршрутизацию CDN</string>
 </resources>

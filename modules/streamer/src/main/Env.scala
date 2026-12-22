@@ -1,7 +1,7 @@
 package lila.streamer
 
-import org.apache.pekko.actor.*
 import com.softwaremill.macwire.*
+import org.apache.pekko.actor.*
 import play.api.{ ConfigLoader, Configuration }
 
 import lila.common.Bus
@@ -31,7 +31,7 @@ final class Env(
     userApi: lila.core.user.UserApi,
     subsRepo: lila.core.relation.SubscriptionRepo,
     db: lila.db.Db,
-    net: lila.core.config.NetConfig,
+    routeUrl: lila.core.config.RouteUrl,
     langList: lila.core.i18n.LangList
 )(using scheduler: Scheduler)(using Executor, org.apache.pekko.stream.Materializer):
 
@@ -42,13 +42,14 @@ final class Env(
 
   private lazy val streamerColl = db(config.streamerColl)
 
-  lazy val alwaysFeaturedSetting =
+  private lazy val alwaysFeaturedSetting =
     import lila.memo.SettingStore.UserIds.given
     import lila.core.data.UserIds
     settingStore[UserIds](
       "streamerAlwaysFeatured",
       default = UserIds(Nil),
-      text = "Twitch streamers featured without the keyword - lichess usernames separated by a comma".some
+      text = "Twitch streamers featured without the keyword - lichess usernames separated by a comma".some,
+      perm = _.Streamers
     )
 
   lazy val homepageMaxSetting =
@@ -57,6 +58,8 @@ final class Env(
       default = 5,
       text = "Max streamers on homepage".some
     )
+
+  def settings = List(homepageMaxSetting, alwaysFeaturedSetting)
 
   lazy val repo = wire[StreamerRepo]
   lazy val ytApi: YoutubeApi = wire[YoutubeApi]
@@ -88,7 +91,7 @@ final class Env(
   Bus.sub[lila.core.mod.Shadowban]: m =>
     if m.value then api.demote(m.userId) else repo.unignore(m.userId)
 
-  lila.common.Cli.handle:
+  lila.common.Cli.handle():
     case "streamer" :: "twitch" :: "resync" :: Nil =>
       twitchApi.syncAll.inject("done")
     case "streamer" :: "twitch" :: "resub" :: Nil =>

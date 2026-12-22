@@ -24,7 +24,6 @@
   <string name="teachingMethod">கற்பித்தல் முறை</string>
   <string name="publicStudies">பொது ஆய்வுகள்</string>
   <string name="youtubeVideos">யூடியூப் காணொளிகள்</string>
-  <string name="allCountries">அனைத்து நாடுகளும்</string>
   <string name="lastLogin">கடைசி உள்நுழைவு</string>
   <string name="lichessRating">Lichess மதிப்பீடு</string>
 </resources>

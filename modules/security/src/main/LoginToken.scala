@@ -1,18 +1,20 @@
 package lila.security
 
-import play.api.mvc.RequestHeader
 import play.api.i18n.Lang
 import scalalib.net.UserAgent
+import scalalib.SecureRandom
+import com.roundeights.hasher.Implicits.*
 
+import lila.common.HTTPRequest
 import lila.core.config.*
+import lila.core.data.UntypedFormRequest
+import lila.core.email.NormalizedEmailAddress
 import lila.core.i18n.I18nKey.emails as trans
 import lila.core.net.{ Origin, ValidReferrer }
-import lila.core.email.NormalizedEmailAddress
 import lila.mailer.Mailer
-import lila.user.{ User, UserRepo }
-import lila.oauth.{ AccessTokenApi, AccessToken, OAuthScope, TokenScopes }
-import lila.common.HTTPRequest
 import lila.memo.RateLimit.LimitResult
+import lila.oauth.{ AccessToken, AccessTokenApi, OAuthScope, TokenScopes }
+import lila.user.{ User, UserRepo }
 
 final class LoginToken(
     mailer: Mailer,
@@ -26,21 +28,24 @@ final class LoginToken(
   object storedCode:
 
     private type Code = String
+    private type Creds = (NormalizedEmailAddress, UserId)
 
     private val store =
-      cacheApi.notLoadingSync[(NormalizedEmailAddress, Code), UserId](64, "loginToken.storedCode"):
+      cacheApi.notLoadingSync[(Creds, Code), UserId](64, "loginToken.storedCode"):
         _.expireAfterWrite(5.minutes).build()
 
     private val chars = (('2' to '9') ++ (('a' to 'z').toSet - 'l')).mkString
     private val nbChars = chars.length
-    private def secureChar = chars(scalalib.SecureRandom.nextInt(nbChars))
+    private def secureChar = chars(~scalalib.SecureRandom.nextInt(nbChars))
 
-    private def reqEmail(using RequestHeader): Option[NormalizedEmailAddress] =
-      HTTPRequest.queryStringGet("email").flatMap(EmailAddress.from).map(_.normalize)
+    private def reqEmailAndUser(using UntypedFormRequest): Option[Creds] = for
+      email <- HTTPRequest.fromFormOrQuery("email").flatMap(EmailAddress.from)
+      user <- HTTPRequest.fromFormOrQuery("username").flatMap(UserStr.read)
+    yield (email.normalize, user.id)
 
-    def consume()(using RequestHeader, UserAgent): Fu[LimitResult | AccessToken] =
-      (reqEmail, HTTPRequest.queryStringGet("code")).tupled.fold(notRateLimited): pair =>
-        limitAndFind(pair._1, cost = 1): (user, _) =>
+    def consume(using UntypedFormRequest, UserAgent): Fu[LimitResult | AccessToken] =
+      (reqEmailAndUser, HTTPRequest.fromFormOrQuery("code")).tupled.fold(notRateLimited): pair =>
+        limitAndFindCreds(pair._1, cost = 1): (user, _) =>
           if store.getIfPresent(pair).exists(_.is(user))
           then
             store.invalidate(pair)
@@ -48,11 +53,11 @@ final class LoginToken(
             accessTokenApi.create(user.id, scopes, Origin("org.lichess.mobile://"))
           else notRateLimited
 
-    def createAndSend()(using RequestHeader): Fu[LimitResult] =
-      reqEmail.fold(notRateLimited): rawEmail =>
-        limitAndFind(rawEmail, cost = 1): (user, email) =>
+    def createAndSend(using UntypedFormRequest): Fu[LimitResult] =
+      reqEmailAndUser.fold(notRateLimited): creds =>
+        limitAndFindCreds(creds, cost = 1): (user, email) =>
           val code = String(Array.fill(6)(secureChar))
-          store.put(rawEmail -> code, user.id)
+          store.put(creds -> code, user.id)
           lila.mon.email.send.storedCode.increment()
           import scalatags.Text.all.*
           import Mailer.html.*
@@ -74,15 +79,26 @@ final class LoginToken(
             )
           ).inject(LimitResult.Through)
 
+    private def limitAndFindCreds[A](creds: Creds, cost: Int)(
+        f: (User, EmailAddress) => Fu[A]
+    )(using Req): Fu[LimitResult | A] =
+      limitAndFind(creds._1, cost): (user, email) =>
+        if user.id == creds._2 then f(user, email)
+        else notRateLimited
+
   object magicLink:
 
-    private val tokener = StringToken.withLifetime[UserId](tokenerSecret, 10.minutes)
+    private val tokener = StringToken.withLifetimeAndFutureValue[UserId](
+      tokenerSecret,
+      10.minutes,
+      getCurrentValue = id => userRepo.getPasswordHash(id).map(_ | SecureRandom.nextBytes(16).sha512.hex)
+    )
 
     def generate[U: UserIdOf](user: U): Fu[String] = tokener.make(user.id)
 
     def send(
         reqEmail: EmailAddress
-    )(using req: RequestHeader, referrer: Option[ValidReferrer]): Fu[LimitResult] =
+    )(using req: Req, referrer: Option[ValidReferrer]): Fu[LimitResult] =
       limitAndFind(reqEmail.normalize, cost = 2): (user, email) =>
         generate(user).flatMap { token =>
           lila.mon.email.send.magicLink.increment()
@@ -91,7 +107,13 @@ final class LoginToken(
           import scalatags.Text.all.*
           import Mailer.html.*
           sendEmail(user, email)(
-            List(trans.passwordReset_clickOrIgnore.txt(), "", url.value, "", trans.common_orPaste.txt()),
+            List(
+              trans.passwordReset_clickOrIgnore.txt(),
+              "",
+              url.value,
+              "",
+              trans.common_linkNotWorking.txt()
+            ),
             emailMessage(
               p(trans.passwordReset_clickOrIgnore()),
               potentialAction(metaName("Log in"), Mailer.html.url(url)),
@@ -104,7 +126,7 @@ final class LoginToken(
       tokener.read(token).flatMapz(userRepo.notForeverClosedById)
 
   private def limitAndFind[A](email: NormalizedEmailAddress, cost: Int)(f: (User, EmailAddress) => Fu[A])(
-      using req: RequestHeader
+      using req: Req
   ): Fu[LimitResult | A] =
     rateLimit(email, fuccess(LimitResult.Limited), cost):
       userRepo
@@ -128,7 +150,6 @@ final class LoginToken(
 
   object rateLimit:
 
-    import play.api.mvc.RequestHeader
     import lila.memo.RateLimit
     import lila.common.HTTPRequest
     import lila.core.net.IpAddress
@@ -138,17 +159,17 @@ final class LoginToken(
     private lazy val rateLimitPerIP = RateLimit[IpAddress](
       credits = 10 * defaultCost,
       duration = 1.hour,
-      key = "login.magicLink.ip"
+      limiterKey = "login.magicLink.ip"
     )
 
     private lazy val rateLimitPerEmail = RateLimit[String](
       credits = 3 * defaultCost,
       duration = 1.hour,
-      key = "login.magicLink.email"
+      limiterKey = "login.magicLink.email"
     )
 
     def apply[A](email: NormalizedEmailAddress, default: => Fu[A], cost: Int = defaultCost)(run: => Fu[A])(
-        using req: RequestHeader
+        using req: Req
     ): Fu[A] =
       rateLimitPerEmail(email.value, default, cost):
         rateLimitPerIP(HTTPRequest.ipAddress(req), default, cost):

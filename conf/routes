@@ -59,6 +59,7 @@ GET   /rel/blocks                      controllers.Relation.blocks(page: Int ?= 
 POST  /rel/:action/:user               controllers.Relation.bcAction(action: String, user: UserStr)
 
 # Insight
+GET   /insights                        controllers.Insight.home
 POST  /insights/refresh/:username      controllers.Insight.refresh(username: UserStr)
 POST  /insights/data/:username         controllers.Insight.json(username: UserStr)
 GET   /insights/:username              controllers.Insight.index(username: UserStr)
@@ -125,18 +126,16 @@ GET   /blog/community/$lang<[\w-]{2,6}>.atom controllers.Ublog.communityAtom(lan
 GET   /blog/:id/:slug                  controllers.Ublog.historicalBlogPost(id, slug)
 GET   /@/:username/blog/:slug/:id      controllers.Ublog.post(username: UserStr, slug, id: UblogPostId)
 GET   /@/:username/blog/drafts         controllers.Ublog.drafts(username: UserStr, page: Int ?= 1)
-GET   /@/:username/blog/new            controllers.Ublog.form(username: UserStr)
-POST  /@/:username/blog/new            controllers.Ublog.create(username: UserStr)
+GET   /@/:username/blog/new            controllers.Ublog.getEditForm(username: UserStr)
 GET   /ublog/$id<\w{8}>/discuss        controllers.Ublog.discuss(id: UblogPostId)
 GET   /ublog/$id<\w{8}>/redirect       controllers.Ublog.redirect(id: UblogPostId)
 GET   /ublog/$id<\w{8}>/edit           controllers.Ublog.edit(id: UblogPostId)
-POST  /ublog/$id<\w{8}>/edit           controllers.Ublog.update(id: UblogPostId)
+POST  /ublog/$id<\w{8}>/edit           controllers.Ublog.postEditForm(id: UblogPostId)
 POST  /ublog/$id<\w{8}>/del            controllers.Ublog.delete(id: UblogPostId)
 POST  /ublog/$id<\w{8}>/like           controllers.Ublog.like(id: UblogPostId, v: Boolean)
 POST  /ublog/:blogId/tier              controllers.Ublog.modBlog(blogId: String)
 POST  /ublog/$id<\w{8}>/adjust         controllers.Ublog.modPost(id: UblogPostId)
 POST  /ublog/$id<\w{8}>/pull           controllers.Ublog.modPull(id: UblogPostId)
-POST  /ublog/$id<\w{8}>/assess         controllers.Ublog.modAssess(id: UblogPostId)
 POST  /ublog/carousel/size             controllers.Ublog.modSetCarouselSize
 GET   /ublog/carousel                  controllers.Ublog.modShowCarousel
 POST  /upload/image/ublog/$id<\w{8}>   controllers.Ublog.image(id: UblogPostId)
@@ -149,6 +148,7 @@ GET   /feed/:id/edit                   controllers.Feed.edit(id)
 POST  /feed/:id/edit                   controllers.Feed.update(id)
 POST  /feed/:id/delete                 controllers.Feed.delete(id)
 GET   /feed.atom                       controllers.Feed.atom
+GET   /api/feed                        controllers.Feed.recent
 
 # Opening
 GET   /opening                         controllers.Opening.index(q: Option[String] ?= None)
@@ -168,7 +168,7 @@ GET   /training                        controllers.Puzzle.home
 GET   /training/daily                  controllers.Puzzle.daily
 GET   /training/frame                  controllers.Puzzle.frame
 GET   /training/help                   controllers.Puzzle.help
-GET   /training/export/gif/thumbnail/:id.gif controllers.Export.puzzleThumbnail(id: PuzzleId, theme: Option[String], piece: Option[String])
+GET   /training/export/gif/thumbnail/:id.gif controllers.Export.puzzleThumbnail(id: PuzzleId)
 GET   /training/themes                 controllers.Puzzle.themes
 GET   /training/openings               controllers.Puzzle.openings(order ?= "popular")
 GET   /training/of-player              controllers.Puzzle.ofPlayer(name: Option[UserStr] ?= None, page: Int ?= 1)
@@ -212,6 +212,7 @@ GET   /$lang<\w\w\w?>/storm             controllers.Storm.homeLang(lang: Languag
 # Puzzle Racer
 GET   /racer                            controllers.Racer.home
 POST  /racer                            controllers.Racer.create
+POST  /racer/practice                   controllers.Racer.practice
 POST  /api/racer                        controllers.Racer.apiCreate
 GET   /api/racer/:id                    controllers.Racer.apiGet(id)
 GET   /racer/:id                        controllers.Racer.show(id)
@@ -225,6 +226,10 @@ GET   /analysis/pgn/*pgn               controllers.UserAnalysis.pgn(pgn)
 GET   /analysis/*something             controllers.UserAnalysis.parseArg(something)
 GET   /analysis                        controllers.UserAnalysis.index
 GET   /embed/analysis                  controllers.UserAnalysis.embed
+POST  /analysis/publish                controllers.Study.postAnalysisXhr
+DELETE /analysis/$studyId<\w{8}>/$chapterId<\w{8}> controllers.Study.deleteAnalysisXhr(studyId: StudyId, chapterId: StudyChapterId)
+POST  /analysis/review                 controllers.Analyse.reviewXhr
+
 
 # Study
 GET   /study                           controllers.Study.allDefault(page: Int ?= 1)
@@ -239,6 +244,7 @@ GET   /study/likes/:order              controllers.Study.mineLikes(order: StudyO
 GET   /study/by/:username              controllers.Study.byOwnerDefault(username: UserStr, page: Int ?= 1)
 GET   /study/by/:username/:order       controllers.Study.byOwner(username: UserStr, order: StudyOrder, page: Int ?= 1)
 GET   /study/search                    controllers.Study.search(q ?= "", page: Int ?= 1, order: Option[StudyOrder] ?= None)
+POST  /study/list-format               controllers.Study.listFormat
 GET   /study/$id<\w{8}>                controllers.Study.show(id: StudyId)
 POST  /study                           controllers.Study.create
 POST  /study/as                        controllers.Study.createAs
@@ -265,6 +271,7 @@ GET   /api/study/$id<\w{8}>.pgn        controllers.Study.apiPgn(id: StudyId)
 GET   /api/study/$id<\w{8}>/$chapterId<\w{8}>.pgn controllers.Study.apiChapterPgn(id: StudyId, chapterId: StudyChapterId)
 DELETE /api/study/$id<\w{8}>/$chapterId<\w{8}>    controllers.Study.apiChapterDelete(id: StudyId, chapterId: StudyChapterId)
 GET   /api/study/by/:user              controllers.Study.apiListByOwner(user: UserStr)
+GET   /api/study/member                controllers.Study.apiListMember
 GET   /api/study/by/:username/export.pgn controllers.Study.apiExportPgn(username: UserStr)
 POST  /api/study/$id<\w{8}>/import-pgn controllers.Study.apiImportPgn(id: StudyId)
 POST  /api/study/$id<\w{8}>/$chapterId<\w{8}>/tags controllers.Study.apiChapterTagsUpdate(id: StudyId, chapterId: StudyChapterId)
@@ -287,7 +294,7 @@ GET   /api/broadcast/$tourId<\w{8}>.pgn       controllers.RelayTour.pgn(tourId: 
 GET   /broadcast/$tourId<\w{8}>/edit          controllers.RelayTour.edit(tourId: RelayTourId)
 POST  /broadcast/$tourId<\w{8}>/edit          controllers.RelayTour.update(tourId: RelayTourId)
 POST  /broadcast/$tourId<\w{8}>/delete        controllers.RelayTour.delete(tourId: RelayTourId)
-POST  /upload/image/broadcast/$id<\w{8}>      controllers.RelayTour.image(id: RelayTourId, tag: Option[String] ?= None)
+POST  /upload/image/broadcast/$id<\w{8}>      controllers.RelayTour.image(id: RelayTourId)
 POST  /broadcast/$tourId<\w{8}>/clone         controllers.RelayTour.cloneTour(tourId: RelayTourId)
 POST  /broadcast/$tourId<\w{8}>/subscribe     controllers.RelayTour.subscribe(tourId: RelayTourId, set: Boolean)
 GET   /broadcast/$tourId<\w{8}>/new           controllers.RelayRound.form(tourId: RelayTourId)
@@ -315,6 +322,7 @@ GET   /api/stream/broadcast/tour/$tourId<\w{8}>.pgn controllers.RelayRound.strea
 GET   /api/stream/broadcast/group/$groupId<\w{8}>.pgn controllers.RelayRound.streamGroup(groupId: RelayGroupId)
 GET   /api/broadcast                          controllers.RelayTour.apiIndex
 GET   /api/broadcast/top                      controllers.RelayTour.apiTop(page: Int ?= 1)
+GET   /api/broadcast/calendar/:year/:month    controllers.RelayTour.apiCalendarMonth(year: Int, month: Int)
 GET   /api/broadcast/search                   controllers.RelayTour.apiSearch(page: Int ?= 1, q: String ?= "")
 GET   /api/broadcast/my-rounds                controllers.RelayRound.apiMyRounds
 GET   /api/broadcast/spotlight-rounds         controllers.RelayRound.apiSpotlightRounds
@@ -353,10 +361,12 @@ GET   /practice/:sectionId/:studySlug             controllers.Practice.showStudy
 GET   /practice/:sectionId/:studySlug/:studyId    controllers.Practice.show(sectionId, studySlug, studyId: StudyId)
 GET   /practice/:sectionId/:studySlug/:studyId/:chapterId controllers.Practice.showChapter(sectionId, studySlug, studyId: StudyId, chapterId: StudyChapterId)
 POST  /practice/complete/:chapterId/:moves        controllers.Practice.complete(chapterId: StudyChapterId, moves: Int)
+GET   /$lang<\w\w\w?>/practice                    controllers.Practice.indexLang(lang: Language)
 
 # Streamer
 GET   /streamer                        controllers.Streamer.index(page: Int ?= 1)
 GET   /api/streamer/live               controllers.Streamer.live
+GET   /api/streamer/channels           controllers.Streamer.apiChannels
 POST  /api/x/streamer/youtube-pubsub   controllers.Streamer.onYoutubeVideo
 GET   /api/x/streamer/youtube-pubsub   controllers.Streamer.youtubePubSubChallenge
 POST  /api/streamer/twitch-eventsub    controllers.Streamer.onTwitchEventSub
@@ -388,30 +398,31 @@ POST  /bots/dev/asset/$tpe<sound|image|book>/$key<\w{12}(\.\w{2,4})?> controller
 POST  /bots/dev/asset/mv/$key<\w{12}(\.\w{2,4})?>/:name  controllers.JsBot.devNameAsset(key: String, name: String)
 
 # Round
-GET   /$gameId<\w{8}>                            controllers.Round.watcher(gameId: GameId, color: Color = Color.white)
-GET   /$gameId<\w{8}>/$color<white|black>        controllers.Round.watcher(gameId: GameId, color: Color)
-GET   /$fullId<\w{12}>                           controllers.Round.player(fullId: GameFullId)
-GET   /$gameId<\w{8}>/$color<white|black>/sides  controllers.Round.sides(gameId: GameId, color: Color)
-GET   /$gameId<\w{8}>/continue/:mode             controllers.Round.continue(gameId: GameId, mode)
-GET   /$gameId<\w{8}>/note                       controllers.Round.readNote(gameId: GameId)
-POST  /$gameId<\w{8}>/note                       controllers.Round.writeNote(gameId: GameId)
-GET   /$gameId<\w{8}>/mini                       controllers.Round.mini(gameId: GameId, color: Color = Color.white)
-GET   /$gameId<\w{8}>/$color<white|black>/mini   controllers.Round.mini(gameId: GameId, color: Color)
-GET   /$fullId<\w{12}>/mini                      controllers.Round.miniFullId(fullId: GameFullId)
-GET   /$gameId<\w{8}>/edit                       controllers.Editor.game(gameId: GameId)
-GET   /$gameId<\w{8}>/$color<white|black>/analysis controllers.UserAnalysis.game(gameId: GameId, color: Color)
-GET   /$fullId<\w{12}>/forecasts                 controllers.UserAnalysis.forecastsGet(fullId: GameFullId)
-POST  /$fullId<\w{12}>/forecasts                 controllers.UserAnalysis.forecastsPost(fullId: GameFullId)
-POST  /$fullId<\w{12}>/forecasts/:uci            controllers.UserAnalysis.forecastsOnMyTurn(fullId: GameFullId, uci)
-POST  /$fullId<\w{12}>/resign                    controllers.Round.resign(fullId: GameFullId)
+GET   /game/$gameId<\w{8}>                          controllers.Round.watcher(gameId: GameId, color: Color = Color.white)
+GET   /game/$gameId<\w{8}>/$color<white|black>      controllers.Round.watcher(gameId: GameId, color: Color)
+GET   /game/$fullId<\w{12}>                         controllers.Round.player(fullId: GameFullId)
+GET   /game/$gameId<\w{8}>/$color<white|black>/sides controllers.Round.sides(gameId: GameId, color: Color)
+GET   /game/$gameId<\w{8}>/continue/:mode           controllers.Round.continue(gameId: GameId, mode)
+GET   /game/$gameId<\w{8}>/note                     controllers.Round.readNote(gameId: GameId)
+POST  /game/$gameId<\w{8}>/note                     controllers.Round.writeNote(gameId: GameId)
+GET   /game/$gameId<\w{8}>/mini                     controllers.Round.mini(gameId: GameId, color: Color = Color.white)
+GET   /game/$gameId<\w{8}>/$color<white|black>/mini controllers.Round.mini(gameId: GameId, color: Color)
+GET   /game/$fullId<\w{12}>/mini                    controllers.Round.miniFullId(fullId: GameFullId)
+GET   /game/$gameId<\w{8}>/edit                     controllers.Editor.game(gameId: GameId)
+GET   /game/$gameId<\w{8}>/$color<white|black>/analysis controllers.UserAnalysis.game(gameId: GameId, color: Color)
+GET   /game/$fullId<\w{12}>/forecasts               controllers.UserAnalysis.forecastsGet(fullId: GameFullId)
+POST  /game/$fullId<\w{12}>/forecasts               controllers.UserAnalysis.forecastsPost(fullId: GameFullId)
+POST  /game/$fullId<\w{12}>/forecasts/:uci          controllers.UserAnalysis.forecastsOnMyTurn(fullId: GameFullId, uci)
+POST  /game/$fullId<\w{12}>/resign                  controllers.Round.resign(fullId: GameFullId)
+POST  /game/$gameId<\w{8}>/delete                   controllers.Game.delete(gameId: GameId)
+
+GET   /$gameId<\w{8}>/$color<white|black>        controllers.Round.watcherRedirect(gameId: GameId, color: Color)
 
 GET   /embed/$gameId<\w{8}>                      controllers.Analyse.embed(gameId: GameId, color: Color = Color.white)
 GET   /embed/$gameId<\w{8}>/$color<white|black>  controllers.Analyse.embed(gameId: GameId, color: Color)
 
 GET   /embed/game/$gameId<\w{8}>                      controllers.Analyse.embedReplayGame(gameId: GameId, color: Color = Color.white)
 GET   /embed/game/$gameId<\w{8}>/$color<white|black>  controllers.Analyse.embedReplayGame(gameId: GameId, color: Color)
-
-POST  /$gameId<\w{8}>/delete                     controllers.Game.delete(gameId: GameId)
 
 GET   /round-next/$gameId<\w{8}>                 controllers.Round.next(gameId: GameId)
 GET   /whats-next/$fullId<\w{12}>                controllers.Round.whatsNext(fullId: GameFullId)
@@ -503,6 +514,8 @@ POST  /api/team/:id/request/:userId/:decision controllers.TeamApi.requestProcess
 POST  /api/team/:id/kick/:user                controllers.TeamApi.kickUser(id: TeamId, user: UserStr)
 
 # Analyse
+POST  /game/$gameId<\w{8}>/request-analysis      controllers.Analyse.requestAnalysis(gameId: GameId)
+# App BC
 POST  /$gameId<\w{8}>/request-analysis        controllers.Analyse.requestAnalysis(gameId: GameId)
 
 GET   /game/export/$gameId<\w{8}>                             controllers.Game.exportOne(gameId: GameId)
@@ -551,11 +564,9 @@ POST /notify/clear                     controllers.Notify.clear
 
 # Video
 GET   /video                                 controllers.Video.index
-GET   /video/tags                            controllers.Video.tags
 GET   /video/author/:author                  controllers.Video.author(author)
 GET   /video/:id                             controllers.Video.show(id)
 GET   /$lang<\w\w\w?>/video                  controllers.Video.indexLang(lang: Language)
-GET   /$lang<\w\w\w?>/video/tags             controllers.Video.tagsLang(lang: Language)
 GET   /$lang<\w\w\w?>/video/author/:author   controllers.Video.authorLang(lang: Language, author: String)
 GET   /$lang<\w\w\w?>/video/:id              controllers.Video.showLang(lang: Language, id: String)
 
@@ -578,11 +589,10 @@ GET   /signup/confirm/:token           controllers.Auth.signupConfirmEmail(token
 POST  /signup/confirm/:token           controllers.Auth.signupConfirmEmailPost(token)
 GET   /password/reset                  controllers.Auth.passwordReset
 POST  /password/reset/send             controllers.Auth.passwordResetApply
-GET   /password/reset/sent/:email      controllers.Auth.passwordResetSent(email)
+GET   /password/reset/sent             controllers.Auth.passwordResetSent
 GET   /password/reset/confirm/:token   controllers.Auth.passwordResetConfirm(token)
 POST  /password/reset/confirm/:token   controllers.Auth.passwordResetConfirmApply(token)
 POST  /auth/set-fp/:fp/:ms             controllers.Auth.setFingerPrint(fp, ms: Int)
-POST  /auth/token                      controllers.Auth.makeLoginTokenLichobile
 GET   /auth/token/:token               controllers.Auth.loginWithToken(token)
 POST  /auth/token/:token               controllers.Auth.loginWithTokenPost(token)
 GET   /auth/magic-link                 controllers.Auth.magicLink
@@ -642,7 +652,6 @@ POST  /mod/email-confirm               controllers.Mod.emailConfirmApi
 GET   /mod/print/:fh                   controllers.Mod.print(fh)
 POST  /mod/print/ban/:v/:fh            controllers.Mod.printBan(v: Boolean, fh)
 GET   /mod/ip/:ip                      controllers.Mod.singleIp(ip)
-POST  /mod/ip/ban/:v/:ip               controllers.Mod.singleIpBan(v: Boolean, ip)
 GET   /mod/presets/:group              controllers.Mod.presets(group)
 POST  /mod/presets/:group              controllers.Mod.presetsUpdate(group)
 GET   /api/stream/mod                  controllers.Mod.eventStream
@@ -712,6 +721,7 @@ GET   /api/mobile/home                 controllers.Api.mobileHome
 GET   /api/mobile/watch                controllers.Api.mobileWatch
 GET   /api/mobile/profile/:username    controllers.Api.mobileProfile(username:  UserStr)
 GET   /api/mobile/my-games             controllers.Api.mobileGames
+GET   /api/mobile/sockets              controllers.Api.mobileSockets
 GET   /api/mobile/following            controllers.Relation.apiMobileFollowing
 
 ->    /team                            team.Routes
@@ -723,6 +733,7 @@ GET   /api/mobile/following            controllers.Relation.apiMobileFollowing
 GET    /stat/rating/distribution/:perf controllers.User.ratingDistribution(perf: PerfKey, username: Option[UserStr] ?= None)
 
 # API
+GET   /api/version                     controllers.Api.version
 POST  /api/users                       controllers.Api.usersByIds
 GET   /api/puzzle/daily                controllers.Puzzle.apiDaily
 GET   /api/puzzle/activity             controllers.Puzzle.activity
@@ -744,14 +755,15 @@ GET   /api/user/:user/rating-history   controllers.User.ratingHistory(user: User
 GET   /api/user/:user/current-game     controllers.User.tvExport(user: UserStr)
 GET   /api/user/:user/perf/:perfKey    controllers.Api.perfStat(user: UserStr, perfKey: PerfKey)
 GET   /api/user/:user/mod-log          controllers.Mod.apiUserLog(user: UserStr)
+POST  /api/user/:user/initial-rating   controllers.User.setInitialRating(user: UserStr)
 GET   /api/game/:id                    controllers.Api.game(id: GameId)
 GET   /api/game/:id/chat               controllers.Api.gameChat(id: GameId)
 GET   /api/room/:id/chat               controllers.Api.roomChat(id: RoomId)
 GET   /api/tournament                  controllers.Api.currentTournaments
 GET   /api/tournament/$id<\w{8}>            controllers.Tournament.apiShow(id: TourId)
-GET   /api/tournament/$id<\w{8}>/games      controllers.Api.tournamentGames(id: TourId)
-GET   /api/tournament/$id<\w{8}>/results    controllers.Api.tournamentResults(id: TourId)
-GET   /api/tournament/$id<\w{8}>/teams      controllers.Api.tournamentTeams(id: TourId)
+GET   /api/tournament/$id<\w{8}>/games      controllers.Tournament.downloadGames(id: TourId)
+GET   /api/tournament/$id<\w{8}>/results    controllers.Tournament.downloadResults(id: TourId)
+GET   /api/tournament/$id<\w{8}>/teams      controllers.Tournament.apiTeams(id: TourId)
 POST  /api/tournament                       controllers.Tournament.apiCreate
 POST  /api/tournament/$id<\w{8}>            controllers.Tournament.apiUpdate(id: TourId)
 POST  /api/tournament/$id<\w{8}>/join       controllers.Tournament.apiJoin(id: TourId)
@@ -764,8 +776,8 @@ POST  /api/swiss/$id<\w{8}>/join       controllers.Swiss.join(id: SwissId)
 POST  /api/swiss/$id<\w{8}>/withdraw   controllers.Swiss.withdraw(id: SwissId)
 POST  /api/swiss/$id<\w{8}>/terminate  controllers.Swiss.apiTerminate(id: SwissId)
 GET   /api/swiss/$id<\w{8}>            controllers.Swiss.apiShow(id: SwissId)
-GET   /api/swiss/$id<\w{8}>/games      controllers.Api.swissGames(id: SwissId)
-GET   /api/swiss/$id<\w{8}>/results    controllers.Api.swissResults(id: SwissId)
+GET   /api/swiss/$id<\w{8}>/games      controllers.Swiss.downloadGames(id: SwissId)
+GET   /api/swiss/$id<\w{8}>/results    controllers.Swiss.downloadResults(id: SwissId)
 GET   /api/simul                       controllers.Simul.apiList
 GET   /api/status                      controllers.Api.status
 GET   /api/users/status                controllers.Api.usersStatus
@@ -780,7 +792,6 @@ GET   /api/account                     controllers.Account.apiMe
 GET   /api/account/playing             controllers.Account.apiNowPlaying
 GET   /api/account/email               controllers.Account.apiEmail
 GET   /api/account/kid                 controllers.Account.apiKid
-POST  /api/account/kid                 controllers.Account.apiKidPost
 GET   /api/account/preferences         controllers.Pref.apiGet
 POST  /api/account/preferences/:name   controllers.Pref.apiSet(name)
 GET   /api/challenge                   controllers.Challenge.apiList
@@ -917,9 +928,11 @@ GET   /lag                             controllers.Main.lag
 GET   /get-fishnet                     controllers.Main.getFishnet
 GET   /costs                           controllers.Main.costs
 GET   /InstantChess.com                controllers.Main.instantChess
-POST  /upload/image/user/:rel          controllers.Main.uploadImage(rel)
-GET   /image-url/:id                   controllers.Main.imageUrl(id: ImageId, width: Int)
+POST  /upload/image/user/:realm        controllers.Main.uploadImage(realm: MarkdownRealm)
+POST  /markdown/preview/:realm         controllers.Main.markdownPreview(realm: MarkdownRealm)
+GET   /image-url/:realm/:id            controllers.Main.imageUrl(realm: MarkdownRealm, id: ImageId, width: Int)
 POST  /github/secret-scanning          controllers.Github.secretScanning
+POST  /player-count                    controllers.Main.playerCount
 
 GET   /verify-title                    controllers.TitleVerify.index
 GET   /verify-title/form               controllers.TitleVerify.form
@@ -961,6 +974,7 @@ GET   /$key<privacy|thanks|about|ads|changelog> controllers.Cms.menuPage(key: Cm
 GET   /contact                         controllers.Main.contact
 GET   /faq                             controllers.Main.faq
 GET   /source                          controllers.Cms.source
+GET   /survey                          controllers.Main.survey
 GET   /qa/:id/:slug                    controllers.Main.legacyQaQuestion(id: Int, slug)
 GET   /page/:key                       controllers.Cms.lonePage(key: CmsPageKey)
 

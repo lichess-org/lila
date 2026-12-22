@@ -4,15 +4,18 @@ import play.api.data.Forms.*
 import play.api.data.format.Formats.*
 import play.api.data.format.Formatter
 import play.api.data.validation.{ Constraint, Constraints }
-import play.api.data.{ Form as PlayForm, FormError, Mapping, FieldMapping, validation as V }
+import play.api.data.{ FieldMapping, Form as PlayForm, FormError, Mapping, validation as V }
+import scalalib.Iso
+
 import java.lang
 import java.time.{ LocalDate, LocalDateTime, ZoneId }
-import scalalib.Iso
 import scala.util.Try
 
 object Form:
 
   type Options[A] = Iterable[(A, String)]
+
+  def readonly[A](value: A): Mapping[A] = of(using formatter.readonly(value))
 
   def options(it: Iterable[Int], pattern: String): Options[Int] =
     it.map: d =>
@@ -49,6 +52,9 @@ object Form:
 
   def numberInDouble(choices: Options[Double]) =
     of[Double].verifying(mustBeOneOf(choices.map(_._1)), hasKey(choices, _))
+
+  def numberInDouble(values: Seq[Double]) =
+    of[Double].verifying(mustBeOneOf(values), values.contains)
 
   def stringIn[A](choices: Seq[A])(key: A => String): Mapping[A] =
     stringIn(choices.map(key).toSet).transform[A](str => choices.find(c => str == key(c)).get, key)
@@ -223,6 +229,9 @@ object Form:
           Right(trueish(v))
         }
       def unbind(key: String, value: Boolean) = Map(key -> value.toString)
+    def readonly[A](value: A): Formatter[A] = new Formatter[A]:
+      def bind(key: String, data: Map[String, String]) = Right(value)
+      def unbind(key: String, _unused: A) = Map(key -> value.toString)
 
   object constraint:
     def minLength[A](from: A => String)(length: Int): Constraint[A] =
@@ -269,7 +278,8 @@ object Form:
       Constraints.maxLength(30),
       Constraints.pattern(regex = UserName.historicalRegex, error = "usernameCharsInvalid")
     )
-    val historicalField = trim(text).verifying(historicalConstraints*).into[UserStr]
+    val historicalField: Mapping[UserStr] = trim(text).verifying(historicalConstraints*).into[UserStr]
+    val idField: Mapping[UserId] = historicalField.transform[UserId](_.id, _.userStr)
 
   object playerTitle:
     import chess.PlayerTitle

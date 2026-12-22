@@ -4,8 +4,8 @@ import com.softwaremill.macwire.*
 import com.softwaremill.tagging.*
 import play.api.Configuration
 
-import lila.core.config.*
 import lila.common.Bus
+import lila.core.config.*
 
 @Module
 final class Env(
@@ -18,7 +18,7 @@ final class Env(
     relationApi: lila.core.relation.RelationApi,
     cacheApi: lila.memo.CacheApi,
     mongo: lila.db.Env
-)(using Executor, Scheduler, org.apache.pekko.stream.Materializer):
+)(using Executor, Scheduler, org.apache.pekko.stream.Materializer, lila.core.LightUser.Getter):
 
   lazy val db = mongo
     .asyncDb(

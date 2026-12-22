@@ -43,7 +43,8 @@ class HistoryDialog {
       </div>`);
     await this.updateHistory();
     this.dlg = await domDialog({
-      append: [{ node: this.view }],
+      closeButton: true,
+      insert: [{ nodes: this.view }],
       easyClose: 'clickOutside',
       actions: [
         { selector: '[data-action="pull"]', listener: this.pull },
@@ -71,7 +72,7 @@ class HistoryDialog {
         author: myUserId() ?? 'anonymous',
       });
     const versionsEl = this.view.querySelector('.versions') as HTMLElement;
-    versionsEl.innerHTML = '';
+    versionsEl.replaceChildren();
     for (const bot of this.versions) {
       const isLive =
         bot === env.bot.localBots[this.host.uid] || bot === this.versions[this.versions.length - 1];
@@ -90,11 +91,13 @@ class HistoryDialog {
   }
 
   clickItem = async (e: Event) => {
-    this.select(this.version((e.target as HTMLElement).dataset.version));
+    if (e.target instanceof HTMLElement && e.target.dataset.version)
+      this.select(this.version(e.target.dataset.version));
   };
 
   mouseEnterItem = async (e: Event) => {
-    this.json(this.version((e.target as HTMLElement)?.dataset.version));
+    if (e.target instanceof HTMLElement && e.target.dataset.version)
+      this.json(this.version(e.target.dataset.version));
   };
 
   select(bot: BotVersionInfo | undefined = this.selected): void {
@@ -108,7 +111,7 @@ class HistoryDialog {
     this.json(bot);
   }
 
-  version(version: string | number | undefined): BotVersionInfo | undefined {
+  version(version: string | number): BotVersionInfo | undefined {
     if (!version) return undefined;
     return this.versions.find(b => String(b.version) === String(version));
   }
@@ -153,7 +156,7 @@ class HistoryDialog {
 
   json(hover?: BotVersionInfo) {
     const json = this.view.querySelector('.json') as HTMLElement;
-    json.innerHTML = '';
+    json.replaceChildren();
     const changes = diff(
       stringify(this.selected, { indent: 2, maxLength: 80 }),
       stringify(hover ?? this.selected, { indent: 2, maxLength: 80 }),

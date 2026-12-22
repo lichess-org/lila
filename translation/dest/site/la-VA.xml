@@ -114,25 +114,13 @@
   <string name="blunder">Mendum</string>
   <string name="mistake">Erratum</string>
   <string name="inaccuracy">Indiligentia</string>
-  <plurals name="nbBlunders">
-    <item quantity="one">%s mendum</item>
-    <item quantity="other">%s menda</item>
-  </plurals>
   <plurals name="numberBlunders">
     <item quantity="one">%s Mendum</item>
     <item quantity="other">%s Menda</item>
   </plurals>
-  <plurals name="nbMistakes">
-    <item quantity="one">%s erratum</item>
-    <item quantity="other">%s errata</item>
-  </plurals>
   <plurals name="numberMistakes">
     <item quantity="one">%s Erratum</item>
     <item quantity="other">%s Errata</item>
-  </plurals>
-  <plurals name="nbInaccuracies">
-    <item quantity="one">%s indiligentia</item>
-    <item quantity="other">%s indiligentiae</item>
   </plurals>
   <plurals name="numberInaccuracies">
     <item quantity="one">%s Menda</item>
@@ -186,17 +174,21 @@
   <string name="correspondence">Epistularis</string>
   <string name="daysPerTurn">Dies per motum</string>
   <string name="oneDay">Unus dies</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s dies</item>
-    <item quantity="other">%s dies</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s secunda</item>
+    <item quantity="other">%s secundae</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s temporis punctum</item>
+    <item quantity="other">%s temporis puncta</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s hora</item>
     <item quantity="other">%s horae</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s temporis punctum</item>
-    <item quantity="other">%s temporis puncta</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s dies</item>
+    <item quantity="other">%s dies</item>
   </plurals>
   <string name="time">Tempus</string>
   <string name="rating">Ordo</string>
@@ -229,8 +221,6 @@
   </plurals>
   <string name="ok">Accipe</string>
   <string name="cancel">Anullare</string>
-  <string name="whiteTimeOut">Tempus nullum est</string>
-  <string name="blackTimeOut">Tempus nullum est</string>
   <string name="drawOfferSent">Missa est pacis conditio</string>
   <string name="drawOfferAccepted">Accepta est pacis conditio</string>
   <string name="whiteOffersDraw">Albus terminum proponit.</string>
@@ -361,7 +351,6 @@
   <string name="apply">Adhibere</string>
   <string name="save">Serva</string>
   <string name="leaderboard">Ordines</string>
-  <string name="screenshotCurrentPosition">Depingere currens situm</string>
   <string name="pasteTheFenStringHere">Huc FEN catenam addere</string>
   <string name="pasteThePgnStringHere">Huc PGN catenam addere</string>
   <string name="continueFromHere">Hinc persequi</string>
@@ -410,7 +399,6 @@
   <string name="openTournaments">Certamina publica</string>
   <string name="duration">Duratio</string>
   <string name="winner">Victor</string>
-  <string name="createANewTournament">Facere certamen novum</string>
   <string name="tournamentCalendar">Tabula certaminum</string>
   <string name="conditionOfEntry">Requisita ingressus:</string>
   <string name="advancedSettings">Occasus provectus</string>
@@ -479,7 +467,6 @@
   <string name="reportAUser">Referre usuarium</string>
   <string name="user">Usuarius</string>
   <string name="reason">Ratio</string>
-  <string name="whatIsIheMatter">Quid est?</string>
   <string name="cheat">Fraus</string>
   <string name="troll">Barbarus</string>
   <string name="other">Alia</string>
@@ -548,8 +535,6 @@
   <string name="onlyFriends">Soli amici</string>
   <string name="menu">Index</string>
   <string name="castling">Adroccare</string>
-  <string name="whiteCastlingKingside">Albus O-O</string>
-  <string name="blackCastlingKingside">Niger O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s Nuntii Fori</item>
     <item quantity="other">%s Nuntii Fori</item>
@@ -571,7 +556,6 @@
   <string name="host">Hospes</string>
   <string name="hostColorX">Color hospes: %s</string>
   <string name="createdSimuls">Simultaneae nuper factae</string>
-  <string name="hostANewSimul">Habe simultaneam novam</string>
   <string name="noSimulFound">Simultanea non inventa</string>
   <string name="noSimulExplanation">Non est haec exhibitio simultanea.</string>
   <string name="returnToSimulHomepage">Reveni in paginam simultanearum</string>
@@ -581,11 +565,9 @@
   <string name="aboutSimulRules">Cum simultanea incepit, omnes lusores ludum cum hospite incipiunt, qui cum calculis albis ludit. Cum omnes ludi finiti sunt, sumultanea completa erit.</string>
   <string name="aboutSimulSettings">Simultaneae semper leviores sunt. Vindictas, receptus, atque \"plus temporis\" tibi non licet.</string>
   <string name="create">Crea</string>
-  <string name="whenCreateSimul">Cum simultaneam exhibitionem creas, plures lusores una ludis.</string>
   <string name="simulVariantsHint">Si variationes plures legis quas ludere quisque lusor eligere potest.</string>
   <string name="simulClockHint">Fischer Horologica fabrica. Tot lusores ludeabis ut plurem tempus requireas.</string>
   <string name="simulAddExtraTime">Plurem tempus in tuo horologio addeas ut exhibitio simultanea molliatur.</string>
-  <string name="simulHostExtraTime">Praebe magis temporis</string>
   <string name="lichessTournaments">Lichess certamina</string>
   <string name="tournamentFAQ">Certaminis FAQ</string>
   <string name="timeBeforeTournamentStarts">Tempus ante principio certaminis</string>
@@ -655,7 +637,6 @@
   <string name="background">Scaena</string>
   <string name="light">Albens</string>
   <string name="dark">Niger</string>
-  <string name="transparent">Perlucidus</string>
   <string name="board">Scaccarium</string>
   <string name="size">Magnitudo</string>
   <string name="hue">Color</string>
@@ -671,7 +652,6 @@
   <string name="invalidFen">Invalida positio notatio</string>
   <string name="custom">Varia</string>
   <string name="notifications">Nuntii</string>
-  <string name="perfRatingX">Ordo: %s</string>
   <string name="seeBestMove">Maxime motum videre</string>
   <string name="hideBestMove">Maxime motum celare</string>
   <string name="getAHint">Significatio</string>
@@ -687,10 +667,6 @@
   <string name="reviewWhiteMistakes">Retractari errores album</string>
   <string name="reviewBlackMistakes">Retractari errores occaecat</string>
   <string name="advantage">Commodum</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s secunda</item>
-    <item quantity="other">%s secundae</item>
-  </plurals>
   <string name="opening">Principium</string>
   <string name="endgame">Finem ludum</string>
   <string name="playX">Lude %s</string>

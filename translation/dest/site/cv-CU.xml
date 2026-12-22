@@ -103,14 +103,17 @@
   <string name="correspondence">Ҫыру ҫӳретни</string>
   <string name="daysPerTurn">Пӗрре ҫӳрессишӗн вӑхӑт</string>
   <string name="oneDay">Пӗр кун</string>
-  <plurals name="nbDays">
-    <item quantity="other">%s кун</item>
+  <plurals name="nbSeconds">
+    <item quantity="other">%s ҫеккунт</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="other">%s минут</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="other">%s сехет</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="other">%s минут</item>
+  <plurals name="nbDays">
+    <item quantity="other">%s кун</item>
   </plurals>
   <string name="time">Вӑхӑт</string>
   <string name="rating">Рейтинг</string>
@@ -131,8 +134,6 @@
     <item quantity="other">Санпа %s вӑйӑ выљанӑ</item>
   </plurals>
   <string name="cancel">Пӑрахӑҫла</string>
-  <string name="whiteTimeOut">Шуррисен вӑхӑчӗ тухнӑ</string>
-  <string name="blackTimeOut">Хурисен вӑхӑчӗ тухнӑ</string>
   <string name="drawOfferSent">Парма-пар сӗннине йанӑ</string>
   <string name="drawOfferAccepted">Парма-пар сӗннине йышӑннӑ</string>
   <string name="whiteOffersDraw">Шуррисем парма-паршӑн</string>
@@ -246,7 +247,6 @@
   <string name="openTournaments">Уҫӑ турнирсем</string>
   <string name="duration">Вӑрӑмӑш</string>
   <string name="winner">Ҫӗнтерӳҫӗ</string>
-  <string name="createANewTournament">Ҫӗнӗ турнир йӗркеле</string>
   <string name="tournamentCalendar">Турнир календарӗ</string>
   <string name="join">Хутшӑнас</string>
   <string name="withdraw">Тухасси</string>
@@ -297,7 +297,6 @@
   <string name="reportAUser">Усӑҫ ҫине елекле</string>
   <string name="user">Усӑҫ</string>
   <string name="reason">Сӑлтав</string>
-  <string name="whatIsIheMatter">Сӑлтава кӑтарт</string>
   <string name="cheat">Ултав</string>
   <string name="troll">Троллев</string>
   <string name="other">Ытти</string>
@@ -353,8 +352,6 @@
   <string name="onlyFriends">Тус кӑна</string>
   <string name="menu">Менӳ</string>
   <string name="castling">Роикровка</string>
-  <string name="whiteCastlingKingside">Шурӑ O-O</string>
-  <string name="blackCastlingKingside">Хура O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="other">%s Форумра ҫырни</item>
   </plurals>
@@ -373,7 +370,6 @@
   <string name="simultaneousExhibitions">Пӗр вӑхӑтри вӑйӑсем</string>
   <string name="host">Хост</string>
   <string name="createdSimuls">Тин йӗркеленӗ пӗр вӑхӑтри вӑйӑсем</string>
-  <string name="hostANewSimul">Ҫӗнӗ пӗр вӑхӑтри вӑййа вырӑнӑҫтар</string>
   <string name="noSimulFound">Пӗр вӑхӑтри вӑйӑ тупӑнман</string>
   <string name="noSimulExplanation">Ку пӗр вӑхӑтри вӑйӑ ҫук вӑл.</string>
   <string name="returnToSimulHomepage">Пӗр вӑхӑтри вӑйӑ патнелле</string>
@@ -381,7 +377,6 @@
   <string name="aboutSimulImage">50 ӑмӑртуҫран, Фишӗр 47 ҫӗнтернӗ, 2 парма-пар выльанӑ, 1 выльаса йанӑ.</string>
   <string name="aboutSimulSettings">Пӗр вӑхӑтри вӑйӑ йаланах ахаль вӑйӑ. Рематч выльама, тавӑрма тата \"ытлаши вӑхӑт\" илме ҫук.</string>
   <string name="create">Йӗркелес</string>
-  <string name="whenCreateSimul">Пӗр вӑхӑтри вӑйӑ йӗрекелесен, санӑн темиҫе ӑмӑртуҫпа пӗр вӑхӑтра выльамалла.</string>
   <string name="lichessTournaments">Lichess турнирӗсем</string>
   <string name="tournamentFAQ">Аренӑ турнирӗн ТЛЫӗ</string>
   <string name="timeBeforeTournamentStarts">Турнир пуҫланиччен хушши</string>
@@ -430,7 +425,6 @@
   <string name="background">Хыҫай</string>
   <string name="light">Ҫутӑ</string>
   <string name="dark">Тӗттӗм</string>
-  <string name="transparent">Витӗр курӑнакан</string>
   <string name="deviceTheme">Хатӗрҫи тема</string>
   <string name="backgroundImageUrl">Хыҫай ӳкерчӗкӗн каҫҫи:</string>
   <string name="board">Хӑми</string>
@@ -441,14 +435,10 @@
   <string name="chessBasics">Шахмат никӗсӗсем</string>
   <string name="coaches">Хӑнӑхтаруҫӑ</string>
   <string name="custom">Уйрӑм</string>
-  <string name="perfRatingX">Рейтинг: %s</string>
   <plurals name="nbSecondsToPlayTheFirstMove">
     <item quantity="other">1-ш хускану тумашкӑн  %s ҫ йулчӗ</item>
   </plurals>
   <string name="practiceWithComputer">Машинпа практикӑла</string>
-  <plurals name="nbSeconds">
-    <item quantity="other">%s ҫеккунт</item>
-  </plurals>
   <string name="opening">Пуҫӑнни</string>
   <string name="endgame">Ендшпил</string>
   <string name="sorry">Каҫар :(</string>

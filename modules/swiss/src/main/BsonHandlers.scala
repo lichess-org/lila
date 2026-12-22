@@ -1,7 +1,7 @@
 package lila.swiss
 
-import chess.format.Fen
 import chess.IntRating
+import chess.format.Fen
 import reactivemongo.api.bson.*
 
 import lila.db.BSON
@@ -30,7 +30,7 @@ object BsonHandlers:
         byes = ~r.getO[Set[SwissRoundNumber]](byes)
       )
     def writes(w: BSON.Writer, o: SwissPlayer) =
-      $doc(
+      bdoc(
         id -> o.id,
         swissId -> o.swissId,
         userId -> o.userId,
@@ -77,7 +77,7 @@ object BsonHandlers:
           )
         case _ => sys.error("Invalid swiss pairing users")
     def writes(w: BSON.Writer, o: SwissPairing) =
-      $doc(
+      bdoc(
         id -> o.id,
         swissId -> o.swissId,
         round -> o.round,
@@ -104,7 +104,7 @@ object BsonHandlers:
         manualPairings = r.getD[String]("mp")
       )
     def writes(w: BSON.Writer, s: Swiss.Settings) =
-      $doc(
+      bdoc(
         "n" -> s.nbRounds,
         "r" -> s.rated.no.option(false),
         "d" -> s.description,
@@ -122,14 +122,13 @@ object BsonHandlers:
 
   // "featurable" mostly means that the tournament isn't over yet
   def addFeaturable(s: Swiss): Bdoc =
-    bsonWriteObjTry[Swiss](s).get ++ {
+    bsonWriteObjTry[Swiss](s).get ++
       s.isNotFinished.so(
-        $doc(
+        bdoc(
           "featurable" -> true,
           "garbage" -> s.unrealisticSettings.option(true)
         )
       )
-    }
 
   given BSONDocumentHandler[lila.core.swiss.IdName] = Macros.handler
   given BSONDocumentHandler[SwissBan] = Macros.handler

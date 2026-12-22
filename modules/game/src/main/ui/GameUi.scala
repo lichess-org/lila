@@ -7,9 +7,9 @@ import chess.format.pgn.PgnStr
 import lila.core.game.{ Game, Player }
 import lila.core.i18n.I18nKey
 import lila.game.GameExt.*
+import lila.game.Player.nameSplit
 import lila.ui.*
 import lila.ui.ScalatagsTemplate.{ *, given }
-import lila.game.Player.nameSplit
 
 final class GameUi(helpers: Helpers):
   import helpers.{ *, given }
@@ -28,14 +28,14 @@ final class GameUi(helpers: Helpers):
     )(using ctx: Context): Tag =
       renderMini(
         pov,
-        gameLink(pov.game, pov.color, ownerLink, tv),
+        gameUrl(pov.game, pov.color, ownerLink, tv),
         showRatings = ctx.pref.showRatings
       )
 
     def many(games: List[Game])(using Context): Frag =
       val color = chess.White
       games.map: g =>
-        renderMini(g.pov(color), gameLink(g, color))
+        renderMini(g.pov(color), gameUrl(g, color))
 
     def noCtx(pov: Pov, tv: Boolean = false, channelKey: Option[String] = None): Tag =
       val link = if tv then channelKey.fold(routes.Tv.index)(routes.Tv.onChannel)
@@ -49,6 +49,24 @@ final class GameUi(helpers: Helpers):
         else Fen.writeBoardAndColor(pov.game.position)
       dataState := s"${fen},${pov.color.name},${~pov.game.lastMoveKeys}"
 
+    def crosstable(u: User)(ct: Crosstable, myId: MyId)(using Translate) =
+      ct.nonEmpty.map: cross =>
+        val opponent = ~cross.showOpponentScore(myId)
+        a(
+          cls := "upt__score",
+          href := s"${routes.User.games(u.username, "me")}#games"
+        )(
+          span(trans.site.yourScoreLabel()),
+          span(
+            strong(cross.showScore(myId)),
+            " - ",
+            strong(opponent),
+            " (",
+            trans.site.nbGames.pluralTxt(cross.nbGames, cross.nbGames.localize),
+            ")"
+          )
+        )
+
     private def showTimeControl(c: chess.Clock.Config) = s"${c.limitSeconds}+${c.incrementSeconds}"
 
     private def renderMini(
@@ -57,7 +75,7 @@ final class GameUi(helpers: Helpers):
         showRatings: Boolean = true
     )(using Translate, Option[Me]): Tag =
       import pov.game
-      a(
+      gameLink(
         href := link,
         cls := s"mini-game mini-game-${game.id} mini-game--init ${game.variant.key} is2d",
         dataLive := game.isBeingPlayed.option(game.id),
@@ -76,7 +94,7 @@ final class GameUi(helpers: Helpers):
           withRating.option(span(cls := "rating")(lila.game.Namer.ratingString(pov.player)))
         ),
         if pov.game.finished then renderResult(pov)
-        else pov.game.clock.map { renderClock(_, pov.color) }
+        else pov.game.clock.map(renderClock(_, pov.color))
       )
 
     private def renderResult(pov: Pov) =
@@ -104,8 +122,8 @@ final class GameUi(helpers: Helpers):
     game.abortedBy match
       case Some(chess.White) => trans.site.whiteAborted
       case Some(chess.Black) => trans.site.blackAborted
-      case _ if game.playedPlies == chess.Ply.initial => trans.site.whiteDidntMove
-      case _ => trans.site.blackDidntMove
+      case None if game.playedPlies.turn.white => trans.site.whiteDidntMove
+      case None => trans.site.blackDidntMove
 
   def gameEndStatus(game: Game)(using Translate): String =
     import chess.{ White, Black, Status as S }
@@ -138,10 +156,10 @@ final class GameUi(helpers: Helpers):
         trans.site.drawClaimed.txt() + " • " + trans.site.insufficientMaterial.txt()
       case S.Outoftime =>
         (game.turnColor, game.loser) match
-          case (White, Some(_)) => trans.site.whiteTimeOut.txt()
-          case (White, None) => trans.site.whiteTimeOut.txt() + " • " + trans.site.draw.txt()
-          case (Black, Some(_)) => trans.site.blackTimeOut.txt()
-          case (Black, None) => trans.site.blackTimeOut.txt() + " • " + trans.site.draw.txt()
+          case (White, Some(_)) => trans.site.whiteRanOutOfTime.txt()
+          case (White, None) => trans.site.whiteRanOutOfTime.txt() + " • " + trans.site.draw.txt()
+          case (Black, Some(_)) => trans.site.blackRanOutOfTime.txt()
+          case (Black, None) => trans.site.blackRanOutOfTime.txt() + " • " + trans.site.draw.txt()
       case S.NoStart =>
         if game.loser.exists(_.color.white) then trans.site.whiteDidntMove.txt()
         else trans.site.blackDidntMove.txt()
@@ -171,7 +189,7 @@ final class GameUi(helpers: Helpers):
         (ct.nbGames.min(Crosstable.maxGames)) - m.users.nbGames
 
       div(cls := "crosstable")(
-        (ct.fillSize > 0).option(raw(s"""<fill style="flex:${ct.fillSize * 0.75} 1 auto"></fill>""")),
+        raw(s"""<fill style="--games:${ct.size}"></fill>"""),
         ct.results.mapWithIndex: (r, i) =>
           tag("povs")(
             cls := List(
@@ -184,9 +202,10 @@ final class GameUi(helpers: Helpers):
                 case Some(w) if w == u.id => "glpt win" -> "1"
                 case None => "glpt" -> "½"
                 case _ => "glpt loss" -> "0"
-              a(href := s"""${routes.Round.watcher(r.gameId, Color.white)}?pov=${u.id}""", cls := linkClass)(
-                text
-              )
+              gameLink(
+                href := s"""${routes.Round.watcher(r.gameId, Color.white)}?pov=${u.id}""",
+                cls := linkClass
+              )(text)
         ,
         matchup.map: m =>
           div(cls := "crosstable__matchup force-ltr", title := trans.site.currentMatchScore.txt()):
@@ -207,8 +226,8 @@ final class GameUi(helpers: Helpers):
   object importer:
 
     private def analyseHelp(using ctx: Context) =
-      (!ctx.isAuth).option:
-        a(cls := "blue", href := routes.Auth.signup)(trans.site.youNeedAnAccountToDoThat())
+      ctx.isAuth.not.option:
+        a(cls := "blue", href := routes.Auth.login)(trans.site.youNeedAnAccountToDoThat())
 
     def apply(form: play.api.data.Form[?])(using ctx: Context) =
       Page(trans.site.importGame.txt())
@@ -243,7 +262,8 @@ final class GameUi(helpers: Helpers):
               form3.checkboxGroup(
                 form("analyse"),
                 trans.site.requestAComputerAnalysis(),
-                help = analyseHelp
+                help = analyseHelp,
+                disabled = !ctx.isAuth
               ),
               form3.action(form3.submit(trans.site.importGame(), Icon.UploadCloud.some))
             )
@@ -251,7 +271,8 @@ final class GameUi(helpers: Helpers):
 
   object widgets:
 
-    val separator = " • "
+    val separator = span(" • ")(cls := "separator")
+    val overlayLink = gameLink(cls := "game-row__overlay")
 
     def apply(g: Game, user: Option[User], ownerLink: Boolean)(
         contextLink: Option[Tag]
@@ -259,7 +280,7 @@ final class GameUi(helpers: Helpers):
       val fromPlayer = user.flatMap(g.player)
       val firstPlayer = fromPlayer | g.player(g.naturalOrientation)
       st.article(cls := "game-row paginated")(
-        a(cls := "game-row__overlay", href := gameLink(g, firstPlayer.color, ownerLink)),
+        overlayLink(href := gameUrl(g, firstPlayer.color, ownerLink)),
         div(cls := "game-row__board")(miniBoard(Pov(g, firstPlayer))(span)),
         div(cls := "game-row__infos")(
           div(cls := "header", dataIcon := gameIcon(g))(
@@ -319,7 +340,7 @@ final class GameUi(helpers: Helpers):
       div(cls := s"player ${player.color.name}"):
         player.userId
           .flatMap: uid =>
-            player.rating.map { (uid, _) }
+            player.rating.map((uid, _))
           .map: (userId, rating) =>
             frag(
               userIdLink(userId.some, withOnline = false),
@@ -370,7 +391,7 @@ final class GameUi(helpers: Helpers):
           gameEndStatus(g),
           g.winner.map: winner =>
             frag(
-              " • ",
+              span(" • ")(cls := "separator"),
               winner.color.fold(trans.site.whiteIsVictorious(), trans.site.blackIsVictorious())
             )
         )

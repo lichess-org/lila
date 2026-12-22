@@ -24,7 +24,7 @@
   <string name="teachingMethod">شیوه آموزش</string>
   <string name="publicStudies">مطالعه‌های همگانی</string>
   <string name="youtubeVideos">ویدیو های یوتیوب</string>
-  <string name="allCountries">تمام کشورها</string>
+  <string name="allRegions">همۀ منطقه‌ها</string>
   <string name="lastLogin">آخرین ورود</string>
   <string name="lichessRating">درجه‌بندی Lichess</string>
 </resources>

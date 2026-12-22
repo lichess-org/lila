@@ -21,6 +21,7 @@ import { teamLinkData } from './deepLink';
 import type {
   FideTC,
   Photo,
+  RelayGroup,
   RelayRound,
   RelayTeamName,
   RelayTour,
@@ -38,12 +39,14 @@ interface Tiebreak {
   points: number;
 }
 
+export type Performance = { rating: number; isUncertain: boolean };
+
 export interface RelayPlayer extends StudyPlayer {
   score?: number;
   played?: number;
   ratingsMap?: StatByFideTC;
   ratingDiffs?: StatByFideTC;
-  performances?: StatByFideTC;
+  performances?: Record<FideTC, Performance>;
   tiebreaks?: Tiebreak[];
   rank?: number;
 }
@@ -92,8 +95,9 @@ export default class RelayPlayers {
     readonly hideResultsSinceRoundId: () => RoundId | undefined,
     readonly fidePhoto: (id: FideId) => Photo | undefined,
     private readonly redraw: Redraw,
+    group?: RelayGroup,
   ) {
-    this.pins = new RelayPlayerPin(tour.id, redraw);
+    this.pins = new RelayPlayerPin(group?.id ?? tour.id, redraw);
     const locationPlayer = location.hash.startsWith('#players/') && location.hash.slice(9);
     if (locationPlayer) this.showPlayer(locationPlayer);
   }
@@ -146,11 +150,7 @@ export default class RelayPlayers {
 export const playersView = (ctrl: RelayPlayers): VNode =>
   ctrl.show ? playerView(ctrl, ctrl.show) : playersList(ctrl);
 
-const ratingCategs: Record<FideTC, string> = {
-  standard: i18n.site.classical,
-  rapid: i18n.site.rapid,
-  blitz: i18n.site.blitz,
-};
+const ratingCategs: FideTC[] = ['standard', 'rapid', 'blitz'];
 const playerView = (ctrl: RelayPlayers, show: PlayerToShow): VNode => {
   const tour = ctrl.tour;
   const p = show.player;
@@ -178,8 +178,8 @@ const playerView = (ctrl: RelayPlayers, show: PlayerToShow): VNode => {
               photo &&
                 hl('div.fide-player__photo', playerPhotoOrFallback(p, photo, 'medium', 'fide-player__photo')),
               hl('div.fide-player__header__info', [
-                hl('a.fide-player__header__name', { attrs: fidePageAttrs }, [
-                  hl('span', [userTitle(p), p.name]),
+                hl('div.fide-player__header__name', [
+                  hl(p ? 'a' : 'span', { attrs: fidePageAttrs }, [userTitle(p), p.name]),
                   p.user && userLink({ ...p.user, title: undefined }),
                 ]),
                 p.fide &&
@@ -227,9 +227,9 @@ const playerView = (ctrl: RelayPlayers, show: PlayerToShow): VNode => {
           ),
           hl('div.fide-player__cards', [
             p.fide?.ratings &&
-              Object.entries(ratingCategs).map(([key, name]: [FideTC, string]) =>
+              ratingCategs.map(key =>
                 hl(`div.fide-player__card${key === tc ? '.active' : ''}`, [
-                  hl('em', fideTCAttrs(key), name),
+                  hl('em', fideTCAttrs(key), i18n.site[key]),
                   hl('span', [p.fide?.ratings[key] || '-']),
                 ]),
               ),
@@ -241,15 +241,14 @@ const playerView = (ctrl: RelayPlayers, show: PlayerToShow): VNode => {
             p.performances &&
               hl('div.fide-player__card', [
                 hl('em', i18n.site.performance),
-                Object.entries(p.performances)
-                  .sort(statByFideTCSort)
-                  .map(([tc, value]: [FideTC, number]) =>
-                    hl(
-                      'div.performance',
-                      fideTCAttrs(tc),
-                      `${value}${p.games.filter(g => g.fideTC === tc).length < 4 ? '?' : ''}`,
+                hl(
+                  'div.performances',
+                  Object.entries(p.performances)
+                    .sort(([tc1], [tc2]) => statByFideTCSort(tc1 as FideTC, tc2 as FideTC))
+                    .map(([tc, { rating, isUncertain }]: [FideTC, Performance]) =>
+                      hl('div.performance', fideTCAttrs(tc), `${rating}${isUncertain ? '?' : ''}`),
                     ),
-                  ),
+                ),
               ]),
             p.ratingDiffs &&
               hl('div.fide-player__card', [hl('em', i18n.broadcast.ratingDiff), ratingDiff(p)]),
@@ -326,7 +325,7 @@ export const renderPlayers = (
               'tbody',
               players.map(player => {
                 const id = playerId(player);
-                const pinned = ctrl.pins.isPinned(id);
+                const pinned = id ? ctrl.pins.isPinned(id) : false;
                 return hl('tr', [
                   hl(
                     'td.pin',
@@ -337,7 +336,7 @@ export const renderPlayers = (
                         {
                           class: { pinned },
                           attrs: {
-                            title: 'Pin player',
+                            title: i18n.broadcast.pinPlayer,
                           },
                           on: {
                             click() {
@@ -345,7 +344,7 @@ export const renderPlayers = (
                             },
                           },
                         },
-                        pinIcon(),
+                        pinIcon('.pinned-icon'),
                       ),
                   ),
                   withRank &&
@@ -408,13 +407,13 @@ export const playerLinkHook = (ctrl: RelayPlayers, player: RelayPlayer, withTip:
           closeDelay: 200,
           popupId: playerTipId,
           defaultSize: [420, 150],
-          preRender() {
+          render() {
             const tipEl = document.getElementById(playerTipId) as HTMLElement;
             const patch = initSnabbdom([attributesModule]);
             tipEl.style.visibility = 'hidden';
-            ctrl.loadPlayerWithGames(id).then(p => {
+            return ctrl.loadPlayerWithGames(id).then(p => {
               const vdom = renderPlayerTipWithGames(ctrl, p);
-              tipEl.innerHTML = '';
+              tipEl.replaceChildren();
               patch(tipEl, hl(`div#${playerTipId}`, vdom));
               $.powerTip.reposition(el);
             });
@@ -466,6 +465,7 @@ const renderPlayerGames = (ctrl: RelayPlayers, p: RelayPlayerWithGames, withTips
   const hideResultsSinceRoundId = ctrl.hideResultsSinceRoundId();
   const hideResultsSinceIndex =
     (hideResultsSinceRoundId && p.games.findIndex(g => g.round === hideResultsSinceRoundId)) || 999;
+  const hasMultiTC = p.games.map(g => g.fideTC).some((v, _, a) => a.indexOf(v) > 0);
 
   const coloredPoint = ({ points, customPoints, color, ongoing }: RelayPlayerGame, index: number) => {
     if (!points) return ongoing && hl('strong', '*');
@@ -483,7 +483,7 @@ const renderPlayerGames = (ctrl: RelayPlayers, p: RelayPlayerWithGames, withTips
         hl(
           'td',
           hl(
-            'a.game-link.is.color-icon.text.' + game.color,
+            'a.game-link.is.color-icon.' + game.color,
             { attrs: { href: `/broadcast/-/-/${game.round}/${game.id}` } },
             `${i + 1}`,
           ),
@@ -491,12 +491,8 @@ const renderPlayerGames = (ctrl: RelayPlayers, p: RelayPlayerWithGames, withTips
         playerTd(game.opponent, ctrl, withTips),
         hl('td', game.opponent.rating?.toString()),
         hl('td.game-point', coloredPoint(game, i)),
-        hl(
-          'td.rating-diff',
-          defined(game.ratingDiff) &&
-            hideResultsSinceIndex > i &&
-            ratingDiff(game, p.ratingsMap && Object.keys(p.ratingsMap).length > 1),
-        ),
+        hasMultiTC && hl('td.fide-tc', fideTCAttrs(game.fideTC)),
+        hl('td.rating-diff', hideResultsSinceIndex > i && ratingDiff(game, false)),
       ]);
     }),
   );
@@ -545,19 +541,20 @@ const playerTd = (player: RelayPlayer, ctrl: RelayPlayers, withTips: boolean): V
 
 const fideTCOrder: FideTC[] = ['standard', 'rapid', 'blitz'];
 
-const statByFideTCSort = (a: [FideTC, number], b: [FideTC, number]) =>
-  fideTCOrder.indexOf(a[0]) - fideTCOrder.indexOf(b[0]);
+const statByFideTCSort = (a: FideTC, b: FideTC) => fideTCOrder.indexOf(a) - fideTCOrder.indexOf(b);
 
 const ratingDiff = (p: RelayPlayer | RelayPlayerGame, showIcons = false) => {
   if (isRelayPlayerGame(p)) return hl('div.diff', showIcons && fideTCAttrs(p.fideTC), diffNode(p.ratingDiff));
   if (!p.ratingDiffs) return p.rating;
-  const rds = Object.entries(p.ratingDiffs).sort(statByFideTCSort);
+  const rds = Object.entries(p.ratingDiffs).sort(([tc1], [tc2]) =>
+    statByFideTCSort(tc1 as FideTC, tc2 as FideTC),
+  );
   const isMultiTc = rds.length > 1;
   const diffNodes = rds.map(([tc, diff]: [FideTC, number]) => {
     const node = [p.ratingsMap?.[tc], diffNode(diff)];
     return isMultiTc ? hl('div.diff', fideTCAttrs(tc), node) : node;
   });
-  return isMultiTc ? hl('div.diffs', diffNodes) : hl('div.diff', diffNodes[0]);
+  return hl('div.diffs', isMultiTc ? diffNodes : hl('div.diff', diffNodes[0]));
 };
 
 const diffNode = (rd?: number) =>
@@ -575,7 +572,7 @@ const isRelayPlayerGame = (p: RelayPlayer | RelayPlayerGame): p is RelayPlayerGa
 const fideTCAttrs = (tc: FideTC): VNodeData => ({
   attrs: {
     'data-icon': perfIcons[tc === 'standard' ? 'classical' : tc],
-    title: ratingCategs[tc],
+    title: i18n.site[tc],
   },
 });
 

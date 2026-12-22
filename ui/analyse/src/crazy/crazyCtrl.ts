@@ -1,4 +1,3 @@
-import { dragNewPiece } from '@lichess-org/chessground/drag';
 import type { MouchEvent } from '@lichess-org/chessground/types';
 
 import type AnalyseCtrl from '@/ctrl';
@@ -7,12 +6,12 @@ export function drag({ chessground }: AnalyseCtrl, color: Color, e: MouchEvent):
   if (e.button !== undefined && e.button !== 0) return; // only touch or left click
   if (chessground.state.movable.color !== color) return;
   const el = e.target as HTMLElement;
-  const role = el.getAttribute('data-role') as Role,
-    number = el.getAttribute('data-nb');
+  const role = el.getAttribute('data-role') as Role;
+  const number = el.getAttribute('data-nb');
   if (!role || !color || number === '0') return;
   e.stopPropagation();
   e.preventDefault();
-  dragNewPiece(chessground.state, { color, role }, e);
+  chessground.dragNewPiece({ color, role }, e);
 }
 
 export function valid(chessground: CgApi, possibleDrops: Key[] | undefined, piece: Piece, pos: Key): boolean {

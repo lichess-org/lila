@@ -1,13 +1,14 @@
 package lila.irc
 
 import play.api.mvc.Call
+import scalalib.DiffStr
 
 import lila.core.LightUser
 import lila.core.LightUser.Me.given
 import lila.core.id.*
 import lila.core.irc.*
-import lila.core.userId.ModId
 import lila.core.study.data.StudyChapterName
+import lila.core.userId.ModId
 
 final class IrcApi(
     zulip: ZulipClient,
@@ -42,6 +43,9 @@ final class IrcApi(
     def linkifyPostsAndUsers(msg: String) = linkifyPosts(linkifyUsers(msg))
     def fixImageUrl(url: String) = url.replace("/display?", "/display.jpg?")
     def time(t: Instant) = s"<time:$t>"
+    def diff(diff: DiffStr) = s"```diff\n$diff\n```"
+    def spoiler(heading: String, content: String) = s"```spoiler $heading\n$content\n```"
+    def quote(content: String) = s"```quote\n$content\n```"
 
   def commReportBurst(user: LightUser): Funit =
     val md = markdown.linkifyUsers(s"Burst of comm reports about @${user.name}")
@@ -122,17 +126,10 @@ final class IrcApi(
     zulip(_.mod.commsPublic, "forum-log"):
       s"${markdown.userLink(mod.name)} :$icon: ${markdown.linkifyPostsAndUsers(text)}"
 
-  def bbb(
-      by: MyId,
-      tpe: "arena" | "event",
-      name: String,
-      url: Call,
-      from: Instant,
-      to: Option[Instant]
-  ): Funit =
+  def bbb(by: MyId, tpe: "arena" | "event", name: String, url: Call, diff: DiffStr): Funit =
     val link = markdown.lichessLink(url.url, name)
-    val times = s"${markdown.time(from)} → ${to.fold("?")(markdown.time)}"
-    val text = s"${markdown.userLink(lightUser(by.userId))} [$tpe] $link $times"
+    val text =
+      s"${markdown.userLink(lightUser(by.userId))} [$tpe] $link\n${markdown.spoiler("changes", markdown.diff(diff))}"
     zulip(_.bbb, "log")(text)
 
   def ublogPost(
@@ -157,20 +154,22 @@ final class IrcApi(
         note.so(n => s"\nnote: $n")
 
   def payoutNotify(p: lila.core.msg.PayoutMessages): Funit =
-    zulip(_.adminPrizes, p.tourName):
-      val link = markdown.link(p.tourUrl, p.tourName)
-      val playerList = p.userIds.map(id => s"1. ${markdown.userLink(lightUser(id))}").mkString("\n")
-      s"$link\n\nPlayers notified:\n$playerList".pp
+    val messages =
+      s"${markdown.link(p.tourUrl, p.tourName)}\n\nPlayers notified:" :: p.userIds.map(id =>
+        markdown.userLink(lightUser(id))
+      )
+    messages.sequentiallyVoid: content =>
+      zulip.sendAndGetLink(_.payments, p.tourName)(content)
 
   def broadcasterDm(topicUserId: UserId, senderId: UserId, content: String): Funit =
     zulip(_.broadcastDms, s"/${lightUser(topicUserId).name}"):
-      s"${markdown.userLink(lightUser(senderId))}:\n```quote\n$content\n```"
+      s"${markdown.userLink(lightUser(senderId))}:\n${markdown.quote(content)}"
 
   def broadcastTourUpdate(
       tourName: String,
       tourSlug: String,
       tourId: RelayTourId,
-      diff: String,
+      diff: DiffStr,
       impersonatedBy: Option[ModId] = None
   )(using
       userId: MyId
@@ -179,15 +178,16 @@ final class IrcApi(
     val impersonator = impersonatedBy.map(id => lightUser(id.userId))
     val channelUser = impersonator.getOrElse(user)
     zulip(_.broadcastLogs, s"/${channelUser.name}"):
-      s"${markdown.userLink(user.name)}${impersonatedByText(impersonator)} updated ${markdown.lichessLink(s"/broadcast/$tourSlug/$tourId", tourName)}\n```diff\n$diff\n```"
+      s"${markdown.userLink(user.name)}${impersonatedByText(impersonator)} updated ${markdown.lichessLink(s"/broadcast/$tourSlug/$tourId", tourName)}\n${markdown.diff(diff)}"
 
   def openingEdit(user: LightUser, opening: String, moves: String): Funit =
     zulip(_.content, "/opening edits"):
       s"${markdown.userLink(user)} edited ${markdown.lichessLink(s"/opening/$opening/$moves", opening)}"
 
   def reportPuzzle(user: LightUser, puzzleId: PuzzleId, reportText: String): Funit =
+    val escaped = escapeUserText(reportText)
     zulip(_.content, "puzzle reports"):
-      s"${markdown.userLink(user)} reported ${markdown.lichessLink(s"/training/$puzzleId", puzzleId)} because $reportText"
+      s"${markdown.userLink(user)} reported ${markdown.lichessLink(s"/training/$puzzleId", puzzleId)} because $escaped"
 
   def broadcastStart(id: RelayRoundId, fullName: String): Funit =
     zulip(_.broadcast, "non-tiered broadcasts"):
@@ -224,11 +224,13 @@ final class IrcApi(
     zulip(_.broadcast, s"orphan boards - $tier tier"):
       s"""${markdown.broadcastGameLink(id, chapterId, name)} $boardName"""
 
-  def userAppeal(user: LightUser)(using mod: LightUser.Me): Funit =
+  def userAppeal(user: LightUser, markers: List[ModId])(using mod: LightUser.Me): Funit =
     zulip
       .sendAndGetLink(_.mod.adminAppeal, "/" + user.name):
         val link = markdown.lichessLink(s"/appeal/${user.name}", user.name)
-        s"${markdown.modLink(mod.name)} :monkahmm: is looking at the appeal of **$link**"
+        val markersTxt = markers.map(m => lightUser(m.userId).name).mkString(", ")
+        s"${markdown.modLink(mod.name)} :monkahmm: is looking at the appeal of **$link**" +
+          markersTxt.nonEmpty.so(s" (marked by $markersTxt)")
       .flatMapz: zulipAppealConv =>
         noteApi.write(user.id, s"Appeal discussion: $zulipAppealConv", modOnly = true, dox = true)
 
@@ -248,7 +250,7 @@ final class IrcApi(
   def dailyPuzzle(id: PuzzleId): Funit =
     zulip(_.general, "daily puzzle"):
       markdown.lichessLink(s"/training/$id", "Solve the daily puzzle") +
-        markdown.link(Url(s"${net.assetBaseUrl}/training/export/gif/thumbnail/$id.gif"), ":")
+        markdown.link(Url(s"${net.baseUrl}/training/export/gif/thumbnail/$id.gif"), ":")
 
   def stop(): Funit = zulip(_.general, "lila")("Lichess is restarting.")
 
@@ -257,6 +259,9 @@ final class IrcApi(
 
   private def impersonatedByText(impersonator: Option[LightUser]): String =
     impersonator.so(mod => s" (impersonated by ${markdown.modLink(mod.name)})")
+
+  private def escapeUserText(text: String): String =
+    text.replaceAll("""[\[\]*`_~@]""", "")
 
   object charge:
     import lila.core.plan.ChargeEvent

@@ -1,7 +1,7 @@
 package lila.core
 package perm
 
-import lila.core.user.{ Me, User, RoleDbKey }
+import lila.core.user.{ Me, RoleDbKey, User }
 
 object Granter:
 
@@ -53,7 +53,6 @@ enum Permission(val key: String, val alsoGrants: List[Permission], val name: Str
   case MarkBooster extends Permission("ADJUST_BOOSTER", List(UserModView), "Mark as booster")
   case ViewPrintNoIP extends Permission("VIEW_PRINT_NOIP", "View Print & NoIP")
   case ViewIP extends Permission("VIEW_IP", List(ViewPrintNoIP), "View IP address")
-  case IpBan extends Permission("IP_BAN", List(UserModView, ViewPrintNoIP, ViewIP), "IP ban")
   case IpTiers extends Permission("IP_TIERS", "IP limit tiers")
   case PrintBan extends Permission("PRINT_BAN", List(UserModView), "Print ban")
   case DisableTwoFactor extends Permission("DISABLE_2FA", "Disable 2FA")
@@ -95,9 +94,9 @@ enum Permission(val key: String, val alsoGrants: List[Permission], val name: Str
   case Relay extends Permission("RELAY", "Broadcast official")
   case RelayStream extends Permission("RELAY_STREAM", "Broadcast Live stream")
   case FidePlayer extends Permission("FIDE_PLAYER", "Edit FIDE players")
-  case Cli extends Permission("CLI", "Command line")
+  case Cli extends Permission("CLI", "Command line base permission") // tho most commands require SUPER_ADMIN
   case Settings
-      extends Permission("SETTINGS", "Lila settings base permission") // tho most settings require SUPER_ADMIN
+      extends Permission("SETTINGS", "Settings base permission") // tho most settings require SUPER_ADMIN
   case Streamers extends Permission("STREAMERS", "Manage streamers")
   case Verified extends Permission("VERIFIED", "Verified badge")
   case Pages extends Permission("PAGES", "Lichess pages")
@@ -111,6 +110,7 @@ enum Permission(val key: String, val alsoGrants: List[Permission], val name: Str
   case LichessTeam extends Permission("LICHESS_TEAM", List(Beta), "Lichess team")
   case BotEditor extends Permission("BOT_EDITOR", "Bot editor")
   case Diagnostics extends Permission("DIAGNOSTICS", "Diagnostics")
+  case NotifyMany extends Permission("NOTIFY_MANY", "Notify many users with CLI")
   case DeveloperTeam
       extends Permission(
         "DEVELOPER_TEAM",
@@ -203,6 +203,7 @@ enum Permission(val key: String, val alsoGrants: List[Permission], val name: Str
           CloseAccount,
           GdprErase,
           SetEmail,
+          FreePatron,
           DisableTwoFactor
         ),
         "Email answerer"
@@ -221,8 +222,8 @@ enum Permission(val key: String, val alsoGrants: List[Permission], val name: Str
           CheatHunter,
           Shusher,
           Appeals,
-          IpBan,
           IpTiers,
+          ViewIP,
           PrintBan,
           CloseAccount,
           SetTitle,
@@ -244,7 +245,8 @@ enum Permission(val key: String, val alsoGrants: List[Permission], val name: Str
           BroadcastTimeout,
           ApiChallengeAdmin,
           Feed,
-          Settings
+          Settings,
+          NotifyMany
         ),
         "Admin"
       )

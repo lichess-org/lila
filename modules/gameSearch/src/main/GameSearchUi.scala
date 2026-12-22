@@ -1,14 +1,15 @@
 package lila.gameSearch
 package ui
 
-import java.time.format.DateTimeFormatter
-import play.api.data.{ Form, Field }
+import play.api.data.{ Field, Form }
 import scalalib.paginator.Paginator
 
+import java.time.format.DateTimeFormatter
+
+import lila.common.ClientName
 import lila.core.i18n.Translate
 import lila.ui.*
 import lila.ui.ScalatagsTemplate.{ *, given }
-import lila.common.ClientName
 
 final class GameSearchUi(helpers: Helpers)(
     gameWidgets: Seq[Game] => Context ?=> ClientName ?=> Frag
@@ -92,16 +93,6 @@ final class GameSearchUi(helpers: Helpers)(
                   permalink
                 )
             }
-          )
-        )
-
-  def login(nbGames: Long)(using Context) =
-    Page(trans.search.searchInXGames.txt(nbGames.localize, nbGames))
-      .css("bits.search"):
-        main(cls := "box box-pad page-small search search-login")(
-          h1(cls := "box__top")(trans.search.advancedSearch()),
-          div(cls := "search__login")(
-            p(a(href := routes.Auth.signup)(trans.site.youNeedAnAccountToDoThat()))
           )
         )
 

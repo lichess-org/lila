@@ -1,14 +1,28 @@
 import { Chessground as makeChessground } from '@lichess-org/chessground';
+import { render as renderKeyboardMove } from 'keyboard-move';
 
 import { licon } from 'lib/licon';
 import { pubsub } from 'lib/pubsub';
-import { makeCgOpts, povMessage } from 'lib/puz/run';
+import { povMessage } from 'lib/puz/run';
 import { getNow } from 'lib/puz/util';
 import { makeConfig as makeCgConfig } from 'lib/puz/view/chessground';
 import renderClock from 'lib/puz/view/clock';
 import renderHistory from 'lib/puz/view/history';
 import { playModifiers, renderCombo } from 'lib/puz/view/util';
-import { onInsert, icon, div, main, button, dataIcon, a, strong, span, p, type VNode } from 'lib/view';
+import {
+  onInsert,
+  icon,
+  div,
+  main,
+  button,
+  dataIcon,
+  a,
+  strong,
+  span,
+  p,
+  type VNode,
+  type MaybeVNodes,
+} from 'lib/view';
 
 import config from '@/config';
 import type StormCtrl from '@/ctrl';
@@ -27,12 +41,7 @@ export default function (ctrl: StormCtrl): VNode {
 const chessground = (ctrl: StormCtrl): VNode =>
   div('.cg-wrap', {
     hook: onInsert(el => {
-      ctrl.ground(
-        makeChessground(
-          el,
-          makeCgConfig(makeCgOpts(ctrl.run, !ctrl.run.endAt, ctrl.flipped), ctrl.pref, ctrl.userMove),
-        ),
-      );
+      ctrl.setChessground(makeChessground(el, makeCgConfig(ctrl.makeCgOpts(), ctrl.pref, ctrl.userMove)));
       pubsub.on('board.change', (is3d: boolean) =>
         ctrl.withGround(g => {
           g.state.addPieceZIndex = is3d;
@@ -44,13 +53,14 @@ const chessground = (ctrl: StormCtrl): VNode =>
 
 const renderBonus = (bonus: number) => `${bonus}s`;
 
-const renderPlay = (ctrl: StormCtrl): VNode[] => {
+const renderPlay = (ctrl: StormCtrl): MaybeVNodes => {
   const run = ctrl.run;
   const now = getNow();
   const start = now - ctrl.duration;
   const { malus, bonus } = run.modifier;
   return [
     div('.puz-board.main-board', [chessground(ctrl), ctrl.promotion.view()]),
+    ctrl.keyboardMove && renderKeyboardMove(ctrl.keyboardMove),
     div('.puz-side', [
       run.clock.startAt ? renderSolved(ctrl) : startNode,
       div('.puz-clock', [

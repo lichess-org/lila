@@ -1,15 +1,15 @@
 package lila.api
 
-import play.api.i18n.Lang
-import play.api.mvc.{ Request, RequestHeader }
 import alleycats.Zero
+import play.api.i18n.Lang
+import play.api.mvc.Request
 
 import lila.common.HTTPRequest
 import lila.core.i18n.Translate
 import lila.core.net.IpAddress
 import lila.core.notify.UnreadCount
 import lila.core.user.KidMode
-import lila.oauth.TokenScopes
+import lila.oauth.{ OAuthScope, TokenScopes }
 import lila.pref.Pref
 import lila.ui.Nonce
 
@@ -20,7 +20,7 @@ final class LoginContext(
     val impersonatedBy: Option[lila.core.userId.ModId],
     val oauth: Option[TokenScopes]
 ):
-  export me.{ isDefined as isAuth, isEmpty as isAnon }
+  import me.isDefined as isAuth
   def user: Option[User] = Me.raw(me)
   def userId: Option[UserId] = user.map(_.id)
   def username: Option[UserName] = user.map(_.username)
@@ -28,8 +28,9 @@ final class LoginContext(
   def isAppealUser = me.exists(_.enabled.no)
   def isWebAuth = isAuth && oauth.isEmpty
   def isOAuth = isAuth && oauth.isDefined
-  def isMobileOauth = oauth.exists(_.has(_.Web.Mobile))
-  def isTakex3 = oauth.exists(_.has(_.Web.Takex3))
+  def isMobileOauth = isAuth && oauth.exists(_.has(_.Web.Mobile))
+  def isFullAuth = isWebAuth || isMobileOauth
+  def isTakex3 = isAuth && oauth.exists(_.has(_.Web.Takex3))
   def scopes = oauth | TokenScopes(Nil)
   def useMe[A: Zero](f: Me ?=> A): A = me.soUse(f)
 
@@ -38,7 +39,7 @@ object LoginContext:
 
 /* Data available in every HTTP request */
 class Context(
-    val req: RequestHeader,
+    val req: Req,
     val lang: Lang,
     val loginContext: LoginContext,
     val pref: Pref
@@ -51,20 +52,22 @@ class Context(
   def kid = KidMode(HTTPRequest.isKid(req) || loginContext.user.exists(_.kid.yes))
   def withLang(l: Lang) = new Context(req, l, loginContext, pref)
   def updatePref(f: Update[Pref]) = new Context(req, lang, loginContext, f(pref))
+  def fullAuthOrScope(s: OAuthScope.Selector) = isFullAuth || scopes.has(s)
   lazy val translate = Translate(lila.i18n.Translator, lang)
+  lazy val seed = scalalib.ThreadLocalRandom.nextString(8)
 
 object Context:
   export lila.api.{ Context, BodyContext, LoginContext, PageContext, EmbedContext }
-  given (using ctx: Context): Option[Me] = ctx.me
   given (using ctx: Context): Option[MyId] = ctx.myId
   given (using ctx: Context): KidMode = ctx.kid
   given ctxToTranslate(using ctx: Context): Translate = ctx.translate
   given (using page: PageContext): Context = page.ctx
   given (using embed: EmbedContext): Context = embed.ctx
+  given [A](using ctx: BodyContext[A]): Request[A] = ctx.body
 
   import lila.i18n.LangPicker
   import lila.pref.RequestPref
-  def minimal(using req: RequestHeader) =
+  def minimal(using req: Req) =
     Context(req, LangPicker(req), LoginContext.anon, RequestPref.fromRequest)
   def minimalBody[A](using req: Request[A]) =
     BodyContext(req, LangPicker(req), LoginContext.anon, RequestPref.fromRequest)

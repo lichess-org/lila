@@ -12,9 +12,12 @@ class AnalyserTest extends munit.FunSuite:
 
   test("critical"):
     assert(grave("gets cancer"))
+    assert(grave("ki11 yourself"))
     assert(grave("kys"))
+    assert(grave("kyskys"))
     assert(grave("kill you motherfucker"))
     assert(grave("kill your father"))
+    assert(grave("suicidate"))
 
   test("find one bad word"):
     assertEquals(find("cheater"), List("cheater"))
@@ -38,6 +41,7 @@ class AnalyserTest extends munit.FunSuite:
   test("find no bad words"):
     assertEquals(find(""), Nil)
     assertEquals(find("hello there"), Nil)
+    assertEquals(find("on the ropes"), Nil)
     assertEquals(
       find:
         "A sonnet is a poetic form which originated in Italy; Giacomo Da Lentini is credited with its invention."
@@ -49,8 +53,8 @@ class AnalyserTest extends munit.FunSuite:
     assertEquals(find("Epstein Trump criminal heretic murderer felon traitor liar"), Nil)
 
   test("find badly spelled words"):
-    assertEquals(find("cheatedd cheaterr"), List("cheatedd", "cheaterr"))
-    assertEquals(find("pnis pusy quer"), List("pnis", "pusy", "quer"))
+    assertEquals(find("cheatedd cheaterr chiter"), List("cheatedd", "cheaterr", "chiter"))
+    assertEquals(find("kil u killl u pnis pusy quer"), List("kil u", "killl u", "pnis", "pusy", "quer"))
     assertEquals(find("foo ashole bar fuks"), List("ashole", "fuks"))
     assertEquals(find("faaaaaaaaagg faaaagot fag"), List("faaaaaaaaagg", "faaaagot", "fag"))
 
@@ -101,10 +105,25 @@ class AnalyserTest extends munit.FunSuite:
     assertEquals(find("blaireau connard f2p fdp"), List("blaireau", "connard", "f2p", "fdp"))
 
   test("german inflection"):
-    assertEquals(find("feigling feiglinge"), List("feigling", "feiglinge"))
+    assertEquals(find("feigling feiglinge hs"), List("feigling", "feiglinge", "hs"))
+
+  test("hindi inflection"):
+    assertEquals(find("laude krle"), List("laude krle"))
+
+  test("portuguese"):
+    assertEquals(find("lixo"), List("lixo"))
 
   test("spanish inflection"):
-    assertEquals(find("hdp hdtpm madre"), List("hdp", "hdtpm", "madre"))
+    assertEquals(
+      find("hdp hdtpm madre chupapollas tonto"),
+      List("hdp", "hdtpm", "madre", "chupapollas", "tonto")
+    )
+
+  test("arabizi"):
+    assertEquals(
+      find("kiss immak kosomak kess ekhtak sharmouta khara"),
+      List("kiss immak", "kosomak", "kess ekhtak", "sharmouta", "khara")
+    )
 
   test("russian chars"):
     assertEquals(find("sеx"), List("sex"))
@@ -117,10 +136,13 @@ class AnalyserTest extends munit.FunSuite:
 
   test("with punctuation"):
     assertEquals(find("nigger?"), List("nigger"))
+    assertEquals(find("d|e in hel"), List("d|e in hel"))
 
   test("with slash and plural"):
     assertEquals(find("/Vigger"), List("vigger"))
     assertEquals(find("V/igger"), List("vigger"))
+    assertEquals(find("n/gger"), List("ngger"))
+    assertEquals(find("n\\gger"), List("n\\gger"))
     assertEquals(find("/vigger"), List("vigger"))
     assertEquals(find("I like /Viggers"), List("viggers"))
 

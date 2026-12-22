@@ -1,8 +1,8 @@
 package lila.swiss
 
+import chess.IntRating
 import org.apache.pekko.stream.scaladsl.*
 import reactivemongo.api.bson.*
-import chess.IntRating
 
 import lila.db.dsl.{ *, given }
 
@@ -38,7 +38,7 @@ final class SwissStatsApi(
       .flatMap:
         _.filter(_.nbPlayers > 0).fold(fuccess(SwissStats())) { swiss =>
           sheetApi
-            .source(swiss, sort = $empty)
+            .source(swiss, sort = emptyBdoc)
             .runWith(Sink.fold(SwissStats()) { case (stats, (player, pairings, sheet)) =>
               val (games, whiteWins, blackWins, draws) =
                 pairings.values.foldLeft((0, 0, 0, 0)):

@@ -3,10 +3,6 @@
 
   background: $c-bg-box;
 
-  .gauge-on & {
-    @extend %box-radius-right;
-  }
-
   .ceval-wrap {
     flex: 0 0 38px;
   }
@@ -46,6 +42,10 @@
 
     &:hover glyph {
       color: $c-font-dim;
+    }
+
+    &.active glyph {
+      color: white;
     }
   }
 }

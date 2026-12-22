@@ -1,9 +1,9 @@
 package lila.tournament
 
-import org.apache.pekko.actor.*
 import com.softwaremill.macwire.*
 import com.softwaremill.tagging.*
 import io.lettuce.core.{ RedisClient, RedisURI }
+import org.apache.pekko.actor.*
 import play.api.Configuration
 
 import lila.core.config.*
@@ -22,7 +22,6 @@ final class Env(
     gameProxy: lila.core.game.GameProxy,
     chatApi: lila.core.chat.ChatApi,
     roundApi: lila.core.round.RoundApi,
-    lightUserApi: lila.core.user.LightUserApi,
     onStart: lila.core.game.OnStart,
     historyApi: lila.core.history.HistoryApi,
     trophyApi: lila.core.user.TrophyApi,
@@ -37,7 +36,9 @@ final class Env(
     org.apache.pekko.stream.Materializer,
     lila.core.game.IdGenerator,
     lila.core.i18n.Translator,
-    lila.core.config.RateLimit
+    lila.core.config.RateLimit,
+    lila.core.user.LightUserApi,
+    lila.core.user.PublicTitleOf
 ):
 
   lazy val forms = wire[TournamentForm]
@@ -76,8 +77,8 @@ final class Env(
     clearJsonViewCache = jsonView.clearCache,
     clearWinnersCache = winners.clearCache,
     clearTrophyCache = tour =>
-      if tour.isShield then scheduler.scheduleOnce(10.seconds) { shieldApi.clear() }
-      else if Revolution.is(tour) then scheduler.scheduleOnce(10.seconds) { revolutionApi.clear() },
+      if tour.isShield then scheduler.scheduleOnce(10.seconds)(shieldApi.clear())
+      else if Revolution.is(tour) then scheduler.scheduleOnce(10.seconds)(revolutionApi.clear()),
     indexLeaderboard = leaderboardIndexer.indexOne
   )
 
@@ -127,7 +128,7 @@ final class Env(
   wire[TournamentScheduler]
 
   scheduler.scheduleWithFixedDelay(1.minute, 1.minute): () =>
-    tournamentRepo.countCreated.foreach { lila.mon.tournament.created.update(_) }
+    tournamentRepo.countCreated.foreach(lila.mon.tournament.created.update(_))
 
   private val redisClient = RedisClient.create(RedisURI.create(appConfig.get[String]("socket.redis.uri")))
   val lilaHttp = wire[TournamentLilaHttp]
@@ -140,7 +141,9 @@ final class Env(
   def hasUser(tourId: TourId, userId: UserId): Fu[Boolean] =
     fuccess(socket.hasUser(tourId, userId)) >>| pairingRepo.isRecentPlayer(tourId, userId)
 
-  lila.common.Cli.handle:
+  private val payoutsDmUrl = "/tournament/(\\w{8})".r.unanchored
+
+  lila.common.Cli.handle(_.ManageTournament):
     // case "tournament" :: "leaderboard" :: "generate" :: Nil =>
     //   leaderboardIndexer.generateAll inject "Done!"
     case "tournament" :: "feature" :: id :: Nil =>
@@ -149,5 +152,12 @@ final class Env(
       api.toggleFeaturing(TourId(id), false).inject("Done!")
     case "tournament" :: "recompute" :: id :: Nil =>
       api.recomputeEntireTournament(TourId(id)).inject("Done!")
+    case "payouts-dm" :: payoutsDmUrl(id) :: users if users.nonEmpty =>
+      tournamentRepo
+        .finishedById(TourId(id))
+        .orFail(s"No such finished tournament: $id")
+        .flatMap: t =>
+          lila.gathering.payoutDms(userApi, users):
+            lila.core.msg.PayoutMessages(_, t.name, Tournament.tournamentUrl(t.id), t.finishesAt)
 
 trait TournamentReloadEndpoint

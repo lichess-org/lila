@@ -5,13 +5,12 @@ import play.api.data.{ Form, FormBinding }
 import play.api.http.*
 import play.api.libs.json.Writes
 import play.api.mvc.*
+import scalalib.model.Language
 
 import lila.app.{ *, given }
-import lila.common.HTTPRequest
-import scalalib.model.Language
 import lila.core.perf.UserWithPerfs
 import lila.core.perm.Permission
-import lila.core.security.TurnstilePublicConfig
+import lila.core.security.{ ReqProxy, TurnstilePublicConfig }
 import lila.i18n.LangPicker
 import lila.oauth.{ EndpointScopes, OAuthScope, OAuthScopes, OAuthServer, TokenScopes }
 import lila.ui.{ Page, Snippet }
@@ -24,6 +23,7 @@ abstract private[controllers] class LilaController(val env: Env)
     with lila.web.ResponseHeaders
     with lila.web.ResponseWriter
     with lila.web.CtrlExtensions
+    with lila.web.CtrlGivens
     with http.CtrlFilters(using env.executor)
     with http.CtrlPage(using env.executor)
     with http.RequestContext(using env.executor)
@@ -35,6 +35,7 @@ abstract private[controllers] class LilaController(val env: Env)
   given FormBinding = parse.formBinding(parse.DefaultMaxTextLength)
   given lila.core.i18n.Translator = env.translator
   given reqBody(using r: BodyContext[?]): Request[?] = r.body
+  given ReqProxy = env.security.ip2proxy.ofReq
 
   given (using codec: Codec, pc: PageContext): Writeable[Page] =
     Writeable(page => codec.encode(views.base.page(page).html))
@@ -46,9 +47,11 @@ abstract private[controllers] class LilaController(val env: Env)
   given TurnstilePublicConfig = env.security.turnstilePublicConfig
 
   inline def ctx(using it: Context) = it // `ctx` is shorter and nicer than `summon[Context]`
-  inline def req(using it: RequestHeader) = it // `req` is shorter and nicer than `summon[RequestHeader]`
+  inline def req(using it: Req) = it // `req` is shorter and nicer than `summon[Req]`
 
   val limit = lila.web.Limiters(using env.executor, env.net.rateLimit)
+
+  val userShowLimit = limit.authOrAsnIp("user.show")(5_000, 1.day)
 
   /* Anonymous requests */
   def Anon(f: Context ?=> Fu[Result]): EssentialAction =
@@ -86,11 +89,11 @@ abstract private[controllers] class LilaController(val env: Env)
       f: Context ?=> Fu[Result]
   ): EssentialAction =
     action(parse.empty): req ?=>
-      if HTTPRequest.isOAuth(req)
+      if hasOAuthBearer
       then handleScoped(selectors)(_ ?=> _ ?=> f)
       else handleOpen(f)
 
-  private def handleOpen(f: Context ?=> Fu[Result])(using RequestHeader): Fu[Result] =
+  private def handleOpen(f: Context ?=> Fu[Result])(using Req): Fu[Result] =
     CSRF:
       makeContext.flatMap:
         f(using _)
@@ -100,7 +103,7 @@ abstract private[controllers] class LilaController(val env: Env)
       f: BodyContext[A] ?=> Fu[Result]
   ): EssentialAction =
     action(parser): req ?=>
-      if HTTPRequest.isOAuth(req)
+      if hasOAuthBearer
       then handleScopedBody[A](selectors)(ctx ?=> _ ?=> f(using ctx))
       else handleOpenBody(f)
 
@@ -109,7 +112,7 @@ abstract private[controllers] class LilaController(val env: Env)
       f: Context ?=> Fu[Result]
   ): EssentialAction =
     action(parse.empty): req ?=>
-      if HTTPRequest.isOAuth(req)
+      if hasOAuthBearer
       then handleScoped(selectors)(f)
       else f(using Context.minimal)
 
@@ -118,7 +121,7 @@ abstract private[controllers] class LilaController(val env: Env)
       f: BodyContext[A] ?=> Fu[Result]
   ): EssentialAction =
     action(parser): req ?=>
-      if HTTPRequest.isOAuth(req)
+      if hasOAuthBearer
       then handleScopedBody[A](selectors)(f)
       else f(using Context.minimalBody)
 
@@ -127,7 +130,7 @@ abstract private[controllers] class LilaController(val env: Env)
       f: Context ?=> Me ?=> Fu[Result]
   ): EssentialAction =
     action(parse.empty): req ?=>
-      if HTTPRequest.isOAuth(req)
+      if hasOAuthBearer
       then handleScoped(selectors)(f)
       else handleAuth(f)
 
@@ -141,7 +144,7 @@ abstract private[controllers] class LilaController(val env: Env)
       selectors: OAuthScope.Selector*
   )(f: BodyContext[A] ?=> Me ?=> Fu[Result]): EssentialAction =
     action(parser): req ?=>
-      if HTTPRequest.isOAuth(req)
+      if hasOAuthBearer
       then handleScopedBody(selectors)(f)
       else handleAuthBody(f)
 
@@ -153,7 +156,7 @@ abstract private[controllers] class LilaController(val env: Env)
   def Auth[A](parser: BodyParser[A])(f: Context ?=> Me ?=> Fu[Result]): EssentialAction =
     action(parser)(handleAuth(f))
 
-  private def handleAuth(f: Context ?=> Me ?=> Fu[Result])(using RequestHeader): Fu[Result] =
+  private def handleAuth(f: Context ?=> Me ?=> Fu[Result])(using Req): Fu[Result] =
     CSRF:
       makeContext.flatMap: ctx =>
         ctx.me.fold(authenticationFailed(using ctx))(f(using ctx)(using _))
@@ -237,7 +240,7 @@ abstract private[controllers] class LilaController(val env: Env)
 
   private def handleScoped(
       selectors: Seq[OAuthScope.Selector]
-  )(f: Context ?=> Me ?=> Fu[Result])(using RequestHeader): Fu[Result] =
+  )(f: Context ?=> Me ?=> Fu[Result])(using Req): Fu[Result] =
     handleScopedCommon(selectors): scoped =>
       oauthContext(scoped).flatMap: ctx =>
         f(using ctx)(using scoped.me)
@@ -249,13 +252,13 @@ abstract private[controllers] class LilaController(val env: Env)
       oauthBodyContext(scoped).flatMap: ctx =>
         f(using ctx)(using scoped.me)
 
-  private def handleScopedCommon(selectors: Seq[OAuthScope.Selector])(using
-      req: RequestHeader
-  )(f: OAuthScope.Scoped => Fu[Result]) =
+  private def handleScopedCommon(selectors: Seq[OAuthScope.Selector])(f: OAuthScope.Scoped => Fu[Result])(
+      using Req
+  ) =
     val accepted = OAuthScope.select(selectors).into(EndpointScopes)
     allow:
       for
-        scoped <- env.security.api.oauthScoped(req, accepted)
+        scoped <- env.security.api.oauthScoped(accepted)
         res <- f(scoped)
       yield OAuthServer.responseHeaders(accepted, scoped.scopes)(res)
     .rescue(handleScopedFail(accepted, _))
@@ -289,7 +292,7 @@ abstract private[controllers] class LilaController(val env: Env)
       f: Context ?=> Me ?=> Fu[Result]
   ): EssentialAction =
     action(parse.empty): req ?=>
-      if HTTPRequest.isOAuth(req)
+      if hasOAuthBearer
       then
         handleScoped(Seq.empty) { _ ?=> _ ?=>
           IfGranted(perm)(f)
@@ -304,7 +307,7 @@ abstract private[controllers] class LilaController(val env: Env)
       f: BodyContext[?] ?=> Me ?=> Fu[Result]
   ): EssentialAction =
     action(parse.anyContent): req ?=>
-      if HTTPRequest.isOAuth(req)
+      if hasOAuthBearer
       then
         handleScopedBody(Seq.empty) { _ ?=> _ ?=>
           IfGranted(perm)(f)
@@ -326,15 +329,15 @@ abstract private[controllers] class LilaController(val env: Env)
       form: Form[A]
   )(err: Form[A] => Fu[B])(op: A => Fu[Result])(using Request[?]): Fu[Result] =
     bindForm(form)(
-      form => err(form).dmap { BadRequest(_) },
+      form => err(form).dmap(BadRequest(_)),
       op
     )
 
-  def HeadLastModifiedAt(updatedAt: Instant)(f: => Fu[Result])(using RequestHeader): Fu[Result] =
-    if req.method == "HEAD" then NoContent.withDateHeaders(lastModified(updatedAt))
-    else f
+  def LastModified(updatedAt: Instant)(f: => Fu[Result])(using Req): Fu[Result] =
+    val res = if req.method == "HEAD" then NoContent.toFuccess else f
+    res.map(_.withDateHeaders(lastModified(updatedAt)))
 
-  def pageHit(using req: RequestHeader): Unit =
+  def pageHit(using req: Req): Unit =
     if req.client.isHuman then lila.mon.http.path(req.path).increment()
 
   def LangPage(call: Call)(f: Context ?=> Fu[Result])(language: Language): EssentialAction =
@@ -361,12 +364,12 @@ abstract private[controllers] class LilaController(val env: Env)
     .flatMap:
       f(using _)
 
-  def meOrFetch[U: UserIdOf](id: U)(using ctx: Context): Fu[Option[lila.user.User]] =
-    if id.is(UserId("me")) then fuccess(ctx.user)
-    else ctx.user.filter(_.is(id)).fold(env.user.repo.byId(id))(u => fuccess(u.some))
+  def meOrFetch[U: UserIdOf](id: U)(using me: Option[Me]): Fu[Option[lila.user.User]] =
+    if id.is(UserId("me")) then fuccess(me)
+    else me.filter(_.is(id)).fold(env.user.repo.byId(id))(u => fuccess(u.some))
 
-  def meOrFetch[U: UserIdOf](id: Option[U])(using ctx: Context): Fu[Option[lila.user.User]] =
-    id.fold(fuccess(ctx.user))(meOrFetch)
+  def meOrFetch[U: UserIdOf](id: Option[U])(using me: Option[Me]): Fu[Option[lila.user.User]] =
+    id.fold(fuccess(me.map(_.value)))(meOrFetch)
 
   def anyCaptcha = env.game.captcha.any
 
@@ -377,12 +380,17 @@ abstract private[controllers] class LilaController(val env: Env)
       else form.bindFromRequest()
     bound.fold(error, success)
 
+  extension [U: UserIdOf](userId: U) def load(using Context) = Found(env.user.repo.byId(userId))
+
+  protected def hasOAuthBearer(using req: Req) =
+    req.headers.get(HeaderNames.AUTHORIZATION).exists(_.startsWith("Bearer "))
+
   private def bindPatchForm[T](form: Form[T])(using req: Request[?], formBinding: FormBinding): Form[T] =
     form.bind:
       // combine pre-filled data with request data
       formBinding(req).foldLeft(form.data) { case (s, (key, values)) =>
         if key.endsWith("[]") then
           val k = key.dropRight(2)
-          s ++ values.zipWithIndex.map { (v, i) => s"$k[$i]" -> v }
+          s ++ values.zipWithIndex.map((v, i) => s"$k[$i]" -> v)
         else s + (key -> ~values.headOption)
       }

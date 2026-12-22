@@ -57,7 +57,26 @@ const ignoredEmoji = [
   'symbols.yin-yang',
 ];
 
+const sourceSetFallbacks = new Set([
+  'symbols.asterisk',
+  'symbols.combining-enclosing-keycap',
+  'symbols.digit-eight',
+  'symbols.digit-five',
+  'symbols.digit-four',
+  'symbols.digit-nine',
+  'symbols.digit-one',
+  'symbols.digit-seven',
+  'symbols.digit-six',
+  'symbols.digit-three',
+  'symbols.digit-two',
+  'symbols.digit-zero',
+  'symbols.number-sign',
+]);
+
 let currentCategory = '';
+
+const SET_ID = 481; // Noto 3D (Emoji 18.0)
+const FALLBACK_SET_ID = 439; // Noto 3D (Android 11)
 
 const names: string[] = [];
 const wgets: string[] = [];
@@ -90,12 +109,26 @@ $('div').each((_, el) => {
       }
 
       names.push(name);
-      wgets.push(`curl -o public/flair/img/${name}.webp ${url}`);
+      const sourceSetId = sourceSetFallbacks.has(name) ? FALLBACK_SET_ID : SET_ID;
+      const sourceUrl = url.replace(
+        /^https:\/\/em-content\.zobj\.net\/thumbs\/\d+\/google\/\d+\/(.+)\.webp$/,
+        `https://em-content.zobj.net/source/google/${sourceSetId}/$1.png`,
+      );
+      if (sourceUrl === url) {
+        throw new Error(`Unsupported emoji image URL: ${url}`);
+      }
+      const output = `public/flair/img/${name}.webp`;
+      wgets.push(
+        `tmp=$(mktemp)\ncurl --fail --location --silent --show-error --output "$tmp" "${sourceUrl}"\nmagick "$tmp" -resize 100x100 -define webp:lossless=true "${output}"\nrm "$tmp"`,
+      );
     });
 });
 
 writeFileSync(path.resolve(baseDir, 'emoji.txt'), names.sort().join('\n'));
-writeFileSync(path.resolve(baseDir, 'download-flair.sh'), `#!/bin/bash -e\n\n${wgets.join('\n')}`);
+writeFileSync(
+  path.resolve(baseDir, 'download-flair.sh'),
+  `#!/bin/bash\nset -e\ntrap 'rm -f "$tmp"' EXIT\n\n${wgets.join('\n\n')}`,
+);
 
 const allFlairs = Array.from(new Set([...customFlairs, ...names])).sort();
 writeFileSync(path.resolve(lilaDir, 'public/flair/list.txt'), allFlairs.join('\n') + '\n');

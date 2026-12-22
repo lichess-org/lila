@@ -34,6 +34,10 @@
     <item quantity="one">Përfundoi lojën e korrespondencës %s</item>
     <item quantity="other">Plotësoi %s lojëra me korrespondencë</item>
   </plurals>
+  <plurals name="completedNbVariantGames">
+    <item quantity="one">U plotësua %1$s lojë %2$s me korrespondencë</item>
+    <item quantity="other">U plotësuan %1$s lojëra %2$s me korrespondencë</item>
+  </plurals>
   <plurals name="followedNbPlayers">
     <item quantity="one">Filloi të ndjek lojtarin %s</item>
     <item quantity="other">Filloi të ndjekë %s lojtarë</item>

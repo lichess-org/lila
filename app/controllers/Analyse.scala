@@ -1,7 +1,7 @@
 package controllers
 
 import chess.format.Fen
-import play.api.libs.json.{ Json, JsArray }
+import play.api.libs.json.*
 import play.api.mvc.*
 
 import lila.app.{ *, given }
@@ -9,7 +9,7 @@ import lila.common.HTTPRequest
 import lila.core.misc.lpv.LpvEmbed
 import lila.game.PgnDump
 import lila.oauth.AccessToken
-import lila.tree.ExportOptions
+import lila.tree.{ Analysis, ExportOptions }
 
 final class Analyse(
     env: Env,
@@ -49,7 +49,7 @@ final class Analyse(
           val opening = pgnFlags.opening.so(env.game.gameOpening.atPly(pov.game, _))
           (
             env.analyse.analyser.get(pov.game),
-            (!pov.game.metadata.analysed).so(env.fishnet.api.userAnalysisExists(pov.gameId)),
+            pov.game.metadata.analysed.not.so(env.fishnet.api.userAnalysisExists(Analysis.Id(pov.gameId))),
             pov.game.simulId.so(env.simul.repo.find),
             roundC.getWatcherChat(pov.game),
             ctx.noBlind.so(env.game.crosstableApi.withMatchup(pov.game)),
@@ -76,7 +76,7 @@ final class Analyse(
                   clocks = true,
                   division = true,
                   rating = ctx.pref.showRatings,
-                  lichobileCompat = HTTPRequest.isLichobile(ctx.req),
+                  lichobileCompat = HTTPRequest.isLichobile,
                   puzzles = true
                 )
               )
@@ -151,19 +151,19 @@ final class Analyse(
       )
   yield Ok(page)
 
-  def externalEngineList = ScopedBody(_.Engine.Read) { _ ?=> me ?=>
+  def externalEngineList = ScopedBody(_.Engine.Read, _.Web.Mobile) { _ ?=> me ?=>
     env.analyse.externalEngine.list(me).map { list =>
-      JsonOk(JsArray(list.map(lila.analyse.ExternalEngine.jsonWrites.writes)))
+      Ok(JsArray(list.map(lila.analyse.ExternalEngine.jsonWrites.writes)))
     }
   }
 
   def externalEngineShow(id: String) = ScopedBody(_.Engine.Read) { _ ?=> me ?=>
     Found(env.analyse.externalEngine.find(me, id)): engine =>
-      JsonOk(lila.analyse.ExternalEngine.jsonWrites.writes(engine))
+      Ok(lila.analyse.ExternalEngine.jsonWrites.writes(engine))
   }
 
   def externalEngineCreate = ScopedBody(_.Engine.Write) { ctx ?=> me ?=>
-    HTTPRequest.bearer(ctx.req).so { bearer =>
+    HTTPRequest.bearer.so: (bearer, _) =>
       val tokenId = AccessToken.idFrom(bearer)
       bindForm(lila.analyse.ExternalEngine.form)(
         jsonFormError,
@@ -172,7 +172,6 @@ final class Analyse(
             Created(lila.analyse.ExternalEngine.jsonWrites.writes(engine))
           }
       )
-    }
   }
 
   def externalEngineUpdate(id: String) = ScopedBody(_.Engine.Write) { ctx ?=> me ?=>
@@ -181,7 +180,7 @@ final class Analyse(
         jsonFormError,
         data =>
           env.analyse.externalEngine.update(engine, data).map { engine =>
-            JsonOk(lila.analyse.ExternalEngine.jsonWrites.writes(engine))
+            Ok(lila.analyse.ExternalEngine.jsonWrites.writes(engine))
           }
       )
   }
@@ -189,3 +188,8 @@ final class Analyse(
   def externalEngineDelete(id: String) = AuthOrScoped(_.Engine.Write) { _ ?=> me ?=>
     env.analyse.externalEngine.delete(me, id).elseNotFound(jsonOkResult)
   }
+
+  def reviewXhr = OpenBodyOf(parse.json): ctx ?=>
+    env.analyse.jsonView
+      .augmentLocalAnalysis(ctx.body.body)
+      .fold(errs => JsonBadRequest(errs.mkString("\n")).toFuccess, Ok(_))

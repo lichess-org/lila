@@ -5,7 +5,7 @@ env:
 
 on:
   push:
-    paths:
+    paths: &assets_paths
       - '.github/workflows/assets.yml'
       - 'public/**'
       - 'ui/**'
@@ -13,35 +13,29 @@ on:
       - 'pnpm-lock.yaml'
       - '.node-version'
   pull_request:
-    paths:
-      - '.github/workflows/assets.yml'
-      - 'public/**'
-      - 'ui/**'
-      - 'package.json'
-      - 'pnpm-lock.yaml'
-      - '.node-version'
+    paths: *assets_paths
   workflow_dispatch:
   workflow_call:
 
 jobs:
   assets:
-    runs-on: ubuntu-latest
+    runs-on: depot-ubuntu-24.04
     steps:
       - name: Check out code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           submodules: recursive
       - name: Install pnpm
-        uses: pnpm/action-setup@0ebf47130e4866e96fce0953f49152a61190b271 # v6.0.9
+        uses: pnpm/action-setup@v6.1.1
       - name: Setup node and restore pnpm cache
-        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        uses: actions/setup-node@v7.1.0
         with:
           node-version-file: .node-version
           cache: 'pnpm'
       - name: Install pnpm dependencies
         run: pnpm install
       - name: Checkout ab (optional)
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@v7.0.1
         with:
           repository: lichess-org/ab
           ssh-key: ${{ secrets.id_rsa_ab }}
@@ -69,7 +63,7 @@ jobs:
       - name: Tar assets
         run: cd assets && tar --zstd -cvpf ../assets.tar.zst . && cd -
       - name: Upload artifact
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: lila-assets
           path: assets.tar.zst

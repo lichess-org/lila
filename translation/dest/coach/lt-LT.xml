@@ -24,7 +24,6 @@
   <string name="teachingMethod">Mokymo metodologija</string>
   <string name="publicStudies">Viešos studijos</string>
   <string name="youtubeVideos">YouTube vaizdo įrašai</string>
-  <string name="allCountries">Visos šalys</string>
   <string name="lastLogin">Paskutinis prisijungimas</string>
   <string name="lichessRating">Lichess reitingas</string>
 </resources>

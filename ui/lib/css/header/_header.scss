@@ -2,6 +2,7 @@
 @import 'topnav-visible';
 @import 'title';
 @import 'buttons';
+@import 'clinput';
 
 #top {
   @include prevent-select;
@@ -18,30 +19,29 @@
     @include transition(transform border-color, $transition-duration, ease-in-out);
 
     max-width: unset;
-    position: fixed;
+    position: sticky;
     top: 0;
     width: 100%;
     padding: 0 var(---site-header-sticky-padding);
     border-bottom: 1px solid transparent;
 
-    &.scrolled {
-      background-image: linear-gradient(
-        to bottom,
-        $c-body-gradient,
-        color-mix(in oklab, $c-body-gradient 50%, $c-bg-page) 60px
-      );
-      border-color: black;
-
-      @include if-light {
-        border-color: hsl(0 0% 70%);
+    @include if-not-transp {
+      &.scrolled {
+        background-image: linear-gradient(
+          to bottom,
+          $c-body-gradient,
+          color-mix(in oklab, $c-body-gradient 50%, $c-bg-page) 60px
+        );
+        border-color: $c-border;
+        box-shadow: 0 1px 5px 0 rgb(0 0 0 / 0.07);
       }
     }
 
     @include if-transp {
-      @include back-blur(6px);
+      @include back-blur;
 
       border: none;
-      background: hsl(0 0% 20% / 0.15);
+      background: linear-gradient(180deg, color-mix(in oklab, $c-bg 60%, transparent) 20%, transparent 90%);
     }
 
     .dropdown {

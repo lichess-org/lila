@@ -1,3 +1,5 @@
+import { currentTheme } from 'lib/device';
+import { pubsub } from 'lib/pubsub';
 import { spinnerHtml } from 'lib/view';
 import { text } from 'lib/xhr';
 
@@ -31,8 +33,8 @@ export function initModule(args: { fn: string } & any): void {
       return relayForm();
     case 'setAssetInfo':
       return setAssetInfo();
-    case 'streamerSubscribe':
-      return streamerSubscribe();
+    case 'streamerBits':
+      return streamerBits();
     case 'thanksReport':
       return thanksReport();
     case 'titleRequest':
@@ -95,6 +97,11 @@ function embedReasonToggle() {
   });
 }
 
+const SECOND = 1000;
+const MINUTE = SECOND * 60;
+const HOUR = MINUTE * 60;
+const DAY = HOUR * 24;
+
 function eventCountdown() {
   $('.event .countdown').each(function () {
     if (!this.dataset.seconds) return;
@@ -103,20 +110,15 @@ function eventCountdown() {
     const seconds = parseInt(this.dataset.seconds) - 1;
     const target = Date.now() + seconds * 1000;
 
-    const second = 1000,
-      minute = second * 60,
-      hour = minute * 60,
-      day = hour * 24;
-
     const redraw = function () {
       const distance = target - Date.now();
 
       if (distance > 0) {
-        $el.find('.days').text(Math.floor(distance / day).toString());
-        $el.find('.hours').text(Math.floor((distance % day) / hour).toString());
-        $el.find('.minutes').text(Math.floor((distance % hour) / minute).toString());
+        $el.find('.days').text(Math.floor(distance / DAY).toString());
+        $el.find('.hours').text(Math.floor((distance % DAY) / HOUR).toString());
+        $el.find('.minutes').text(Math.floor((distance % HOUR) / MINUTE).toString());
         $el.find('.seconds').text(
-          Math.floor((distance % minute) / second)
+          Math.floor((distance % MINUTE) / SECOND)
             .toString()
             .padStart(2, '0'),
         );
@@ -125,7 +127,7 @@ function eventCountdown() {
         site.reload();
       }
     };
-    const interval = setInterval(redraw, second);
+    const interval = setInterval(redraw, SECOND);
 
     redraw();
   });
@@ -178,30 +180,48 @@ function relayForm() {
     selectDrags: $('.drop-target'),
   });
 
-  const $source = $('#form3-syncSource'),
-    showSource = () =>
-      $('.relay-form__sync').each(function (this: HTMLElement) {
-        this.classList.toggle('none', !this.classList.contains(`relay-form__sync-${$source.val()}`));
-      });
+  const $source = $('#form3-syncSource');
+  const showSource = () =>
+    $('.relay-form__sync').each(function (this: HTMLElement) {
+      this.classList.toggle('none', !this.classList.contains(`relay-form__sync-${$source.val()}`));
+    });
 
   $source.on('change', showSource);
   showSource();
 }
 
+const githubRepoRoot = 'https://github.com/lichess-org/lila';
+
 function setAssetInfo() {
   $('#asset-version-date').text(site.info.date);
   $('#asset-version-commit')
-    .attr('href', 'https://github.com/lichess-org/lila/commits/' + site.info.commit)
+    .attr('href', githubRepoRoot + '/commits/' + site.info.commit)
+    .attr('target', '_blank')
     .find('pre')
     .text(site.info.commit.slice(0, 7));
   $('#asset-version-upcoming')
-    .attr('href', 'https://github.com/lichess-org/lila/compare/' + site.info.commit + '...master')
+    .attr('href', githubRepoRoot + '/compare/' + site.info.commit + '...master')
+    .attr('target', '_blank')
     .find('pre')
     .text('...');
-  $('#asset-version-message').text(site.info.message);
 }
 
-function streamerSubscribe() {
+function streamerBits() {
+  const updateTwitchChatTheme = () => {
+    document
+      .querySelectorAll<HTMLIFrameElement>('.streamer-chat iframe[src*="twitch.tv"]')
+      .forEach(iframe => {
+        const url = new URL(iframe.src);
+        if (currentTheme() === 'dark') url.searchParams.set('darkpopout', '');
+        else url.searchParams.delete('darkpopout');
+        const src = url.toString();
+        if (iframe.src !== src) iframe.src = src;
+      });
+  };
+
+  updateTwitchChatTheme();
+  pubsub.on('theme', updateTwitchChatTheme);
+
   $('.streamer-show').on('change', '.streamer-subscribe input', (e: Event) => {
     const target = e.target as HTMLInputElement;
     const action = target.dataset.action;

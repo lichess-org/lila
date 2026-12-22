@@ -13,19 +13,14 @@ final private class StudyMaker(
     gameOpening: lila.core.game.GameOpening
 )(using Executor):
 
-  def apply(data: StudyMaker.ImportGame, user: User, withRatings: Boolean): Fu[Study.WithChapter] =
+  def apply(data: StudyMaker.ImportGame, withRatings: Boolean)(using me: Me): Fu[Study.WithChapter] =
     data.form.gameId
       .so(gameRepo.gameWithInitialFen)
       .flatMap:
         case Some(WithInitialFen(game, initialFen)) =>
-          createFromPov(
-            data,
-            Pov(game, data.form.orientation.flatMap(_.resolve) | chess.White),
-            initialFen,
-            user,
-            withRatings
-          )
-        case None => createFromScratch(data, user)
+          val pov = Pov(game, data.form.orientation.flatMap(_.resolve) | chess.White)
+          createFromPov(data, pov, initialFen, withRatings)
+        case None => createFromScratch(data)
       .map { sc =>
         // apply specified From if any
         sc.copy(study = sc.study.copy(from = data.from | sc.study.from))
@@ -33,18 +28,18 @@ final private class StudyMaker(
 
   def apply(data: StudyForm.FormData)(using me: Me): Study.WithChapter =
     val study = Study.make(
-      me.value,
       Study.From.Scratch,
       id = none,
-      name = data.studyName.some,
-      settings = data.settings.some
+      name = data.studyName,
+      settings = data.settings.some,
+      visibility = data.visibility
     )
     val chapterData = ChapterMaker.Data(StudyChapterName("Chapter 1"))
     val chapter = chapterMaker.fromFenOrBlank(study, chapterData, order = 1, me.userId)
     Study.WithChapter(study.withChapter(chapter), chapter)
 
-  private def createFromScratch(data: StudyMaker.ImportGame, user: User): Fu[Study.WithChapter] =
-    val study = Study.make(user, Study.From.Scratch, data.id, data.name, data.settings)
+  private def createFromScratch(data: StudyMaker.ImportGame)(using me: Me): Fu[Study.WithChapter] =
+    val study = Study.make(Study.From.Scratch, data.id, data.name, data.settings)
     chapterMaker
       .fromFenOrPgnOrBlank(
         study,
@@ -59,7 +54,7 @@ final private class StudyMaker(
           initial = true
         ),
         order = 1,
-        userId = user.id
+        userId = me.userId
       )
       .map: chapter =>
         Study.WithChapter(study.withChapter(chapter), chapter)
@@ -68,14 +63,13 @@ final private class StudyMaker(
       data: StudyMaker.ImportGame,
       pov: Pov,
       initialFen: Option[Fen.Full],
-      user: User,
       withRatings: Boolean
-  ): Fu[Study.WithChapter] = {
+  )(using me: Me): Fu[Study.WithChapter] = {
     for
       root <- chapterMaker.makeRoot(pov.game, data.form.pgnStr, initialFen)
       tags <- pgnDump.tags(pov.game, initialFen, none, gameOpening(pov.game, true), withRatings)
       name <- StudyChapterName.from(namer.gameVsText(pov.game, withRatings)(using lightUserApi.async))
-      study = Study.make(user, Study.From.Game(pov.gameId), data.id, StudyName("Game study").some)
+      study = Study.make(Study.From.Game(pov.gameId), data.id, StudyName("Game study").some, none)
       chapter = Chapter.make(
         studyId = study.id,
         name = name,
@@ -87,7 +81,7 @@ final private class StudyMaker(
         root = root,
         tags = StudyPgnTags(tags),
         order = 1,
-        ownerId = user.id,
+        ownerId = me.userId,
         practice = false,
         recall = false,
         gamebook = false,
@@ -95,7 +89,7 @@ final private class StudyMaker(
       )
     yield Study.WithChapter(study.withChapter(chapter), chapter)
   }.addEffect: swc =>
-    chapterMaker.notifyChat(swc.study, pov.game, user.id)
+    chapterMaker.notifyChat(swc.study, pov.game, me.userId)
 
 object StudyMaker:
 

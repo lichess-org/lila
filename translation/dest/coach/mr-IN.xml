@@ -23,8 +23,8 @@
   <string name="bestSkills">सर्वोत्तम कौशल्ये</string>
   <string name="teachingMethod">शिकवण्याची पद्धत</string>
   <string name="publicStudies">सार्वजनिक संशोधने</string>
-  <string name="youtubeVideos">YouTube  चित्रफीतल्या</string>
-  <string name="allCountries">सर्व देश</string>
+  <string name="youtubeVideos">YouTube चित्रफीतल्या</string>
+  <string name="allRegions">सर्व प्रदेश</string>
   <string name="lastLogin">शेवटचे दर्शन</string>
-  <string name="lichessRating">Lichess  रेटिंग</string>
+  <string name="lichessRating">Lichess मानांकन</string>
 </resources>

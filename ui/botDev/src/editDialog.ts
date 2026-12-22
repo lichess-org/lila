@@ -1,6 +1,6 @@
 import stringify from 'json-stringify-pretty-compact';
 
-import { frag } from 'lib';
+import { frag, isComposing } from 'lib';
 import { deepFreeze, definedMap } from 'lib/algo';
 import { Bot } from 'lib/bot/bot';
 import type { BotInfo } from 'lib/bot/types';
@@ -60,7 +60,8 @@ export class EditDialog {
 
   async show(): Promise<Dialog> {
     this.dlg = await domDialog({
-      append: [{ node: this.view }],
+      closeButton: true,
+      insert: [{ nodes: this.view }],
       actions: this.actions,
       onClose: () => this.janitor.cleanup(),
       onShow: () => this.deck.resize(),
@@ -195,7 +196,7 @@ export class EditDialog {
     this.janitor?.cleanup();
     this.panes = new Panes();
     const el = this.view.querySelector('.edit-bot') as HTMLElement;
-    el.innerHTML = '';
+    el.replaceChildren();
     el.appendChild(this.botCardEl);
     el.appendChild(buildFromSchema(this, ['behavior']).el);
     el.appendChild(buildFromSchema(this, ['bot_filters']).el);
@@ -227,10 +228,11 @@ export class EditDialog {
     const input = frag<HTMLInputElement>(`<input class="invalid" spellcheck="false" type="text" value="#">`);
     domDialog({
       class: 'dev-view',
+      closeButton: true,
       htmlText: `<h2>Choose a user id</h2><p>must be unique and begin with #</p><span></span>`,
-      append: [
-        { node: input, where: 'span' },
-        { node: ok, where: 'span' },
+      insert: [
+        { nodes: input, selector: 'span' },
+        { nodes: ok, selector: 'span' },
       ],
       focus: 'input',
       modal: true,
@@ -251,7 +253,7 @@ export class EditDialog {
           selector: 'input',
           event: ['keydown'],
           listener: e => {
-            if ('key' in e && e.key === 'Enter') {
+            if ('key' in e && e.key === 'Enter' && !isComposing(e)) {
               ok.click();
               e.stopPropagation();
               e.preventDefault();
@@ -289,7 +291,8 @@ export class EditDialog {
           </div>
       </div>`);
     const dlg = await domDialog({
-      append: [{ node: view }],
+      insert: [{ nodes: view }],
+      closeButton: true,
       easyClose: 'clickOutside',
       show: true,
       actions: [
@@ -315,7 +318,8 @@ export class EditDialog {
           </div>
       </div>`);
     const dlg = await domDialog({
-      append: [{ node: view }],
+      insert: [{ nodes: view }],
+      closeButton: true,
       easyClose: 'clickOutside',
       show: true,
       actions: [

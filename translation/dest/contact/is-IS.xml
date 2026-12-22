@@ -25,7 +25,6 @@
   <string name="cantChangeMore">Við getum ekki breytt meiru en stafsetunum. Af tæknilegum ástæðum er það hreinlega ómögulegt.</string>
   <string name="orCloseAccount">Hins vegar er hægt að loka núverandi aðgangi og stofna nýjan.</string>
   <string name="wantClearHistory">Mig langar að hreinsa feril minn eða skákstig</string>
-  <string name="cantClearHistory">Ekki er unnt að hreinsa skákarferil þinn, þrautaferil eða skákstig.</string>
   <string name="wantReport">Ég vil tilkynna notanda</string>
   <string name="toReportAPlayerUseForm">Til þess að tilkynna notanda skal nota tilkynningareyðublaðið</string>
   <string name="youCanAlsoReachReportPage">Þú getur líka komist á þá síðu með því að smella á tilkynnahnappinn (%s) á prófílsíðu.</string>
@@ -54,7 +53,6 @@
   <string name="ratedGame">Gakktu úr skugga um að þú hafir teflt með stigagjöf. Æfingarskákir hafa ekki áhrif á skákstig skákmanns.</string>
   <string name="botRatingAbuse">Við ákveðnar kringumstæður þegar leikið er gegn tölvustýrðum aðgangi getur stigaskák ekki gefið stig ef það er ákveðið að notandinn sé að misnota tölvuna til að fá stig.</string>
   <string name="errorPage">Villusíða</string>
-  <string name="reportErrorPage">Hafi villusíða komið upp, máttu tilkynna slíkt:</string>
   <string name="learnHowToMakeBroadcasts">Lærðu hvernig á að gera þínar eigin útsendingar á Lichess</string>
   <string name="banAppeal">Áfrýjun vegna banns eða hamla á IP-tölu</string>
   <string name="engineAppeal">Skákforrits- eða svindlmerkimiði</string>
@@ -62,7 +60,6 @@
   <string name="falsePositives">Falsjákvæðar niðurstöður kunna að gerast, og þykir það okkur leitt.</string>
   <string name="ifLegit">Verði áfrýjun þín réttmæt munum við tafarlaust aflétta banninu.</string>
   <string name="accountLost">Komi í ljós að þú hafir notast við aðstoð tölvuforrits, þótt ekki væri nema einu sinni, þá er aðgangur þinn því miður frátekinn.</string>
-  <string name="doNotDeny">Ekki neita því að hafa svindlað. Ef þú vilt fá að búa til nýjan aðgang skaltu bara viðurkenna hvað þú gerðir og sýna að þú skildir að þetta voru mistök.</string>
   <string name="otherRestriction">Aðrar hömlur</string>
   <string name="collaboration">Samstarf, lagastoð, viðskipti</string>
   <string name="monetizing">Að afla tekna af Lichess</string>
