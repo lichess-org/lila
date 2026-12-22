@@ -891,7 +891,6 @@ Friends playing: %2$s</string>
   <string name="drawByFiftyMoves">The game has been drawn by the fifty-move rule.</string>
   <string name="theGameIsADraw">The game is a draw.</string>
   <string name="computerThinking">Computer thinking ...</string>
-  <string name="seeAll">See all</string>
   <string name="seeBestMove">See best move</string>
   <string name="hideBestMove">Hide best move</string>
   <string name="getAHint">Get a hint</string>

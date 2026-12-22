@@ -65,7 +65,7 @@ final class layout(helpers: Helpers, assetHelper: lila.web.ui.AssetFullHelper)(
 
   private def friendBox(username: UserName)(using Translate) =
     val titleTxt = trans.site.friends.txt()
-    val seeAllTitle = trans.site.seeAll.txt()
+    val seeAllTitle = trans.site.showMore.txt()
     div(id := "friend_box")(
       button(
         tpe := "button",

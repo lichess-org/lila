@@ -2548,7 +2548,6 @@ object I18nKey:
     val `drawByFiftyMoves`: I18nKey = "drawByFiftyMoves"
     val `theGameIsADraw`: I18nKey = "theGameIsADraw"
     val `computerThinking`: I18nKey = "computerThinking"
-    val `seeAll`: I18nKey = "seeAll"
     val `seeBestMove`: I18nKey = "seeBestMove"
     val `hideBestMove`: I18nKey = "hideBestMove"
     val `getAHint`: I18nKey = "getAHint"
