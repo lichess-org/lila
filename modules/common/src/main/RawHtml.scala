@@ -152,22 +152,22 @@ object RawHtml:
     last + 1
 
   private val localRegex = """/.+\.(?:webp|jpe?g|png|gif)""".r
-  private val lichessRegex = """https://lichess\.org/.+\.(?:webp|jpe?g|png|gif)""".r
-  private val imgurRegex = """https?://(?:i\.)?imgur\.com/(\w++)(?:\.jpe?g|\.png|\.gif)?""".r
+  private val lichessRegex = """lichess\.org/.+\.(?:webp|jpe?g|png|gif)""".r
+  private val imgurRegex = """(?:i\.)?imgur\.com/(\w++)(?:\.jpe?g|\.png|\.gif)?""".r
   private val giphyRegex =
-    """https://(?:media\.giphy\.com/media/|giphy\.com/gifs/(?:\w+-)*+)(\w+)(?:/giphy\.gif)?""".r
-  private val postimgRegex = """https://(?:i\.)?postimg\.cc/([\w/-]+)(?:\.jpe?g|\.png|\.gif)?""".r
-  private val ibbRegex = """https?://i\.ibb\.co/(?:[\w]+/[\w]+\.(?:jpe?g|png|gif|webp))""".r
+    """(?:media\.giphy\.com/media/|giphy\.com/gifs/(?:\w+-)*+)(\w+)(?:/giphy\.gif)?""".r
+  private val postimgRegex = """(?:i\.)?postimg\.cc/([\w/-]+)(?:\.jpe?g|\.png|\.gif)?""".r
+  private val ibbRegex = """i\.ibb\.co/(?:[\w]+/[\w]+\.(?:jpe?g|png|gif|webp))""".r
 
   private def imgUrl(url: String): Option[Html] =
     url
       .match
         case localRegex() => Option(url)
-        case lichessRegex() => Option(url)
+        case lichessRegex() => Option(s"https://$url")
         case imgurRegex(id) => Option(s"""https://i.imgur.com/$id.jpg""")
         case giphyRegex(id) => Option(s"""https://media.giphy.com/media/$id/giphy.gif""")
         case postimgRegex(id) => Option(s"""https://i.postimg.cc/$id.jpg""")
-        case ibbRegex() => Option(url)
+        case ibbRegex() => Option(s"https://$url")
         case _ => None
       .map: img =>
         Html(s"""<img class="embed" src="$img" alt="$url"/>""")

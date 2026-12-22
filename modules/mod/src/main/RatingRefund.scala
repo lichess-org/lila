@@ -49,7 +49,6 @@ final private class RatingRefund(
             games.foldLeft(Refunds(List.empty)): (refs, g) =>
               (for
                 op <- g.opponentOf(sus.user)
-                if op.provisional.no
                 victim <- op.userId
                 diff <- op.ratingDiff
                 if diff < IntRatingDiff(0)
