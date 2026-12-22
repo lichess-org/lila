@@ -7,7 +7,8 @@ import lila.core.user.Me
 trait Context:
   val req: RequestHeader
   val lang: Lang
-  def me: Option[Me]
+  val me: Option[Me]
+  export me.{ isDefined as isAuth, isEmpty as isAnon }
   def userIs(f: Me => Boolean): Boolean = me.exists(f)
 
 object limit:

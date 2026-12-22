@@ -20,7 +20,7 @@ final class LoginContext(
     val impersonatedBy: Option[lila.core.userId.ModId],
     val oauth: Option[TokenScopes]
 ):
-  export me.{ isDefined as isAuth, isEmpty as isAnon }
+  import me.isDefined as isAuth
   def user: Option[User] = Me.raw(me)
   def userId: Option[UserId] = user.map(_.id)
   def username: Option[UserName] = user.map(_.username)
@@ -58,7 +58,6 @@ class Context(
 
 object Context:
   export lila.api.{ Context, BodyContext, LoginContext, PageContext, EmbedContext }
-  given (using ctx: Context): Option[Me] = ctx.me
   given (using ctx: Context): Option[MyId] = ctx.myId
   given (using ctx: Context): KidMode = ctx.kid
   given ctxToTranslate(using ctx: Context): Translate = ctx.translate

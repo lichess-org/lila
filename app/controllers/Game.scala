@@ -94,7 +94,7 @@ final class Game(env: Env) extends LilaController(env):
                       .noProxyBuffer
                       .as(config.contentType)
                   else
-                    limit.globalConcurrency.download(env.api.gameApiV2.exportByUser(config)): source =>
+                    limit.download(env.api.gameApiV2.exportByUser(config)): source =>
                       Ok.chunked(source)
                         .asAttachmentStream:
                           s"lichess_${user.username}_${fileDate}.${format.toString.toLowerCase}"
@@ -110,7 +110,7 @@ final class Game(env: Env) extends LilaController(env):
       flags = requestPgnFlags(extended = annotated, delayMoves = delayMovesFromReq)
         .copy(literate = getBoolOpt("literate") | annotated)
     )
-    limit.globalConcurrency.download(env.api.gameApiV2.exportUserImportedGames(config)): source =>
+    limit.download(env.api.gameApiV2.exportUserImportedGames(config)): source =>
       Ok.chunked(source).as(PGN).asAttachmentStream(s"lichess_${me.username}_$fileDate.imported.pgn")
   }
 
@@ -125,7 +125,7 @@ final class Game(env: Env) extends LilaController(env):
       sort = if get("sort").has("dateAsc") then GameSort.DateAsc else GameSort.DateDesc,
       perSecond = MaxPerSecond(30)
     )
-    limit.globalConcurrency.download(env.api.gameApiV2.exportUserBookmarks(config)): source =>
+    limit.download(env.api.gameApiV2.exportUserBookmarks(config)): source =>
       Ok.chunked(source)
         .asAttachmentStream:
           s"lichess_${me.username}_$fileDate.bookmarks.${config.format.toString.toLowerCase}"
@@ -141,7 +141,7 @@ final class Game(env: Env) extends LilaController(env):
       perSecond = MaxPerSecond(perSec),
       playerFile = get("players")
     )
-    limit.globalConcurrency.download(env.api.gameApiV2.exportByIds(config)): source =>
+    limit.download(env.api.gameApiV2.exportByIds(config)): source =>
       Ok.chunked(source).as(config.contentType).noProxyBuffer
 
   def gamePlayersFiltersFromReq(using

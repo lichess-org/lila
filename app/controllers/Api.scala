@@ -131,14 +131,14 @@ final class Api(env: Env, gameC: => Game) extends LilaController(env):
     val max = ctx.me.fold(300): u =>
       if u.is(UserId.lichess4545) then 900 else 500
     withIdsFromReqBody[UserId](ctx.body, max, id => UserStr.read(id).map(_.id)): ids =>
-      limit.globalConcurrency.events.use(
+      limit.events(
         ndJson.addKeepAlive:
           env.game.gamesByUsersStream(userIds = ids, withCurrentGames = getBool("withCurrentGames"))
       )(jsOptToNdJson)
 
   def gamesByIdsStream(streamId: String) = AnonOrScopedBody(parse.tolerantText)(): ctx ?=>
     withIdsFromReqBody[GameId](ctx.body, gamesByIdsMax, GameId.from): ids =>
-      limit.globalConcurrency.events.use(
+      limit.events(
         ndJson.addKeepAlive:
           env.game.gamesByIdsStream(
             streamId,
@@ -316,10 +316,10 @@ final class Api(env: Env, gameC: => Game) extends LilaController(env):
     case ApiResult.Data(json) => Ok(json)
 
   def jsonDownload(makeSource: => Source[JsValue, ?])(using ctx: Context): Result =
-    limit.globalConcurrency.download(makeSource)(jsToNdJson)
+    limit.download(makeSource)(jsToNdJson)
 
   def csvDownload(makeSource: => Source[String, ?])(using ctx: Context): Result =
-    limit.globalConcurrency.download(makeSource)(sourceToCsv)
+    limit.download(makeSource)(sourceToCsv)
 
   private def sourceToCsv(source: Source[String, ?]): Result =
     Ok.chunked(source.map(_ + "\n")).as(CSV).noProxyBuffer

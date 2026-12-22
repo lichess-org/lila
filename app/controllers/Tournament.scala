@@ -460,7 +460,7 @@ final class Tournament(env: Env, apiC: => Api)(using org.apache.pekko.stream.Mat
         flags = requestPgnFlags(extended = false, delayMoves = true),
         perSecond = GameApiV2.gamesPerSecond
       )
-      limit.globalConcurrency.download(env.api.gameApiV2.exportByTournament(config, onlyUserId)): source =>
+      limit.download(env.api.gameApiV2.exportByTournament(config, onlyUserId)): source =>
         Ok.chunked(source)
           .asAttachmentStream(env.api.gameApiV2.filename(tour, config.format))
           .as(config.contentType)

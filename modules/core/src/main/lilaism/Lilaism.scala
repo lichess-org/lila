@@ -37,6 +37,9 @@ object Lilaism extends LilaLibraryExtensions:
   // move somewhere else when we have more Eqs
   given cats.Eq[play.api.i18n.Lang] = cats.Eq.fromUniversalEquals
 
+  given (using ctx: lila.core.Context): play.api.mvc.RequestHeader = ctx.req
+  given (using ctx: lila.core.Context): Option[Me] = ctx.me
+
   import play.api.Mode
   extension (mode: Mode)
     inline def isDev = mode == Mode.Dev

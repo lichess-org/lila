@@ -258,10 +258,8 @@ final class RelayTour(env: Env, apiC: => Api, roundC: => RelayRound, studyC: => 
   def pgn(id: RelayTourId) = OpenOrScoped(): ctx ?=>
     Found(api.tourById(id)): tour =>
       val canViewPrivate = ctx.isWebAuth || ctx.scopes.has(_.Study.Read)
-      limit.studyDownload()(
-        env.relay.pgnStream
-          .exportFullTourAs(tour, ctx.me.ifTrue(canViewPrivate))
-          .throttle(limit.studyDownload.perSecond, 1.second)
+      limit.download(
+        env.relay.pgnStream.exportFullTourAs(tour, ctx.me.ifTrue(canViewPrivate))
       ): source =>
         Ok.chunked(source)
           .asAttachmentStream(s"${env.relay.pgnStream.filename(tour)}.pgn")

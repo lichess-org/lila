@@ -455,13 +455,13 @@ final class Study(
 
   private def doPgn(study: StudyModel, flags: Update[WithFlags])(using ctx: Context) =
     def makeStudySource = pgnDump.chaptersOf(study, _ => flags(pgnDump.requestPgnFlags()))
-    limit.studyDownload()(
+    limit.download(
       org.apache.pekko.stream.scaladsl.Source.futureSource:
         if study.isRelay
         then env.relay.pgnStream.ofStudy(study).map(_ | makeStudySource)
         else fuccess(makeStudySource)
-    ): pgnSource =>
-      Ok.chunked(pgnSource.throttle(limit.studyDownload.perSecond, 1.second))
+    ): source =>
+      Ok.chunked(source)
         .asAttachmentStream(s"${pgnDump.filename(study)}.pgn")
         .as(PGN)
         .publicCache(pgnResultCache(study, 15))
@@ -518,11 +518,10 @@ final class Study(
       else username.into(UserName)
     val userId = name.id
     val isMe = ctx.is(userId)
-    val makeStream = env.study.studyRepo
+    def makeStream = env.study.studyRepo
       .sourceByOwner(userId, isMe)
       .flatMapConcat(pgnDump.chaptersOf(_, _ => pgnDump.requestPgnFlags()))
-      .throttle(if isMe then 20 else 10, 1.second)
-    limit.globalConcurrency.download(makeStream): source =>
+    limit.download(makeStream): source =>
       Ok.chunked(source)
         .asAttachmentStream(s"${name}-${if isMe then "all" else "public"}-studies.pgn")
         .as(PGN)

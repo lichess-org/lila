@@ -5,7 +5,7 @@ import play.api.libs.json.{ JsObject, Json }
 
 import lila.common.Json.given
 import lila.ui.*
-import lila.ui.ScalatagsTemplate.{ *, given }
+import lila.ui.ScalatagsTemplate.*
 
 final class JsBotUi(helpers: Helpers):
   import helpers.*
