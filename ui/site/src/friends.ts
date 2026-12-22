@@ -21,7 +21,7 @@ export default class OnlineFriends {
 
   constructor(readonly el: HTMLElement) {
     this.titleEl = this.el.querySelector('.friend_box_button') as HTMLElement;
-    this.countEl = this.el.querySelector('.friend_box_count') as HTMLElement;
+    this.countEl = this.el.querySelector('.friend_box_count_label') as HTMLElement;
     this.titleEl.addEventListener('click', this.load);
     this.titleEl.addEventListener('mouseover', this.load);
     this.users = new Map();
@@ -35,7 +35,7 @@ export default class OnlineFriends {
   load = () => {
     if (!this.loaded) {
       this.updateTitle(0, 0);
-      this.countEl.innerHTML = i18n.site.nbFriendsOnline(0, '-');
+      this.setCount(0, '-');
       this.loaded = true;
       api.onlineFriends.request();
     }
@@ -58,12 +58,16 @@ export default class OnlineFriends {
         const ids = Array.from(this.users.keys()).sort();
         const onTv = Array.from(this.users.values()).filter(friend => friend.playing).length;
         this.updateTitle(ids.length, onTv);
-        this.countEl.innerHTML = i18n.site.nbFriendsOnline(ids.length, `<strong>${ids.length}</strong>`);
+        this.setCount(ids.length, `<strong>${ids.length}</strong>`);
         this.el.querySelector('.nobody')?.classList.toggle('none', !!ids[0]);
         this.el.querySelector('.list')!.innerHTML = ids
           .map(id => this.renderFriend(this.users.get(id)!))
           .join('');
       });
+  };
+
+  setCount = (online: number, display: string) => {
+    this.countEl.innerHTML = i18n.site.nbFriendsOnline(online, display);
   };
 
   updateTitle = (online: number, onTv: number) => {
