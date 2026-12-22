@@ -4,14 +4,13 @@ import lila.ui.ScalatagsTemplate.*
 
 object SvgHelper:
 
-  def svgUse(src: Path, color: Option[String] = None, id: String = "icon"): Tag =
+  def svgUse(src: Path): Tag =
     svgTag(
       aria.hidden := "true",
-      tabindex := "-1",
-      color.map(attr("color") := _)
+      tabindex := "-1"
     )(
       tag("use")(
-        href := s"$src#$id",
+        href := s"$src#icon",
         widthA := "100%",
         heightA := "100%"
       )
