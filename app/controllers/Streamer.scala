@@ -126,6 +126,9 @@ final class Streamer(env: Env, apiC: => Api) extends LilaController(env):
       yield redir.flashSuccess(s"Please wait one minute while we check, then reload the page.")
   }
 
+  def apiChannels = SecuredScoped(_.Streamers):
+    jsToNdJson(env.streamer.repo.approvedChannels)
+
   def onTwitchEventSub = AnonBodyOf(parse.tolerantText): body =>
     env.streamer.twitchApi
       .onMessage(body, req.headers)
