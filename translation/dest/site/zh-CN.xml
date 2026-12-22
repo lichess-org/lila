@@ -326,6 +326,9 @@
   <plurals name="nbRated">
     <item quantity="other">%s 排位对局</item>
   </plurals>
+  <plurals name="nbRatedGames">
+    <item quantity="other">%s 场排位对局</item>
+  </plurals>
   <plurals name="nbWins">
     <item quantity="other">%s 胜</item>
   </plurals>

@@ -24,6 +24,7 @@
   <string name="teachingMethod">שיטת לימוד</string>
   <string name="publicStudies">לוחות הלמידה הפומביים שלי</string>
   <string name="youtubeVideos">סרטוני YouTube</string>
+  <string name="allRegions">כל האזורים</string>
   <string name="lastLogin">התחברות אחרונה</string>
   <string name="lichessRating">דירוג ב־lichess</string>
 </resources>

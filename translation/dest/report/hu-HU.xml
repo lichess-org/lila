@@ -1,2 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<resources>
+  <string name="cheat">Csalás</string>
+  <string name="troll">Trollkodás</string>
+  <string name="reportMaximumCharacters">Legfeljebb 3000 karakter.</string>
+</resources>
