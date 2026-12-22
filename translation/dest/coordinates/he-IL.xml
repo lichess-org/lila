@@ -19,4 +19,6 @@
   <string name="findSquare">מצא/י את המשבצת</string>
   <string name="nameSquare">תן/י שם למשבצת</string>
   <string name="practiceOnlySomeFilesAndRanks" comment="Label for a checkbox, keep it very short">תרגול של שורות וטורים מסוימים</string>
+  <string name="enterTheCoordinate">הזן את הקואורדינטות (נקודות ציון)</string>
+  <string name="pressEnterToStart">לחץ %s כדי להתחיל</string>
 </resources>

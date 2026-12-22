@@ -343,6 +343,10 @@
     <item quantity="one">Sailkatutako %s</item>
     <item quantity="other">Sailkatutako %s</item>
   </plurals>
+  <plurals name="nbRatedGames">
+    <item quantity="one">Puntuaziorako balio duen partida %s</item>
+    <item quantity="other">Puntuaziorako balio duten %s partida</item>
+  </plurals>
   <plurals name="nbWins">
     <item quantity="one">irabazita %s</item>
     <item quantity="other">%s irabazita</item>
