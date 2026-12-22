@@ -35,7 +35,7 @@ import { povChances } from '../winningChances';
 import { renderPvBoard } from './pvBoard';
 import { renderCevalSettings } from './settings';
 
-type EvalInfo = { nodesText: string; depthText: string };
+type EvalInfo = { knps: number; npsText: string; depthText: string };
 
 function localEvalNodes(ctrl: CevalHandler, evs: NodeEvals): Array<VNode | string> {
   const ceval = ctrl.ceval;
@@ -67,29 +67,43 @@ function localEvalNodes(ctrl: CevalHandler, evs: NodeEvals): Array<VNode | strin
       );
     }
   }
-  const { depthText, nodesText } = localInfo(evs.client);
+  const { depthText, npsText } = localInfo(ctrl, evs.client);
 
-  t.push(depthText);
+  t.push(span({ title: renderNodes(evs.client.nodes) }, depthText));
   if (evs.client.cloud && !ceval.isComputing)
     t.push(span('.cloud', { title: i18n.site.cloudAnalysis }, 'Cloud'));
   if (ceval.isInfinite) t.push(span('.infinite', { title: i18n.site.infiniteAnalysis }, '∞'));
-  if (nodesText) t.push(' · ' + nodesText);
+  if (npsText) t.push(span({ title: renderNodes(evs.client.nodes) }, ' · ' + npsText));
   return t;
 }
 
-function threatInfo(threat?: LocalEval | false): string {
-  const info = localInfo(threat);
-  return info.depthText + (info.nodesText ? ' · ' + info.nodesText : '');
+function threatInfo(ctrl: CevalHandler, threat?: LocalEval | false): VNode {
+  const info = localInfo(ctrl, threat);
+  const text = info.depthText + (info.knps ? ' · ' + info.npsText : '');
+  return span({ title: renderNodes(threat ? threat.nodes : undefined) }, text);
 }
 
-function localInfo(ev?: ClientEval | false): EvalInfo {
+function localInfo(ctrl: CevalHandler, ev?: ClientEval | false): EvalInfo {
   const info = {
-    nodesText: '',
+    npsText: '',
+    knps: 0,
     depthText: i18n.site.calculatingMoves,
   };
+
   if (!ev) return info;
+
+  const ceval = ctrl.ceval;
   info.depthText = ev.depth > 0 ? i18n.site.depthX(ev.depth || 0) : '';
-  info.nodesText = renderNodes(ev.nodes);
+
+  if (!ceval.isComputing) return info;
+
+  const knps = ev.nodes / (ev?.millis ?? Number.POSITIVE_INFINITY);
+
+  if (knps > 0) {
+    info.npsText =
+      knps > 1000 ? (knps / 1000).toFixed(knps > 10000 ? 0 : 1) + ' Mn/s' : Math.round(knps) + ' kn/s';
+    info.knps = knps;
+  }
   return info;
 }
 
@@ -219,7 +233,7 @@ export function renderCeval(ctrl: CevalHandler): VNode[] {
               : node.threefold
                 ? [i18n.site.threefoldRepetition]
                 : threatMode
-                  ? [threatInfo(threat)]
+                  ? [threatInfo(ctrl, threat)]
                   : localEvalNodes(ctrl, { client, server }),
           ),
         ]),
