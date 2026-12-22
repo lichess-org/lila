@@ -1,8 +1,7 @@
 package lila.clas
 package ui
 import lila.ui.*
-
-import ScalatagsTemplate.{ *, given }
+import lila.ui.ScalatagsTemplate.{ *, given }
 
 final class ClasUi(helpers: lila.ui.Helpers)(searchMenu: Context ?=> Frag):
   import helpers.{ *, given }
@@ -28,6 +27,7 @@ final class ClasUi(helpers: lila.ui.Helpers)(searchMenu: Context ?=> Frag):
       .css("bits.page", "bits.clas"):
         main(cls := "page-small box box-pad page clas-home")(
           h1(trans.clas.lichessClasses()),
+          standardFlash,
           div(cls := "clas-home__doc body")(
             p(trans.clas.teachClassesOfChessStudents()),
             h2(trans.clas.features()),
@@ -47,7 +47,6 @@ final class ClasUi(helpers: lila.ui.Helpers)(searchMenu: Context ?=> Frag):
             )
           else
             frag(
-              standardFlash,
               div(cls := "clas-home__login")(
                 postForm(action := routes.Auth.clasLogin)(
                   input(
@@ -88,12 +87,17 @@ final class ClasUi(helpers: lila.ui.Helpers)(searchMenu: Context ?=> Frag):
               href := routes.Clas.studentShow(clas.clas.id, s.userId)
             )(s.realName)
         )
-      } | {
+      } |
         a(cls := active.toOption.map(_.active("newClass")), href := routes.Clas.form)(
           trans.clas.newClass()
         )
-      }
     )
+
+  def lobby(classes: List[Clas]) =
+    classes.nonEmpty.option:
+      div(cls := "lobby__classes"):
+        classes.map: clas =>
+          a(href := routes.Clas.show(clas.id), dataIcon := Icon.Group)(clas.name)
 
   object search:
 

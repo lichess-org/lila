@@ -1,7 +1,9 @@
 package lila.plan
 
-import java.util.Currency
 import play.api.libs.json.*
+
+import java.util.Currency
+
 import lila.memo.CacheApi
 import lila.memo.CacheApi.buildAsyncTimeout
 
@@ -76,7 +78,7 @@ final class PlanPricingApi(currencyApi: CurrencyApi, cacheApi: CacheApi)(using E
 
   object stripePricesAsJson:
     private val placeholder = "{{myCurrency}}"
-    private val cache = cacheApi.unit[JsonStr]:
+    private val cache = cacheApi.unit[JsonStr]("plan.stripePricesAsJson"):
       _.refreshAfterWrite(1.hour).buildAsyncTimeout(20.seconds): _ =>
         import PlanPricingApi.pricingWrites
         CurrencyApi.stripeCurrencyList
@@ -86,10 +88,13 @@ final class PlanPricingApi(currencyApi: CurrencyApi, cacheApi: CacheApi)(using E
               "stripe" -> list.flatten,
               "myCurrency" -> placeholder
             )
-          .map(Json.stringify)
-          .dmap(JsonStr.apply)
+          .map(JsonStr.apply)
     def apply(currency: Currency): Fu[JsonStr] =
-      cache.get({}).map(_.map(_.replace(placeholder, currency.getCurrencyCode)))
+      cache.get {}.map(_.map(_.replace(placeholder, currency.getCurrencyCode)))
+
+  def localize(usd: BigDecimal, to: Currency): Fu[Option[Money]] =
+    if to == USD then fuccess(Money(usd, USD).some)
+    else convertAndRound(Money(usd, USD), to)
 
   private def convertAndRound(money: Money, to: Currency, nice: Boolean = true): Fu[Option[Money]] =
     currencyApi.convert(money, to).map2 { m =>

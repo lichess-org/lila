@@ -2,7 +2,6 @@ package lila.api
 
 import chess.format.Fen
 import play.api.libs.json.*
-import play.api.mvc.RequestHeader
 import reactivemongo.api.bson.*
 import scalalib.Json.given
 import scalalib.paginator.Paginator
@@ -19,14 +18,15 @@ final private[api] class GameApi(
     net: NetConfig,
     apiToken: Secret,
     gameRepo: lila.game.GameRepo,
-    gameCache: lila.game.Cached,
+    playingUsers: lila.round.PlayingUsers,
     analysisRepo: lila.analyse.AnalysisRepo,
-    crosstableApi: lila.game.CrosstableApi
+    crosstableApi: lila.game.CrosstableApi,
+    gameOpening: lila.game.GameOpening
 )(using Executor):
 
   import GameApi.WithFlags
 
-  def one(id: GameId)(using RequestHeader): Fu[Option[JsObject]] =
+  def one(id: GameId)(using Req): Fu[Option[JsObject]] =
     gameRepo
       .game(id)
       .flatMapz: g =>
@@ -47,24 +47,24 @@ final private[api] class GameApi(
         selector = {
           if ~playing then lila.game.Query.nowPlayingVs(users._1.id, users._2.id)
           else
-            lila.game.Query.opponents(users._1, users._2) ++ $doc(
-              G.status.$gte(chess.Status.Mate.id),
+            lila.game.Query.opponents(users._1, users._2) ++ bdoc(
+              G.status.gte(chess.Status.Mate.id),
               G.analysed -> analysed.map[BSONValue] {
                 if _ then BSONBoolean(true)
-                else $doc("$exists" -> false)
+                else bdoc("$exists" -> false)
               }
             )
-        } ++ $doc(
+        } ++ bdoc(
           G.rated -> rated.map[BSONValue] {
             if _ then BSONBoolean(true)
-            else $doc("$exists" -> false)
+            else bdoc("$exists" -> false)
           }
         ),
         projection = none,
-        sort = $doc(G.createdAt -> -1),
+        sort = bdoc(G.createdAt -> -1),
         _.sec
       ).withNbResults(
-        if ~playing then gameCache.nbPlaying(users._1.id)
+        if ~playing then playingUsers.nbPlayingRealtime(users._1.id)
         else crosstableApi(users._1.id, users._2.id).dmap(_.nbGames)
       ),
       currentPage = page,
@@ -91,22 +91,22 @@ final private[api] class GameApi(
         selector = {
           if ~playing then lila.game.Query.nowPlayingVs(userIds)
           else
-            lila.game.Query.opponents(userIds) ++ $doc(
-              G.status.$gte(chess.Status.Mate.id),
+            lila.game.Query.opponents(userIds) ++ bdoc(
+              G.status.gte(chess.Status.Mate.id),
               G.analysed -> analysed.map[BSONValue] {
                 if _ then BSONBoolean(true)
-                else $doc("$exists" -> false)
+                else bdoc("$exists" -> false)
               }
             )
-        } ++ $doc(
+        } ++ bdoc(
           G.rated -> rated.map[BSONValue] {
             if _ then BSONBoolean(true)
-            else $doc("$exists" -> false)
+            else bdoc("$exists" -> false)
           },
-          G.createdAt.$gte(since)
+          G.createdAt.gte(since)
         ),
         projection = none,
-        sort = $doc(G.createdAt -> -1),
+        sort = bdoc(G.createdAt -> -1),
         _.sec
       ),
       currentPage = page,
@@ -123,12 +123,11 @@ final private[api] class GameApi(
     val allAnalysis =
       if withFlags.analysis then analysisRepo.byIds(games.map(g => Analysis.Id(g.id)))
       else fuccess(List.fill(games.size)(none[Analysis]))
-    allAnalysis.flatMap { analysisOptions =>
-      (games.map(gameRepo.initialFen)).parallel.map { initialFens =>
-        games.zip(analysisOptions).zip(initialFens).map { case ((g, analysisOption), initialFen) =>
-          gameToJson(g, analysisOption, initialFen, checkToken(withFlags))
-        }
-      }
+    for
+      analysisOptions <- allAnalysis
+      initialFens <- gameRepo.initialFens(games)
+    yield games.zip(analysisOptions).map { (g, analysisOption) =>
+      gameToJson(g, analysisOption, initialFens.get(g.id), checkToken(withFlags))
     }
 
   private def checkToken(withFlags: WithFlags) = withFlags.applyToken(apiToken.value)
@@ -177,9 +176,7 @@ final private[api] class GameApi(
                 .flatMap(analysisJson.player(g.pov(p.color).sideAndStart)(_, accuracy = none))
             )
         }),
-        "analysis" -> analysisOption.ifTrue(withFlags.analysis).map(analysisJson.moves(_)),
         "moves" -> withFlags.moves.option(g.sans.mkString(" ")),
-        "opening" -> (withFlags.opening.so(g.opening): Option[chess.opening.Opening.AtPly]),
         "fens" -> ((withFlags.fens && g.finished).so {
           chess
             .Position(g.variant, initialFen)
@@ -190,6 +187,9 @@ final private[api] class GameApi(
         "winner" -> g.winnerColor.map(_.name),
         "url" -> makeUrl(g)
       )
+      .add("analysis", analysisOption.ifTrue(withFlags.analysis).map(analysisJson.moves(_)))
+      .add("opening", withFlags.opening.so(gameOpening.quickAtPly(g)))
+      .add("abortedBy" -> g.abortedBy)
       .noNull
 
 object GameApi:
@@ -205,7 +205,7 @@ object GameApi:
   ):
     def applyToken(validToken: String) = copy(blurs = token.has(validToken))
 
-  def requestFlags(using RequestHeader) =
+  def requestFlags(using Req) =
     import lila.common.HTTPRequest.*
     WithFlags(
       analysis = queryStringBool("with_analysis"),

@@ -1,8 +1,8 @@
 package lila.round
 
-import akka.stream.scaladsl.*
-import chess.format.{ Uci, UciDump, Fen }
+import chess.format.{ Fen, Uci, UciDump }
 import chess.{ ByColor, Centis, Ply, Position }
+import org.apache.pekko.stream.scaladsl.*
 import play.api.libs.json.*
 
 import lila.common.Bus
@@ -10,7 +10,7 @@ import lila.common.Json.given
 import lila.core.game.FinishGame
 import lila.game.GameRepo
 import lila.game.actorApi.MoveGameEvent
-import chess.variant.Variant
+import lila.chat.{ Chat, ChatLine, UserLine }
 
 final class ApiMoveStream(
     gameRepo: GameRepo,
@@ -20,8 +20,11 @@ final class ApiMoveStream(
 
   private val delayMovesBy = 3
 
-  def apply(game: Game, delayMoves: Boolean): Source[JsObject, ?] =
+  def apply(game: Game, delayMoves: Boolean, withChat: Boolean): Source[JsObject, ?] =
     val delayingMoves = delayMoves && game.hasClock && game.playable
+    // chat doesn't work with delay, as it applies to both moves and lines
+    val chatId = delayingMoves.not.so:
+      withChat.option(ChatId(s"${game.id}/w"))
     Source.futureSource:
       for
         initialFen <- gameRepo.initialFen(game)
@@ -40,7 +43,7 @@ final class ApiMoveStream(
           Source
             .queue[JsObject](
               (game.ply.value + delayMovesBy).atLeast(16),
-              akka.stream.OverflowStrategy.dropHead
+              org.apache.pekko.stream.OverflowStrategy.dropHead
             )
             .mapMaterializedValue: queue =>
               val clocks =
@@ -60,7 +63,7 @@ final class ApiMoveStream(
                     yield ByColor(white, black)
                     queue.offer(
                       toJson(
-                        game.variant,
+                        s,
                         Fen.write(s, (game.startedAtPly + index).fullMoveNumber),
                         s.history.lastMove,
                         clk
@@ -80,11 +83,17 @@ final class ApiMoveStream(
                     queue.offer(makeGameJson(g, full = true))
                     if delayingMoves then for _ <- 1 to delayMovesBy do queue.offer(Json.obj())
                     queue.complete()
+                val chat = chatId.map: chatId =>
+                  Bus.subscribeFunDyn(Chat.chanOf(chatId)):
+                    case ChatLine(chatId, line: UserLine, _) if line.isVisible =>
+                      queue.offer(toJson(line))
                 queue
                   .watchCompletion()
                   .addEffectAnyway:
                     Bus.unsubscribeDyn(subEvent, List(chan))
                     Bus.unsub[FinishGame](subFinish)
+                    for id <- chatId; sub <- chat
+                    do Bus.unsubscribeDyn(sub, List(Chat.chanOf(id)))
             .pipe: source =>
               if delayingMoves
               then source.sliding(delayMovesBy + 1).mapConcat(_.headOption)
@@ -94,7 +103,7 @@ final class ApiMoveStream(
 
   private def toJson(game: Game, fen: Fen.Full, lastMove: Option[Uci]): JsObject =
     toJson(
-      game.variant,
+      game.position,
       fen,
       lastMove,
       game.clock.map: clk =>
@@ -102,7 +111,7 @@ final class ApiMoveStream(
     )
 
   private def toJson(
-      variant: Variant,
+      position: Position,
       fen: Fen.Full,
       lastMove: Option[Uci],
       clock: Option[ByColor[Centis]]
@@ -110,6 +119,13 @@ final class ApiMoveStream(
     clock.foldLeft(
       Json
         .obj("fen" -> fen)
-        .add("lm" -> lastMove.map(UciDump.lastMove(_, variant)))
+        .add("lm" -> lastMove.map(UciDump.lastMove(_, position)))
     ): (js, clk) =>
       js ++ Json.obj("wc" -> clk.white.roundSeconds, "bc" -> clk.black.roundSeconds)
+
+  private def toJson(line: UserLine) =
+    Json.obj(
+      "type" -> "chatLine",
+      "username" -> line.username,
+      "text" -> line.text
+    )

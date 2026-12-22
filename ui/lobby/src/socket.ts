@@ -1,7 +1,6 @@
 import { idleTimer } from 'lib/event';
 
 import type LobbyController from './ctrl';
-import * as hookRepo from './hookRepo';
 import type { PoolMember, Hook } from './interfaces';
 
 type Handlers = Record<string, (data: any) => void>;
@@ -15,23 +14,21 @@ export default class LobbySocket {
   ) {
     this.handlers = {
       had(hook: Hook) {
-        hookRepo.add(ctrl, hook);
+        ctrl.hooks.add(hook);
         if (hook.action === 'cancel') ctrl.flushHooks(true);
         ctrl.redraw();
       },
       hrm(ids: string) {
-        ids.match(/.{8}/g)!.forEach(function (id) {
-          hookRepo.remove(ctrl, id);
-        });
+        ids.match(/.{8}/g)!.forEach(ctrl.hooks.remove);
         ctrl.redraw();
       },
       hooks(hooks: Hook[]) {
-        hookRepo.setAll(ctrl, hooks);
+        ctrl.hooks.setAll(hooks);
         ctrl.flushHooks(true);
         ctrl.redraw();
       },
       hli(ids: string) {
-        hookRepo.syncIds(ctrl, ids.match(/.{8}/g) || []);
+        ctrl.hooks.syncIds(ids.match(/.{8}/g) || []);
         ctrl.redraw();
       },
       reload_seeks() {

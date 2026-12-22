@@ -1,5 +1,5 @@
 import { Chess, opposite, parseUci, san } from 'chessops';
-import { parseFen } from 'chessops/fen';
+import { makeFen, parseFen } from 'chessops/fen';
 
 import type { Puzzle } from './interfaces';
 import { getNow } from './util';
@@ -25,9 +25,11 @@ export default class CurrentPuzzle {
     return pos;
   };
 
-  expectedMove = (): string => this.line[this.moveIndex + 1];
+  makeFen = (): FEN => makeFen(this.position().toSetup());
 
-  lastMove = (): string => this.line[this.moveIndex];
+  expectedMove = (): Uci => this.line[this.moveIndex + 1];
+
+  lastMove = (): Uci => this.line[this.moveIndex];
 
   isOver = (): boolean => this.moveIndex >= this.line.length - 1;
 

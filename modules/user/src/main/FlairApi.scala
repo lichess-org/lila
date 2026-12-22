@@ -1,6 +1,7 @@
 package lila.user
 
 import scala.util.Try
+import lila.core.perm.Granter
 
 object FlairApi:
 
@@ -40,6 +41,10 @@ final class FlairApi(getFile: lila.common.config.GetRelativeFile)(using Executor
   import FlairApi.*
   export FlairApi.{ find, formField, adminFlairs }
 
+  def set(name: String)(using Me): Option[Flair] =
+    find(name).filter: flair =>
+      !adminFlairs(flair) || Granter(_.LichessTeam)
+
   private def refresh(): Unit =
     val path1 = "public/flair/list.txt"
     val path2 = getFile.exec(path1).toPath.toString
@@ -52,7 +57,7 @@ final class FlairApi(getFile: lila.common.config.GetRelativeFile)(using Executor
     val source = scala.io.Source.fromFile(path, "UTF-8")
     try
       db = Flair.from(source.getLines().toSet)
-      logger.info(s"Updated flair db with ${db.size} flairs")
+      lila.log.system.info(s"Updated flair db with ${db.size} flairs")
     finally source.close()
 
   scheduler.scheduleOnce(18.seconds)(refresh())

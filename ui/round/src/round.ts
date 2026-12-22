@@ -1,5 +1,3 @@
-import { attributesModule, classModule, init } from 'snabbdom';
-
 import { myUserId } from 'lib';
 import standaloneChat from 'lib/chat/standalone';
 import { finished, type TourPlayer } from 'lib/game';
@@ -8,16 +6,13 @@ import menuHover from 'lib/menuHover';
 import { pubsub } from 'lib/pubsub';
 import { wsConnect, wsDestroy } from 'lib/socket';
 import { storage } from 'lib/storage';
-import { alert } from 'lib/view';
+import { alert, mountApp } from 'lib/view';
 import { text as xhrText } from 'lib/xhr';
 
 import RoundController from './ctrl';
-import type { RoundData, RoundOpts } from './interfaces';
-import type MoveOn from './moveOn';
+import type { RoundData, RoundOpts, SocketInEvents } from './interfaces';
 import { tourStandingCtrl, type TourStandingCtrl } from './tourStanding';
 import { main as view } from './view/main';
-
-const patch = init([classModule, attributesModule]);
 
 export async function initModule(opts: RoundOpts): Promise<RoundController> {
   await site.asset.loadPieces;
@@ -25,18 +20,14 @@ export async function initModule(opts: RoundOpts): Promise<RoundController> {
 }
 
 async function app(opts: RoundOpts): Promise<RoundController> {
-  const ctrl = new RoundController(opts, redraw);
-  const blueprint = view(ctrl);
-  const el = (opts.element ?? document.querySelector('.round__app')) as HTMLElement;
-
-  let vnode = patch(el, blueprint);
-
-  function redraw() {
-    vnode = patch(vnode, view(ctrl));
-  }
+  const ctrl = mountApp({
+    el: (opts.element ?? document.querySelector('.round__app')) as HTMLElement,
+    makeCtrl: redraw => new RoundController(opts, redraw),
+    view,
+  });
 
   window.addEventListener('resize', () => {
-    redraw(); // col1 / col2+ transition
+    ctrl.redraw(); // col1 / col2+ transition
     ctrl.autoScroll();
   });
 
@@ -60,26 +51,26 @@ async function boot(
 
   opts.socketSend = wsConnect(socketUrl, data.player.version, {
     options: { reloadOnResume: true },
-    params: { userTv: data.userTv && data.userTv.id },
-    receive(t: string, d: any) {
+    params: { userTv: data.userTv?.id },
+    receive<K extends keyof SocketInEvents>(t: K, d: Parameters<SocketInEvents[K]>) {
       round.socketReceive(t, d);
     },
     events: {
       tvSelect({ channel, player }: TVOptions) {
-        if (data.tv && data.tv.channel === channel) site.reload();
+        if (data.tv?.channel === channel) site.reload();
         else
           $(`.tv-channels .${channel} .champion`).html(
             player
               ? [player.title, player.name, data.pref.ratings ? player.rating : '']
-                  .filter(x => x)
+                  .filter(Boolean)
                   .join('&nbsp')
               : 'Anonymous',
           );
       },
       endData() {
-        xhrText(`${data.tv ? '/tv' : ''}/${data.game.id}/${data.player.color}/sides`).then(html => {
-          const $html = $(html),
-            $meta = $html.find('.game__meta');
+        xhrText(`/${data.tv ? 'tv' : 'game'}/${data.game.id}/${data.player.color}/sides`).then(html => {
+          const $html = $(html);
+          const $meta = $html.find('.game__meta');
           $meta.length && $('.game__meta').replaceWith($meta);
           $('.crosstable').replaceWith($html.find('.crosstable'));
           startTournamentClock();
@@ -113,7 +104,7 @@ async function boot(
   };
 
   const ctrl = await roundMain(opts);
-  const round: RoundApi = { socketReceive: ctrl.socket.receive, moveOn: ctrl.moveOn };
+  const round = { socketReceive: ctrl.socket.receive, moveOn: ctrl.moveOn };
 
   if (chat) {
     if (data.tournament?.top) {
@@ -147,7 +138,7 @@ async function boot(
     });
 
   if (location.pathname.lastIndexOf('/round-next/', 0) === 0) {
-    history.replaceState(null, '', '/' + data.game.id);
+    history.replaceState(null, '', '/game/' + data.game.id);
   }
 
   $('#zentog').on('click', () => pubsub.emit('zen'));
@@ -162,11 +153,6 @@ async function boot(
 
 const startsWithPrefix = (t: string, prefix: string) =>
   t.toLowerCase().startsWith(`${prefix}, ${myUserId()}`);
-
-type RoundApi = {
-  socketReceive: (typ: string, data: any) => boolean;
-  moveOn: MoveOn;
-};
 
 type TVOptions = {
   channel: string;

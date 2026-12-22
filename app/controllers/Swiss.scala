@@ -2,16 +2,18 @@ package controllers
 import play.api.mvc.*
 
 import lila.app.{ *, given }
-import lila.common.HTTPRequest
 import lila.core.team.LightTeam
 import lila.swiss.Swiss.ChatFor
 import lila.swiss.{ Swiss as SwissModel, SwissForm }
+import lila.api.GameApiV2
+import lila.game.PgnDump.requestPgnFlags
+import lila.common.HTTPRequest
 
 final class Swiss(
     env: Env,
     tourC: Tournament,
     apiC: Api
-)(using akka.stream.Materializer)
+)(using org.apache.pekko.stream.Materializer)
     extends LilaController(env):
 
   private def swissNotFound(using Context) = NotFound.page(views.swiss.ui.notFound)
@@ -33,29 +35,33 @@ final class Swiss(
       swissOption.foreach((s, _) => env.swiss.api.maybeRecompute(s))
       negotiate(
         html = swissOption.fold(swissNotFound): (swiss, team) =>
-          for
-            verdicts <- env.swiss.api.verdicts(swiss)
-            version <- env.swiss.version(swiss.id)
-            isInTeam <- isUserInTheTeam(swiss.teamId)
-            json <- env.swiss.json(
-              swiss = swiss,
-              me = ctx.me,
-              verdicts = verdicts,
-              reqPage = page,
-              socketVersion = version.some,
-              playerInfo = none,
-              isInTeam = isInTeam
-            )
-            canChat <- canHaveChat(swiss.roundInfo)
-            chat <- canChat.optionFu:
-              env.chat.api.userChat.cached
-                .findMine(swiss.id.into(ChatId))
-                .map:
-                  _.copy(locked = !env.api.chatFreshness.of(swiss))
-            streamers <- streamerCache.get(swiss.id)
-            isLocalMod <- ctx.useMe(env.team.api.hasCommPerm(swiss.teamId))
-            page <- renderPage(views.swiss.show(swiss, team, verdicts, json, chat, streamers, isLocalMod))
-          yield Ok(page),
+          isRestricted(swiss).flatMap:
+            if _ then Ok.async(views.swiss.restricted(swiss, team))
+            else
+              for
+                verdicts <- env.swiss.api.verdicts(swiss)
+                version <- env.swiss.version(swiss.id)
+                isInTeam <- isUserInTheTeam(swiss.teamId)
+                json <- env.swiss.json(
+                  swiss = swiss,
+                  me = ctx.me,
+                  verdicts = verdicts,
+                  reqPage = page,
+                  socketVersion = version.some,
+                  playerInfo = none,
+                  isInTeam = isInTeam
+                )
+                canChat <- canHaveChat(swiss.roundInfo)
+                chat <- canChat.optionFu:
+                  env.chat.api.userChat.cached
+                    .findMine(swiss.id.into(ChatId))
+                    .map:
+                      _.copy(locked = !env.api.chatFreshness.of(swiss))
+                streamers <- streamerCache.get(swiss.id)
+                isLocalMod <- ctx.useMe(env.team.api.hasCommPerm(swiss.teamId))
+                page <- renderPage(views.swiss.show(swiss, team, verdicts, json, chat, streamers, isLocalMod))
+              yield Ok(page)
+        ,
         json = swissOption.fold[Fu[Result]](notFoundJson("No such Swiss tournament")): (swiss, _) =>
           for
             isInTeam <- isUserInTheTeam(swiss.teamId)
@@ -72,15 +78,13 @@ final class Swiss(
               playerInfo = playerInfo,
               isInTeam = isInTeam
             )
-          yield JsonOk(json)
+          yield Ok(json)
       )
 
   def apiShow(id: SwissId) = Anon:
-    env.swiss.cache.swissCache
-      .byId(id)
-      .flatMap:
-        case Some(swiss) => JsonOk(apiJson(swiss))
-        case _ => notFoundJson()
+    WithSwiss(id): swiss =>
+      for json <- apiJson(swiss)
+      yield Ok(json).publicCache(1.minute)
 
   private def apiJson(swiss: SwissModel)(using Context) =
     for
@@ -94,9 +98,8 @@ final class Swiss(
   private def cachedSwissAndTeam(id: SwissId): Fu[Option[(SwissModel, LightTeam)]] =
     env.swiss.cache.swissCache
       .byId(id)
-      .flatMap:
-        _.so: swiss =>
-          env.team.lightTeam(swiss.teamId).map2(swiss -> _)
+      .flatMapz: swiss =>
+        env.team.lightTeam(swiss.teamId).map2(swiss -> _)
 
   def round(id: SwissId, round: Int) = Open:
     Found(cachedSwissAndTeam(id)): (swiss, team) =>
@@ -115,13 +118,13 @@ final class Swiss(
   def form(teamId: TeamId) = Auth { ctx ?=> me ?=>
     NoLameOrBot:
       CheckTeamLeader(teamId):
-        Ok.page(views.swiss.form.create(env.swiss.forms.create(me), teamId))
+        Ok.page(views.swiss.form.create(env.swiss.forms.create, teamId))
   }
 
   def create(teamId: TeamId) = AuthBody { ctx ?=> me ?=>
     NoLameOrBot:
       CheckTeamLeader(teamId):
-        bindForm(env.swiss.forms.create(me))(
+        bindForm(env.swiss.forms.create)(
           err => BadRequest.page(views.swiss.form.create(err, teamId)),
           data =>
             tourC.rateLimitCreation(isPrivate = true, Redirect(routes.Team.show(teamId))):
@@ -139,7 +142,7 @@ final class Swiss(
         .isGranted(teamId, _.Tour)
         .flatMap:
           if _ then
-            bindForm(env.swiss.forms.create(me))(
+            bindForm(env.swiss.forms.create)(
               doubleJsonFormError,
               data =>
                 tourC.rateLimitCreation(isPrivate = true, rateLimited):
@@ -150,12 +153,8 @@ final class Swiss(
   }
 
   def apiTerminate(id: SwissId) = ScopedBody(_.Tournament.Write) { _ ?=> me ?=>
-    Found(env.swiss.cache.swissCache.byId(id)):
-      case swiss if swiss.createdBy.is(me) || isGranted(_.ManageTournament) =>
-        env.swiss.api
-          .kill(swiss)
-          .map(_ => jsonOkResult)
-      case _ => BadRequest(jsonError("Can't terminate that tournament: Permission denied"))
+    WithEditableSwiss(id): swiss =>
+      for _ <- env.swiss.api.kill(swiss) yield jsonOkResult
   }
 
   def join(id: SwissId) = AuthOrScopedBody(_.Tournament.Write) { _ ?=> _ ?=>
@@ -180,12 +179,12 @@ final class Swiss(
 
   def edit(id: SwissId) = Auth { ctx ?=> me ?=>
     WithEditableSwiss(id): swiss =>
-      Ok.page(views.swiss.form.edit(swiss, env.swiss.forms.edit(me, swiss)))
+      Ok.page(views.swiss.form.edit(swiss, env.swiss.forms.edit(swiss)))
   }
 
   def update(id: SwissId) = AuthBody { ctx ?=> me ?=>
     WithEditableSwiss(id): swiss =>
-      bindForm(env.swiss.forms.edit(me, swiss))(
+      bindForm(env.swiss.forms.edit(swiss))(
         err => BadRequest.page(views.swiss.form.edit(swiss, err)),
         data => for _ <- env.swiss.api.update(swiss.id, data) yield Redirect(routes.Swiss.show(id))
       )
@@ -193,8 +192,8 @@ final class Swiss(
 
   def apiUpdate(id: SwissId) = ScopedBody(_.Tournament.Write) { req ?=> me ?=>
     WithEditableSwiss(id): swiss =>
-      bindForm(env.swiss.forms.edit(me, swiss))(
-        err => jsonFormError(err),
+      bindForm(env.swiss.forms.edit(swiss))(
+        jsonFormError,
         data =>
           env.swiss.api.update(swiss.id, data) >>
             FoundOk(env.swiss.api.update(swiss.id, data))(apiJson)
@@ -219,28 +218,52 @@ final class Swiss(
 
   def standing(id: SwissId, page: Int) = Anon:
     WithSwiss(id): swiss =>
-      JsonOk:
-        env.swiss.standingApi(swiss, page)
+      for json <- env.swiss.standingApi(swiss, page)
+      yield Ok(json).publicCache(swissResponseTtl(swiss))
 
   def pageOf(id: SwissId, userId: UserStr) = Anon:
     WithSwiss(id): swiss =>
       Found(env.swiss.api.pageOf(swiss, userId.id)): page =>
-        JsonOk:
-          env.swiss.standingApi(swiss, page)
+        for json <- env.swiss.standingApi(swiss, page)
+        yield Ok(json).publicCache(swissResponseTtl(swiss))
 
   def player(id: SwissId, userId: UserStr) = Anon:
     WithSwiss(id): swiss =>
       Found(env.swiss.api.playerInfo(swiss, userId.id)): player =>
-        JsonOk(lila.swiss.SwissJson.playerJsonExt(swiss, player))
+        Ok(lila.swiss.SwissJson.playerJsonExt(swiss, player)).publicCache(swissResponseTtl(swiss))
 
   def exportTrf(id: SwissId) = Anon:
-    env.swiss.cache.swissCache
-      .byId(id)
-      .map:
-        case None => NotFound("Tournament not found")
-        case Some(swiss) =>
-          Ok.chunked(env.swiss.trf(swiss, sorted = true).intersperse("\n"))
-            .asAttachmentStream(env.api.gameApiV2.filename(swiss, "trf"))
+    WithSwiss(id): swiss =>
+      Ok.chunked(env.swiss.trf(swiss, sorted = true).intersperse("\n"))
+        .asAttachmentStream(env.api.gameApiV2.filename(swiss, "trf"))
+        .publicCache(swissResponseTtl(swiss))
+
+  def downloadGames(id: SwissId) = AnonOrScoped(): ctx ?=>
+    WithSwiss(id): swiss =>
+      val config = GameApiV2.BySwissConfig(
+        swissId = swiss.id,
+        format = GameApiV2.Format.byRequest,
+        flags = requestPgnFlags(extended = false, delayMoves = true),
+        perSecond = GameApiV2.gamesPerSecond,
+        player = getUserStr("player").map(_.id)
+      )
+      limit.download(env.api.gameApiV2.exportBySwiss(config)): source =>
+        val filename = env.api.gameApiV2.filename(swiss, config.format)
+        Ok.chunked(source).asAttachmentStream(filename).as(config.contentType)
+
+  def downloadResults(id: SwissId) = Anon:
+    val csv = HTTPRequest.acceptsCsv(req) || get("as").has("csv")
+    WithSwiss(id): swiss =>
+      val source = env.swiss.api
+        .resultStream(swiss, MaxPerSecond(50), getInt("nb") | Int.MaxValue)
+        .mapAsync(8): p =>
+          env.user.lightUserApi.asyncFallback(p.player.userId).map(p.withUser)
+      val result =
+        if csv then apiC.csvDownload(lila.swiss.SwissCsv(source))
+        else apiC.jsonDownload(source.map(env.swiss.json.playerResult))
+      result.asAttachment(env.api.gameApiV2.filename(swiss, if csv then "csv" else "ndjson"))
+
+  private def swissResponseTtl(swiss: SwissModel) = if swiss.isFinished then 1.day else 5.seconds
 
   def byTeam(id: TeamId) = Anon:
     apiC.jsonDownload:
@@ -250,6 +273,9 @@ final class Swiss(
         .documentSource(getInt("max") | 100)
         .mapAsync(4)(apiJson)
         .throttle(20, 1.second)
+
+  private def isRestricted(s: SwissModel)(using Context) =
+    if s.isEnterable || s.isRecentlyFinished then fuFalse else couldBeEnum
 
   private def WithSwiss(id: SwissId)(f: SwissModel => Fu[Result])(using Context): Fu[Result] =
     env.swiss.cache.swissCache.byId(id).orNotFound(f)
@@ -268,7 +294,7 @@ final class Swiss(
       else fallback(swiss)
 
   private[controllers] def canHaveChat(swiss: SwissModel.RoundInfo)(using ctx: Context): Fu[Boolean] =
-    (ctx.kid.no && ctx.noBot && HTTPRequest.isHuman(ctx.req)).so:
+    (ctx.kid.no && ctx.noBot && ctx.req.client.isHuman).so:
       swiss.chatFor match
         case ChatFor.NONE => fuFalse
         case _ if isGrantedOpt(_.ChatTimeout) => fuTrue

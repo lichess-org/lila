@@ -1,5 +1,5 @@
 import { randomToken } from '@/algo';
-import { throttle } from '@/async';
+import { debounce } from '@/async';
 import { readNdJson } from '@/xhr';
 
 import {
@@ -10,28 +10,30 @@ import {
   CevalState,
 } from '../types';
 
-interface ExternalEngineOutput {
-  time: number;
-  depth: number;
-  nodes: number;
-  pvs: {
-    depth: number;
-    cp?: number;
-    mate?: number;
-    moves: Uci[];
-  }[];
-  bestmove?: Uci;
-  ponder?: Uci;
-}
+type ExternalEngineOutput =
+  | { keepalive: true }
+  | {
+      time: number;
+      depth: number;
+      nodes: number;
+      pvs: {
+        depth: number;
+        cp?: number;
+        mate?: number;
+        moves: Uci[];
+      }[];
+      bestmove?: Uci;
+      ponder?: Uci;
+    };
 
 export class ExternalEngine implements CevalEngine {
   private state = CevalState.Initial;
   private readonly sessionId = randomToken();
-  private req: AbortController | undefined;
+  private req?: AbortController;
 
   constructor(
     private readonly opts: ExternalEngineInfo,
-    private readonly status?: EngineNotifier | undefined,
+    private readonly status: EngineNotifier,
   ) {}
 
   getState(): CevalState {
@@ -48,13 +50,20 @@ export class ExternalEngine implements CevalEngine {
     this.process(work);
   }
 
-  process: (work: Work) => void = throttle(700, (work: Work) => {
-    this.req = new AbortController();
-    this.analyse(work, this.req.signal);
-  });
+  private readonly process: (work: Work) => void = debounce(
+    (work: Work) => {
+      this.req = new AbortController();
+      this.analyse(work, this.req.signal);
+    },
+    250,
+    true,
+  );
 
   private async analyse(work: Work, signal: AbortSignal): Promise<void> {
     try {
+      if ('movetime' in work.search && work.search.movetime === Infinity) {
+        work.search.movetime = 1000 * 60 * 60 * 24;
+      }
       const url = new URL(`${this.opts.endpoint}/api/external-engine/${this.opts.id}/analyse`);
       const res = await fetch(url.href, {
         signal,
@@ -80,6 +89,7 @@ export class ExternalEngine implements CevalEngine {
       });
       await readNdJson<ExternalEngineOutput>(res, line => {
         this.state = CevalState.Computing;
+        if ('keepalive' in line) return;
         work.emit(
           {
             bestmove: line.bestmove,
@@ -91,6 +101,7 @@ export class ExternalEngine implements CevalEngine {
             cp: line.pvs[0]?.cp,
             mate: line.pvs[0]?.mate,
             pvs: line.pvs,
+            engineId: this.opts.id,
           },
           { threatMode: work.threatMode, path: work.path, ply: work.ply },
         );
@@ -111,7 +122,7 @@ export class ExternalEngine implements CevalEngine {
     this.req?.abort();
   }
 
-  engineName(): string {
+  version(): string {
     return this.opts.name;
   }
 

@@ -14,7 +14,8 @@ final class Gamify(
     reportApi: lila.report.ReportApi,
     modApi: lila.mod.ModApi,
     cacheApi: lila.memo.CacheApi,
-    historyRepo: HistoryRepo
+    historyRepo: HistoryRepo,
+    appealCount: lila.core.misc.AppealCount
 )(using Executor, Scheduler):
 
   import Gamify.*
@@ -26,26 +27,25 @@ final class Gamify(
     val until = nowDateTime.minusMonths(1).withDayOfMonth(1)
     val lastId = HistoryMonth.makeId(until.getYear, until.getMonthValue)
     historyRepo.coll
-      .find($empty)
+      .find(emptyBdoc)
       .sort(
-        $doc(
+        bdoc(
           "year" -> -1,
           "month" -> -1
         )
       )
       .cursor[HistoryMonth]()
       .listAll()
-      .flatMap { months =>
+      .flatMap: months =>
         months.headOption match
           case Some(m) if m._id == lastId => fuccess(months)
           case _ if !orCompute => fuccess(months)
           case Some(m) => buildHistoryAfter(m.year, m.month, until) >> history(false)
           case _ => buildHistoryAfter(2017, 6, until) >> history(false)
-      }
 
   private def buildHistoryAfter(afterYear: Int, afterMonth: Int, until: LocalDateTime): Funit =
     (afterYear to until.getYear)
-      .flatMap { year =>
+      .flatMap: year =>
         ((if year == afterYear then afterMonth + 1 else 1) to
           (if year == until.getYear then until.getMonthValue else 12)).map { month =>
           mixedLeaderboard(
@@ -56,17 +56,16 @@ final class Gamify(
               HistoryMonth(HistoryMonth.makeId(year, month), year, month, champ)
             }
         }.toList
-      }
       .toList
-      .parallel
+      .sequence
       .map(_.flatten)
       .flatMap:
-        _.parallelVoid: month =>
-          historyRepo.coll.update.one($doc("_id" -> month._id), month, upsert = true).void
+        _.sequentiallyVoid: month =>
+          historyRepo.coll.update.one(bdoc("_id" -> month._id), month, upsert = true).void
 
   def leaderboards = leaderboardsCache.getUnit
 
-  private val leaderboardsCache = cacheApi.unit[Leaderboards]:
+  private val leaderboardsCache = cacheApi.unit[Leaderboards]("mod.leaderboards"):
     _.expireAfterWrite(10.minutes).buildAsyncTimeout(30.seconds): _ =>
       mixedLeaderboard(nowInstant.minusDays(1), none)
         .zip(mixedLeaderboard(nowInstant.minusWeeks(1), none))
@@ -80,23 +79,19 @@ final class Gamify(
       actions <- actionLeaderboard(after, before)
       reports <- reportLeaderboard(after, before)
       modList <- modApi.allMods
+      appeals <- appealCount.exec(modList.map(_.id).toSet, after, before)
     yield actions
       .map(_.modId)
       .intersect(modList.map(_.id))
       .diff(hidden)
-      .map { modId =>
+      .map: modId =>
         ModMixed(
           modId,
           action = actions.find(_.modId == modId).so(_.count),
-          report = reports.find(_.modId == modId).so(_.count)
+          report = reports.find(_.modId == modId).so(_.count),
+          appeal = appeals.getOrElse(modId, 0)
         )
-      }
       .sortBy(-_.score)
-
-  private def dateRange(from: Instant, toOption: Option[Instant]) =
-    $doc("$gte" -> from) ++ toOption.so { to =>
-      $doc("$lt" -> to)
-    }
 
   private val hidden = List(UserId.lichess, UserId.irwin)
 
@@ -105,9 +100,9 @@ final class Gamify(
       .aggregateList(maxDocs = 100, _.sec): framework =>
         import framework.*
         Match(
-          $doc(
-            "date" -> dateRange(after, before),
-            "mod" -> $nin(hidden)
+          bdoc(
+            "date".inRange(after, before),
+            "mod" -> nin(hidden)
           )
         ) -> List(
           GroupField("mod")("nb" -> SumAll),
@@ -123,16 +118,16 @@ final class Gamify(
       .aggregateList(maxDocs = Int.MaxValue, _.sec): framework =>
         import framework.*
         Match(
-          $doc(
-            "done.at" -> dateRange(after, before),
-            "done.by" -> $nin(hidden),
+          bdoc(
+            "date".inRange(after, before),
+            "done.by" -> nin(hidden),
             "open" -> false
           )
         ) -> List(
           GroupField("done.by")(
             "nb" -> Sum(
-              $doc(
-                "$cond" -> $arr($doc("$eq" -> $arr("$room", Room.Cheat.key)), 3, 1)
+              bdoc(
+                "$cond" -> barr(bdoc("$eq" -> barr("$room", Room.Cheat.key)), 3, 1)
               )
             )
           ),
@@ -166,5 +161,5 @@ object Gamify:
         case Period.Month => monthly
 
   case class ModCount(modId: UserId, count: Int)
-  case class ModMixed(modId: UserId, action: Int, report: Int):
-    def score = action + report
+  case class ModMixed(modId: UserId, action: Int, report: Int, appeal: Int):
+    def score = report + appeal + modId.isnt(UserId("thibault")).so(action)

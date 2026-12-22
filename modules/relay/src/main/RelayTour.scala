@@ -1,15 +1,17 @@
 package lila.relay
 
-import reactivemongo.api.bson.Macros.Annotations.Key
+import chess.tiebreak.Tiebreak
+import chess.{ FideTC, TournamentClock }
 import io.mola.galimatias.URL
+import reactivemongo.api.bson.Macros.Annotations.Key
+import scalalib.model.Language
+
 import java.time.ZoneId
 
-import scalalib.model.Language
-import lila.memo.{ Dimensions, PicfitUrl }
 import lila.core.id.ImageId
+import lila.core.net.Continent
 import lila.core.study.Visibility
-import chess.{ FideTC, TournamentClock }
-import chess.tiebreak.Tiebreak
+import lila.memo.{ Dimensions, PicfitUrl }
 
 case class RelayTour(
     @Key("_id") id: RelayTourId,
@@ -34,6 +36,7 @@ case class RelayTour(
     image: Option[ImageId] = None,
     dates: Option[RelayTour.Dates] = None, // denormalized from round dates
     pinnedStream: Option[RelayPinnedStream] = None,
+    extraStreams: List[RelayExtraStream] = Nil, // admin-curated, listed in the streamer menu
     note: Option[String] = None,
     orphanWarn: Boolean = true
 ):
@@ -42,6 +45,8 @@ case class RelayTour(
   def withRounds(rounds: List[RelayRound]) = RelayTour.WithRounds(this, rounds)
 
   def official = tier.isDefined
+
+  def hasCuratedStreams = pinnedStream.isDefined || extraStreams.nonEmpty
 
   def isOwnedBy[U: UserIdOf](u: U): Boolean = ownerIds.contains(u.id)
 
@@ -61,13 +66,16 @@ case class RelayTour(
   def tierIs(selector: RelayTour.Tier.Selector) = tier.has(selector(RelayTour.Tier))
 
   def isPublic = visibility == Visibility.public
-  def isPrivate = visibility == Visibility.`private`
+  def isPrivate = visibility.isPrivate
 
   def canView(using me: Option[Me]) = !isPrivate || me.so(isOwnedBy)
 
   def daysSinceFinished =
     import java.time.temporal.ChronoUnit
     dates.flatMap(_.end).map(ChronoUnit.DAYS.between(_, nowInstant))
+
+  def maxChaptersToShow = Max:
+    if visibility.isPrivate then 200 else 100
 
 object RelayTour:
 
@@ -95,6 +103,7 @@ object RelayTour:
     def apply(s: Selector) = s(Tier)
 
     val byV = values.mapBy(_.v)
+    val byKey = values.mapBy(_.key)
     val options = List(
       "" -> "Non official",
       normal.v.toString -> "Official: normal tier",
@@ -122,8 +131,14 @@ object RelayTour:
 
   case class Dates(start: Instant, end: Option[Instant])
 
-  case class Spotlight(enabled: Boolean, language: Language, title: Option[String]):
-    def isEmpty = !enabled && specialLanguage.isEmpty && title.isEmpty
+  case class Spotlight(
+      enabled: Boolean,
+      language: Language,
+      title: Option[String],
+      continent: Option[Continent] = none
+  ):
+    def isEmpty = !enabled && specialLanguage.isEmpty && title.isEmpty && continent.isEmpty
+    def visibleFrom(c: Option[Continent]) = continent.forall(c.contains)
     def specialLanguage: Option[Language] = (language != lila.core.i18n.defaultLanguage).option(language)
 
   case class WithRounds(tour: RelayTour, rounds: List[RelayRound])

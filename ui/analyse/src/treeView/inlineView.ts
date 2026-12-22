@@ -1,4 +1,4 @@
-import type { Classes, Hooks } from 'snabbdom';
+import type { Classes } from 'snabbdom';
 
 import { isSafari } from 'lib/device';
 import { playable } from 'lib/game';
@@ -7,11 +7,11 @@ import { ops as treeOps, path as treePath } from 'lib/tree/tree';
 import type { TreeComment, TreeNode, TreePath } from 'lib/tree/types';
 import { type VNode, type LooseVNodes, hl } from 'lib/view';
 
-import type AnalyseCtrl from '../ctrl';
-import type { DiscloseState } from '../idbTree';
-import type { Conceal } from '../interfaces';
-import { authorText } from '../study/studyComments';
-import { renderMoveNodes, renderIndex } from '../view/components';
+import type AnalyseCtrl from '@/ctrl';
+import type { DiscloseState } from '@/idbTree';
+import type { Conceal } from '@/interfaces';
+import { authorText } from '@/study/studyComments';
+import { renderMoveNodes, renderIndex } from '@/view/components';
 
 export function renderInlineView(ctrl: AnalyseCtrl): VNode {
   const renderer = new InlineView(ctrl);
@@ -21,7 +21,7 @@ export function renderInlineView(ctrl: AnalyseCtrl): VNode {
     'div.tview2.tview2-inline',
     { class: { hidden: ctrl.treeView.hidden, anchor: !!parentDisclose } },
     [
-      renderer.commentNodes(parentNode),
+      renderer.commentNodes(parentNode, parentNode.comments),
       renderer.renderNodes(ctrl.visibleChildren(parentNode), {
         parentPath: '',
         parentNode,
@@ -48,51 +48,52 @@ export class InlineView {
   constructor(readonly ctrl: AnalyseCtrl) {}
 
   renderNodes([child, ...siblings]: TreeNode[], args: Args): LooseVNodes {
-    if (!child) return;
+    if (!child) return undefined;
     const { isMainline, parentDisclose } = args;
     return child.forceVariation && isMainline
       ? hl('interrupt', this.lines([child, ...siblings], args))
       : [
+          parentDisclose !== 'collapsed' && this.commentNodes(child, child.startingComments, {}),
           this.moveNode(child, args),
           parentDisclose !== 'collapsed' && [
-            this.commentNodes(child),
+            this.commentNodes(child, child.comments),
             siblings[0] && hl('interrupt', this.lines(siblings, args)),
           ],
           this.renderNodes(this.ctrl.visibleChildren(child), this.childArgs(child, args, true)),
         ];
   }
 
-  commentNodes(node: TreeNode, classes: Classes = {}): LooseVNodes[] {
-    if (!this.ctrl.showComments || !node.comments) return [];
-    return node.comments
+  commentNodes(node: TreeNode, comments: TreeComment[] | undefined, classes: Classes = {}): LooseVNodes[] {
+    if (!this.ctrl.showComments || !comments) return [];
+    return comments
       .map(comment =>
-        this.ctrl.retro?.hideComputerLine(node) && this.isLichessComment(comment)
+        this.ctrl.retro?.hideComputerLine(node) && comment.comp
           ? hl('comment', i18n.site.learnFromThisMistake)
-          : (!this.isLichessComment(comment) || this.ctrl.showStaticAnalysis()) &&
-            hl('comment', {
-              class: {
-                inaccuracy: comment.text.startsWith('Inaccuracy.'),
-                mistake: comment.text.startsWith('Mistake.'),
-                blunder: comment.text.startsWith('Blunder.'),
-                ...classes,
+          : (!comment.comp || this.ctrl.settings.showMainlineAnalysis) &&
+            hl(
+              'comment',
+              {
+                class: {
+                  inaccuracy: comment.text.startsWith('Inaccuracy.'),
+                  mistake:
+                    comment.text.startsWith('Mistake.') ||
+                    comment.text.startsWith('Checkmate is now unavoidable.'),
+                  blunder: comment.text.startsWith('Blunder.'),
+                  ...classes,
+                },
               },
-              hook: innerHTML(comment.text, text =>
-                node.comments?.[1]
-                  ? `<span class="by">${authorText(comment.by)}</span> ` + enrichText(text)
-                  : enrichText(text),
-              ),
-            }),
+              [
+                comments.length > 1 && [hl('span.by', authorText(comment.by)), ' '],
+                hl('span', { hook: innerHTML(comment.text, enrichText) }),
+              ],
+            ),
       )
       .filter(Boolean);
   }
 
-  private isLichessComment(comment: TreeComment): boolean {
-    return comment.by === 'lichess' && comment.text.endsWith(' was best.');
-  }
-
   protected lines(lines: TreeNode[], args: Args): LooseVNodes {
     const { parentDisclose, parentPath, parentNode, isMainline } = args;
-    if (!lines.length || parentDisclose === 'collapsed') return;
+    if (!lines.length || parentDisclose === 'collapsed') return undefined;
     const anchor = parentDisclose === 'expanded' && (this.inline || !isMainline);
     const lineArgs = { parentPath, parentNode, isMainline: false };
 
@@ -107,18 +108,20 @@ export class InlineView {
   }
 
   private sidelineNodes([child, ...siblings]: TreeNode[], args: Args): LooseVNodes {
-    if (!child) return;
+    if (!child) return undefined;
     const childArgs = this.childArgs(child, args, false);
+    const children = this.ctrl.visibleChildren(child);
     const sideline = [
+      this.commentNodes(child, child.startingComments, {}),
       this.moveNode(child, args),
-      this.commentNodes(child),
+      this.commentNodes(child, child.comments),
       args.parenthetical && this.lines(siblings, args),
-      this.ctrl.disclosureMode() || child.children.length < 2 || childArgs.parenthetical
-        ? this.sidelineNodes(child.children, childArgs)
-        : this.lines(child.children, childArgs),
+      this.ctrl.settings.disclosureMode || children.length < 2 || childArgs.parenthetical
+        ? this.sidelineNodes(children, childArgs)
+        : this.lines(children, childArgs),
       !args.parenthetical && this.lines(siblings, args),
     ];
-    return this.ctrl.disclosureMode() && args.parentDisclose === 'expanded'
+    return this.ctrl.settings.disclosureMode && args.parentDisclose === 'expanded'
       ? hl('interrupt', sideline)
       : sideline;
   }
@@ -134,12 +137,14 @@ export class InlineView {
   }
 
   private parenthetical(node: TreeNode): boolean {
-    const [, second, third] = node.children;
+    const [, second, third] = this.ctrl.visibleChildren(node);
     return !third && second && !treeOps.hasBranching(second, 6);
   }
 
-  protected moveNode(node: TreeNode, args: Args): LooseVNodes {
-    const { conceal, isMainline, parentPath, parentNode, parentDisclose, parenthetical } = args;
+  protected moveNode(
+    node: TreeNode,
+    { conceal, isMainline, parentPath, parentNode, parentDisclose, parenthetical }: Args,
+  ): LooseVNodes {
     const { ctrl } = this;
     const path = parentPath + node.id;
     const currentPath =
@@ -158,14 +163,17 @@ export class InlineView {
       hide: conceal === 'hide',
       active: path === ctrl.path,
       current: path === currentPath,
+      comp: Boolean(node.comp),
       nongame:
         !currentPath && !!ctrl.gamePath && treePath.contains(path, ctrl.gamePath) && path !== ctrl.gamePath,
       'context-menu': path === ctrl.contextMenuPath,
       'pending-deletion': path.startsWith(ctrl.pendingDeletionPath() || ' '),
-      'pending-copy': !!ctrl.pendingCopyPath()?.startsWith(path),
+      'pending-copy': ctrl.isPendingCopy(path, isMainline),
     };
+    const glyphs = ctrl.visibleGlyphs(node);
     const liveGlyph = ctrl.liveAnnotate?.get(path);
-    const glyphs = liveGlyph ? [liveGlyph] : node.glyphs;
+    if (liveGlyph && ctrl.settings.showLiveAnnotations && !glyphs.some(g => g.id <= this.glyphs.length))
+      glyphs.push(liveGlyph);
     if (ctrl.showMoveGlyphs()) {
       glyphs
         ?.map(g => this.glyphs[g.id - 1])
@@ -187,16 +195,19 @@ export class InlineView {
 
   protected disclosureConnector(parentPath: TreePath): LooseVNodes {
     const callback = (vnode: VNode) => this.connectToDisclosureBtn(vnode, parentPath);
-    const hook: Hooks = { insert: callback, update: v => setTimeout(() => callback(v)) };
     return (
-      this.ctrl.disclosureMode() &&
-      hl('div.disclosure-connector', { hook }, hl('div.disclosure-connector.riser'))
+      this.ctrl.settings.disclosureMode &&
+      hl(
+        'div.disclosure-connector',
+        { hook: { insert: callback, update: v => setTimeout(() => callback(v)) } },
+        hl('div.disclosure-connector.riser'),
+      )
     );
   }
 
   private disclosureBtn(node: TreeNode, path: TreePath): LooseVNodes {
     return (
-      this.ctrl.disclosureMode() &&
+      this.ctrl.settings.disclosureMode &&
       hl('a.disclosure', {
         class: { expanded: !node.collapsed },
         attrs: { 'data-path': path },

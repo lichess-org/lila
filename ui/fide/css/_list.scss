@@ -5,6 +5,18 @@
     font-weight: bold;
   }
 
+  .fide-players-table {
+    text-align: center;
+
+    .player-intro-td {
+      text-align: left;
+    }
+
+    .fide-player__follow {
+      margin: auto;
+    }
+  }
+
   &__search {
     &-form {
       flex: 2 1 auto;
@@ -47,7 +59,7 @@
       &.active {
         font-weight: bold;
         color: $c-brag;
-        background: $m-brag--fade-85;
+        background: rgb(from $c-brag r g b / calc(alpha * 0.15));
       }
     }
   }

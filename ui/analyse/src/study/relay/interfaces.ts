@@ -9,6 +9,7 @@ export interface RelayData {
   isSubscribed?: boolean; // undefined if anon
   videoUrls?: [string, string];
   pinned?: { name: string; redirect: string; text?: string };
+  extraStreams?: string[]; // names; selected with ?embed=xs:<index>
   note?: string;
   lcc?: boolean;
   delayedUntil?: number;
@@ -24,12 +25,13 @@ export interface Photo {
 }
 
 export interface RelayGroup {
-  id: string;
+  id: GroupId;
   slug: string;
   name: string;
   tours: RelayTourPreview[];
 }
 
+export type GroupId = string;
 export type TourId = string;
 export type RoundId = string;
 
@@ -52,7 +54,7 @@ export interface RelayRound {
   name: string;
   slug: string;
   url: string;
-  finished?: boolean;
+  finishedAt?: number;
   ongoing?: boolean;
   startsAt?: number;
   startsAfterPrevious?: boolean;

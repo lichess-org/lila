@@ -3,17 +3,16 @@ package lila.security
 import com.softwaremill.tagging.*
 import play.api.data.*
 import play.api.i18n.Lang
-import play.api.mvc.{ Request, RequestHeader }
+import play.api.mvc.Request
 import scalalib.cache.ExpireSetMemo
 
 import lila.common.HTTPRequest
-import lila.core.config.NetConfig
 import lila.core.email.UserIdOrEmail
 import lila.core.net.{ ApiVersion, IpAddress, ValidReferrer }
 import lila.core.security.IsProxy
 import lila.memo.{ RateLimit, SettingStore }
-import lila.security.SecurityForm.SignupData
 import lila.oauth.Protocol.ClientId
+import lila.security.SecurityForm.SignupData
 
 final class Signup(
     store: SessionStore,
@@ -29,8 +28,7 @@ final class Signup(
     disposableEmailAttempt: DisposableEmailAttempt,
     verifyMail: VerifyMail,
     pwnedApi: PwnedApi,
-    cacheApi: lila.memo.CacheApi,
-    netConfig: NetConfig
+    cacheApi: lila.memo.CacheApi
 )(using Executor, lila.core.config.RateLimit):
 
   private enum MustConfirmEmail(val value: Boolean):
@@ -49,14 +47,14 @@ final class Signup(
         data: SignupData,
         suspIp: Boolean,
         simpleSignup: Option[lila.oauth.OAuthSignedClient.SimpleSignup]
-    )(using req: RequestHeader): Fu[MustConfirmEmail] =
+    )(using req: Req): Fu[MustConfirmEmail] =
       if !canSendEmails.get() then fuccess(NoCantSend)
       else if simpleSignup.exists(_.email == data.email) then fuccess(NoSimpleSignup)
       else
         val ip = HTTPRequest.ipAddress(req)
         store.recentByIpExists(ip, 7.days).flatMap { ipExists =>
           if ipExists then fuccess(YesBecauseIpExists)
-          else if UserAgentParser.trust.isSuspicious(req) then fuccess(YesBecauseUA)
+          else if UserAgentParser.trust.isSuspicious then fuccess(YesBecauseUA)
           else
             data.fingerPrint.fold[Fu[MustConfirmEmail]](fuccess(YesBecausePrintMissing)): fp =>
               store
@@ -162,7 +160,7 @@ final class Signup(
       fingerPrint: Option[FingerPrint],
       apiVersion: Option[ApiVersion],
       pwned: IsPwned
-  )(user: User)(using RequestHeader, Lang, Option[ValidReferrer]): Fu[Signup.Result] =
+  )(user: User)(using Req, Lang, Option[ValidReferrer]): Fu[Signup.Result] =
     store.deletePreviousSessions(user) >> {
       if mustConfirm.value then
         emailConfirm.send(user, email) >> {
@@ -204,18 +202,17 @@ final class Signup(
 
   private def signupRateLimit(id: UserId, suspIp: Boolean)(
       f: => Fu[Signup.Result]
-  )(using req: RequestHeader): Fu[Signup.Result] =
+  )(using req: Req): Fu[Signup.Result] =
     val ipCost = if suspIp then 2 else 1
     passwordHasher
       .rateLimit[Signup.Result](
         rateLimitDefault,
-        enforce = netConfig.rateLimit,
         ipCost = ipCost
       )(id.into(UserIdOrEmail), req): _ =>
         signupRateLimitPerIP(HTTPRequest.ipAddress(req), rateLimitDefault, cost = ipCost)(f)
 
   private def logSignup(
-      req: RequestHeader,
+      req: Req,
       user: User,
       email: EmailAddress,
       fingerPrint: Option[FingerPrint],
@@ -238,7 +235,7 @@ final class Signup(
     then authLog(UserStr(username), email, "Signup with unacceptable email")
 
   private def authLog(user: UserStr, email: String, msg: String) =
-    lila.log("auth").info(s"$user $email $msg")
+    loggerAuth.info(s"$user $email $msg")
 
 object Signup:
 

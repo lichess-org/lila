@@ -6,7 +6,7 @@
   <string name="moveKnightToC3">Flyt springer til c3</string>
   <string name="kingsideCastle">Kort rokade</string>
   <string name="queensideCastle">Lang rokade</string>
-  <string name="promoteC8ToQueen">Forfrem c8 til dronning</string>
+  <string name="promoteC8ToQueen">Forvandl c8 til dronning</string>
   <string name="dropARookAtB4">Indsæt et tårn på b4 (kun Crazyhouse-variant)</string>
   <string name="offerOrAcceptDraw">Tilbyd eller acceptér remis</string>
   <string name="readOutClocks">Oplæsning af ure</string>

@@ -28,7 +28,6 @@
   <string name="searchByUsername">ଉପଭୋକ୍ତାଙ୍କ ନା‍ଁ ଦ୍ୱାରା ସନ୍ଧାନ</string>
   <string name="spectator">ଦର୍ଶକ</string>
   <string name="contributor">ଯୋଗଦାନକାରୀ</string>
-  <string name="kick">ବାହାର କର</string>
   <string name="leaveTheStudy">ଅଧ୍ୟୟନ ଛାଡ଼ି ଦିଅନ୍ତୁ</string>
   <string name="youAreNowAContributor">ଆପଣ ବର୍ତ୍ତମାନ ଜଣେ ଯୋଗଦାନକାରୀ</string>
   <string name="youAreNowASpectator">ଆପଣ ବର୍ତ୍ତମାନ ଜଣେ ଦର୍ଶକ</string>
@@ -70,8 +69,6 @@
   <string name="noLetPeopleBrowseFreely">ନା: ଲୋକଙ୍କୁ ମୁକ୍ତ ଭାବରେ ବ୍ରାଉଜ୍ କରିବାକୁ ଦିଅନ୍ତୁ</string>
   <string name="start">ଆରମ୍ଭ କର</string>
   <string name="whereDoYouWantToStudyThat">ଆପଣ ଏହାକୁ କେଉଁଠାରେ ଅଧ୍ୟୟନ କରିବାକୁ ଚାହାଁନ୍ତି?</string>
-  <string name="mistake">ଭୁଲ</string>
-  <string name="blunder">ଗମ୍ଭୀର ଭୁଲ</string>
   <string name="whiteIsWinning">ଧଳା ଜିତୁଛି</string>
   <string name="blackIsWinning">କଳା ଜିତୁଛି</string>
   <string name="development" comment="development&#10;Used in studies - shows that the player made a developing move (e.g. pushing pawns to open their bishops in the opening).">ବିକାଶ</string>

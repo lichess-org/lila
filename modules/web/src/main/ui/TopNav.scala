@@ -2,8 +2,9 @@ package lila.web
 package ui
 
 import scalalib.model.Days
+
 import lila.ui.*
-import ScalatagsTemplate.{ *, given }
+import lila.ui.ScalatagsTemplate.{ *, given }
 
 final class TopNav(helpers: Helpers):
   import helpers.{ *, given }
@@ -30,7 +31,7 @@ final class TopNav(helpers: Helpers):
               a(href := langHref(routes.Swiss.home))(trans.swiss.swissTournaments()),
               a(href := langHref(routes.Simul.home))(trans.site.simultaneousExhibitions()),
               hasDgt.option(a(href := routes.DgtCtrl.index)(trans.dgt.dgtBoard())),
-              (ctx.kid.no && !ctx.me.exists(_.isPatron)).option:
+              (ctx.kid.no && !ctx.userIs(_.isPatron)).option:
                 a(cls := "community-patron mobile-only", href := routes.Plan.index())(trans.patron.donate())
             )
         )
@@ -55,7 +56,7 @@ final class TopNav(helpers: Helpers):
           Option.when(ctx.noBot):
             frag(
               a(href := langHref(routes.Learn.index))(trans.site.chessBasics()),
-              a(href := routes.Practice.index)(trans.site.practice()),
+              a(href := langHref(routes.Practice.index))(trans.site.practice()),
               a(href := langHref(routes.Coordinate.home))(trans.coordinates.coordinates())
             )
           ,
@@ -85,7 +86,7 @@ final class TopNav(helpers: Helpers):
           a(href := routes.Team.home())(trans.team.teams()),
           ctx.kid.no.option(a(href := routes.ForumCateg.index)(trans.site.forum())),
           ctx.kid.no.option(a(href := langHref(routes.Ublog.communityAll()))(trans.site.blog())),
-          (ctx.kid.no && ctx.me.exists(_.isPatron))
+          (ctx.kid.no && ctx.userIs(_.isPatron))
             .option(a(cls := "community-patron", href := routes.Plan.index())(trans.patron.donate()))
         )
       ),

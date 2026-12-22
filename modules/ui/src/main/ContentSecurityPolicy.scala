@@ -22,13 +22,6 @@ case class ContentSecurityPolicy(
 
   def withExternalEngine(url: String) = copy(connectSrc = url :: connectSrc)
 
-  def withTwitter =
-    copy(
-      scriptSrc = "https://platform.twitter.com" :: "https://*.twimg.com" :: scriptSrc,
-      frameSrc = "https://twitter.com" :: "https://platform.twitter.com" :: frameSrc,
-      styleSrc = "https://platform.twitter.com" :: styleSrc
-    )
-
   def withGoogleForm = copy(frameSrc = "https://docs.google.com" :: frameSrc)
 
   def withTurnstile = copy(
@@ -36,7 +29,11 @@ case class ContentSecurityPolicy(
     frameSrc = "https://challenges.cloudflare.com" :: frameSrc
   )
 
-  def withPeer = copy(connectSrc = "wss://0.peerjs.com" :: connectSrc)
+  def withPayments = copy(
+    connectSrc = "https://*.stripe.com" :: "https://*.paypal.com" :: connectSrc,
+    scriptSrc = "https://*.stripe.com" :: "https://*.paypal.com" :: scriptSrc,
+    frameSrc = "https://*.stripe.com" :: "https://*.paypal.com" :: frameSrc
+  )
 
   def withAnyWs = copy(connectSrc = "ws:" :: "wss:" :: connectSrc)
 

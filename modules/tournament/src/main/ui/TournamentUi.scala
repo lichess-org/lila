@@ -1,12 +1,13 @@
 package lila.tournament
 package ui
 
+import play.api.i18n.Lang
+
+import lila.common.ClientName
 import lila.core.i18n.Translate
 import lila.rating.PerfType
 import lila.ui.*
-
-import ScalatagsTemplate.{ *, given }
-import play.api.i18n.Lang
+import lila.ui.ScalatagsTemplate.{ *, given }
 
 final class TournamentUi(helpers: Helpers)(getTourName: GetTourName):
   import helpers.{ *, given }
@@ -58,7 +59,7 @@ final class TournamentUi(helpers: Helpers)(getTourName: GetTourName):
         a(href := routes.Tournament.home)(trans.site.returnToTournamentsHomepage())
       )
 
-  def enterable(tours: List[Tournament])(using Context) =
+  def enterable(tours: List[Tournament])(using Translate) =
     table(cls := "tournaments")(
       tours.map: tour =>
         val visiblePlayers = (tour.nbPlayers >= 10).option(tour.nbPlayers)
@@ -94,17 +95,21 @@ final class TournamentUi(helpers: Helpers)(getTourName: GetTourName):
       href := routes.Tournament.show(tour.id).url
     )(tour.name())
 
-  def tournamentLink(tourId: TourId)(using Translate): Tag =
+  def tournamentLink(tourId: TourId)(using Translate, ClientName): Tag =
     a(
       dataIcon := Icon.Trophy.value,
       cls := "text",
       href := routes.Tournament.show(tourId).url
     )(tournamentIdToName(tourId))
 
-  def tournamentIdToName(id: TourId)(using Lang): String =
-    getTourName.sync(id).getOrElse(s"Tournament #$id")
+  def tournamentIdToName(id: TourId)(using Lang)(using client: ClientName): String =
+    client.isHuman.so(getTourName.sync(id)).getOrElse(s"Tournament #$id")
 
-  def teamTournamentRow(t: Tournament)(using Translate) =
+  def teamTournamentRow(myTeams: Option[Set[TeamId]])(t: Tournament)(using Translate) =
+    val when =
+      if t.isEnterable && t.startsAt.isBeforeNow
+      then trans.site.eventInProgress()
+      else momentFromNowOnce(t.startsAt)
     tr(cls := List("enterable" -> t.isEnterable, "soon" -> t.isNowOrSoon))(
       td(cls := "icon")(iconTag(tournamentIcon(t))),
       td(cls := "header")(
@@ -125,11 +130,11 @@ final class TournamentUi(helpers: Helpers)(getTourName: GetTourName):
       td(cls := "infos")(
         t.teamBattle.fold(trans.team.innerTeam()): battle =>
           trans.team.battleOfNbTeams.plural(battle.teams.size, battle.teams.size.localize),
-        br,
-        if t.isEnterable && t.startsAt.isBeforeNow then trans.site.eventInProgress()
-        else momentFromNowOnce(t.startsAt)
+        myTeams.flatMap(t.selectTeam) match
+          case None => frag(br, when)
+          case Some(team) => frag(" ", when, br, teamLink(team))
       ),
-      td(cls := "text", dataIcon := Icon.User)(t.nbPlayers.localize)
+      td(cls := "players text", dataIcon := Icon.User)(t.nbPlayers.localize)
     )
 
   object scheduledTournamentNameShortHtml:

@@ -1,14 +1,14 @@
 package lila.web
 package ui
 
-import play.api.mvc.RequestHeader
+import play.api.libs.json.Json
 
+import lila.common.Json.given
 import lila.core.i18n.{ I18nKey as trans, Translate }
 import lila.ui.*
+import lila.ui.ScalatagsTemplate.{ *, given }
 
-import ScalatagsTemplate.{ *, given }
-
-def mobileRedirect(using req: RequestHeader)(using Translate) =
+def mobileRedirect(using req: Req)(using Translate) =
   val callbackUrl = "org.lichess.mobile://login-callback" + req.rawQueryString.nonEmptyOption.so("?" + _)
   Page(trans.app.returningToApp.txt()).i18n(_.app):
     main(cls := "page-small box box-pad")(
@@ -19,7 +19,7 @@ def mobileRedirect(using req: RequestHeader)(using Translate) =
       a(href := callbackUrl, cls := "button")(trans.app.openTheApp())
     )
 
-def mobile(helpers: Helpers)(renderedCmsPage: Frag)(using Translate) =
+def mobile(helpers: Helpers)(using Translate) =
   import helpers.*
 
   val appleStoreButton = raw:
@@ -29,7 +29,7 @@ def mobile(helpers: Helpers)(renderedCmsPage: Frag)(using Translate) =
     <img alt="${trans.app.downloadOnAppleAppStore.txt()}"
     width="172"
     height="50"
-    src="${assetUrl("images/mobile/apple-store.svg")}" />
+    src="${assetPath("images/mobile/apple-store.svg")}" />
   </a>
   """
 
@@ -40,7 +40,7 @@ def mobile(helpers: Helpers)(renderedCmsPage: Frag)(using Translate) =
     <img alt="${trans.app.downloadOnGooglePlay.txt()}"
     width="172"
     height="50"
-    src="${assetUrl("images/mobile/google-play.webp")}" />
+    src="${assetPath("images/mobile/google-play.webp")}" />
   </a>
   """
 
@@ -51,14 +51,32 @@ def mobile(helpers: Helpers)(renderedCmsPage: Frag)(using Translate) =
     <img alt="${trans.app.downloadOnFdroid.txt()}"
     width="172"
     height="50"
-    src="${assetUrl("images/mobile/fdroid.svg")}" />
+    src="${assetPath("images/mobile/fdroid.svg")}" />
   </a>
   """
+
+  val appStructuredData = lila.ui.bits.structuredData("MobileApplication"):
+    def storeOffer(name: String, url: Url) =
+      Json.obj("@type" -> "Offer", "name" -> name, "url" -> url, "price" -> 0)
+    Json.obj(
+      "name" -> "Lichess",
+      "operatingSystem" -> "Android, iOS",
+      "applicationCategory" -> "GameApplication",
+      "url" -> routeUrl(routes.Main.app),
+      "releaseNotes" -> "https://github.com/lichess-org/mobile/releases",
+      "screenshot" -> assetFullUrl("images/mobile/lichess-mobile-screen.webp"),
+      "offers" -> List(
+        storeOffer("Google Play", StaticContent.mobileAndroidUrl),
+        storeOffer("F-Droid", StaticContent.mobileFdroidUrl),
+        storeOffer("App Store", StaticContent.mobileIosUrl)
+      )
+    )
 
   Page(trans.app.lichessMobileApp.txt())
     .i18n(_.app)
     .js(Esm("bits.qrcode"))
     .css("bits.mobile")
+    .headAppend(appStructuredData)
     .hrefLangs(lila.ui.LangPath(routes.Main.app)):
       main(
         div(cls := "mobile page-small box box-pad")(
@@ -70,7 +88,28 @@ def mobile(helpers: Helpers)(renderedCmsPage: Frag)(using Translate) =
                 fdroidButton,
                 appleStoreButton
               ),
-              renderedCmsPage,
+              h2(id := "as-free-as-lichess")(trans.app.asFreeAsLichess()),
+              ul(
+                li(trans.app.builtForTheLoveOfChessNotMoney()),
+                li(trans.site.everybodyGetsAllFeaturesForFree()),
+                li(trans.app.noAdsNoTracking()),
+                li(
+                  a(href := "https://github.com/lichess-org/mobile", target := "_blank")(
+                    trans.app.entirelyOpenSource()
+                  )
+                )
+              ),
+              h2(id := "fully-featured")(trans.app.fullyFeatured()),
+              ul(
+                li(trans.app.phoneAndTablet()),
+                li(trans.app.bulletBlitzClassicalVariants()),
+                li(trans.app.correspondenceChess()),
+                li(trans.app.unlimitedPuzzles()),
+                li(trans.site.tournaments()),
+                li(trans.broadcast.broadcasts()),
+                li(trans.app.gameAnalysis()),
+                li(trans.site.availableInNbLanguages.plural(100, "100+"))
+              ),
               qrcode(routeUrl(routes.Main.redirectToAppStore), 300),
               div(
                 trans.app.viewAllReleases(
@@ -84,7 +123,7 @@ def mobile(helpers: Helpers)(renderedCmsPage: Frag)(using Translate) =
                   widthA := "358",
                   heightA := "766",
                   cls := "mobile-playing",
-                  src := assetUrl("images/mobile/lichess-mobile-screen.webp"),
+                  src := assetPath("images/mobile/lichess-mobile-screen.webp"),
                   alt := trans.app.lichessMobileScreen.txt()
                 )
             )

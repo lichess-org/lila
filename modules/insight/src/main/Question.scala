@@ -1,5 +1,7 @@
 package lila.insight
 
+import lila.core.perm.Granter
+
 case class Question[X](
     dimension: InsightDimension[X],
     metric: InsightMetric,
@@ -10,6 +12,12 @@ case class Question[X](
   def withMetric(m: InsightMetric) = copy(metric = m)
 
   def monKey = s"${dimension.key}_${metric.key}"
+
+  def canAsk(using Option[Me]) = {
+    !InsightDimension.requiresViewBlurs(dimension) &&
+    !InsightMetric.requiresViewBlurs(metric) &&
+    !filters.exists(f => InsightDimension.requiresViewBlurs(f.dimension))
+  } || Granter.opt(_.ViewBlurs)
 
 case class Filter[A](
     dimension: InsightDimension[A],

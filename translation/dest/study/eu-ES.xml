@@ -33,22 +33,21 @@
   </plurals>
   <string name="inviteToTheStudy">Azterlanera gonbidatu</string>
   <string name="pleaseOnlyInvitePeopleYouKnow">Ezagutzen duzun eta benetan azterlanean interesa duen jendea gonbidatu bakarrik.</string>
-  <string name="searchByUsername">Erabiltzaile izenaren arabera bilatu</string>
+  <string name="searchByUsername">Erabiltzaile-izenaren arabera bilatu</string>
   <string name="spectator">Ikuslea</string>
   <string name="contributor">Laguntzailea</string>
-  <string name="kick">Kanporatu</string>
+  <string name="remove">Kendu</string>
   <string name="leaveTheStudy">Azterlana utzi</string>
   <string name="youAreNowAContributor">Laguntzailea zara orain</string>
   <string name="youAreNowASpectator">Ikuslea zara orain</string>
   <string name="pgnTags">PGN etiketak</string>
-  <string name="like">Datsegit</string>
+  <string name="like">Atsegin dut</string>
   <string name="newTag">Etiketa berria</string>
   <string name="commentThisPosition">Posizio hau komentatu</string>
   <string name="commentThisMove">Jokaldi hau komentatu</string>
   <string name="annotateWithGlyphs">Ikonoekin komentatu</string>
   <string name="theChapterIsTooShortToBeAnalysed">Komentatzeko laburregia da kapitulua.</string>
   <string name="onlyContributorsCanRequestAnalysis">Azterlanaren laguntzaileek bakarrik eskatu dezakete ordenagailu bidezko analisia.</string>
-  <string name="getAFullComputerAnalysis">Linea nagusiaren ordenagailu bidezko analisia lortu.</string>
   <string name="makeSureTheChapterIsComplete">Ziurtatu kapitulua guztiz osatu duzula. Analisia behin bakarrik eskatu dezakezu.</string>
   <string name="allSyncMembersRemainOnTheSamePosition">Kide sinkronizatu guztiak posizio berean jarraitzen dute</string>
   <string name="shareChanges">Aldaketak ikusleekin partekatu eta zerbitzarian gorde</string>
@@ -65,10 +64,10 @@
   <string name="downloadGame">Partida deskargatu</string>
   <string name="studyUrl">Azterlanaren helbidea</string>
   <string name="currentChapterUrl">Uneko kapituluaren helbidea</string>
-  <string name="youCanPasteThisInTheForumToEmbed">Hau foroan itsatsi dezakezu</string>
+  <string name="pasteToEmbedChapterInForumOrBlog" comment="youCanPasteThisInTheForumToEmbed&#10;&#10;The thing you are pasting is a link to a study. This will make it appear in the correct section as well.&#10;&#10;Please note this used to say &quot;in the forum to embed&quot;. It was then changed to include &quot;or a Lichess Blog&quot;. A further update was made to say &quot;or your Lichess blog&quot;, since you can only create blog posts as an individual.">Foroan edo Lichess blogean itsatsi dezakezu hau kapitulua txertatzeko.</string>
   <string name="startAtInitialPosition">Hasierako posizioan hasi</string>
   <string name="startAtX">Hemen asi %s</string>
-  <string name="embedInYourWebsite">Zure webgunean itsatsi</string>
+  <string name="embedInYourWebsite">Zure webgunean txertatu</string>
   <string name="readMoreAboutEmbedding">Itsasteari buruz gehiago irakurri</string>
   <string name="onlyPublicStudiesCanBeEmbedded">Azterlan publikoak bakarrik txertatu daitezke beste webguneetan!</string>
   <string name="open">Ireki</string>
@@ -101,8 +100,12 @@
   <string name="loadAGameFromPgn">Partida PGN batetik kargatu</string>
   <string name="automatic">Automatikoa</string>
   <plurals name="pasteYourPgnTextHereUpToNbGames" comment="It is possible to create multiple chapters in one go. Please try to convey this using a short translation.">
-    <item quantity="one">Itsatsi hemen zure PGNa, gehienez partida %s</item>
-    <item quantity="other">Itsatsi hemen zure PGNa, gehienez %s partida</item>
+    <item quantity="one">Itsatsi zure PGN testua hemen, gehienez partida %s.</item>
+    <item quantity="other">Itsatsi partidak PGN testu gisa hemen. Partida bakoitzeko kapitulu berri bat sortzen da. Azterlanak gehienez %s kapitulu izan ditzake.</item>
+  </plurals>
+  <plurals name="onlyFirstNbGamesCanBeImported">
+    <item quantity="one">Lehenengo partida inportatu daiteke bakarrik. Sortu azterlan bat gainontzekoak inportatzeko.</item>
+    <item quantity="other">Lehenengo %s partidak inportatu daitezke bakarrik. Sortu azterlan bat gainontzekoak inportatzeko.</item>
   </plurals>
   <string name="urlOfTheGame">Partidaren URLa</string>
   <string name="createChapter">Kapitulua sortu</string>
@@ -123,16 +126,13 @@
   <string name="noLetPeopleBrowseFreely">Ez: erabiltzaileei nahi dutena egiten utzi</string>
   <string name="pinnedStudyComment">Azterlanaren iltzatutako iruzkina</string>
   <string name="start">Hasi</string>
-  <string name="save">Gorde</string>
   <string name="clearChat">Txata garbitu</string>
   <string name="deleteTheStudyChatHistory">Azterlaneko txata ezabatu? Ez dago atzera egiterik!</string>
   <string name="deleteStudy">Azterlana ezabatu</string>
   <string name="confirmDeleteStudy" comment="%s is replaced with the name of the study">Azterlan osoa ezabatu? Ez dago atzera egiterik! Idatzi azterlanaren izena baieztapena emateko: %s</string>
   <string name="whereDoYouWantToStudyThat">Non nahi duzu hori aztertu?</string>
   <string name="goodMove">Jokaldi ona</string>
-  <string name="mistake">Akatsa</string>
   <string name="brilliantMove">Jokaldi bikaina</string>
-  <string name="blunder">Akats larria</string>
   <string name="interestingMove">Jokaldi interesgarria</string>
   <string name="dubiousMove" comment="dubiousMove&#10;A questionable move.">Zalantzazko jokaldia</string>
   <string name="onlyMove" comment="onlyMove&#10;The only possible move. This is a label that can be placed in a study of a past game. It may not technically be the only move, but the only feasible one.">Jokaldi bakarra</string>
@@ -151,7 +151,7 @@
   <string name="attack" comment="attack&#10;A label that can be applied to a position in a Lichess study. Noun.">Erasoa</string>
   <string name="counterplay" comment="counterplay&#10;A label that can be applied to a position in a Lichess study. Noun.&#10;&#10;Generally describes a defending player who is under attack, and makes an attacking move elsewhere.">Kontraerasoa</string>
   <string name="timeTrouble" comment="timeTrouble&#10;A label that can be applied to a position in a Lichess study. Noun. Indicates that a player had little time to think and make this move (clock was running low).">Denbora-arazoak</string>
-  <string name="withCompensation" comment="withCompensation&#10;&#10;Compensation is the short-term positional advantage a player has in exchange for typically material disadvantage. Short term advantages involve initiative and attack.&#10;https://en.wikipedia.org/wiki/Compensation_(chess)">Konepntsazioarekin</string>
+  <string name="withCompensation" comment="withCompensation&#10;&#10;Compensation is the short-term positional advantage a player has in exchange for typically material disadvantage. Short term advantages involve initiative and attack.&#10;https://en.wikipedia.org/wiki/Compensation_(chess)">Konpentsazioarekin</string>
   <string name="withTheIdea" comment="withTheIdea&#10;A label that can be applied to a position in a Lichess study. Noun.&#10;&#10;Shows that the player was following the theory around an opening, even after the initial opening moves.">Ideiarekin</string>
   <string name="nextChapter">Hurrengo kapitulua</string>
   <string name="prevChapter">Aurreko kapitulua</string>
@@ -167,12 +167,12 @@
   <string name="perPage">%s orrialde bakoitzean</string>
   <string name="getTheTour">Laguntzarik behar? Etorri gurekin!</string>
   <string name="welcomeToLichessStudyTitle">Ongi etorri Lichess Study-ra!</string>
-  <string name="welcomeToLichessStudyText">Hau partekatutako analisi taula bat da.&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;Erabili partidak analizatu edo komentatzeko,&lt;br&gt;&lt;br&gt;&lt;br&gt;eztabaidatu posizioak lagunekin,&lt;br&gt;&lt;br&gt;eta erabili xake klaseetan!&lt;br&gt;&lt;br&gt;&lt;br&gt;&lt;br&gt;Tresna ahaltsua da, hartu denbora bat nola dabilen ikasteko.</string>
+  <string name="welcomeToLichessStudyText">Hau partekatutako analisi taula bat da.&lt;br&gt;&lt;br&gt;Erabili partidak analizatu edo komentatzeko,&lt;br&gt;eztabaidatu posizioak lagunekin,&lt;br&gt;eta erabili xake klaseetan!&lt;br&gt;&lt;br&gt;Tresna ahaltsua da, hartu denbora bat nola dabilen ikasteko.</string>
   <string name="sharedAndSaveTitle" comment="As in: shared with other members and saved to database">Partekatuta eta gordeta</string>
   <string name="sharedAndSavedText">Beste kide batzuk zure jokaldiak denbora errealean ikusi ditzakete!&lt;br&gt;Gainera, dena betiko gordetzen da.</string>
   <string name="studyMembersTitle">Azterlanaren kideak</string>
   <string name="studyMembersText" comment="%1$s and %2$s are icons that will added at runtime">%1$s Ikusleek zure azterlanak ikusi eta txatean komentatu dezakete.&lt;br&gt;&lt;br&gt;%2$s Laguntzaileek jokaldiak egin eta azterlana eguneratu dezakete.</string>
-  <string name="addMembersText" comment="%s is an icon that will added at runtime">Egin klik %s botoina. &lt;br&gt;Gero erabaki nork lagundu dezakeen.</string>
+  <string name="addMembersText" comment="%s is an icon that will added at runtime">Egin klik %s botoia. &lt;br&gt;Gero erabaki nork lagundu dezakeen.</string>
   <string name="studyChaptersTitle">Azterlanaren kapituluak</string>
   <string name="studyChaptersText">Azterlan batek kapitulu bat baino gehiago eduki ditzake.&lt;br&gt;Kapitulu bakoitzak hasierako posizio eta jokaldi-zuhaitz ezberdina du.</string>
   <string name="commentPositionTitle">Posizio bat komentatu</string>
@@ -180,23 +180,30 @@
   <string name="annotatePositionTitle">Iruzkindu posizioa</string>
   <string name="annotatePositionText">Egin klik !? botoian, edo jokaldi zerrendan.&lt;br&gt;Iruzkinen ikonoak partekatu eta gorde egiten dira.</string>
   <string name="conclusionTitle">Eskerrik asko zure denboragatik</string>
-  <string name="conclusionText">Zure &lt;a href=\'/study/mine/hot\'&gt;aurreko azterlanak&lt;/a&gt; zure profilean ikusi ditzakezu.&lt;br&gt;Gainera &lt;a href=\'//lichess.org/blog/V0KrLSkAAMo3hsi4/study-chess-the-lichess-way\'&gt;azterlanei buruzko blogeko artikulu bat&lt;/a&gt; ere badago.&lt;br&gt;Erabiltzaile ahaltsuek \"?\" sakatu dezakete beste lasterbide batzuk ikusteko.</string>
+  <string name="conclusionText">Zure &lt;a href=\'/study/mine/hot\'&gt;aurreko azterlanak&lt;/a&gt; zure profilean ikusi ditzakezu.&lt;br&gt;Gainera &lt;a href=\'//lichess.org/blog/V0KrLSkAAMo3hsi4/study-chess-the-lichess-way\'&gt;azterlanei buruzko blogeko artikulu bat&lt;/a&gt; ere badago.&lt;br&gt;Erabiltzaile ahaltsuek \"?\" sakatu dezakete beste lasterbide batzuk ikusteko.&lt;br&gt;Ondo pasa!</string>
   <string name="createChapterTitle">Azterlan kapitulu berri bat sortu dezagun</string>
   <string name="createChapterText">Azterlan batek hainbat kapitulu izan ditzake.&lt;br&gt;Kapitulu bakoitzak bere jokaldi zuhaitza du,&lt;br&gt;eta hainbat eratan sortu daiteke.</string>
   <string name="fromInitialPositionTitle">Hasierako posiziotik aurrera</string>
   <string name="fromInitialPositionText">Partida berri baterako taularen ezarpenak.&lt;br&gt;Adibidez irekierak aztertzeko.</string>
   <string name="customPositionTitle">Posizio pertsonalizatua</string>
   <string name="customPositionText">Konfiguratu taula zuk nahi duzun moduan.&lt;br&gt;Adibidez finalak aztertzeko.</string>
-  <string name="loadExistingLichessGameTitle">Kargatu Lichess-en dagoen partida bat</string>
-  <string name="loadExistingLichessGameText">Itsatsi lichesseko partida batn URLa&lt;br&gt;(adibidez lichess.org/7fHIU0XI)&lt;br&gt;partidaren jokaldiak kapituluan kargatzeko.</string>
+  <string name="loadGameFromTheWebTitle">Kargatu partida bat webetik</string>
+  <string name="loadGameFromTheWebText" comment="The special text tags must be retained in exact order, for example &amp;lt;br&amp;gt; must stay exactly as-is. You do not need to add spaces or new lines before or after them.&#10;&#10;Note that &quot;br&quot; in particular means &quot;line break&quot;. In other words, it will start a new line in the final text.">Itsatsi partida baten URLa&lt;br&gt;(adibidez lichess.org/game/7fHIU0XI)&lt;br&gt;kapituluan partidaren jokaldiak kargatzeko.</string>
   <string name="fromFenStringTitle">FEN kate batetik</string>
-  <string name="fromFenStringText">Itsatsu FEN formatuko posizio bat&lt;i&gt;4k3/4rb2/8/7p/8/5Q2/1PP5/1K6 w&lt;/i&gt;&lt;br&gt;kapitulua posizio batetik hasteko.</string>
+  <string name="fromFenStringText">Itsatsi FEN formatuko posizio bat&lt;br&gt;&lt;i&gt;4k3/4rb2/8/7p/8/5Q2/1PP5/1K6 w&lt;/i&gt;&lt;br&gt;kapitulua posizio batetik hasteko.</string>
   <string name="fromPgnGameTitle">PGN partida batetik</string>
-  <string name="fromPgnGameText">Itsatsu PGN formatuan dagoen partida bat&lt;br&gt;bertatik jokaldiak, komentarioak eta barianteak kapitulura kargatzeko.</string>
+  <string name="fromPgnGameText">Itsatsi PGN formatuan dagoen partida bat&lt;br&gt;bertatik jokaldiak, komentarioak eta aldaerak kapitulura kargatzeko.</string>
   <string name="variantsAreSupportedTitle">Azterlanetan aldaerak erabili daitezke</string>
-  <string name="variantsAreSupportedText">Bai, Crazyhouse&lt;br&gt; eta Lichess bariante guztiak aztertu ditzazkezu!</string>
+  <string name="variantsAreSupportedText">Bai, Crazyhouse&lt;br&gt; eta Lichess aldaera guztiak aztertu ditzakezu!</string>
   <string name="chapterConclusionText">Kapituluak betirako gordetzen dira.&lt;br&gt;Ondo pasa zure xake edukiak antolatzen!</string>
   <string name="doubleDefeat">Porrot bikoitza</string>
   <string name="blackDefeatWhiteCanNotWin">Beltzaren porrota, baina Zuriak ezin du irabazi</string>
   <string name="whiteDefeatBlackCanNotWin">Zuriaren porrota, baina Beltzak ezin du irabazi</string>
+  <string name="analysisEditor">Analisien editorea</string>
+  <string name="clearLocal">Garbitu analisi lokala?</string>
+  <string name="clearPublished">Garbitu argitaratutako analisiak?</string>
+  <string name="requestAServerAnalysis">Eskatu zerbitzariaren analisia</string>
+  <string name="analyzeOnYourDevice">Analizatu zure gailuan</string>
+  <string name="searchChapters">Bilatu kapituluak</string>
+  <string name="searchGames">Bilatu partidak</string>
 </resources>

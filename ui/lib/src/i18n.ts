@@ -11,7 +11,6 @@ const commonDateFormatter = new Intl.DateTimeFormat(displayLocale, {
   hour: 'numeric',
   minute: 'numeric',
 });
-
 export const commonDateFormat: (d?: Date | number) => string = commonDateFormatter.format;
 
 export const timeago: (d: DateLike) => string = (date: DateLike) =>
@@ -60,7 +59,7 @@ const getNumberFormatter = (): Intl.NumberFormat | null => {
 
 export const numberFormat = (n: number): string => {
   const nf = getNumberFormatter();
-  return nf ? nf.format(n) : '' + n;
+  return nf ? nf.format(n) : String(n);
 };
 
 export const currencyFormat = (n: number, currency: string, options?: Intl.NumberFormatOptions): string => {

@@ -34,8 +34,19 @@
       text-align: center;
     }
 
+    .icon {
+      display: flex;
+      flex: 0 0 2.4em;
+      justify-content: center;
+
+      svg {
+        height: 18px;
+        width: 18px;
+      }
+    }
+
     &:hover {
-      background: $m-primary--fade-70;
+      background: rgb(from $c-primary r g b / calc(alpha * 0.3));
     }
   }
 

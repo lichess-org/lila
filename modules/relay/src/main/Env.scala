@@ -3,12 +3,10 @@ package lila.relay
 import com.softwaremill.macwire.*
 import com.softwaremill.tagging.*
 import play.api.libs.ws.StandaloneWSClient
-import scala.util.matching.Regex
 
-import lila.core.config.*
 import lila.common.Bus
-import lila.memo.SettingStore
-import lila.memo.SettingStore.Formable.given
+import lila.core.config.*
+import lila.core.fide.{ Federation, Tokenize }
 import lila.core.id.RelayRoundId
 
 @Module
@@ -27,10 +25,11 @@ final class Env(
     gameProxy: lila.core.game.GameProxy,
     guessPlayer: lila.core.fide.GuessPlayer,
     getPlayer: lila.core.fide.GetPlayer,
+    federationsOf: lila.core.fide.Federation.FedsOf,
     getPlayerFollowers: lila.core.fide.GetPlayerFollowers,
     getPhotosJson: lila.core.fide.PhotosJson.Get,
     cacheApi: lila.memo.CacheApi,
-    settingStore: SettingStore.Builder,
+    settingStore: lila.memo.SettingStore.Builder,
     irc: lila.core.irc.IrcApi,
     routeUrl: RouteUrl,
     notifyApi: lila.core.notify.NotifyApi,
@@ -40,8 +39,9 @@ final class Env(
     langList: lila.core.i18n.LangList,
     baker: lila.core.security.LilaCookie,
     markdownCache: lila.memo.MarkdownCache,
-    viewerCount: lila.memo.ViewerCountApi
-)(using lila.core.fide.Federation.Guess, Executor, akka.stream.Materializer, play.api.Mode)(using
+    viewerCount: lila.memo.ViewerCountApi,
+    httpProxy: lila.memo.HttpProxy
+)(using Federation.Guess, Tokenize, Executor, org.apache.pekko.stream.Materializer, play.api.Mode)(using
     scheduler: Scheduler
 ):
 
@@ -87,6 +87,8 @@ final class Env(
 
   lazy val push = wire[RelayPush]
 
+  lazy val pgnExport = wire[RelayPgnExport]
+
   lazy val pgnStream = wire[RelayPgnStream]
 
   lazy val groupApi = wire[RelayGroupApi]
@@ -105,7 +107,7 @@ final class Env(
 
   private lazy val sync = wire[RelaySync]
 
-  private lazy val proxy = wire[RelayProxy]
+  lazy val proxy = wire[RelayProxy]
   private def selectProxy: ProxySelector = proxy.select
 
   private lazy val httpClient = wire[HttpClient]
@@ -118,29 +120,6 @@ final class Env(
 
   // eager init to start the scheduler
   val stats = wire[RelayStatsApi]
-
-  import SettingStore.CredentialsOption.given
-  val proxyCredentials = settingStore[Option[Credentials]](
-    "relayProxyCredentials",
-    default = none,
-    text =
-      "Broadcast: proxy credentials to fetch from external sources. Leave empty to use no auth (?!). Format: username:password".some
-  ).taggedWith[ProxyCredentials]
-
-  import SettingStore.HostPortOption.given
-  val proxyHostPort = settingStore[Option[HostPort]](
-    "relayProxyHostPort",
-    default = none,
-    text =
-      "Broadcast: proxy host and port to fetch from external sources. Leave empty to use no proxy. Format: host:port".some
-  ).taggedWith[ProxyHostPort]
-
-  import SettingStore.Regex.given
-  val proxyDomainRegex = settingStore[Regex](
-    "relayProxyDomainRegex",
-    default = "-".r,
-    text = "Broadcast: source domains that use a proxy, as a regex".some
-  ).taggedWith[ProxyDomainRegex]
 
   private val relayFidePlayerApi = wire[RelayFidePlayerApi]
 
@@ -184,7 +163,7 @@ final class Env(
   Bus.sub[lila.core.relay.GetActiveRounds]:
     _.promise.completeWith(listing.active.map(_.map(_.asIdName)))
 
-  lila.common.Cli.handle:
+  lila.common.Cli.handle(_.StudyAdmin):
     case "relay" :: "owner" :: id :: user :: Nil =>
       UserStr
         .read(user)
@@ -199,6 +178,4 @@ private final class RelayColls(mainDb: lila.db.Db, yoloDb: lila.db.AsyncDb @@ li
   val delay = yoloDb(CollName("relay_delay"))
   val stats = mainDb(CollName("relay_stats"))
 
-private trait ProxyCredentials
-private trait ProxyHostPort
 private trait ProxyDomainRegex

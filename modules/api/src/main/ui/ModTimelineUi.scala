@@ -1,23 +1,25 @@
 package lila.api
 package ui
 
-import lila.ui.*
-
-import ScalatagsTemplate.{ *, given }
-import lila.mod.Modlog
 import lila.appeal.AppealMsg
-import lila.user.Note
-import lila.core.config.NetDomain
-import lila.core.userId.ModId
-import lila.shutup.{ PublicLine, Analyser }
+import lila.common.ClientName
 import lila.core.chat.PublicSource
+import lila.core.config.NetDomain
 import lila.core.i18n.Translate
+import lila.core.userId.ModId
+import lila.mod.Modlog
+import lila.shutup.{ Analyser, PublicLine }
+import lila.ui.*
+import lila.ui.ScalatagsTemplate.{ *, given }
+import lila.user.Note
 
 final class ModTimelineUi(helpers: Helpers)(
-    publicLineSource: PublicSource => Translate ?=> Frag
+    publicLineSource: PublicSource => (Translate, ClientName) ?=> Frag
 )(using NetDomain):
   import helpers.*
   import ModTimeline.*
+
+  private given ClientName = ClientName.browser
 
   def renderGeneral(t: ModTimeline)(using Translate) = render(t)(using Angle.None)
   def renderComm(t: ModTimeline)(using Translate) = render(t)(using Angle.Comm)
@@ -138,7 +140,7 @@ final class ModTimelineUi(helpers: Helpers)(
 
   private def renderModlog(user: User)(e: Modlog)(using Translate) =
     val author: Frag =
-      if e.action == Modlog.selfCloseAccount then renderUser(user.id)
+      if e.action == Modlog.selfCloseAccount || e.action == Modlog.selfReopenAccount then renderUser(user.id)
       else renderMod(e.mod)
     frag(
       author,

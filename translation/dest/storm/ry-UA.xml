@@ -7,7 +7,10 @@
   </plurals>
   <string name="score">Резулт</string>
   <string name="moves">Ходув</string>
+  <string name="accuracy">Ипность</string>
+  <string name="combo">Комбо</string>
   <string name="time">Час</string>
   <string name="runs">Серії</string>
   <string name="skip">пролишити</string>
+  <string name="allTime">За ушиток час</string>
 </resources>

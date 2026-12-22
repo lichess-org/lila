@@ -1,7 +1,6 @@
 $track-height: 25px;
 $car-width: 4rem;
 $car-ratio: 0.328;
-$c-bg-position-y: 2px;
 
 .racer__race {
   @extend %box-neat;
@@ -84,7 +83,7 @@ $c-bg-position-y: 2px;
     padding-right: 0.8ch;
     padding-top: 0.2em;
     height: 100%;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgb(0 0 0 / 0.5);
     transition: color ease-out 0.5s;
 
     .racer__race__track--boost & {
@@ -116,13 +115,37 @@ $c-bg-position-y: 2px;
     &__car {
       position: relative;
       flex: 0 0 $car-width;
-      font-family: racer-car;
       height: #{$car-width * $car-ratio};
       font-size: $car-width;
       line-height: 0;
       text-shadow: -1px 1px 2px #000;
       transition: all 0.9s ease-out;
       transform: scaleX(1) translateX(0);
+      filter: drop-shadow(-1px 1px 2px #000d);
+
+      svg {
+        @include inline-start(0);
+
+        position: absolute;
+        bottom: calc(100% - 0.55em);
+        width: $car-width;
+        height: $car-width;
+      }
+
+      .boost {
+        display: none;
+        position: absolute;
+        font-size: 0.4em;
+        bottom: -0.2em;
+        width: 1em;
+        height: 1em;
+
+        svg {
+          position: static;
+          width: 100%;
+          height: 100%;
+        }
+      }
 
       @include if-rtl {
         transform: scaleX(-1) translateX(0);
@@ -137,24 +160,24 @@ $c-bg-position-y: 2px;
 
         transition: all 0.15s ease-out;
 
-        &::before {
-          content: 'A';
-          position: absolute;
-          bottom: 0.3em;
-          font-size: 0.4em;
+        .boost {
+          display: block;
           animation: boost 0.1s ease-in infinite;
         }
 
-        &.vehicle3::before {
+        &.vehicle3 .boost {
           left: -0.1em;
         }
 
-        &.vehicle2::before {
+        &.vehicle2 .boost {
           left: -0.6em;
         }
 
-        &.vehicle0::before,
-        &.vehicle1::before {
+        &.vehicle0 .boost {
+          left: -0.55em;
+        }
+
+        &.vehicle1 .boost {
           left: -0.9em;
         }
       }
@@ -188,16 +211,16 @@ $c-bg-position-y: 2px;
 }
 
 $car-colors: (
-  0: hsl(274, 100%, 59%),
-  1: hsl(240, 100%, 67%),
+  0: hsl(274 100% 59%),
+  1: hsl(240 100% 67%),
   2: #008000,
   3: #b22222,
-  4: hsl(16, 80%, 62%),
+  4: hsl(16 80% 62%),
   5: #9acd32,
   6: #ff4500,
   7: #2e8b57,
   8: #daa520,
-  9: hsl(32, 75%, 47%),
+  9: hsl(32 75% 47%),
 );
 
 @each $index, $color in $car-colors {

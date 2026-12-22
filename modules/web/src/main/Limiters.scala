@@ -1,28 +1,74 @@
 package lila.web
 
-import play.api.mvc.RequestHeader
-import scalalib.net.Bearer
-
-import lila.core.net.IpAddress
-import lila.core.socket.Sri
+import lila.common.{ ClientName, HTTPRequest }
+import lila.core.limit.*
+import lila.core.net.{ ASN, IpAddress }
+import lila.core.perm.Granter
 import lila.core.security.IsProxy
+import lila.core.socket.Sri
 import lila.memo.RateLimit
-import lila.common.HTTPRequest
+import lila.ui.Context
+import lila.core.security.ReqProxy
 
 final class Limiters(using Executor, lila.core.config.RateLimit):
 
   import RateLimit.*
 
-  val setupPost = RateLimit[IpAddress](5, 1.minute, key = "setup.post", log = false)
+  def authOrAsnIp(key: String)(credits: Credits, period: FiniteDuration)(using
+      reqProxy: ReqProxy
+  ): ReqLimiter =
 
-  val setupAnonHook = RateLimit.composite[IpAddress](
-    key = "setup.hook.anon"
-  )(
-    ("fast", 8, 1.minute),
-    ("slow", 300, 1.day)
-  )
+    def authCost(using ctx: lila.core.Context) =
+      if Granter.opt(_.ApiHog)(using ctx.me) then 2
+      else if ctx.userIs(_.isVerified) then 3
+      else 10
 
-  val setupBotAi = RateLimit[UserId](20, 1.day, key = "setup.post.bot.ai")
+    val authLimiter = RateLimit[UserId](credits * 10, period, s"$key.auth")
+
+    val anonLimiter: ReqLimiter =
+      val strategy = lila.common.constants.defaultRateLimitStrategy
+      val asnLimit = RateLimit[ASN](200, 3.minutes, s"$key.asn")
+      val ipLimit = RateLimit[IpAddress](credits * 10, period, s"$key.anon")
+      (cost, limited) =>
+        compute =>
+          ctx ?=>
+            reqProxy(ctx.req).flatMap: proxy =>
+              val multiplier =
+                if HTTPRequest.ipTier(ctx.req).yes then 1
+                else if ClientName(ctx.req).isMobile then 5
+                else 10
+              val reqCost = (cost * multiplier * strategy(proxy)).toInt
+              def postAsn = ipLimit(HTTPRequest.ipAddress(ctx.req), limited, reqCost)(compute)
+              HTTPRequest
+                .asn(ctx.req)
+                .fold(postAsn): asn =>
+                  val asnCost = if proxy.isFloodish then 3 else if proxy.isVpn then 1 else 0
+                  asnLimit(asn, limited, reqCost * asnCost)(compute)
+
+    (cost, limited) =>
+      compute =>
+        ctx ?=>
+          ctx.me match
+            case Some(me) => authLimiter(me.userId, limited, cost * authCost)(compute)
+            case None => anonLimiter(cost, limited)(compute)
+
+  val events = CtxConcurrencyLimiter("api.events", 4, 4, 8)
+  val download = CtxConcurrencyLimiter("api.download", 2, 3, 8)
+
+  val setupPost = RateLimit[IpAddress](5, 1.minute, "setup.post", log = false)
+
+  val setupAnonHook = RateLimit
+    .composite[IpAddress](
+      key = "setup.hook.anon"
+    )(
+      ("fast", 8, 1.minute),
+      ("slow", 300, 1.day)
+    )
+    .ctxCost: me ?=>
+      me.isEmpty.so(1)
+
+  val setupBotAi = RateLimit[UserId](20, 1.day, "setup.post.bot.ai").ctxCost: me ?=>
+    me.exists(_.isBot).so(1)
 
   val boardApiConcurrency = ConcurrencyLimit[Either[Sri, UserId]](
     key = "boardApiHook.concurrency.limit.user",
@@ -30,44 +76,24 @@ final class Limiters(using Executor, lila.core.config.RateLimit):
     maxConcurrency = 1
   )
 
-  val forumPost = RateLimit[IpAddress](credits = 4, duration = 5.minutes, key = "forum.post")
-  val forumTopic = RateLimit[IpAddress](credits = 2, duration = 5.minutes, key = "forum.topic")
+  val forumPost = RateLimit[IpAddress](4, 5.minutes, "forum.post")
+  val forumTopic = RateLimit[IpAddress](2, 5.minutes, "forum.topic")
 
   val apiMe = RateLimit[UserId](30, 5.minutes, "api.account.user")
   val apiMobileHome = RateLimit[UserId | IpAddress](30, 3.minutes, "api.mobile.home")
 
-  val apiUsers = RateLimit.composite[IpAddress](
-    key = "users.api.ip"
-  )(
-    ("fast", 2000, 10.minutes),
-    ("slow", 30000, 1.day)
-  )
+  val userGames = RateLimit[IpAddress](500, 10.minutes, "user_games.web.ip")
 
-  val userGames = RateLimit[IpAddress](credits = 500, duration = 10.minutes, key = "user_games.web.ip")
+  val crosstable = RateLimit[IpAddress](30, 10.minutes, "crosstable.api.ip")
 
-  val crosstable = RateLimit[IpAddress](credits = 30, duration = 10.minutes, key = "crosstable.api.ip")
+  val eventStreamApi = RateLimit[UserId](30, 10.minutes, "api.stream.event.api", log = false)
+  val eventStreamWebsite = RateLimit[UserId](30, 2.minutes, "api.stream.event.website", log = false)
 
-  val relay: RateLimiter[(UserId, IpAddress)] = combine(
-    RateLimit[UserId](credits = 100 * 10, duration = 24.hour, key = "broadcast.round.user"),
-    RateLimit[IpAddress](credits = 100 * 10, duration = 24.hour, key = "broadcast.round.ip")
-  )
+  def eventStream(fromWebsite: Boolean) = if fromWebsite then eventStreamWebsite else eventStreamApi
 
-  val relayTour: RateLimiter[(UserId, IpAddress)] = combine(
-    RateLimit[UserId](credits = 10 * 10, duration = 24.hour, key = "broadcast.tournament.user"),
-    RateLimit[IpAddress](credits = 10 * 10, duration = 24.hour, key = "broadcast.tournament.ip")
-  )
+  val userActivity = RateLimit[IpAddress](15, 2.minutes, "user_activity.api.ip")
 
-  val eventStream = RateLimit[Bearer](30, 10.minutes, "api.stream.event.bearer")
-
-  val userActivity = RateLimit[IpAddress](credits = 15, duration = 2.minutes, key = "user_activity.api.ip")
-
-  val magicLink = RateLimit[String](credits = 3, duration = 1.hour, key = "login.magicLink.token")
-
-  val challenge = RateLimit[IpAddress](
-    500,
-    10.minute,
-    key = "challenge.create.ip"
-  )
+  val challenge = RateLimit[IpAddress](500, 10.minute, "challenge.create.ip")
   val challengeUser = RateLimit.composite[UserId](
     key = "challenge.create.user"
   )(
@@ -76,16 +102,19 @@ final class Limiters(using Executor, lila.core.config.RateLimit):
   )
 
   val exportImage: RateLimiter[(Unit, IpAddress)] = combine(
-    RateLimit[Unit](credits = 600, duration = 1.minute, key = "export.image.global"),
-    RateLimit[IpAddress](credits = 15, duration = 1.minute, key = "export.image.ip")
+    RateLimit[Unit](600, 1.minute, "export.image.global"),
+    RateLimit[IpAddress](15, 1.minute, "export.image.ip")
   )
 
-  val gameImport = RateLimit.composite[IpAddress](
-    key = "import.game.ip"
-  )(
-    ("fast", 10, 1.minute),
-    ("slow", 150, 1.hour)
-  )
+  val gameImport = RateLimit
+    .composite[IpAddress](
+      key = "import.game.ip"
+    )(
+      ("fast", 10, 1.minute),
+      ("slow", 150, 1.hour)
+    )
+    .ctxCost: me ?=>
+      if me.isDefined then 1 else 2
 
   private val imageUploadLimiter: RateLimiter[(IpAddress, UserId)] = combine(
     RateLimit.composite[IpAddress](key = "image.upload.ip")(
@@ -97,10 +126,12 @@ final class Limiters(using Executor, lila.core.config.RateLimit):
       ("slow", 30, 1.day)
     )
   )
-  def imageUpload[A](limited: => Fu[A])(using ctx: lila.ui.Context, me: Me) =
+  def imageUpload[A](limited: => Fu[A])(using ctx: Context, me: Me) =
     imageUploadLimiter(ctx.ip -> me.userId, limited)
 
-  val oauthTokenTest = RateLimit[IpAddress](credits = 10_000, duration = 10.minutes, key = "api.token.test")
+  val preview = RateLimit[UserId](30, 3.minutes, "preview.user")
+
+  val oauthTokenTest = RateLimit[IpAddress](10_000, 10.minutes, "api.token.test")
 
   val planCheckout = RateLimit.composite[lila.core.net.IpAddress](
     key = "plan.checkout.ip"
@@ -116,86 +147,78 @@ final class Limiters(using Executor, lila.core.config.RateLimit):
     ("slow", 40, 1.day)
   )
 
-  val follow = RateLimit[UserId](credits = 150, duration = 72.hour, key = "follow.user")
+  val follow = RateLimit[UserId](150, 72.hour, "follow.user")
 
-  val search = RateLimit[IpAddress](credits = 50, duration = 5.minutes, key = "search.games.ip")
-  val searchConcurrency = lila.web.FutureConcurrencyLimit[IpAddress](
-    key = "search.games.concurrency.ip",
+  val search = RateLimit[UserId](20, 5.minutes, "search.games.user")
+  val searchConcurrency = lila.web.FutureConcurrencyLimit[UserId](
+    key = "search.games.concurrency.user",
     ttl = 10.minutes,
     maxConcurrency = 1
   )
 
-  val ublog = RateLimit[UserId](credits = 5 * 3, duration = 24.hour, key = "ublog.create.user")
+  val recapAwaitConcurrency = lila.web.FutureConcurrencyLimit[UserId](
+    key = "recap.await.concurrency.user",
+    ttl = 3.minutes,
+    maxConcurrency = 2
+  )
 
   val tourJoinOrResume =
-    RateLimit[UserId](credits = 30, duration = 10.minutes, key = "tournament.user.joinOrResume")
+    RateLimit[UserId](30, 10.minutes, "tournament.user.joinOrResume")
 
-  val tourCreate = RateLimit[UserId](credits = 240, duration = 1.day, key = "tournament.user")
+  val tourCreate = RateLimit[UserId](240, 1.day, "tournament.user").myCostAdjusted: me ?=>
+    if me.is(UserId.lichess) then 1
+    else if Granter(_.ManageTournament) then 2
+    else 20
 
   val streamerOnlineCheck: RateLimiter[(UserId, IpAddress)] = combine(
     RateLimit[UserId](1, 1.minute, "streamer.checkOnline.user"),
     RateLimit[IpAddress](1, 1.minute, "streamer.checkOnline.ip")
   )
 
-  val studyPgnImport = RateLimit[UserId](credits = 1000, duration = 24.hour, key = "study.import-pgn.user")
+  val studyPgnImport = RateLimit[UserId](1000, 24.hour, "study.import-pgn.user")
 
   val studyClone: RateLimiter[(UserId, IpAddress)] = combine(
-    RateLimit[UserId](credits = 10 * 3, duration = 24.hour, key = "study.clone.user"),
-    RateLimit[IpAddress](credits = 20 * 3, duration = 24.hour, key = "study.clone.ip")
+    RateLimit[UserId](10 * 3, 24.hour, "study.clone.user"),
+    RateLimit[IpAddress](20 * 3, 24.hour, "study.clone.ip")
   )
 
-  val studyCreate: RateLimiter[(UserId, IpAddress)] = combine(
-    RateLimit[UserId](credits = 30 * 2, duration = 24.hour, key = "study.create.user"),
-    RateLimit[IpAddress](credits = 50 * 2, duration = 24.hour, key = "study.create.ip")
-  )
+  val studyCreate = RateLimit[UserId](30 * 2, 24.hour, "study.create.user")
 
-  val studyPgn = RateLimit[IpAddress](credits = 31, duration = 1.minute, key = "export.study.pgn.ip")
-
-  val relayPgn = RateLimit[IpAddress](credits = 61, duration = 1.minute, key = "export.relay.pgn.ip")
+  val anyPageByUser = RateLimit[MyId](40, 2.minutes, "page.user")
 
   val teamKick =
-    RateLimit.composite[IpAddress](key = "team.kick.api.ip")(("fast", 10, 2.minutes), ("slow", 50, 1.day))
+    RateLimit.composite[MyId](key = "team.kick.api.user")(("fast", 10, 2.minutes), ("slow", 50, 1.day))
 
-  val coachSearch = RateLimit[UserId](credits = 15 * 3, duration = 10.minutes, key = "coach.search.user")
+  object relay:
 
-  object enumeration:
+    val roundCreate = combine(
+      RateLimit[UserId](120 * 10, 24.hour, "broadcast.round.user"),
+      RateLimit[IpAddress](120 * 10, 24.hour, "broadcast.round.ip")
+    ).myCost: me ?=>
+      if Granter(_.StudyAdmin) then 1
+      else if Granter(_.Relay) then 2
+      else if me.hasTitle || me.isVerified then 5
+      else 10
 
-    private val maxCost = 3
+    val tourCreate = combine(
+      RateLimit[UserId](20 * 10, 24.hour, "broadcast.tournament.user"),
+      RateLimit[IpAddress](20 * 10, 24.hour, "broadcast.tournament.ip")
+    ).myCost: me ?=>
+      if Granter(_.StudyAdmin) then 1
+      else if Granter(_.Relay) then 2
+      else if me.hasTitle || me.isVerified then 5
+      else 10
 
-    private val openingLimiter = RateLimit[IsProxy](15 * maxCost, 1.minute, "opening.byKeyAndMoves.proxy")
-    def opening[A]: ProxyLimit[A] = proxyLimit(openingLimiter)
+    val push = RateLimit[UserId](120 * 3, 1.minutes, "broadcast.round.push").myCost:
+      if Granter(_.Relay) then 1 else 3
 
-    private val userProfileLimiter = RateLimit[IsProxy](60 * maxCost, 1.minute, "user.profile.page.proxy")
-    def userProfile[A]: ProxyLimit[A] = proxyLimit(userProfileLimiter)
+    val stream = CtxConcurrencyLimiter("broadcast.stream", 2, 8, 32)
 
-    private val searchLimiter = RateLimit[IsProxy](15 * maxCost, 1.minute, "search.proxy")
-    def search[A]: ProxyLimit[A] = proxyLimit(searchLimiter)
-
-    private val cloudEvalLimiter = RateLimit[IsProxy](30 * maxCost, 1.minute, "cloudEval.proxy")
-    def cloudEval[A]: ProxyLimit[A] = proxyLimit(cloudEvalLimiter)
-
-    private val fidePlayerLimiter = RateLimit[IsProxy](60 * maxCost, 1.minute, "fide.player.proxy")
-    def fidePlayer[A]: ProxyLimit[A] = proxyLimit(fidePlayerLimiter)
-
-    private val signupLimiter = RateLimit[IsProxy](20 * maxCost, 1.minute, "user.signup.proxy")
-    def signup[A]: ProxyLimit[A] = proxyLimit(signupLimiter, flatCost(maxCost))
-
-    private type ProxyLimit[A] = (IsProxy, RequestHeader, Option[Me]) ?=> (=> Fu[A]) => (=> Fu[A]) => Fu[A]
-
-    private def proxyLimit[A](
-        limiter: RateLimiter[IsProxy],
-        cost: IsProxy ?=> Int = defaultCost
-    ): ProxyLimit[A] =
-      (proxy, req, me) ?=>
-        default =>
-          f =>
-            if proxy.no || me.isDefined then f
-            else limiter(proxy, default, cost, msg = HTTPRequest.ipAddressStr(req))(f)
-
-    private def defaultCost(using proxy: IsProxy): Int =
-      if proxy.isFloodish then maxCost
-      else if proxy.isVpn then 1
-      else 0
-
-    private def flatCost(cost: Int)(using proxy: IsProxy): Int =
-      if proxy.yes then cost else 0
+  final class CtxConcurrencyLimiter(key: String, anon: Int, auth: Int, verified: Int):
+    private val anonLimit = ConcurrencyLimit[IpAddress](anon, s"$key.anon")
+    private val authLimit = ConcurrencyLimit[UserId](auth, s"$key.auth")
+    private val verifiedLimit = ConcurrencyLimit[UserId](verified, s"$key.verified")
+    def apply[T](using ctx: Context): ConcurrencyLimit.Limiter[T] = ctx.me match
+      case None => anonLimit(ctx.ip)
+      case Some(me) if me.isVerified => verifiedLimit(me.userId)
+      case Some(me) => authLimit(me.userId)

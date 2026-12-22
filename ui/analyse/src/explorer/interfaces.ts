@@ -3,13 +3,9 @@ export interface Hovering {
   uci: Uci;
 }
 
-export type ExplorerDb = 'lichess' | 'masters' | 'player';
+export type ExplorerDb = 'lichess' | 'masters' | 'player' | 'broadcasts';
 export type ExplorerMode = 'casual' | 'rated';
 export type ExplorerSpeed = Speed;
-
-export interface PlayerOpts {
-  name: string;
-}
 
 export interface ExplorerOpts {
   endpoint: string;
@@ -41,7 +37,8 @@ export interface Opening {
 }
 
 export interface OpeningGame {
-  id: string;
+  id?: string; // all but broadcasts
+  url: string;
   white: OpeningPlayer;
   black: OpeningPlayer;
   winner?: Color;
@@ -50,11 +47,15 @@ export interface OpeningGame {
   speed?: Speed;
   mode?: ExplorerMode;
   uci?: string;
+  broadcastName?: string;
+  round?: string | null;
 }
 
-interface OpeningPlayer {
+export interface OpeningPlayer {
+  title?: string;
   name: string;
-  rating: number;
+  rating: number | null;
+  fideId?: number;
 }
 
 export type TablebaseCategory =
@@ -117,8 +118,8 @@ export const isOpening = (m: ExplorerData): m is OpeningData => !!m.isOpening;
 
 export const isTablebase = (m: ExplorerData): m is TablebaseData => !!m.tablebase;
 
-export interface SimpleTablebaseHit {
+export type SimpleTablebaseHit = {
   fen: FEN;
   best?: Uci; // no move if checkmate/stalemate
-  winner: Color | undefined;
-}
+  winner?: Color;
+};

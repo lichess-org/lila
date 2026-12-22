@@ -1,16 +1,14 @@
 package lila.relay
 
-import chess.format.pgn.{ PgnStr, San, Std, Tags }
-import chess.{ ErrorStr, Replay, Square, TournamentClock }
-import scalalib.actor.AsyncActorSequencers
+import chess.format.pgn.{ PgnStr, Tags }
 import com.github.blemale.scaffeine.LoadingCache
+import scalalib.actor.AsyncActorSequencers
 import scalalib.net.UserAgent
 
-import lila.tree.{ ImportResult, ParseImport }
-import lila.study.{ ChapterPreviewApi, MultiPgn, StudyPgnImport }
-import lila.core.fide.Federation
-import lila.relay.RelayPush.*
+import lila.core.fide.{ Federation, Tokenize }
 import lila.memo.CacheApi
+import lila.relay.RelayPush.*
+import lila.study.{ ChapterPreviewApi, MultiPgn, StudyPgnImport }
 
 final class RelayPush(
     sync: RelaySync,
@@ -19,7 +17,7 @@ final class RelayPush(
     fidePlayers: RelayFidePlayerApi,
     playerEnrich: RelayPlayerEnrich,
     irc: lila.core.irc.IrcApi
-)(using Federation.Guess, Executor)(using scheduler: Scheduler):
+)(using Federation.Guess, Tokenize, Executor)(using scheduler: Scheduler):
 
   private val workQueue = AsyncActorSequencers[RelayRoundId](
     maxSize = Max(32),
@@ -36,7 +34,7 @@ final class RelayPush(
     cantHaveUpstream(rt.round) match
       case Some(failure) => fuccess(List(Left(failure)))
       case None =>
-        val parsed = pgnToGames(pgn, rt.tour.info.clock)
+        val parsed = pgnToGames(pgn, rt.tour)
         val games = parsed.collect { case Right(g) => g }.toVector
         val response: List[Either[Failure, Success]] =
           parsed.map(_.map(g => Success(g.tags, g.root.mainline.size)))
@@ -97,12 +95,15 @@ final class RelayPush(
       .initialCapacity(1024)
       .maximumSize(4096)
       .build: pgn =>
-        validate(pgn).map: importResult =>
-          RelayGame.fromStudyImport(StudyPgnImport.result(importResult, Nil))
+        lila.tree.ParseImport
+          .full(pgn)
+          .fold(err => Failure(Tags.empty, err.value).asLeft, _.asRight)
+          .map: importResult =>
+            RelayGame.fromStudyImport(StudyPgnImport.result(importResult, Nil))
 
-  private def pgnToGames(pgnBody: PgnStr, tc: Option[TournamentClock]): List[Either[Failure, RelayGame]] =
+  private def pgnToGames(pgnBody: PgnStr, tour: RelayTour): List[Either[Failure, RelayGame]] =
     RelayFetch.injectTimeControl
-      .in(tc)(MultiPgn.split(pgnBody, RelayFetch.maxChaptersToShow))
+      .in(tour.info.clock)(MultiPgn.split(pgnBody, tour.maxChaptersToShow))
       .value
       .map(pgnCache.get)
 
@@ -115,24 +116,3 @@ object RelayPush:
   case class Failure(tags: Tags, error: String)
   case class Success(tags: Tags, moves: Int)
   type Results = List[Either[Failure, Success]]
-
-  // silently consume DGT board king-check move to center at game end
-  private[relay] def validate(pgnBody: PgnStr): Either[Failure, ImportResult] =
-    ParseImport
-      .full(pgnBody)
-      .fold(
-        err => Failure(Tags.empty, err.value).asLeft,
-        result =>
-          val mainline = result.parsed.mainline
-          result.replayError.fold(result.asRight): err =>
-            mainline.lastOption match
-              case Some(mv: Std) if isFatal(mv, result.replay, mainline) =>
-                Failure(result.parsed.tags, err.value).asLeft
-              case _ => result.asRight
-      )
-
-  private def isFatal(mv: Std, replay: Replay, parsed: List[San]) =
-    import Square.*
-    replay.moves.size < parsed.size - 1
-    || mv.role != chess.King
-    || (mv.dest != D4 && mv.dest != D5 && mv.dest != E4 && mv.dest != E5)

@@ -1,12 +1,13 @@
 import { charToRole } from 'chessops';
 
+import { myUserId } from 'lib';
 import { readFen, destsToUcis, square, type Board } from 'lib/game';
 import type { MoveRootCtrl, MoveUpdate } from 'lib/game/moveRootCtrl';
 import { type PromotionCtrl, promote } from 'lib/game/promotion';
 import { licon, type LiconValue } from 'lib/licon';
-import { storedIntProp, storedBooleanPropWithEffect, storedIntPropWithEffect } from 'lib/storage';
+import { storedIntProp, storedBooleanPropWithEffect, storedIntPropWithEffect, once } from 'lib/storage';
 import type { QuestionOpts } from 'lib/types';
-import { jsonSimple } from 'lib/xhr';
+import * as xhr from 'lib/xhr';
 
 import type { MsgType } from '../interfaces';
 import {
@@ -24,6 +25,7 @@ import {
   type Transform,
   type SparseMap,
 } from '../util';
+import { openHelpDialog, openAllPhrasesDialog } from '../view';
 import type { VoiceMove, VoiceCtrl, Entry, Match } from '../voice';
 import { coloredArrows, numberedArrows, brushes } from './arrows';
 import { settingNodes } from './view';
@@ -64,9 +66,11 @@ export function initModule({
   const listenHandlers = [handleConfirm, handleCommand, handleAmbiguity, handleMove];
 
   const commands: Record<string, () => ListenResult[]> = {
-    no: as(['ok', 'clear'], () => (voice.showHelp() ? voice.showHelp(false) : clearMoveProgress())),
-    help: as(['ok'], () => voice.showHelp(true)),
-    vocabulary: as(['ok'], () => voice.showHelp('list')),
+    no: as(['ok', 'clear'], () =>
+      voice.helpDialog?.dialog.open ? voice.helpDialog.close() : clearMoveProgress(),
+    ),
+    help: as(['ok'], () => openHelpDialog(voice)),
+    vocabulary: as(['ok'], () => openAllPhrasesDialog(voice)),
     'mic-off': as(['ok'], () => voice.mic.stop()),
     flip: as(['ok'], () => root.flipNow()),
     draw: as(['ok'], () => setConfirm('draw', v => v && root.offerDraw?.(true, true))),
@@ -99,10 +103,12 @@ export function initModule({
   };
 
   async function initGrammar(): Promise<void> {
-    const g = await jsonSimple(site.asset.url(`compiled/grammar/move-${voice.lang()}.json`)).catch(() => ({
-      entries: [],
-      partials: { numbers: [], commands: [], colors: [] },
-    }));
+    const g = await xhr
+      .jsonSimple(site.asset.url(`compiled/grammar/move-${voice.lang()}.json`))
+      .catch(() => ({
+        entries: [],
+        partials: { numbers: [], commands: [], colors: [] },
+      }));
     byWord.clear();
     byTok.clear();
     byVal.clear();
@@ -371,6 +377,7 @@ export function initModule({
     cg.cancelMove();
     if (role) promote(cg, dest(uci), role);
     root.pluginMove(src(uci), dest(uci), role, preConfirmed);
+    if (once('voice.move', { days: 1 })) xhr.text(`/jslog/feature?n=voiceMove&u=${myUserId()}`);
     return true;
   }
 
@@ -402,15 +409,15 @@ export function initModule({
     sans.clear();
     const xvalset: Set<string> = new Set(); // allowable exact phrases for uci
     for (const uci of ucis) {
-      const usrc = src(uci),
-        udest = dest(uci),
-        nsrc = square(usrc),
-        ndest = square(udest),
-        dp = board.pieces[ndest],
-        srole = board.pieces[nsrc].toUpperCase();
+      const usrc = src(uci);
+      const udest = dest(uci);
+      const nsrc = square(usrc);
+      const ndest = square(udest);
+      const dp = board.pieces[ndest];
+      const srole = board.pieces[nsrc].toUpperCase();
 
       if (srole === 'K') {
-        if (isOurs(dp)) {
+        if (dp && isOurs(dp)) {
           pushMap(moves, 'castle', uci);
           moves.set(ndest < nsrc ? 'O-O-O' : 'O-O', new Set([uci]));
         } else if (Math.abs(nsrc & 7) - Math.abs(ndest & 7) > 1) continue; // require the rook square explicitly
@@ -432,7 +439,7 @@ export function initModule({
         addToks(udest, uci); // includes en passant
         if (uci.startsWith(uci[2])) {
           addToks(`P${udest}`);
-        } else if (dp) {
+        } else {
           addToks(`${usrc}x${udest}`);
           addToks(`Px${udest}`);
           addToks(`${uci[0]}x${udest}`, uci);
@@ -448,8 +455,8 @@ export function initModule({
         }
       } else {
         const others: number[] = movesTo(ndest, srole, board);
-        let rank = '',
-          file = '';
+        let rank = '';
+        let file = '';
         for (const other of others) {
           if (other === nsrc || board.pieces[other] !== board.pieces[nsrc]) continue;
           if (nsrc >> 3 === other >> 3) file = uci[0];
@@ -471,12 +478,12 @@ export function initModule({
     for (const uci of ucis) {
       const sel = selection();
       if (sel && !uci.startsWith(sel)) continue;
-      const usrc = src(uci),
-        udest = dest(uci),
-        nsrc = square(usrc),
-        ndest = square(udest),
-        dp = board.pieces[ndest],
-        srole = board.pieces[nsrc].toUpperCase() as 'P' | 'N' | 'B' | 'R' | 'Q' | 'K';
+      const usrc = src(uci);
+      const udest = dest(uci);
+      const nsrc = square(usrc);
+      const ndest = square(udest);
+      const dp = board.pieces[ndest];
+      const srole = board.pieces[nsrc].toUpperCase() as 'P' | 'N' | 'B' | 'R' | 'Q' | 'K';
       pushMap(squares, `${usrc[0]},${usrc[1]}`, usrc);
       pushMap(squares, `${udest[0]},${udest[1]}`, uci);
       pushMap(squares, srole, uci);
@@ -488,17 +495,16 @@ export function initModule({
       if (!'PNBRQK'.includes(xouts)) continue;
       const moves = spread(set).filter(x => x.length > 2);
       if (moves.length > maxArrows()) moves.forEach(x => remove(squares, xouts, x));
-      else if (moves.length > 0) [...set].filter(x => x.length === 2).forEach(x => remove(squares, xouts, x));
+      else if (moves.length > 0)
+        Array.from(set)
+          .filter(x => x.length === 2)
+          .forEach(x => remove(squares, xouts, x));
     }
     if (DEBUG.buildSquares) console.info('buildSquares', squares);
   }
 
-  function isOurs(p: string | undefined) {
-    return p === '' || p === undefined
-      ? undefined
-      : cg.state.turnColor === 'white'
-        ? p.toUpperCase() === p
-        : p.toLowerCase() === p;
+  function isOurs(p: string) {
+    return !p ? false : cg.state.turnColor === 'white' ? p.toUpperCase() === p : p.toLowerCase() === p;
   }
 
   function clearMoveProgress() {
@@ -582,7 +588,9 @@ export function initModule({
   }
 
   function toksVals(toks: string) {
-    return [...toks].map(tok => byTok.get(tok)?.val).join(',');
+    return Array.from(toks)
+      .map(tok => byTok.get(tok)?.val)
+      .join(',');
   }
 
   function tagWords(tags?: string[], intersect = false) {
@@ -629,7 +637,11 @@ export function initModule({
   }
 
   function valsWords(vals: string): string[] {
-    return valsToks(vals).map(toks => [...toks].map(tok => tokWord(tok)).join(' '));
+    return valsToks(vals).map(toks =>
+      Array.from(toks)
+        .map(tok => tokWord(tok))
+        .join(' '),
+    );
   }
 
   function valWord(val: string, tag?: string) {

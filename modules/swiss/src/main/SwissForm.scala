@@ -1,22 +1,25 @@
 package lila.swiss
 
 import chess.Clock.{ Config as ClockConfig, IncrementSeconds, LimitSeconds }
-import chess.{ Speed, Rated }
 import chess.format.Fen
 import chess.variant.Variant
+import chess.{ Rated, Speed }
 import play.api.data.*
 import play.api.data.Forms.*
 
 import lila.common.Form.{ *, given }
+import lila.core.i18n.{ I18nKey as trans, Translate }
+import lila.core.perm.Granter
 
 final class SwissForm(using mode: play.api.Mode):
 
   import SwissForm.*
 
-  def form(user: User, minRounds: Int = 3) =
+  def form(minRounds: Int = 3)(using me: Me) =
+    val manager = Granter(_.ManageTournament)
     Form(
       mapping(
-        "name" -> optional(eventName(2, 30, user.isVerifiedOrAdmin)),
+        "name" -> optional(eventName(2, 30, me.isVerifiedOrAdmin)),
         "clock" -> mapping(
           "limit" -> number.into[LimitSeconds].verifying(clockLimits.contains),
           "increment" -> number(min = 0, max = 120).into[IncrementSeconds]
@@ -27,6 +30,7 @@ final class SwissForm(using mode: play.api.Mode):
         "rated" -> optional(boolean.into[Rated]),
         "nbRounds" -> number(min = minRounds, max = 100),
         "description" -> optional(cleanNonEmptyText),
+        "payouts" -> (if manager then optional(cleanNonEmptyText.into[Payouts]) else ignored(none)),
         "position" -> optional(lila.common.Form.fen.playableStrict),
         "chatFor" -> optional(numberIn(chatForChoices._1F)),
         "roundInterval" -> optional(numberIn(roundIntervals)),
@@ -41,8 +45,8 @@ final class SwissForm(using mode: play.api.Mode):
         "manualPairings" -> optional(
           cleanNonEmptyText
             .verifying(
-              s"Maximum manual pairings: ${Swiss.maxForbiddenPairings}",
-              str => str.linesIterator.size <= Swiss.maxForbiddenPairings
+              s"Maximum manual pairings: ${Swiss.maxManualPairings}",
+              str => str.linesIterator.size <= Swiss.maxManualPairings
             )
             .verifying(
               "Invalid pairings, maybe a player is paired twice?",
@@ -53,8 +57,8 @@ final class SwissForm(using mode: play.api.Mode):
         .verifying("15s and 0+1 variant games cannot be rated", _.validRatedVariant)
     )
 
-  def create(user: User) =
-    form(user).fill(
+  def create(using Me) =
+    form().fill(
       SwissData(
         name = none,
         clock = ClockConfig(LimitSeconds(180), IncrementSeconds(0)),
@@ -65,6 +69,7 @@ final class SwissForm(using mode: play.api.Mode):
         rated = Rated.Yes.some,
         nbRounds = 7,
         description = none,
+        payouts = none,
         position = none,
         chatFor = Swiss.ChatFor.default.some,
         roundInterval = Swiss.RoundInterval.auto.some,
@@ -75,8 +80,8 @@ final class SwissForm(using mode: play.api.Mode):
       )
     )
 
-  def edit(user: User, s: Swiss) =
-    form(user, s.round.value).fill(
+  def edit(using Me)(s: Swiss) =
+    form(s.round.value).fill(
       SwissData(
         name = s.name.some,
         clock = s.clock,
@@ -85,6 +90,7 @@ final class SwissForm(using mode: play.api.Mode):
         rated = s.settings.rated.some,
         nbRounds = s.settings.nbRounds,
         description = s.settings.description,
+        payouts = s.settings.payouts,
         position = s.settings.position,
         chatFor = s.settings.chatFor.some,
         roundInterval = s.settings.roundInterval.toSeconds.toInt.some,
@@ -105,13 +111,13 @@ object SwissForm:
     (120 to 480 by 60) ++ (600 to 2700 by 300) ++ (3000 to 10800 by 600)
   })
 
-  val clockLimitChoices = options(
-    LimitSeconds.raw(clockLimits),
-    l =>
-      s"${chess.Clock.Config(LimitSeconds(l), IncrementSeconds(0)).limitString}${
-          if l <= 1 then " minute" else " minutes"
-        }"
-  )
+  def clockLimitChoices(using Translate) =
+    options(
+      LimitSeconds.raw(clockLimits),
+      l =>
+        if l % 60 == 0 then trans.site.nbMinutes.pluralSameTxt(l / 60)
+        else trans.site.nbSeconds.pluralSameTxt(l)
+    )
 
   val roundIntervals: Seq[Int] =
     Seq(
@@ -137,16 +143,17 @@ object SwissForm:
       Swiss.RoundInterval.manual
     )
 
-  val roundIntervalChoices = options(
-    roundIntervals,
-    s =>
-      if s == Swiss.RoundInterval.auto then s"Automatic"
-      else if s == Swiss.RoundInterval.manual then s"Manually schedule each round"
-      else if s < 60 then s"$s seconds"
-      else if s < 3600 then s"${s / 60} minute(s)"
-      else if s < 24 * 3600 then s"${s / 3600} hour(s)"
-      else s"${s / 24 / 3600} days(s)"
-  )
+  def roundIntervalChoices(using Translate) =
+    options(
+      roundIntervals,
+      s =>
+        if s == Swiss.RoundInterval.auto then trans.study.automatic.txt()
+        else if s == Swiss.RoundInterval.manual then trans.swiss.roundsAreStartedManually.txt()
+        else if s < 60 then trans.site.nbSeconds.pluralSameTxt(s)
+        else if s < 3600 then trans.site.nbMinutes.pluralSameTxt(s / 60)
+        else if s < 24 * 3600 then trans.site.nbHours.pluralSameTxt(s / 3600)
+        else trans.site.nbDays.pluralSameTxt(s / (24 * 3600))
+    )
 
   val chatForChoices = List(
     Swiss.ChatFor.NONE -> "No chat",
@@ -163,6 +170,7 @@ object SwissForm:
       rated: Option[Rated],
       nbRounds: Int,
       description: Option[String],
+      payouts: Option[Payouts],
       position: Option[Fen.Full],
       chatFor: Option[Int],
       roundInterval: Option[Int],

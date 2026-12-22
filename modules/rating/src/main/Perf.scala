@@ -1,9 +1,9 @@
 package lila.rating
 
-import reactivemongo.api.bson.{ BSONDocument, BSONDocumentHandler, Macros }
-
 import chess.IntRating
 import chess.rating.glicko.Glicko
+import reactivemongo.api.bson.{ BSONDocument, BSONDocumentHandler, Macros }
+
 import lila.core.perf.{ Perf, PuzPerf }
 import lila.db.BSON
 import lila.db.dsl.given
@@ -29,7 +29,7 @@ object PerfExt:
         )
       if newGlicko.sanityCheck then append(newGlicko)
       else
-        lila.log("rating").error(s"Crazy Glicko2 $msg")
+        lila.log.system.error(s"Crazy Glicko2 $msg")
         counter.increment()
         append(lila.rating.Glicko.default)
 

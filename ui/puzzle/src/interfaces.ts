@@ -27,8 +27,9 @@ export interface PuzzleOpts {
   data: PuzzleData;
   settings: PuzzleSettings;
   themes?: {
-    dynamic: string;
-    static: string;
+    dynamic: ThemeKey;
+    static: ThemeKey;
+    unconventionalDescriptionKeys: Partial<Record<ThemeKey, ThemeKey>>;
   };
   showRatings: boolean;
   externalEngineEndpoint: string;
@@ -118,7 +119,7 @@ export interface PuzzleResult {
   replayComplete?: boolean;
 }
 
-export type RoundThemes = Record<ThemeKey, boolean>;
+export type RoundThemes = Record<ThemeKey, boolean | undefined>;
 
 export interface PuzzleRound {
   win: boolean;

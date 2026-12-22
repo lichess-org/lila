@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="contact">Контакт</string>
-  <string name="contactLichess">Контактирај Lichess</string>
-  <string name="whatCanWeHelpYouWith">Са чиме ти моћемо помоћи?</string>
-  <string name="visitThisPage">Посети ову страницу да решиш проблем</string>
+  <string name="contactLichess">Контактирајте Lichess</string>
+  <string name="whatCanWeHelpYouWith">Како Вам можемо помоћи?</string>
+  <string name="visitThisPage">Посетите ову страницу да решите проблем</string>
   <string name="iCantLogIn">Не могу се пријавити</string>
   <string name="noConfirmationEmail">Нисам примио/ла мој имејл потврде</string>
   <string name="forgotPassword">Заборавио/ла сам лозинку</string>
@@ -25,9 +25,8 @@
   <string name="cantChangeMore">Не можемо променити више од врсте слова. Због техничких разлога, просто је немогуће.</string>
   <string name="orCloseAccount">Међутим, можеш затворити свој тренутни налог и направити нови.</string>
   <string name="wantClearHistory">Желим да обришем своју историју или рејтинг</string>
-  <string name="cantClearHistory">Није могуће обрисати твоју историју партија, историју проблема или рејтинге.</string>
   <string name="wantReport">Желим да пријавим играча</string>
-  <string name="toReportAPlayerUseForm">Да бисте пријавили играча, користите форму за пријављивање</string>
+  <string name="toReportAPlayerUseForm">Да пријваиш играча, користи образац за пријаву</string>
   <string name="youCanAlsoReachReportPage">Можеш доћи до те странице и кликом на %s дугме за пријаву на профилној страници.</string>
   <string name="doNotReportInForum">Немој пријављивати играче на форуму.</string>
   <string name="doNotSendReportEmails">Немој нам слати имејлове за пријаву.</string>
@@ -52,15 +51,14 @@
   <string name="knightMate">Могуће је шах-матирати са само скакачем или ловцем, ако противник има више од краља на табли.</string>
   <string name="noRatingPoints">Нису додељени рејтинг бодови</string>
   <string name="ratedGame">Провери да си одиграо/ла рангирану партију. Нерангиране партије не утичу на играчев рејтинг.</string>
+  <string name="botRatingAbuse">У одређеним случајевима када се игра против бот налога, рангирана партије можда не додели бодове ако установимо да играч злоупотребљава бота за рејтинг бодове.</string>
   <string name="errorPage">Страница грешке</string>
-  <string name="reportErrorPage">Ако си видео/ла страницу грешке, можеш је пријавити:</string>
   <string name="banAppeal">Жалба на забрану или IP ограничење</string>
   <string name="engineAppeal">Ознака рачунара или варања</string>
   <string name="sendAppealTo">Можеш послати жалбу на %s.</string>
   <string name="falsePositives">Лажно позитивни резултати се десе понекад и нама је жао због тога.</string>
   <string name="ifLegit">Ако је твоја жалба легитимна, уклонићемо забрану што пре.</string>
   <string name="accountLost">Међутим, ако си ипак користио/ла рачунарску помоћ, макар једном, онда је твој налог нажалост изгубљен.</string>
-  <string name="doNotDeny">Немој порицати варање. Ако желиш да ти буде дозвољено да направиш нови налог, само признај шта си урадио/ла и покажи да разумеш да је то била грешка.</string>
   <string name="otherRestriction">Друго ограничење</string>
   <string name="collaboration">Сарадња, легално, комерцијално</string>
   <string name="monetizing">Монетизовање Lichess-а</string>

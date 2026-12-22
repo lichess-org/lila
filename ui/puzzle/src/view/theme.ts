@@ -1,70 +1,77 @@
 import { licon } from 'lib/licon';
-import { type VNode, type MaybeVNode, bind, hl, type VNodeData, iconTag } from 'lib/view';
+import { type VNode, type MaybeVNode, bind, hl, type VNodeData, icon } from 'lib/view';
 
-import type PuzzleCtrl from '../ctrl';
-import type { ThemeKey, RoundThemes } from '../interfaces';
+import type PuzzleCtrl from '@/ctrl';
+import type { ThemeKey, RoundThemes } from '@/interfaces';
+
 import { renderColorForm } from './side';
 
-const studyUrl = 'https://lichess.org/study/viiWlKjv';
+const STUDY_URL = 'https://lichess.org/study/viiWlKjv';
 
 export default function theme(ctrl: PuzzleCtrl): MaybeVNode {
-  const data = ctrl.data,
-    angle = data.angle;
+  const { angle, replay } = ctrl.data;
   const showEditor = ctrl.mode === 'view' && !ctrl.autoNexting();
-  if (data.replay) return showEditor ? hl('div.puzzle__side__theme', editor(ctrl)) : null;
-  const backToTheme = (data: VNodeData, content: string[]): VNode =>
-    hl(
-      'a.puzzle__side__theme__back',
-      { attrs: { href: ctrl.routerWithLang(`/training/${angle.opening ? 'openings' : 'themes'}`) }, ...data },
-      content,
+
+  if (replay) return showEditor ? hl('div.puzzle__side__theme', editor(ctrl)) : null;
+  if (ctrl.streak) return null;
+
+  const backHref = ctrl.routerWithLang(`/training/${angle.opening ? 'openings' : 'themes'}`);
+
+  if (ctrl.isDaily) {
+    return hl(
+      'div.puzzle__side__theme.puzzle__side__theme--daily',
+      backToTheme(backHref, ['« ', i18n.puzzle.dailyPuzzle]),
     );
-  return ctrl.streak
-    ? null
-    : ctrl.isDaily
-      ? hl(
-          'div.puzzle__side__theme.puzzle__side__theme--daily',
-          backToTheme({}, ['« ', i18n.puzzle.dailyPuzzle]),
-        )
-      : hl('div.puzzle__side__theme', [
-          backToTheme({ class: { long: angle.name.length > 20 } }, ['« ', angle.name]),
-          angle.opening
-            ? hl('a', { attrs: { href: `/opening/${angle.opening.key}` } }, [
-                'Learn more about ',
-                angle.opening.name,
-              ])
-            : hl('p', [
-                angle.desc,
-                angle.chapter &&
-                  hl(
-                    'a.puzzle__side__theme__chapter.text',
-                    { attrs: { href: `${studyUrl}/${angle.chapter}`, target: '_blank' } },
-                    [' ', i18n.puzzle.example],
-                  ),
-              ]),
-          showEditor
-            ? hl('div.puzzle__themes', editor(ctrl))
-            : !data.replay &&
-              !ctrl.streak &&
-              (angle.opening || angle.openingAbstract) &&
-              renderColorForm(ctrl),
-        ]);
+  }
+
+  return hl('div.puzzle__side__theme', [
+    backToTheme(backHref, ['« ', angle.name], { class: { long: angle.name.length > 20 } }),
+    angle.opening
+      ? hl('a', { attrs: { href: `/opening/${angle.opening.key}` } }, [
+          'Learn more about ',
+          angle.opening.name,
+        ])
+      : hl('p', [
+          angle.desc,
+          angle.chapter &&
+            hl(
+              'a.puzzle__side__theme__chapter.text',
+              { attrs: { href: `${STUDY_URL}/${angle.chapter}`, target: '_blank' } },
+              [' ', i18n.puzzle.example],
+            ),
+        ]),
+    showEditor
+      ? hl('div.puzzle__themes', editor(ctrl))
+      : !replay && !ctrl.streak && (angle.opening || angle.openingAbstract) && renderColorForm(ctrl),
+  ]);
 }
 
 const invisibleThemes = new Set(['master', 'masterVsMaster', 'superGM']);
 
+function backToTheme(href: string, content: string[], data: VNodeData = {}): VNode {
+  return hl('a.puzzle__side__theme__back', { attrs: { href }, ...data }, content);
+}
+
+const themeTrans = (key: ThemeKey) => (key in i18n.puzzleTheme ? i18n.puzzleTheme[key].toString() : key);
+
 const editor = (ctrl: PuzzleCtrl): VNode[] => {
-  const data = ctrl.data,
-    votedThemes = ctrl.round?.themes || ({} as RoundThemes);
-  const themeTrans = (key: string) => (i18n.puzzleTheme as any)[key] || key;
-  const visibleThemes: ThemeKey[] = [
-    ...data.puzzle.themes.filter(t => !invisibleThemes.has(t)),
-    ...Object.keys(votedThemes).filter(
-      (t: ThemeKey): t is ThemeKey => votedThemes[t] && !data.puzzle.themes.includes(t),
-    ),
-  ].sort();
+  const { puzzle } = ctrl.data;
+  const votedThemes = ctrl.round?.themes ?? ({} as RoundThemes);
   const allThemes = ctrl.isDaily ? null : ctrl.allThemes;
   const availableThemes = allThemes ? allThemes.dynamic.filter((t: ThemeKey) => !votedThemes[t]) : null;
+
+  const descriptionTrans = (key: ThemeKey) =>
+    themeTrans(allThemes?.unconventionalDescriptionKeys[key] ?? (`${key}Description` as ThemeKey));
+
+  const visibleThemes: ThemeKey[] = [
+    ...puzzle.themes.filter(t => !invisibleThemes.has(t)),
+    ...Object.keys(votedThemes).filter(
+      (t: ThemeKey): t is ThemeKey => !!votedThemes[t] && !puzzle.themes.includes(t),
+    ),
+  ].sort();
+
   if (availableThemes) availableThemes.sort((a, b) => (themeTrans(a) < themeTrans(b) ? -1 : 1));
+
   return [
     hl(
       'div.puzzle__themes_list',
@@ -77,19 +84,15 @@ const editor = (ctrl: PuzzleCtrl): VNode[] => {
       },
       visibleThemes.map(key =>
         hl('div.puzzle__themes__list__entry', { class: { strike: votedThemes[key] === false } }, [
-          hl(
-            'a',
-            { attrs: { href: `/training/${key}`, title: themeTrans(`${key}Description`) } },
-            themeTrans(key),
-          ),
+          hl('a', { attrs: { href: `/training/${key}`, title: descriptionTrans(key) } }, themeTrans(key)),
           allThemes &&
             hl(
               'div.puzzle__themes__votes',
               allThemes.static.has(key)
-                ? [hl('div.puzzle__themes__lock', iconTag(licon.Padlock))]
+                ? [hl('div.puzzle__themes__lock', icon(licon.Padlock)())]
                 : [
                     hl('button.puzzle__themes__vote.vote-up', {
-                      class: { active: votedThemes[key] },
+                      class: { active: !!votedThemes[key] },
                       attrs: { 'data-theme': key },
                     }),
                     hl('button.puzzle__themes__vote.vote-down', {
@@ -119,18 +122,14 @@ const editor = (ctrl: PuzzleCtrl): VNode[] => {
             [
               hl('option', { attrs: { value: '', selected: true } }, i18n.puzzle.addAnotherTheme),
               availableThemes.map(theme =>
-                hl(
-                  'option',
-                  { attrs: { value: theme, title: themeTrans(`${theme}Description`) } },
-                  themeTrans(theme),
-                ),
+                hl('option', { attrs: { value: theme, title: descriptionTrans(theme) } }, themeTrans(theme)),
               ),
             ],
           ),
           hl(
             'a.puzzle__themes__study.text',
-            { attrs: { 'data-icon': licon.InfoCircle, href: studyUrl, target: '_blank' } },
-            'About puzzle themes',
+            { attrs: { 'data-icon': licon.InfoCircle, href: STUDY_URL, target: '_blank' } },
+            i18n.puzzle.puzzleThemes,
           ),
         ]
       : []),

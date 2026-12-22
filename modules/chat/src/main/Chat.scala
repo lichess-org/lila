@@ -1,6 +1,7 @@
 package lila.chat
 
 import reactivemongo.api.bson.BSONDocumentHandler
+
 import lila.core.chat.PublicSource
 
 sealed trait AnyChat:
@@ -25,8 +26,8 @@ case class UserChat(
 
   val loginRequired = true
 
-  def forMe(using me: Option[Me], all: AllMessages): UserChat =
-    if all.yes || me.exists(_.marks.troll) then this
+  def forMe(using me: Option[Me]): UserChat =
+    if me.exists(_.marks.troll) then this
     else copy(lines = lines.filterNot(_.troll))
 
   def markDeleted(u: User) = copy(

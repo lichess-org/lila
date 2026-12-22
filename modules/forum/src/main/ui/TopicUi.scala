@@ -5,11 +5,11 @@ import play.api.data.{ Field, Form }
 import play.api.libs.json.Json
 import scalalib.paginator.Paginator
 
+import lila.common.Form.pairOf
 import lila.core.captcha.Captcha
 import lila.core.id.CmsPageKey
 import lila.ui.*
-
-import ScalatagsTemplate.{ *, given }
+import lila.ui.ScalatagsTemplate.{ *, given }
 
 final class TopicUi(helpers: Helpers, bits: ForumBits, postUi: PostUi)(
     renderCaptcha: (Form[?] | Field, Captcha) => Context ?=> Frag,
@@ -95,7 +95,7 @@ final class TopicUi(helpers: Helpers, bits: ForumBits, postUi: PostUi)(
       replyBlocked: Boolean = false,
       plaintext: Boolean = false
   )(using ctx: Context) =
-    val isDiagnostic = categ.isDiagnostic && (canModCateg || ctx.me.exists(topic.isAuthor))
+    val isDiagnostic = categ.isDiagnostic && (canModCateg || ctx.userIs(topic.isAuthor))
     val headerText = if isDiagnostic then "Diagnostics" else topic.name
     val backUrl =
       if isDiagnostic && !canModCateg then routes.ForumCateg.index.url
@@ -108,7 +108,7 @@ final class TopicUi(helpers: Helpers, bits: ForumBits, postUi: PostUi)(
     val topicFirstPostId = (posts.currentPage == 1).so(posts.currentPageResults.headOption).map(_.post.id)
     Page(s"${topic.name} • page ${posts.currentPage}/${posts.nbPages} • ${categ.name}").markdownTextarea
       .css("bits.forum")
-      .csp(_.withInlineIconFont.withTwitter)
+      .csp(_.withInlineIconFont)
       .js(Esm("bits.forum") ++ Esm("bits.expandText") ++ formWithCaptcha.isDefined.so(captchaEsm))
       .graph(
         title = topic.name,
@@ -139,9 +139,9 @@ final class TopicUi(helpers: Helpers, bits: ForumBits, postUi: PostUi)(
           ,
           pager,
           div(cls := "forum-topic__actions")(
-            if topic.isOld then p(trans.site.thisTopicIsArchived())
+            if topic.isOld then stateInfo(Icon.NotAllowed)(trans.site.thisTopicIsArchived())
+            else if topic.closed then stateInfo(Icon.Padlock)(trans.site.thisTopicIsNowClosed())
             else if formWithCaptcha.isDefined then h2(id := "reply")(trans.site.replyToThisTopic())
-            else if topic.closed then p(trans.site.thisTopicIsNowClosed())
             else
               teamOnly
                 .map: teamId =>
@@ -149,9 +149,12 @@ final class TopicUi(helpers: Helpers, bits: ForumBits, postUi: PostUi)(
                     trans.site.joinTheTeamXToPost:
                       a(href := routes.Team.show(teamId))(trans.site.teamNamedX(teamLink(teamId, true)))
                 .orElse:
-                  if ctx.me.exists(_.isBot) then p("Bots cannot post in the forum.").some
-                  else if replyBlocked then p(trans.ublog.youBlockedByBlogAuthor()).some
-                  else ctx.isAuth.option(p(trans.site.youCannotPostYetPlaySomeGames()))
+                  if ctx.userIs(_.isBot) then
+                    stateInfo(Icon.NotAllowed)("Bots cannot post in the forum.").some
+                  else if replyBlocked then
+                    stateInfo(Icon.NotAllowed)(trans.ublog.youBlockedByBlogAuthor()).some
+                  else
+                    ctx.isAuth.option(stateInfo(Icon.NotAllowed)(trans.site.youCannotPostYetPlaySomeGames()))
             ,
             div(
               unsub.map: uns =>
@@ -165,10 +168,10 @@ final class TopicUi(helpers: Helpers, bits: ForumBits, postUi: PostUi)(
                   button(cls := "button button-empty text off", dataIcon := Icon.Eye, bits.dataUnsub := "on"):
                     trans.site.unsubscribe()
                 ),
-              (canModCateg || (topic.isUblog && ctx.me.exists(topic.isAuthor))).option(
+              (canModCateg || ctx.userIs(me => topic.isAuthor(me) && topic.open)).option(
                 postForm(action := routes.ForumTopic.close(categ.id, topic.slug))(
-                  button(cls := "button button-empty button-red")(
-                    if topic.closed then "Reopen" else "Close"
+                  button(cls := "button button-empty button-red yes-no-confirm")(
+                    if topic.closed then trans.site.reopen() else trans.site.close()
                   )
                 )
               ),
@@ -179,13 +182,11 @@ final class TopicUi(helpers: Helpers, bits: ForumBits, postUi: PostUi)(
                       span(title := trans.site.by.txt(usernameOrId(by)))("Unsticky")
                 )
               ,
-              (canModCateg || ctx.me.exists(topic.isAuthor)).option(deleteModal),
+              (canModCateg || ctx.userIs(topic.isAuthor)).option(deleteModal),
               canModCateg.option(relocateModal(categ))
             )
           ),
-          for
-            given Me <- ctx.me
-            (form, captcha) <- formWithCaptcha
+          for (form, captcha) <- formWithCaptcha
           yield postForm(
             cls := "form3 reply",
             action := s"${routes.ForumPost.create(categ.id, topic.slug, posts.currentPage)}#reply",
@@ -204,7 +205,11 @@ final class TopicUi(helpers: Helpers, bits: ForumBits, postUi: PostUi)(
               ).some
             ): f =>
               if plaintext then
-                form3.textarea(f, klass = "post-text-area")(rows := 10, bits.dataTopic := topic.id)(
+                form3.textarea(f, klass = "post-text-area")(
+                  rows := 10,
+                  bits.dataTopic := topic.id,
+                  autocomplete := "off"
+                )(
                   formText
                 )
               else bits.postTextarea(f)(bits.dataTopic := topic.id, formText),
@@ -247,7 +252,13 @@ final class TopicUi(helpers: Helpers, bits: ForumBits, postUi: PostUi)(
             form3.group(form("post")("text"), trans.site.message())(f =>
               if plaintext then
                 form3.textarea(f, klass = "post-text-area")(rows := 10, autofocus := "")(s"\n\n\n$text")
-              else bits.postTextarea(f)(autofocus := "", maxlength := 200_000, s"\n\n\n$text".some)
+              else
+                bits.postTextarea(f)(
+                  autofocus := "",
+                  autocomplete := "off",
+                  maxlength := 200_000,
+                  s"\n\n\n$text".some
+                )
             ),
             form3.hidden("name", s"${me.username.value} problem report"),
             renderCaptcha(form("post"), captcha),
@@ -259,14 +270,7 @@ final class TopicUi(helpers: Helpers, bits: ForumBits, postUi: PostUi)(
     div(cls := "forum-delete-modal none")(
       p("Delete the post"),
       st.form(method := "post", cls := "form3")(
-        st.select(
-          name := "reason",
-          cls := "form-control"
-        )(
-          st.option(value := "")("no message"),
-          deletionPresets.map: reason =>
-            st.option(value := reason)(reason)
-        ),
+        form3.selectLowLevel("reason", deletionPresets.map(pairOf), default = "no message".some),
         form3.actions(
           button(cls := "cancel button button-empty", tpe := "button")("Cancel"),
           form3.submit(
@@ -276,6 +280,8 @@ final class TopicUi(helpers: Helpers, bits: ForumBits, postUi: PostUi)(
       )
     )
 
+  private def stateInfo(icon: Icon) = p(cls := "state-info text", dataIcon := icon)
+
   private val relocateTo = List(
     "general-chess-discussion" -> "General Chess Discussion",
     "lichess-feedback" -> "Lichess Feedback",
@@ -284,16 +290,12 @@ final class TopicUi(helpers: Helpers, bits: ForumBits, postUi: PostUi)(
   )
 
   private def relocateModal(from: lila.forum.ForumCateg) =
+    val options = relocateTo.collect:
+      case (slug, name) if slug != from.id.value => (slug, name)
     div(cls := "forum-relocate-modal none")(
       p("Move the entire thread to another forum"),
       st.form(method := "post", cls := "form3")(
-        st.select(
-          name := "categ",
-          cls := "form-control"
-        )(
-          relocateTo.collect:
-            case (slug, name) if slug != from.id.value => st.option(value := slug)(name)
-        ),
+        form3.selectLowLevel("categ", options),
         form3.actions(
           button(cls := "cancel button button-empty", tpe := "button")("Cancel"),
           form3.submit(frag("Relocate the thread"))(cls := "button-red")

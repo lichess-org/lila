@@ -1,37 +1,49 @@
 package lila.core
 
-import io.mola.galimatias.URL
+import scala.util.Try
+
 import io.mola.galimatias.IPv4Address.parseIPv4Address
 import io.mola.galimatias.IPv6Address.parseIPv6Address
+import io.mola.galimatias.URL
 import scalalib.SecureRandom
 import scalalib.net.IpAddressStr
 
-import java.net.InetAddress
-import scala.util.Try
-
+import lila.core.data.Url
 import lila.core.socket.Sri
 import lila.core.userId.UserId
-import lila.core.data.Url
 
 object net:
 
-  sealed trait IpAddress:
-    def value: String
-    def inet: Option[InetAddress]
-    def str: IpAddressStr = IpAddressStr(value)
-    override def toString = value
+  export scalalib.net.IpAddressStr as IpAddress
 
-  case class IpV4Address(value: String) extends IpAddress:
-    def inet = Try(InetAddress.getByAddress(value.split('.').map(_.toInt.toByte))).toOption
-  case class IpV6Address(value: String) extends IpAddress:
-    def inet = Try(parseIPv6Address(value).toInetAddress).toOption
-
-  object IpAddress:
+  object ipAddress:
     private def parse(str: String): Try[IpAddress] = Try:
-      if str.contains(".") then IpV4Address(parseIPv4Address(str).toString)
-      else IpV6Address(parseIPv6Address(str).toString)
+      if str.contains(".") then IpAddress(parseIPv4Address(str).toString)
+      else IpAddress(parseIPv6Address(str).toString)
     def from(str: String): Option[IpAddress] = parse(str).toOption
     def unchecked(str: String): IpAddress = parse(str).get
+
+  // https://developers.cloudflare.com/ruleset-engine/rules-language/fields/reference/ip.src.continent/
+  enum Continent(val name: String):
+    case AF extends Continent("Africa")
+    case AN extends Continent("Antarctica")
+    case AS extends Continent("Asia")
+    case EU extends Continent("Europe")
+    case NA extends Continent("North America")
+    case OC extends Continent("Oceania")
+    case SA extends Continent("South America")
+    def code = toString
+  object Continent:
+    val byCode = values.mapBy(_.code)
+
+  opaque type CountryCode = String // two-character ISO 3166-1 alpha code, no java type for that
+  object CountryCode extends OpaqueString[CountryCode]
+
+  opaque type ASN = Int
+  object ASN extends OpaqueInt[ASN]
+
+  opaque type IpTier = Boolean
+  object IpTier extends YesNo[IpTier]
 
   case class LichessMobileUa(
       version: String,
@@ -79,4 +91,4 @@ object net:
     import scalalib.StringOps.addQueryParam
     extension (a: ValidReferrer)
       def propagate(url: Url): Url = url.map(addQueryParam(_, "referrer", a.value))
-      def propagate(call: play.api.mvc.Call): Url = propagate(Url(call.url))
+      def propagate(call: play.api.mvc.Call): Url = propagate(Url(call))

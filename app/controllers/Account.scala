@@ -7,13 +7,12 @@ import play.api.mvc.*
 import views.account.pages
 
 import lila.app.{ *, given }
-import lila.common.HTTPRequest
 import lila.core.id.SessionId
-import lila.security.SecurityForm.Reopen
+import lila.core.net.ValidReferrer
+import lila.core.security.ClearPassword
 import lila.core.user.KidMode
 import lila.security.IsPwned
-import lila.core.security.ClearPassword
-import lila.core.net.ValidReferrer
+import lila.security.SecurityForm.Reopen
 
 final class Account(
     env: Env,
@@ -21,42 +20,53 @@ final class Account(
     apiC: => Api
 ) extends LilaController(env):
 
-  private given (using Context): Option[ValidReferrer] = env.web.referrerRedirect.fromReq
+  private given (using Context): Option[ValidReferrer] = env.web.referrerRedirect.fromQueryParam
 
-  def profile = Auth { _ ?=> me ?=>
-    Ok.page:
-      pages.profile(me, env.user.forms.profileOf(me))
-  }
+  import env.security.passwordLimit.hasher as hasherLimit
 
   def username = Auth { _ ?=> me ?=>
     Ok.page:
       pages.username(me, env.user.forms.usernameOf(me))
   }
 
-  def profileApply = AuthOrScopedBody(_.Web.Mobile) { _ ?=> me ?=>
-    bindForm(env.user.forms.profile)(
-      err =>
-        negotiate(
-          BadRequest.page(pages.profile(me, err)),
-          jsonFormError(err)
-        ),
-      profile =>
-        for
-          _ <- profile.bio
-            .exists(env.security.spam.detect)
-            .option("profile.bio" -> ~profile.bio)
-            .orElse:
-              profile.links.exists(env.security.spam.detect).option("profile.links" -> ~profile.links)
-            .so: (resource, text) =>
-              env.report.api.autoCommFlag(lila.report.Suspect(me).id, resource, text)
-          _ <- env.user.repo.setProfile(me, profile)
-          flairForm = env.user.forms.flair(asMod = isGranted(_.LichessTeam))
-          _ <- bindForm(flairForm)(_ => funit, env.user.repo.setFlair(me, _))
-        yield
-          env.user.lightUserApi.invalidate(me)
-          Redirect(routes.User.show(me.username)).flashSuccess
-    )
+  def profile = Auth { _ ?=> me ?=>
+    Ok.async:
+      profileForm(me).map: (form, realName) =>
+        pages.profile(me, form, realName.isDefined)
   }
+
+  def profileApply = AuthOrScopedBody(_.Web.Mobile) { _ ?=> me ?=>
+    profileForm(me).flatMap: (form, realName) =>
+      bindForm(form)(
+        err =>
+          negotiate(
+            BadRequest.page(pages.profile(me, err, realName.isDefined)),
+            jsonFormError(err)
+          ),
+        profile =>
+          for
+            _ <- profile.bio
+              .exists(env.security.spam.detect)
+              .option("profile.bio" -> ~profile.bio)
+              .orElse:
+                profile.links.exists(env.security.spam.detect).option("profile.links" -> ~profile.links)
+              .so: (resource, text) =>
+                env.report.api.autoCommFlag(lila.report.Suspect(me).id, resource, text)
+            _ <- env.user.repo.setProfile(me, profile)
+            flairForm = env.user.forms.flair(asMod = isGranted(_.LichessTeam))
+            _ <- bindForm(flairForm)(_ => funit, env.user.repo.setFlair(me, _))
+            res <- negotiate(
+              Redirect(routes.User.show(me.username)).flashSuccess,
+              jsonOkResult
+            )
+            _ = env.user.lightUserApi.invalidate(me)
+          yield res
+      )
+  }
+
+  private def profileForm(me: Me) =
+    for realName <- env.title.api.publicTitle.realName(me.light)
+    yield (env.user.forms.profileOf(me, realName), realName)
 
   def usernameApply = AuthBody { _ ?=> me ?=>
     FormFuResult(env.user.forms.username(me))(err => renderPage(pages.username(me, err))): username =>
@@ -67,29 +77,30 @@ final class Account(
           Redirect(routes.Account.username).flashFailure(e.getMessage)
   }
 
-  def info = Auth { ctx ?=> me ?=>
-    if !HTTPRequest.isLichobile(req)
-    then notFoundJson()
-    else
-      negotiateJson:
+  private val lichobileInfoCache =
+    env.memo.cacheApi[UserId, lila.core.data.JsonStr](1200, "lichobile.infoCache"):
+      _.expireAfterWrite(20.seconds).buildAsyncFuture: uid =>
         for
-          povs <- env.round.proxyRepo.urgentGames(me)
-          nbChallenges <- env.challenge.api.countInFor.get(me)
-          playban <- env.playban.api.currentBan(me)
-        yield Ok:
+          povs <- env.round.proxyRepo.urgentGames(uid)
+          nbChallenges <- env.challenge.api.countInFor.get(uid)
+          pref <- env.pref.api.byId(uid)
+          u = env.user.lightUserApi.syncFallback(uid)
+        yield JsonStr:
           env.user.jsonView
-            .full(me, none, withProfile = false) ++ Json
+            .lichobileInfo(u) ++ Json
             .obj(
-              "prefs" -> lila.pref.toJson(ctx.pref, lichobileCompat = true),
+              "prefs" -> lila.pref.lichobile(pref),
               "nowPlaying" -> JsArray(povs.value.take(50).map(env.api.lobbyApi.nowPlaying)),
               "nbChallenges" -> nbChallenges,
               "online" -> true
             )
-            .add("kid" -> ctx.kid)
-            .add("troll" -> me.marks.troll)
-            .add("playban" -> playban)
             .add("announce" -> env.web.lichobileAnnounceApi.get)
-        .headerCacheSeconds(15)
+
+  def info = Auth { _ ?=> me ?=>
+    env.web.playerCounter.lichobile.hit()
+    env.user.lightUserApi.preloadUser(me)
+    for json <- lichobileInfoCache.get(me.userId)
+    yield JsonStrOk(json).privateCache(20.seconds)
   }
 
   def nowPlaying = Auth { _ ?=> _ ?=>
@@ -109,36 +120,26 @@ final class Account(
             lila.api.UserApi.Opts(
               withTrophies = false,
               withCanChallenge = false,
+              withRelation = false,
               withPlayban = getBool("playban"),
               forWiki = wikiGranted
             )
           )
-          .dmap { JsonOk(_) }
+          .dmap(Ok(_))
   }
 
   def apiNowPlaying = Scoped()(doNowPlaying)
 
   private def doNowPlaying(using ctx: Context)(using me: Me) =
-    env.round.proxyRepo
-      .urgentGames(me)
-      .map:
-        _.value.take((getInt("nb") | 9).atMost(50))
-      .map:
-        _.map(env.api.lobbyApi.nowPlaying)
-      .map: povs =>
-        Ok(Json.obj("nowPlaying" -> JsArray(povs)))
-
-  def dasher = Auth { _ ?=> me ?=>
-    negotiateJson:
-      env.pref.api
-        .get(me)
-        .map: prefs =>
-          Ok:
-            lila.common.Json.lightUser.write(me.light) ++ Json.obj(
-              "coach" -> isGranted(_.Coach),
-              "prefs" -> lila.pref.toJson(prefs, lichobileCompat = false)
-            )
-  }
+    for
+      all <- env.round.proxyRepo.urgentGames(me)
+      selected = all.value.take((getInt("nb") | 9).atMost(50))
+      povs = selected.map(env.api.lobbyApi.nowPlaying)
+    yield Ok:
+      Json.obj(
+        "nowPlaying" -> JsArray(povs),
+        "nbMyTurn" -> all.value.count(_.isMyTurn)
+      )
 
   def passwd = Auth { _ ?=> me ?=>
     env.security.forms.passwdChange.flatMap: form =>
@@ -146,7 +147,7 @@ final class Account(
   }
 
   def passwdApply = AuthBody { ctx ?=> me ?=>
-    auth.HasherRateLimit:
+    hasherLimit(rateLimited):
       env.security.forms.passwdChange.flatMap: form =>
         FormFuResult(form)(err => renderPage(pages.password(err))): data =>
           val newPass = ClearPassword(data.newPasswd1)
@@ -181,21 +182,21 @@ final class Account(
 
   def apiEmail = Scoped(_.Email.Read) { _ ?=> me ?=>
     Found(env.user.repo.email(me)): email =>
-      JsonOk(Json.obj("email" -> email.value))
+      Ok(Json.obj("email" -> email.value))
   }
 
-  def renderCheckYourEmail(using Context, Option[ValidReferrer]) =
+  def renderCheckYourEmail(using Context) =
     views.auth.checkYourEmail(lila.security.EmailConfirm.cookie.get(ctx.req).map(_.email))
 
   def emailApply = AuthBody { ctx ?=> me ?=>
-    auth.HasherRateLimit:
+    hasherLimit(rateLimited):
       for
         _ <- env.security.forms.preloadEmailDns()
         form <- emailForm
         managed <- env.clas.api.student.isManaged(me)
         res <- FormFuResult(form)(err => renderPage(pages.email(err, managed))): data =>
           val newUserEmail = lila.security.EmailConfirm.UserEmail(me.username, data.email)
-          auth.EmailConfirmRateLimit(newUserEmail, ctx.req, rateLimited):
+          auth.EmailConfirmRateLimit(newUserEmail, ctx.req, rateLimited()):
             env.security.emailChange
               .send(me, newUserEmail.email)
               .inject(Redirect(routes.Account.email).flashSuccess:
@@ -245,7 +246,7 @@ final class Account(
   }
 
   def setupTwoFactor = AuthBody { ctx ?=> me ?=>
-    auth.HasherRateLimit:
+    hasherLimit(rateLimited):
       env.security.forms.setupTwoFactor.flatMap: form =>
         FormFuResult(form)(err => renderPage(views.account.twoFactor.setup(err))): data =>
           for
@@ -255,7 +256,7 @@ final class Account(
   }
 
   def disableTwoFactor = AuthBody { ctx ?=> me ?=>
-    auth.HasherRateLimit:
+    hasherLimit(rateLimited):
       env.security.forms.disableTwoFactor.flatMap: form =>
         FormFuResult(form)(err => renderPage(views.account.twoFactor.disable(err))): _ =>
           env.user.repo.disableTwoFactor(me).inject(Redirect(routes.Account.twoFactor).flashSuccess)
@@ -269,13 +270,17 @@ final class Account(
     yield res
   }
 
-  def closeConfirm = AuthBody { ctx ?=> me ?=>
+  def closeConfirm = AuthOrScopedBody(_.Web.Mobile) { ctx ?=> me ?=>
     NotManaged:
-      auth.HasherRateLimit:
+      hasherLimit(rateLimited):
         env.security.forms.closeAccount.flatMap: form =>
-          FormFuResult(form)(err => renderPage(pages.close(err, managed = false))): forever =>
-            for _ <- env.api.accountTermination.disable(me.value, forever = forever)
-            yield Redirect(routes.Lobby.home).withCookies(env.security.lilaCookie.newSession)
+          def doClose(forever: Boolean) = env.api.accountTermination.disable(me.value, forever = forever)
+          negotiate(
+            html = FormFuResult(form)(err => renderPage(pages.close(err, managed = false))): forever =>
+              for _ <- doClose(forever)
+              yield Redirect(routes.Lobby.home).withCookies(env.security.lilaCookie.newSession),
+            json = bindForm(form)(badJsonFormError, forever => doClose(forever).inject(NoContent))
+          )
   }
 
   def delete = Auth { _ ?=> me ?=>
@@ -286,13 +291,17 @@ final class Account(
     yield res
   }
 
-  def deleteConfirm = AuthBody { ctx ?=> me ?=>
+  def deleteConfirm = AuthOrScopedBody(_.Web.Mobile) { ctx ?=> me ?=>
     NotManaged:
-      auth.HasherRateLimit:
+      hasherLimit(rateLimited):
         env.security.forms.deleteAccount.flatMap: form =>
-          FormFuResult(form)(err => renderPage(pages.delete(err, managed = false))): _ =>
-            for _ <- env.api.accountTermination.scheduleDelete(me.value)
-            yield Redirect(routes.Account.deleteDone).withCookies(env.security.lilaCookie.newSession)
+          def doDelete = env.api.accountTermination.scheduleDelete(me.value)
+          negotiate(
+            html = FormFuResult(form)(err => renderPage(pages.delete(err, managed = false))): _ =>
+              for _ <- doDelete
+              yield Redirect(routes.Account.deleteDone).withCookies(env.security.lilaCookie.newSession),
+            json = bindForm(form)(badJsonFormError, _ => doDelete.inject(NoContent))
+          )
   }
 
   def deleteDone = Open { ctx ?=>
@@ -309,7 +318,7 @@ final class Account(
     yield page
   }
   def apiKid = Scoped(_.Preference.Read) { _ ?=> me ?=>
-    JsonOk(Json.obj("kid" -> me.kid.yes))
+    Ok(Json.obj("kid" -> me.kid.yes))
   }
 
   def kidPost = AuthBody { ctx ?=> me ?=>
@@ -330,12 +339,6 @@ final class Account(
               res <- negotiate(Redirect(routes.Account.kid).flashSuccess, jsonOkResult)
             yield res
         )
-  }
-
-  def apiKidPost = Scoped(_.Preference.Write) { ctx ?=> me ?=>
-    getBoolOptAs[KidMode]("v") match
-      case None => BadRequest(jsonError("Missing v parameter"))
-      case Some(v) => env.user.api.setKid(me, v).inject(jsonOkResult)
   }
 
   def security = Auth { _ ?=> me ?=>
@@ -379,7 +382,7 @@ final class Account(
                 env.security.reopen
                   .prepare(data.username, data.email, env.mod.logApi.closedByMod)
                   .flatMap: user =>
-                    env.security.loginToken.rateLimit[Result](user, data.email, ctx.req, rateLimited):
+                    env.security.loginToken.rateLimit[Result](data.email.normalize, rateLimited()):
                       lila.mon.user.auth.reopenRequest("success").increment()
                       env.security.reopen
                         .send(user, data.email)
@@ -403,6 +406,7 @@ final class Account(
           notFound
         case Some(user) =>
           for
+            _ <- env.mod.logApi.selfReopenAccount(user.id)
             _ <- env.report.api.reopenReports(lila.report.Suspect(user))
             result <- auth.authenticateUser(user, remember = true, pwned = IsPwned.No)
             _ = lila.mon.user.auth.reopenConfirm("success").increment()

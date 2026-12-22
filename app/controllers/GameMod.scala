@@ -1,8 +1,9 @@
 package controllers
+
 import lila.api.GameApiV2
 import lila.app.{ *, given }
 
-final class GameMod(env: Env)(using akka.stream.Materializer) extends LilaController(env):
+final class GameMod(env: Env)(using org.apache.pekko.stream.Materializer) extends LilaController(env):
 
   import lila.mod.GameMod.*
 
@@ -24,14 +25,14 @@ final class GameMod(env: Env)(using akka.stream.Materializer) extends LilaContro
 
   private def fetchGames(user: lila.user.User, filter: Filter) =
     val select = toDbSelect(user, filter) ++ lila.game.Query.finished
-    import akka.stream.scaladsl.*
+    import org.apache.pekko.stream.scaladsl.*
     env.game.gameRepo
       .recentGamesFromSecondaryCursor(select)
       .documentSource(10_000)
       .filter: game =>
         filter.perf.forall(game.perfKey ==)
       .take(filter.nbGames)
-      .mapConcat { Pov(_, user).toList }
+      .mapConcat(Pov(_, user).toList)
       .runWith(Sink.seq)
       .map(_.toList)
 
@@ -68,15 +69,13 @@ final class GameMod(env: Env)(using akka.stream.Materializer) extends LilaContro
 
   private def downloadPgn(user: lila.user.User, gameIds: Seq[GameId])(using Context) =
     Ok.chunked:
-      env.api.gameApiV2
-        .exportByIds(
-          GameApiV2.ByIdsConfig(
-            ids = gameIds,
-            format = GameApiV2.Format.PGN,
-            flags = lila.game.PgnDump.WithFlags(),
-            perSecond = MaxPerSecond(100),
-            playerFile = none
-          )
+      env.api.gameApiV2.exportByIds:
+        GameApiV2.ByIdsConfig(
+          ids = gameIds,
+          format = GameApiV2.Format.PGN,
+          flags = lila.game.PgnDump.WithFlags(),
+          perSecond = MaxPerSecond(100),
+          playerFile = none
         )
-    .asAttachmentStream(s"lichess_mod_${user.username}_${gameIds.size}_games.pgn")
-      .as(pgnContentType)
+    .as(PGN)
+      .asAttachmentStream(s"lichess_mod_${user.username}_${gameIds.size}_games.pgn")

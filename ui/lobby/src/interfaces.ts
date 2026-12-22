@@ -1,4 +1,3 @@
-import type { LiconValue } from 'lib/licon';
 import type { ColorChoice } from 'lib/setup/color';
 import type { ClockConfig } from 'lib/setup/interfaces';
 import type { TimeMode } from 'lib/setup/timeControl';
@@ -9,22 +8,12 @@ export type Tab = 'pools' | 'real_time' | 'seeks' | 'now_playing';
 export type GameType = 'hook' | 'friend' | 'ai';
 export type GameMode = 'casual' | 'rated';
 
-export interface Variant {
-  id: number;
-  key: VariantKey;
-  name: string;
-  icon: LiconValue;
-  description: string;
-}
-
 export interface Hook {
   id: string;
-  sri: string;
   clock: string;
   t: number; // time
   s: number; // speed
   i: number; // increment
-  variant: VariantKey;
   perf: Exclude<Perf, 'fromPosition'>;
   prov?: true; // is rating provisional
   u?: string; // username
@@ -50,7 +39,6 @@ export interface Seek {
 
 export interface Pool extends ClockConfig {
   id: PoolId;
-  perf: string;
 }
 
 export interface LobbyOpts {
@@ -71,7 +59,6 @@ export interface LobbyMe {
 }
 
 export interface LobbyData {
-  hooks: Hook[];
   seeks: Seek[];
   me?: LobbyMe;
   nbNowPlaying: number;
@@ -122,6 +109,7 @@ export interface SetupStore {
   fen: FEN;
   timeMode: TimeMode;
   gameMode: GameMode;
+  color: ColorChoice;
   ratingMin: number;
   ratingMax: number;
   aiLevel: number;

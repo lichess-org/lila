@@ -1,16 +1,29 @@
 @include crosstable-small;
 
+$small-screen-game-slots: 12;
+
 .crosstable {
-  @extend %box-neat-force;
+  @extend %box-bordered;
 
   width: 100%;
   line-height: 1.9em;
   display: flex;
+  overflow: hidden;
+
+  --game-slots: 20;
+
+  @media (max-width: at-most($x-small)) {
+    --game-slots: #{$small-screen-game-slots};
+  }
 
   fill,
   povs {
-    background: $c-bg-box;
+    background: $c-bg-zebra;
     flex: 1 1 auto;
+  }
+
+  fill {
+    flex-grow: calc(max(0, var(--game-slots) - var(--games)) * 0.75);
   }
 
   povs,
@@ -50,7 +63,7 @@
   &__matchup {
     flex: 1 1 auto;
     font-weight: bold;
-    background: $m-primary_bg--mix-20;
+    background: color-mix(in oklab, $c-primary 20%, $c-bg);
   }
 
   povs {
@@ -72,7 +85,7 @@
     }
 
     &.current a {
-      background: $m-accent_bg--mix-70;
+      background: color-mix(in oklab, $c-accent 70%, $c-bg);
       color: #fff;
       opacity: 1 !important;
     }
@@ -84,7 +97,7 @@
     @media (max-width: at-most($x-small)) {
       display: none;
 
-      &:nth-last-child(-n + 12) {
+      &:nth-last-of-type(-n + #{$small-screen-game-slots}) {
         display: flex;
       }
     }

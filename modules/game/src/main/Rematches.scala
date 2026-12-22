@@ -33,12 +33,11 @@ final class Rematches(idGenerator: IdGenerator)(using Executor):
 
   def offer(pov: PovRef): Fu[GameId] = (getOffered(pov.gameId) match
     case Some(existing) => fuccess(existing.copy(by = pov.color))
-    case None => idGenerator.game.map { NextGame.Offered(pov.color, _) }
-  ).map { offer =>
+    case None => idGenerator.game.map(NextGame.Offered(pov.color, _))
+  ).map: offer =>
     cache.put(pov.gameId, offer)
     offeredReverseLookup.put(offer.nextId, pov.gameId)
     offer.nextId
-  }
 
   def drop(prev: GameId) =
     get(prev).collect { case NextGame.Offered(_, nextId) => nextId }.foreach(offeredReverseLookup.invalidate)

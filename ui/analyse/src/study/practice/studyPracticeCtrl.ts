@@ -1,8 +1,9 @@
 import { type Prop, prop } from 'lib';
+import { api } from 'lib/api';
+import type { Search } from 'lib/ceval/types';
 import { storedBooleanProp } from 'lib/storage';
 
 import type AnalyseCtrl from '@/ctrl';
-import { readOnlyProp } from '@/util';
 
 import type { StudyData } from '../interfaces';
 import { practiceComplete } from '../studyXhr';
@@ -28,10 +29,6 @@ export default class StudyPracticeCtrl {
   }
 
   onLoad = () => {
-    this.root.showBestMoveArrowsProp = readOnlyProp(true);
-    this.root.showManeuverMoveArrowsProp = readOnlyProp(true);
-    this.root.showGauge = readOnlyProp(true);
-    this.root.showStaticAnalysis = readOnlyProp(true);
     this.goal(this.root.data.practiceGoal!);
     this.nbMoves(0);
     this.success(null);
@@ -68,8 +65,8 @@ export default class StudyPracticeCtrl {
   };
 
   saveNbMoves = (): void => {
-    const chapterId = this.root.study!.currentChapter().id,
-      former = this.data.completion[chapterId];
+    const chapterId = this.root.study!.currentChapter().id;
+    const former = this.data.completion[chapterId];
     if (typeof former === 'undefined' || this.nbMoves() < former) {
       this.data.completion[chapterId] = this.nbMoves();
       practiceComplete(chapterId, this.nbMoves());
@@ -94,7 +91,10 @@ export default class StudyPracticeCtrl {
     this.onLoad();
     this.root.practice!.resume();
   };
-  customCeval = { search: () => ({ by: { nodes: 600_000 }, multiPv: 1, indeterminate: true }) };
+  customCeval: { search: () => Search } = {
+    search: () =>
+      api.overrides.studyPracticeSearch?.() ?? { by: { nodes: 600_000 }, multiPv: 1, indeterminate: true },
+  };
   isWhite = this.root.bottomIsWhite;
   analysisUrl = () =>
     `/analysis/standard/${this.root.node.fen.replace(/ /g, '_')}?color=${this.root.bottomColor()}`;

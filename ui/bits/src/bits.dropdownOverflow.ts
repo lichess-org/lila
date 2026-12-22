@@ -68,7 +68,7 @@ function replaceMenuItems(container: HTMLElement, items: MenuItem[]): void {
 
 function renderMenu(container: HTMLElement): void {
   // Remove all children
-  container.innerHTML = '';
+  container.replaceChildren();
 
   const { items, moreLabel } = getMenuFromDataAttr(container);
   const initialWidth = container.offsetWidth;
@@ -89,7 +89,7 @@ function renderMenu(container: HTMLElement): void {
     if (item.httpMethod === 'POST') {
       return frag($html`
         <form method="POST" action="${item.href}">
-          <button type="submit" class="button-text" data-icon="${item.icon}"}>
+          <button type="submit" class="button-text" data-icon="${item.icon}">
             ${item.label}
           </button>
         </form>`);

@@ -10,11 +10,13 @@ import { parseSquare, parseUci, makeSquare, makeUci, opposite } from 'chessops/u
 import { ctrl as makeKeyboardMove, type KeyboardMove, type KeyboardMoveRootCtrl } from 'keyboard-move';
 import { makeVoiceMove, type VoiceMove } from 'voice';
 
-import { prop, type Prop, propWithEffect, type Toggle, toggle, requestIdleCallbackSafe, myUserId } from 'lib';
+import { prop, type Prop, type Toggle, toggle, requestIdleCallbackSafe, myUserId } from 'lib';
+import AnalysisSession from 'lib/analysis/session';
 import { type Deferred, defer, throttle } from 'lib/async';
 import { CevalCtrl } from 'lib/ceval';
 import type { CevalHandler } from 'lib/ceval/types';
 import { plyColor } from 'lib/game/chess';
+import { endgameShapes } from 'lib/game/endgame';
 import { type WithGround } from 'lib/game/ground';
 import { PromotionCtrl } from 'lib/game/promotion';
 import { pubsub } from 'lib/pubsub';
@@ -52,7 +54,6 @@ export default class PuzzleCtrl implements CevalHandler {
   autoNext: StoredProp<boolean>;
   rated: StoredProp<boolean>;
   ground: Prop<CgApi> = prop<CgApi | undefined>(undefined) as Prop<CgApi>;
-  threatMode: Toggle = toggle(false);
   streak?: PuzzleStreak;
   streakFailStorage = storage.make('puzzle.streak.fail');
   session: PuzzleSession;
@@ -61,9 +62,7 @@ export default class PuzzleCtrl implements CevalHandler {
   googlyEyes?: () => DrawShape[];
   keyboardMove?: KeyboardMove;
   voiceMove?: VoiceMove;
-  promotion: PromotionCtrl;
-  keyboardHelp: Prop<boolean>;
-  cgConfig?: CgConfig;
+  private readonly nav: AnalysisSession;
   path: TreePath;
   node: TreeNode;
   nodeList: TreeNode[];
@@ -78,12 +77,12 @@ export default class PuzzleCtrl implements CevalHandler {
   canViewSolution = toggle(false);
   showHint = toggle(false);
   hintHasBeenShown = toggle(false);
-  voted: boolean | undefined;
+  voted?: boolean;
   autoScrollRequested: boolean;
   autoScrollNow: boolean;
   isDaily: boolean;
   blindfolded: StoredProp<boolean>;
-  cgVersion = 1;
+  cgVersion = 0;
 
   private report: Report;
 
@@ -105,12 +104,9 @@ export default class PuzzleCtrl implements CevalHandler {
     this.session = new PuzzleSession(opts.data.angle.key, myUserId(), !!opts.data.streak);
     this.menu = toggle(false, redraw);
 
+    this.nav = new AnalysisSession(this.redraw, this.withGround);
+
     this.initiate(opts.data);
-    this.promotion = new PromotionCtrl(
-      this.withGround,
-      () => this.withGround(g => g.set(this.cgConfig!)),
-      redraw,
-    );
 
     this.ceval = new CevalCtrl({
       redraw: this.redraw,
@@ -126,22 +122,25 @@ export default class PuzzleCtrl implements CevalHandler {
         })) || [],
       initialFen: undefined, // always standard starting position
       emit: (ev, meta) => {
-        this.tree.updateAt(meta.path, node => {
-          if (meta.threatMode) {
-            const threat = ev;
-            if (!node.threat || node.threat.depth <= threat.depth) node.threat = threat;
-          } else if (!node.ceval || node.ceval.depth <= ev.depth) node.ceval = ev;
-          if (meta.path === this.path) {
-            this.report.checkForMultipleSolutions(ev, this, meta.threatMode);
-            this.setAutoShapes();
-            this.redraw();
-          }
-        });
+        if (!ev) {
+          this.cevalEnabled(false);
+        } else {
+          this.tree.updateAt(meta.path, node => {
+            if (meta.threatMode) {
+              const threat = ev;
+              if (!node.threat || node.threat.depth <= threat.depth) node.threat = threat;
+            } else if (!node.ceval || node.ceval.depth <= ev.depth) node.ceval = ev;
+            if (meta.path === this.path) {
+              this.report.checkForMultipleSolutions(ev, this, meta.threatMode);
+              this.setAutoShapes();
+              this.redraw();
+            }
+          });
+        }
       },
       onUciHover: this.setAutoShapes,
     });
 
-    this.keyboardHelp = propWithEffect(location.hash === '#keyboard', this.redraw);
     keyboard(this);
     this.report = new Report();
 
@@ -151,7 +150,13 @@ export default class PuzzleCtrl implements CevalHandler {
     document.addEventListener('visibilitychange', () =>
       requestIdleCallbackSafe(() => this.jump(this.path), 500),
     );
-
+    pubsub.on('board.change', (is3d: boolean) => {
+      this.withGround(g => {
+        g.state.addPieceZIndex = is3d;
+        g.redrawAll();
+      });
+      this.setAutoShapes();
+    });
     pubsub.on('zen', toggleZenMode);
     $('body').addClass('playing'); // for zen
     $('#zentog').on('click', () => pubsub.emit('zen'));
@@ -171,10 +176,7 @@ export default class PuzzleCtrl implements CevalHandler {
   };
 
   setPath = (path: TreePath): void => {
-    this.path = path;
-    this.nodeList = this.tree.getNodeList(path);
-    this.node = treeOps.last(this.nodeList)!;
-    this.mainline = treeOps.mainlineNodeList(this.tree.root);
+    this.nav.setPath(this, path);
     this.showHint(false);
   };
 
@@ -204,13 +206,6 @@ export default class PuzzleCtrl implements CevalHandler {
       this.keyboardMove.update(up);
     }
     requestAnimationFrame(() => this.redraw());
-    pubsub.on('board.change', (is3d: boolean) => {
-      this.withGround(g => {
-        g.state.addPieceZIndex = is3d;
-        g.redrawAll();
-      });
-      this.setAutoShapes();
-    });
 
     this.googlyEyesAuto();
   };
@@ -276,12 +271,7 @@ export default class PuzzleCtrl implements CevalHandler {
       this.rated() ? 4000 : 2000,
     );
 
-    this.withGround(g => {
-      g.selectSquare(null);
-      g.setAutoShapes([]);
-      g.setShapes([]);
-      this.showGround(g);
-    });
+    this.cgVersion++;
   };
 
   position = (): Chess => {
@@ -313,7 +303,7 @@ export default class PuzzleCtrl implements CevalHandler {
       premovable: {
         enabled: false,
       },
-      check: !!node.check(),
+      check: node.check(),
       lastMove: uciToMove(node.uci),
     };
     if (node.ply >= this.initialNode.ply) {
@@ -322,7 +312,7 @@ export default class PuzzleCtrl implements CevalHandler {
         config.premovable.enabled = true;
       }
     }
-    this.cgConfig = config;
+    this.nav.cgConfig(config);
     return config;
   };
 
@@ -421,7 +411,7 @@ export default class PuzzleCtrl implements CevalHandler {
     else setTimeout(this.instantRevertUserMove, 300);
   };
 
-  applyProgress = (progress: undefined | 'fail' | 'win' | MoveTest): void => {
+  applyProgress = (progress: 'fail' | 'win' | MoveTest): void => {
     if (progress === 'fail') {
       this.lastFeedback = 'fail';
       this.revertUserMove();
@@ -442,9 +432,9 @@ export default class PuzzleCtrl implements CevalHandler {
         const sent = this.mode === 'play' ? this.sendResult(true) : Promise.resolve();
         this.mode = 'view';
         this.withGround(this.showGround);
-        sent.then(_ => (this.autoNext() ? this.nextPuzzle() : this.startCeval()));
+        sent.then(_ => (this.autoNext() ? this.nextPuzzle() : this.startCevalIfEnabled()));
       }
-    } else if (progress) {
+    } else {
       this.lastFeedback = 'good';
       setTimeout(
         () => {
@@ -524,13 +514,16 @@ export default class PuzzleCtrl implements CevalHandler {
 
   setAutoShapes = (): void =>
     this.withGround(g =>
-      g.setAutoShapes(
-        computeAutoShapes({
-          ...this,
-          node: this.node,
-          hint: this.hintSquare(),
-        }),
-      ),
+      g.setAutoShapes([
+        ...computeAutoShapes(this),
+        ...(this.lastFeedback === 'win' && this.node.outcome()
+          ? endgameShapes(
+              this.node.fen,
+              this.node.outcome()?.winner,
+              this.node.outcome()?.winner ? 'mate' : 'stalemate',
+            )
+          : []),
+      ]),
     );
 
   hintSquare = () => {
@@ -540,13 +533,13 @@ export default class PuzzleCtrl implements CevalHandler {
 
   isCevalAllowed = (): boolean => this.mode === 'view';
 
-  startCeval = (): void => {
+  startCevalIfEnabled = (): void => {
     if (this.cevalEnabled()) this.doStartCeval();
   };
 
   private readonly doStartCeval = throttle(800, () => {
     this.ceval.reset();
-    this.ceval.start(this.path, this.nodeList, this.data.puzzle.id, this.threatMode());
+    this.ceval.start(this.path, this.nodeList, this.threatMode(), this.data.puzzle.id);
   });
 
   nextNodeBest = () => treeOps.withMainlineChild(this.node, n => n.eval?.best);
@@ -555,7 +548,7 @@ export default class PuzzleCtrl implements CevalHandler {
   cevalEnabled = (enable?: boolean) => {
     if (enable === undefined) return this.cevalEnabledProp() && this.isCevalAllowed();
     this.cevalEnabledProp(enable);
-    if (enable && this.isCevalAllowed()) this.startCeval();
+    if (enable && this.isCevalAllowed()) this.startCevalIfEnabled();
     else {
       this.threatMode(false);
       this.ceval.reset();
@@ -570,7 +563,7 @@ export default class PuzzleCtrl implements CevalHandler {
   clearCeval(): void {
     this.tree.removeCeval();
     this.ceval.reset();
-    this.startCeval();
+    this.startCevalIfEnabled();
     this.redraw();
   }
 
@@ -579,15 +572,15 @@ export default class PuzzleCtrl implements CevalHandler {
     if (!this.cevalEnabled()) return;
     this.threatMode.toggle();
     this.setAutoShapes();
-    this.startCeval();
+    this.startCevalIfEnabled();
     this.redraw();
   };
 
   outcome = (): Outcome | undefined => this.position().outcome();
 
   jump = (path: TreePath): void => {
-    const pathChanged = path !== this.path,
-      isForwardStep = pathChanged && path.length === this.path.length + 2;
+    const pathChanged = path !== this.path;
+    const isForwardStep = pathChanged && path.length === this.path.length + 2;
     this.setPath(path);
     this.withGround(this.showGround);
     if (pathChanged) {
@@ -597,7 +590,7 @@ export default class PuzzleCtrl implements CevalHandler {
       }
       this.threatMode(false);
       this.ceval.reset();
-      this.startCeval();
+      this.startCevalIfEnabled();
     }
     this.promotion.cancel();
     this.autoScrollRequested = true;
@@ -639,7 +632,7 @@ export default class PuzzleCtrl implements CevalHandler {
 
     // try to play the solution next move
     const next = this.node.children[0];
-    if (next && next.puzzle === 'good') this.userJump(this.path + next.id);
+    if (next?.puzzle === 'good') this.userJump(this.path + next.id);
     else {
       const firstGoodPath = treeOps.takePathWhile(this.mainline, node => node.puzzle !== 'good');
       if (firstGoodPath) this.userJump(firstGoodPath + this.tree.nodeAtPath(firstGoodPath).children[0].id);
@@ -647,7 +640,7 @@ export default class PuzzleCtrl implements CevalHandler {
 
     this.autoScrollRequested = true;
     this.redraw();
-    this.startCeval();
+    this.startCevalIfEnabled();
   };
 
   skip = () => {
@@ -695,15 +688,16 @@ export default class PuzzleCtrl implements CevalHandler {
     return this.blindfolded();
   };
   playBestMove = (): void => {
-    const uci = this.nextNodeBest() || (this.node.ceval && this.node.ceval.pvs[0].moves[0]);
+    const uci = this.nextNodeBest() || this.node.ceval?.pvs[0].moves[0];
     if (uci) this.playUci(uci);
   };
   autoNexting = () => this.lastFeedback === 'win' && this.autoNext();
   showEvalGauge = () => this.showEvaluation() && this.isCevalAllowed() && !this.outcome();
   getOrientation = () => this.withGround(g => g.state.orientation)!;
   allThemes = this.opts.themes && {
-    dynamic: this.opts.themes.dynamic.split(' '),
-    static: new Set(this.opts.themes.static.split(' ')),
+    ...this.opts.themes,
+    dynamic: this.opts.themes.dynamic.split(' ') as ThemeKey[],
+    static: new Set(this.opts.themes.static.split(' ')) as Set<ThemeKey>,
   };
   toggleRated = () => this.rated(!this.rated());
   getCeval = () => this.ceval;
@@ -715,4 +709,12 @@ export default class PuzzleCtrl implements CevalHandler {
     const language = document.documentElement.lang.slice(0, 2);
     return language === 'en' ? path : `/${language}${path}`;
   };
+
+  get threatMode(): Toggle {
+    return this.nav.threatMode;
+  }
+
+  get promotion(): PromotionCtrl {
+    return this.nav.promotion;
+  }
 }

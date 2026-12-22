@@ -1,12 +1,13 @@
 package lila.study
 
 import chess.Ply
-import chess.format.pgn.{ PgnStr, Tags, Comment }
+import chess.format.pgn.{ Comment, PgnStr, Tags }
 
 import scala.language.implicitConversions
 
 import lila.core.LightUser
 import lila.tree.Clock
+import lila.tree.Node.Comment as NodeComment
 
 class PgnImportTest extends LilaTest:
 
@@ -40,14 +41,44 @@ class PgnImportTest extends LilaTest:
         assertEquals(parsed.root.children.toList.size, 1)
         assertEquals(parsed.root.ply, Ply.initial)
 
+  test("starting comment before the first move of a variation"):
+    StudyPgnImport
+      .result("1.e4 ({or} 1.c4 {english})", Nil)
+      .assertRight: parsed =>
+        val mainline = parsed.root.children.toList.head
+        val variation = parsed.root.children.toList(1)
+        assertEquals(mainline.comments.value, Nil)
+        assertEquals(mainline.startingComments.value, Nil)
+        assertEquals(variation.startingComments.value.map(_.text), Comment.from(List("or")))
+        assertEquals(variation.comments.value.map(_.text), Comment.from(List("english")))
+        assertEquals(
+          Helpers.rootToPgn(parsed.root).value,
+          "1. e4 ( { or } 1. c4 { english })"
+        )
+
+  test("starting comment before the first move of a subvariation"):
+    StudyPgnImport
+      .result("1.e4 (1.c4 e5 ({or} 1...e6))", Nil)
+      .assertRight: parsed =>
+        val c4 = parsed.root.children.toList(1)
+        val e5 = c4.children.toList.head
+        val e6 = c4.children.toList(1)
+        assertEquals(e5.startingComments.value, Nil)
+        assertEquals(e6.startingComments.value.map(_.text), Comment.from(List("or")))
+        assertEquals(e6.move.san.value, "e6")
+        assertEquals(
+          Helpers.rootToPgn(parsed.root).value,
+          "1. e4 (1. c4 e5 ( { or } 1... e6))"
+        )
+
   test("comment ordering"):
     StudyPgnImport
       .result("{test 1 } {test 2} 1.d4 {test 3} { test 4}", Nil)
       .assertRight: parsed =>
         val rootComments = parsed.root.comments.value.map(_.text)
-        assertEquals(rootComments, Comment.from(List("test 1", "test 2")))
+        assertEquals(rootComments, Comment.from(List("test 1\ntest 2")))
         val firstMoveComments = parsed.root.mainlineNodeList(1).comments.value.map(_.text)
-        assertEquals(firstMoveComments, Comment.from(List("test 3", "test 4")))
+        assertEquals(firstMoveComments, Comment.from(List("test 3\ntest 4")))
 
   test("import a simple pgn with a clock comment"):
     val x = StudyPgnImport.result("1.d4 {[%clk 1:59:59]}", Nil).toOption.get
@@ -147,7 +178,7 @@ Rad1 {[%clk 1:24:50]} b6 {[%clk 1:09:49]} 18. g4 {[%clk 1:03:52]} *""",
     val bugPgn = """
     [FEN "8/8/4kpp1/3p1b2/p6P/2B5/6P1/7K w - - 1 47"]
 
-    47. Kg1 Bh3 48. gxh3 Kf5 
+    47. Kg1 Bh3 48. gxh3 Kf5
         ( 48... Kf5 49. Kf2 Ke4 50. h5 gxh5 )
         ( 48... f5 49. Kf2 Kd6 50. Ke3 Kc5 )
         ( 48... g5 49. Kf2 gxh4 50. Ke3 Kf5 )
@@ -165,13 +196,13 @@ Rad1 {[%clk 1:24:50]} b6 {[%clk 1:09:49]} 18. g4 {[%clk 1:03:52]} *""",
 
         val pgnDump = Helpers.rootToPgn(parsed.root)
         val pgnExpected =
-          """47. Kg1 Bh3 48. gxh3 Kf5 
-            |  (48... f5 49. Kf2 Kd6 50. Ke3 Kc5) 
-            |  (48... g5 49. Kf2 gxh4 50. Ke3 Kf5) 
-            |49. Kf2 Ke4 50. Bxf6 
-            |  (50. h5 gxh5) 
+          """47. Kg1 Bh3 48. gxh3 Kf5
+            |  (48... f5 49. Kf2 Kd6 50. Ke3 Kc5)
+            |  (48... g5 49. Kf2 gxh4 50. Ke3 Kf5)
+            |49. Kf2 Ke4 50. Bxf6
+            |  (50. h5 gxh5)
             |50... d4 51. Be7 Kd3
-            |""".stripMargin.replaceAll("\n", "").replaceAll("\\s+", " ")
+            |""".stripMargin.replaceAll("\\s+", " ").trim
         assertEquals(pgnDump.value, pgnExpected)
 
   test("merge multiple duplicate variations with same first move"):
@@ -219,7 +250,7 @@ Rad1 {[%clk 1:24:50]} b6 {[%clk 1:09:49]} 18. g4 {[%clk 1:03:52]} *""",
         val e4 = parsed.root.next
         val nf3 = e4.next.next
         assertEquals(nf3.nextSans, List("Nc6", "d6"))
-        val d6 = nf3.children.variations.head
+        val d6 = nf3.children.variationsOnly.head
         assertEquals(d6.nextSans, List("d4", "Bc4"))
         val expectedPgn = "1. e4 e5 2. Nf3 Nc6 (2... d6 3. d4 (3. Bc4))"
         assertEquals(Helpers.rootToPgn(parsed.root).value, expectedPgn)
@@ -255,3 +286,147 @@ Rad1 {[%clk 1:24:50]} b6 {[%clk 1:09:49]} 18. g4 {[%clk 1:03:52]} *""",
       .assertRight: parsed =>
         val expected = "1. e4 e5 2. Nf3 Nc6 3. Bb5 (3. Bc4) (3. d4)"
         assertEquals(Helpers.rootToPgn(parsed.root).value, expected)
+
+  // Characterization of the bug in lichess-org/lila#21211, against the current
+  // behaviour. The PGN carries no per-comment author, so every comment in the
+  // tree is attributed to whoever the Annotator tag resolves to, and two
+  // comments on the same move written by different people collapse into one.
+
+  val bobby = LightUser.fallback(UserName("Bobby"))
+  val mary = LightUser.fallback(UserName("Mary"))
+
+  test("21211: every imported comment is attributed to the annotator"):
+    val pgn: PgnStr = """[Annotator "Bobby"]
+
+1. e4 { written by the owner } 1... e5 { written by the contributor }"""
+    StudyPgnImport
+      .result(pgn, List(bobby, mary))
+      .assertRight: parsed =>
+        val authors = parsed.root.mainlineNodeList.drop(1).flatMap(_.comments.value).map(_.by)
+        assertEquals(authors, List.fill(2)(NodeComment.author(bobby)))
+
+  test("21211: two comments on the same move collapse into a single one"):
+    val pgn: PgnStr = """[Annotator "Bobby"]
+
+1. e4 1... e5 { written by the contributor } { and this one by the owner }"""
+    StudyPgnImport
+      .result(pgn, List(bobby, mary))
+      .assertRight: parsed =>
+        val comments = parsed.root.mainlineNodeList(2).comments.value
+        assertEquals(comments.size, 1)
+        assertEquals(
+          comments.map(_.text),
+          Comment.from(List("written by the contributor\nand this one by the owner"))
+        )
+
+  test("21211: [%anno] keeps one author per comment"):
+    val pgn: PgnStr = """[Annotator "Bobby"]
+
+1. e4 { [%anno "Bobby", bobby] written by the owner } 1... e5 { [%anno "Mary", mary] written by the contributor }"""
+    StudyPgnImport
+      .result(pgn, List(bobby, mary))
+      .assertRight: parsed =>
+        val authors = parsed.root.mainlineNodeList.drop(1).flatMap(_.comments.value).map(_.by)
+        assertEquals(
+          authors,
+          List(NodeComment.author(bobby), NodeComment.author(mary))
+        )
+
+  test("21211: comments by different authors on the same move are kept apart"):
+    val pgn: PgnStr = """[Annotator "Bobby"]
+
+1. e4 1... e5 { [%anno "Mary", mary] written by the contributor } { [%anno "Bobby", bobby] and this one by the owner }"""
+    StudyPgnImport
+      .result(pgn, List(bobby, mary))
+      .assertRight: parsed =>
+        val comments = parsed.root.mainlineNodeList(2).comments.value
+        assertEquals(
+          comments.map(_.text),
+          Comment.from(List("written by the contributor", "and this one by the owner"))
+        )
+        assertEquals(
+          comments.map(_.by),
+          List(NodeComment.author(mary), NodeComment.author(bobby))
+        )
+
+  test("21211: two comments by the same author on the same move still collapse"):
+    val pgn: PgnStr = """[Annotator "Bobby"]
+
+1. e4 1... e5 { [%anno "Mary", mary] first } { [%anno "Mary", mary] second }"""
+    StudyPgnImport
+      .result(pgn, List(bobby, mary))
+      .assertRight: parsed =>
+        val comments = parsed.root.mainlineNodeList(2).comments.value
+        assertEquals(comments.map(_.text), Comment.from(List("first\nsecond")))
+        assertEquals(comments.map(_.by), List(NodeComment.author(mary)))
+
+  test("21211: an [%anno] that matches nobody is kept verbatim"):
+    val pgn: PgnStr = """[Annotator "Bobby"]
+
+1. e4 { [%anno "Garry Kasparov"] from a foreign database }"""
+    StudyPgnImport
+      .result(pgn, List(bobby, mary))
+      .assertRight: parsed =>
+        val comments = parsed.root.mainlineNodeList(1).comments.value
+        assertEquals(comments.map(_.by), List(NodeComment.Author.External("Garry Kasparov")))
+
+  test("21211: an [%anno] with a display name only resolves to that name"):
+    val pgn: PgnStr = """1. e4 { [%anno "Bobby"] no account id here }"""
+    StudyPgnImport
+      .result(pgn, List(bobby, mary))
+      .assertRight: parsed =>
+        val comments = parsed.root.mainlineNodeList(1).comments.value
+        assertEquals(comments.map(_.by), List(NodeComment.Author.External("Bobby")))
+
+  test("21211: the exporting user keeps their comments free of [%anno]"):
+    val pgn: PgnStr = """[Annotator "https://lichess.org/@/bobby"]
+
+1. e4 { [%anno "Bobby", bobby] written by the owner } 1... e5 { [%anno "Mary", mary] written by the contributor }"""
+    StudyPgnImport
+      .result(pgn, List(bobby, mary))
+      .assertRight: parsed =>
+        assertEquals(
+          Helpers.rootToPgn(parsed.root, parsed.tags).value,
+          """[Annotator "https://lichess.org/@/bobby"]
+
+1. e4 { written by the owner } 1... e5 { [%anno "Mary", mary] written by the contributor }"""
+        )
+
+  test("21970: the study owner keeps their comments free of [%anno] under a foreign Annotator tag"):
+    val pgn: PgnStr = """[Annotator "https://lichess.org/@/someoneelse"]
+
+{ [%anno "Bobby", bobby] initial comment by the owner } 1. e4 { [%anno "Bobby", bobby] written by the owner } (1. d4 { [%anno "Bobby", bobby] variation by the owner }) 1... e5 { [%anno "Mary", mary] written by the contributor }"""
+    StudyPgnImport
+      .result(pgn, List(bobby, mary))
+      .assertRight: parsed =>
+        assertEquals(
+          Helpers.rootToPgn(parsed.root, parsed.tags, bobby.id.some).value,
+          """[Annotator "https://lichess.org/@/someoneelse"]
+
+{ initial comment by the owner } 1. e4 { written by the owner } (1. d4 { variation by the owner }) 1... e5 { [%anno "Mary", mary] written by the contributor }"""
+        )
+
+  test("21211: an external author survives a round trip"):
+    val pgn: PgnStr = """1. e4 { [%anno "Garry Kasparov"] from a foreign database }"""
+    StudyPgnImport
+      .result(pgn, List(bobby, mary))
+      .assertRight: parsed =>
+        assertEquals(Helpers.rootToPgn(parsed.root, parsed.tags).value, pgn.value)
+
+  test("chessbase private-use figurines become unicode pieces"):
+    StudyPgnImport
+      .result("1. e4 { missed 36.\uE027c5! after 17.\uE026c1 \uE028f3 \uE025e4 \uE024f1 \uE029e4 }", Nil)
+      .assertRight: parsed =>
+        val text = "missed 36.♗c5! after 17.♖c1 ♘f3 ♕e4 ♔f1 ♙e4"
+        assertEquals(parsed.root.mainlineNodeList(1).comments.value.map(_.text), Comment.from(List(text)))
+        val dumped = Helpers.rootToPgn(parsed.root, parsed.tags).value
+        assert(dumped.contains(text))
+        assert(!dumped.exists(c => c >= '\uE024' && c <= '\uE029'))
+
+  test("21211: an [%anno] holding a profile URL resolves to that contributor"):
+    val pgn: PgnStr = """1. e4 { [%anno "https://lichess.org/@/mary"] exported from another study }"""
+    StudyPgnImport
+      .result(pgn, List(bobby, mary))
+      .assertRight: parsed =>
+        val comments = parsed.root.mainlineNodeList(1).comments.value
+        assertEquals(comments.map(_.by), List(NodeComment.Author.User(mary.id, mary.name.value)))

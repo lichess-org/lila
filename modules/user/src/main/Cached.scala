@@ -4,13 +4,13 @@ import reactivemongo.api.bson.*
 import scalalib.paginator.Paginator
 
 import lila.core.perf.UserWithPerfs
+import lila.core.rating.UserRankMap
 import lila.core.user.LightPerf
 import lila.core.userId.UserSearch
-import lila.core.rating.UserRankMap
 import lila.db.dsl.*
 import lila.memo.CacheApi.*
-import lila.rating.{ PerfType, UserPerfs }
 import lila.mon.extensions.*
+import lila.rating.{ PerfType, UserPerfs }
 
 final class Cached(
     userRepo: UserRepo,
@@ -24,7 +24,7 @@ final class Cached(
 
   import BSONHandlers.given
 
-  val top10 = cacheApi.unit[UserPerfs.Leaderboards]:
+  val top10 = cacheApi.unit[UserPerfs.Leaderboards]("user.top10"):
     _.refreshAfterWrite(2.minutes).buildAsyncTimeout(2.minutes): _ =>
       rankingApi.fetchLeaderboard(10).monSuccess(lila.mon.user.leaderboardCompute)
 
@@ -61,7 +61,7 @@ final class Cached(
           .topNbGame(10)
           .dmap(_.map(u => LightCount(u.light, u.count.game)))
 
-  private val top50OnlineCache = cacheApi.unit[List[UserWithPerfs]]:
+  private val top50OnlineCache = cacheApi.unit[List[UserWithPerfs]]("user.top50Online"):
     _.refreshAfterWrite(2.minute).buildAsyncTimeout(): _ =>
       userApi.byIdsSortRatingNoBot(onlineUserIds.exec(), 50)
 
@@ -69,17 +69,20 @@ final class Cached(
 
   def rankingsOf(userId: UserId): UserRankMap = rankingApi.weeklyStableRanking.of(userId)
 
-  private val botIds = cacheApi.unit[Set[UserId]]:
+  private val botIds = cacheApi.unit[Set[UserId]]("user.botIds"):
     _.refreshAfterWrite(5.minutes).buildAsyncTimeout()(_ => userRepo.botIds)
 
   def getBotIds: Fu[Set[UserId]] = botIds.getUnit
 
   private def userIdsLikeFetch(text: UserSearch) =
-    userRepo.userIdsLikeFilter(text, $empty, 12)
+    userRepo.userIdsLikeFilter(text, emptyBdoc, 12)
 
   private val userIdsLikeCache = cacheApi[UserSearch, List[UserId]](1024, "user.like"):
     _.expireAfterWrite(5.minutes).buildAsyncTimeout()(userIdsLikeFetch)
 
   def userIdsLike(text: UserSearch): Fu[List[UserId]] =
-    if text.value.lengthIs < 5 then userIdsLikeCache.get(text)
-    else userIdsLikeFetch(text)
+    UserStr.read(text.value).filter(_.value.lengthIs == 3) match
+      case Some(one) => fuccess(List(one.id))
+      case _ =>
+        if text.value.lengthIs < 6 then userIdsLikeCache.get(text)
+        else userIdsLikeFetch(text)

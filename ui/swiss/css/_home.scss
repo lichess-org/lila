@@ -24,6 +24,10 @@
         font-size: 2.5em;
         color: $c-brag;
         font-weight: bold;
+
+        @media (max-width: at-most($xx-small)) {
+          display: none;
+        }
       }
     }
 
@@ -59,6 +63,11 @@
 
     .header {
       padding: 0;
+      width: 40%;
+    }
+
+    .infos {
+      width: 30%;
     }
 
     .team {
@@ -87,6 +96,7 @@
 
     td:last-child {
       text-align: right;
+      width: 20%;
     }
 
     .players {
@@ -104,6 +114,17 @@
       icon {
         font-size: 2.5em;
         color: $c-brag;
+      }
+    }
+
+    @media (max-width: at-most($xx-small)) {
+      td.icon,
+      td:last-child {
+        display: none;
+      }
+
+      td.infos {
+        padding-inline-start: 0;
       }
     }
   }

@@ -25,7 +25,6 @@ def watcher(
       withNoteAge = ctx.isAuth.option(pov.game.secondsSinceCreation),
       public = true,
       resource = lila.core.chat.PublicSource.Watcher(pov.gameId),
-      voiceChat = ctx.canVoiceChat,
       opponentId = pov.opponent.userId
     )
 
@@ -50,21 +49,4 @@ def watcher(
         ui.roundAppPreload(pov),
         div(cls := "round__underboard")(views.game.ui.crosstable.option(cross, pov.game)),
         div(cls := "round__underchat")(underchat(pov.game))
-      )
-
-def crawler(pov: Pov, initialFen: Option[chess.format.Fen.Full], pgn: chess.format.pgn.Pgn)(using
-    ctx: Context
-) =
-  ui.RoundPage(pov.game.variant, gameVsText(pov.game, withRatings = true))
-    .graph(ui.povOpenGraph(pov)):
-      main(cls := "round")(
-        st.aside(cls := "round__side")(
-          views.game.side(pov, initialFen, none, simul = none, userTv = none, bookmarked = false),
-          div(cls := "for-crawler")(
-            h1(titleGame(pov.game)),
-            p(ui.describePov(pov)),
-            div(cls := "pgn")(pgn.render)
-          )
-        ),
-        div(cls := "round__board main-board")(ui.povChessground(pov))
       )
