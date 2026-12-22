@@ -1,0 +1,11 @@
+@mixin live-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: $c-live;
+  color: #fff;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: $small-box-radius-size;
+  font-size: 0.9rem;
+}
