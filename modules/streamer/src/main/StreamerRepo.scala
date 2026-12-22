@@ -68,13 +68,15 @@ final class StreamerRepo(
       .map:
         _.so(~_.getAsOpt[Seq[Id]]("ids"))
 
-  def approvedChannels: Source[Streamer.Channels, ?] =
+  import play.api.libs.json.JsObject
+  def approvedChannels: Source[JsObject, ?] =
+    import lila.db.JSON.given
     coll
       .find(
         bdoc("approval.granted" -> true),
         bdoc("tier" -> "$approval.tier", "youtube" -> "$youtube.channelId", "twitch" -> "$twitch.id").some
       )
-      .cursor[Streamer.Channels](ReadPref.sec)
+      .cursor[JsObject](ReadPref.sec)
       .documentSource()
 
   private[streamer] def approvedByChannelId(channelId: String): Fu[Option[Streamer]] =
