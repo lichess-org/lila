@@ -1,7 +1,7 @@
 import { isTouchDevice } from 'lib/device';
 import { licon, type LiconValue } from 'lib/licon';
 import type { TreePath } from 'lib/tree/types';
-import { type VNode, onInsert, hl, dataIcon } from 'lib/view';
+import { type VNode, onInsert, hl, dataIcon, svgUse } from 'lib/view';
 
 import type AnalyseCtrl from '@/ctrl';
 import { renderNodesPgn } from '@/pgnExport';
@@ -72,16 +72,17 @@ function positionMenu(menu: HTMLElement, coords: Coords): void {
 }
 
 function action(
-  icon: LiconValue,
+  icon: LiconValue | VNode,
   text: string,
   onClick: () => void,
   onHover?: () => void,
   onLeave?: () => void,
 ): VNode {
+  const isLicon = typeof icon === 'string';
   return hl(
     'a',
     {
-      attrs: dataIcon(icon),
+      attrs: isLicon ? dataIcon(icon) : {},
       hook: onInsert(elm => {
         elm.addEventListener('click', onClick);
         if (onHover && !isTouchDevice())
@@ -98,7 +99,7 @@ function action(
           });
       }),
     },
-    text,
+    isLicon ? text : [hl('span.icon', icon), text],
   );
 }
 
@@ -132,7 +133,10 @@ function view(ctrl: AnalyseCtrl, path: TreePath, coords: Coords): VNode {
       idbTree.someCollapsedOf(true) &&
         action(licon.PlusButton, 'Expand all', () => idbTree.setCollapsedFrom('', false)),
 
-      canPrune && action(licon.Prune, 'Prune to main line', () => ctrl.pruneToMainline(path)), // correspondence
+      canPrune &&
+        action(svgUse(site.asset.url('images/icons/prune.svg')), 'Prune to main line', () =>
+          ctrl.pruneToMainline(path),
+        ), // correspondence
 
       canPromote && action(licon.UpTriangle, i18n.site.promoteVariation, () => ctrl.promote(path, false)),
       !onMainline && action(licon.Checkmark, i18n.site.makeMainLine, () => ctrl.promote(path, true)),

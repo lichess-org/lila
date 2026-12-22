@@ -5,6 +5,7 @@ import play.api.libs.json.*
 
 import lila.core.id.CmsPageKey
 import lila.ui.*
+import lila.ui.SvgHelper.svgUse
 import lila.ui.ScalatagsTemplate.{ *, given }
 
 final class RacerUi(helpers: Helpers):
@@ -63,18 +64,3 @@ final class RacerUi(helpers: Helpers):
     )
 
   private val boostSvg = svgUse(assetPath("images/racer/car-boost.svg"))(cls := "car__boost")
-
-  private def svgUse(src: Path, color: Option[String] = None, id: String = "icon"): Tag =
-    svgTag(
-      widthA := "1em",
-      heightA := "1em",
-      aria.hidden := "true",
-      tabindex := "-1",
-      color.map(attr("color") := _)
-    )(
-      tag("use")(
-        href := s"$src#$id",
-        widthA := "100%",
-        heightA := "100%"
-      )
-    )

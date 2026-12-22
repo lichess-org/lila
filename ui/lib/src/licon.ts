@@ -135,7 +135,6 @@ export const licon = {
   Logo: '' as const, // e07a
   Switch: '' as const, // e07b
   Cpu: '' as const, // e07e
-  Prune: '' as const, // e07f
   Friends: '' as const, // e080
 };
 
