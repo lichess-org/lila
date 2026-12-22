@@ -16,7 +16,7 @@ final class Fide(env: Env) extends LilaController(env):
 
   given OWrites[Paginator[FidePlayer.WithFollow]] = scalalib.Json.paginatorWriteNoNbResults
 
-  private val getLimit = limit.authOrAsnIp("fide.player")(3.minutes, 40)
+  private val getLimit = limit.authOrAsnIp("fide.player")(40, 3.minutes)
 
   def index(page: Int, q: Option[String] = None) = OpenOrScoped(_.Web.Mobile):
     Reasonable(page):

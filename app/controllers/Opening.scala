@@ -20,7 +20,7 @@ final class Opening(env: Env) extends LilaController(env):
           .so(env.opening.wiki.popularOpeningsWithShortWiki)
           .map(views.opening.ui.index(page, _))
 
-  val limiter = limit.authOrAsnIp("opening.byKeyAndMoves")(10.minutes, 60)
+  val limiter = limit.authOrAsnIp("opening.byKeyAndMoves")(60, 10.minutes)
 
   def byKeyAndMoves(key: String, moves: String) = Open:
     WithProxy: proxy ?=>

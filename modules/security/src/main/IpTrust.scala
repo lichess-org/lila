@@ -5,7 +5,6 @@ import lila.core.net.IpAddress
 import lila.core.security.{ Ip2ProxyApi, IsProxy }
 
 final class IpTrust(proxyApi: Ip2ProxyApi, geoApi: GeoIP, firewall: Firewall)(using
-    Executor,
     lila.core.config.RateLimit
 ):
   import IpTrust.*
@@ -26,27 +25,6 @@ final class IpTrust(proxyApi: Ip2ProxyApi, geoApi: GeoIP, firewall: Firewall)(us
     .dmap:
       case IsProxy.public | IsProxy.tor => true
       case _ => false
-
-  def rateLimit(
-      credits: Int,
-      duration: FiniteDuration,
-      key: String,
-      strategy: IpTrust.type => RateLimitStrategy = _.defaultRateLimitStrategy
-  ): lila.core.limit.ReqLimiter =
-
-    val limiter = lila.memo.RateLimit[IpAddress](credits, duration, key)
-
-    (cost, default) =>
-      handle =>
-        ctx ?=>
-          proxyApi
-            .ofReq(ctx.req)
-            .flatMap: proxy =>
-              val ip = HTTPRequest.ipAddress(ctx.req)
-              val ipCostFactor =
-                if HTTPRequest.ipTier(ctx.req).yes then 1
-                else strategy(IpTrust)(proxy)
-              limiter(ip, default, (cost * ipCostFactor).toInt, s"proxy:$proxy")(handle)
 
   def rateLimitCostFactor(
       req: Req,
@@ -70,33 +48,14 @@ object IpTrust:
   type RateLimitStrategy = IsProxy => Float
 
   // https://blog.ip2location.com/knowledge-base/what-are-the-proxy-types-supported-in-ip2proxy/
-  val defaultRateLimitStrategy: RateLimitStrategy =
-    case IsProxy.vpn => 3
-    case IsProxy.privacy => 3
-    case IsProxy.tor => 4
-    case IsProxy.server => 1.5f
-    case IsProxy.enterprise => 1.5f
-    case IsProxy.public => 5
-    case IsProxy.web => 3
-    case IsProxy.search => 0.5f
-    case IsProxy.residential => 3
-    case IsProxy.http1 => 2
-    case _ => 1
+  val defaultRateLimitStrategy: RateLimitStrategy = lila.common.constants.defaultRateLimitStrategy
 
   def proxyMultiplier(times: Float): RateLimitStrategy =
     case IsProxy.empty => 1
     case IsProxy.search => 0.5f // search factor is < 1 so don't multiply it
     case proxy => defaultRateLimitStrategy(proxy) * times
 
-  def antiScraping(dch: Float, others: Float): RateLimitStrategy =
-    case IsProxy.server => dch
-    case IsProxy.http1 => dch
-    case IsProxy.search => 0.5f // search factor is < 1 so don't multiply it
-    case proxy => defaultRateLimitStrategy(proxy) * others
-
-  type ThrottleStrategy = IsProxy => Float
-
-  val defaultThrottleStrategy: ThrottleStrategy =
+  val defaultThrottleStrategy: IsProxy => Float =
     case IsProxy.server => 1
     case IsProxy.enterprise => 1
     case IsProxy.search => 1
