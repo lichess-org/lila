@@ -15,7 +15,7 @@ export function bindPgnPaste(ctrl: StudyCtrl) {
     e.preventDefault();
     busy = true;
     const confirmed = await confirm(
-      'Paste your copied PGN continuation at the current move of the current chapter?',
+      'Paste your copied PGN continuation after the current move?',
       'Paste PGN',
       'Cancel',
     );
