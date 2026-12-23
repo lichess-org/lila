@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="community">Közösség</string>
+  <string name="best">Legjobb</string>
+  <string name="all">Minden</string>
   <string name="byMonth">Hónap szerint</string>
   <string name="byTopic">Téma szerint</string>
   <string name="byLichess">Lichess szerint</string>
@@ -52,7 +54,12 @@
   <string name="imageCredit">Kép jogtulajdonosa</string>
   <string name="deleteBlog">Poszt végleges törlése</string>
   <string name="selectPostTopics">Válaszd ki a posztodhoz illő témaköröket</string>
+  <string name="topicChess">Sakk</string>
+  <string name="topicPuzzle">Feladvány</string>
+  <string name="topicTactics">Taktikák</string>
+  <string name="topicStrategy">Stratégia</string>
   <string name="safeAndRespectfulContent">Kérjük, hogy nyugodt hangvételű, releváns posztot hozz létre! Ne másold más felhasználók tartalmát.</string>
+  <string name="noCopyrightedImages">Csak szabadon felhasználható képeket használj.</string>
   <string name="inappropriateContentAccountClosed">A nem megfelelő tartalmak akár a fiókod törlését is eredményezhetik.</string>
   <string name="blogTips">Néhány tipp színvonalas posztok létrehozásához</string>
   <string name="discussThisBlogPostInTheForum">Beszéld meg ezt a blogposztot a fórumon</string>

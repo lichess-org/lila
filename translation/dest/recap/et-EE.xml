@@ -120,5 +120,6 @@
 	<string name="donateNoWorries">Pole muret! Igasugune toetus kogukonnalt on meile ülioluline, sealhulgas ka lihtsalt siin olemine.</string>
 	<string name="donateReplay">Vaata kokkuvõtet uuesti</string>
 	<string name="donateChangedMyMind">Muutsin meelt</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Sinu Lichessi kokkuvõte</string>
 	<string name="recapReady" comment="%s is the year of the recap">Sinu %s kokkuvõte on valmis!</string>
 </resources>
