@@ -1,5 +1,7 @@
 $analyse-block-gap: $block-gap;
 $analyse-gauge-gap: 4px;
+$analyse-rank-coords-width: 15px;
+$analyse-file-coords-height: 20px;
 
 @include body-fixed-scroll;
 
@@ -15,11 +17,13 @@ $analyse-gauge-gap: 4px;
   grid-area: main;
   display: grid;
 
-  ---analyse-gauge-col: #{$analyse-block-gap};
+  ---analyse-rank-coords-width: 0px;
+  ---analyse-file-coords-height: 0px;
+  ---analyse-gauge-col: calc(#{$analyse-block-gap} + var(---analyse-rank-coords-width));
   ---analyse-gauge-offset: calc(var(---analyse-gauge-col) - #{$analyse-gauge-gap});
 
   &.gauge-on {
-    ---analyse-gauge-col: calc(#{$block-gap} + #{$analyse-gauge-gap} * 2);
+    ---analyse-gauge-col: calc(#{$block-gap} + #{$analyse-gauge-gap} * 2 + var(---analyse-rank-coords-width));
   }
 
   &__side {
@@ -67,6 +71,7 @@ $analyse-gauge-gap: 4px;
     grid-area: gauge;
     display: none;
     margin: 0 $analyse-gauge-gap;
+    margin-inline-start: calc(#{$analyse-gauge-gap} + var(---analyse-rank-coords-width));
   }
 
   .keyboard-move {
@@ -96,8 +101,55 @@ $analyse-gauge-gap: 4px;
     'uchat';
 
   @include mq-at-least-col2 {
+    #main-wrap.is2d &.study-outside-coords {
+      ---analyse-rank-coords-width: #{$analyse-rank-coords-width};
+      ---analyse-file-coords-height: #{$analyse-file-coords-height};
+
+      @supports (width: min(1px, 2px)) {
+        // Fit the board, outside file labels, and bottom player header in the viewport.
+        ---analyse-board-height-limit: calc(
+          100vh - #{$site-header-outer-height} - var(---analyse-board-player-space) -
+            var(---analyse-file-coords-height)
+        );
+        ---analyse-board-width: min(var(---col2-uniboard-width), var(---analyse-board-height-limit));
+
+        @include mq-is-col2-squeeze {
+          ---analyse-board-width: minmax(55vmin, var(---analyse-board-height-limit));
+        }
+
+        @include mq-at-least-col3 {
+          ---analyse-board-width: min(var(---col3-uniboard-width), var(---analyse-board-height-limit));
+        }
+      }
+
+      > .analyse__board {
+        @include outside-coords;
+
+        margin-bottom: var(---analyse-file-coords-height);
+
+        coords coord {
+          color: $c-font-page !important;
+          filter: none;
+        }
+
+        coords.files {
+          top: 100%;
+          bottom: auto;
+          height: var(---analyse-file-coords-height);
+          line-height: var(---analyse-file-coords-height);
+        }
+
+        @include if-rtl {
+          coords.ranks {
+            right: auto;
+            left: calc(-1 * var(---analyse-rank-coords-width));
+          }
+        }
+      }
+    }
+
     grid-template-columns:
-      var(---col2-uniboard-width) var(---analyse-gauge-col)
+      var(---analyse-board-width, var(---col2-uniboard-width)) var(---analyse-gauge-col)
       minmax(
         calc(#{$col3-uniboard-table-min} - var(---analyse-gauge-offset)),
         calc(#{$col3-uniboard-table-max} - var(---analyse-gauge-offset))
@@ -142,7 +194,7 @@ $analyse-gauge-gap: 4px;
 
   @include mq-is-col2-squeeze {
     grid-template-columns:
-      $col2-uniboard-squeeze-width var(---analyse-gauge-col)
+      var(---analyse-board-width, #{$col2-uniboard-squeeze-width}) var(---analyse-gauge-col)
       minmax(
         calc(#{$col2-uniboard-squeeze-table-min} - var(---analyse-gauge-offset)),
         calc(#{$col2-uniboard-squeeze-table-max} - var(---analyse-gauge-offset))
@@ -151,7 +203,7 @@ $analyse-gauge-gap: 4px;
 
   @include mq-at-least-col3 {
     grid-template-columns:
-      $col3-uniboard-side $analyse-block-gap var(---col3-uniboard-width)
+      $col3-uniboard-side $analyse-block-gap var(---analyse-board-width, var(---col3-uniboard-width))
       var(---analyse-gauge-col)
       minmax(
         calc(#{$col3-uniboard-table-min} - var(---analyse-gauge-offset)),

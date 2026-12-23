@@ -4,6 +4,8 @@
 $player-height: 1.6rem;
 
 .analyse.has-players {
+  ---analyse-board-player-space: #{$player-height};
+
   .main-board cg-board {
     border-radius: 0;
   }
@@ -47,7 +49,7 @@ $player-height: 1.6rem;
   &-bot {
     @extend %box-radius-bottom;
 
-    top: var(---cg-height, 100%);
+    top: calc(var(---cg-height, 100%) + var(---analyse-file-coords-height));
   }
 
   .left {

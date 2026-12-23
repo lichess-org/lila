@@ -116,6 +116,9 @@ main.is-relay.has-relay-tour {
 
 /* game page */
 main.analyse.is-relay:not(.has-relay-tour) {
+  // Broadcasts reserve a separate row above the board for the top player header.
+  ---analyse-board-player-space: calc(2 * #{$player-height});
+
   grid-template-rows: auto auto minmax(5em, 30vh) 1em minmax(5em, 30vh);
   grid-template-areas:
     'board'
@@ -132,7 +135,9 @@ main.analyse.is-relay:not(.has-relay-tour) {
   }
 
   @include mq-at-least-col2 {
-    grid-template-rows: repeat(2, calc(var(---cg-height) / 2)) $player-height;
+    grid-template-rows:
+      repeat(2, calc(var(---cg-height) / 2))
+      calc(#{$player-height} + var(---analyse-file-coords-height));
     grid-template-areas:
       'board        gauge side'
       'board        gauge tools'
@@ -162,7 +167,7 @@ main.analyse.is-relay:not(.has-relay-tour) {
   }
 
   @include mq-at-least-col3 {
-    grid-template-rows: var(---cg-height) $player-height;
+    grid-template-rows: var(---cg-height) calc(#{$player-height} + var(---analyse-file-coords-height));
     grid-template-areas:
       'side           . board gauge tools'
       'side           . board .     controls'

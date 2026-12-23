@@ -35,7 +35,7 @@
   &-bot {
     @extend %box-radius-bottom;
 
-    top: var(---cg-height, 100%);
+    top: calc(var(---cg-height, 100%) + var(---analyse-file-coords-height));
   }
 
   &__photo {
