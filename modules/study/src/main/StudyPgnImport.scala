@@ -172,9 +172,18 @@ object StudyPgnImport:
       node
         .take(Node.MAX_PLIES)
         .fold(Nil)(_.variations.flatMap(x => makeBranch(context, x.toNode, annotators)))
-    mergeDuplicateVariations(
-      Branches(makeBranch(context, node, annotators).fold(variations)(_ +: variations))
-    )
+    val main = makeBranch(context, node, annotators).map: main =>
+      if variations.exists(sameMoves(main, _)) then main.withForceVariation(true) else main
+    mergeDuplicateVariations(Branches(main.fold(variations)(_ +: variations)))
+
+  /* A forced variation is exported as the mainline move, repeated as a variation
+   * with the same continuation: 2. Nf3 (2. Nf3 Nc6) 2... Nc6
+   */
+  private def sameMoves(a: Branch, b: Branch): Boolean =
+    a.id == b.id && a.forceVariation == b.forceVariation && {
+      val (as, bs) = (a.children.toList, b.children.toList)
+      as.sizeCompare(bs) == 0 && as.lazyZip(bs).forall(sameMoves)
+    }
 
   private def makeBranch(
       context: Context,
