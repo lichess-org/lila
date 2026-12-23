@@ -502,7 +502,7 @@ object Node:
       def filterEmpty: Comments = a.filterNot(_.text.value.isBlank)
       def nonEmpty = a.nonEmpty
       def merge(comments: Comments): Comments =
-        a ::: comments.value.filterNot(incoming => a.exists(_.same(incoming)))
+        a ::: comments.value.filterNot(incoming => a.exists(_.text == incoming.text))
     val empty = Comments(Nil)
 
   case class Gamebook(deviation: Option[String], hint: Option[String]):
