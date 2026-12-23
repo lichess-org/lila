@@ -69,11 +69,12 @@ function localEvalNodes(ctrl: CevalHandler, evs: NodeEvals): Array<VNode | strin
   }
   const { depthText, npsText } = localInfo(ctrl, evs.client);
 
-  t.push(span({ title: renderNodes(evs.client.nodes) }, depthText));
+  const title = renderNodes(evs.client.nodes);
+  t.push(span({ title }, depthText));
   if (evs.client.cloud && !ceval.isComputing)
     t.push(span('.cloud', { title: i18n.site.cloudAnalysis }, 'Cloud'));
   if (ceval.isInfinite) t.push(span('.infinite', { title: i18n.site.infiniteAnalysis }, '∞'));
-  if (npsText) t.push(span({ title: renderNodes(evs.client.nodes) }, ' · ' + npsText));
+  if (npsText) t.push(span({ title }, ' · ' + npsText));
   return t;
 }
 

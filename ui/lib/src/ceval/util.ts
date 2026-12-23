@@ -17,8 +17,10 @@ export function renderEval(e: number): string {
 export function renderNodes(nodes: number | undefined): string {
   if (!nodes || nodes < 0) return '';
   if (nodes < 1000) return `${nodes} nodes`;
-  for (const [i, suffix] of ['K', 'M', 'B', 'T'].entries())
-    if (nodes < 1000 ** (i + 2)) return `${(nodes / 1000 ** (i + 1)).toFixed(2)}${suffix} nodes`;
+  for (const [i, suffix] of ['K', 'M', 'B', 'T'].entries()) {
+    const scaled = (nodes / 1000 ** (i + 1)).toFixed(2);
+    if (Number(scaled) < 1000) return `${scaled}${suffix} nodes`;
+  }
   return '';
 }
 
