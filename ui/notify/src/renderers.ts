@@ -1,8 +1,9 @@
 import { h, type VNode } from 'snabbdom';
 
 import { timeago } from 'lib/i18n';
-import * as licon from 'lib/licon';
-import { iconTag } from 'lib/view';
+import { licon, type LiconValue } from 'lib/licon';
+import { icon } from 'lib/view';
+import { profileUrl } from 'lib/view/userLink';
 
 import type { Notification, Renderer, Renderers } from './interfaces';
 
@@ -64,6 +65,14 @@ export default function makeRenderers(): Renderers {
         ]),
       text: n => i18n.site.youHaveJoinedTeamX(n.content.name),
     },
+    teamUpdate: {
+      html: n =>
+        generic(n, '/team/updates/' + n.content.id, licon.Group, [
+          h('span', [h('strong', n.content.name)]),
+          h('span', n.content.text),
+        ]),
+      text: _ => 'New team update',
+    },
     titledTourney: {
       html: n =>
         generic(n, '/tournament/' + n.content.id, licon.Trophy, [
@@ -71,14 +80,6 @@ export default function makeRenderers(): Renderers {
           h('span', n.content.text),
         ]),
       text: _ => 'Lichess Titled Arena',
-    },
-    reportedBanned: {
-      html: n =>
-        generic(n, undefined, licon.InfoCircle, [
-          h('span', [h('strong', i18n.site.someoneYouReportedWasBanned)]),
-          h('span', i18n.site.thankYou),
-        ]),
-      text: _ => i18n.site.someoneYouReportedWasBanned,
     },
     gameEnd: {
       html: n => {
@@ -93,7 +94,7 @@ export default function makeRenderers(): Renderers {
           default:
             result = i18n.site.draw;
         }
-        return generic(n, '/' + n.content.id, licon.PaperAirplane, [
+        return generic(n, '/game/' + n.content.id, licon.PaperAirplane, [
           h('span', [h('strong', i18n.site.gameVsX(userFullName(n.content.opponent))), drawTime(n)]),
           h('span', result),
         ]);
@@ -113,18 +114,6 @@ export default function makeRenderers(): Renderers {
         return i18n.site.resVsX(result, userFullName(n.content.opponent));
       },
     },
-    planStart: {
-      html: n =>
-        generic(n, '/patron', licon.Wings, [
-          h('span', [h('strong', 'You just became a lichess Patron.'), drawTime(n)]),
-        ]),
-      text: _ => 'You just became a lichess Patron.',
-    },
-    planExpire: {
-      html: n =>
-        generic(n, '/patron', licon.Wings, [h('span', [h('strong', 'Patron account expired'), drawTime(n)])]),
-      text: _ => 'Patron account expired',
-    },
     ratingRefund: {
       html: n =>
         generic(n, '/faq#rating-refund', licon.InfoCircle, [
@@ -135,7 +124,7 @@ export default function makeRenderers(): Renderers {
     },
     corresAlarm: {
       html: n =>
-        generic(n, '/' + n.content.id, licon.PaperAirplane, [
+        generic(n, '/game/' + n.content.id, licon.PaperAirplane, [
           h('span', [h('strong', i18n.site.timeAlmostUp), drawTime(n)]),
           // not a `LightUser`, could be a game against Stockfish
           h('span', i18n.site.gameVsX(n.content.op)),
@@ -161,21 +150,21 @@ export default function makeRenderers(): Renderers {
 
 const jobDone = (name: string): Renderer => ({
   html: n =>
-    generic(n, '/@/' + n.content.user!.name + '?mod', licon.Agent, [
+    generic(n, profileUrl(n.content.user!.name) + '?mod', licon.Agent, [
       h('span', [h('strong', userFullName(n.content.user)), drawTime(n)]),
       h('span', `${name} job complete!`),
     ]),
   text: n => `${n.content.user!.name}: ${name} job complete!`,
 });
 
-function generic(n: Notification, url: string | undefined, icon: LiconType, content: VNode[]): VNode {
+function generic(n: Notification, url: string | undefined, licon: LiconValue, content: VNode[]): VNode {
   return h(
     url ? 'a' : 'span',
     {
       class: { site_notification: true, [n.type]: true, new: !n.read },
       attrs: { key: n.date, ...(url ? { href: url } : {}) },
     },
-    [iconTag(icon), h('span.content', content)],
+    [icon(licon)(), h('span.content', content)],
   );
 }
 

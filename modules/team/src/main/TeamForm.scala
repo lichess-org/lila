@@ -4,19 +4,23 @@ import play.api.data.*
 import play.api.data.Forms.*
 
 import lila.common.Form.{
+  SingleChange,
   cleanNonEmptyText,
   cleanText,
   cleanTextWithSymbols,
   into,
   mustNotContainLichess,
   numberIn,
+  tagifyValues,
+  username,
   given
 }
 import lila.core.captcha.CaptchaApi
 import lila.core.team.Access
 import lila.core.user.FlairApi
-import lila.mon.extensions.*
 import lila.db.dsl.{ *, given }
+import lila.mon.extensions.*
+import lila.core.perm.Granter
 
 final private class TeamForm(teamRepo: TeamRepo, captcha: CaptchaApi, flairApi: FlairApi)(using
     Executor
@@ -37,7 +41,7 @@ final private class TeamForm(teamRepo: TeamRepo, captcha: CaptchaApi, flairApi: 
       Fields.gameId,
       Fields.move
     )(TeamSetup.apply)(unapply)
-      .verifying("team:teamAlreadyExists", d => !teamExists(d).await(2.seconds, "teamExists"))
+      .verifying("team:teamAlreadyExists", d => !teamExists(d).await(1.seconds, "teamExists"))
       .verifying(lila.core.captcha.failMessage, captcha.validateSync)
 
   def edit(team: Team)(using Me) = Form(
@@ -50,7 +54,11 @@ final private class TeamForm(teamRepo: TeamRepo, captcha: CaptchaApi, flairApi: 
       Fields.chat,
       Fields.forum,
       Fields.hideMembers,
-      "flair" -> flairApi.formField()
+      "flair" -> flairApi.formField(),
+      "prizeClaimant" -> {
+        if Granter(_.ManageTeam) then optional(username.idField)
+        else ignored(team.prizeClaimant)
+      }
     )(TeamEdit.apply)(unapply)
   ).fill:
     TeamEdit(
@@ -62,7 +70,8 @@ final private class TeamForm(teamRepo: TeamRepo, captcha: CaptchaApi, flairApi: 
       chat = team.chat,
       forum = team.forum,
       hideMembers = team.hideMembers.has(true),
-      flair = team.flair
+      flair = team.flair,
+      prizeClaimant = team.prizeClaimant
     )
 
   def request(team: Team) = Form(
@@ -91,33 +100,34 @@ final private class TeamForm(teamRepo: TeamRepo, captcha: CaptchaApi, flairApi: 
 
   val selectMember = Form:
     single:
-      "userId" -> lila.common.Form.username.historicalField
+      "userId" -> username.historicalField
 
   def createWithCaptcha(using Me) = create -> captcha.any
 
-  val pmAll = Form:
-    single("message" -> cleanTextWithSymbols(minLength = 3, maxLength = 9000))
+  val update = Form:
+    single("message" -> cleanTextWithSymbols(minLength = 3, maxLength = 9_000)).into[Markdown]
 
   val explain = Form:
-    single("explain" -> cleanText(minLength = 3, maxLength = 9000))
+    single("explain" -> cleanText(minLength = 3, maxLength = 4_000))
 
   def members = Form:
-    single("members" -> nonEmptyText)
+    import lila.common.Json.given
+    single("members" -> tagifyValues.field[UserStr, List[UserId]]("value")(_.flatMap(_.validateId)))
 
   val blocklist = Form:
     val sep = "\n"
     single:
-      "names" -> cleanText(maxLength = 9000)
+      "names" -> cleanText(maxLength = 9_000)
         .transform[String](_.split(sep).take(300).toList.flatMap(UserStr.read).mkString(sep), identity)
 
   val searchDeclinedForm: Form[Option[UserStr]] = Form(
-    single("search" -> optional(lila.common.Form.username.historicalField))
+    single("search" -> optional(username.historicalField))
   )
 
   val subscribe = Form(single("subscribe" -> optional(boolean)))
 
   private def teamExists(setup: TeamSetup) =
-    teamRepo.coll.exists($id(Team.nameToId(setup.name)))
+    teamRepo.coll.exists(bid(Team.nameToId(setup.name)))
 
 private case class TeamSetup(
     name: String,
@@ -143,7 +153,8 @@ private case class TeamEdit(
     chat: Access,
     forum: Access,
     hideMembers: Boolean,
-    flair: Option[Flair]
+    flair: Option[Flair],
+    prizeClaimant: Option[UserId]
 ):
   def isOpen = !request
 
@@ -186,8 +197,8 @@ object TeamForm:
 
 object TeamSingleChange:
 
-  type Change[A] = lila.common.Form.SingleChange.Change[Team, A]
-  private def changing[A] = lila.common.Form.SingleChange.changing[Team, TeamForm.Fields.type, A]
+  type Change[A] = SingleChange.Change[Team, A]
+  private def changing[A] = SingleChange.changing[Team, TeamForm.Fields.type, A]
 
   val changes: Map[String, Change[?]] = List[Change[?]](
     changing(_.password): v =>

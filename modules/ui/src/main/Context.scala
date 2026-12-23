@@ -1,31 +1,26 @@
 package lila.ui
 
 import play.api.i18n.Lang
-import play.api.mvc.RequestHeader
 import scalalib.model.Language
 
-import lila.core.i18n.{ toLanguage, Translate, defaultLanguage }
+import lila.core.i18n.{ Translate, defaultLanguage, toLanguage, playAcceptLanguages }
 import lila.core.net.IpAddress
 import lila.core.notify.UnreadCount
 import lila.core.pref.Pref
 import lila.core.user.KidMode
 
 /* Data available in every HTTP request */
-trait Context:
-  val req: RequestHeader
-  val lang: Lang
-  def isAuth: Boolean
+trait Context extends lila.core.Context:
   def isOAuth: Boolean
-  def me: Option[Me]
   def user: Option[User]
   def userId: Option[UserId]
   def translate: Translate
   def pref: Pref
   def ip: IpAddress
   def blind: Boolean
-  def troll: Boolean
   def isBot: Boolean
   def kid: KidMode
+  def seed: String
 
   def is[U: UserIdOf](u: U): Boolean = me.exists(_.is(u))
   def isnt[U: UserIdOf](u: U): Boolean = !is(u)
@@ -35,11 +30,8 @@ trait Context:
   def speechSynthesis = pref.hasSpeech || blind
   inline def noBot = !isBot
   lazy val acceptLanguages: Set[Language] =
-    lila.core.i18n.playAcceptLanguages(req).view.map(toLanguage).toSet + defaultLanguage ++
+    playAcceptLanguages(req).view.map(toLanguage).toSet + defaultLanguage ++
       user.flatMap(_.realLang.map(toLanguage)).toSet
-
-object Context:
-  given ctxMe(using ctx: Context): Option[Me] = ctx.me
 
 /* data necessary to render the lichess website layout */
 trait PageContext extends Context:

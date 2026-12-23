@@ -1,6 +1,7 @@
 package controllers
 
 import lila.app.{ *, given }
+import lila.oauth.OAuthScope.dgtScopes
 
 final class DgtCtrl(env: Env) extends LilaController(env):
 
@@ -25,7 +26,7 @@ final class DgtCtrl(env: Env) extends LilaController(env):
             ),
             isStudent = false
           ) >>
-            env.pref.api.saveTag(me, _.dgt, true)
+            env.pref.api.setDgt(me)
         .inject(Redirect(routes.DgtCtrl.config))
   }
 
@@ -33,17 +34,9 @@ final class DgtCtrl(env: Env) extends LilaController(env):
     findToken.flatMap:
       case None => Redirect(routes.DgtCtrl.config)
       case Some(t) =>
-        if !ctx.pref.hasDgt then env.pref.api.saveTag(me, _.dgt, true)
+        if !ctx.pref.hasDgt then env.pref.api.setDgt(me)
         Ok.page(views.dgt.play(t.plain.value))
   }
-
-  private val dgtScopes = lila.oauth.OAuthScope.select(
-    _.Challenge.Read,
-    _.Challenge.Write,
-    _.Preference.Read,
-    _.Msg.Write,
-    _.Board.Play
-  )
 
   private def findToken(using Me) =
     env.oAuth.tokenApi.findCompatiblePersonal(dgtScopes)

@@ -1,9 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="gameSetup">Partidaren konfigurazioa</string>
   <string name="challengeAFriend" comment="be mindful how 'friend' translates in gendered languages. look for a more neutral term if there's an issue, or base your translation on a different phrase like 'invite to a game'. keep it short and convey the button's meaning without offense.">Erronka jo lagun bati</string>
   <string name="playAgainstComputer">Jokatu ordenagailuaren aurka</string>
-  <string name="gameMode">Jokuaren modua</string>
+  <string name="gameMode">Jokoaren modua</string>
   <string name="createLobbyGame">Sortu egongelako partida</string>
   <string name="toInviteSomeoneToPlayGiveThisUrl">Norbait jokatzera gonbidatzeko, URL hau bidali iezaiozu</string>
   <string name="gameOver">Partida amaitu da</string>
@@ -58,6 +57,8 @@
   <string name="blackLeftTheGame">Beltza partidatik atera da</string>
   <string name="whiteDidntMove">Zuriak ez du mugitu</string>
   <string name="blackDidntMove">Beltzak ez du mugitu</string>
+  <string name="whiteAborted">Zuriak partida bertan behera utzi du</string>
+  <string name="blackAborted">Beltzak partida bertan behera utzi du</string>
   <string name="requestAComputerAnalysis">Ordenagailuaren analisia eskatu</string>
   <string name="computerAnalysis">Ordenagailuaren analisia</string>
   <string name="computerAnalysisAvailable">Ordenagailu bidezko analisia egin daiteke</string>
@@ -94,7 +95,7 @@
   <string name="unknown">Ezezaguna</string>
   <string name="database">Datu-basea</string>
   <string name="whiteDrawBlack">Zuriak / Berdinketa / Beltzak</string>
-  <string name="averageRatingX">Bataz besteko puntuazioa: %s</string>
+  <string name="averageRatingX">Batez besteko puntuazioa: %s</string>
   <string name="minRatingX">Gutxieneko puntuazioa: %s</string>
   <string name="maxRatingX">Gehienezko puntuazioa: %s</string>
   <string name="recentGames">Azken partidak</string>
@@ -104,7 +105,7 @@
     <item quantity="one">Mate jokaldi erdi %sn</item>
     <item quantity="other">Mate %s jokaldi erditan</item>
   </plurals>
-  <string name="dtzWithRounding">DTZ50\'\' biribilkaketarekin, hurrengo harrapaketa edo peoi mugimendura arteko mugimendu erdietan oinarrituta</string>
+  <string name="dtzWithRounding">DTZ50\'\' biribilkaketarekin, hurrengo harrapaketa edo peoi jokaldira arteko jokaldi erdietan oinarrituta</string>
   <string name="noGameFound">Ez da partidarik aurkitu</string>
   <string name="maxDepthReached">Gehienezko sakonerara iritsi zara!</string>
   <string name="maybeIncludeMoreGamesFromThePreferencesMenu">Agian hobespenen menutik partida gehiago gehitu beharko dituzu?</string>
@@ -112,12 +113,12 @@
   <string name="openingExplorer">Hasiera-arakatzailea</string>
   <string name="openingEndgameExplorer">Hasiera/finalen bilatzailea</string>
   <string name="xOpeningExplorer">%s hasiera arakatzailea</string>
-  <string name="playFirstOpeningEndgameExplorerMove">Jokatu hasieren/finalek arakatzailearen lehenengo jokaldia</string>
+  <string name="playFirstOpeningEndgameExplorerMove">Jokatu hasierako/finaleko arakatzailearen lehenengo jokaldia</string>
   <string name="winPreventedBy50MoveRule">50 jokaldien arauak ekidindako garaipena</string>
   <string name="lossSavedBy50MoveRule">50 jokaldien arauak ekidindako porrota</string>
   <string name="winOr50MovesByPriorMistake">Irabazi edo 50 jokaldi aurrerago egindako akats bategatik</string>
   <string name="lossOr50MovesByPriorMistake">Galdu edo 50 jokaldi aurrerago egindako akats bategatik</string>
-  <string name="unknownDueToRounding">Garaipena/porrota gomendatutako tablebasearen aukera azken harrapaketa edo peoiaren mugimendutik jarraitu bada, Syzygy tablebaseen DTZ balioaren biribilketa dela-eta.</string>
+  <string name="unknownDueToRounding">Garaipena/porrota gomendatutako tablebasearen aukera azken harrapaketa edo peoiaren jokalditik jarraitu bada, Syzygy tablebaseen DTZ balioaren biribilketa dela-eta.</string>
   <string name="allSet">Dena prest!</string>
   <string name="importPgn">PGNa inportatu</string>
   <string name="delete">Ezabatu</string>
@@ -133,7 +134,7 @@
   <string name="pinnedPieces">Iltzatutako piezak</string>
   <string name="checkableKing">Xake egin dakiokeen erregea</string>
   <string name="multipleLines">Linea anitz</string>
-  <string name="multipleLinesDescription">Ezarri zenbat ebaluazio linea, eta taulan mugimendu geziak erakutsiko diren</string>
+  <string name="multipleLinesDescription">Ezarri zenbat ebaluazio linea, eta taulan jokaldi geziak erakutsiko diren</string>
   <string name="searchTime">Bilaketa denbora</string>
   <string name="searchTimeDescription">Ezarri posizio berriak ebaluatzeko denbora</string>
   <string name="threads">Hari-kopurua</string>
@@ -143,59 +144,54 @@
   <string name="memory">Memoria</string>
   <string name="memoryDescription">Balio handiagoek agian errendimendua hobetu dezakete</string>
   <string name="infiniteAnalysis">Analisi infinitua</string>
-  <string name="removesTheDepthLimit">Sakonera muga ezabatzendu eta zure ordenagailua epel mantentzen du</string>
+  <string name="removesTheDepthLimit">Sakonera muga ezabatzen du eta zure ordenagailua epel mantentzen du</string>
   <string name="blunder">Hanka-sartzea</string>
   <string name="mistake">Akatsa</string>
   <string name="inaccuracy">Akats txikia</string>
-  <plurals name="nbBlunders">
+  <plurals name="numberBlunders">
     <item quantity="one">Hanka-sartze %s</item>
     <item quantity="other">%s hanka-sartze</item>
   </plurals>
-  <plurals name="numberBlunders">
-    <item quantity="one">Hanka-sartze %s</item>
-    <item quantity="other">%s Hanka-sartze</item>
-  </plurals>
-  <plurals name="nbMistakes">
+  <plurals name="numberMistakes">
     <item quantity="one">Akats %s</item>
     <item quantity="other">%s akats</item>
   </plurals>
-  <plurals name="numberMistakes">
-    <item quantity="one">Akats %s</item>
-    <item quantity="other">%s Akats</item>
-  </plurals>
-  <plurals name="nbInaccuracies">
+  <plurals name="numberInaccuracies">
     <item quantity="one">Akats txiki %s</item>
     <item quantity="other">%s akats txiki</item>
   </plurals>
-  <plurals name="numberInaccuracies">
-    <item quantity="one">Akats txiki %s</item>
-    <item quantity="other">%s Akats txiki</item>
-  </plurals>
   <string name="moveTimes">Jokaldi-denborak</string>
   <string name="flipBoard">Taula biratu</string>
-  <string name="threefoldRepetition">Hiru mugimenduen errepikapena</string>
+  <string name="toggleLocalEngine">Aldatu motore lokala</string>
+  <string name="engineSettings">Motorearen ezarpenak</string>
+  <string name="engine">Motorea</string>
+  <string name="enginesFromStrongestToWeakest">Motoreak indartsuenetik ahulenera</string>
+  <string name="illegalPosition">Legez kanpoko posizioa</string>
+  <string name="threefoldRepetition">Hiru jokaldien errepikapena</string>
   <string name="claimADraw">Berdinketa eskatu</string>
   <string name="drawClaimed">Berdinketa eskatuta</string>
   <string name="offerDraw">Berdinketa eskaini</string>
   <string name="draw">Berdinketa</string>
   <plurals name="nbPlayers">
-    <item quantity="one">%s Jokalari</item>
-    <item quantity="other">%s Jokalari</item>
+    <item quantity="one">Jokalari %s</item>
+    <item quantity="other">%s jokalari</item>
   </plurals>
   <string name="drawByMutualAgreement">Berdinketa horrela adostu delako</string>
   <string name="fiftyMovesWithoutProgress">50 jokaldi aurrera egin gabe</string>
   <string name="currentGames">Oraingo partidak</string>
+  <string name="joined">Sartu zen eguna</string>
   <string name="joinedX">Noiz sartu zen %s</string>
   <plurals name="nbGames">
-    <item quantity="one">%s partida</item>
+    <item quantity="one">partida %s</item>
     <item quantity="other">%s partida</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (%2$s puntuaziodun)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="one">%1$s puntuazioa partida %2$sen</item>
     <item quantity="other">%1$s puntuazioa %2$s partidatan</item>
   </plurals>
   <plurals name="nbBookmarks">
-    <item quantity="one">%s partida nabarmenduak</item>
+    <item quantity="one">partida nabarmendua %s</item>
     <item quantity="other">%s partida nabarmenduak</item>
   </plurals>
   <string name="viewInFullSize">Pantaila osoa</string>
@@ -204,7 +200,7 @@
   <string name="rememberMe">Webgunean sartuta mantendu</string>
   <string name="youNeedAnAccountToDoThat">Kontu bat behar duzu hori egiteko</string>
   <string name="signUp">Izen ematea</string>
-  <string name="computersAreNotAllowedToPlay">Xake-programen erabilera debekatuta dago. Mesedez, ez erabili beste jokalari, xake-programa edo datu-baseren laguntzariik. Kontuan izan kontu asko sortzea ere oso gaizki ikusita dagoela; kontu gehiegi sortzeak zu kanporatzea ekar dezake.</string>
+  <string name="computersAreNotAllowedToPlay">Xake-programen erabilera debekatuta dago. Mesedez, ez erabili beste jokalari, xake-programa edo datu-baseren laguntzarik. Kontuan izan kontu asko sortzea ere oso gaizki ikusita dagoela; kontu gehiegi sortzeak zu kanporatzea ekar dezake.</string>
   <string name="games">Partidak</string>
   <string name="forum">Foroa</string>
   <string name="xPostedInForumY">%1$s erabiltzailearen mezu berria %2$s gaian</string>
@@ -224,39 +220,44 @@
   <string name="correspondence">Posta bidezko partidak</string>
   <string name="daysPerTurn">Zenbat egun txandako</string>
   <string name="oneDay">Egun bat</string>
-  <plurals name="nbDays">
-    <item quantity="one">Egun %s</item>
-    <item quantity="other">%s egun</item>
-  </plurals>
-  <plurals name="nbHours">
-    <item quantity="one">%s ordu</item>
-    <item quantity="other">%s ordu</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">Segundo %s</item>
+    <item quantity="other">%s segundo</item>
   </plurals>
   <plurals name="nbMinutes">
     <item quantity="one">Minutu %s</item>
     <item quantity="other">%s minutu</item>
   </plurals>
+  <plurals name="nbHours">
+    <item quantity="one">ordu %s</item>
+    <item quantity="other">%s ordu</item>
+  </plurals>
+  <plurals name="nbDays">
+    <item quantity="one">Egun %s</item>
+    <item quantity="other">%s egun</item>
+  </plurals>
   <string name="time">Denbora</string>
   <string name="rating">Puntuazioa</string>
   <string name="ratingStats">Estatistikak</string>
-  <string name="username">Erabitzaile-izena</string>
-  <string name="usernameOrEmail">Erabiltzaile izena edo emaila</string>
+  <string name="username">Erabiltzaile-izena</string>
+  <string name="usernameOrEmail">Erabiltzaile-izena edo emaila</string>
   <string name="changeUsername">Erabiltzaile-izena aldatu</string>
   <string name="changeUsernameNotSame">Hizkien izaera bakarrik aldatu daiteke (larriak vs. xeheak). Adibidez: jatorrizko \"urlia\" \"UrLiA\" bihurtu daiteke.</string>
   <string name="changeUsernameDescription">Zure erabiltzaile-izena aldatu. Hau behin bakarrik egin daiteke eta hizkien izaera bakarrik aldatu dezakezu (hizki larriak vs. xeheak).</string>
   <string name="signupUsernameHint">Edonorentzako bezalako erabiltzaile-izena aukeratu. Ezingo duzu aldatu. Desegokiak diren erabiltzaile-izenak dituzten kontuak itxi egingo ditugu!</string>
   <string name="signupEmailPromise">Zure kontuari buruzko emailak bidaliko dizkizugu bakarrik eta ez dugu zure helbidea inorekin partekatuko.</string>
   <string name="password">Pasahitza</string>
+  <string name="showPassword">Erakutsi pasahitza</string>
   <string name="changePassword">Pasahitza aldatu</string>
   <string name="changeEmail">Aldatu emaila</string>
-  <string name="email">Posta elektronikoa</string>
+  <string name="email">Emaila</string>
   <string name="passwordReset">Pasahitz berria eskatu</string>
   <string name="forgotPassword">Pasahitza ahaztu duzu?</string>
   <string name="error.weakPassword">Pasahitz hau oso arrunta eta asmatzeko erraza da.</string>
   <string name="error.namePassword">Ez erabili zure erabiltzaile-izena pasahitz gisa.</string>
   <string name="blankedPassword">Pasahitz hau beste webgune baten erabili duzu eta publikoki ezaguna da hori. Lichess kontuaren segurtasuna bermatzeko beste pasahitz bat erabili behar duzu. Eskerrik asko.</string>
   <string name="youAreLeavingLichess">Lichess uzten ari zara</string>
-  <string name="neverTypeYourPassword">Ez erabiili zure Lichesseko pasahitza beste inon!</string>
+  <string name="neverTypeYourPassword">Ez erabili zure Lichesseko pasahitza beste inon!</string>
   <string name="proceedToX">Joan zaitez %s helbidera</string>
   <string name="passwordSuggestion">Ez erabili beste norbaitek esandako pasahitzak. Zure kontua lapurtzeko erabiliko dute.</string>
   <string name="emailSuggestion">Ez erabili beste norbaitek esandako emaila. Zure kontua lapurtzeko erabiliko dute.</string>
@@ -266,15 +267,15 @@
   <string name="usernameNotFound">Ezin izan dugu izen hau duen erabiltzailerik aurkitu: %s.</string>
   <string name="usernameCanBeUsedForNewAccount">Erabiltzaile-izen hau kontu berri bat sortzeko erabili dezakezu</string>
   <string name="emailSent">%s helbidera email bat bidali dugu.</string>
-  <string name="emailCanTakeSomeTime">Itxaron pixkatean emaila jaso arte.</string>
+  <string name="emailCanTakeSomeTime">Itxaron pixka bat emaila jaso arte.</string>
   <string name="refreshInboxAfterFiveMinutes">Itxaron 5 minutu eta freskatu zure emailaren sarrera-ontzia.</string>
-  <string name="checkSpamFolder">Zabor mezuen karpetan begiratu, batzuetan horra joaten dira-eta emailak. Horrela bada, esan zaborra ez dela.</string>
+  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">Emailik jasotzen ez baduzu, kontsultatu zure Spam edo Zabor karpeta. Esan lichess.org-eko mezuak seguruak direla eta \"spam ez\" direla, komunikazio garrantzitsuen berri izateko.</string>
   <string name="sendEmailForAccountVerification">Zure baieztapen emaila ezin baduzu aurkitu, idatzi %s helbidera eta kontua baieztatu egingo dugu.</string>
   <string name="accountConfirmed">%s erabiltzailea ondo baieztatu da.</string>
   <string name="accountCanLogin">Orain %s izena erabiliz sartu zaitezke.</string>
   <string name="accountConfirmationEmailNotNeeded">Ez duzu baieztapen emaila behar.</string>
   <string name="accountClosed">%s kontua itxita dago.</string>
-  <string name="accountRegisteredWithoutEmail">%s kontua email helbide gabe erregistatu da.</string>
+  <string name="accountRegisteredWithoutEmail">%s kontua emailik gabe erregistratu da.</string>
   <string name="rank">Maila</string>
   <string name="rankX">Sailkapena: %s</string>
   <plurals name="rankIsUpdatedEveryNbMinutes">
@@ -286,20 +287,21 @@
     <item quantity="other">%s ariketa</item>
   </plurals>
   <string name="gamesPlayed">Partida jokaturik</string>
+  <string name="timeSpentPlaying">Jokatzen emandako denbora</string>
   <plurals name="nbGamesWithYou">
-    <item quantity="one">%s partida zure aurka</item>
+    <item quantity="one">partida zure aurka %s</item>
     <item quantity="other">%s partida zure aurka</item>
   </plurals>
   <string name="ok">OK</string>
   <string name="cancel">Ezeztatu</string>
-  <string name="whiteTimeOut">Zuriaren denbora agortu egin da</string>
-  <string name="blackTimeOut">Beltzaren denbora agortu egin da</string>
+  <string name="whiteRanOutOfTime" comment="whiteTimeOut&#10;&#10;Shows when White's time has run out. Is followed by the end condition, for example&#10;'White ran out of time · Draw'">Zuriaren denbora agortu egin da</string>
+  <string name="blackRanOutOfTime" comment="blackTimeOut&#10;&#10;Shows when Black's time has run out. Is followed by the end condition, for example&#10;'Black ran out of time · Draw'">Beltzaren denbora agortu egin da</string>
   <string name="drawOfferSent">Berdintzeko eskaintza bidali da</string>
   <string name="drawOfferAccepted">Berdintzeko eskaintza onartu da</string>
   <string name="whiteOffersDraw">Zuriak berdinketa eskaintzen du</string>
   <string name="blackOffersDraw">Beltzak berdinketa eskaintzen du</string>
-  <string name="whiteDeclinesDraw">Zuriak berdinketari uko egin dio.</string>
-  <string name="blackDeclinesDraw">Beltzak berdinketari uko egin dio.</string>
+  <string name="whiteDeclinesDraw">Zuriak berdinketari uko egin dio</string>
+  <string name="blackDeclinesDraw">Beltzak berdinketari uko egin dio</string>
   <string name="yourOpponentOffersADraw">Zure aurkariak berdinketa eskaini du</string>
   <string name="accept">Onartu</string>
   <string name="decline">Uko egin</string>
@@ -314,9 +316,9 @@
   <string name="unlimitedDescription">Hartu behar duzun denbora</string>
   <string name="mode">Modua</string>
   <string name="casual">Lagunartekoa</string>
-  <string name="rated">Sailkapenerako baliogarria</string>
+  <string name="rated">Puntuaziorako baliogarria</string>
   <string name="casualTournament">Lagunartekoa</string>
-  <string name="ratedTournament">Sailkapenerako baliogarria</string>
+  <string name="ratedTournament">Puntuaziorako baliogarria</string>
   <string name="thisGameIsRated">Partida honek sailkapen-puntuei eragingo die</string>
   <string name="rematch">Errebantxa</string>
   <string name="rematchOfferSent">Errebantxa eskaria bidalita</string>
@@ -341,24 +343,28 @@
     <item quantity="one">Sailkatutako %s</item>
     <item quantity="other">Sailkatutako %s</item>
   </plurals>
+  <plurals name="nbRatedGames">
+    <item quantity="one">Puntuaziorako balio duen partida %s</item>
+    <item quantity="other">Puntuaziorako balio duten %s partida</item>
+  </plurals>
   <plurals name="nbWins">
-    <item quantity="one">%s irabazita</item>
+    <item quantity="one">irabazita %s</item>
     <item quantity="other">%s irabazita</item>
   </plurals>
   <plurals name="nbLosses">
-    <item quantity="one">%s galduta</item>
-    <item quantity="other">%s Galduta</item>
+    <item quantity="one">galduta %s</item>
+    <item quantity="other">%s galduta</item>
   </plurals>
   <plurals name="nbDraws">
-    <item quantity="one">%s berdinduta</item>
-    <item quantity="other">%s Berdinduta</item>
+    <item quantity="one">berdinduta %s</item>
+    <item quantity="other">%s berdinduta</item>
   </plurals>
   <plurals name="nbPlaying">
-    <item quantity="one">%s jokatzen</item>
+    <item quantity="one">jokatzen %s</item>
     <item quantity="other">%s jokatzen</item>
   </plurals>
   <string name="exportGames">Partidak esportatu</string>
-  <string name="ratingFilter">Puntuazioaren filtroa</string>
+  <string name="ratingFilter">Puntuazioaren iragazkia</string>
   <plurals name="giveNbSeconds">
     <item quantity="one">Segundo %s eman</item>
     <item quantity="other">%s segundo eman</item>
@@ -398,23 +404,24 @@
   <string name="noDrawBeforeSwissLimit">Ezin duzu 30 jokaldi baino lehen berdinketa egin Txapelketa Suitzar baten.</string>
   <string name="thematic">Hasiera finkoduna</string>
   <plurals name="moreThanNbRatedGames">
-    <item quantity="one">Sailkapenerako partida %s baino gehiago</item>
-    <item quantity="other">Sailkapenerako %s partida baino gehiago</item>
+    <item quantity="one">Puntuaziorako partida %s baino gehiago</item>
+    <item quantity="other">Puntuaziorako %s partida baino gehiago</item>
   </plurals>
   <plurals name="moreThanNbPerfRatedGames">
     <item quantity="one">%2$s partida %1$s baino gehiago</item>
     <item quantity="other">%1$s %2$s partida baino gehiago</item>
   </plurals>
   <plurals name="needNbMorePerfGames">
-    <item quantity="one">Sailkapenerako balio duen beste %2$s partida %1$s jokatu behar duzu</item>
-    <item quantity="other">Sailkapenerako balio duten beste %2$s partida %1$s jokatu behar dituzu</item>
+    <item quantity="one">Puntuaziorako balio duen beste %2$s partida %1$s jokatu behar duzu</item>
+    <item quantity="other">Puntuaziorako balio duten beste %2$s partida %1$s jokatu behar dituzu</item>
   </plurals>
   <plurals name="needNbMoreGames">
-    <item quantity="one">Sailkapenerako balio duen beste partida %s jokatu behar duzu</item>
-    <item quantity="other">Sailkapenerako balio duten beste %s partida jokatu behar dituzu</item>
+    <item quantity="one">Puntuaziorako balio duen beste partida %s jokatu behar duzu</item>
+    <item quantity="other">Puntuaziorako balio duten beste %s partida jokatu behar dituzu</item>
   </plurals>
   <string name="yourPerfRatingIsProvisional">Zure %s sailkapena behin-behinekoa</string>
-  <string name="ratingRangeIsDisabledBecauseYourRatingIsProvisional" comment="Tooltip to explain why the control is disabled">Zure puntuazioa egonkorra ez denez, filtroak blokeatuta daude. Jokatu puntuaziorako balio duten partidak egonkortasuna handitzeko.</string>
+  <string name="cannotFilterByUnstableRating" comment="Tooltip to explain why the control for filtering by rating is disabled">Ezin da puntuazioaren arabera iragazi, zure puntuazioa ez delako egonkorra.
+Jokatu puntuaziorako balio duten partidak egonkortasuna handitzeko.</string>
   <string name="yourPerfRatingIsTooHigh">Zure %1$s sailkapena (%2$s) altuegia da</string>
   <string name="yourTopWeeklyPerfRatingIsTooHigh">Zure asteko %1$s sailkapen onena (%2$s) altuegia da</string>
   <string name="yourPerfRatingIsTooLow">Zure %1$s sailkapena (%2$s) baxuegia da</string>
@@ -428,33 +435,34 @@
   <string name="xCreatedTeamY">%1$s(e)k %2$s taldea sortu du</string>
   <string name="startedStreaming">emanaldiarekin hasi da</string>
   <string name="xStartedStreaming">%s emanaldiarekin hasi da</string>
-  <string name="averageElo">Bataz besteko puntuazioa</string>
+  <string name="averageElo">Batez besteko puntuazioa</string>
   <string name="location">Lokalizazioa</string>
   <string name="filterGames">Partidak filtratu</string>
   <string name="reset">Berrezarri</string>
   <string name="apply">Gorde</string>
   <string name="save">Gorde</string>
   <string name="leaderboard">Jokalaririk onenak</string>
-  <string name="screenshotCurrentPosition">Uneko posizioaren irudia</string>
+  <string name="positionAsImage" comment="screenshotCurrentPosition&#10;&#10;Screenshot is used as a verb here.&#10;Download/share a picture of the current position.">Posizioa irudi gisa</string>
   <string name="gameAsGIF">Partida GIF gisa</string>
   <string name="playerNames">Jokalarien izenak</string>
   <string name="moveAnnotations">Jokaldien komentarioak</string>
   <string name="pasteTheFenStringHere">FEN-a kodea hemen jarri</string>
   <string name="pasteThePgnStringHere">PGN-a kodea hemen jarri</string>
   <string name="orUploadPgnFile">Edo kargatu PGN fitxategi bat</string>
+  <string name="selectImage">Aukeratu irudia</string>
   <string name="continueFromHere">Hemendik jarraitu</string>
   <string name="toStudy">Aztertu</string>
   <string name="importGame">Partida inportatu</string>
-  <string name="importGameExplanation">PGN partida bat itsastean ikusi daitekeen partida bat lortuko duzu, partidare eta analisiarekin, txatarekin eta elkarbanatu dezakezun helbide batekin.</string>
+  <string name="importGameExplanation">PGN partida bat itsastean ikusi daitekeen partida bat lortuko duzu, partidarekin eta analisiarekin, txatarekin eta partekatu dezakezun esteka batekin.</string>
   <string name="importGameDataPrivacyWarning">PGN hau edonork deskargatu dezake. Partida bat era pribatuan inportatzeko azterlan bat erabili behar duzu.</string>
   <plurals name="nbImportedGames">
-    <item quantity="one">%s inportatutako partidak</item>
+    <item quantity="one">inportatutako partida %s</item>
     <item quantity="other">%s inportatutako partidak</item>
   </plurals>
-  <string name="thisIsAChessCaptcha">Hau xake-CAPTCHA bat da</string>
+  <string name="thisIsAChessCaptcha">Hau xake-CAPTCHA bat da.</string>
   <string name="clickOnTheBoardToMakeYourMove">Egizu jokaldia taulan, gizakia zarela frogatzeko.</string>
   <string name="captcha.fail">Ebatzi xake captcha mesedez.</string>
-  <string name="notACheckmate">Hori ez da xake-matea!</string>
+  <string name="notACheckmate">Hori ez da xake-matea</string>
   <string name="whiteCheckmatesInOneMove">Zuriek xake-mate jokaldi bakarrean</string>
   <string name="blackCheckmatesInOneMove">Beltzek xake-mate jokaldi bakarrean</string>
   <string name="retry">Berriro saiatu</string>
@@ -464,6 +472,8 @@
     <item quantity="one">Lagun %s konektatuta</item>
     <item quantity="other">%s lagun konektatuta</item>
   </plurals>
+  <string name="friendsOnlineAndPlaying">Online dauden lagunak: %1$s
+Jokatzen ari diren lagunak: %2$s</string>
   <string name="favoriteOpponents">Gogoko aurkariak</string>
   <string name="follow">Jarraitu</string>
   <string name="following">Jarraitzen</string>
@@ -473,15 +483,16 @@
   <string name="block">Blokeatu</string>
   <string name="blocked">Blokeatuta</string>
   <string name="unblock">Desblokeatu</string>
-  <string name="xStartedFollowingY">%1$s  %2$s  jarraitzen hasi da</string>
+  <string name="xStartedFollowingY">%1$s %2$s jarraitzen hasi da</string>
   <plurals name="nbFollowers">
-    <item quantity="one">%s jarraitzaile</item>
+    <item quantity="one">jarraitzaile %s</item>
     <item quantity="other">%s jarraitzaile</item>
   </plurals>
   <plurals name="nbFollowing">
-    <item quantity="one">%s Jarraituak</item>
-    <item quantity="other">%s Jarraituak</item>
+    <item quantity="one">jarraitua %s</item>
+    <item quantity="other">%s jarraituak</item>
   </plurals>
+  <string name="less">Gutxiago</string>
   <string name="more">Gehiago</string>
   <string name="memberSince">Noiztik kidea:</string>
   <string name="lastSeenActive">Azken aldiz online: %s</string>
@@ -493,7 +504,6 @@
   <string name="duration">Iraupena</string>
   <string name="winner">Irabazlea</string>
   <string name="standings">Sailkapena</string>
-  <string name="createANewTournament">Txapelketa berria sortu</string>
   <string name="tournamentCalendar">Txapelketa-egutegia</string>
   <string name="conditionOfEntry">Parte hartzeko baldintza:</string>
   <string name="advancedSettings">Ezarpen aurreratuak</string>
@@ -510,8 +520,9 @@
   <string name="standByX">Itxaron %s, jokalariak parekatzen, egon prest!</string>
   <string name="pause">Gelditu</string>
   <string name="resume">Berrekin</string>
+  <string name="stop">Gelditu</string>
   <string name="youArePlaying">Jokatzen ari zara!</string>
-  <string name="winRate">Irabazien ratioa</string>
+  <string name="winRate">Garaipen-tasa</string>
   <string name="performance">Performancea</string>
   <string name="tournamentComplete">Txapelketa amaitu da</string>
   <string name="movesPlayed">Egindako jokaldiak</string>
@@ -519,7 +530,7 @@
   <string name="blackWins">Beltzen irabaziak</string>
   <string name="drawRate">Berdinketa-tasa</string>
   <string name="draws">Berdinketak</string>
-  <string name="averageOpponent">Aurkarien batazbestekoa</string>
+  <string name="averageOpponent">Aurkarien batez bestekoa</string>
   <string name="boardEditor">Taula-editorea</string>
   <string name="setTheBoard">Xake-taula konfiguratu</string>
   <string name="popularOpenings">Hasiera ohikoenak</string>
@@ -543,24 +554,29 @@
   <string name="biography">Biografia</string>
   <string name="countryRegion" comment="flag&#10;Appears when you edit your profile. Lets a player add a country/flag (not all flags are for countries) to their profile">Herrialdea</string>
   <string name="thankYou">Eskerrik asko!</string>
-  <string name="socialMediaLinks">Sare sozialen loturak</string>
+  <string name="socialMediaLinks">Sare sozialen estekak</string>
   <string name="oneUrlPerLine">Lerro bakoitzeko URL bat.</string>
   <string name="inlineNotation">Lerroarteko oharrak</string>
   <string name="makeAStudy">Ondo gorde eta partekatzeko sortu azterlan bat.</string>
-  <string name="clearSavedMoves">Garbitu jokaldiak</string>
+  <string name="clearLocalData">Garbitu datu lokalak</string>
   <string name="previouslyOnLichessTV">Aurreko Lichess TV saioak</string>
   <string name="onlinePlayers">Konektatutako jokalariak</string>
   <string name="activePlayers">Jokalari aktiboak</string>
-  <string name="bewareTheGameIsRatedButHasNoClock">Kontuz!  erlojurik eduki ez arren, partida hau puntuagarria da!</string>
+  <string name="bewareTheGameIsRatedButHasNoClock">Kontuz! Erlojurik eduki ez arren, partida hau puntuagarria da!</string>
   <string name="success">Zorionak</string>
   <plurals name="nbGamesInPlay">
-    <item quantity="one">%s partida une honetan</item>
+    <item quantity="one">partida une honetan %s</item>
     <item quantity="other">%s partida une honetan</item>
   </plurals>
   <string name="automaticallyProceedToNextGameAfterMoving">Mugitu ondoren, hurrengo partidara joan</string>
   <string name="autoSwitch">Hurrengo partidara</string>
   <string name="puzzles">Ariketak</string>
   <string name="onlineBots">Online dauden botak</string>
+  <string name="aboutBotsOnLichess">Lichessen botei buruz</string>
+  <string name="featuredBots">Nabarmendutako botak</string>
+  <string name="tryPlayingTheseInnovativeChessEngines">Saiatu xake-motore berritzaile hauekin jokatzen! Gure gustukoenak dira.</string>
+  <string name="communityBots">Komunitatearen botak</string>
+  <string name="moreChessEnginesCreatedByTheLichessCommunity">Lichess komunitateak sortutako xake-motore gehiago. Euren sortzaileek ostatatzen dituzte, eta agian ez daude beti online.</string>
   <string name="name">Izena</string>
   <string name="description">Deskribapena</string>
   <string name="descPrivate">Deskribapen pribatua</string>
@@ -578,19 +594,20 @@
   <string name="replies">Erantzunak</string>
   <string name="replyToThisTopic">Gai honi erantzun</string>
   <string name="reply">Erantzun</string>
+  <string name="reopen">Berriz ireki</string>
+  <string name="quote">Aipatu</string>
+  <string name="postEdited">aldatuta</string>
   <string name="message">Mezua</string>
   <string name="createTheTopic">Gai bat sortu</string>
   <string name="reportAUser">Erabiltzaile bat salatu</string>
   <string name="user">Erabiltzailea</string>
   <string name="reason">Arrazoia</string>
-  <string name="whatIsIheMatter">Zein da arazoa?</string>
   <string name="cheat">Tranpak</string>
   <string name="troll">Trolla</string>
   <string name="other">Bestelakoak</string>
-  <string name="reportCheatBoostHelp">Partidaren esteka itsasi, eta azaldu zer egin duen gaizki erabiltzaileak. Ez esan \"tranpak egiten ditu\" bakarrik, eman horren arrazoiak.</string>
-  <string name="reportUsernameHelp">Azaldu erabiltzaile-izen honek zer duen iraingarria. Ez esan \"iraingarria da\" soilik, eman arrazoiak, batez ere iraina ezkutatuta badago, ez bada ingelesezko hitz bat edo errefererantzia historiko edo kulturala bada.</string>
-  <string name="reportProcessedFasterInEnglish">Zure mezua azkarrago kudeatuko dugu ingelesez idazten baduzu.</string>
-  <string name="error.provideOneCheatedGameLink">Iruzurra izandako partida baten lotura bidali gutxienez.</string>
+  <string name="reportCheatBoostHelp">Partidaren esteka itsatsi, eta azaldu zer egin duen gaizki erabiltzaileak. Ez esan \"tranpak egiten ditu\" bakarrik, eman horren arrazoiak.</string>
+  <string name="reportUsernameHelp">Azaldu erabiltzaile-izen honek zer duen iraingarria. Ez esan \"iraingarria da\" soilik, eman arrazoiak, batez ere iraina ezkutatuta badago, ez bada ingelesezko hitz bat edo erreferentzia historiko edo kulturala bada.</string>
+  <string name="processReportFasterInEnglish" comment="Appears on the &quot;Report a user&quot; page https://lichess.org/report, to encourage users to write in English, so any Lichess moderator can process it.">Ingelesez idazten badiguzu zure eskaerak azkarrago prozesatuko ditugu.</string>
   <string name="by">egilea %s</string>
   <string name="importedByX">%s erabiltzaileak inportatuta</string>
   <string name="thisTopicIsNowClosed">Gai hau itxita dago.</string>
@@ -605,6 +622,7 @@
   <string name="clearField">Garbitu eremua</string>
   <string name="orSeparator">Edo</string>
   <string name="logInByEmail">Sartu emaila erabiliz</string>
+  <string name="emailLoginInstructions">Sartzeko esteka bat duen email bat bidaliko dizugu.</string>
   <string name="emailMeALink">Bidali esteka emailez</string>
   <string name="currentPassword">Oraingo pasahitza</string>
   <string name="newPassword">Pasahitz berria</string>
@@ -629,6 +647,8 @@
   <string name="onSlowGames">Partida moteletan</string>
   <string name="always">Beti</string>
   <string name="never">Inoiz ere ez</string>
+  <string name="defeatOnly">Porrotetan bakarrik</string>
+  <string name="drawAndDefeat">Berdinketa eta porrotetan</string>
   <string name="xCompetesInY">%1$s %2$s-(e)n jokatzen ari da</string>
   <string name="victory">Garaipena</string>
   <string name="defeat">Porrota</string>
@@ -637,14 +657,14 @@
   <string name="drawVsYInZ">%1$s - %2$s, %3$s</string>
   <string name="timeline">Denbora-lerroa</string>
   <string name="starting">Hasten da:</string>
-  <string name="allInformationIsPublicAndOptional">Informazio guztia publiko eta aukerakoa da</string>
+  <string name="allInformationIsPublicAndOptional">Informazio guztia publiko eta aukerakoa da.</string>
   <string name="biographyDescription">Esan zerbait zuri buruz, zer gustatzen zaizun xakean, zure hasiera gogokoenak, jokalariak…</string>
   <plurals name="maximumNbCharacters">
     <item quantity="one">Gehienez: %s karaktere</item>
     <item quantity="other">Gehienez: %s karaktere</item>
   </plurals>
   <plurals name="blocks">
-    <item quantity="one">%s blokeatuta</item>
+    <item quantity="one">blokeatuta %s</item>
     <item quantity="other">%s blokeatuta</item>
   </plurals>
   <string name="listBlockedPlayers">Blokeatu dituzun jokalarien zerrenda</string>
@@ -669,14 +689,12 @@
   <string name="error.maxLength">Gehieneko luzera %s da</string>
   <string name="error.min">%s edo handiagoa izan behar da</string>
   <string name="error.max">%s edo txikiagoa izan behar da</string>
-  <string name="ifRatingIsPlusMinusX">Puntuazioa  ± %s tartean badago</string>
+  <string name="ifRatingIsPlusMinusX">Puntuazioa ± %s tartean badago</string>
   <string name="ifRegistered">Izena emanda badago</string>
   <string name="onlyExistingConversations">Existitzen diren elkarrizketak bakarrik</string>
   <string name="onlyFriends">Lagunak soilik</string>
   <string name="menu">Menua</string>
   <string name="castling">Endrokea</string>
-  <string name="whiteCastlingKingside">Zuriak O-O</string>
-  <string name="blackCastlingKingside">Beltzak O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">Foroko mezu %s</item>
     <item quantity="other">Foroko %s mezu</item>
@@ -693,43 +711,48 @@
   <string name="aboutX">%s-i buruz</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s doako (%2$s), libre, iragarki-gabeko eta kode irekiko xake zerbitzaria da.</string>
   <string name="really">benetan</string>
+  <string name="lichessUpdates">Lichess jarioa</string>
   <string name="contribute">Lichessi lagundu</string>
+  <string name="changelog">Aldaketen erregistroa</string>
   <string name="termsOfService">ToS</string>
   <string name="titleVerification">Titulua egiaztatzea</string>
   <string name="sourceCode">Iturburu kodea</string>
+  <string name="blockAds">Blokeatu iragarkiak</string>
   <string name="simultaneousExhibitions">Aldibereko partidak</string>
   <string name="host">Sortzailea</string>
   <string name="hostColorX">Emango duenaren kolorea: %s</string>
   <string name="yourPendingSimuls">Zain dituzun aldi bereko partidak</string>
-  <string name="createdSimuls">Aldibereko partida sortuberriak</string>
-  <string name="hostANewSimul">Aldibereko partida sortu</string>
+  <string name="createdSimuls">Aldibereko partida sortu berriak</string>
+  <string name="newSimul">Aldibereko partida berria</string>
   <string name="signUpToHostOrJoinASimul">Eman izena aldibereko partida bat antolatu edo jokatzeko</string>
   <string name="noSimulFound">Aldibereko partida ez da aurkitu</string>
-  <string name="noSimulExplanation">Aldibereko partida ez da existitzen</string>
+  <string name="noSimulExplanation">Aldibereko partida ez da existitzen.</string>
   <string name="returnToSimulHomepage">Aldibereko partiden orrialdera itzuli</string>
   <string name="aboutSimul">Aldibereko partidetan jokalari batek beste batzuei egiten die aurre aldi berean.</string>
-  <string name="aboutSimulImage">50 aurkariren aurka, Fischerrek 47 partida irabazi zituen, 2 berdindu eta  bat  bakarra galdu.</string>
+  <string name="aboutSimulImage">50 aurkariren aurka, Fischerrek 47 partida irabazi zituen, 2 berdindu eta bat galdu.</string>
   <string name="aboutSimulRealLife">Benetako bizitzan bezala, aldibereko jokalaria taulaz taula mugitu egiten da bere jokaldia eginez.</string>
   <string name="aboutSimulRules">Aldibereko partidak hastean, aldibereko jokalariak pieza zuriekin hasten du partida bana. Aldibereko erakusketa partida guztiak amaitzean amaitzen da.</string>
-  <string name="aboutSimulSettings">Aldibereko partidetan puntuazioak ez dira sekula aldatzen.  Ezin da errebantxarik, atzera-jokatzerik edo-eta denbora-gehitzerik erabili.</string>
+  <string name="aboutSimulSettings">Aldibereko partidetan puntuazioak ez dira sekula aldatzen. Ezin da errebantxarik, atzera-jokatzerik edo-eta denbora-gehitzerik erabili.</string>
   <string name="create">Sortu</string>
-  <string name="whenCreateSimul">Aldiberekoa sortzean, jokalari guztien aurka batera jokatu behar duzu.</string>
-  <string name="simulVariantsHint">Aldaera batzuk hautatzen badituzu, jokalari bakoitzak nahi duena aukeratuko du</string>
-  <string name="simulClockHint">Fischer erloju doikuntza. Zenbat eta jokalari gehiagoren aurka jokatua,  are denbora gehiago behar izango duzu</string>
-  <string name="simulAddExtraTime">Aldibereko partidetan aritu ahal izateko, agian  denbora gehiago gehitu beharko diozu zure erlojuari</string>
-  <string name="simulHostExtraTime">Denbora gehitu erlojuan</string>
+  <string name="creatingASimul" comment="A basic description of what a simul is like, on the form that lets you create a new simul https://lichess.org/simul/new">Aldibereko bat sortzean, aurkari bat baino gehiagoren aurka aldi berean aritu zaitezke.</string>
+  <string name="simulVariantsHint">Aldaera batzuk hautatzen badituzu, jokalari bakoitzak nahi duena aukeratuko du.</string>
+  <string name="simulClockHint">Fischer erloju doikuntza. Zenbat eta jokalari gehiagoren aurka jokatzen, orduan eta denbora gehiago behar izango duzu.</string>
+  <string name="simulAddExtraTime">Aldibereko partidetan aritu ahal izateko, agian denbora gehiago gehitu beharko diozu zure erlojuari.</string>
+  <string name="extraClockTimeForHost" comment="Appears on: https://lichess.org/simul/new&#10;&#10;Allows a simul host to select extra time for the simul.&#10;&#10;Please note this string used to state &quot;Host extra clock time&quot;, without the word &quot;initial&quot;">Ostatatzailearentzat denbora gehigarria:</string>
   <string name="simulAddExtraTimePerPlayer">Aldibereko partidara sartzen den jokalari bakoitzagatik denbora gehitu zure erlojuan.</string>
   <string name="simulHostExtraTimePerPlayer">Jokalari bakoitzeko denbora gehigarria</string>
   <string name="lichessTournaments">Lichess txapelketak</string>
   <string name="tournamentFAQ">Arena txapelketaren ohiko galderak</string>
   <string name="timeBeforeTournamentStarts">Txapelketa hasteko denbora</string>
-  <string name="averageCentipawnLoss">Bataz besteko peoi-ehuneko galera</string>
+  <string name="averageCentipawnLoss">Batez besteko peoi-ehuneko galera</string>
   <string name="accuracy">Zehaztasuna</string>
   <string name="keyboardShortcuts">Tekla laguntzaileak</string>
   <string name="keyMoveBackwardOrForward">Aurrerantz edo atzerantz mugitu</string>
-  <string name="keyGoToStartOrEnd">Hasierara edo azkenea joan</string>
+  <string name="keyGoToStartOrEnd">Hasierara edo amaierara joan</string>
+  <string name="keyGoToPreviousOrNextLine">joan aurreko/hurrengo lerrora</string>
   <string name="keyCycleSelectedVariation">Aldatu aukeratutako ingurabideetan</string>
   <string name="keyShowOrHideComments">Iruzkinak erakutsi/ezkutatu</string>
+  <string name="keyShowOrHideCurrentVariation">erakutsi/ezkutatu uneko aldaera</string>
   <string name="keyEnterOrExitVariation">Aldaerara sartu/atera</string>
   <string name="keyPreviousBranch">Aurreko adarra</string>
   <string name="keyNextBranch">Hurrengo adarra</string>
@@ -741,10 +764,10 @@
   <string name="variationArrowsInfo">Ingurabidearen geziek jokaldi zerrenda erabili gabe nabigatzen uzten dute.</string>
   <string name="playSelectedMove">jokatu aukeratutako jokaldia</string>
   <string name="newTournament">Txapelketa berria</string>
-  <string name="tournamentHomeTitle">Xake-txapelketak, aldaera eta denbora-kontrol batzuekin.</string>
-  <string name="tournamentHomeDescription">Txapelketa azkarrak jokatu! Txapelketa batetara sartu, edo zeurea sortu.  Bullet, Blitz, Klasikoa, Xake960, Erregeatontorrean, Hiruxake eta aukera  gehiago, xake dibertsio amaigabea lortzeko.</string>
+  <string name="tournamentHomeTitle">Xake-txapelketak, aldaera eta denbora-kontrol batzuekin</string>
+  <string name="tournamentHomeDescription">Txapelketa azkarrak jokatu! Txapelketa batera sartu, edo zeurea sortu. Bullet, Blitz, Estandarra, 960 xakea, Muinoko erregea, Hiru xake eta aukera gehiago, xake dibertsio amaigabea lortzeko.</string>
   <string name="tournamentNotFound">Txapelketa ez da aurkitu</string>
-  <string name="tournamentDoesNotExist">Txapelketa hau ez dago</string>
+  <string name="tournamentDoesNotExist">Txapelketa hau ez dago.</string>
   <string name="tournamentMayHaveBeenCanceled">Agian bertan behera geratu da, jokalari guztiak atera direlako hasi baino lehen.</string>
   <string name="returnToTournamentsHomepage">Txapelketako orrialde nagusira itzuli</string>
   <string name="weeklyPerfTypeRatingDistribution">Asteko %s puntuazioaren banaketa</string>
@@ -752,11 +775,11 @@
     <item quantity="one">%1$s %2$s jokalari aste honetan.</item>
     <item quantity="other">%1$s %2$s jokalari aste honetan.</item>
   </plurals>
-  <string name="yourPerfTypeRatingIsRating">Zure %1$s balorazioa %2$s da.</string>
+  <string name="yourPerfTypeRatingIsRating">Zure %1$s puntuazioa %2$s da.</string>
   <string name="youAreBetterThanPercentOfPerfTypePlayers">%1$s baino hobea zara, %2$s jokalaritik.</string>
   <string name="userIsBetterThanPercentOfPerfTypePlayers">%1$s %3$s jokalarien %2$s baino hobea da.</string>
   <string name="betterThanPercentPlayers">%2$s jokalaritik %1$s baino hobea</string>
-  <string name="youDoNotHaveAnEstablishedPerfTypeRating">Ez duzu zehaztutako %s baloraziorik.</string>
+  <string name="youDoNotHaveAnEstablishedPerfTypeRating">Ez duzu zehaztutako %s puntuaziorik.</string>
   <string name="yourRating">Zure puntuazioa</string>
   <string name="cumulative">Metaketa</string>
   <string name="glicko2Rating">Glicko-2 puntuazioa</string>
@@ -771,10 +794,12 @@
   <string name="readAboutOur">Irakurri gure %s.</string>
   <string name="networkLagBetweenYouAndLichess">Sarearen atzerapena Lichessen eta zure artean</string>
   <string name="timeToProcessAMoveOnLichessServer">Lichess zerbitzariak jokaldi bat egiteko denbora</string>
-  <string name="downloadAnnotated">Oharrekin jaitsi</string>
-  <string name="downloadRaw">Oharrik gabe jaitsi</string>
-  <string name="downloadImported">Igo zen moduan jaitsi</string>
+  <string name="downloadAnnotated">Oharrekin deskargatu</string>
+  <string name="downloadRaw">Oharrik gabe deskargatu</string>
+  <string name="downloadImported">Inportatu zen moduan deskargatu</string>
+  <string name="downloadMyGames">Deskargatu nire partidak</string>
   <string name="downloadAllGames">Deskargatu partida guztiak</string>
+  <string name="downloadResults">Deskargatu emaitzak</string>
   <string name="crosstable">Aurreko emaitzak</string>
   <string name="youCanAlsoScrollOverTheBoardToMoveInTheGame">Partidan aurrera-atzera egiteko, korritze-barra ere erabili ahal duzu.</string>
   <string name="scrollOverComputerVariationsToPreviewThem">Jarri sagua ordenagailuaren aukeren gainean berauek ikusteko.</string>
@@ -789,17 +814,19 @@
   <string name="kidMode">Haurren modua</string>
   <string name="kidModeIsEnabled">Haur-modua aktibatuta dago.</string>
   <string name="kidModeExplanation">Hau segurtasunari buruzkoa da. Haurren moduan, webguneko komunikazio guztiak desaktibatuta daude. Aktibatu zure haur eta ikasleei beste Internet erabiltzaileengandik babesteko.</string>
-  <string name="inKidModeTheLichessLogoGetsIconX">Haurren moduan, lichess logoak %s ikonoa du, haurrak seguru daudela jakin dezazun.</string>
+  <string name="inKidModeTheLichessLogoGetsIconX">Haurren moduan, Lichess logoak %s ikonoa du, haurrak seguru daudela jakin dezazun.</string>
   <string name="askYourChessTeacherAboutLiftingKidMode">Zure kontua beste norbaitek kudeatzen du. Eskatu zure irakasleari haur modua desaktibatzeko.</string>
   <string name="enableKidMode">Haurren modua aktibatu</string>
   <string name="disableKidMode">Haurren modua desaktibatu</string>
   <string name="security">Segurtasuna</string>
+  <string name="activeSessionsDescription">Hauxe da zure kontura sartu diren gailu eta aplikazioen zerrenda. Arraroa den zerbait ikusten baduzu egiaztatu &lt;a href=\'%1$s\'&gt;zure pasahitza berreskuratzeko emaila&lt;/a&gt; eta &lt;a href=\'%2$s\'&gt;aldatu zure pasahitza&lt;/a&gt;.</string>
   <string name="sessions">Saioak</string>
   <string name="revokeAllSessions">sesio guztiak itxi</string>
   <string name="playChessEverywhere">Jokatu xakean, nonnahi</string>
-  <string name="everybodyGetsAllFeaturesForFree">Ezaugarri guztiak eskuragarri, dohain.</string>
+  <string name="everybodyGetsAllFeaturesForFree">Ezaugarri guztiak eskuragarri, dohain</string>
   <string name="viewTheSolution">Erantzuna ikusi</string>
   <string name="noChallenges">Erronkarik ez.</string>
+  <string name="browserNotificationsDenied">Jakinarazpenen laster-leihoak nabigatzailearen ezarpenek desaktibatuta daude</string>
   <plurals name="availableInNbLanguages">
     <item quantity="one">%s hizkuntzatan eskuragarri!</item>
     <item quantity="other">%s hizkuntzatan eskuragarri!</item>
@@ -807,20 +834,25 @@
   <string name="xHostsY">%1$s erabiltzaileak %2$s antolatu du</string>
   <string name="xJoinsY">%1$s %2$sra sartu da</string>
   <string name="xLikesY">%1$sk %2$s gogoko du</string>
-  <string name="like">Datsegit</string>
+  <string name="like">Atsegin dut</string>
   <string name="liked">Atsegin duzu</string>
   <string name="quickPairing">Parekatze azkarra</string>
   <string name="lobby">Egongela</string>
   <string name="anonymous">Anonimoa</string>
-  <string name="yourScore">Zure puntuaketa: %s</string>
+  <string name="yourScoreLabel">Zure puntuazioa</string>
+  <string name="yourScore">Zure puntuazioa: %s</string>
   <string name="language">Hizkuntza</string>
   <string name="allLanguages">Hizkuntza guztiak</string>
   <string name="background">Atzeko planoa</string>
+  <string name="theme">Itxura</string>
   <string name="light">Argia</string>
   <string name="dark">Iluna</string>
-  <string name="transparent">Gardena</string>
+  <string name="picture">Irudia</string>
   <string name="deviceTheme">Gailuaren gaia</string>
+  <string name="roundness">Borobiltasuna</string>
+  <string name="backgroundImage">Atzeko planoko irudia</string>
   <string name="backgroundImageUrl">Atzeko-planoko irudia:</string>
+  <string name="imageOpacity">Irudiaren gardentasuna</string>
   <string name="board">Taula</string>
   <string name="size">Tamaina</string>
   <string name="opacity">Gardentasuna</string>
@@ -829,11 +861,13 @@
   <string name="hue">Ñabardura</string>
   <string name="boardReset">Berrezarri koloreak defektuzkoetara</string>
   <string name="pieceSet">Pieza formatua</string>
+  <string name="showLess">Erakutsi gutxiago</string>
+  <string name="showMore">Erakutsi gehiago</string>
   <string name="embedInYourWebsite">Zure webgunean txertatu</string>
-  <string name="usernameAlreadyUsed">Erabiltzaile izen hori hartuta dago, erabili beste bat.</string>
-  <string name="usernamePrefixInvalid">Erabiltzaile izena hizki batekin hasi behar da.</string>
-  <string name="usernameSuffixInvalid">Erabiltzaile izena hizki edo zenbaki batekin bukatu behar da.</string>
-  <string name="usernameCharsInvalid">Erabiltzaile izenak hizkiak, zenbakiak, azpiko marrak eta gidoiak bakarrik izan ditzake.</string>
+  <string name="usernameAlreadyUsed">Erabiltzaile-izen hori hartuta dago, erabili beste bat.</string>
+  <string name="usernamePrefixInvalid">Erabiltzaile-izena hizki batekin hasi behar da.</string>
+  <string name="usernameSuffixInvalid">Erabiltzaile-izena hizki edo zenbaki batekin bukatu behar da.</string>
+  <string name="usernameCharsInvalid">Erabiltzaile-izenak hizkiak, zenbakiak, azpiko marrak eta gidoiak bakarrik izan ditzake.</string>
   <string name="usernameUnacceptable">Erabiltzaile hori ezin da erabili.</string>
   <string name="playChessInStyle">Xakean estiloarekin jokatu</string>
   <string name="chessBasics">Oinarrizko xakea</string>
@@ -843,7 +877,7 @@
   <string name="custom">Pertsonalizatua</string>
   <string name="notifications">Jakinarazpenak</string>
   <string name="notificationsX">Jakinarazpenak: %1$s</string>
-  <string name="perfRatingX">Sailkapena: %s</string>
+  <string name="perfRatingLabel">Puntuazioa: %s.</string>
   <string name="yourRatingIsX">Zure puntuazioa %s da</string>
   <plurals name="nbSecondsToPlayTheFirstMove">
     <item quantity="one">Segundo %s lehenengo jokaldia egiteko</item>
@@ -884,25 +918,21 @@
   <string name="reviewWhiteMistakes">Zurien akatsak bilatu</string>
   <string name="reviewBlackMistakes">Beltzen akatsak bilatu</string>
   <string name="advantage">Abantaila</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">Segundo %s</item>
-    <item quantity="other">%s segundo</item>
-  </plurals>
   <string name="opening">Irekiera</string>
   <string name="middlegame">Erdi-jokoa</string>
-  <string name="endgame">Finala</string>
-  <string name="conditionalPremoves">Baldintzadun aurrejokaldiak</string>
+  <string name="endgame">Partida-bukaera</string>
+  <string name="conditionalPremoves">Baldintzadun aurre-jokaldiak</string>
   <string name="addCurrentVariation">Uneko aldaera gehitu</string>
   <string name="playVariationToCreateConditionalPremoves">Aldaera bat jokatu baldintzadun aurre-jokaldiak sortzeko</string>
-  <string name="noConditionalPremoves">Ez dago baldintzadun aurrejokaldirik</string>
+  <string name="noConditionalPremoves">Ez dago baldintzadun aurre-jokaldirik</string>
   <string name="playX">%s jokatu</string>
   <string name="challengeX">Jo erronda %s erabiltzaileari</string>
   <plurals name="andSaveNbPremoveLines">
-    <item quantity="one">eta aurrejokaldi linea %s gorde</item>
-    <item quantity="other">eta %s aurrejokaldi linea gorde</item>
+    <item quantity="one">eta aurre-jokaldi linea %s gorde</item>
+    <item quantity="other">eta %s aurre-jokaldi linea gorde</item>
   </plurals>
   <string name="showUnreadLichessMessage">Lichessek bidalitako mezu pribatu bat jaso duzu.</string>
-  <string name="clickHereToReadIt">Egin klik hemen irakurtzeko</string>
+  <string name="readTheMessage" comment="'It' refers to a private message. This text follows after a different string which advises players they have received a private message from Lichess. For users, this is appears as a regular private message from the Lichess account: https://lichess.org/@/Lichess">Irakurri mezua</string>
   <string name="sorry">Barkatu :(</string>
   <string name="weHadToTimeYouOutForAWhile">Denbora tarte baterako bota egin behar izan zaitugu.</string>
   <string name="why">Zergatik?</string>
@@ -937,7 +967,7 @@
   <string name="puzzleDesc">Taktika ariketak</string>
   <string name="important">Garrantzitsua</string>
   <string name="yourQuestionMayHaveBeenAnswered">Zure galderak agian badu erantzuna %1$s</string>
-  <string name="inTheFAQ">SEGtan.</string>
+  <string name="inTheFAQ">SEGtan</string>
   <string name="toReportSomeoneForCheatingOrBadBehavior">Erabiltzaile baten tranpa egin duela uste baduzu %1$s</string>
   <string name="useTheReportForm">erabili salaketa egiteko formularioa</string>
   <string name="toRequestSupport">Laguntza eskatzeko %1$s</string>
@@ -957,7 +987,6 @@
   <string name="xInvitedYouToY">%1$s jokalariak \"%2$s\" taldera gonbidatu zaitu.</string>
   <string name="youAreNowPartOfTeam">Taldearen parte zara.</string>
   <string name="youHaveJoinedTeamX">\"%1$s\" taldera sartu zara.</string>
-  <string name="someoneYouReportedWasBanned">Zuk salatutako jokalari bat bota egin dugu</string>
   <string name="congratsYouWon">Zorionak, irabazi egin duzu!</string>
   <string name="gameVsX">%1$s jokalarien aurkako partida</string>
   <string name="resVsX">%1$s vs. %2$s</string>
@@ -971,10 +1000,12 @@
   <string name="cancelTournament">Bertan behera utzi txapelketa</string>
   <string name="tournDescription">Txapelketaren deskribapena</string>
   <string name="tournDescriptionHelp">Parte-hartzaileei zerbait esan nahi diezu? Markdown erako estekak erabili ditzakezu [izena](http://helbidea)</string>
-  <string name="ratedFormHelp">Partidek jokalarien sailkapenerako balio dute</string>
+  <string name="ratedFormHelp">Partidek jokalarien puntuaziorako balio dute</string>
   <string name="onlyMembersOfTeam">Talde bateko kideak bakarrik</string>
   <string name="noRestriction">Murrizketarik ez</string>
   <string name="minimumRatedGames">Gutxieneko partida kopurua</string>
+  <string name="minimumAccountAge">Kontua izateko gutxieneko adina</string>
+  <string name="titledPlayersBypassRestriction">Tituludun jokalariek murriztapen hau gainditu dezakete.</string>
   <string name="minimumRating">Puntuazio minimoa</string>
   <string name="maximumWeeklyRating">Asteroko gehieneko puntuazioa</string>
   <string name="positionInputHelp">Partida guztiak posizio jakin batekin asteko sartu posizioaren FEN balioa.
@@ -984,18 +1015,18 @@ Utzi hutsik partidak ohiko posizioarekin hasteko.</string>
   <string name="cancelSimul">Utzi bertan behera aldi-berekoa</string>
   <string name="simulHostcolor">Aldi-berekoa ematen duenaren kolorea</string>
   <string name="estimatedStart">Ustezko hasiera ordua</string>
-  <string name="simulFeatured">Destakatu hemen: %s</string>
+  <string name="simulFeatured">Nabarmendu hemen: %s</string>
   <string name="simulFeaturedHelp">Erakutsi zure aldi-berekoa mundu guztiari %s helbideak. Desaktibatu aldi-bereko pribatuentzat.</string>
   <string name="simulDescription">Aldi-berekoaren deskribapena</string>
   <string name="simulDescriptionHelp">Parte-hartzaileei zerbait esan nahi diezu?</string>
-  <string name="markdownIsAvailable">%s erabili dezakezu formatua emateko.</string>
+  <string name="youCanFormatTextUsing" comment="%s is &quot;Markdown&quot;, a proper noun. As such, the word is intentionally kept as a variable.&#10;&#10;Markdown is a markup language - a type of code that lets you format text (e.g. to create bold text).&#10;&#10;The text links to a reference guide for using Markdown to format text.">Zure testua %s erabiliz formateatu dezakezu.</string>
   <string name="embedsAvailable">Itsatsi partida baten URL helbidea, azterlan baten atal baten URL helbidea hemen erakusteko.</string>
   <string name="inYourLocalTimezone">Zure ordu-zonan</string>
   <string name="tournChat">Txapelketaren txata</string>
   <string name="noChat">Txatik ez</string>
-  <string name="onlyTeamLeaders">Taldeen kapitainak bakarrik</string>
+  <string name="onlyTeamLeaders">Taldeen liderrak bakarrik</string>
   <string name="onlyTeamMembers">Taldeen kideak bakarrik</string>
-  <string name="navigateMoveTree">Nabigatu jokaldien zuhaitza</string>
+  <string name="moveListNavigation" comment="navigateMoveTree&#10;&#10;Appears in the keyboard shortcuts/help screen. The 'move tree' is simply the list of moves.">Jokaldi-zerrendaren nabigazioa</string>
   <string name="mouseTricks">Saguaren trukuak</string>
   <string name="toggleLocalAnalysis">Aktibatu ordenagailu lokaleko analisia</string>
   <string name="toggleAllAnalysis">Aktibatu ordenagailu guztietako analisia</string>
@@ -1006,13 +1037,13 @@ Utzi hutsik partidak ohiko posizioarekin hasteko.</string>
   <string name="reopenYourAccount">Berreskuratu zure kontua</string>
   <string name="reopenYourAccountDescription">Zure kontua itxi bazenuen baina berreskuratu nahi baduzu, hori egiteko aukera duzu.</string>
   <string name="emailAssociatedToaccount">Emaila ondo lotu da zure kontura</string>
-  <string name="sentEmailWithLink">Email bat bidali dizugu lotura batekin.</string>
+  <string name="sentEmailWithLink">Email bat bidali dizugu esteka batekin.</string>
   <string name="tournamentEntryCode">Txapelketara sartzeko kodea</string>
   <string name="hangOn">Itxaron!</string>
   <string name="gameInProgress">%s erabiltzailearekin partida bat jokatzen ari zara.</string>
   <string name="abortTheGame">Partida bertan behera utzi</string>
   <string name="resignTheGame">Partida utzi</string>
-  <string name="youCantStartNewGame">Ezin duzu beste partidarik hasi hau bukatu arte.</string>
+  <string name="youCantStartNewGame">Ezin duzu beste partida bat hasi zure txanda den artean.</string>
   <string name="since">Noiztik</string>
   <string name="until">Noiz arte</string>
   <string name="lichessDbExplanation">Lichesseko jokalari guztien artetik aukeratutako partidetatik aterata</string>
@@ -1021,8 +1052,7 @@ Utzi hutsik partidak ohiko posizioarekin hasteko.</string>
   <string name="ourEventTips">Txapelketak antolatzeko gure aholkuak</string>
   <string name="instructions">Jarraibideak</string>
   <string name="showMeEverything">Erakutsi guztia</string>
-  <string name="lichessPatronInfo">Lichess software librea da.
-Garapen eta mantentze-kostu guztiak erabiltzaileen dohaintzekin ordaintzen dira.</string>
+  <string name="lichessPatronInfo">Lichess irabazi-asmorik gabeko erakundea da eta erabat software libre eta kode irekikoa. Erabiltzaileen dohaintzen mende gaude gure jarduera-gastuak, garapena eta edukia finantzatzeko. Gure komunitate eskuzabalik gabe ez ginateke gai izango gunea martxan mantentzeko. Eskerrik asko gurekin bat egiteagatik!</string>
   <string name="nothingToSeeHere">Hemen ez dago ezer zuretzat.</string>
   <string name="stats">Estatistikak</string>
   <string name="accessibility">Irisgarritasuna</string>
@@ -1033,7 +1063,15 @@ Garapen eta mantentze-kostu guztiak erabiltzaileen dohaintzekin ordaintzen dira.
   <string name="offline" comment="status of a user">deskonektatuta</string>
   <string name="search">Bilatu</string>
   <string name="clearSearch">Garbitu bilaketa</string>
+  <string name="searchInX">Bilatu \"%s\"-en</string>
   <string name="thereAreNoResultsForX">Ez dago emaitzarik honetarako: \"%s\"</string>
   <string name="tags">Etiketak</string>
   <string name="enPassant">Igarotzean harrapatzea</string>
+  <string name="settings">Ezarpenak</string>
+  <string name="verifyingYourDevice">Zure gailua egiaztatzen...</string>
+  <string name="chessOpenings">Xake irekierak</string>
+  <string name="boards">Taulak</string>
+  <string name="write">Idatzi</string>
+  <string name="preview">Aurreikusi</string>
+  <string name="done">Eginda</string>
 </resources>

@@ -1,61 +1,36 @@
 package lila.security
 
-import play.api.mvc.RequestHeader
-import play.api.libs.ws.StandaloneWSClient
 import play.api.libs.ws.DefaultBodyReadables.*
+import play.api.libs.ws.StandaloneWSClient
 
-import lila.core.net.IpAddress
-import lila.db.dsl.{ *, given }
+import lila.core.net.{ ipAddress, IpAddress }
 
 final class Firewall(
-    coll: Coll,
     config: SecurityConfig,
     scheduler: Scheduler,
     ws: StandaloneWSClient
-)(using Executor):
+)(using mode: play.api.Mode)(using Executor):
 
-  private var current: Set[String] = Set.empty
   private var proxies: Set[IpAddress] = Set.empty
 
-  scheduler.scheduleOnce(49.seconds):
-    loadFromDb()
+  if mode.isProd then
+    scheduler.scheduleWithFixedDelay(47.seconds, 15.minutes): () =>
+      blockProxyScrapeIps()
 
-  scheduler.scheduleWithFixedDelay(47.seconds, 2.hours): () =>
-    blockProxyScrapeIps()
+  def blocksIp(ip: IpAddress): Boolean = proxies.contains(ip)
 
-  def blocksIp(ip: IpAddress): Boolean = current.contains(ip.value) || proxies.contains(ip)
-
-  def blocks(req: RequestHeader): Boolean =
+  def blocks(req: Req): Boolean =
     val v = blocksIp(lila.common.HTTPRequest.ipAddress(req))
     if v then lila.mon.security.firewall.block.increment()
     v
 
-  def accepts(req: RequestHeader): Boolean = !blocks(req)
-
-  def blockIps(ips: Iterable[IpAddress]): Funit = ips.nonEmpty.so:
-    for
-      _ <- ips.toList.sequentiallyVoid: ip =>
-        coll.update.one(
-          $id(ip),
-          $doc("_id" -> ip, "date" -> nowInstant),
-          upsert = true
-        )
-      _ <- loadFromDb()
-    yield ()
-
-  def unblockIps(ips: Iterable[IpAddress]): Funit = ips.nonEmpty.so:
-    for _ <- coll.delete.one($inIds(ips)) yield loadFromDb()
-
-  private def loadFromDb(): Funit =
-    coll.distinctEasy[String, Set]("_id", $empty).map { ips =>
-      current = ips
-      lila.mon.security.firewall.ip.update(ips.size)
-    }
+  def accepts(req: Req): Boolean = !blocks(req)
 
   private def blockProxyScrapeIps() =
     fetchProxyScrapeIps().map:
       case Right(ips) =>
         logger.info(s"Firewall: blocking ${ips.size} IPs from proxyscrape")
+        lila.mon.security.firewall.ip.update(ips.size)
         proxies = ips
       case Left(status) =>
         logger.warn:
@@ -73,7 +48,7 @@ final class Firewall(
                 .body[String]
                 .linesIterator
                 .map(_.takeWhile(':' != _))
-                .flatMap(IpAddress.from)
+                .flatMap(ipAddress.from)
                 .toSet
                 .take(5000)
           else Left(res.status)

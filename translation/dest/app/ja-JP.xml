@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="lichessMobileApp">Lichess モバイルアプリ</string>
+  <string name="returningToApp" comment="Displayed on interstitial page that automatically opens the Lichess app">Lichess アプリに復帰中</string>
+  <string name="ifAppDoesNotOpenAutomatically">アプリが自動的に開かない時は「%s」ボタンをタップします。</string>
+  <string name="openTheApp" comment="Button text to open the Lichess app on the device">Lichess アプリを開く</string>
+  <string name="viewAllReleases" comment="To view a list of all mobile app releases on Github">GitHub で %s を表示</string>
+  <string name="allReleases">すべてのリリース</string>
+  <string name="downloadOnAppleAppStore">Apple App Storeでダウンロード</string>
+  <string name="downloadOnGooglePlay">Google Playでダウンロード</string>
+  <string name="downloadOnFdroid">F-Droid でダウンロード</string>
+  <string name="lichessMobileScreen" comment="Alt text for screenshot of the Lichess mobile app">Lichess アプリの画像</string>
+  <string name="asFreeAsLichess">Lichess ウェブと同じく無料</string>
+  <string name="builtForTheLoveOfChessNotMoney">金ではなくチェス愛のために作られたアプリ</string>
+  <string name="noAdsNoTracking">広告なし、トラッキングなし</string>
+  <string name="entirelyOpenSource" comment="Link to the mobile app source code">完全なオープンソース</string>
+  <string name="fullyFeatured">豊富な機能</string>
+  <string name="phoneAndTablet">携帯やタブレットで</string>
+  <string name="bulletBlitzClassicalVariants">ブレット、ブリッツ、クラシカル、変則ルール</string>
+  <string name="correspondenceChess">通信戦</string>
+  <string name="unlimitedPuzzles">無制限のタクティクス問題</string>
+  <string name="gameAnalysis">棋譜解析</string>
+</resources>

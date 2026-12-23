@@ -1,15 +1,15 @@
 package lila.simul
 
-import akka.actor.*
 import chess.variant.Variant
 import chess.{ ByColor, Status }
 import monocle.syntax.all.*
+import org.apache.pekko.actor.*
 import play.api.libs.json.Json
-import scalalib.paginator.Paginator
 import scalalib.Debouncer
+import scalalib.paginator.Paginator
 
-import lila.common.Json.given
 import lila.common.Bus
+import lila.common.Json.given
 import lila.core.perf.UserWithPerfs
 import lila.core.socket.SendToFlag
 import lila.core.timeline.{ Propagate, SimulCreate, SimulJoin }
@@ -46,7 +46,7 @@ final class SimulApi(
 
   def isSimulHost(userId: UserId): Fu[Boolean] = currentHostIds.map(_ contains userId)
 
-  private val currentHostIdsCache = cacheApi.unit[Set[UserId]]:
+  private val currentHostIdsCache = cacheApi.unit[Set[UserId]]("simul.currentHostIds"):
     _.refreshAfterWrite(5.minutes).buildAsyncTimeout(): _ =>
       repo.allStarted.dmap(_.view.map(_.hostId).toSet)
 
@@ -124,11 +124,11 @@ final class SimulApi(
                         publish()
 
   def removeApplicant(simulId: SimulId, user: User): Funit =
-    UpdateCreatedSimul(simulId) { _.removeApplicant(user.id) }
+    UpdateCreatedSimul(simulId)(_.removeApplicant(user.id))
 
   def accept(simulId: SimulId, userId: UserId, v: Boolean): Funit =
     userApi.byId(userId).flatMapz { user =>
-      UpdateCreatedSimul(simulId) { _.accept(user.id, v) }
+      UpdateCreatedSimul(simulId)(_.accept(user.id, v))
     }
 
   def start(simulId: SimulId): Funit =
@@ -164,11 +164,6 @@ final class SimulApi(
           publish()
       }
 
-  def setText(simulId: SimulId, text: String): Funit =
-    repo.find(simulId).flatMapz { simul =>
-      for _ <- repo.setText(simul, text) yield socket.reload(simulId)
-    }
-
   private[simul] def finishGame(game: Game): Funit =
     game.simulId.so:
       finishGame(_, game.id, game.status, game.winnerUserId)
@@ -180,7 +175,26 @@ final class SimulApi(
         .flatMapz: simul =>
           val simul2 = simul.updatePairing(gameId, _.finish(status, winner))
           for _ <- update(simul2)
-          yield if simul2.isFinished then onComplete(simul2)
+          yield
+            sendScoreToHost(simul2, gameId)
+            if simul2.isFinished then onComplete(simul2)
+
+  private def sendScoreToHost(simul: Simul, finishedGameId: GameId): Unit =
+    Bus.pub:
+      lila.core.socket.SendTo(
+        simul.hostId,
+        lila.core.socket.makeMessage(
+          "simulScore",
+          Json.obj(
+            "id" -> simul.id,
+            "gameId" -> finishedGameId,
+            "wins" -> simul.wins,
+            "draws" -> simul.draws,
+            "losses" -> simul.losses,
+            "ongoing" -> simul.ongoing
+          )
+        )
+      )
 
   private def onComplete(simul: Simul): Unit =
     currentHostIdsCache.invalidateUnit()
@@ -219,10 +233,10 @@ final class SimulApi(
       yield ()
 
   def idToName(id: SimulId): Fu[Option[String]] =
-    repo.coll.primitiveOne[String]($id(id), "name").dmap2(_ + " simul")
+    repo.coll.primitiveOne[String](bid(id), "name").dmap2(_ + " simul")
 
   def teamOf(id: SimulId): Fu[Option[TeamId]] =
-    repo.coll.primitiveOne[TeamId]($id(id), "team")
+    repo.coll.primitiveOne[TeamId](bid(id), "team")
 
   def hostedByUser(userId: UserId, page: Int): Fu[Paginator[Simul]] =
     Paginator(

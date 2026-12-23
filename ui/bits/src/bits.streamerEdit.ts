@@ -82,13 +82,8 @@ export function initModule(): void {
     },
   });
 
-  $('.youtube-link-box button')
-    .prop('disabled', true)
-    .addClass('disabled')
-    .attr('title', 'Not yet available, please try again soon!'); // until google validates our token
-
-  window.addEventListener('message', async ev => {
-    if (ev.origin !== location.origin || !ev.data || !ev.data.ok) return;
+  const onOauthResult = async (ev: MessageEvent) => {
+    if (ev.origin !== location.origin || !ev.data?.ok) return;
     try {
       const box = oauths[ev.data.platform as Platform];
       const href =
@@ -96,7 +91,7 @@ export function initModule(): void {
       box.url = frag<HTMLAnchorElement>('<a target="_blank" rel="noopener">');
       box.div.append(box.url);
       box.url.href = href;
-      box.url.textContent = ev.data.result.replace(/^https?:\/\//, '');
+      box.url.textContent = href.replace(/^https?:\/\//, '');
       box.div.classList.add('linked');
     } catch (e: unknown) {
       if (e instanceof Error) {
@@ -106,7 +101,10 @@ export function initModule(): void {
       }
     }
     setSubmitEnabled();
-  });
+  };
+  window.addEventListener('message', onOauthResult);
+  // google's Cross-Origin-Opener-Policy severs window.opener, so the popup falls back to this channel
+  new BroadcastChannel('streamer-oauth').onmessage = onOauthResult;
 
   function clickLink(platform: Platform) {
     const [width, height] = platform === 'twitch' ? [520, 496] : [832, 720];
@@ -135,7 +133,7 @@ export function initModule(): void {
     }
     const ch = await choose(i18n.streamer.chooseYoutubeChannel, Object.values(channels), undefined, true);
     const chid = Object.entries(channels).find(([, name]) => name === ch)![0];
-    const rsp = await fetch(`/streamer/oauth/youtube/choose/${chid}`, { method: 'POST' });
+    const rsp = await fetch(`/streamer/youtube/oauth/choose/${chid}`, { method: 'POST' });
     if (!rsp.ok) throw new Error(`Server error: ${rsp.statusText}`);
     return await rsp.text();
   }

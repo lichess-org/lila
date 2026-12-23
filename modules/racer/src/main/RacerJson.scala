@@ -22,7 +22,8 @@ final class RacerJson:
           .obj(
             "race" -> Json
               .obj("id" -> race.id.value)
-              .add("lobby", race.isLobby),
+              .add("lobby", race.isLobby)
+              .add("practice", race.practice),
             "player" -> player,
             "puzzles" -> race.puzzles
           )
@@ -44,6 +45,7 @@ final class RacerJson:
       "players" -> race.players,
       "puzzles" -> race.puzzles
     )
+    .add("practice", race.practice)
     .add("startsAt", race.startsAt)
     .add("finishesAt", race.finishesAt)
     .add("rematch", race.rematch)

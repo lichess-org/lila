@@ -25,7 +25,6 @@
   <string name="cantChangeMore">Ennél nagyobb változtatást nem lehet kérni. Technikai okok miatt ez úgyis lehetetlen.</string>
   <string name="orCloseAccount">Azonban lezárhatod a mostani fiókod, és nyithatsz egy újat.</string>
   <string name="wantClearHistory">Szeretném törölni az előzményeket vagy az értékszámom</string>
-  <string name="cantClearHistory">Nincs lehetőség a játékelőzményed, feladványelőzményeid és értékszámod törlésére.</string>
   <string name="wantReport">Jelenteni akarok egy játékost</string>
   <string name="toReportAPlayerUseForm">Játékos jelentéséhez használd az űrlapot</string>
   <string name="youCanAlsoReachReportPage">Ezt az oldalt úgy is elérheted, ha a %s jelentése gombra kattintasz a profil oldalon.</string>
@@ -52,9 +51,8 @@
   <string name="knightMate">Lehet mattot adni egy futóval vagy egy huszárral is, ha az ellenfélnek van még figurája a királyon kívül.</string>
   <string name="noRatingPoints">Nem kaptam értékpontot jutalmul</string>
   <string name="ratedGame">Ellenőrizd, hogy rangsorolt játszmát játszol. Nem rangsorolt játékok nincsenek hatással az értékszámra.</string>
-  <string name="botRatingAbuse" comment="The original English text was changed in March 2026, from &quot;if it is determined&quot; to &quot;if we determine&quot;.">Bizonyos helyzetekben amikor a játékos bot ellen játszik, az értékelt játszma nem feltétlen oszt pontokat, ha a játékos kikövetkeztethetően visszaél a bottal szemben értékpontok miatt.</string>
+  <string name="botRatingAbuse">Bizonyos helyzetekben amikor a játékos bot ellen játszik, az értékelt játszma nem feltétlen oszt pontokat, ha a játékos kikövetkeztethetően visszaél a bottal szemben értékpontok miatt.</string>
   <string name="errorPage">Hibaoldal</string>
-  <string name="reportErrorPage">Ha hibaoldallal találkoztál, itt jelentheted:</string>
   <string name="learnHowToMakeBroadcasts">Tudd meg, hogyan indíthatod el a saját közvetítésedet</string>
   <string name="banAppeal">Fellebbezés kitiltás vagy IP cím korlátozás miatt</string>
   <string name="engineAppeal">Sakkprogram használat vagy csalás</string>
@@ -62,7 +60,6 @@
   <string name="falsePositives">Téves ítéletek születhetnek néha, amit nagyon sajnálunk.</string>
   <string name="ifLegit">Ha a fellebbezésed jogos feloldjuk a tiltást amint lehet.</string>
   <string name="accountLost">Azonban ha tényleg sakkprogramot használtál, akár csak egyszer is, a fiókod sajnos elvész.</string>
-  <string name="doNotDeny">Ne tagadd le, ha csaltál. Ha szeretnél új fiókot nyitni, csak ismerd el amit tettél és lásd be, hogy hiba volt.</string>
   <string name="otherRestriction">Egyéb korlátozás</string>
   <string name="collaboration">Együttműködés, jogi, kereskedelmi</string>
   <string name="monetizing">Bevétel a Lichesstől</string>

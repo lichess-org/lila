@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="gameSetup">Ustawienia gry</string>
   <string name="challengeAFriend" comment="be mindful how 'friend' translates in gendered languages. look for a more neutral term if there's an issue, or base your translation on a different phrase like 'invite to a game'. keep it short and convey the button's meaning without offense.">Rzuć wyzwanie znajomemu</string>
   <string name="playAgainstComputer">Zagraj z komputerem</string>
   <string name="gameMode">Tryby gry</string>
@@ -60,6 +59,8 @@
   <string name="blackLeftTheGame">Czarne opuściły grę</string>
   <string name="whiteDidntMove">Białe nie ruszyły się</string>
   <string name="blackDidntMove">Czarne nie ruszyły się</string>
+  <string name="whiteAborted">Białe porzuciły partię</string>
+  <string name="blackAborted">Czarne porzuciły partię</string>
   <string name="requestAComputerAnalysis">Poproś o analizę komputerową</string>
   <string name="computerAnalysis">Analiza komputerowa</string>
   <string name="computerAnalysisAvailable">Dostępna analiza komputerowa</string>
@@ -151,44 +152,31 @@
   <string name="blunder">Błąd</string>
   <string name="mistake">Pomyłka</string>
   <string name="inaccuracy">Niedokładność</string>
-  <plurals name="nbBlunders">
-    <item quantity="one">%s błąd</item>
-    <item quantity="few">%s Błędy</item>
-    <item quantity="many">%s Błędów</item>
-    <item quantity="other">%s Błędów</item>
-  </plurals>
   <plurals name="numberBlunders">
     <item quantity="one">%s Błąd</item>
     <item quantity="few">%s Błędy</item>
     <item quantity="many">%s Błędów</item>
     <item quantity="other">%s Błędów</item>
   </plurals>
-  <plurals name="nbMistakes">
-    <item quantity="one">%s pomyłka</item>
+  <plurals name="numberMistakes">
+    <item quantity="one">%s Pomyłka</item>
     <item quantity="few">%s Pomyłki</item>
     <item quantity="many">%s Pomyłek</item>
     <item quantity="other">%s Pomyłek</item>
   </plurals>
-  <plurals name="numberMistakes">
-    <item quantity="one">%s pomyłka</item>
-    <item quantity="few">%s pomyłki</item>
-    <item quantity="many">%s pomyłek</item>
-    <item quantity="other">%s pomyłek</item>
-  </plurals>
-  <plurals name="nbInaccuracies">
-    <item quantity="one">%s niedokładność</item>
+  <plurals name="numberInaccuracies">
+    <item quantity="one">%s Niedokładność</item>
     <item quantity="few">%s Niedokładności</item>
     <item quantity="many">%s Niedokładności</item>
     <item quantity="other">%s Niedokładności</item>
   </plurals>
-  <plurals name="numberInaccuracies">
-    <item quantity="one">%s niedokładność</item>
-    <item quantity="few">%s niedokładności</item>
-    <item quantity="many">%s niedokładności</item>
-    <item quantity="other">%s niedokładności</item>
-  </plurals>
   <string name="moveTimes">Tempo gry</string>
   <string name="flipBoard">Obróć szachownicę</string>
+  <string name="toggleLocalEngine">Przełącz silnik lokalny</string>
+  <string name="engineSettings">Ustawienia silnika</string>
+  <string name="engine">Silnik</string>
+  <string name="enginesFromStrongestToWeakest">Silniki szachowe od najmocniejszego do najsłabszego</string>
+  <string name="illegalPosition">Niepoprawna pozycja</string>
   <string name="threefoldRepetition">Trzykrotne powtórzenie pozycji</string>
   <string name="claimADraw">Ogłoś remis</string>
   <string name="drawClaimed">Stwierdzono remis</string>
@@ -203,6 +191,7 @@
   <string name="drawByMutualAgreement">Remis za obopólną zgodą</string>
   <string name="fiftyMovesWithoutProgress">50 posunięć bez bicia i ruchu pionem</string>
   <string name="currentGames">Partie w toku</string>
+  <string name="joined">Dołączył</string>
   <string name="joinedX">Dołączono %s</string>
   <plurals name="nbGames">
     <item quantity="one">%s partia</item>
@@ -210,6 +199,7 @@
     <item quantity="many">%s partii</item>
     <item quantity="other">%s partii</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (%2$s rankingowych)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="one">Ranking %1$s na podstawie %2$s partii</item>
     <item quantity="few">Ranking %1$s na podstawie %2$s partii</item>
@@ -248,11 +238,17 @@
   <string name="correspondence">Korespondencyjne</string>
   <string name="daysPerTurn">Dni na ruch</string>
   <string name="oneDay">1 dzień</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s dzień</item>
-    <item quantity="few">%s dni</item>
-    <item quantity="many">%s dni</item>
-    <item quantity="other">%s dni</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s sekunda</item>
+    <item quantity="few">%s sekundy</item>
+    <item quantity="many">%s sekund</item>
+    <item quantity="other">%s sekund</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s minuta</item>
+    <item quantity="few">%s minuty</item>
+    <item quantity="many">%s minut</item>
+    <item quantity="other">%s minut</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s godzina</item>
@@ -260,11 +256,11 @@
     <item quantity="many">%s godzin</item>
     <item quantity="other">%s godzin</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minuta</item>
-    <item quantity="few">%s minuty</item>
-    <item quantity="many">%s minut</item>
-    <item quantity="other">%s minut</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s dzień</item>
+    <item quantity="few">%s dni</item>
+    <item quantity="many">%s dni</item>
+    <item quantity="other">%s dni</item>
   </plurals>
   <string name="time">Tempo</string>
   <string name="rating">Ranking</string>
@@ -277,6 +273,7 @@
   <string name="signupUsernameHint">Pamiętaj, aby wybrać nazwę użytkownika odpowiednią dla osób w każdym wieku. Nie będziesz mógł jej później zmienić, a nieodpowiednia nazwa użytkownika spowoduje zamknięcie konta!</string>
   <string name="signupEmailPromise">Twojego adresu e-mail użyjemy wyłącznie do kontaktu w sprawie konta, nigdy nikomu go nie udostępnimy.</string>
   <string name="password">Hasło</string>
+  <string name="showPassword">Pokaż hasło</string>
   <string name="changePassword">Zmień hasło</string>
   <string name="changeEmail">Zmień adres e-mail</string>
   <string name="email">E-mail</string>
@@ -296,9 +293,9 @@
   <string name="usernameNotFound">Nie mogliśmy znaleźć żadnego użytkownika o tej nazwie: %s.</string>
   <string name="usernameCanBeUsedForNewAccount">Możesz użyć tej nazwy użytkownika, aby utworzyć nowe konto</string>
   <string name="emailSent">Wysłaliśmy do Ciebie e-mail na %s.</string>
-  <string name="emailCanTakeSomeTime">Dostarczenie email\'a może zająć trochę czasu.</string>
+  <string name="emailCanTakeSomeTime">Dostarczenie e-maila może zająć trochę czasu.</string>
   <string name="refreshInboxAfterFiveMinutes">Poczekaj 5 minut i odśwież swoją skrzynkę pocztową.</string>
-  <string name="checkSpamFolder">Sprawdź również folder spamu, gdzie mógł trafić nasz e-mail. Jeśli tak, oznacz go jako nie spam.</string>
+  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">Jeśli nie otrzymasz wiadomości e-mail z potwierdzeniem, sprawdź folder Spam lub Śmieci. Upewnij się, że oznaczyłeś wiadomości z lichess.org jako bezpieczne i \"to nie spam\", dzięki czemu będziesz mógł otrzymywać ważne komunikaty.</string>
   <string name="sendEmailForAccountVerification">Jeśli nie możesz znaleźć wiadomości e-mail z potwierdzeniem, wyślij wiadomość do %s, a potwierdzimy Twoje konto.</string>
   <string name="accountConfirmed">Użytkownik %s został pomyślnie potwierdzony.</string>
   <string name="accountCanLogin">Teraz możesz się zalogować jako %s.</string>
@@ -320,6 +317,7 @@
     <item quantity="other">%s zadań</item>
   </plurals>
   <string name="gamesPlayed">Rozegranych partii</string>
+  <string name="timeSpentPlaying">Czas spędzony na grze</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">%s partia z Tobą</item>
     <item quantity="few">%s partie z Tobą</item>
@@ -328,8 +326,8 @@
   </plurals>
   <string name="ok">OK</string>
   <string name="cancel">Anuluj</string>
-  <string name="whiteTimeOut">Upłynął czas białych</string>
-  <string name="blackTimeOut">Upłynął czas czarnych</string>
+  <string name="whiteRanOutOfTime" comment="whiteTimeOut&#10;&#10;Shows when White's time has run out. Is followed by the end condition, for example&#10;'White ran out of time · Draw'">Upłynął czas białych</string>
+  <string name="blackRanOutOfTime" comment="blackTimeOut&#10;&#10;Shows when Black's time has run out. Is followed by the end condition, for example&#10;'Black ran out of time · Draw'">Upłynął czas czarnych</string>
   <string name="drawOfferSent">Wysłano propozycję remisu</string>
   <string name="drawOfferAccepted">Przyjęto propozycję remisu</string>
   <string name="whiteOffersDraw">Białe proponują remis</string>
@@ -378,6 +376,12 @@
     <item quantity="few">%s rankingowe</item>
     <item quantity="many">%s rankingowych</item>
     <item quantity="other">%s rankingowych</item>
+  </plurals>
+  <plurals name="nbRatedGames">
+    <item quantity="one">%s partia rankingowa</item>
+    <item quantity="few">%s partie rankingowe</item>
+    <item quantity="many">%s partii rankingowych</item>
+    <item quantity="other">%s partii rankingowych</item>
   </plurals>
   <plurals name="nbWins">
     <item quantity="one">%s wygrana</item>
@@ -476,7 +480,8 @@
     <item quantity="other">Musisz rozegrać jeszcze %s partii rankingowych</item>
   </plurals>
   <string name="yourPerfRatingIsProvisional">Twój ranking (%s) jest prowizoryczny</string>
-  <string name="ratingRangeIsDisabledBecauseYourRatingIsProvisional" comment="Tooltip to explain why the control is disabled">Filtry rankingu są zablokowane, ponieważ Twój ranking nie jest stabilny. Rozegranie partii rankingowych zwiększy tę stabilność.</string>
+  <string name="cannotFilterByUnstableRating" comment="Tooltip to explain why the control for filtering by rating is disabled">Nie można filtrować według rankingu, ponieważ Twój ranking nie jest stabilny.
+Partie rankingowe zwiększą stabilność rankingu.</string>
   <string name="yourPerfRatingIsTooHigh">Twój ranking %2$s (%1$s) jest za wysoki</string>
   <string name="yourTopWeeklyPerfRatingIsTooHigh">Twój ranking tygodniowy %2$s (%1$s) jest za wysoki</string>
   <string name="yourPerfRatingIsTooLow">Twój ranking %2$s (%1$s) jest za niski</string>
@@ -497,13 +502,14 @@
   <string name="apply">Zastosuj</string>
   <string name="save">Zapisz</string>
   <string name="leaderboard">Najlepsi gracze</string>
-  <string name="screenshotCurrentPosition">Zrzut ekranu aktualnej pozycji</string>
+  <string name="positionAsImage" comment="screenshotCurrentPosition&#10;&#10;Screenshot is used as a verb here.&#10;Download/share a picture of the current position.">Pozycja jako obraz</string>
   <string name="gameAsGIF">Zapisz jako GIF</string>
   <string name="playerNames">Nazwy graczy</string>
   <string name="moveAnnotations">Adnotacje do posunięcia</string>
   <string name="pasteTheFenStringHere">Wklej tutaj pozycję w formacie FEN</string>
   <string name="pasteThePgnStringHere">Wklej poniżej przebieg partii w formacie PGN</string>
   <string name="orUploadPgnFile">lub wgraj plik PGN</string>
+  <string name="selectImage">Wybierz obraz</string>
   <string name="continueFromHere">Kontynuuj z tej pozycji</string>
   <string name="toStudy">Opracowanie</string>
   <string name="importGame">Importuj partię</string>
@@ -530,6 +536,8 @@
     <item quantity="many">%s znajomych online</item>
     <item quantity="other">%s znajomych online</item>
   </plurals>
+  <string name="friendsOnlineAndPlaying">Znajomi online: %1$s
+Znajomi grający: %2$s</string>
   <string name="favoriteOpponents">Ulubieni przeciwnicy</string>
   <string name="follow">Obserwuj</string>
   <string name="following">Obserwowany</string>
@@ -552,6 +560,7 @@
     <item quantity="many">%s obserwowanych</item>
     <item quantity="other">%s obserwowanych</item>
   </plurals>
+  <string name="less">Mniej</string>
   <string name="more">Więcej</string>
   <string name="memberSince">Zarejestrowano</string>
   <string name="lastSeenActive">Widziano %s</string>
@@ -563,7 +572,6 @@
   <string name="duration">Czas trwania</string>
   <string name="winner">Zwycięzca</string>
   <string name="standings">Klasyfikacja</string>
-  <string name="createANewTournament">Nowy turniej</string>
   <string name="tournamentCalendar">Kalendarz turniejowy</string>
   <string name="conditionOfEntry">Warunki przystąpienia:</string>
   <string name="advancedSettings">Ustawienia zaawansowane</string>
@@ -580,14 +588,15 @@
   <string name="standByX">Parowanie graczy, przygotuj się do gry, %s!</string>
   <string name="pause">Pauza</string>
   <string name="resume">Wznów</string>
+  <string name="stop">Zatrzymaj</string>
   <string name="youArePlaying">Grasz!</string>
-  <string name="winRate">Współczynnik zwycięstw</string>
+  <string name="winRate">Zwycięstw</string>
   <string name="performance">Wynik</string>
   <string name="tournamentComplete">Turniej zakończony</string>
   <string name="movesPlayed">Wykonanych ruchów</string>
-  <string name="whiteWins">Wygranych białych</string>
-  <string name="blackWins">Wygranych czarnych</string>
-  <string name="drawRate">Częstość remisowania</string>
+  <string name="whiteWins">Wygrana białych</string>
+  <string name="blackWins">Wygrana czarnych</string>
+  <string name="drawRate">Remisów</string>
   <string name="draws">Remisów</string>
   <string name="averageOpponent">Średni ranking przeciwnika</string>
   <string name="boardEditor">Edytor pozycji</string>
@@ -617,7 +626,7 @@
   <string name="oneUrlPerLine">Jeden adres URL na linię.</string>
   <string name="inlineNotation">Notacja ciągła</string>
   <string name="makeAStudy">Aby bezpiecznie zapamiętać i udostępniać, rozważ stworzenie opracowania.</string>
-  <string name="clearSavedMoves">Usuń ruchy</string>
+  <string name="clearLocalData">Wyczyść dane lokalne</string>
   <string name="previouslyOnLichessTV">Poprzednio w Lichess TV</string>
   <string name="onlinePlayers">Gracze online</string>
   <string name="activePlayers">Aktywni gracze</string>
@@ -633,6 +642,11 @@
   <string name="autoSwitch">Przełącz po ruchu</string>
   <string name="puzzles">Zadania szachowe</string>
   <string name="onlineBots">Boty online</string>
+  <string name="aboutBotsOnLichess">O botach na Lichess</string>
+  <string name="featuredBots">Polecane boty</string>
+  <string name="tryPlayingTheseInnovativeChessEngines">Spróbuj zagrać przeciwko tym udoskonalonym silnikom szachowym! To są nasze ulubione.</string>
+  <string name="communityBots">Boty społeczności</string>
+  <string name="moreChessEnginesCreatedByTheLichessCommunity">Więcej silników szachowych stworzonych przez społeczność Lichess. Udostępniane są przez swoich twórców i mogą nie zawsze być online.</string>
   <string name="name">Nazwa</string>
   <string name="description">Opis</string>
   <string name="descPrivate">Prywatny opis</string>
@@ -650,19 +664,20 @@
   <string name="replies">Odpowiedzi</string>
   <string name="replyToThisTopic">Odpowiedz w tym temacie</string>
   <string name="reply">Odpowiedz</string>
+  <string name="reopen">Otwórz ponownie</string>
+  <string name="quote">Cytuj</string>
+  <string name="postEdited">edytowano</string>
   <string name="message">Wiadomość</string>
   <string name="createTheTopic">Załóż temat</string>
   <string name="reportAUser">Zgłoś użytkownika</string>
   <string name="user">Użytkownik</string>
   <string name="reason">Powód</string>
-  <string name="whatIsIheMatter">Jakie to ma znaczenie?</string>
   <string name="cheat">Oszust</string>
   <string name="troll">Natręt (troll)</string>
   <string name="other">Inne</string>
   <string name="reportCheatBoostHelp">Wklej link do partii i wytłumacz, co złego jest w zachowaniu tego użytkownika. Nie pisz tylko \"on oszukiwał\", lecz napisz jak doszedłeś/aś do tego wniosku.</string>
   <string name="reportUsernameHelp">Wytłumacz, co w nazwie użytkownika jest obraźliwe. Nie pisz tylko \"nazwa jest obraźliwa\", lecz napisz jak doszedłeś/aś do tego wniosku, zwłaszcza jeśli jest mało znany, nie po angielsku, slangowy lub odniesieniem do kultury/historii.</string>
-  <string name="reportProcessedFasterInEnglish">Twoje zgłoszenie będzie sprawdzone szybciej, jeśli zostanie napisane po angielsku.</string>
-  <string name="error.provideOneCheatedGameLink">Podaj przynajmniej jeden odnośnik do gry, w której oszukiwano.</string>
+  <string name="processReportFasterInEnglish" comment="Appears on the &quot;Report a user&quot; page https://lichess.org/report, to encourage users to write in English, so any Lichess moderator can process it.">Szybciej przetwarzymy Twoje zgłoszenie, jeśli napiszesz do nas po angielsku.</string>
   <string name="by">autor %s</string>
   <string name="importedByX">Zaimportowane przez %s</string>
   <string name="thisTopicIsNowClosed">Ten temat został zamknięty.</string>
@@ -677,6 +692,7 @@
   <string name="clearField">Wyczyść pole</string>
   <string name="orSeparator">lub</string>
   <string name="logInByEmail">Zaloguj się przez e-mail</string>
+  <string name="emailLoginInstructions">Wyślemy Ci wiadomość e-mail zawierającą link do logowania.</string>
   <string name="emailMeALink">Wyślij mi link</string>
   <string name="currentPassword">Aktualne hasło</string>
   <string name="newPassword">Nowe hasło</string>
@@ -701,6 +717,8 @@
   <string name="onSlowGames">W wolniejszych partiach</string>
   <string name="always">Zawsze</string>
   <string name="never">Nigdy</string>
+  <string name="defeatOnly">Tylko po porażce</string>
+  <string name="drawAndDefeat">Po porażce lub remisie</string>
   <string name="xCompetesInY">%1$s przystąpił do turnieju %2$s</string>
   <string name="victory">Wygrana</string>
   <string name="defeat">Przegrana</string>
@@ -751,8 +769,6 @@
   <string name="onlyFriends">Tylko znajomi</string>
   <string name="menu">Menu</string>
   <string name="castling">Roszada</string>
-  <string name="whiteCastlingKingside">Białe O-O</string>
-  <string name="blackCastlingKingside">Czarne O-O</string>
   <plurals name="nbForumPosts">
     <item quantity="one">%s wpis na forum</item>
     <item quantity="few">%s wpisy na forum</item>
@@ -771,31 +787,34 @@
   <string name="aboutX">Informacje o %s</string>
   <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s jest %2$s darmowym, wolnym, pozbawionym reklam, otwartym serwisem szachowym.</string>
   <string name="really">naprawdę</string>
+  <string name="lichessUpdates">Aktualności Lichess</string>
   <string name="contribute">Wsparcie</string>
+  <string name="changelog">Dziennik zmian</string>
   <string name="termsOfService">Regulamin</string>
   <string name="titleVerification">Weryfikacja tytułu</string>
   <string name="sourceCode">Kod źródłowy</string>
+  <string name="blockAds">Blokowanie reklam</string>
   <string name="simultaneousExhibitions">Symultany</string>
   <string name="host">Symultanista</string>
   <string name="hostColorX">Kolor symultanisty: %s</string>
   <string name="yourPendingSimuls">Twoje oczekujące symultany</string>
   <string name="createdSimuls">Nowe symultany</string>
-  <string name="hostANewSimul">Nowa symultana</string>
+  <string name="newSimul">Nowa symultana</string>
   <string name="signUpToHostOrJoinASimul">Dołącz do simultany</string>
   <string name="noSimulFound">Nie znaleziono symultany</string>
   <string name="noSimulExplanation">Taka symultana nie istnieje</string>
-  <string name="returnToSimulHomepage">Wróć do do strony głównej symultan</string>
+  <string name="returnToSimulHomepage">Wróć do strony głównej symultan</string>
   <string name="aboutSimul">Symultana to równoczesna gra z wieloma przeciwnikami.</string>
   <string name="aboutSimulImage">Grając na 50 szachownicach Fischer wygrał 47 partii, zremisował dwie i przegrał jedną.</string>
   <string name="aboutSimulRealLife">Pomysł został zaczerpnięty z rzeczywistych rozgrywek. Symultanista przemieszcza się pomiędzy szachownicami wykonując na nich posunięcia.</string>
   <string name="aboutSimulRules">Gdy symultana się rozpocznie, każdy gracz rozgrywa partię przeciwko symultaniście. Symultanista gra zawsze białymi. Symultana kończy się po zakończeniu wszystkich partii.</string>
   <string name="aboutSimulSettings">Symultany są zawsze grami towarzyskimi. Rewanż, cofanie ruchów i dodawanie czasu nie są dostępne.</string>
   <string name="create">Utwórz</string>
-  <string name="whenCreateSimul">W symultanie będziesz grał równocześnie z kilkoma przeciwnikami.</string>
+  <string name="creatingASimul" comment="A basic description of what a simul is like, on the form that lets you create a new simul https://lichess.org/simul/new">Utworzenie symultany pozwali Ci grać równocześnie przeciwko wielu przeciwnikom.</string>
   <string name="simulVariantsHint">Gdy zaznaczysz kilka wariantów gry, każdy przeciwnik będzie mógł wybrać, który wariant chce grać.</string>
   <string name="simulClockHint">Ustawienia zegara Fischera. W przypadku większej liczby graczy możesz potrzebować więcej czasu.</string>
   <string name="simulAddExtraTime">Aby ułatwić sobie rozegranie symultany możesz ustawić dodatkowy czas dla siebie.</string>
-  <string name="simulHostExtraTime">Dodatkowy czas dla symultanisty</string>
+  <string name="extraClockTimeForHost" comment="Appears on: https://lichess.org/simul/new&#10;&#10;Allows a simul host to select extra time for the simul.&#10;&#10;Please note this string used to state &quot;Host extra clock time&quot;, without the word &quot;initial&quot;">Dodatkowy czas zegara dla prowadzącego symultanę:</string>
   <string name="simulAddExtraTimePerPlayer">Dodaj początkowy czas do zegara dla każdego gracza dołączającego do symultany.</string>
   <string name="simulHostExtraTimePerPlayer">Dodatkowy czas dla symultanisty za każdego gracza</string>
   <string name="lichessTournaments">Turnieje Lichess</string>
@@ -806,8 +825,10 @@
   <string name="keyboardShortcuts">Skróty klawiaturowe</string>
   <string name="keyMoveBackwardOrForward">idź wstecz/do przodu</string>
   <string name="keyGoToStartOrEnd">idź na początek/koniec</string>
+  <string name="keyGoToPreviousOrNextLine">przejdź do poprzedniej/następnej linii</string>
   <string name="keyCycleSelectedVariation">Powtarzaj wybrany wariant</string>
   <string name="keyShowOrHideComments">pokaż/ukryj komentarze</string>
+  <string name="keyShowOrHideCurrentVariation">pokaż/ukryj bieżący wariant</string>
   <string name="keyEnterOrExitVariation">wejdź/opuść wariant</string>
   <string name="keyPreviousBranch">Poprzedni wariant</string>
   <string name="keyNextBranch">Następny wariant</string>
@@ -841,7 +862,7 @@
   <string name="cumulative">Łącznie</string>
   <string name="glicko2Rating">Ranking Glicko-2</string>
   <string name="checkYourEmail">Sprawdź swoją skrzynkę e-mail</string>
-  <string name="weHaveSentYouAnEmailClickTheLink">Wysłaliśmy do Ciebie wiadomość e-mail. Kliknij w link znajdujący się w e-mailu aby aktywować swoje konto.</string>
+  <string name="weHaveSentYouAnEmailClickTheLink">Wysłaliśmy do Ciebie wiadomość e-mail. Kliknij w link znajdujący się w e-mailu, aby aktywować swoje konto.</string>
   <string name="ifYouDoNotSeeTheEmailCheckOtherPlaces">Jeśli nie widzisz wiadomości e-mail, sprawdź inne możliwe miejsca, takie jak kosz, spam lub inne foldery.</string>
   <string name="ifYouDoNotGetTheEmail">Jeśli nie otrzymasz e-maila w ciągu 5 minut:</string>
   <string name="checkAllEmailFolders">Sprawdź folder ze spamem, kosz oraz inne foldery</string>
@@ -854,11 +875,13 @@
   <string name="downloadAnnotated">Pobierz z komentarzem</string>
   <string name="downloadRaw">Pobierz bez komentarza</string>
   <string name="downloadImported">Pobierz zaimportowane</string>
+  <string name="downloadMyGames">Pobierz moje partie</string>
   <string name="downloadAllGames">Pobierz wszystkie partie</string>
+  <string name="downloadResults">Pobierz wyniki</string>
   <string name="crosstable">Wyniki spotkań</string>
   <string name="youCanAlsoScrollOverTheBoardToMoveInTheGame">Możesz także przewijać nad szachownicą, by zmieniać postęp partii.</string>
   <string name="scrollOverComputerVariationsToPreviewThem">Przewiń po wariantach komputera, aby je podglądać.</string>
-  <string name="analysisShapesHowTo">Kliknij podczas trzymania Shift lub przytrzymaj prawy przycisk myszy aby rysować okręgi i strzałki na szachownicy.</string>
+  <string name="analysisShapesHowTo">Kliknij prawy przycisk myszy (lub Shift + lewy przycisk myszy), aby rysować okręgi i strzałki na szachownicy. Aby uzyskać inne kolory, użyj tych opcji z prawym przyciskiem myszy:</string>
   <string name="primaryColorArrowsHowTo">Ctrl lub shift = kolor czerwony; command, alt lub meta = kolor niebieski; Ctrl lub shift + command, alt lub meta = kolor żółty.</string>
   <string name="letOtherPlayersMessageYou">Zezwól na wiadomości od innych graczy</string>
   <string name="receiveForumNotifications">Otrzymuj powiadomienia, kiedy ktoś wspomni o Tobie na forum</string>
@@ -874,12 +897,14 @@
   <string name="enableKidMode">Włącz tryb dla dzieci</string>
   <string name="disableKidMode">Wyłącz tryb dla dzieci</string>
   <string name="security">Bezpieczeństwo</string>
+  <string name="activeSessionsDescription">To jest lista urządzeń i aplikacji, które są zalogowane na Twoje konto. Jeśli zauważysz podejrzaną aktywność, upewnij się, że &lt;a href=\'%1$s\'&gt;sprawdź swój adres e-mail odzyskiwania konta&lt;/a&gt; i &lt;a href=\'%2$s\'&gt;zmień hasło&lt;/a&gt;.</string>
   <string name="sessions">Sesje</string>
   <string name="revokeAllSessions">unieważnić wszystkie sesje</string>
   <string name="playChessEverywhere">Graj w szachy wszędzie</string>
   <string name="everybodyGetsAllFeaturesForFree">Wszystkie funkcje za darmo dla każdego</string>
   <string name="viewTheSolution">Zobacz rozwiązanie</string>
   <string name="noChallenges">Brak wyzwań.</string>
+  <string name="browserNotificationsDenied">Wyskakujące powiadomienia wyłączone przez ustawienia przeglądarki</string>
   <plurals name="availableInNbLanguages">
     <item quantity="one">Dostępna w %s języku!</item>
     <item quantity="few">Dostępna w %s językach!</item>
@@ -894,15 +919,20 @@
   <string name="quickPairing">Szybkie parowanie</string>
   <string name="lobby">Poczekalnia</string>
   <string name="anonymous">Anonimowy</string>
+  <string name="yourScoreLabel">Twój wynik</string>
   <string name="yourScore">Twój wynik: %s</string>
   <string name="language">Język</string>
   <string name="allLanguages">Wszystkie języki</string>
   <string name="background">Tło</string>
-  <string name="light">Jasne</string>
-  <string name="dark">Ciemne</string>
-  <string name="transparent">Przezroczyste</string>
+  <string name="theme">Motyw</string>
+  <string name="light">Jasny</string>
+  <string name="dark">Ciemny</string>
+  <string name="picture">Zdjęcie</string>
   <string name="deviceTheme">Motyw urządzenia</string>
+  <string name="roundness">Zaokrąglenie</string>
+  <string name="backgroundImage">Zdjęcie w tle</string>
   <string name="backgroundImageUrl">Adres do obrazu tła:</string>
+  <string name="imageOpacity">Przezroczystość obrazu</string>
   <string name="board">Szachownica</string>
   <string name="size">Rozmiar</string>
   <string name="opacity">Przezroczystość</string>
@@ -911,6 +941,8 @@
   <string name="hue">Odcień</string>
   <string name="boardReset">Przywróć domyślne kolory</string>
   <string name="pieceSet">Zestaw bierek</string>
+  <string name="showLess">Pokaż mniej</string>
+  <string name="showMore">Pokaż więcej</string>
   <string name="embedInYourWebsite">Osadź na swojej stronie internetowej</string>
   <string name="usernameAlreadyUsed">Ta nazwa użytkownika jest już zajęta, wybierz inną.</string>
   <string name="usernamePrefixInvalid">Nazwa użytkownika musi zaczynać się literą.</string>
@@ -925,7 +957,7 @@
   <string name="custom">Niestandardowa</string>
   <string name="notifications">Powiadomienia</string>
   <string name="notificationsX">Powiadomienia: %1$s</string>
-  <string name="perfRatingX">Ranking: %s</string>
+  <string name="perfRatingLabel">Ranking: %s.</string>
   <string name="yourRatingIsX">Twój ranking wynosi %s</string>
   <plurals name="nbSecondsToPlayTheFirstMove">
     <item quantity="one">%s sekunda na wykonanie pierwszego ruchu</item>
@@ -968,12 +1000,6 @@
   <string name="reviewWhiteMistakes">Przejrzyj błędy białych</string>
   <string name="reviewBlackMistakes">Przejrzyj błędy czarnych</string>
   <string name="advantage">Przewaga</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s sekunda</item>
-    <item quantity="few">%s sekundy</item>
-    <item quantity="many">%s sekund</item>
-    <item quantity="other">%s sekund</item>
-  </plurals>
   <string name="opening">Otwarcie</string>
   <string name="middlegame">Gra środkowa</string>
   <string name="endgame">Końcówka</string>
@@ -990,7 +1016,7 @@
     <item quantity="other">i zapisz %s wariantów warunkowych</item>
   </plurals>
   <string name="showUnreadLichessMessage">Otrzymałeś prywatną wiadomość od Lichess.</string>
-  <string name="clickHereToReadIt">Kliknij tutaj, aby ją odczytać</string>
+  <string name="readTheMessage" comment="'It' refers to a private message. This text follows after a different string which advises players they have received a private message from Lichess. For users, this is appears as a regular private message from the Lichess account: https://lichess.org/@/Lichess">Przeczytaj wiadomość</string>
   <string name="sorry">Przykro nam :(</string>
   <string name="weHadToTimeYouOutForAWhile">Na pewien czas musieliśmy wykluczyć Cię z gry.</string>
   <string name="why">Dlaczego?</string>
@@ -1038,14 +1064,13 @@
   <string name="teamNamedX">Klub %1$s</string>
   <string name="youCannotPostYetPlaySomeGames">Nie możesz jeszcze publikować na forach. Rozegraj najpierw kilka partii!</string>
   <string name="subscribe">Subskrybuj</string>
-  <string name="unsubscribe">Zakończ subskrybcję</string>
+  <string name="unsubscribe">Zrezygnuj z subskrypcji</string>
   <string name="mentionedYouInX">wspomniał o tobie w \"%1$s\".</string>
   <string name="xMentionedYouInY">%1$s wspomniał o tobie w \"%2$s\".</string>
   <string name="invitedYouToX">zaprosił Cię do \"%1$s\".</string>
   <string name="xInvitedYouToY">%1$s zaprosił się do \"%2$s\".</string>
   <string name="youAreNowPartOfTeam">Należysz teraz do klubu.</string>
   <string name="youHaveJoinedTeamX">Dołączono do \"%1$s\".</string>
-  <string name="someoneYouReportedWasBanned">Konto kogoś, kogo zgłosiłeś/aś, zostało zablokowane</string>
   <string name="congratsYouWon">Gratulacje, wygrałeś/aś!</string>
   <string name="gameVsX">Partia przeciwko %1$s</string>
   <string name="resVsX">%1$s vs %2$s</string>
@@ -1064,6 +1089,8 @@ na ranking graczy</string>
   <string name="onlyMembersOfTeam">Tylko członkowie klubu</string>
   <string name="noRestriction">Bez ograniczeń</string>
   <string name="minimumRatedGames">Minimalna liczba partii rankingowych</string>
+  <string name="minimumAccountAge">Minimalny staż konta</string>
+  <string name="titledPlayersBypassRestriction">Nie dotyczy utytułowanych graczy.</string>
   <string name="minimumRating">Minimalny ranking</string>
   <string name="maximumWeeklyRating">Maksymalny tygodniowy ranking</string>
   <string name="positionInputHelp">Wklej poprawny FEN, aby rozpocząć każdą partię z danej pozycji.
@@ -1077,14 +1104,14 @@ Pozostaw puste, aby rozpoczynać partie z normalnej pozycji początkowej.</strin
   <string name="simulFeaturedHelp">Pokaż symultanę wszystkim na %s. Wyłącz dla prywatnych symultan.</string>
   <string name="simulDescription">Opis symultany</string>
   <string name="simulDescriptionHelp">Wiadomość do przekazania uczestnikom</string>
-  <string name="markdownIsAvailable">%s jest dostępny do formatowania.</string>
+  <string name="youCanFormatTextUsing" comment="%s is &quot;Markdown&quot;, a proper noun. As such, the word is intentionally kept as a variable.&#10;&#10;Markdown is a markup language - a type of code that lets you format text (e.g. to create bold text).&#10;&#10;The text links to a reference guide for using Markdown to format text.">Możesz sformatować tekst za pomocą %s.</string>
   <string name="embedsAvailable">Wklej adres URL partii lub adres URL rozdziału opracowania, aby go osadzć.</string>
   <string name="inYourLocalTimezone">W Twojej lokalnej strefie czasowej</string>
   <string name="tournChat">Czat turniejowy</string>
   <string name="noChat">Wyłącz czat</string>
   <string name="onlyTeamLeaders">Tylko liderzy klubu</string>
   <string name="onlyTeamMembers">Tylko członkowie klubu</string>
-  <string name="navigateMoveTree">Nawiguj drzewo ruchów</string>
+  <string name="moveListNavigation" comment="navigateMoveTree&#10;&#10;Appears in the keyboard shortcuts/help screen. The 'move tree' is simply the list of moves.">Nawigacja na liście posunięć</string>
   <string name="mouseTricks">Gesty myszy</string>
   <string name="toggleLocalAnalysis">Włącz/wyłącz analizę lokalnego komputera</string>
   <string name="toggleAllAnalysis">Włącz/wyłącz analizę komputera</string>
@@ -1101,7 +1128,7 @@ Pozostaw puste, aby rozpoczynać partie z normalnej pozycji początkowej.</strin
   <string name="gameInProgress">Rozgrywasz partię z %s.</string>
   <string name="abortTheGame">Przerwij partię</string>
   <string name="resignTheGame">Poddaj się</string>
-  <string name="youCantStartNewGame">Nie możesz rozpocząć nowej partii, dopóki ta nie zostanie zakończona.</string>
+  <string name="youCantStartNewGame">Nie możesz rozpocząć nowej gry, kiedy to Twoja kolej.</string>
   <string name="since">Od</string>
   <string name="until">Do</string>
   <string name="lichessDbExplanation">Partie rankingowe pobrane od wszystkich graczy Lichess</string>
@@ -1110,8 +1137,7 @@ Pozostaw puste, aby rozpoczynać partie z normalnej pozycji początkowej.</strin
   <string name="ourEventTips">Nasze wskazówki dotyczące organizacji wydarzeń</string>
   <string name="instructions">Instrukcje</string>
   <string name="showMeEverything">Pokaż mi wszystko</string>
-  <string name="lichessPatronInfo">Lichess jest organizacją niedochodową i całkowicie darmowym otwartym oprogramowaniem.
-Wszystkie koszty operacyjne, rozwój i treści są finansowane wyłącznie z darowizn użytkowników.</string>
+  <string name="lichessPatronInfo">Lichess jest organizacją charytatywną i całkowicie darmowym otwartym oprogramowaniem. Nasze koszty operacyjne, rozwój i treść zależą od darowizn użytkowników. Bez naszej szczodrej społeczności nie bylibyśmy w stanie utrzymać serwisu. Dziękujemy za dołączenie do nas!</string>
   <string name="nothingToSeeHere">W tej chwili nie ma nic do zobaczenia.</string>
   <string name="stats">Statystyki</string>
   <string name="accessibility">Ułatwienia dostępu</string>
@@ -1122,7 +1148,15 @@ Wszystkie koszty operacyjne, rozwój i treści są finansowane wyłącznie z dar
   <string name="offline" comment="status of a user">offline</string>
   <string name="search">Szukaj</string>
   <string name="clearSearch">Wyczyść wyszukiwanie</string>
+  <string name="searchInX">Szukaj w \"%s\"</string>
   <string name="thereAreNoResultsForX">Brak wyników dla \"%s\"</string>
   <string name="tags">Tagi</string>
   <string name="enPassant">Bicie w przelocie</string>
+  <string name="settings">Ustawienia</string>
+  <string name="verifyingYourDevice">Zweryfikuj swoje urządzenie...</string>
+  <string name="chessOpenings">Otwarcia szachowe</string>
+  <string name="boards">Szachownice</string>
+  <string name="write">Napisz</string>
+  <string name="preview">Podgląd</string>
+  <string name="done">Gotowe</string>
 </resources>

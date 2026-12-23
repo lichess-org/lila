@@ -1,8 +1,8 @@
 package lila.security
 
-import lila.user.UserRepo
 import lila.core.security.UserTrust
 import lila.core.user.FlagCode
+import lila.user.UserRepo
 
 private final class UserTrustApi(
     cacheApi: lila.memo.CacheApi,
@@ -27,7 +27,6 @@ private final class UserTrustApi(
           fuccess(true)
         else if looksLikeKnownAbuser(user)
         then
-          logger.info(s"Not trusting user $id because of suspicious metadata")
           lila.mon.security.userTrust(false, "metadata")
           fuccess(false)
         else
@@ -35,8 +34,7 @@ private final class UserTrustApi(
             .openSessions(id, 3)
             .flatMap: sessions =>
               sessions.map(_.ua).find(UserAgentParser.trust.isSuspicious) match
-                case Some(ua) =>
-                  logger.info(s"Not trusting user $id because of suspicious user agent: $ua")
+                case Some(_) =>
                   lila.mon.security.userTrust(false, "ua")
                   fuccess(false)
                 case None =>
@@ -44,8 +42,7 @@ private final class UserTrustApi(
                     .map(_.ip)
                     .findM(ipTrust.isSuspicious)
                     .map:
-                      case Some(ip) =>
-                        logger.info(s"Not trusting user $id because of suspicious IP: $ip")
+                      case Some(_) =>
                         lila.mon.security.userTrust(false, "ip")
                         false
                       case None =>

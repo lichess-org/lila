@@ -1,7 +1,6 @@
 import { Result } from '@badrap/result';
 import type { Api as ChessgroundApi } from '@lichess-org/chessground/api';
 import type { Config as ChessgroundConfig } from '@lichess-org/chessground/config';
-import type { DrawShape } from '@lichess-org/chessground/draw';
 import { uciToMove } from '@lichess-org/chessground/util';
 import { makeFen } from 'chessops/fen';
 import type { PgnError } from 'chessops/pgn';
@@ -13,7 +12,6 @@ import { type ArrowKey, type KeyboardMove, ctrl as makeKeyboardMove } from 'keyb
 
 import {
   defined,
-  prop,
   toggle,
   debounce,
   throttle,
@@ -22,24 +20,18 @@ import {
   type Prop,
   type Toggle,
 } from 'lib';
-import {
-  CevalCtrl,
-  isEvalBetter,
-  sanIrreversible,
-  type CevalHandler,
-  type EvalMeta,
-  type CevalOpts,
-} from 'lib/ceval';
+import AnalysisSession from 'lib/analysis/session';
+import { CevalCtrl, sanIrreversible, type CevalHandler, type CevalOpts } from 'lib/ceval';
 import { ChatCtrl } from 'lib/chat/chatCtrl';
 import { displayColumns } from 'lib/device';
-import { playable, playedTurns, fenToEpd, validUci } from 'lib/game';
+import { playable, fenToEpd, validUci, finished } from 'lib/game';
 import { plyColor } from 'lib/game/chess';
-import { PromotionCtrl } from 'lib/game/promotion';
+import type { PromotionCtrl } from 'lib/game/promotion';
 import { pubsub } from 'lib/pubsub';
-import { storedBooleanProp, storedBooleanPropWithEffect } from 'lib/storage';
+import { storedBooleanProp } from 'lib/storage';
 import { makeTree, treePath, treeOps, type TreeWrapper } from 'lib/tree';
 import { completeNode } from 'lib/tree/node';
-import type { ClientEval, LocalEval, ServerEval, TreeNode, TreePath } from 'lib/tree/types';
+import type { ClientEval, Glyph, LocalEval, ServerEval, TreeNode, TreePath } from 'lib/tree/types';
 import { confirm } from 'lib/view';
 
 import { Autoplay, type AutoplayDelay } from './autoplay';
@@ -50,7 +42,14 @@ import ExplorerCtrl from './explorer/explorerCtrl';
 import ForecastCtrl from './forecast/forecastCtrl';
 import { ForkCtrl } from './fork';
 import { IdbTree } from './idbTree';
-import type { AnalyseOpts, AnalyseData, ServerEvalData, JustCaptured, NvuiPlugin } from './interfaces';
+import type {
+  AnalyseOpts,
+  AnalyseData,
+  AnalysisUpdate,
+  JustCaptured,
+  NvuiPlugin,
+  AnalysisEngineInfo,
+} from './interfaces';
 import * as keyboard from './keyboard';
 import LiveAnnotate from './liveAnnotate';
 import MotifCtrl from './motif/motifCtrl';
@@ -59,12 +58,13 @@ import { nextGlyphSymbol, add3or5FoldGlyphs } from './nodeFinder';
 import pgnImport from './pgnImport';
 import { make as makePractice, type PracticeCtrl } from './practice/practiceCtrl';
 import { make as makeRetro, type RetroCtrl } from './retrospect/retroCtrl';
+import { SettingsCtrl } from './settingsCtrl';
 import { make as makeSocket, type Socket } from './socket';
 import type GamebookPlayCtrl from './study/gamebook/gamebookPlayCtrl';
 import type { AnaMove } from './study/interfaces';
 import type StudyCtrl from './study/studyCtrl';
 import { TreeView } from './treeView/treeView';
-import { treeReconstruct, addCrazyData } from './util';
+import { treeReconstruct, addCrazyData, hasUserContent, mergeReviewData, registerPublicApi } from './util';
 import { plural } from './view/util';
 import wikiTheory, { wikiClear, type WikiTheory } from './wiki';
 
@@ -76,7 +76,7 @@ export default class AnalyseCtrl implements CevalHandler {
   chessground: ChessgroundApi;
   ceval: CevalCtrl;
   evalCache: EvalCache;
-  liveAnnotate: LiveAnnotate;
+  liveAnnotate = new LiveAnnotate();
   navigate: Navigate;
   idbTree: IdbTree = new IdbTree(this);
   actionMenu: Toggle = toggle(false);
@@ -96,7 +96,7 @@ export default class AnalyseCtrl implements CevalHandler {
   fork: ForkCtrl;
   practice?: PracticeCtrl;
   study?: StudyCtrl;
-  promotion: PromotionCtrl;
+  private readonly nav: AnalysisSession;
   chatCtrl?: ChatCtrl;
   wiki?: WikiTheory;
   motif: MotifCtrl;
@@ -109,24 +109,17 @@ export default class AnalyseCtrl implements CevalHandler {
   onMainline = true;
   synthetic: boolean; // false if coming from a real game
   ongoing: boolean; // true if real game is ongoing
+  asyncReady = false; // cannot accurately draw movelist or start ceval until this is true
   private readonly cevalEnabledProp = storedBooleanProp('engine.enabled', false);
 
   // display flags
   flipped = false;
   showComments = true; // whether to display comments in the move tree
-  showBestMoveArrowsProp: Prop<boolean>;
-  showManeuverMoveArrowsProp: Prop<boolean>;
-  variationArrowOpacity: Prop<number | false>;
-  showGauge = storedBooleanProp('analyse.show-gauge', true);
+  settings: SettingsCtrl;
   private readonly showCevalProp: Prop<boolean> = storedBooleanProp(
     'analyse.show-engine',
-    !!this.cevalEnabledProp(),
+    this.cevalEnabledProp(),
   );
-  showFishnetAnalysis = storedBooleanProp('analyse.show-computer', true);
-  possiblyShowMoveAnnotationsOnBoard = storedBooleanProp('analyse.show-move-annotation', true);
-  keyboardHelp: boolean = location.hash === '#keyboard';
-  threatMode: Prop<boolean> = prop(false);
-  disclosureMode = storedBooleanProp('analyse.disclosure.enabled', false);
 
   treeView: TreeView;
   cgVersion = {
@@ -143,15 +136,15 @@ export default class AnalyseCtrl implements CevalHandler {
   initialPath: TreePath;
   contextMenuPath?: TreePath;
   gamePath?: TreePath;
-  pendingCopyPath: Prop<TreePath | null>;
+  pendingCopy: Prop<{ eventPath: TreePath; withVariations: boolean } | null>;
   pendingDeletionPath: Prop<TreePath | null>;
 
   // misc
   requestInitialPly?: number; // start ply from the URL location hash
-  cgConfig: any; // latest chessground config (useful for revert)
   nvui?: NvuiPlugin;
   pvUciQueue: Uci[] = [];
   keyboardMove?: KeyboardMove;
+  publishedEvalEngine?: AnalysisEngineInfo;
 
   constructor(
     readonly opts: AnalyseOpts,
@@ -161,14 +154,15 @@ export default class AnalyseCtrl implements CevalHandler {
     this.data = opts.data;
     this.element = opts.element;
     this.isEmbed = !!opts.embed;
+    this.settings = new SettingsCtrl(this.onUpdateSettings);
     this.treeView = new TreeView(this);
     this.navigate = new Navigate(this);
-    this.promotion = new PromotionCtrl(
-      this.withCg,
-      () => this.withCg(g => g.set(this.cgConfig)),
+    this.nav = new AnalysisSession(
       this.redraw,
+      g => this.withCg(g),
+      () => this.variantKey,
     );
-    this.motif = new MotifCtrl(this.setAutoShapes);
+    this.motif = new MotifCtrl(this.settings);
 
     if (this.data.forecast) this.forecast = new ForecastCtrl(this.data.forecast, this.data, redraw);
     if (this.opts.wiki) this.wiki = wikiTheory();
@@ -179,30 +173,16 @@ export default class AnalyseCtrl implements CevalHandler {
       });
 
     this.instanciateEvalCache();
-    this.liveAnnotate = new LiveAnnotate();
 
     if (opts.inlinePgn) this.data = this.changePgn(opts.inlinePgn, false) || this.data;
 
     this.initialize(this.data, false);
-    this.initCeval();
-    this.pendingCopyPath = propWithEffect(null, this.redraw);
+    this.pendingCopy = propWithEffect(null, this.redraw);
     this.pendingDeletionPath = propWithEffect(null, this.redraw);
     this.initialPath = this.makeInitialPath();
     this.setPath(this.initialPath);
 
     this.showGround();
-
-    this.variationArrowOpacity = this.makeVariationOpacityProp();
-    this.showBestMoveArrowsProp = storedBooleanPropWithEffect(
-      'analyse.auto-shapes',
-      true,
-      this.setAutoShapes,
-    );
-    this.showManeuverMoveArrowsProp = storedBooleanPropWithEffect(
-      'analyse.maneuver-arrows',
-      false,
-      this.setAutoShapes,
-    );
     this.resetAutoShapes();
     this.explorer.setNode();
     this.study =
@@ -210,17 +190,15 @@ export default class AnalyseCtrl implements CevalHandler {
         ? new makeStudy(opts.study, this, (opts.tagTypes || '').split(','), opts.practice, opts.relay)
         : undefined;
 
-    if (location.hash === '#practice' || (this.study && this.study.data.chapter.practice))
-      this.togglePractice();
+    if (location.hash === '#practice' || this.study?.data.chapter.practice) this.togglePractice();
     else if (location.hash === '#menu') requestIdleCallbackSafe(this.actionMenu.toggle, 500);
-    this.setCevalPracticeOpts();
-    this.startCeval();
+    this.initCeval();
     keyboard.bind(this);
 
     const urlEngine = new URLSearchParams(location.search).get('engine');
     if (urlEngine) {
       try {
-        this.ceval.engines.select(urlEngine);
+        this.ceval.selectEngine(urlEngine);
         this.cevalEnabled(true);
         this.threatMode(false);
       } catch (e) {
@@ -253,25 +231,18 @@ export default class AnalyseCtrl implements CevalHandler {
         redraw();
       }
     });
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) this.startCeval(); // maybe resume eval when coming back to the tab
-    });
-    this.mergeIdbThenShowTreeView();
-    (window as any).lichess.analysis = {
-      playUci: this.playUci,
-      navigate: this.navigate,
-    };
-    (window as any).lichess.chessground = () => this.chessground;
+    registerPublicApi(this);
   }
 
   initialize(data: AnalyseData, merge: boolean): void {
     this.data = data;
+    this.publishedEvalEngine = data.analysis?.engine;
     this.synthetic = data.game.id === 'synthetic';
     this.ongoing = !this.synthetic && playable(data);
-    this.treeView.hidden = true;
     const prevTree = merge && this.tree.root;
     this.tree = makeTree(treeReconstruct(this.data.treeParts, this.variantKey, this.data.sidelines));
     if (prevTree) this.tree.merge(prevTree);
+    treeOps.updateAll(this.tree.root, this.ensureServerEvalNodes);
     const mainline = treeOps.mainlineNodeList(this.tree.root);
     if (this.data.game.status.name === 'draw') {
       if (add3or5FoldGlyphs(mainline)) this.data.game.threefold = true;
@@ -285,18 +256,31 @@ export default class AnalyseCtrl implements CevalHandler {
     this.fork = new ForkCtrl(this);
 
     site.sound.preloadBoardSounds();
+    this.asyncLoadThenShow();
+  }
+
+  get threatMode(): Toggle {
+    return this.nav.threatMode;
+  }
+
+  get promotion(): PromotionCtrl {
+    return this.nav.promotion;
   }
 
   get variantKey(): VariantKey {
     return this.data.game.variant.key;
   }
 
+  get mainlineAnalysis() {
+    return this.idbTree.localAnalysis ?? this.data.analysis;
+  }
+
   private readonly makeInitialPath = (): TreePath => {
     // if correspondence, always use latest actual move to set 'current' style
     if (this.ongoing) return treePath.fromNodeList(treeOps.mainlineNodeList(this.tree.root));
-    const loc = window.location,
-      hashPly = loc.hash === '#last' ? this.tree.lastPly() : parseInt(loc.hash.slice(1)),
-      startPly = hashPly >= 0 ? hashPly : this.opts.inlinePgn ? this.tree.lastPly() : undefined;
+    const loc = window.location;
+    const hashPly = loc.hash === '#last' ? this.tree.lastPly() : parseInt(loc.hash.slice(1));
+    const startPly = hashPly >= 0 ? hashPly : this.opts.inlinePgn ? this.tree.lastPly() : undefined;
     if (defined(startPly)) {
       // remove location hash - https://stackoverflow.com/questions/1397329/how-to-remove-the-hash-from-window-location-with-javascript-without-page-refresh/5298684#5298684
       window.history.replaceState(null, '', loc.pathname + loc.search);
@@ -313,10 +297,7 @@ export default class AnalyseCtrl implements CevalHandler {
   };
 
   private readonly setPath = (path: TreePath): void => {
-    this.path = path;
-    this.nodeList = this.tree.getNodeList(path);
-    this.node = treeOps.last(this.nodeList) as TreeNode;
-    this.mainline = treeOps.mainlineNodeList(this.tree.root);
+    this.nav.setPath(this, path);
     this.onMainline = this.tree.pathIsMainline(path);
     this.fenInput = undefined;
     this.pgnInput = undefined;
@@ -331,9 +312,14 @@ export default class AnalyseCtrl implements CevalHandler {
     this.chessground?.set({
       orientation: this.bottomColor(),
     });
-    if (this.retro && this.data.game.variant.key !== 'racingKings')
+    if (this.retro && this.data.game.variant.key !== 'racingKings') {
       this.retro = makeRetro(this, this.bottomColor());
-    if (this.practice) this.startCeval();
+      this.setAutoShapes();
+    }
+    if (this.practice) {
+      this.practice.onFlip();
+      this.startCevalIfEnabled();
+    }
     this.explorer.onFlip();
     this.onChange();
     this.redraw();
@@ -368,46 +354,43 @@ export default class AnalyseCtrl implements CevalHandler {
   }
 
   private showGround(): void {
-    if (this.node.pos().isErr || this.node.outcome()) this.ceval.stop();
     this.withCg(cg => {
       cg.set(this.makeCgOpts());
       this.setAutoShapes();
-      if (this.node.shapes) cg.setShapes(this.node.shapes.slice() as DrawShape[]);
+      if (this.node.shapes) cg.setShapes(this.node.shapes.slice());
       cg.playPremove();
     });
     this.pluginUpdate(this.node.fen);
     this.onChange();
   }
 
-  serverMainline = () => this.mainline.slice(0, playedTurns(this.data) + 1);
-
   makeCgOpts(): ChessgroundConfig {
-    const node = this.node,
-      color = this.turnColor(),
-      dests = this.node.dests(),
-      drops = this.node.drops(),
-      gamebookPlay = this.gamebookPlay(),
-      movableColor = gamebookPlay
-        ? gamebookPlay.movableColor()
-        : this.practice
-          ? this.bottomColor()
-          : dests.size || drops?.length
-            ? color
-            : undefined,
-      config: ChessgroundConfig = {
-        fen: node.fen,
-        turnColor: color,
-        movable: {
-          color: movableColor,
-          dests: (movableColor === color && dests) || new Map(),
-        },
-        check: !!node.check(),
-        lastMove: uciToMove(node.uci),
-      };
+    const node = this.node;
+    const turnColor = this.turnColor();
+    const dests = node.dests();
+    const drops = node.drops();
+    const gamebookPlay = this.gamebookPlay();
+    const movableColor = gamebookPlay
+      ? gamebookPlay.movableColor()
+      : this.practice
+        ? this.practice.playerColor()
+        : dests.size || drops?.length
+          ? turnColor
+          : undefined;
+    const config: ChessgroundConfig = {
+      fen: node.fen,
+      turnColor,
+      movable: {
+        color: movableColor,
+        dests: (movableColor === turnColor && dests) || new Map(),
+      },
+      check: node.check(),
+      lastMove: uciToMove(node.uci),
+    };
     config.premovable = {
       enabled: config.movable!.color && config.turnColor !== config.movable!.color,
     };
-    this.cgConfig = config;
+    this.nav.cgConfig(config);
     return config;
   }
 
@@ -425,7 +408,7 @@ export default class AnalyseCtrl implements CevalHandler {
     }
 
     this.setAutoShapes();
-    if (this.node.shapes) this.chessground.setShapes(this.node.shapes.slice() as DrawShape[]);
+    if (this.node.shapes) this.chessground.setShapes(this.node.shapes.slice());
     this.cgVersion.dom = this.cgVersion.js;
   };
 
@@ -434,15 +417,13 @@ export default class AnalyseCtrl implements CevalHandler {
   });
 
   private readonly updateHref: () => void = debounce(() => {
-    if (!this.opts.study) window.history.replaceState(null, '', '#' + this.node.ply);
+    if (!this.opts.study && !this.synthetic && !this.ongoing)
+      window.history.replaceState(null, '', '#' + this.node.ply);
   }, 750);
 
-  playedLastMoveMyself = () =>
-    !!this.justPlayed && !!this.node.uci && this.node.uci.startsWith(this.justPlayed);
-
   jump(path: TreePath): void {
-    const pathChanged = path !== this.path,
-      isForwardStep = pathChanged && path.length === this.path.length + 2;
+    const pathChanged = path !== this.path;
+    const isForwardStep = pathChanged && path.length === this.path.length + 2;
     if (this.path !== path)
       this.treeView.requestAutoScroll(treeOps.distance(this.path, path) > 8 ? 'instant' : 'smooth');
     this.setPath(path);
@@ -455,8 +436,8 @@ export default class AnalyseCtrl implements CevalHandler {
         else site.sound.move(this.node);
       }
       this.threatMode(false);
-      this.ceval?.stop();
-      this.startCeval();
+      this.ceval?.reset();
+      this.startCevalIfEnabled();
       site.sound.saySan(this.node.san, true);
     }
     this.justPlayed = this.justDropped = this.justCaptured = undefined;
@@ -521,7 +502,6 @@ export default class AnalyseCtrl implements CevalHandler {
     this.initCeval();
     this.instanciateEvalCache();
     this.cgVersion.js++;
-    this.mergeIdbThenShowTreeView();
   }
 
   changePgn(pgn: string, andReload: boolean): AnalyseData | undefined {
@@ -579,7 +559,6 @@ export default class AnalyseCtrl implements CevalHandler {
         role: piece.role,
         pos,
         variant: this.data.game.variant.key,
-        fen: this.node.fen,
         path: this.path,
       };
       if (this.study) this.socket.sendAnaDrop(drop);
@@ -594,9 +573,12 @@ export default class AnalyseCtrl implements CevalHandler {
     this.justPlayed = orig;
     this.justDropped = undefined;
     if (
-      !this.promotion.start(orig, dest, {
-        submit: (orig, dest, prom) => this.sendMove(orig, dest, capture, prom),
-      })
+      !this.promotion.start(
+        orig,
+        dest,
+        { submit: (orig, dest, prom) => this.sendMove(orig, dest, capture, prom) },
+        { premove: false, captured: capture },
+      )
     )
       this.sendMove(orig, dest, capture);
   };
@@ -606,7 +588,6 @@ export default class AnalyseCtrl implements CevalHandler {
       orig,
       dest,
       variant: this.data.game.variant.key,
-      fen: this.node.fen,
       path: this.path,
     };
     if (prom) move.promotion = prom;
@@ -679,12 +660,29 @@ export default class AnalyseCtrl implements CevalHandler {
     this.redraw();
   }
 
-  allowedEval(node: TreeNode = this.node): ClientEval | ServerEval | false | undefined {
-    return (this.cevalEnabled() && node.ceval) || (this.showFishnetAnalysis() && node.eval);
+  isPendingCopy(path: TreePath, isMainline: boolean): boolean {
+    const pending = this.pendingCopy();
+    if (!pending) return false;
+    const { eventPath, withVariations } = pending;
+    return withVariations ? treePath.areComparable(path, eventPath) : isMainline;
   }
 
-  motifAllowed = (): boolean => this.study?.isCevalAllowed() !== false;
+  allowedEval(node: TreeNode = this.node): ClientEval | ServerEval | false | undefined {
+    return (this.cevalEnabled() && node.ceval) || (this.settings.showMainlineAnalysis && node.eval);
+  }
+
+  motifAllowed = (): boolean => this.study?.isCevalAllowed() !== false && !this.retro?.isSolving();
   motifEnabled = (): boolean => this.motifAllowed() && this.motif.supports(this.data.game.variant.key);
+
+  async pruneToMainline(path: TreePath): Promise<void> {
+    const nodeList = this.tree.getNodeList(path);
+    for (let i = 0; i < nodeList.length - 1; i++) {
+      if (nodeList[i].forceVariation) delete nodeList[i].forceVariation;
+      nodeList[i].children = [nodeList[i + 1]];
+    }
+    this.jump(path);
+    this.redraw();
+  }
 
   promote(path: TreePath, toMainline: boolean): void {
     this.tree.promoteAt(path, toMainline);
@@ -702,9 +700,14 @@ export default class AnalyseCtrl implements CevalHandler {
     return node.children.filter(
       kid =>
         !kid.comp ||
-        (this.showFishnetAnalysis() && !this.retro?.hideComputerLine(kid)) ||
-        (treeOps.contains(kid, this.node) && !this.retro?.forceCeval()),
+        (this.settings.showMainlineAnalysis && !this.retro?.hideComputerLine(kid)) ||
+        (treeOps.contains(kid, this.node) && !this.retro?.forceCeval()) ||
+        hasUserContent(kid),
     );
+  }
+
+  visibleGlyphs(node: TreeNode = this.node): Glyph[] {
+    return (node.glyphs ?? []).filter(glyph => !glyph.comp || this.settings.showMainlineAnalysis);
   }
 
   reset(): void {
@@ -717,7 +720,7 @@ export default class AnalyseCtrl implements CevalHandler {
   }
 
   nextNodeBest() {
-    return treeOps.withMainlineChild(this.node, (n: TreeNode) => validUci(n.eval?.best));
+    return treeOps.withMainlineChild(this.node, (n: TreeNode) => n.eval?.best && validUci(n.eval.best));
   }
 
   setAutoShapes = (): void => {
@@ -726,42 +729,34 @@ export default class AnalyseCtrl implements CevalHandler {
 
   private readonly onNewCeval = (ev: ClientEval, path: TreePath, isThreat?: boolean): void => {
     this.tree.updateAt(path, (node: TreeNode) => {
-      if (node.fen !== ev.fen && !isThreat) return;
+      if (this.path !== path || !ev.fen.startsWith(node.fen.split(' ')[0])) return;
+      if (ev.cloud && this.ceval.engines.external()) return;
 
       if (isThreat) {
-        const threat = ev as LocalEval;
-        if (!node.threat || isEvalBetter(threat, node.threat, this.ceval.search.multiPv))
-          node.threat = threat;
-      } else if (
-        (!node.ceval || isEvalBetter(ev, node.ceval, this.ceval.search.multiPv)) &&
-        !(ev.cloud && this.ceval.engines.external)
-      )
+        node.threat = ev as LocalEval;
+      } else if (this.ceval.preferLatestEval(ev, node.ceval)) {
         node.ceval = ev;
-      else if (!ev.cloud) {
-        if (node.ceval?.cloud && this.ceval.isDeeper()) node.ceval = ev;
+        this.idbTree.saveCeval(path, ev);
+        this.liveAnnotate?.onNewCeval(path, node, this.tree);
+        this.retro?.onCeval();
+        this.study?.practice?.onCeval();
+        this.practice?.onCeval();
+        this.study?.multiCloudEval?.onLocalCeval(node, ev);
+        this.evalCache.onLocalCeval();
       }
-
-      if (!isThreat) this.liveAnnotate.onNewCeval(path, node, this.tree);
-
-      if (path === this.path) {
-        this.setAutoShapes();
-        if (!isThreat) {
-          this.retro?.onCeval();
-          this.study?.practice?.onCeval();
-          this.practice?.onCeval();
-          this.study?.multiCloudEval?.onLocalCeval(node, ev);
-          this.evalCache.onLocalCeval();
-        }
-        if (!(site.blindMode && this.retro)) this.redraw();
-      }
+      this.setAutoShapes();
+      if (!(site.blindMode && this.retro)) this.redraw();
     });
   };
 
-  private initCeval(): void {
+  initCeval(mergeOpts?: Partial<CevalOpts>): void {
     const opts: CevalOpts = {
       variant: this.data.game.variant,
       initialFen: this.data.game.initialFen,
-      emit: (ev: ClientEval, work: EvalMeta) => this.onNewCeval(ev, work.path, work.threatMode),
+      emit: (ev, meta) => {
+        if (ev) this.onNewCeval(ev, meta.path, meta.threatMode);
+        else this.cevalEnabled(false);
+      },
       onUciHover: this.setAutoShapes,
       redraw: this.redraw,
       externalEngines:
@@ -770,9 +765,14 @@ export default class AnalyseCtrl implements CevalHandler {
           endpoint: this.opts.externalEngineEndpoint,
         })) || [],
       onSelectEngine: () => {
+        if (this.ceval.engines.external()) this.tree.removeCeval();
         this.initCeval();
         this.redraw();
       },
+      hideErrors: this.isEmbed,
+      localEval: () => (this.node.ceval && !this.node.ceval.cloud ? this.node.ceval : null),
+      custom: this.study?.practice?.customCeval ?? this.practice?.customCeval,
+      ...mergeOpts,
     };
     if (this.ceval) this.ceval.init(opts);
     else this.ceval = new CevalCtrl(opts);
@@ -780,25 +780,26 @@ export default class AnalyseCtrl implements CevalHandler {
 
   isCevalAllowed = () =>
     !this.ongoing &&
-    this.study?.isCevalAllowed() !== false &&
+    (!this.study || this.study.isCevalAllowed()) &&
     (this.synthetic || !playable(this.data)) &&
     !location.search.includes('evals=0');
 
   cevalEnabled = (enable?: boolean): boolean | 'force' => {
     const force = Boolean(this.study?.practice || this.practice || this.retro?.forceCeval());
-    const unforcedState = this.cevalEnabledProp() && this.isCevalAllowed() && !this.ceval.isPaused;
+    const unforcedState =
+      this.cevalEnabledProp() && this.isCevalAllowed() && !this.ceval.wasUnloadedByAnotherWindow;
 
     if (enable === undefined) return force ? 'force' : unforcedState;
     if (!force) {
       this.showCevalProp(enable);
       this.cevalEnabledProp(enable);
     }
-    if (enable && this.ceval.isPaused) this.ceval.resume();
+    if (enable && this.ceval.wasUnloadedByAnotherWindow) this.ceval.reset();
     if (enable !== unforcedState) {
-      if (enable) this.startCeval();
+      if (enable) this.startCevalIfEnabled();
       else {
         this.threatMode(false);
-        this.ceval.stop();
+        this.ceval.reset();
       }
       this.setAutoShapes();
       this.ceval.showEnginePrefs(false);
@@ -807,42 +808,41 @@ export default class AnalyseCtrl implements CevalHandler {
     return force ? 'force' : enable;
   };
 
-  startCeval = () => {
-    if (!this.ceval.download) this.ceval.stop();
-    if (this.node.threefold || !this.cevalEnabled() || this.node.outcome()) return;
-    this.ceval.start(this.path, this.nodeList, undefined, this.threatMode());
+  startCevalIfEnabled = () => {
+    if (!this.asyncReady) return;
+    if (!this.ceval.download) this.ceval.reset();
+    if (this.node.threefold || !this.cevalEnabled() || this.node.pos().isErr || this.node.outcome()) return;
+    this.ceval.start(this.path, this.nodeList, this.threatMode());
     this.evalCache.fetch(this.path, this.ceval.search.multiPv);
   };
 
   clearCeval(): void {
     this.tree.removeCeval();
     this.evalCache.clear();
-    this.startCeval();
+    this.startCevalIfEnabled();
   }
 
   showVariationArrows() {
-    if (!this.allowLines()) return false;
-    const kids = this.variationArrowOpacity() ? this.node.children : [];
-    return Boolean(kids.filter(x => !x.comp || this.showFishnetAnalysis()).length);
+    if (!this.allowLines() || !this.settings.showVariationArrows) return false;
+    return this.node.children.some(x => !x.comp || this.settings.showMainlineAnalysis);
   }
 
-  showAnalysis() {
-    return this.showFishnetAnalysis() || (this.cevalEnabled() && this.isCevalAllowed());
+  showEvaluation() {
+    return this.settings.showMainlineAnalysis || (this.cevalEnabled() && this.isCevalAllowed());
   }
 
-  showMoveGlyphs = (): boolean => (this.study && !this.study.relay) || this.showFishnetAnalysis();
+  showMoveGlyphs = (): boolean => (this.study && !this.study.relay) || this.settings.showMainlineAnalysis;
 
-  showMoveAnnotationsOnBoard = (): boolean =>
-    this.possiblyShowMoveAnnotationsOnBoard() && this.showMoveGlyphs();
+  showMoveAnnotations = (): boolean =>
+    this.settings.showMoveAnnotationsOnBoard && !this.retro?.isSolving() && this.showMoveGlyphs();
 
   showEvalGauge(): boolean {
     return (
-      this.showGauge() &&
+      this.settings.showGauge &&
       displayColumns() > 1 &&
-      this.showAnalysis() &&
+      this.showEvaluation() &&
       this.isCevalAllowed() &&
-      (this.cevalEnabled() || !!this.node.eval || !!this.node.ceval) &&
-      !this.node.outcome()
+      (!!this.cevalEnabled() || !!this.node.eval || !!this.node.ceval)
     );
   }
 
@@ -885,24 +885,13 @@ export default class AnalyseCtrl implements CevalHandler {
 
   toggleThreatMode = (v = !this.threatMode()) => {
     if (v === this.threatMode()) return;
-    if (this.node.check() || !this.showAnalysis()) return;
+    if (this.node.check() || !this.showEvaluation()) return;
     if (!this.cevalEnabled()) return;
     this.threatMode(v);
     if (this.threatMode() && this.practice) this.togglePractice();
     this.setAutoShapes();
-    this.startCeval();
+    this.startCevalIfEnabled();
     this.redraw();
-  };
-
-  togglePossiblyShowMoveAnnotationsOnBoard = (v: boolean): void => {
-    this.possiblyShowMoveAnnotationsOnBoard(v);
-    this.resetAutoShapes();
-  };
-
-  toggleFishnetAnalysis = () => {
-    this.showFishnetAnalysis(!this.showFishnetAnalysis());
-    this.resetAutoShapes();
-    pubsub.emit('analysis.comp.toggle', this.showFishnetAnalysis());
   };
 
   toggleActionMenu = () => {
@@ -932,21 +921,18 @@ export default class AnalyseCtrl implements CevalHandler {
     if (enable === !!this.practice) return;
     this.practice = undefined;
     if (!enable || !this.isCevalAllowed()) {
-      this.setCevalPracticeOpts();
+      this.initCeval();
       this.showGround();
+      if (this.isCevalAllowed()) this.startCevalIfEnabled();
     } else {
       this.closeTools();
       this.threatMode(false);
-      this.practice = makePractice(this, this.study?.practice?.playableDepth);
-      this.setCevalPracticeOpts();
+      this.practice = makePractice(this);
+      this.initCeval();
       this.setAutoShapes();
-      this.startCeval();
+      this.startCevalIfEnabled();
     }
   };
-
-  private setCevalPracticeOpts() {
-    this.ceval.setOpts({ custom: this.study?.practice?.customCeval ?? this.practice?.customCeval });
-  }
 
   gamebookPlay = (): GamebookPlayCtrl | undefined => this.study?.gamebookPlay;
 
@@ -962,18 +948,29 @@ export default class AnalyseCtrl implements CevalHandler {
   withCg = <A>(f: (cg: ChessgroundApi) => A): A | undefined =>
     this.chessground && this.cgVersion.js === this.cgVersion.dom ? f(this.chessground) : undefined;
 
-  hasFullComputerAnalysis = (): boolean => {
-    return Object.keys(this.mainline[0].eval || {}).length > 0;
-  };
+  hasFullComputerAnalysis = (): boolean =>
+    !!this.mainlineAnalysis && !this.mainline.some(this.partialAnalysisCallback);
 
-  mergeAnalysisData(data: ServerEvalData) {
+  mergeServerAnalysisData(data: AnalysisUpdate) {
     if (this.study && this.study.data.chapter.id !== data.ch) return;
-    const tree = completeNode(this.variantKey)(data.tree);
-    this.tree.merge(tree);
+
+    const dataTree = completeNode(this.variantKey)(data.tree);
+    if (data.analysis)
+      data.analysis.partial = !!treeOps.findInMainline(dataTree, this.partialAnalysisCallback);
+    if (!data.analysis?.partial) this.publishedEvalEngine = data.analysis?.engine;
+    if (!this.idbTree.hasLocalAnalysis) this.mergeMainlineAnalysisData(data);
+  }
+
+  mergeMainlineAnalysisData(data: AnalysisUpdate) {
+    if (this.study && this.study.data.chapter.id !== data.ch) return;
+
     this.data.analysis = data.analysis;
-    if (data.analysis) data.analysis.partial = !!treeOps.findInMainline(tree, this.partialAnalysisCallback);
+    mergeReviewData(this.tree.root, completeNode(this.variantKey)(data.tree));
+    this.data.treeParts = treeOps.mainlineNodeList(this.tree.root);
+    this.data.treeParts.forEach(this.ensureServerEvalNodes);
     if (data.division) this.data.game.division = data.division;
     if (this.retro) this.retro.onMergeAnalysisData();
+
     pubsub.emit('analysis.server.progress', this.data);
     this.redraw();
   }
@@ -1016,6 +1013,11 @@ export default class AnalyseCtrl implements CevalHandler {
     });
   };
 
+  private readonly onUpdateSettings = () => {
+    this.setAutoShapes();
+    this.redraw();
+  };
+
   playUci = (uci: Uci, uciQueue?: Uci[]) => {
     this.pvUciQueue = uciQueue ?? [];
     const move = parseUci(uci)!;
@@ -1046,8 +1048,9 @@ export default class AnalyseCtrl implements CevalHandler {
   }
 
   explorerMove(uci: Uci): void {
-    this.playUci(uci);
     this.explorer.loading(true);
+    this.explorer.onDirectInteraction();
+    this.playUci(uci);
   }
 
   playBestMove(): void {
@@ -1055,7 +1058,7 @@ export default class AnalyseCtrl implements CevalHandler {
     if (uci) this.playUci(uci);
   }
 
-  pluginMove = (orig: Key, dest: Key, prom: Role | undefined): void => {
+  pluginMove = (orig: Key, dest: Key, prom: Role): void => {
     const capture = this.chessground.state.pieces.get(dest);
     this.sendMove(orig, dest, capture, prom);
   };
@@ -1072,28 +1075,6 @@ export default class AnalyseCtrl implements CevalHandler {
     this.redraw();
   };
 
-  toggleVariationArrows = () => {
-    const trueValue = this.variationArrowOpacity(false);
-    if (typeof trueValue === 'number') {
-      this.variationArrowOpacity(trueValue === 0 ? 0.6 : -trueValue);
-    }
-  };
-
-  private makeVariationOpacityProp(): Prop<number | false> {
-    let value = parseFloat(localStorage.getItem('analyse.variation-arrow-opacity') || '0');
-    if (isNaN(value) || value < -1 || value > 1) value = 0;
-    return (v?: number | false) => {
-      if (v === false) return value;
-      if (v === undefined || isNaN(v)) return value > 0 ? value : false;
-      value = Math.min(1, Math.max(-1, v));
-      localStorage.setItem('analyse.variation-arrow-opacity', value.toString());
-      this.setAutoShapes();
-      this.chessground.redrawAll();
-      this.redraw();
-      return value;
-    };
-  }
-
   private readonly pluginUpdate = (fen: FEN) => {
     // If controller and chessground board states differ, ignore this update. Once the chessground
     // state is updated to match, pluginUpdate will be called again.
@@ -1101,23 +1082,53 @@ export default class AnalyseCtrl implements CevalHandler {
     this.keyboardMove?.update({ fen, canMove: true });
   };
 
-  showBestMoveArrows = () => this.showBestMoveArrowsProp() && !this.retro?.hideComputerLine(this.node);
+  showBestMoveArrows = () => this.settings.showBestMoveArrows && !this.retro?.hideComputerLine(this.node);
+
+  boardEditorUrl = () =>
+    this.data.userAnalysis
+      ? '/editor?' +
+        new URLSearchParams({
+          fen: this.node.fen,
+          variant: this.data.game.variant.key,
+          color: this.chessground.state.orientation,
+        })
+      : `/game/${this.data.game.id}/edit?fen=${this.node.fen}`;
+
+  canAnalyseMainline(): boolean {
+    return !this.ongoing && this.mainline.length > 4 && (this.study?.isCevalAllowed() ?? !this.synthetic);
+  }
+
+  getNodeKey(): string {
+    const engineId = (this.node.ceval && 'engineId' in this.node.ceval && this.node.ceval.engineId) || '';
+    return `${this.path}_${this.threatMode}_${engineId}`;
+  }
 
   private readonly resetAutoShapes = () => {
     if (
       this.showBestMoveArrows() ||
-      this.possiblyShowMoveAnnotationsOnBoard() ||
-      this.variationArrowOpacity() ||
-      (this.motifEnabled() && this.motif.any())
+      this.settings.showMoveAnnotationsOnBoard ||
+      this.settings.showVariationArrows ||
+      (this.motifEnabled() && this.motif.any()) ||
+      (finished(this.data) && this.node.outcome())
     )
       this.setAutoShapes();
     else this.chessground?.setAutoShapes([]);
   };
 
-  private async mergeIdbThenShowTreeView() {
-    await this.idbTree.merge();
-    this.treeView.hidden = false;
+  private readonly ensureServerEvalNodes = (node: TreeNode) => {
+    if (node.eval && !node.eval.knodes && this.data.analysis?.engine?.nodesPerMove)
+      node.eval.knodes = this.data.analysis.engine.nodesPerMove / 1000;
+  };
+
+  private async asyncLoadThenShow() {
+    this.asyncReady = false;
+    const tree = this.tree;
+    await this.idbTree.load();
+    if (this.tree !== tree) return;
+    this.asyncReady = true;
     this.idbTree.revealNode();
+    this.setAutoShapes();
+    this.startCevalIfEnabled();
     this.redraw();
   }
 }

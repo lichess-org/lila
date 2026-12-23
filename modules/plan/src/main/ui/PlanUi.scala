@@ -1,22 +1,22 @@
 package lila.plan
 package ui
 
-import java.util.Currency
 import play.api.libs.json.Json
 import scalalib.paginator.Paginator
 
-import lila.ui.ScalatagsTemplate.{ *, given }
-import lila.ui.*
+import java.util.Currency
+
 import lila.core.LightUser
 import lila.plan.PlanPricingApi.pricingWrites
+import lila.ui.*
+import lila.ui.ScalatagsTemplate.{ *, given }
 
 final class PlanUi(helpers: Helpers)(style: PlanStyle, contactEmail: EmailAddress):
   import helpers.{ *, given }
   import trans.patron as trp
 
-  private val stripeScript = script(src := "https://js.stripe.com/v3/")
-  private val namespaceAttr = attr("data-namespace")
   private val dataForm = attr("data-form")
+  private val stripeBillingPortal = "https://billing.stripe.com/p/login/fZefZ2dCK9zq7Ty6oo"
 
   def index(
       email: Option[EmailAddress],
@@ -27,7 +27,6 @@ final class PlanUi(helpers: Helpers)(style: PlanStyle, contactEmail: EmailAddres
       bestScores: Paginator[LightUser],
       pricing: PlanPricing
   )(using ctx: Context) =
-    val localeParam = lila.plan.PayPalClient.locale(ctx.lang).so { l => s"&locale=$l" }
     Page(trans.patron.becomePatron.txt())
       .css("bits.plan")
       .i18n(_.patron)
@@ -36,18 +35,7 @@ final class PlanUi(helpers: Helpers)(style: PlanStyle, contactEmail: EmailAddres
           frag(
             stripeScript,
             pricing.payPalSupportsCurrency.option:
-              frag(
-                // gotta load the paypal SDK twice, for onetime and subscription :facepalm:
-                // https://stackoverflow.com/questions/69024268/how-can-i-show-a-paypal-smart-subscription-button-and-a-paypal-smart-capture-but/69024269
-                script(
-                  src := s"https://www.paypal.com/sdk/js?client-id=${payPalPublicKey}&currency=${pricing.currency}$localeParam",
-                  namespaceAttr := "paypalOrder"
-                ),
-                script(
-                  src := s"https://www.paypal.com/sdk/js?client-id=${payPalPublicKey}&vault=true&intent=subscription&currency=${pricing.currency}$localeParam",
-                  namespaceAttr := "paypalSubscription"
-                )
-              )
+              payPalScripts(payPalPublicKey, pricing.currencyCode, lila.plan.PayPalClient.locale(ctx.lang))
           )
       .js:
         ctx.isAuth.option:
@@ -58,7 +46,7 @@ final class PlanUi(helpers: Helpers)(style: PlanStyle, contactEmail: EmailAddres
         url = routeUrl(routes.Plan.index()),
         description = trans.patron.freeChess.txt()
       )
-      .csp(paymentCsp):
+      .csp(_.withPayments):
         main(cls := "page-menu plan")(
           st.aside(cls := "page-menu__menu recent-patrons")(
             h2(trp.newPatrons()),
@@ -75,7 +63,7 @@ final class PlanUi(helpers: Helpers)(style: PlanStyle, contactEmail: EmailAddres
                     iconTag(patronIconChar),
                     div(
                       h1(cls := "box__top")(trp.thankYou()),
-                      if ctx.me.exists(_.plan.lifetime) then trp.youHaveLifetime()
+                      if ctx.userIs(_.plan.lifetime) then trp.youHaveLifetime()
                       else
                         patron.expiresAt.map: expires =>
                           frag(
@@ -101,8 +89,7 @@ final class PlanUi(helpers: Helpers)(style: PlanStyle, contactEmail: EmailAddres
               div(cls := "wrapper")(
                 div(cls := "text")(
                   p(trp.weAreNonProfit()),
-                  p(trp.weRelyOnSupport()),
-                  p("Click donate to view payment options based on your device and currency.")
+                  p(trp.weRelyOnSupport())
                 ),
                 div(cls := "content")(
                   div(
@@ -175,9 +162,9 @@ final class PlanUi(helpers: Helpers)(style: PlanStyle, contactEmail: EmailAddres
                               tpe := "radio",
                               name := "freq",
                               id := "freq_lifetime",
-                              ctx.me.exists(_.plan.lifetime).option(disabled),
+                              ctx.userIs(_.plan.lifetime).option(disabled),
                               value := "lifetime",
-                              cls := List("lifetime-check" -> ctx.me.exists(_.plan.lifetime))
+                              cls := List("lifetime-check" -> ctx.userIs(_.plan.lifetime))
                             ),
                             label(`for` := "freq_lifetime")(trp.lifetime())
                           )
@@ -217,9 +204,9 @@ final class PlanUi(helpers: Helpers)(style: PlanStyle, contactEmail: EmailAddres
                       )
                     ),
                     ctx.isAuth.option(
-                      div(cls := "cover-fees")(
-                        input(tpe := "checkbox", id := "cover-fees", cls := "cover-fees-checkbox"),
-                        label(`for` := "cover-fees"):
+                      div(cls := "cover-fees form-check__container")(
+                        form3.nativeCheckbox("cover-fees", "cover-fees", checked = false),
+                        label(cls := "form-label", `for` := "cover-fees"):
                           val rawFee = pricing.feeFixed.amount.max(pricing.default.amount * pricing.feeRate)
                           trp.coverFees.txt(Money(rawFee, pricing.currency).display)
                       )
@@ -250,12 +237,10 @@ final class PlanUi(helpers: Helpers)(style: PlanStyle, contactEmail: EmailAddres
                         )
                       ),
                       form(cls := "currency none", action := routes.Plan.list)(
-                        select(name := "currency")(
-                          CurrencyApi.currencyList.map: cur =>
-                            st.option(
-                              value := cur.getCurrencyCode,
-                              (pricing.currencyCode == cur.getCurrencyCode).option(selected)
-                            )(showCurrency(cur))
+                        form3.selectLowLevel(
+                          "currency",
+                          CurrencyApi.currencyList.map(c => c.getCurrencyCode -> showCurrency(c)),
+                          selected = pricing.currencyCode.some
                         )
                       )
                     )
@@ -304,7 +289,10 @@ final class PlanUi(helpers: Helpers)(style: PlanStyle, contactEmail: EmailAddres
       dl(
         dt(trp.changeMonthlySupport()),
         dd(
-          trp.changeOrContact(a(href := routes.Main.contact, targetBlank)(trp.contactSupport()))
+          trp.changeSupport(
+            a(href := routes.Main.contact, targetBlank)(trp.contactSupport()),
+            a(href := routes.Plan.index())(trp.patronPage())
+          )
         ),
         dt(trp.otherMethods()),
         dd(
@@ -418,7 +406,7 @@ final class PlanUi(helpers: Helpers)(style: PlanStyle, contactEmail: EmailAddres
       .css("bits.plan")
       .append(stripeScript)
       .js(esmInitObj("bits.plan", Json.obj("stripePublicKey" -> stripePublicKey)))
-      .csp(paymentCsp):
+      .csp(_.withPayments):
         main(cls := "box box-pad plan")(
           boxTop(
             h1(
@@ -475,10 +463,9 @@ final class PlanUi(helpers: Helpers)(style: PlanStyle, contactEmail: EmailAddres
                           else "0.01"
                         },
                         name := "amount",
-                        value := {
+                        value :=
                           (info.subscription.item.price.currency == pricing.currency)
                             .so(info.subscription.item.price.money.amount.toString)
-                        }
                       ),
                       submitButton(cls := "button")(trans.site.apply()),
                       a(dataForm := "switch")(trans.site.cancel())
@@ -531,7 +518,7 @@ final class PlanUi(helpers: Helpers)(style: PlanStyle, contactEmail: EmailAddres
               tr(
                 th("Stripe"),
                 td:
-                  a(href := "https://billing.stripe.com/p/login/fZefZ2dCK9zq7Ty6oo"):
+                  a(href := stripeBillingPortal):
                     trp.stripeManageSub()
               ),
               tr(
@@ -541,10 +528,3 @@ final class PlanUi(helpers: Helpers)(style: PlanStyle, contactEmail: EmailAddres
             )
           )
         )
-
-  private def paymentCsp: Update[ContentSecurityPolicy] = csp =>
-    csp.copy(
-      connectSrc = "https://*.stripe.com" :: "https://*.paypal.com" :: csp.connectSrc,
-      scriptSrc = "https://*.stripe.com" :: "https://*.paypal.com" :: csp.scriptSrc,
-      frameSrc = "https://*.stripe.com" :: "https://*.paypal.com" :: csp.frameSrc
-    )

@@ -7,9 +7,9 @@ import lila.app.UiEnv.{ *, given }
 import lila.core.net.IpAddress
 import lila.core.security.FingerHash
 import lila.mod.IpRender.RenderIp
+import lila.mod.ModUserSearchResult
 import lila.security.IpTrust
 import lila.user.WithPerfsAndEmails
-import lila.mod.ModUserSearchResult
 
 object search:
 
@@ -81,7 +81,7 @@ object search:
       users: List[lila.user.WithPerfsAndEmails],
       data: IpTrust.IpData,
       blocked: Boolean
-  )(using ctx: Context, renderIp: RenderIp) =
+  )(using Context, Me)(using renderIp: RenderIp) =
     Page("IP address")
       .css("mod.misc")
       .js(Esm("mod.search")):
@@ -90,20 +90,7 @@ object search:
           div(cls := "mod-search page-menu__content box")(
             boxTop(
               h1("IP address: ", renderIp(address)),
-              if isGranted(_.Admin) then
-                postForm(
-                  cls := "box__top__actions",
-                  action := routes.Mod.singleIpBan(!blocked, address.value)
-                )(
-                  submitButton(
-                    cls := List(
-                      "button text" -> true,
-                      "active" -> blocked
-                    )
-                  )(if blocked then "Banned" else "Ban this IP")
-                )
-              else if blocked then div(cls := "banned")("BANNED")
-              else emptyFrag
+              blocked.option(div(cls := "banned")("BLOCKED"))
             ),
             div(cls := "mod-search__ip-data box__pad")(
               p(
@@ -112,7 +99,7 @@ object search:
                 data.proxy.toString
               )
             ),
-            userTable(users)
+            userTable(users, showUsernames = Granter(_.ViewIP))
           )
         )
 

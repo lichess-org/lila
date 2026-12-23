@@ -1,29 +1,28 @@
 package lila.common
 
+import play.api.http.HeaderNames
+import play.api.libs.typedmap.TypedKey
+import play.api.routing.Router
+import scalalib.net.{ Bearer, UserAgent }
+
 import scala.util.matching.Regex
 
-import play.api.http.HeaderNames
-import play.api.mvc.RequestHeader
-import play.api.routing.Router
-import scalalib.net.{ UserAgent, Crawler, Bearer }
-
 import lila.common.Form.trueish
+import lila.core.data.UntypedFormRequest
 import lila.core.net.*
 
 object HTTPRequest:
 
-  def isXhr(req: RequestHeader): Boolean =
+  def isXhr(req: Req): Boolean =
     req.headers.get("X-Requested-With").contains("XMLHttpRequest")
 
-  def isSynchronousHttp(req: RequestHeader) = !isXhr(req)
+  def isSynchronousHttp(req: Req) = !isXhr(req)
 
-  def isSafe(req: RequestHeader) = req.method == "GET" || req.method == "HEAD" || req.method == "OPTIONS"
-  def isUnsafe(req: RequestHeader) = !isSafe(req)
+  def isSafe(req: Req) = req.method == "GET" || req.method == "HEAD" || req.method == "OPTIONS"
+  def isUnsafe(req: Req) = !isSafe(req)
 
-  def isRedirectable(req: RequestHeader) = isSynchronousHttp(req) && isSafe(req) && !isLichessMobile(req)
-
-  def isXhrFromEmbed(req: RequestHeader) =
-    isXhr(req) && referer(req).exists(_.contains(s"${req.host}/embed/"))
+  def isRedirectable(using req: Req) =
+    isSynchronousHttp(req) && isSafe(req) && !isLichessMobile
 
   private val appOrigins: List[Origin] = Origin.from:
     List(
@@ -32,19 +31,18 @@ object HTTPRequest:
       "http://localhost" // android/dev/flutter
     )
 
-  def appOrigin(req: RequestHeader): Option[Origin] =
+  def appOrigin(req: Req): Option[Origin] =
     origin(req).filter: reqOrigin =>
       appOrigins.exists: appOrigin =>
         reqOrigin == appOrigin || reqOrigin.value.startsWith(s"$appOrigin:")
 
-  def isApi(req: RequestHeader) = req.path.startsWith("/api/")
-  def isApiOrApp(req: RequestHeader) = isApi(req) || appOrigin(req).isDefined
+  def isApi(req: Req) = req.path.startsWith("/api/")
+  def isApiOrPgn(req: Req) = isApi(req) || req.path.endsWith(".pgn")
+  def isApiOrApp(req: Req) = isApiOrPgn(req) || appOrigin(req).isDefined
 
-  def isPrometheus(req: RequestHeader) = req.path.startsWith("/prometheus-metrics/")
+  def isAssets(req: Req) = req.path.startsWith("/assets/")
 
-  def isAssets(req: RequestHeader) = req.path.startsWith("/assets/")
-
-  def userAgent(req: RequestHeader): UserAgent =
+  def userAgent(req: Req): UserAgent =
     req.headers.get(HeaderNames.USER_AGENT).fold(UserAgent.zero)(UserAgent(_))
 
   val isChrome96Plus = UaMatcher("""Chrome/(?:\d{3,}|9[6-9])""")
@@ -52,11 +50,10 @@ object HTTPRequest:
   val isFirefox119Plus = UaMatcher("""Firefox/(?:119|1[2-9]\d)""")
   val isMobileBrowser = UaMatcher("""(?i)iphone|ipad|ipod|android.+mobile""")
   def isLichessMobile(ua: UserAgent): Boolean = ua.value.startsWith("Lichess Mobile/")
-  def isLichessMobile(req: RequestHeader): Boolean = isLichessMobile(userAgent(req))
+  def isLichessMobile(using req: Req): Boolean = isLichessMobile(userAgent(req))
   def isLichobile(ua: UserAgent): Boolean = ua.value.contains("Lichobile/")
-  def isLichobile(req: RequestHeader): Boolean = isLichobile(userAgent(req))
+  def isLichobile(using req: Req): Boolean = isLichobile(userAgent(req))
   def isAndroid = UaMatcher("Android")
-  def isLitools(req: RequestHeader) = userAgent(req) == UserAgent("litools")
   def lichessMobileVersion(ua: UserAgent): Option[LichessMobileVersion] =
     isLichessMobile(ua).so:
       for
@@ -68,110 +65,110 @@ object HTTPRequest:
           case _ => none
       yield version
 
-  def origin(req: RequestHeader): Option[Origin] = Origin.from(req.headers.get(HeaderNames.ORIGIN))
-  def referer(req: RequestHeader): Option[String] = req.headers.get(HeaderNames.REFERER)
+  def origin(req: Req): Option[Origin] = Origin.from(req.headers.get(HeaderNames.ORIGIN))
+  def referer(using req: Req): Option[String] = req.headers.get(HeaderNames.REFERER)
+  def cookieStr(using req: Req): Option[String] = req.headers.get(HeaderNames.COOKIE)
 
-  def ipAddress(req: RequestHeader): IpAddress =
-    IpAddress.unchecked(ipAddressStr(req))
+  def ipAddress(req: Req): IpAddress =
+    lila.core.net.ipAddress.unchecked(ipAddressStr(req))
 
-  def ipAddressStr(req: RequestHeader): String =
+  private def ipAddressStr(req: Req): String =
     // chain of trusted proxies, strip scope id
     req.remoteAddress.split(", ").last.split("%").head
 
-  def isCrawler(req: RequestHeader) = Crawler(crawlerMatcher(req))
+  def UaMatcher(rStr: String): Req => Boolean =
+    val pattern = rStr.r.pattern
+    (req: Req) => pattern.matcher(userAgent(req).value).find
 
-  private val crawlerMatcher = UaMatcher:
-    // spiders/crawlers
-    """Qwantbot|Googlebot|GoogleOther|AdsBot|Google-Read-Aloud|bingbot|BingPreview|facebookexternalhit|meta-externalagent|SemrushBot|AhrefsBot|PetalBot|Applebot|YandexBot|YandexAdNet|YandexImages|Twitterbot|Bluesky|Baiduspider|Amazonbot|Bytespider|yacybot|ImagesiftBot|ChatGLM-Spider|YisouSpider|Yeti/|DataForSeoBot|ChatGPT|openai.com|anthropic.com|TikTokSpider|MJ12bot""" +
-      // apps and servers that load previews
-      """|Discordbot|WhatsApp""" +
-      // http libs
-      """|HeadlessChrome|okhttp|axios|undici|wget|curl|python-requests|aiohttp|commons-httpclient|python-urllib|python-httpx|Nessus|imroc/req"""
-
-  def isImagePreviewCrawler(req: RequestHeader) = Crawler(imagePreviewCrawlerMatcher(req))
-
-  private val imagePreviewCrawlerMatcher = UaMatcher:
-    """BingPreview|Discordbot|WhatsApp"""
-
-  final class UaMatcher(rStr: String):
-    private val pattern = rStr.r.pattern
-    def apply(req: RequestHeader): Boolean = pattern.matcher(userAgent(req).value).find
-
-  def uaMatches(req: RequestHeader, regex: Regex): Boolean = regex.find(userAgent(req).value)
-
-  def isFishnet(req: RequestHeader) = req.path.startsWith("/fishnet/")
-
-  def isHuman(req: RequestHeader) = isCrawler(req).no && !isFishnet(req)
+  def uaMatches(req: Req, regex: Regex): Boolean = regex.find(userAgent(req).value)
 
   private val fileExtensionRegex = """\.(?<!^\.)[a-zA-Z0-9]{2,4}$""".r
 
-  def hasFileExtension(req: RequestHeader) = fileExtensionRegex.find(req.path)
+  def hasFileExtension(req: Req) = fileExtensionRegex.find(req.path)
 
-  def print(req: RequestHeader) = s"${printReq(req)} ${printClient(req)}"
+  def print(using req: Req) = s"${printReq(req)} ${printClient}"
 
-  def printReq(req: RequestHeader) = s"${req.method} ${req.domain}${req.uri}"
+  def printReq(req: Req) = s"${req.method} ${req.domain}${req.uri}"
 
-  def printClient(req: RequestHeader) =
-    s"${ipAddress(req)} origin:${origin(req).so(_.value)} referer:${~referer(req)} ua:${userAgent(req)}"
+  def printClient(using req: Req) =
+    s"${ipAddressStr(req)} origin:${origin(req).so(_.value)} referer:${~referer} ua:${userAgent(req)}"
 
-  def printReqAndClient(req: RequestHeader) = s"${printReq(req)} ${printClient(req)}"
-
-  def bearer(req: RequestHeader): Option[Bearer] = for
+  def bearer(using req: Req): Option[(Bearer, Option[String])] = for
     authorization <- req.headers.get(HeaderNames.AUTHORIZATION)
     prefix = "Bearer "
     if authorization.startsWith(prefix)
-  yield Bearer(authorization.stripPrefix(prefix))
+    raw = authorization.stripPrefix(prefix)
+  yield raw.split(':') match
+    case Array(bearer, sign) => Bearer(bearer) -> sign.some
+    case _ => (Bearer(raw), none)
 
-  def isOAuth(req: RequestHeader) = bearer(req).isDefined
+  def accepts(req: Req): Option[String] = req.headers.get(HeaderNames.ACCEPT)
+  def acceptsNdJson(req: Req) = accepts(req) contains "application/x-ndjson"
+  def acceptsJson(req: Req) = accepts(req).exists: a =>
+    a == "application/web.lichess+json" ||
+      a.startsWith("application/json") ||
+      a.startsWith("application/vnd.lichess.v")
+  def acceptsCsv(req: Req) = accepts(req) contains "text/csv"
+  def isEventSource(req: Req): Boolean = accepts(req) contains "text/event-stream"
 
-  private val webXhrAccepts = "application/web.lichess+json"
-  def startsWithLichobileAccepts(a: String) = a.startsWith("application/vnd.lichess.v")
-  def accepts(req: RequestHeader): Option[String] = req.headers.get(HeaderNames.ACCEPT)
-  def acceptsNdJson(req: RequestHeader) = accepts(req) contains "application/x-ndjson"
-  def acceptsJson(req: RequestHeader) = accepts(req).exists: a =>
-    a == webXhrAccepts || a.startsWith("application/json") || startsWithLichobileAccepts(a)
-  def acceptsCsv(req: RequestHeader) = accepts(req) contains "text/csv"
-  def isEventSource(req: RequestHeader): Boolean = accepts(req) contains "text/event-stream"
-  def isProgrammatic(req: RequestHeader) =
-    !isSynchronousHttp(req) || isFishnet(req) || isApi(req) || isPrometheus(req) ||
-      accepts(req).exists(startsWithLichobileAccepts)
-
-  def actionName(req: RequestHeader): String =
+  def actionName(req: Req): String =
     req.attrs.get(Router.Attrs.ActionName).getOrElse("NoHandler")
 
   private val LichobileVersionHeaderPattern = """application/vnd\.lichess\.v(\d++)\+json""".r
 
-  def apiVersion(req: RequestHeader): Option[ApiVersion] =
+  def apiVersion(req: Req): Option[ApiVersion] =
     accepts(req).flatMap:
       case LichobileVersionHeaderPattern(v) => ApiVersion.from(v.toIntOption)
       case _ => none
 
-  def clientName(req: RequestHeader) =
-    // lichobile sends XHR headers
-    if isXhr(req) then apiVersion(req).fold("xhr")(v => s"lichobile/$v")
-    else if isLichessMobile(req) then "mobile"
-    else if isCrawler(req).yes then "crawler"
-    else "browser"
-
-  def queryStringGet(name: String)(using req: RequestHeader): Option[String] =
+  def queryStringGet(name: String)(using req: Req): Option[String] =
     req.queryString.get(name).flatMap(_.headOption).filter(_.nonEmpty)
 
-  def queryStringBool(name: String)(using req: RequestHeader): Boolean =
+  def queryStringBool(name: String)(using Req): Boolean =
     queryStringGet(name).exists(trueish)
 
-  def queryStringBoolOpt(name: String)(using req: RequestHeader): Option[Boolean] =
+  def queryStringBoolOpt(name: String)(using Req): Option[Boolean] =
     queryStringGet(name).map(trueish)
 
-  def queryStringGetAs[A](name: String)(using req: RequestHeader, sr: SameRuntime[String, A]): Option[A] =
+  def queryStringGetAs[A](name: String)(using req: Req, sr: SameRuntime[String, A]): Option[A] =
     queryStringGet(name).map(sr.apply)
 
-  def looksLikeLichessBot(req: RequestHeader) =
-    val ua = userAgent(req).value
-    ua.startsWith("lichess-bot/") || ua.startsWith("maia-bot/")
+  def fromFormOrQuery(name: String)(using req: UntypedFormRequest): Option[String] =
+    req.body.get(name).flatMap(_.headOption).filter(_.nonEmpty).orElse(queryStringGet(name))
+
+  def validColor(name: String = "color")(using Req): Either[String, Option[Color]] =
+    queryStringGet(name).fold(Right(none))(n => Color.fromName(n).toRight("Invalid color").map(_.some))
 
   // this header is set by our nginx config, based on the nginx whitelist file.
-  def nginxWhitelist(req: RequestHeader) =
-    req.headers.get("X-Ip-Tier").flatMap(_.toIntOption).exists(_ > 1)
+  def ipTier(req: Req) = IpTier:
+    req.headers.get("X-Ip-Tier").exists(_ != "1")
 
-  def isKid(req: RequestHeader) =
+  def isKid(req: Req) =
     req.headers.get("X-Lichess-KidMode").exists(trueish)
+
+  def asn(req: Req): Option[ASN] =
+    ASN.from(req.headers.get("X-ASN").flatMap(_.toIntOption))
+
+  def continent(req: Req): Option[Continent] =
+    req.headers.get("X-Continent").flatMap(Continent.byCode.get)
+
+  def country(using req: Req): Option[CountryCode] =
+    CountryCode.from(req.headers.get("X-Country"))
+
+enum ClientName:
+  case lichobile, xhr, mobile, crawler, browser, fishnet, playbot, unknown
+  def name = toString
+  def isCrawler = this == crawler
+  def isFishnet = this == fishnet
+  def isHuman = !isCrawler && !isFishnet && !isPlaybot
+  def isMobile = this == mobile
+  def isLichobile = this == lichobile
+  def isXhr = this == xhr
+  def isPlaybot = this == playbot
+
+object ClientName:
+
+  val reqAttr: TypedKey[ClientName] = TypedKey("ClientName")
+
+  def apply(req: Req): ClientName =
+    req.attrs.get(reqAttr).getOrElse(unknown)

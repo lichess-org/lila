@@ -2,11 +2,11 @@ package lila.game
 
 import scalalib.SecureRandom
 
+import lila.common.BatchProvider
 import lila.core.game.{ Game, NewGame }
 import lila.core.id.GameId
-import lila.common.BatchProvider
-import lila.mon.extensions.*
 import lila.db.dsl.{ *, given }
+import lila.mon.extensions.*
 
 final class IdGenerator(gameRepo: GameRepo)(using Executor, Scheduler) extends lila.core.game.IdGenerator:
 
@@ -18,9 +18,8 @@ final class IdGenerator(gameRepo: GameRepo)(using Executor, Scheduler) extends l
       // due to `games` calling `game` which calls `batchProvider.one`
       val ids = List.fill(512)(uncheckedGame).distinct
       gameRepo.coll
-        .distinctEasy[GameId, List]("_id", $inIds(ids), _.sec)
-        .monValue: collisions =>
-          lila.mon.game.idGenerator(collisions.size)
+        .distinctEasy[GameId, List]("_id", inIds(ids), _.sec)
+        .mon(lila.mon.game.idGenerator)
         .map:
           case Nil => ids
           case collisions => ids.filterNot(collisions.contains)
@@ -34,11 +33,9 @@ final class IdGenerator(gameRepo: GameRepo)(using Executor, Scheduler) extends l
     else
       val ids = Set.fill(nb)(uncheckedGame)
       gameRepo.coll
-        .distinctEasy[GameId, Set]("_id", $inIds(ids))
-        .monValue: collisions =>
-          lila.mon.game.idGenerator(collisions.size)
+        .distinctEasy[GameId, Set]("_id", inIds(ids))
         .flatMap: collisions =>
-          games(collisions.size).dmap { _ ++ (ids.diff(collisions)) }
+          games(collisions.size).dmap(_ ++ (ids.diff(collisions)))
         .map(_.toList)
 
   def withUniqueId(sloppy: NewGame): Fu[Game] =
@@ -52,5 +49,5 @@ object IdGenerator:
   def player(color: Color): GamePlayerId =
     // Trick to avoid collisions between player ids in the same game.
     val suffixChars = color.fold(whiteSuffixChars, blackSuffixChars)
-    val suffix = suffixChars(SecureRandom.nextInt(suffixChars.length))
+    val suffix = suffixChars(~SecureRandom.nextInt(suffixChars.length))
     GamePlayerId(SecureRandom.nextString(GamePlayerId.size - 1) + suffix)

@@ -1,15 +1,19 @@
-import play.sbt.PlayImport._
-import sbt._, Keys._
+import sbt.*, Keys.*
 
-object BuildSettings {
+object BuildSettings:
 
-  import Dependencies._
+  import Dependencies.*
 
   val lilaVersion = "4.0"
-  val globalScalaVersion = "3.8.3"
+  val globalScalaVersion = "3.10.1"
 
   def buildSettings =
-    Defaults.coreDefaultSettings ++ Seq(
+    // NB: do NOT prepend Defaults.coreDefaultSettings here. Under sbt 2.0 those base settings are
+    // already applied to every project automatically, and re-adding them forces the legacy flat
+    // `target` layout (crossTarget = <proj>/target) instead of sbt 2.0's `target/out/...`. That
+    // legacy layout places compile/package outputs outside the cache root, so sbt 2.0 floods the
+    // log with "Cannot cache task because its output files are outside the output directory".
+    Seq(
       resolvers ++= Seq(jitpack, lilaMaven, sonashots, Resolver.sonatypeCentralSnapshots),
       scalaVersion := globalScalaVersion,
       scalacOptions ++= compilerOptions,
@@ -22,7 +26,7 @@ object BuildSettings {
     )
 
   lazy val defaultLibs: Seq[ModuleID] =
-    akka.bundle ++ macwire.bundle ++ scalalib.bundle ++ Seq(
+    pekko.bundle ++ macwire.bundle ++ scalalib.bundle ++ Seq(
       cats,
       alleycats,
       play.api,
@@ -37,7 +41,7 @@ object BuildSettings {
       libs: Seq[ModuleID]
   ) =
     Project(name, file("modules/" + name))
-      .dependsOn(deps: _*)
+      .dependsOn(deps*)
       .settings(
         libraryDependencies ++= defaultLibs ++ libs,
         buildSettings,
@@ -45,19 +49,19 @@ object BuildSettings {
       )
 
   val compilerOptions = Seq(
-    "-Ybackend-parallelism:16", // https://github.com/scala/scala3/pull/15392
-    // "-nowarn", // during migration
-    // "-rewrite",
-    // "-source:3.7-migration",
-    "-indent",
+    // "-Ybackend-parallelism:16", // https://github.com/scala/scala3/pull/15392
     // "-explaintypes",
     // "-explain-cyclic",
+    "-indent",
     "-feature",
     "-language:postfixOps",
     "-language:implicitConversions",
     "-release:21",
     "-Wimplausible-patterns",
-    "-Wunused:all"
+    "-Wunused:all",
+    "-Wunused:imports",
+    "-Wconf:msg=method ArrowAssoc in object Predef is deprecated:silent",
+    "-Wconf:msg=class ArrowAssoc is deprecated:silent"
     // "-Yprofile-enabled",
     // "-Yprofile-trace:compiler.trace"
   )
@@ -68,4 +72,3 @@ object BuildSettings {
   )
 
   def projectToRef(p: Project): ProjectReference = LocalProject(p.id)
-}

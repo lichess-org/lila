@@ -1,36 +1,69 @@
 // no side effects allowed due to re-export by index.ts
 
-import type { Rules } from 'chessops';
+import { isStandardMaterial } from 'chessops/chess';
 import { lichessRules } from 'chessops/compat';
 import { parseFen } from 'chessops/fen';
+import { type Rules } from 'chessops/types';
 import { setupPosition } from 'chessops/variant';
 
 import { clamp } from '@/algo';
-import { throttle } from '@/async';
-import { storedIntProp, storage } from '@/storage';
-import type { LocalEval, PvData } from '@/tree/types';
+import { throttleWithFlush } from '@/async';
+import { isTouchDevice } from '@/device';
+import { pubsub } from '@/pubsub';
+import { storedIntProp, storedStringProp, storage, storedMap } from '@/storage';
+import type { ClientEval, LocalEval, TreePath } from '@/tree/types';
 
 import { prop, type Prop, type Toggle, toggle } from '../index';
 import { Engines } from './engines/engines';
 import {
   type CevalOpts,
   type CevalEngine,
+  type EvalMeta,
   type Work,
   type Step,
   type Hovering,
   type PvBoard,
-  type Started,
   type Search,
+  type CustomSearch,
+  type EngineInfo,
   CevalState,
 } from './types';
-import { sanIrreversible, showEngineError, fewerCores } from './util';
+import { sanIrreversible, showEngineError, disableLeakyAtomicsWaitAsync } from './util';
 import { povChances } from './winningChances';
 
-export default class CevalCtrl {
-  opts: CevalOpts;
+interface SearchInfo {
+  search: Search;
+  engine: EngineInfo;
+  threads: number;
+  hashSize: number;
+}
+
+interface StartedState {
+  path: TreePath;
+  steps: Step[];
+  gameId?: string;
+  threatMode: boolean;
+  info: SearchInfo;
+}
+
+type WorkingState = {
+  started: StartedState;
+  fen?: string;
+  emit: CevalOpts['emit'];
+  background: boolean;
+  movetime: number | false;
+  dontStop: boolean;
+};
+
+type ThreadCount = number;
+type NodesPerSecond = number;
+
+export class CevalCtrl {
   rules: Rules;
+  nonStandardMaterial: boolean;
   analysable: boolean;
   engines: Engines;
+  storedEngine: Prop<string>;
   storedPv: Prop<number> = storedIntProp('ceval.multipv', 1);
   storedMovetime: Prop<number> = storedIntProp('ceval.search-ms', 8000); // may be 'Infinity'
   download?: { bytes: number; total: number };
@@ -38,92 +71,288 @@ export default class CevalCtrl {
   pvBoard: Prop<PvBoard | null> = prop<PvBoard | null>(null);
   isDeeper: Toggle = toggle(false);
   curEval: LocalEval | null = null;
-  lastStarted: Started | false = false;
+  lastStarted?: StartedState;
   showEnginePrefs: Toggle = toggle(false);
+  wasUnloadedByAnotherWindow = false;
+  private unloadedState = CevalState.Initial;
+  private readonly performanceMap = storedMap<Record<ThreadCount, NodesPerSecond[]>>(
+    'ceval.perf',
+    12,
+    () => ({}),
+  );
+  private worker?: CevalEngine;
 
-  private worker: CevalEngine | undefined;
+  constructor(public opts: CevalOpts) {
+    disableLeakyAtomicsWaitAsync();
 
-  constructor(opts: CevalOpts) {
-    this.init(opts);
     this.engines = new Engines(this);
+    this.storedEngine = storedStringProp(`ceval.engine.${opts.variant.key}`, '');
+    this.init();
 
     // another tab has started ceval, we should stop:
-    storage.make('ceval.disable').listen(() => {
-      this.stop();
-      this.worker?.destroy();
-      this.worker = undefined; // release memory
-      this.opts.redraw();
+    storage.make('ceval.fen').listen(this.stopFromOtherTab);
+    storage.make('ceval.pullThePlug').listen(this.stopFromOtherTab);
+
+    document.addEventListener('visibilitychange', () => {
+      if (
+        this.engines.external() ||
+        this.curEval?.bestmove ||
+        !this.lastStarted ||
+        !this.analysable ||
+        this.isBackground ||
+        !isTouchDevice()
+      ) {
+        return;
+      }
+      if (document.hidden) this.worker?.stop();
+      else this.doStart(this.lastStarted);
     });
   }
 
-  setOpts(opts: Partial<CevalOpts>): void {
-    this.init({ ...this.opts, ...opts });
-  }
-
-  init(opts: CevalOpts): void {
-    this.opts = opts;
+  init(opts?: CevalOpts): void {
+    if (opts) this.opts = opts;
+    this.reset();
     this.rules = lichessRules(this.opts.variant.key);
+    const pos = this.opts.initialFen
+      ? parseFen(this.opts.initialFen).chain(x => setupPosition(this.rules, x))
+      : undefined;
+    this.nonStandardMaterial =
+      this.rules === 'chess' &&
+      !!pos?.unwrap(
+        pos => !isStandardMaterial(pos),
+        () => false,
+      );
     this.analysable =
-      !this.opts.initialFen ||
-      parseFen(this.opts.initialFen).chain(setup => setupPosition(this.rules, setup)).isOk;
-    if (this.worker?.getInfo().id !== this.engines?.activate()?.id) {
-      this.worker?.destroy();
-      this.worker = undefined;
-      this.lastStarted = false;
-    }
+      !pos?.isErr &&
+      !!this.engines.getEngine({ rules: this.rules, nonStandardMaterial: this.nonStandardMaterial });
+    this.engines.setActive(this.opts.custom?.engine?.id ?? this.storedEngine());
+    if (this.worker?.getInfo().id !== this.engines.active()?.id) this.unload();
   }
-
-  resume(work?: Work): void {
-    try {
-      this.worker ??= this.engines.make({ variant: this.opts.variant.key });
-      if (work) this.worker.start(work);
-    } catch (e) {
-      alert((e as Error).message);
-    }
-  }
-
-  onEmit: (ev: LocalEval, work: Work) => void = throttle(200, (ev: LocalEval, work: Work) => {
-    this.sortPvsInPlace(ev.pvs, work.ply % 2 === (work.threatMode ? 1 : 0) ? 'white' : 'black');
-    this.curEval = ev;
-    this.opts.emit(ev, work);
-    if (ev.fen !== this.lastEmitFen) {
-      // amnesty while auto disable not processed
-      this.lastEmitFen = ev.fen;
-      storage.fire('ceval.fen', ev.fen);
-    }
-    if (!this.lastStarted || this.isDeeper() || this.isInfinite || work.threatMode) return;
-    const showingNode = this.lastStarted.steps[this.lastStarted.steps.length - 1];
-    const byMovetime = 'movetime' in this.search.by && this.search.by.movetime;
-    if (byMovetime && showingNode.ceval?.cloud && ev.millis > 500 && !this.engines.external) {
-      const targetNodes = showingNode.ceval.nodes;
-      const likelyNodes = Math.round((byMovetime * ev.nodes) / ev.millis);
-
-      if (likelyNodes < targetNodes) this.stop();
-    }
-  });
 
   available(): boolean {
-    return this.analysable;
+    return (this.isBackground || !(document.hidden && isTouchDevice())) && this.analysable;
   }
 
-  private readonly doStart = (s: Started) => {
-    if (document.hidden) {
-      this.lastStarted = s;
-      return;
-    }
-    const step = s.steps[s.steps.length - 1];
-    if (
+  goDeeper = (): void => {
+    if (!this.lastStarted) return;
+    this.isDeeper(true);
+    this.doStart(this.lastStarted);
+  };
+
+  reset = (): void => {
+    this.worker?.stop();
+    this.unloadedState = CevalState.Initial;
+    this.wasUnloadedByAnotherWindow = false;
+    this.curEval = null;
+    this.lastStarted = undefined;
+    this.download = undefined;
+  };
+
+  start = (path: string, steps: Step[], threatMode = false, gameId?: string): boolean => {
+    if (!this.available() || this.wasUnloadedByAnotherWindow) return false;
+    this.isDeeper(false);
+    this.doStart({ path, steps, gameId, threatMode, info: this.info()! });
+    return true;
+  };
+
+  stopWorker = (): void => {
+    this.worker?.stop();
+  };
+
+  setThreads = (threads: number): void => storage.set('ceval.threads', threads.toString());
+
+  info(customSearch?: CustomSearch): SearchInfo | undefined {
+    const searchOverrides = customSearch?.search?.();
+    const engine = this.engines.getEngine({ id: customSearch?.engine?.id });
+    if (!engine) return undefined;
+    const maxTime =
+      (searchOverrides && 'maxMovetime' in searchOverrides && searchOverrides.maxMovetime) ||
+      engine.maxMovetime;
+    return {
+      engine,
+      threads: clamp(
+        customSearch?.engine?.threads ?? (Number(storage.get('ceval.threads')) || this.recommendedThreads),
+        { min: engine.minThreads, max: engine.maxThreads },
+      ),
+      hashSize: clamp(customSearch?.engine?.hashSize ?? Number(storage.get('ceval.hash-size')), {
+        min: 16,
+        max: engine.maxHash,
+      }),
+      search:
+        searchOverrides && 'by' in searchOverrides
+          ? searchOverrides
+          : {
+              multiPv: clamp(this.storedPv(), { min: 0, max: searchOverrides?.maxMultiPv }),
+              by: { movetime: clamp(this.isDeeper() ? Infinity : this.storedMovetime(), { max: maxTime }) },
+            },
+    };
+  }
+
+  get search(): Search {
+    return this.info(this.opts.custom)?.search ?? { by: { movetime: 0 }, multiPv: 0 };
+  }
+
+  get recommendedThreads(): number {
+    return (
+      this.engines.external()?.maxThreads ??
+      clamp(navigator.hardwareConcurrency - (navigator.hardwareConcurrency % 2 ? 0 : 1), {
+        min: this.engines.active()?.minThreads ?? 1,
+        max: this.engines.active()?.maxThreads,
+      })
+    );
+  }
+
+  get isInfinite(): boolean {
+    return (
+      this.storedMovetime() === Number.POSITIVE_INFINITY &&
+      !Number.isFinite(this.engines.active()?.maxMovetime)
+    );
+  }
+
+  get state(): CevalState {
+    return this.worker?.getState() ?? this.unloadedState;
+  }
+
+  get canGoDeeper(): boolean {
+    return this.state !== CevalState.Computing && (this.opts.localEval?.()?.depth ?? 0) < 245;
+  }
+
+  get isComputing(): boolean {
+    return this.state === CevalState.Computing;
+  }
+
+  get isCacheable(): boolean {
+    return Boolean(this.engines.active()?.supportsCloudEval);
+  }
+
+  get engineVersion(): string | undefined {
+    return (this.engines.external() && this.worker?.version?.()) || this.engines.active()?.name;
+  }
+
+  get isBackground(): boolean {
+    return this.opts.custom?.canBackground === true;
+  }
+
+  get showingCloud(): boolean {
+    if (!this.lastStarted) return false;
+    const curr = this.lastStarted.steps[this.lastStarted.steps.length - 1];
+    return Boolean(curr.ceval?.cloud);
+  }
+
+  setHashSize = (hash: number): void => storage.set('ceval.hash-size', hash.toString());
+
+  selectEngine = (id: string): void => {
+    this.storedEngine(id);
+    this.engines.setActive(id);
+    this.opts.onSelectEngine?.();
+  };
+
+  private unload(): void {
+    this.worker?.stop();
+    this.worker?.destroy();
+    this.worker = undefined;
+  }
+
+  setPvBoard = (pvBoard: PvBoard | null): void => {
+    this.pvBoard(pvBoard);
+    this.opts.redraw();
+  };
+
+  engineFailed(msg: string): void {
+    if (msg.includes('Blocking on the main thread')) return; // mostly harmless
+    if (!this.opts.hideErrors) showEngineError(String(this.engines.active()?.name), msg);
+    this.reset();
+    this.unload();
+    this.unloadedState = CevalState.Failed;
+  }
+
+  isFinished(search: Search, step: Step, isThreat: boolean): boolean {
+    const ev = isThreat ? step.threat : step.ceval;
+    return (
       !this.isDeeper() &&
-      'movetime' in this.search.by &&
-      ((s.threatMode ? step.threat : step.ceval)?.millis ?? 0) >= this.search.by.movetime
-    ) {
-      this.lastStarted = s;
-      return;
+      'movetime' in search.by &&
+      !!ev &&
+      !ev.cloud &&
+      (ev.millis ?? 0) >= search.by.movetime &&
+      ev.pvs.length === Math.max(1, search.multiPv) &&
+      ev.engineId === this.engines.active()?.id
+    );
+  }
+
+  preferLatestEval(latest: ClientEval, stored: ClientEval | undefined): boolean {
+    // Some search is better than no search. Custom search is always preferred
+    if (!stored || Boolean(this.opts.custom?.search)) return true;
+
+    // If one has the correct multipv and the other doesn't, prefer the right multipv regardless of strength
+    const multipv = Math.max(1, this.search.multiPv);
+    if (stored.pvs.length === multipv && latest.pvs.length !== multipv) return false;
+    if (latest.pvs.length === multipv && stored.pvs.length !== multipv) return true;
+
+    // If the engine has changed and neither are cloud, prefer the latest eval regardless of strength
+    if (!stored.cloud && !latest.cloud && stored.engineId !== latest.engineId) return true;
+
+    // By user expectation when going deeper, the latest engine eval always wins regardless of strength
+    if (this.isDeeper() && !latest.cloud) return true;
+
+    // If engines match or one is cloud, the latest eval wins when its node count is equal or higher
+    return latest.nodes >= stored.nodes;
+  }
+
+  nodesPerSecond(engineId: string, threads: number): number | undefined {
+    const snapshots = this.performanceMap(engineId);
+    if (!snapshots) return undefined;
+
+    const average = (arr: number[]) => arr.reduce((a: number, b: number) => a + b, 0) / arr.length;
+
+    const perfs: number[] = [];
+    for (const thread in snapshots) {
+      perfs.push((average(snapshots[thread]) * threads) / Number(thread));
     }
+    return average(perfs);
+  }
+
+  private snapshotPerformance(ev: LocalEval) {
+    const { engine, threads } = this.info()!;
+    if (!engine || ev.depth > 24) return;
+
+    const snapshots = this.performanceMap(engine.id);
+    (snapshots[threads] ??= []).push(ev.nodes / (ev.millis / 1000));
+    snapshots[threads] = snapshots[threads].slice(-16);
+    this.performanceMap(engine.id, snapshots);
+  }
+
+  private letCloudWin(ev: LocalEval, movetime: number | false, started: StartedState) {
+    if (started.threatMode) return false;
+    const evNode = started.steps[started.steps.length - 1];
+    const { engine, threads } = started.info;
+    if (movetime && evNode.ceval?.cloud) {
+      const cloudNodes = evNode.ceval.nodes; // TODO node efficiency if cloud has engineId
+      const nodesPerSecond =
+        ev.millis > 500
+          ? Math.max(1, Math.round(ev.nodes / (ev.millis / 1000)))
+          : this.nodesPerSecond(engine.id, threads);
+      return nodesPerSecond && Math.round(nodesPerSecond * (movetime / 1000)) < cloudNodes;
+    }
+    return false;
+  }
+
+  private readonly stopFromOtherTab = (): void => {
+    if (this.isBackground || !this.worker) return;
+    this.unload();
+    this.wasUnloadedByAnotherWindow = true;
+    this.opts.redraw();
+  };
+
+  private readonly doStart = (s: StartedState) => {
+    this.lastStarted = s;
+    const step = s.steps[s.steps.length - 1];
+    const { search, threads, hashSize, engine } = this.info(this.opts.custom)!;
+    if (this.isFinished(search, step, s.threatMode)) return;
+
     const work: Work = {
-      variant: this.opts.variant.key,
-      threads: this.threads,
-      hashSize: this.hashSize,
+      variant: this.rules,
+      threads,
+      hashSize,
       gameId: s.gameId,
       stopRequested: false,
       initialFen: s.steps[0].fen,
@@ -131,15 +360,16 @@ export default class CevalCtrl {
       currentFen: step.fen,
       path: s.path,
       ply: step.ply,
-      search: this.search.by,
-      multiPv: this.search.multiPv,
+      search: search.by,
+      multiPv: search.multiPv,
       threatMode: s.threatMode,
-      emit: (ev: LocalEval) => this.onEmit(ev, work),
+      emit: this.makeThrottledEmitter(),
     };
-
     if (s.threatMode) {
-      const c = step.ply % 2 === 1 ? 'w' : 'b';
-      const fen = step.fen.replace(/ (w|b) /, ' ' + c + ' ');
+      const fields = step.fen.split(' ');
+      fields[1] = step.ply % 2 === 1 ? 'w' : 'b';
+      fields[3] = '-'; // no en passant square in threat mode
+      const fen = fields.join(' ');
       work.currentFen = fen;
       work.initialFen = fen;
     } else {
@@ -153,134 +383,52 @@ export default class CevalCtrl {
       }
     }
 
-    // Notify all other tabs to disable ceval.
-    storage.fire('ceval.disable');
-
-    this.resume(work);
-
-    this.lastStarted = s;
+    if (this.worker?.getInfo().id !== engine.id) this.unload();
+    this.worker ??= this.engines.makeEngine({
+      id: engine.id,
+      rules: this.rules,
+      nonStandardMaterial: this.nonStandardMaterial,
+    });
+    this.worker.start(work);
   };
 
-  goDeeper = (): void => {
-    if (!this.lastStarted) return;
-    this.isDeeper(true);
-    this.doStart(this.lastStarted);
-  };
+  private makeThrottledEmitter() {
+    // 'working' properties are bound for closure
+    const working: WorkingState = {
+      started: this.lastStarted!,
+      emit: this.opts.emit,
+      background: this.isBackground,
+      movetime: 'movetime' in this.search.by && this.search.by.movetime,
+      dontStop: Boolean(this.opts.custom || this.isDeeper() || this.isInfinite),
+    };
+    const emitter = throttleWithFlush(125, (ev: LocalEval, meta: EvalMeta) => {
+      this.curEval = ev;
+      if (working.movetime && ev.bestmove && ev.bestmove !== '(none)') {
+        ev.millis = Math.max(ev.millis, working.movetime);
+      }
+      this.snapshotPerformance(ev);
+      if (!working.fen) {
+        working.fen = ev.fen;
+        if (!working.background) storage.fire('ceval.fen', ev.fen); // will pause other tabs
+      }
+      const color = meta.ply % 2 === (meta.threatMode ? 1 : 0) ? 'white' : 'black';
+      ev.pvs.sort((a, b) => povChances(color, b) - povChances(color, a));
 
-  stop = (): void => {
-    this.worker?.stop();
-    this.download = undefined;
-  };
-
-  start = (path: string, steps: Step[], gameId: string | undefined, threatMode?: boolean): void => {
-    if (!this.available() || this.isPaused) return;
-    this.isDeeper(false);
-    this.doStart({ path, steps, gameId, threatMode: !!threatMode });
-  };
-
-  get state(): CevalState {
-    return this.worker?.getState() ?? CevalState.Initial;
+      if (!working.dontStop && this.letCloudWin(ev, working.movetime, working.started)) {
+        this.worker?.stop();
+      }
+      working.emit(ev, meta);
+    });
+    return (ev: LocalEval | undefined, meta: EvalMeta) => {
+      if (!ev) {
+        working.emit(undefined, meta); // report error
+      } else if (working.started === this.lastStarted && (!working.fen || working.fen === ev.fen)) {
+        pubsub.emit('analysis.eval', structuredClone(ev), meta);
+        if (ev.bestmove) emitter.flush(ev, meta);
+        else emitter(ev, meta);
+      } else {
+        emitter.clear();
+      }
+    };
   }
-
-  get search(): Search {
-    const custom = this.opts.custom?.search?.();
-    return custom && typeof custom !== 'number' // number puts a cap on movetime
-      ? custom
-      : {
-          multiPv: this.storedPv(),
-          by:
-            !this.opts.custom && (this.isDeeper() || this.isInfinite)
-              ? { depth: 99 }
-              : { movetime: Math.min(this.storedMovetime(), custom ?? 30 * 1000, this.engines.maxMovetime) },
-        };
-  }
-
-  get safeMovetime(): number {
-    return Math.min(this.storedMovetime(), this.engines.maxMovetime);
-  }
-
-  get isInfinite(): boolean {
-    return this.safeMovetime === Number.POSITIVE_INFINITY;
-  }
-
-  get canGoDeeper(): boolean {
-    return this.state !== CevalState.Computing && (this.curEval?.depth ?? 0) < 99;
-  }
-
-  get isComputing(): boolean {
-    return this.state === CevalState.Computing;
-  }
-
-  get isCacheable(): boolean {
-    return !!this.engines.active?.cloudEval;
-  }
-
-  get isPaused(): boolean {
-    return !this.worker && !!this.lastStarted; // another tab started ceval
-  }
-
-  get showingCloud(): boolean {
-    if (!this.lastStarted) return false;
-    const curr = this.lastStarted.steps[this.lastStarted.steps.length - 1];
-    return !!curr.ceval?.cloud;
-  }
-
-  setThreads = (threads: number): void => storage.set('ceval.threads', threads.toString());
-
-  get threads(): number {
-    const stored = storage.get('ceval.threads');
-    const desired = stored ? parseInt(stored) : this.recommendedThreads;
-    return clamp(desired, { min: this.engines.active?.minThreads ?? 1, max: this.maxThreads });
-  }
-
-  get recommendedThreads(): number {
-    return (
-      this.engines.external?.maxThreads ??
-      clamp(navigator.hardwareConcurrency - (navigator.hardwareConcurrency % 2 ? 0 : 1), {
-        min: this.engines.active?.minThreads ?? 1,
-        max: this.maxThreads,
-      })
-    );
-  }
-
-  get maxThreads(): number {
-    return (
-      this.engines.external?.maxThreads ??
-      (fewerCores()
-        ? Math.min(this.engines.active?.maxThreads ?? 32, navigator.hardwareConcurrency)
-        : (this.engines.active?.maxThreads ?? 32))
-    );
-  }
-
-  setHashSize = (hash: number): void => storage.set('ceval.hash-size', hash.toString());
-
-  get hashSize(): number {
-    const stored = storage.get('ceval.hash-size');
-    return Math.min(this.maxHash, stored ? parseInt(stored, 10) : 16);
-  }
-
-  get maxHash(): number {
-    return this.engines.active?.maxHash ?? 16;
-  }
-
-  selectEngine = (id: string): void => {
-    this.engines.select(id);
-    this.opts.onSelectEngine?.();
-  };
-
-  setPvBoard = (pvBoard: PvBoard | null): void => {
-    this.pvBoard(pvBoard);
-    this.opts.redraw();
-  };
-
-  engineFailed(msg: string): void {
-    if (msg.includes('Blocking on the main thread')) return; // mostly harmless
-    showEngineError(this.engines.active?.name ?? 'Engine', msg);
-    this.worker?.destroy();
-    this.worker = undefined;
-  }
-
-  private lastEmitFen: string | null = null;
-  private readonly sortPvsInPlace = (pvs: PvData[], color: Color) =>
-    pvs.sort((a, b) => povChances(color, b) - povChances(color, a));
 }

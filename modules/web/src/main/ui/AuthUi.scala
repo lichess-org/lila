@@ -3,6 +3,7 @@ package ui
 
 import play.api.data.Form
 
+import lila.core.misc.AuthCustomUi
 import lila.core.net.ValidReferrer
 import lila.core.security.TurnstilePublicConfig
 import lila.ui.*
@@ -14,16 +15,33 @@ final class AuthUi(helpers: Helpers):
   private def addReferrer(url: String)(using referrer: Option[ValidReferrer]): String =
     referrer.fold(url)(ref => addQueryParam(url, "referrer", ref.value))
 
-  private def logoAndName =
-    div(cls := "auth__brand")(
-      span(cls := "auth__brand__logo", aria.hidden := "true"),
-      span(cls := "auth__brand__name")("lichess.org")
+  private def logoOrConnection(using custom: Option[AuthCustomUi]) = custom match
+    case None =>
+      div(cls := "auth__brand")(
+        span(cls := "auth__brand__logo", aria.hidden := "true"),
+        span(cls := "auth__brand__name")("lichess.org")
+      )
+    case Some(c) =>
+      frag(customLogo(c), h2(cls := "oauth__connection__to-lichess")("Connect to lichess.org"))
+
+  def customLogo(c: AuthCustomUi) =
+    div(cls := "oauth__connection")(
+      img(
+        src := assetPath(c.imagePath),
+        alt := c.name,
+        cls := "oauth__connection__service"
+      ),
+      div(cls := "oauth__connection__between"):
+        iconTag(Icon.Checkmark)(cls := "oauth__connection__check")
+      ,
+      lila.web.ui.bits.logo
     )
 
   def login(form: Form[?], isRememberMe: Boolean = true)(using
       TurnstilePublicConfig,
       Option[ValidReferrer]
-  )(using ctx: Context) =
+  )(using ctx: Context, custom: Option[AuthCustomUi]) =
+    given Translate = oauthClientLanguage
     val blankedPasswordError = form.globalError.exists(_.messages.contains("blankedPassword"))
     Page(trans.site.signIn.txt())
       .js(esmInit("bits.auth", "login"))
@@ -31,7 +49,7 @@ final class AuthUi(helpers: Helpers):
       .csp(_.withTurnstile)
       .hrefLangs(lila.ui.LangPath(routes.Auth.login)):
         main(cls := "auth auth-login box box-pad")(
-          logoAndName,
+          logoOrConnection,
           authTabs("login"),
           postForm(
             cls := "form3",
@@ -58,16 +76,18 @@ final class AuthUi(helpers: Helpers):
               div(cls := "password-reset")(
                 a(href := routes.Auth.passwordReset)(trans.site.passwordReset())
               ),
-              div(cls := "login-remember form-check__container")(
-                form3.nativeCheckbox(
-                  "login-remember-me",
-                  "remember",
-                  checked = isRememberMe
-                ),
-                label(cls := "form-label", `for` := "login-remember-me")(
-                  trans.site.rememberMe()
+              if custom.isEmpty then
+                div(cls := "login-remember form-check__container")(
+                  form3.nativeCheckbox(
+                    "login-remember-me",
+                    "remember",
+                    checked = isRememberMe
+                  ),
+                  label(cls := "form-label", `for` := "login-remember-me")(
+                    trans.site.rememberMe()
+                  )
                 )
-              )
+              else form3.hidden("remember", isRememberMe)
             ),
             div(cls := "two-factor none")(
               form3.group(
@@ -83,7 +103,7 @@ final class AuthUi(helpers: Helpers):
               ),
               p(cls := "error none")("Invalid code.")
             ),
-            turnstile.widget(explicit = true),
+            turnstile.widget(hidden = true),
             turnstile.submit(trans.site.signIn())(testId("login-submit"))
           ),
           div(cls := "or-separator")(span(trans.site.orSeparator())),
@@ -93,8 +113,10 @@ final class AuthUi(helpers: Helpers):
         )
 
   def signup(form: Form[?], simple: Boolean)(using
-      ctx: Context
+      ctx: Context,
+      custom: Option[AuthCustomUi]
   )(using TurnstilePublicConfig, Option[ValidReferrer]) =
+    given Translate = oauthClientLanguage
     Page(trans.site.signUp.txt())
       .js(esmInit("bits.auth", "signup"))
       .js(fingerprintTag)
@@ -107,13 +129,12 @@ final class AuthUi(helpers: Helpers):
             "auth-signup--simple" -> simple
           )
         )(
-          logoAndName,
+          logoOrConnection,
           authTabs("signup"),
           postForm(
             id := "signup-form",
             cls := "form3",
-            action := addReferrer(routes.Auth.signupPost.url),
-            autocomplete := "off"
+            action := addReferrer(routes.Auth.signupPost.url)
           )(
             authGlobalError(form),
             form3.group(
@@ -147,7 +168,7 @@ final class AuthUi(helpers: Helpers):
               help = simple.not.option(trans.site.signupEmailPromise())
             ): f =>
               div(cls := "text-wrapper")(
-                form3.input(f, typ = "email")(required),
+                form3.input(f, typ = "email")(required, autocomplete := "email"),
                 clearFieldButton
               ),
             input(id := "signup-fp-input", name := "fp", tpe := "hidden"),
@@ -168,7 +189,7 @@ final class AuthUi(helpers: Helpers):
               )
             ,
             agreement(form("agreement"), form.errors.exists(_.key.startsWith("agreement."))),
-            simple.not.option(turnstile.widget(explicit = true)),
+            simple.not.option(turnstile.widget(hidden = true)),
             turnstile.submit(trans.site.signUp()),
             simple.option(small(cls := "form-help")(tosLink))
           )
@@ -240,10 +261,10 @@ final class AuthUi(helpers: Helpers):
     Page(trans.site.signUp.txt())
       .css("bits.email-confirm"):
         main(cls := "page-small box box-pad signup-confirm")(
-          h1(iconFlair(Flair("activity.party-popper")), trans.onboarding.welcomeToLichess()),
+          h1(iconFlair(Flair("activity.party-popper")), trans.onboarding.welcomeToLichessX(user.username)),
           postForm(action := addReferrer(routes.Auth.signupConfirmEmailPost(token).url)):
             submitButton(cls := "button button-fat button-no-upper")(
-              trans.onboarding.logInAsUsername(user.username)
+              trans.onboarding.verifyYourAccount()
             )
         )
 
@@ -268,7 +289,7 @@ final class AuthUi(helpers: Helpers):
           )
         )
 
-  def passwordResetSent(email: String)(using Context) =
+  def passwordResetSent(email: EmailAddress)(using Context) =
     Page(trans.site.passwordReset.txt()).css("bits.auth"):
       main(cls := "page-small box box-pad")(
         boxTop(h1(cls := "is-green text", dataIcon := Icon.Checkmark)(trans.site.checkYourEmail())),
@@ -314,17 +335,17 @@ final class AuthUi(helpers: Helpers):
         )
 
   def magicLink(form: Form[?], fail: Boolean)(using Context, TurnstilePublicConfig, Option[ValidReferrer]) =
-    Page("Log in by email")
+    Page(trans.site.logInByEmail.txt())
       .css("bits.auth")
       .csp(_.withTurnstile):
         main(cls := "auth auth-signup box box-pad")(
           boxTop(
             h1(
               fail.option(iconTag(Icon.X)(cls := "is-red")),
-              "Log in by email"
+              trans.site.logInByEmail()
             )
           ),
-          p("We will send you an email containing a link to log you in."),
+          p(trans.site.emailLoginInstructions()),
           postForm(cls := "form3", action := addReferrer(routes.Auth.magicLinkApply.url))(
             form3.group(form("email"), trans.site.email())(
               form3.input(_, typ = "email")(autofocus, required, autocomplete := "email")
@@ -377,7 +398,7 @@ final class AuthUi(helpers: Helpers):
         )
       )
 
-  private def authTabs(active: String)(using Context, Option[ValidReferrer]) =
+  private def authTabs(active: String)(using Context, Translate, Option[ValidReferrer]) =
     div(cls := "auth-tabs")(
       a(href := addReferrer(langHref(routes.Auth.login)), cls := (active == "login").option("active"))(
         trans.site.signIn()
@@ -388,7 +409,7 @@ final class AuthUi(helpers: Helpers):
     )
 
   private def agreement(form: play.api.data.Field, error: Boolean)(using Context) =
-    div(cls := "agreement")(
+    div(cls := "form-group agreement")(
       error.option(p:
         strong(cls := "error"):
           "You must agree to the Lichess policies listed below:"),
@@ -405,7 +426,9 @@ final class AuthUi(helpers: Helpers):
   private def authGlobalError(form: Form[?])(using Translate): Option[Frag] =
     form.globalError.map: err =>
       div(cls := "form-group is-invalid auth-global-error")(
-        span(cls := "text", dataIcon := Icon.CautionCircle)(transKey(trans(err.message), err.args))
+        span(cls := "text", dataIcon := Icon.CautionCircle)(
+          transKey(trans.unchecked(err.message), err.args)
+        )
       )
 
   private def clearFieldButton(using Context) =
@@ -417,3 +440,7 @@ final class AuthUi(helpers: Helpers):
       aria.label := trans.site.clearField.txt(),
       tabindex := -1
     )
+
+  private def oauthClientLanguage(using orig: Translate, custom: Option[AuthCustomUi]): Translate =
+    custom.fold(orig): c =>
+      orig.translator.to(c.lang)

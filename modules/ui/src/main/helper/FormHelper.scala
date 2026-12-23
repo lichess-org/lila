@@ -1,11 +1,13 @@
 package lila.ui
 
 import play.api.data.*
-import scala.util.Try
 import play.api.i18n.Lang
 import scalalib.data.SimpleMemo
-import lila.ui.ScalatagsTemplate.*
+
+import scala.util.Try
+
 import lila.core.security.TurnstilePublicConfig
+import lila.ui.ScalatagsTemplate.*
 
 trait FormHelper:
   self: I18nHelper & AssetHelper =>
@@ -19,7 +21,7 @@ trait FormHelper:
   def errMsg(form: Form[?])(using Translate): Seq[Tag] = errMsg(form.errors)
 
   def errMsg(error: FormError)(using Translate): Tag =
-    p(cls := "error")(transKey(trans(error.message), error.args))
+    p(cls := "error")(transKey(trans.unchecked(error.message), error.args))
 
   def errMsg(errors: Seq[FormError])(using Translate): Seq[Tag] =
     errors.map(errMsg)
@@ -36,31 +38,11 @@ trait FormHelper:
   val submitButton = button(tpe := "submit")
 
   def markdownIsAvailable(using Translate): Frag =
-    trans.site.markdownIsAvailable:
+    trans.site.youCanFormatTextUsing:
       a(
         href := "https://www.markdownguide.org/cheat-sheet/",
         targetBlank
       )("Markdown")
-
-  def checkboxes[V](
-      field: play.api.data.Field,
-      options: Iterable[(V, String)],
-      checked: Set[V],
-      prefix: String = "op"
-  ) = st.group(cls := "radio"):
-    options.map { v =>
-      val id = s"${field.id}_${v._1}"
-      div(
-        st.input(
-          st.id := s"$prefix$id",
-          checked(v._1).option(st.checked),
-          tpe := "checkbox",
-          value := v._1.toString,
-          name := s"${field.name}[]"
-        ),
-        label(`for` := s"$prefix$id")(v._2)
-      )
-    }.toList
 
   def translatedBooleanIntChoices(using Translate) =
     List(
@@ -74,7 +56,7 @@ trait FormHelper:
     )
 
   object turnstile:
-    def widget(explicit: Boolean = false)(using config: TurnstilePublicConfig, ctx: Context) =
+    def widget(hidden: Boolean = false)(using config: TurnstilePublicConfig, ctx: Context) =
       config.enabled.option:
         val theme = ctx.pref.bg match
           case 500 => "auto"
@@ -85,22 +67,22 @@ trait FormHelper:
           attrData("sitekey") := config.key,
           attrData("language") := ctx.lang.code.toLowerCase,
           attrData("theme") := theme,
-          attrData("appearance") := "interaction-only",
+          hidden.option(attrData("appearance") := "interaction-only"),
           attrData("retry-interval") := "3000"
         )
         val scriptUrl = "https://challenges.cloudflare.com/turnstile/v0/api.js"
         val scriptTag =
-          if explicit then script(src := s"$scriptUrl?render=explicit")
+          if hidden then script(src := s"$scriptUrl?render=explicit")
           else script(src := scriptUrl, deferAttr, async)
         frag(scriptTag, widget, div(cls := "cf-turnstile-error error none"))
 
-    def submit(content: Frag) =
+    def submit(content: Frag)(using Translate) =
       form3.submit(
         frag(
           span(cls := "button__ready")(content),
           span(cls := "button__verifying")(
             span(cls := "button__loader white")(HtmlHelper.spinner),
-            " Verifying your device..."
+            trans.site.verifyingYourDevice()
           )
         ),
         icon = none

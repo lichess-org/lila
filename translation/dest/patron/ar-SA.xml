@@ -38,15 +38,15 @@
   <string name="weAreSmallTeam">نحن فريق صغير، لذلك دعمك يشكل فارقاً كبيراً!</string>
   <string name="celebratedPatrons">الرعاة المتميزون والذين بفضلهم ما زالت Lichess قائمة</string>
   <string name="whereMoneyGoes">أين يذهب المال؟</string>
-  <string name="serversAndDeveloper">أولاً وقبل كل شيء، خوادم قوية.
-ثم ندفع لمطور دائم : %s ، مؤسس Lichess
-.</string>
+  <string name="serversAndDeveloper">أولًا، نوفّر خوادم قوية. 
+ثم نتكفّل براتب مطوّر متفرّغ للعمل بدوام كامل: %s، مؤسّس Lichess.</string>
   <string name="costBreakdown">انظر للتكاليف مفصلة.</string>
   <string name="officialNonProfit">هل Lichess رسمياً غير ربحي؟</string>
   <string name="actOfCreation">نعم، إليك عملية الإنشاء (باللغة الفرنسية)</string>
   <string name="changeMonthlySupport">هل يمكنني تغيير/الغاء دعمي الشهري؟</string>
-  <string name="changeOrContact">نعم، في أي وقت، من هذه الصفحة.
-أو يمكنك %s.</string>
+  <string name="changeSupport">إذا كانت مدفوعاتك تُعالَج عبر PayPal، فيمكنك إلغاء أو تعديل دعمك من خلال حسابك في PayPal، أو يمكنك %1$s وسنقوم بذلك نيابةً عنك.
+أما إذا لم تستخدم PayPal، فإن مدفوعاتك تُعالَج عبر Stripe، ويمكنك إلغاء التبرع أو تعديل قيمته من خلال %2$s.</string>
+  <string name="patronPage">صفحة الداعم</string>
   <string name="contactSupport">التواصل مع فريق الدعم في Lichess</string>
   <string name="otherMethods">طرق أخرى للتبرع؟</string>
   <string name="lichessIsRegisteredWith">موقع ليتشيس مسجل لدى %s.</string>

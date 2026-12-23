@@ -1,6 +1,5 @@
 import type { VNode } from 'snabbdom';
 
-import type { Prop } from '@/index';
 import type { EnhanceOpts } from '@/richText';
 export type { ChatCtrl } from './chatCtrl';
 
@@ -18,7 +17,17 @@ export interface ChatOpts {
   noteId?: string;
   noteText?: string;
   plugin?: ChatPlugin;
+  positionRef?: PositionRef;
   kidMode: boolean;
+}
+
+// offers a button that prepends a reference to what the user is looking at
+// to the chat input, e.g. "board 5 23... Nf6", which `enhance` turns into a link
+export interface PositionRef {
+  title: string;
+  available(): boolean; // false when not looking at a position
+  text(): string | undefined; // undefined when not available
+  jump(board: number, ply?: number): void; // jump to a position when the user clicks the link in chat
 }
 
 export type Tab = { key: string; isDisabled?: () => boolean };
@@ -39,7 +48,6 @@ export interface ChatData {
   resourceId: string; // team:<id>
   loginRequired: boolean;
   restricted: boolean;
-  voiceChat: boolean;
   hostIds?: string[];
   opponentId?: string;
 }
@@ -60,12 +68,6 @@ export interface Permissions {
   broadcast?: boolean;
   timeout?: boolean;
   shadowban?: boolean;
-}
-
-export interface VoiceChatData {
-  instance?: VoiceChat;
-  loaded: boolean;
-  enabled: Prop<boolean>;
 }
 
 export interface ViewModel {
@@ -121,8 +123,4 @@ export interface ModerationHistoryEntry {
   reason: ModerationReason;
   mod: string;
   date: number;
-}
-
-export interface VoiceChat {
-  render(): VNode | undefined;
 }

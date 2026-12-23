@@ -27,7 +27,7 @@ interface LocalPlayDevOpts extends LocalPlayOpts {
 
 export async function initModule(opts: LocalPlayDevOpts): Promise<void> {
   if (opts.pgn && opts.name) {
-    makeEnv({ bot: new DevBotCtrl(), assets: new DevAssets() });
+    makeEnv({ bot: new DevBotCtrl(), assets: new DevAssets(undefined) });
     await Promise.all([env.bot.init(), env.assets.init()]);
     await env.assets.importPgn(
       opts.name,
@@ -41,10 +41,7 @@ export async function initModule(opts: LocalPlayDevOpts): Promise<void> {
   makeEnv({
     redraw,
     bot: new DevBotCtrl(
-      await makeZerofish({
-        locator: (file: string) => site.asset.url(`npm/${file}`, { documentOrigin: file.endsWith('js') }),
-        dev: true,
-      }),
+      await makeZerofish({ locator: (file: string) => site.asset.url(`npm/${file}`), dev: true }),
     ),
     push: new PushCtrl(),
     assets: new DevAssets(opts.assets),

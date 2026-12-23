@@ -12,7 +12,7 @@ export default function standaloneChat(data: Partial<ChatOpts>): ChatCtrl {
   const ctrl = new ChatCtrl(opts, redraw);
 
   const blueprint = renderChat(ctrl);
-  opts.el.innerHTML = '';
+  opts.el.replaceChildren();
   let vnode = patch(opts.el, blueprint);
 
   function redraw() {

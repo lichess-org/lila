@@ -1,17 +1,17 @@
 package lila.streamer
 
+import cats.derived.*
 import play.api.i18n.Lang
 import play.api.libs.json.*
-import cats.derived.*
 import reactivemongo.api.bson.*
 import reactivemongo.api.bson.Macros.Annotations.Key
 import scalalib.model.Language
 
-import lila.core.id.ImageId
 import lila.common.Json.given
 import lila.common.String.removeMultibyteSymbols
 import lila.core.config.NetDomain
 import lila.core.i18n.toLanguage
+import lila.core.id.ImageId
 import lila.db.dsl.given
 
 trait Stream:
@@ -28,7 +28,7 @@ trait Stream:
 
   def cleanStatus = removeMultibyteSymbols(status).trim
 
-  def redirectToLiveUrl: Option[Url] = Url.from:
+  def redirectToLiveUrl: Option[Url] =
     streamer.twitch
       .ifTrue(twitch)
       .map(_.fullUrl)
@@ -40,7 +40,7 @@ object Stream:
     def toLowerCase = value.toLowerCase
 
   case class Urls(embed: NetDomain => String, redirect: String):
-    def toPair(domain: NetDomain) = (embed(domain), redirect)
+    def toPair(using domain: NetDomain) = (embed(domain), redirect)
 
   def toLichessJson(picfit: lila.memo.PicfitUrl, stream: Stream) = Json.obj(
     "stream" -> Json.obj(
@@ -55,7 +55,7 @@ object Stream:
       .add("twitch" -> stream.streamer.twitch.map(_.fullUrl))
       .add("youtube" -> stream.streamer.youtube.map(_.fullUrl))
       .add("image" -> stream.streamer.picture.map: pic =>
-        picfit.thumbnail(pic)(Streamer.imageDimensions))
+        picfit.thumbnail(pic)(Streamer.imageDimensions.pfp))
   )
 
 case class Streamer(
@@ -100,7 +100,10 @@ object Streamer:
   given UserIdOf[Streamer] = _.id.userId
 
   val maxNameLength = 30
-  val imageDimensions = lila.memo.Dimensions.square(350)
+
+  object imageDimensions:
+    val thumbnail = lila.memo.Dimensions.square(150)
+    val pfp = lila.memo.Dimensions.square(350)
 
   def make(user: User) =
     Streamer(
@@ -138,9 +141,13 @@ object Streamer:
       reason: Option[String]
   )
 
+  trait PlatformUser:
+    def minUrl: String
+    def fullUrl: Url = Url(s"https://www.$minUrl")
+    def urls = (minUrl, fullUrl)
+
   import lila.streamer.Twitch.{ TwitchId, TwitchLogin }
-  case class Twitch(id: TwitchId, login: TwitchLogin) derives Eq:
-    def fullUrl = s"https://www.twitch.tv/$login"
+  case class Twitch(id: TwitchId, login: TwitchLogin) extends PlatformUser derives Eq:
     def minUrl = s"twitch.tv/$login"
 
   object Twitch:
@@ -156,8 +163,7 @@ object Streamer:
         case _ => none
 
   case class Youtube(channelId: String, liveVideoId: Option[String], pubsubVideoId: Option[String])
-      derives Eq:
-    def fullUrl = s"https://www.youtube.com/channel/$channelId/live"
+      extends PlatformUser derives Eq:
     def minUrl = s"youtube.com/channel/$channelId/live"
   object Youtube:
     private val ChannelIdRegex = """^([\w-]{24})$""".r

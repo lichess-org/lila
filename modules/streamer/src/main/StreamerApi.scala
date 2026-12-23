@@ -17,7 +17,7 @@ final class StreamerApi(
   def forSubscriber(streamerName: UserStr)(using me: Option[MyId]): Fu[Option[Streamer.WithContext]] =
     me.foldLeft(find(streamerName)): (streamerFu, me) =>
       streamerFu.flatMapz: s =>
-        subsRepo.isSubscribed(me.id, s.streamer).map { sub => s.copy(subscribed = sub).some }
+        subsRepo.isSubscribed(me.id, s.streamer).map(sub => s.copy(subscribed = sub).some)
 
   def withUsers(live: LiveStreams)(using me: Option[MyId]): Fu[List[Streamer.WithUserAndStream]] = for
     users <- userApi.byIds(live.streams.map(_.streamer.userId))
@@ -86,7 +86,21 @@ final class StreamerApi(
 
   def oauthUnlink(streamer: Streamer, platform: Platform): Funit =
     for _ <- repo.oauth.unlink(streamer, platform)
-    yield cache.listedIds.invalidateUnit()
+    yield
+      cache.listedIds.invalidateUnit()
+      if platform == "youtube" then streamer.youtube.foreach(tuber => ytSubscribe(tuber.channelId, false))
+
+  def oauthLinkYoutube(streamer: Streamer, channelId: String): Fu[Url] =
+    for url <- repo.oauth.linkYoutube(streamer, channelId)
+    yield
+      cache.listedIds.invalidateUnit()
+      streamer.youtube.map(_.channelId).filter(_ != channelId).foreach(ytSubscribe(_, false))
+      // approved streamers need the websub subscription now, not at the next periodic subscribeAll
+      if streamer.approval.granted then ytSubscribe(channelId, true)
+      url
+
+  private def ytSubscribe(channelId: String, subscribe: Boolean): Unit =
+    ytApi.channelSubscribe(channelId, subscribe).logFailure(lila.log("streamer.youtube"))
 
   def isPotentialStreamer(user: User): Fu[Boolean] =
     cache.listedIds.getUnit.dmap(_ contains user.id.into(Streamer.Id))
@@ -101,7 +115,7 @@ final class StreamerApi(
     picfitApi
       .uploadFile(picture, userId = by.id, s"streamer:${s.id}".some, requestAutomod = false)
       .flatMap: pic =>
-        repo.withColl(coll => coll.update.one($id(s.id), $set("picture" -> pic.id))).void
+        repo.withColl(coll => coll.update.one(bid(s.id), set("picture" -> pic.id))).void
 
   private def modChange(prev: Streamer, current: Streamer): Streamer.ModChange =
     val (prevRequested, prevGranted, currRequested, currGranted) =

@@ -1,15 +1,14 @@
 package lila.user
 
-import chess.{ ByColor, PlayerTitle }
-import chess.IntRating
-import reactivemongo.akkastream.cursorProducer
+import chess.{ ByColor, IntRating, PlayerTitle }
 import reactivemongo.api.bson.*
+import reactivemongo.pekkostream.cursorProducer
 
 import lila.core.LightUser
 import lila.core.email.NormalizedEmailAddress
 import lila.core.lilaism.LilaInvalid
 import lila.core.perf.{ UserPerfs, UserWithPerfs }
-import lila.core.user.{ GameUsers, UserMark, WithEmails, WithPerf, KidMode, SetKidMode }
+import lila.core.user.{ GameUsers, KidMode, SetKidMode, UserMark, WithEmails, WithPerf }
 import lila.db.dsl.{ *, given }
 import lila.memo.CacheApi
 import lila.rating.PerfType
@@ -24,6 +23,7 @@ final class UserApi(userRepo: UserRepo, perfsRepo: UserPerfsRepo, cacheApi: Cach
     byIds,
     byIdAs,
     me,
+    meWithConfirmedEmail,
     email,
     emailOrPrevious,
     pair,
@@ -112,8 +112,8 @@ final class UserApi(userRepo: UserRepo, perfsRepo: UserPerfsRepo, cacheApi: Cach
       userRepo.coll
         .aggregateOne(): framework =>
           import framework.*
-          Match($id(u.id)) -> List:
-            PipelineOperator(perfsRepo.aggregate.lookup)
+          Match(bid(u.id)) -> List:
+            PipelineOperator(perfsRepo.aggregate.byId)
         .map: docO =>
           for
             doc <- docO
@@ -134,9 +134,9 @@ final class UserApi(userRepo: UserRepo, perfsRepo: UserPerfsRepo, cacheApi: Cach
       userRepo.coll
         .aggregateList(Int.MaxValue, if fromPri then _.pri else _.sec): framework =>
           import framework.*
-          Match($inIds(ids) ++ includeClosed.not.so(userRepo.enabledSelect)) -> List(
-            PipelineOperator(perfsRepo.aggregate.lookup),
-            AddFields($sort.orderField(ids)),
+          Match(inIds(ids) ++ includeClosed.not.so(userRepo.enabledSelect)) -> List(
+            PipelineOperator(perfsRepo.aggregate.byId),
+            AddFields(sort.orderField(ids)),
             Sort(Ascending("_order"))
           )
         .map: docs =>
@@ -162,9 +162,9 @@ final class UserApi(userRepo: UserRepo, perfsRepo: UserPerfsRepo, cacheApi: Cach
     userRepo.coll
       .aggregateList(Int.MaxValue, readPref): framework =>
         import framework.*
-        Match($inIds(ids)) -> List(
-          PipelineOperator(perfsRepo.aggregate.lookup(pk)),
-          AddFields($sort.orderField(ids)),
+        Match(inIds(ids)) -> List(
+          PipelineOperator(perfsRepo.aggregate.byPk(pk)),
+          AddFields(sort.orderField(ids)),
           Sort(Ascending("_order"))
         )
       .map: docs =>
@@ -196,7 +196,7 @@ final class UserApi(userRepo: UserRepo, perfsRepo: UserPerfsRepo, cacheApi: Cach
 
   def withEmails[U: UserIdOf](users: List[U]): Fu[List[WithEmails]] =
     userRepo.coll
-      .list[Bdoc]($inIds(users.map(_.id)), _.sec)
+      .list[Bdoc](inIds(users.map(_.id)), _.sec)
       .map: docs =>
         for
           doc <- docs
@@ -210,7 +210,7 @@ final class UserApi(userRepo: UserRepo, perfsRepo: UserPerfsRepo, cacheApi: Cach
     perfs <- perfsRepo.idsMap(users, _.sec)
     ids = users.map(_.id)
     users <- userRepo.coll
-      .list[Bdoc]($inIds(ids), _.sec)
+      .list[Bdoc](inIds(ids), _.sec)
       .map: docs =>
         for
           doc <- docs
@@ -230,24 +230,37 @@ final class UserApi(userRepo: UserRepo, perfsRepo: UserPerfsRepo, cacheApi: Cach
         perfsRepo.setBotInitialPerfs(user.id)
 
   def setKid(user: User, v: KidMode): Fu[Option[KidMode]] =
-    (user.kid != v)
-      .option:
-        for
-          _ <- userRepo.setKid(user, v)
-          _ = lila.common.Bus.pub(SetKidMode(user.copy(kid = v)))
-        yield v
-      .sequence
+    (user.kid != v).so:
+      for
+        _ <- userRepo.setKid(user, v)
+        _ <- v.yes.so(userRepo.unsetBio(user.id))
+        _ = lila.common.Bus.pub(SetKidMode(user.copy(kid = v)))
+      yield v.some
+
+  def setInitialRating(userId: UserId, rating: IntRating): Funit =
+    if !Range.inclusive(800, 2000).contains(rating.value)
+    then fufail("Rating must be between 800 and 2000")
+    else
+      withPerfs(userId).flatMap:
+        _.fold(fufail("User not found")): user =>
+          if user.perfs.standard.nb > 0
+          then fufail("User already has standard rated games")
+          else perfsRepo.setInitialPerfs(user, rating)
 
   def visibleBotsByIds(ids: Iterable[UserId]): Fu[List[UserWithPerfs]] =
     val max = 512
     userRepo.coll
       .aggregateList(max, _.sec): framework =>
         import framework.*
-        val inIds = ids.nonEmpty.so($inIds(ids))
-        Match(inIds ++ userRepo.botWithBioSelect ++ userRepo.enabledSelect ++ userRepo.notLame) -> List(
+        Match(
+          ids.nonEmpty.so(inIds(ids)) ++
+            userRepo.botWithBioSelect ++
+            userRepo.enabledSelect ++
+            userRepo.notLame
+        ) -> List(
           Sort(Descending(BSONFields.roles), Descending("time.human")),
           Limit(max),
-          PipelineOperator(perfsRepo.aggregate.lookup)
+          PipelineOperator(perfsRepo.aggregate.byId)
         )
       .map: docs =>
         for
@@ -262,12 +275,12 @@ final class UserApi(userRepo: UserRepo, perfsRepo: UserPerfsRepo, cacheApi: Cach
         import framework.*
         import lila.user.BSONFields as F
         Match(
-          $inIds(ids) ++ $doc("standard.gl.d".$lt(chess.rating.glicko.provisionalDeviation))
+          inIds(ids) ++ bdoc("standard.gl.d".lt(chess.rating.glicko.provisionalDeviation))
         ) -> List(
           Sort(Descending("standard.gl.r")),
           Limit(nb * 5),
           PipelineOperator:
-            $lookup.simple(
+            lookup.simple(
               from = userRepo.coll,
               as = "user",
               local = "_id",
@@ -276,10 +289,10 @@ final class UserApi(userRepo: UserRepo, perfsRepo: UserPerfsRepo, cacheApi: Cach
           ,
           UnwindField("user"),
           Match:
-            $doc(
+            bdoc(
               s"user.${F.enabled}" -> true,
-              s"user.${F.marks}".$nin(List(UserMark.engine, UserMark.boost)),
-              s"user.${F.title}".$ne(PlayerTitle.BOT)
+              s"user.${F.marks}".nin(List(UserMark.engine, UserMark.boost)),
+              s"user.${F.title}".neq(PlayerTitle.BOT)
             )
           ,
           Limit(nb)

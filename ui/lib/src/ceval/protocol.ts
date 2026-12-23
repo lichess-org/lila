@@ -1,22 +1,26 @@
+import { type Rules } from 'chessops/types';
+
 import type { LocalEval } from '@/tree/types';
 
 import { defined } from '../index';
-import type { Work } from './types';
+import type { Work, EngineInfo } from './types';
 
 export class Protocol {
-  public engineName: string | undefined;
+  public engineName?: string;
 
-  private work: Work | undefined;
-  private currentEval: LocalEval | undefined;
-  private gameId: string | undefined;
+  private work?: Work;
+  private currentEval?: LocalEval;
+  private gameId?: string;
   private expectedPvs = 1;
-
-  private nextWork: Work | undefined;
-
+  private skipPrintout = false;
+  private nextWork?: Work;
   private send: ((cmd: string) => void) | undefined;
   private options: Map<string, string | number> = new Map<string, string>();
 
-  constructor(readonly variantMap?: (v: VariantKey) => string) {}
+  constructor(
+    readonly info: EngineInfo,
+    readonly variantMap?: (v: Rules) => string,
+  ) {}
 
   connected(send: (cmd: string) => void): void {
     this.send = send;
@@ -42,7 +46,7 @@ export class Protocol {
   disconnected(): void {
     if (this.work && this.currentEval) {
       this.currentEval.bestmove ??= '(none)';
-      this.work.emit(this.currentEval);
+      this.emit();
     }
     this.work = undefined;
     this.send = undefined;
@@ -67,21 +71,29 @@ export class Protocol {
       const work = this.work;
       this.work = undefined;
       if (work) {
-        const ceval = this.currentEval ?? { millis: 0, fen: work.currentFen, depth: 0, nodes: 0, pvs: [] };
+        const ceval = this.currentEval ?? {
+          millis: 0,
+          fen: work.currentFen,
+          depth: 0,
+          nodes: 0,
+          pvs: [],
+          engineId: this.info.id,
+        };
         ceval.bestmove = parts[1];
         if (parts[2] === 'ponder') ceval.ponder = parts[3];
-        work.emit(ceval);
+        if (!work.stopRequested) work.emit(ceval, work);
       }
       this.swapWork();
     } else if (this.work && !this.work.stopRequested && parts[0] === 'info') {
-      let depth = 0,
-        nodes,
-        multiPv = 1,
-        millis,
-        evalType,
-        isMate = false,
-        povEv,
-        moves: string[] = [];
+      this.throwOnFatalError(parts);
+      let depth = 0;
+      let nodes;
+      let multiPv = 1;
+      let millis;
+      let evalType;
+      let isMate = false;
+      let povEv;
+      let moves: string[] = [];
       for (let i = 1; i < parts.length; i++) {
         switch (parts[i]) {
           case 'depth':
@@ -119,9 +131,10 @@ export class Protocol {
       const pivot = this.work.threatMode ? 0 : 1;
       const ev = this.work.ply % 2 === pivot ? -povEv : povEv;
 
-      // For now, ignore most upperbound/lowerbound messages.
+      // Ignore a printout whose primary pv is a bound or skips a depth, including its other pvs.
       // However non-primary pvs may only have an upperbound.
-      if (evalType && multiPv === 1) return;
+      if (multiPv === 1) this.skipPrintout = !!evalType || depth !== (this.currentEval?.depth ?? 0) + 1;
+      if (this.skipPrintout) return;
 
       const pvData = {
         moves,
@@ -131,33 +144,39 @@ export class Protocol {
       };
 
       if (multiPv === 1) {
-        if (depth === (this.currentEval?.depth ?? 0) + 1) {
-          // ignore skipped depth info lines before bestmove.
-          this.currentEval = {
-            fen: this.work.currentFen,
-            depth,
-            nodes,
-            millis,
-            cp: isMate ? undefined : ev,
-            mate: isMate ? ev : undefined,
-            pvs: [pvData],
-          };
-        }
+        this.currentEval = {
+          fen: this.work.currentFen,
+          depth,
+          nodes,
+          millis,
+          cp: isMate ? undefined : ev,
+          mate: isMate ? ev : undefined,
+          pvs: [pvData],
+          engineId: this.info.id,
+        };
       } else if (this.currentEval) {
         if (this.currentEval.pvs.length < multiPv) this.currentEval.pvs.push(pvData);
         else this.currentEval.pvs[multiPv - 1] = pvData;
         this.currentEval.depth = Math.min(this.currentEval.depth, depth);
       }
 
-      if (multiPv === this.expectedPvs && this.currentEval) {
-        this.work.emit(this.currentEval);
-      }
+      if (multiPv === this.expectedPvs) this.emit();
     } else if (
       command &&
       !['Stockfish', 'id', 'option', 'info'].includes(parts[0]) &&
       !['Analysis Contempt', 'UCI_Variant', 'UCI_AnalyseMode'].includes(command.split(': ')[1])
     )
       console.warn(`SF: ${command}`);
+  }
+
+  uciVariant(key: Rules): string {
+    return this.variantMap?.(key) ?? key;
+  }
+
+  private emit(ev = this.currentEval, work = this.work) {
+    // don't let callers sort these pvs
+    if (ev && work)
+      work.emit(structuredClone(ev), { threatMode: work.threatMode, path: work.path, ply: work.ply });
   }
 
   private stop(): void {
@@ -177,7 +196,7 @@ export class Protocol {
       this.currentEval = undefined;
       this.expectedPvs = 1;
 
-      this.setOption('UCI_Variant', this.variantMap?.(this.work.variant) ?? this.work.variant);
+      this.setOption('UCI_Variant', this.uciVariant(this.work.variant));
       this.setOption('Threads', this.work.threads);
       this.setOption('Hash', this.work.hashSize || 16);
       this.setOption('MultiPV', Math.max(1, this.work.multiPv));
@@ -187,7 +206,8 @@ export class Protocol {
 
       this.send(['position fen', this.work.initialFen, 'moves', ...this.work.moves].join(' '));
       const [by, value] = Object.entries(this.work.search)[0];
-      this.send(`go ${by} ${value}`);
+      const cmd = Number.isFinite(value) ? `go ${by} ${value}` : 'go';
+      this.send(cmd);
     }
   }
 
@@ -199,5 +219,19 @@ export class Protocol {
 
   isComputing(): boolean {
     return !!this.work && !this.work.stopRequested;
+  }
+
+  private throwOnFatalError(info: string[]): void {
+    if (info[1] !== 'string' || !info.slice(2, 4).some(e => e.toLowerCase().startsWith('error'))) return;
+    if (this.currentEval) this.currentEval.bestmove = '(none)';
+    if (this.work)
+      this.work.emit(undefined, {
+        threatMode: false,
+        path: this.work.path,
+        ply: this.work.ply,
+        error: info.slice(2).join(' '),
+      });
+    this.disconnected();
+    throw new Error(info.slice(2).join(' '));
   }
 }

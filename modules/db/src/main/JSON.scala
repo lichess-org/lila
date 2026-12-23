@@ -6,7 +6,7 @@ import reactivemongo.api.bson.*
 object JSON:
 
   def bdoc(json: JsObject): BSONDocument =
-    BSONDocument(json.fields.map { (k, v) => k -> bval(v) })
+    BSONDocument(json.fields.map((k, v) => k -> bval(v)))
 
   def bval(json: JsValue): BSONValue = json match
     case JsString(value) => BSONString(value)
@@ -27,3 +27,6 @@ object JSON:
     case obj: BSONDocument => jval(obj)
     case BSONArray(values) => JsArray(values.map(jval))
     case v => JsString(v.toString)
+
+  given BSONDocumentReader[JsObject] with
+    def readDocument(doc: BSONDocument) = scala.util.Success(jval(doc))

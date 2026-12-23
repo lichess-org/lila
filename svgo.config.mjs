@@ -9,6 +9,7 @@ export default {
       params: {
         overrides: {
           convertPathData: false,
+          cleanupIds: false,
         },
       },
     },

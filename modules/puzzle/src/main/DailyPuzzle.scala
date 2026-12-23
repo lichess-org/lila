@@ -1,7 +1,7 @@
 package lila.puzzle
-import chess.format.{ BoardFen, Uci }
 import scalalib.ThreadLocalRandom.odds
 
+import lila.core.misc.puzzle.DailyChange
 import lila.db.dsl.{ *, given }
 import lila.memo.CacheApi.*
 
@@ -16,7 +16,7 @@ final private[puzzle] class DailyPuzzle(
   import BsonHandlers.given
 
   private val cache =
-    cacheApi.unit[Option[DailyPuzzle.WithHtml]]:
+    cacheApi.unit[Option[DailyPuzzle.WithHtml]]("puzzle.daily"):
       _.refreshAfterWrite(1.minutes).buildAsyncTimeoutZero()(_ => find)
 
   def get: Fu[Option[DailyPuzzle.WithHtml]] = cache.getUnit
@@ -28,22 +28,15 @@ final private[puzzle] class DailyPuzzle(
         logger.error("find daily", e)
         none
       }
-      .flatMapz(makeDaily)
-
-  private def makeDaily(puzzle: Puzzle): Fu[Option[DailyPuzzle.WithHtml]] = {
-    lila.common.Bus
-      .ask[Html, DailyPuzzle.Render]:
-        DailyPuzzle.Render(puzzle, puzzle.fenAfterInitialMove.board, puzzle.line.head, _)
-      .map: html =>
-        DailyPuzzle.WithHtml(puzzle, html).some
-  }.recover { case e: Exception =>
-    logger.warn("make daily", e)
-    none
-  }
+      .map2: puzzle =>
+        import lila.ui.ChessHelper.*
+        import scalatags.Text.all.span
+        val ui = chessgroundMini(puzzle.fenAfterInitialMove.board, puzzle.color, puzzle.line.head.some)(span)
+        DailyPuzzle.WithHtml(puzzle, Html(ui))
 
   private def findCurrent = colls.puzzle:
-    _.find($doc(F.day.$gt(nowInstant.minusDays(1))))
-      .sort($sort.desc(F.day))
+    _.find(bdoc(F.day.gt(nowInstant.minusDays(1))))
+      .sort(sort.desc(F.day))
       .one[Puzzle]
 
   private val maxTries = 10
@@ -67,21 +60,21 @@ final private[puzzle] class DailyPuzzle(
             odds(2).so(List(PuzzleTheme.checkFirst))
           Match(pathApi.select(PuzzleAngle.mix, PuzzleTier.top, 2150 to 2300)) -> List(
             Sample(3),
-            Project($doc("ids" -> true, "_id" -> false)),
+            Project(bdoc("ids" -> true, "_id" -> false)),
             UnwindField("ids"),
             PipelineOperator:
-              $lookup.simple(
+              lookup.simple(
                 from = colls.puzzle.name,
                 as = "puzzle",
                 local = "ids",
                 foreign = "_id",
                 pipe = List(
-                  $doc(
-                    "$match" -> $doc(
-                      Puzzle.BSONFields.plays.$gt(minPlays),
-                      Puzzle.BSONFields.day.$exists(false),
-                      Puzzle.BSONFields.issue.$exists(false),
-                      Puzzle.BSONFields.themes.$nin(forbiddenThemes.map(_.key))
+                  bdoc(
+                    "$match" -> bdoc(
+                      Puzzle.BSONFields.plays.gt(minPlays),
+                      Puzzle.BSONFields.day.exists(false),
+                      Puzzle.BSONFields.issue.exists(false),
+                      Puzzle.BSONFields.themes.nin(forbiddenThemes.map(_.key))
                     )
                   )
                 )
@@ -89,18 +82,19 @@ final private[puzzle] class DailyPuzzle(
             ,
             UnwindField("puzzle"),
             ReplaceRootField("puzzle"),
-            AddFields($doc("dayScore" -> $doc("$multiply" -> $arr("$plays", "$vote")))),
+            AddFields(bdoc("dayScore" -> bdoc("$multiply" -> barr("$plays", "$vote")))),
             Sort(Descending("dayScore")),
             Limit(1)
           )
       .flatMap:
         _.flatMap(puzzleReader.readOpt).so { puzzle =>
-          colls.puzzle(_.updateField($id(puzzle.id), F.day, nowInstant)).inject(puzzle.some)
+          colls
+            .puzzle(_.updateField(bid(puzzle.id), F.day, nowInstant))
+            .inject(puzzle.some)
+            .addEffect(_ => lila.common.Bus.pub(DailyChange(puzzle.id)))
         }
 
 object DailyPuzzle:
   type Try = () => Fu[Option[DailyPuzzle.WithHtml]]
 
   case class WithHtml(puzzle: Puzzle, html: Html)
-
-  case class Render(puzzle: Puzzle, fen: BoardFen, lastMove: Uci, promise: Promise[Html])

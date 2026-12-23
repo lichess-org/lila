@@ -1,6 +1,6 @@
 package controllers
 
-import akka.stream.scaladsl.*
+import org.apache.pekko.stream.scaladsl.*
 import play.api.http.ContentTypes
 import play.api.libs.EventSource
 import play.api.libs.json.*
@@ -10,26 +10,30 @@ import scalalib.paginator.Paginator
 import lila.app.{ *, given }
 import lila.common.HTTPRequest
 import lila.common.Json.given
+import lila.core.perf.UserWithPerfs
+import lila.core.security.IsProxy
 import lila.core.user.LightPerf
 import lila.core.userId.UserSearch
 import lila.game.GameFilter
+import lila.game.PgnDump.requestPgnFlags
 import lila.mod.UserWithModlog
+import lila.mon.extensions.*
 import lila.rating.PerfType
 import lila.rating.UserPerfsExt.best8Perfs
-import lila.security.UserLogins
+import lila.security.{ UserAgentParser, UserLogins }
 import lila.user.WithPerfsAndEmails
-import lila.mon.extensions.*
 
 final class User(
     override val env: Env,
     roundC: => Round,
-    gameC: => Game,
     modC: => Mod
 ) extends LilaController(env):
 
   import env.relation.api as relationApi
   import env.gameSearch.userGameSearch
   import env.user.lightUserApi
+
+  private given Conversion[UserWithPerfs, UserModel] = _.user
 
   def tv(username: UserStr) = Open:
     Found(meOrFetch(username)): user =>
@@ -38,32 +42,45 @@ final class User(
         .orElse(env.round.lastPlayed(user.id))
         .flatMap:
           _.fold(fuccess(Redirect(routes.User.show(username)))): pov =>
-            ctx.me.filterNot(_ => pov.game.bothPlayersHaveMoved).flatMap { Pov(pov.game, _) } match
+            ctx.me.filterNot(_ => pov.game.bothPlayersHaveMoved).flatMap(Pov(pov.game, _)) match
               case Some(mine) => Redirect(routes.Round.player(mine.fullId))
               case _ => roundC.watch(pov, userTv = user.some)
 
-  def tvExport(username: UserStr) = Anon:
-    env.game.cached
-      .lastPlayedPlayingId(username.id)
-      .orElse(env.game.gameRepo.quickLastPlayedId(username.id))
-      .flatMap:
-        case None => NotFound("No ongoing game")
-        case Some(gameId) => gameC.exportGame(gameId)
+  def tvExport(username: UserStr) = Anon: _ ?=>
+    Found(
+      env.round.playing
+        .lastPlayedPlayingId(username.id)
+        .orElse(env.game.gameRepo.quickLastPlayedId(username.id))
+    ): id =>
+      import lila.api.GameApiV2.*
+      Found(env.round.proxyRepo.gameIfPresentOrFetch(id)): game =>
+        val reqFlags = requestPgnFlags(extended = true, delayMoves = true)
+        val config = OneConfig(
+          format = Format.byRequest,
+          imported = false,
+          flags = reqFlags.copy(opening = getBoolOpt("opening").map(_ => false))
+        )
+        val cacheTtl =
+          if game.playable then 10.seconds
+          else if env.socket.isOnline.exec(username.id) then 20.seconds
+          else 1.minute
+        for content <- env.api.gameApiV2.exportOne(game, config)
+        yield Ok(content)
+          .withHeaders(headersForApiOrApp*)
+          .publicCache(Option.when(ctx.isAnon)(cacheTtl))
+          .varyAccept
 
-  private def apiGames(u: UserModel, filter: String, page: Int)(using BodyContext[?]) =
-    userGames(u, filter, page).flatMap(env.game.userGameApi.jsPaginator).map { res =>
-      Ok(res ++ Json.obj("filter" -> GameFilter.all.name))
-    }
-
-  private val userShowHtmlRateLimit =
-    env.security.ipTrust.rateLimit(3_000, 1.day, "user.show.html.ip", _.antiScraping(dch = 10, others = 4))
+  private def gamesForMobile(u: UserModel, filter: String, page: Int)(using BodyContext[?]) =
+    for res <- userGames(u, filter, page)
+    yield Ok(env.game.userGameApi.jsPaginator(res) ++ Json.obj("filter" -> GameFilter.all.name))
 
   def show(username: UserStr) = OpenBody:
-    EnabledUser(username): u =>
-      negotiate(
-        renderShow(u),
-        apiGames(u, GameFilter.all.name, 1)
-      )
+    WithProxy: proxy ?=>
+      EnabledUser(username, proxy.some): u =>
+        negotiate(
+          renderShow(u),
+          gamesForMobile(u, GameFilter.all.name, 1)
+        )
 
   def search(term: String) = Open: _ ?=>
     UserStr.read(term) match
@@ -71,82 +88,87 @@ final class User(
       case _ if isGrantedOpt(_.UserSearch) => Redirect(s"${routes.Mod.search}?q=$term").toFuccess
       case _ => notFound
 
-  private def renderShow(u: UserModel, status: Results.Status = Results.Ok)(using Context): Fu[Result] =
-    WithProxy: proxy ?=>
-      limit.enumeration.userProfile(rateLimited):
-        def fetchActivity = (ctx.isAuth || !proxy.isFloodish).so(env.activity.read.recentAndPreload(u))
-        if HTTPRequest.isSynchronousHttp(ctx.req)
-        then
-          val cost =
-            if isGrantedOpt(_.UserModView) then 0
-            else if env.socket.isOnline.exec(u.id) then 1
-            else 2
-          userShowHtmlRateLimit(rateLimited, cost = cost):
-            for
-              as <- fetchActivity
-              nbs <- env.userNbGames(u, withCrosstable = false)
-              info <- env.userInfo.fetch(u, nbs)
-              _ <- env.userInfo.preloadTeams(info)
-              social <- env.socialInfo(u)
-              page <- renderPage:
-                lila.mon.chronoSync(lila.mon.user.segment("renderSync")):
-                  views.user.show.page.activity(as, info, social)
-            yield status(page).withCanonical(routes.User.show(u.username))
-        else
-          for
-            withPerfs <- env.user.perfsRepo.withPerfs(u)
-            as <- fetchActivity
-            snip = lila.ui.Snippet(views.activity(withPerfs, as))
-          yield status(snip)
+  private def isRestricted(using ctx: Context, proxy: IsProxy) =
+    ctx.isAnon && (HTTPRequest.referer.isEmpty || proxy.couldBeEnum)
 
-  def download(username: UserStr) = OpenBody:
+  private def renderShow(u: UserModel, status: Results.Status = Results.Ok)(using
+      ctx: Context
+  )(using IsProxy): Fu[Result] =
+    val cost = if isGrantedOpt(_.UserModView) then 0 else if env.socket.isOnline.exec(u.id) then 1 else 2
+    userShowLimit(cost, rateLimited):
+      val showActivityAndGames = isRestricted.not && !UserId.isOfficial(u.id)
+      def fetchActivity = showActivityAndGames.so(env.activity.read.recentAndPreload(u))
+      if HTTPRequest.isSynchronousHttp(ctx.req)
+      then
+        for
+          as <- fetchActivity
+          nbs <- showActivityAndGames
+            .so(ctx.me)
+            .soUse(env.userNbGames(u, withCrosstable = false, withPlaying = false))
+          info <- env.userInfo.fetch(u, nbs, isRestricted)
+          _ <- env.userInfo.preloadTeams(info)
+          social <- env.socialInfo(u)
+          page <- renderPage:
+            lila.mon.chronoSync(lila.mon.user.segment("renderSync")):
+              views.user.show.page.activity(as, info, social)
+        yield status(page).withCanonical(routes.User.show(u.username))
+      else
+        for
+          withPerfs <- env.user.perfsRepo.withPerfs(u)
+          as <- fetchActivity
+          snip = lila.ui.Snippet(views.activity(withPerfs, as))
+        yield status(snip)
+
+  def download(username: UserStr) = AuthBody { _ ?=> _ ?=>
     val user =
-      meOrFetch(username).dmap(_.filter(u => u.enabled.yes || ctx.is(u) || isGrantedOpt(_.GamesModView)))
+      meOrFetch(username).map(_.filter(u => u.enabled.yes || ctx.is(u) || isGrantedOpt(_.GamesModView)))
     FoundPage(user):
       views.user.download(_)
+  }
 
   def gamesAll(username: UserStr, page: Int) = games(username, GameFilter.all.name, page)
 
-  def games(username: UserStr, filter: String, page: Int) = OpenBody:
-    Reasonable(page):
-      WithProxy: proxy ?=>
-        limit.enumeration.userProfile(rateLimited):
-          EnabledUser(username): u =>
-            val isSearch = filter == GameFilter.search.name
-            if isSearch && ctx.isAnon
-            then
-              negotiate(
-                Unauthorized.page(views.gameSearch.login(u.count.game)),
-                Unauthorized(jsonError("Login required"))
-              )
-            else
-              negotiate(
-                html = for
-                  nbs <- env.userNbGames(u, withCrosstable = true)
-                  filters = lila.app.mashup.GameFilterMenu(u, nbs, filter, ctx.isAuth)
-                  pag <- env.gamePaginator(user = u, nbs = nbs.some, filter = filters.current, page = page)
-                  _ <- lightUserApi.preloadMany(pag.currentPageResults.flatMap(_.userIds))
-                  _ <- env.tournament.cached.nameCache.preloadMany {
-                    pag.currentPageResults.flatMap((_: GameModel).tournamentId).map(tid => tid -> ctx.lang)
-                  }
-                  res <-
-                    if HTTPRequest.isSynchronousHttp(ctx.req) then
-                      for
-                        info <- env.userInfo.fetch(u, nbs, withUblog = !isSearch)
-                        _ <- env.team.cached.lightCache.preloadMany(info.teamIds)
-                        social <- env.socialInfo(u)
-                        searchForm = (filters.current == GameFilter.search).option(
-                          lila.app.mashup.GameFilterMenu.searchForm(userGameSearch, filters.current)
-                        )
-                        res <- Ok.page:
-                          views.user.show.page.games(info, pag, filters, searchForm, social)
-                      yield res
-                    else Ok.snip(views.user.show.gamesContent(u, nbs, pag, filters, filter)).toFuccess
-                yield res.withCanonical(routes.User.games(u.username, filters.current.name)),
-                json = apiGames(u, filter, page)
-              )
+  def games(username: UserStr, filter: String, page: Int) = OpenOrScopedBody(parse.anyContent)(_.Web.Mobile):
+    ctx ?=>
+      Reasonable(page):
+        val isSearch = filter == GameFilter.search.name
+        RequireAuthIf(UserAgentParser.trust.isSuspicious || page > 1 || isSearch):
+          userShowLimit(pageCost(page), rateLimited):
+            EnabledUser(username): u =>
+              WithProxy:
+                val full = !isRestricted
+                negotiate(
+                  html = for
+                    nbs <- full
+                      .so(ctx.me)
+                      .soUse(env.userNbGames(u, withCrosstable = true, withPlaying = true))
+                    filters = lila.app.mashup.GameFilterMenu(u, nbs, filter, ctx.isAuth)
+                    pag <- full.so(env.gamePaginator(u, nbs.some, filter = filters.current, page = page))
+                    _ <- lightUserApi.preloadMany(pag.currentPageResults.flatMap(_.userIds))
+                    _ <- env.tournament.cached.nameCache.preloadMany:
+                      pag.currentPageResults.flatMap(_.tournamentId).map(tid => tid -> ctx.lang)
+                    _ <- env.swiss.cache.name.preloadMany:
+                      pag.currentPageResults.flatMap(_.swissId)
+                    res <-
+                      if HTTPRequest.isSynchronousHttp(ctx.req) then
+                        for
+                          searchForm = (filters.current == GameFilter.search).option:
+                            lila.app.mashup.GameFilterMenu.searchForm(userGameSearch, filters.current)
+                          info <- env.userInfo
+                            .fetch(u, nbs, restricted = isRestricted, withBlog = searchForm.isEmpty)
+                          _ <- env.team.cached.lightCache.preloadMany(info.teamIds)
+                          social <- env.socialInfo(u)
+                          res <- Ok.page:
+                            views.user.show.page.games(info, pag, filters, searchForm, social)
+                        yield res
+                      else Ok.snip(views.user.show.gamesContent(u, nbs, pag, filters, filter)).toFuccess
+                  yield res.withCanonical(routes.User.games(u.username, filters.current.name)),
+                  json = gamesForMobile(u, filter, page)
+                )
 
-  private def EnabledUser(username: UserStr)(f: UserModel => Fu[Result])(using ctx: Context): Fu[Result] =
+  private def EnabledUser(username: UserStr, proxy: Option[IsProxy] = none)(
+      f: UserModel => Fu[Result]
+  )(using ctx: Context): Fu[Result] =
     if username.id.isGhost
     then
       negotiate(
@@ -161,10 +183,15 @@ final class User(
       meOrFetch(username).flatMap:
         case None =>
           env.api.anySearch
-            .redirect(username.value)
+            .redirect(username.value, proxy)
             .flatMap:
               case Some(url) => Redirect(url).toFuccess
               case None if isGrantedOpt(_.AccountInfo) => ctx.useMe(modC.searchTerm(username.value))
+              case None if username.id.is(UserId("me")) =>
+                negotiate(
+                  Redirect(routes.Auth.login.url, Map("referrer" -> List(ctx.req.uri))).toFuccess,
+                  authenticationFailed
+                )
               case None => notFound(true)
         case Some(u) if u.enabled.yes || isGrantedOpt(_.AccountInfo) => f(u)
         case u => notFound(u.isEmpty)
@@ -188,8 +215,8 @@ final class User(
                   ping = env.socket.isOnline.exec(user.id).so(env.socket.getLagRating(user.id))
                   snip <- Ok.snip:
                     views.user.mini(user, pov, blocked, followable, relation, ping, crosstable, realName)
-                yield snip.headerCacheSeconds(5),
-                json =
+                yield snip.privateCache(5.seconds),
+                json = // lichobile only
                   import lila.game.JsonView.given
                   Ok:
                     Json.obj(
@@ -197,7 +224,7 @@ final class User(
                       "perfs" -> lila.user.JsonView.perfsJson(user.perfs, user.perfs.best8Perfs)
                     )
               )
-          else Ok(views.user.bits.miniClosed(user.user, relation))
+          else Ok(views.user.bits.miniClosed(user.user, relation)).privateCache(10.minutes)
 
   def online = Anon:
     val max = 50
@@ -210,12 +237,12 @@ final class User(
               .map: u =>
                 env.user.jsonView.full(u.user, u.perfs.some, withProfile = true)
 
-  def ratingHistory(username: UserStr) = Open:
+  def ratingHistory(username: UserStr) = OpenOrScoped():
     EnabledUser(username): u =>
       env.history
-        .ratingChartApi(u)
+        .ratingChartApi(u, computeIfNeeded = ctx.isAuth)
         .dmap: // send an empty JSON array if no history JSON is available
-          _ | lila.core.data.SafeJsonStr("[]")
+          _ | scalalib.json.SafeJsonStr("[]")
         .dmap(jsonStr => Ok(jsonStr).as(JSON))
 
   private def userGames(
@@ -223,8 +250,7 @@ final class User(
       filterName: String,
       page: Int
   )(using ctx: BodyContext[?]): Fu[Paginator[GameModel]] =
-    limit.userGames(
-      ctx.ip,
+    limit.userGames.use(
       fuccess(Paginator.empty[GameModel]),
       cost = page,
       msg = s"on ${u.username}"
@@ -249,10 +275,10 @@ final class User(
           page <- renderPage:
             views.user.list(tourneyWinners, topOnline, leaderboards, nbAllTime)
         yield Ok(page),
-        json =
+        json = // lichobile only
           given OWrites[LightPerf] = OWrites(env.user.jsonView.lightPerfIsOnline)
           import lila.user.JsonView.leaderboardsWrites
-          JsonOk(leaderboards)
+          JsonOk(leaderboards).publicCache(1.minute)
       )
     }
 
@@ -260,33 +286,24 @@ final class User(
     env.user.cached.top10.get {}.map { leaderboards =>
       import env.user.jsonView.lightPerfIsOnlineWrites
       import lila.user.JsonView.leaderboardsWrites
-      JsonOk(leaderboards)
+      JsonOk(leaderboards).publicCache(1.minute)
     }
-
-  // redirect /player/top/:nb/:perfKey to /user/top/:perfKey
-  // TODO move to a NotFound general handler?
-  // to avoid adding (yet another) route
-  def topBcRedirect(@annotation.unused nb: Int, perfKey: PerfKey) = Anon:
-    Redirect(routes.User.top(perfKey))
 
   def top(perfKey: PerfKey, page: Int) = Open:
     Reasonable(page, Max(20)):
       env.user.cached
         .topPerfPager(perfKey, page)
         .flatMap: pager =>
-          negotiate(
-            Ok.page(views.user.list.top(perfKey, pager)),
-            topNbJson(pager.currentPageResults)
-          )
+          Ok.page(views.user.list.top(perfKey, pager))
 
   def topNbApi(nb: Int, perfKey: PerfKey) = Anon:
     if nb == 1 && perfKey == PerfKey.standard then
       env.user.cached.top10.get {}.map { leaderboards =>
         import env.user.jsonView.lightPerfIsOnlineWrites
         import lila.user.JsonView.leaderboardStandardTopOneWrites
-        JsonOk(leaderboards)
+        JsonOk(leaderboards).publicCache(1.minute)
       }
-    else env.user.cached.firstPageOf(perfKey).dmap(_.take(nb)).map(topNbJson)
+    else env.user.cached.firstPageOf(perfKey).dmap(_.take(nb)).map(topNbJson(_).publicCache(1.minute))
 
   private def topNbJson(users: Seq[LightPerf]) =
     given OWrites[LightPerf] = OWrites(env.user.jsonView.lightPerfIsOnline)
@@ -296,17 +313,14 @@ final class User(
     modZoneOrRedirect(username)
   }
 
-  protected[controllers] def modZoneOrRedirect(username: UserStr)(using
-      ctx: Context,
-      me: Me
-  ): Fu[Result] =
+  protected[controllers] def modZoneOrRedirect(username: UserStr)(using ctx: Context, me: Me): Fu[Result] =
     if HTTPRequest.isEventSource(ctx.req) then renderModZone(username)
     else modC.redirect(username)
 
   private def modZoneSegment(fu: Fu[Frag], name: String, user: UserModel): Source[Frag, ?] =
     Source.futureSource:
       fu.monSuccess(lila.mon.mod.zoneSegment(name))
-        .logFailure(lila.log("modZoneSegment").branch(s"$name ${user.id}"))
+        .logFailure(lila.mod.logger, e => s"zoneSegment $name ${user.id} $e")
         .map(Source.single)
 
   protected[controllers] def loginsTableData(
@@ -374,7 +388,7 @@ final class User(
               ui.prefs(user, prefs.hasKeyboardMove, prefs.hasVoice)
 
         val appeal = isGranted(_.Appeals).so:
-          env.appeal.api.byId(user).mapz(views.appeal.ui.modSection(lila.mod.ui.mzSection("appeal")))
+          env.appeal.api.latestBy(user).mapz(views.appeal.ui.modSection(lila.mod.ui.mzSection("appeal")))
 
         val rageSit = isGranted(_.CheatHunter).so:
           env.playban.api
@@ -462,7 +476,7 @@ final class User(
       err => BadRequest(err.errors.toString).toFuccess,
       data =>
         doWriteNote(username, data): user =>
-          if getBool("inquiry") then
+          if getBool("inquiry") && isGranted(_.ModNote) then
             Ok.snipAsync:
               env.user.noteApi.toUserForMod(user.id).map {
                 views.mod.inquiryUi.noteZone(user, _)
@@ -475,16 +489,15 @@ final class User(
     )
   }
 
-  def apiReadNote(username: UserStr) = Scoped() { _ ?=> me ?=>
+  def apiReadNote(username: UserStr) = Scoped(_.Note.Write) { _ ?=> me ?=>
     Found(meOrFetch(username)):
       env.user.noteApi
         .getForMyPermissions(_)
-        .flatMap:
-          lila.user.JsonView.notes(_)(using lightUserApi)
-        .map(JsonOk)
+        .flatMap(lila.user.JsonView.notes)
+        .map(Ok(_))
   }
 
-  def apiWriteNote(username: UserStr) = ScopedBody() { ctx ?=> me ?=>
+  def apiWriteNote(username: UserStr) = ScopedBody(_.Note.Write) { ctx ?=> me ?=>
     bindForm(lila.user.UserForm.apiNote)(
       doubleJsonFormError,
       data => doWriteNote(username, data)(_ => jsonOkResult)
@@ -535,22 +548,24 @@ final class User(
       yield Ok(page)
   }
 
-  def perfStat(username: UserStr, perfKey: PerfKey) = Open:
-    Found(env.perfStat.api.data(username, perfKey, computeIfNeeded = HTTPRequest.isCrawler(req).no)): data =>
-      negotiate(
-        Ok.async:
-          env.history
-            .ratingChartApi(data.user.user)
-            .map:
-              views.user.perfStatPage(data, _)
-        ,
-        JsonOk:
-          getBool("graph")
-            .optionFu:
-              env.history.ratingChartApi.singlePerf(data.user.user, data.stat.perfType.key)
-            .map: graph =>
-              env.perfStat.jsonView(data).add("graph", graph)
-      )
+  def perfStat(username: UserStr, perfKey: PerfKey) = Open: _ ?=>
+    val canCompute = req.client.isHuman && ctx.isAuth
+    userShowLimit(1, rateLimited):
+      Found(env.perfStat.api.data(username, perfKey, computeIfNeeded = canCompute)): data =>
+        negotiate(
+          Ok.async:
+            env.history
+              .ratingChartApi(data.user.user, computeIfNeeded = canCompute)
+              .map(views.user.perfStatPage(data, _))
+          ,
+          JsonOk: // lichobile only
+            getBool("graph")
+              .optionFu:
+                env.history.ratingChartApi.singlePerf(data.user.user, data.stat.perfType.key)
+              .map: graph =>
+                env.perfStat.jsonView(data).add("graph", graph)
+          .map(_.privateCache(1.minute))
+        )
 
   def autocomplete = OpenOrScoped(): ctx ?=>
     NoTor:
@@ -569,7 +584,9 @@ final class User(
                   env.tournament.playerRepo.searchPlayers(TourId(tourId), term, 10)
                 case (_, Some(swissId), _) =>
                   env.swiss.api.searchPlayers(SwissId(swissId), term, 10)
-                case (_, _, Some(teamId)) => env.team.api.searchMembersAs(TeamId(teamId), term, 10)
+                case (_, _, Some(teamId)) =>
+                  val showHidden = ctx.fullAuthOrScope(_.Team.Read)
+                  env.team.api.searchMembersAs(TeamId(teamId), term, 10, showHidden)
                 case _ =>
                   ctx.me.ifTrue(getBool("friend")) match
                     case Some(follower) =>
@@ -601,7 +618,7 @@ final class User(
                         .add("online" -> env.socket.isOnline.exec(u.id))
                     })
                 else fuccess(Json.toJson(userIds))
-            yield JsonOk(result)
+            yield Ok(result)
 
   def ratingDistribution(perfKey: PerfKey, username: Option[UserStr] = None) = Open:
     Found(perfKey.some.filter(lila.rating.PerfType.isLeaderboardable)): perfKey =>
@@ -618,13 +635,30 @@ final class User(
                       Ok.page(views.user.perfStat.ratingDistribution(perfKey, data, u.some))
               case _ => Ok.page(views.user.perfStat.ratingDistribution(perfKey, data, none))
 
-  def myself = Auth { _ ?=> me ?=>
-    Redirect(routes.User.show(me.username))
+  def setInitialRating(user: UserStr) = ScopedBody() { _ ?=> me ?=>
+    Found(getIntAs[chess.IntRating]("rating")): rating =>
+      env.oAuth.tokenApi
+        .canSetRating(user.id)
+        .flatMap:
+          if _ then
+            env.user.api
+              .setInitialRating(user.id, rating)
+              .inject(jsonOkResult)
+              .recover:
+                case e: Exception => JsonBadRequest(e.getMessage)
+          else Unauthorized
   }
 
   def redirect(path: String) = Open:
     staticRedirect(path) |
-      UserStr.read(path).so(tryRedirect).getOrElse(notFound)
+      env.round
+        .pathRedirect(path)
+        .flatMapz:
+          case lichobilePov: Pov => roundC.renderPlayer(lichobilePov).dmap(some)
+          case call: Call => fuccess(MovedPermanently(call).some)
+        .orElse(env.challenge.api.redirect(path).map2(Redirect(_)))
+        .orElse(UserStr.read(path).so(tryRedirect))
+        .getOrElse(notFound)
 
   def tryRedirect(username: UserStr)(using Context): Fu[Option[Result]] =
     meOrFetch(username).map:

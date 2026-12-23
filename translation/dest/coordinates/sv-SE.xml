@@ -19,4 +19,6 @@
   <string name="findSquare">Hitta ruta</string>
   <string name="nameSquare">Namnge ruta</string>
   <string name="practiceOnlySomeFilesAndRanks" comment="Label for a checkbox, keep it very short">Öva bara på linjer &amp; rader</string>
+  <string name="enterTheCoordinate">Ange koordinaten</string>
+  <string name="pressEnterToStart">Tryck %s för att starta</string>
 </resources>

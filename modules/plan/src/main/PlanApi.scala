@@ -2,17 +2,17 @@ package lila.plan
 
 import play.api.i18n.Lang
 import reactivemongo.api.*
+import scalalib.paginator.Paginator
 
 import lila.common.Bus
+import lila.core.LightUser
 import lila.core.config.{ RouteUrl, Secret }
 import lila.core.net.IpAddress
-import lila.db.dsl.{ *, given }
-import lila.memo.CacheApi.*
-import scalalib.paginator.Paginator
-import lila.core.LightUser
-import lila.db.paginator.Adapter
-import lila.ui.Context
 import lila.core.plan.{ PatronColor, PatronColorChoice }
+import lila.db.dsl.{ *, given }
+import lila.db.paginator.Adapter
+import lila.memo.CacheApi.*
+import lila.ui.Context
 
 final class PlanApi(
     stripeClient: StripeClient,
@@ -36,8 +36,8 @@ final class PlanApi(
 
   lila.common.Bus.sub[lila.core.user.UserDelete]: del =>
     for
-      _ <- mongo.patron.delete.one($id(del.id))
-      _ <- mongo.charge.update.one($doc("userId" -> del.id), $set("userId" -> UserId.ghost), multi = true)
+      _ <- mongo.patron.delete.one(bid(del.id))
+      _ <- mongo.charge.update.one(bdoc("userId" -> del.id), set("userId" -> UserId.ghost), multi = true)
     yield ()
 
   def switch(user: User, money: Money): Fu[StripeSubscription] =
@@ -58,7 +58,7 @@ final class PlanApi(
   def cancelIfAny(user: User): Fu[Boolean] =
     def onCancel = for
       _ <- user.plan.lifetime.not.so(setDbUserPlan(user.mapPlan(_.disable)))
-      _ <- mongo.patron.update.one($id(user.id), $unset("stripe", "payPal", "payPalCheckout", "expiresAt"))
+      _ <- mongo.patron.update.one(bid(user.id), unset("stripe", "payPal", "payPalCheckout", "expiresAt"))
       _ = logger.info(s"Canceled subscription of ${user.username}")
     yield true
     stripe
@@ -89,44 +89,50 @@ final class PlanApi(
 
     def getEvent = stripeClient.getEvent
 
-    def onCharge(stripeCharge: StripeCharge): Funit = for
-      patronOption <- customerIdPatron(stripeCharge.customer)
-      giftTo <- stripeCharge.giftTo.so(userApi.byId)
-      money = stripeCharge.amount.toMoney(stripeCharge.currency)
-      usd <- currencyApi.toUsd(money)
-      proxy <- stripeCharge.ip.traverse(ip2proxy.ofIp)
-      charge = Charge.make(
-        userId = patronOption.map(_.userId),
-        giftTo = giftTo.map(_.id),
-        stripe = Charge.Stripe(stripeCharge.id, stripeCharge.customer).some,
-        money = money,
-        usd = usd | Usd(0)
-      )
-      isLifetime <- pricingApi.isLifetime(money)
-      _ <- addCharge(charge, stripeCharge.country)
-      _ <- patronOption match
+    def onCharge(stripeCharge: StripeCharge): Funit =
+      stripeCharge.customer match
         case None =>
-          logger.info(s"Charged anon customer $charge")
+          logger.info(s"Charge without customer: ${stripeCharge.id} ${~stripeCharge.description}")
           funit
-        case Some(prevPatron) =>
-          logger.info(s"Charged proxy:${proxy.flatMap(_.name)} $charge $prevPatron")
-          userApi.byId(prevPatron.userId).orFail(s"Missing user for $prevPatron").flatMap { user =>
-            giftTo match
-              case Some(to) => gift(user, to, money)
+        case Some(customerId) =>
+          for
+            patronOption <- customerIdPatron(customerId)
+            giftTo <- stripeCharge.giftTo.so(userApi.byId)
+            money = stripeCharge.amount.toMoney(stripeCharge.currency)
+            usd <- currencyApi.toUsd(money)
+            proxy <- stripeCharge.ip.traverse(ip2proxy.ofIp)
+            charge = Charge.make(
+              userId = patronOption.map(_.userId),
+              giftTo = giftTo.map(_.id),
+              stripe = Charge.Stripe(stripeCharge.id, customerId).some,
+              money = money,
+              usd = usd | Usd(0)
+            )
+            isLifetime <- pricingApi.isLifetime(money)
+            _ <- addCharge(charge, stripeCharge.country)
+            _ <- patronOption match
               case None =>
-                for
-                  customer <- stripeClient.getCustomer(stripeCharge.customer)
-                  freq = if customer.exists(_.renew) then Freq.Monthly else Freq.Onetime
-                  patron = prevPatron
-                    .copy(lastLevelUp = prevPatron.lastLevelUp.orElse(nowInstant.some))
-                    .levelUpIfPossible
-                    .expireInOneMonth(freq == Freq.Onetime)
-                  _ <- mongo.patron.update.one($id(prevPatron.id), patron)
-                  _ <- setDbUserPlanOnCharge(user, prevPatron.canLevelUp)
-                  _ <- isLifetime.so(setLifetime(user))
-                yield ()
-          }
-    yield ()
+                logger.info(s"Charged anon customer $charge")
+                funit
+              case Some(prevPatron) =>
+                logger.info(s"Charged proxy:${proxy.flatMap(_.name)} $charge $prevPatron")
+                userApi.byId(prevPatron.userId).orFail(s"Missing user for $prevPatron").flatMap { user =>
+                  giftTo match
+                    case Some(to) => gift(user, to, money)
+                    case None =>
+                      for
+                        customer <- stripeClient.getCustomer(customerId)
+                        freq = if customer.exists(_.renew) then Freq.Monthly else Freq.Onetime
+                        patron = prevPatron
+                          .copy(lastLevelUp = prevPatron.lastLevelUp.orElse(nowInstant.some))
+                          .levelUpIfPossible
+                          .expireInOneMonth(freq == Freq.Onetime)
+                        _ <- mongo.patron.update.one(bid(prevPatron.id), patron)
+                        _ <- setDbUserPlanOnCharge(user, prevPatron.canLevelUp)
+                        _ <- isLifetime.so(setLifetime(user))
+                      yield ()
+                }
+          yield ()
 
     def onSubscriptionDeleted(sub: StripeSubscription): Funit =
       customerIdPatron(sub.customer).flatMapz { patron =>
@@ -138,7 +144,7 @@ final class PlanApi(
             else
               for
                 _ <- setDbUserPlan(user.mapPlan(_.disable))
-                _ <- mongo.patron.update.one($id(user.id), patron.removeStripe)
+                _ <- mongo.patron.update.one(bid(user.id), patron.removeStripe)
               yield
                 notifier.onExpire(user)
                 logger.info(s"Unsubbed ${user.username} $sub")
@@ -162,12 +168,12 @@ final class PlanApi(
         val patron = patronOpt
           .getOrElse(Patron(_id = user.id))
           .copy(stripe = Patron.Stripe(customerId).some)
-        mongo.patron.update.one($id(user.id), patron, upsert = true).void
+        mongo.patron.update.one(bid(user.id), patron, upsert = true).void
       }
 
     def userCustomerId(user: User): Fu[Option[StripeCustomerId]] =
       userPatron(user).map:
-        _.flatMap { _.stripe.map(_.customerId) }
+        _.flatMap(_.stripe.map(_.customerId))
 
     def userCustomer(user: User): Fu[Option[StripeCustomer]] =
       userCustomerId(user).flatMapz(stripeClient.getCustomer)
@@ -232,11 +238,11 @@ final class PlanApi(
               StripeCanUse.from(
                 mongo.charge
                   .countSel:
-                    $doc(
+                    bdoc(
                       "userId" -> me.userId,
-                      "date".$gt(nowInstant.minusWeeks(1)),
-                      "stripe".$exists(true),
-                      "giftTo".$exists(false)
+                      "date".gt(nowInstant.minusWeeks(1)),
+                      "stripe".exists(true),
+                      "giftTo".exists(false)
                     )
                   .map(_ < maxPerWeek)
               )
@@ -244,20 +250,20 @@ final class PlanApi(
               StripeCanUse.from(
                 mongo.charge
                   .countSel:
-                    $doc("userId" -> me.userId, "date".$gt(nowInstant.minusWeeks(1)), "stripe".$exists(true))
+                    bdoc("userId" -> me.userId, "date".gt(nowInstant.minusWeeks(1)), "stripe".exists(true))
                   .map(_ < maxPerWeek)
               )
       }
 
     private def customerIdPatron(id: StripeCustomerId): Fu[Option[Patron]] =
-      mongo.patron.one[Patron]($doc("stripe.customerId" -> id))
+      mongo.patron.one[Patron](bdoc("stripe.customerId" -> id))
   end stripe
 
   object payPal:
 
     def getEvent = payPalClient.getEvent
 
-    def onLegacyCharge(ipn: PlanForm.Ipn, ip: IpAddress, key: String): Funit = for
+    def onLegacyCharge(ipn: PlanForm.Ipn, key: String)(using ip: IpAddress): Funit = for
       money <- ipn.money.fold[Fu[Money]](fufail(s"Invalid paypal charge ${ipn.txnId}"))(fuccess)
       pricing <- pricingApi.pricingFor(money.currency).orFail(s"Invalid paypal currency $money")
       usd <- currencyApi.toUsd(money).orFail(s"Invalid paypal currency $money")
@@ -314,7 +320,7 @@ final class PlanApi(
                         .levelUpIfPossible
                         .expireInOneMonth
                       for
-                        _ <- mongo.patron.update.one($id(patron.id), p2)
+                        _ <- mongo.patron.update.one(bid(patron.id), p2)
                         _ <- setDbUserPlanOnCharge(user, patron.canLevelUp)
                       yield ()
                   _ <- isLifetime.so(setLifetime(user))
@@ -324,7 +330,7 @@ final class PlanApi(
 
     def userSubscriptionId(user: User): Fu[Option[PayPalSubscriptionId]] =
       userPatron(user).map:
-        _.flatMap { _.payPalCheckout.flatMap(_.subscriptionId) }
+        _.flatMap(_.payPalCheckout.flatMap(_.subscriptionId))
 
     def userSubscription(user: User): Fu[Option[PayPalSubscription]] =
       userSubscriptionId(user).flatMapz(payPalClient.getSubscription)
@@ -338,7 +344,7 @@ final class PlanApi(
     def createSubscription(checkout: PlanCheckout, user: User) =
       payPalClient.createSubscription(checkout, user)
 
-    def captureOrder(orderId: PayPalOrderId, ip: IpAddress) = for
+    def captureOrder(orderId: PayPalOrderId)(using ip: IpAddress) = for
       order <- payPalClient.captureOrder(orderId)
       money <- order.capturedMoney.fold[Fu[Money]](fufail(s"Invalid paypal capture $order"))(fuccess)
       pricing <- pricingApi.pricingFor(money.currency).orFail(s"Invalid paypal currency $money")
@@ -385,7 +391,7 @@ final class PlanApi(
                         .levelUpIfPossible
                         .expireInOneMonth
                       for
-                        _ <- mongo.patron.update.one($id(patron.id), p2)
+                        _ <- mongo.patron.update.one(bid(patron.id), p2)
                         _ <- setDbUserPlanOnCharge(user, patron.canLevelUp)
                       yield ()
                   _ <- isLifetime.so(setLifetime(user))
@@ -393,10 +399,7 @@ final class PlanApi(
           }
     yield ()
 
-    def captureSubscription(
-        orderId: PayPalOrderId,
-        subId: PayPalSubscriptionId,
-        user: User,
+    def captureSubscription(orderId: PayPalOrderId, subId: PayPalSubscriptionId, user: User)(using
         ip: IpAddress
     ) = for
       order <- payPalClient.getOrder(orderId).orFail(s"Missing paypal order for id $orderId")
@@ -420,7 +423,58 @@ final class PlanApi(
     yield ()
 
     def subscriptionUser(id: PayPalSubscriptionId): Fu[Option[User]] =
-      subscriptionIdPatron(id).flatMap { _.map(_.id).so(userApi.byId) }
+      subscriptionIdPatron(id).flatMap(_.map(_.id).so(userApi.byId))
+
+    // Records a subscription payment if it didn't get run in the happy path:
+    // - if the browser's call to captureSubscription fails or never happens (tab closed, network error)
+    // - then a later payment won't renew because onCaptureCompleted tries to copy the previous charge,
+    //   and there isn't one to copy. This records that payment too.
+    // Once this succeeds, or if the original captureSubscription succeeded, then this method does nothing
+    // and onCaptureCompleted will renew it.
+    // Waits first, to give captureSubscription and onCaptureCompleted time to record it.
+    def recordMissingSubscriptionPayment(capture: PayPalCapture): Funit =
+      capture.subscriptionId.so: subId =>
+        lila.common.LilaFuture
+          .delay(2.minutes):
+            for
+              user <- userApi.byId(capture.userId).orFail(s"Missing user for paypal capture $capture")
+              recorded <- mongo.charge.exists:
+                // hit the userId index.
+                // payPal.subId: legacy subscriptions are recorded from IPN, see onLegacyCharge
+                bdoc(
+                  "userId" -> user.id,
+                  "$or" -> List(bdoc("payPalCheckout.subscriptionId" -> subId), bdoc("payPal.subId" -> subId))
+                )
+              _ <- recorded.not.so(recordSubscriptionPayment(capture, subId, user))
+            yield ()
+          .logFailure(logger, e => s"Failed to record missing payment of paypal subscription $subId: $e")
+
+    private def recordSubscriptionPayment(capture: PayPalCapture, subId: PayPalSubscriptionId, user: User) =
+      for
+        money <- capture.capturedMoney.fold(fufail(s"Incomplete paypal capture $capture"))(fuccess)
+        pricing <- pricingApi.pricingFor(money.currency).orFail(s"Invalid paypal currency $money")
+        usd <- currencyApi.toUsd(money).orFail(s"Invalid paypal currency $money")
+        // also works if the subscription was cancelled since: the payment still counts
+        payer <- payPalClient.getSubscriber(subId).orFail(s"Missing paypal subscription $subId")
+        _ <-
+          if !pricing.valid(money, isGift = false) then
+            logger.warn(s"Ignoring invalid paypal amount from webhook ${user.username} $money $subId")
+            funit
+          else
+            val charge = Charge.make(
+              userId = user.id.some,
+              giftTo = None,
+              // without the browser there is no order: the subscription id stands in for it
+              payPalCheckout = Patron.PayPalCheckout(PayPalOrderId(subId.value), payer.id, subId.some).some,
+              money = money,
+              usd = usd
+            )
+            for _ <- addSubscriptionCharge(charge, user, payer.address.flatMap(_.country_code))
+            yield logger.info:
+              s"Recorded missing payment of paypal subscription $subId from webhook: ${user.username} $money"
+      yield ()
+
+    def onSaleCompleted(sale: PayPalSale) = onCaptureCompleted(sale.toCapture)
 
     // only used for automatically renewing subscription charges
     def onCaptureCompleted(capture: PayPalCapture) =
@@ -430,8 +484,8 @@ final class PlanApi(
           // look for previous charge
           previous <- mongo.charge
             // hit the userId index
-            .find($doc("userId" -> user.id, "payPalCheckout.subscriptionId" -> subId))
-            .sort($doc("date" -> -1))
+            .find(bdoc("userId" -> user.id, "payPalCheckout.subscriptionId" -> subId))
+            .sort(bdoc("date" -> -1))
             .one[Charge]
             // avoid duplicating the initial charge
             .map(_.filter(_.date.isBefore(nowInstant.minusMinutes(3))))
@@ -463,14 +517,14 @@ final class PlanApi(
             )
             .levelUpIfPossible
             .expireInOneMonth
-          mongo.patron.update.one($id(patron.id), p2) >>
+          mongo.patron.update.one(bid(patron.id), p2) >>
             setDbUserPlanOnCharge(user, patron.canLevelUp)
       isLifetime <- pricingApi.isLifetime(charge.money)
       _ <- isLifetime.so(setLifetime(user))
     yield logger.info(s"Charged ${user.username} with paypal checkout: $charge")
 
     private def subscriptionIdPatron(id: PayPalSubscriptionId): Fu[Option[Patron]] =
-      mongo.patron.one[Patron]($doc("payPalCheckout.subscriptionId" -> id))
+      mongo.patron.one[Patron](bdoc("payPalCheckout.subscriptionId" -> id))
   end payPal
 
   private def setDbUserPlanOnCharge(from: User, levelUp: Boolean): Funit =
@@ -482,7 +536,8 @@ final class PlanApi(
   private def maybeNotifyColorUnlock(before: User, after: User): Unit =
     (before, after).pairMap(_.patronTier.map(_.color.id)) match
       case (Some(tierBefore), Some(tierAfter)) if tierAfter > tierBefore =>
-        Bus.pub(lila.core.msg.SystemMsg(after.id, s"New wing unlocked! ${routeUrl(routes.Plan.index())}"))
+        Bus.pub:
+          lila.core.msg.SystemMsg.standard(after.id, s"New wing unlocked! ${routeUrl(routes.Plan.index())}")
       case _ =>
 
   import PlanApi.SyncResult.{ ReloadUser, Synced }
@@ -505,7 +560,7 @@ final class PlanApi(
               .flatMap:
                 case None =>
                   logger.warn(s"${user.username} sync: unset DB patron that's not in stripe")
-                  mongo.patron.update.one($id(patron.id), patron.removeStripe) >> sync(user)
+                  mongo.patron.update.one(bid(patron.id), patron.removeStripe) >> sync(user)
                 case Some(customer) if customer.firstSubscription.exists(_.isActive) && !user.plan.active =>
                   logger.warn(s"${user.username} sync: enable plan of customer with a stripe subscription")
                   for _ <- setDbUserPlan(user.mapPlan(_.enable)) yield ReloadUser
@@ -517,7 +572,7 @@ final class PlanApi(
               .flatMap:
                 case None =>
                   logger.warn(s"${user.username} sync: unset DB patron that's not in paypal")
-                  mongo.patron.update.one($id(patron.id), patron.removePayPalCheckout) >> sync(user)
+                  mongo.patron.update.one(bid(patron.id), patron.removePayPalCheckout) >> sync(user)
                 case Some(subscription) if subscription.isActive && !user.plan.active =>
                   logger.warn(s"${user.username} sync: enable plan of customer with a payPal subscription")
                   setDbUserPlan(user.mapPlan(_.enable)).inject(ReloadUser)
@@ -543,8 +598,8 @@ final class PlanApi(
       _ <- userApi.setPlan(user, user.plan.enable.copy(lifetime = true).some)
       _ <- mongo.patron.update
         .one(
-          $id(user.id),
-          $set(
+          bid(user.id),
+          set(
             "lastLevelUp" -> nowInstant,
             "free" -> Patron.Free(nowInstant, by = none)
           ),
@@ -562,8 +617,8 @@ final class PlanApi(
   def freeMonths(user: User, nbMonths: Int): Funit =
     for _ <- mongo.patron.update
         .one(
-          $id(user.id),
-          $set(
+          bid(user.id),
+          set(
             "lastLevelUp" -> nowInstant,
             "free" -> Patron.Free(nowInstant, by = none),
             "expiresAt" -> nowInstant.plusMonths(nbMonths)
@@ -578,8 +633,8 @@ final class PlanApi(
       lifetimeGift <- pricingApi.isLifetime(money)
       hasLifetime = to.plan.lifetime || lifetimeGift
       _ <- mongo.patron.update.one(
-        $id(to.id),
-        $set(
+        bid(to.id),
+        set(
           "lastLevelUp" -> nowInstant,
           "free" -> Patron.Free(nowInstant, by = from.id.some),
           "expiresAt" -> Option.unless(hasLifetime)(nowInstant.plusMonths(1))
@@ -595,12 +650,12 @@ final class PlanApi(
   def recentGiftFrom(from: User): Fu[Option[LightUser]] =
     mongo.patron
       .find(
-        $doc(
+        bdoc(
           "free.by" -> from.id,
-          "free.at".$gt(nowInstant.minusMinutes(2))
+          "free.at".gt(nowInstant.minusMinutes(2))
         )
       )
-      .sort($sort.desc("free.at"))
+      .sort(sort.desc("free.at"))
       .one[Patron]
       .flatMapz: gift =>
         lightUserApi.async(gift.userId)
@@ -610,12 +665,12 @@ final class PlanApi(
     yield lightUserApi.invalidate(user.id)
 
   private val recentChargeUserIdsNb = 100
-  private val recentChargeUserIdsCache = cacheApi.unit[List[UserId]]:
+  private val recentChargeUserIdsCache = cacheApi.unit[List[UserId]]("plan.recentChargesOf"):
     _.refreshAfterWrite(30.minutes).buildAsyncTimeout(): _ =>
       mongo.charge
         .primitive[UserId](
-          $doc("date" -> $gt(nowInstant.minusWeeks(1))),
-          sort = $doc("date" -> -1),
+          bdoc("date" -> gt(nowInstant.minusWeeks(1))),
+          sort = bdoc("date" -> -1),
           nb = recentChargeUserIdsNb * 3 / 2,
           "userId"
         )
@@ -633,19 +688,19 @@ final class PlanApi(
   def recentChargesOf(user: User): Fu[List[Charge]] =
     mongo.charge
       .find(
-        $or(
-          $doc("userId" -> user.id),
-          $doc("giftTo" -> user.id)
+        or(
+          bdoc("userId" -> user.id),
+          bdoc("giftTo" -> user.id)
         )
       )
-      .sort($doc("date" -> -1))
+      .sort(bdoc("date" -> -1))
       .cursor[Charge]()
       .list(200)
 
   def giftsFrom(user: User): Fu[List[Charge.Gift]] =
     mongo.charge
-      .find($doc("userId" -> user.id, "giftTo".$exists(true)))
-      .sort($doc("date" -> -1))
+      .find(bdoc("userId" -> user.id, "giftTo".exists(true)))
+      .sort(bdoc("date" -> -1))
       .cursor[Charge]()
       .list(200)
       .map(_.flatMap(_.toGift))
@@ -654,9 +709,9 @@ final class PlanApi(
     Paginator(
       adapter = new Adapter[Bdoc](
         collection = mongo.patron,
-        selector = $empty,
-        projection = $id(true).some,
-        sort = $doc("score" -> -1),
+        selector = emptyBdoc,
+        projection = bid(true).some,
+        sort = bdoc("score" -> -1),
         _.sec
       ).map(_.getAsOpt[UserId]("_id"))
         .mapFutureList: ids =>
@@ -690,7 +745,7 @@ final class PlanApi(
       .record(charge.usd.cents)
     charge.userId.so { userId =>
       mongo.charge
-        .countSel($doc("userId" -> userId))
+        .countSel(bdoc("userId" -> userId))
         .map {
           case 1 => lila.mon.plan.charge.first(charge.serviceName).increment()
           case _ =>
@@ -717,7 +772,7 @@ final class PlanApi(
   private def setDbUserPlan(user: User): Funit =
     for _ <- userApi.setPlan(user, user.plan.some) yield lightUserApi.invalidate(user.id)
 
-  def userPatron(user: User): Fu[Option[Patron]] = mongo.patron.one[Patron]($id(user.id))
+  def userPatron(user: User): Fu[Option[Patron]] = mongo.patron.one[Patron](bid(user.id))
 
   extension (u: User) def mapPlan(f: Update[lila.core.user.Plan]) = u.copy(plan = f(u.plan))
 

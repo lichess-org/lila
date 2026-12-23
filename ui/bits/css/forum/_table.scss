@@ -44,8 +44,8 @@
     }
 
     td {
-      padding-top: 1.5rem;
-      padding-bottom: 1.5rem;
+      padding-top: 1.2rem;
+      padding-bottom: 1.2rem;
     }
 
     &.topics {
@@ -54,6 +54,12 @@
 
       .subject {
         font-size: 1.2em;
+
+        [data-icon]::before {
+          color: $c-font-dimmer;
+          font-size: 0.9em;
+          margin-left: 6px;
+        }
       }
 
       th:nth-child(2) {
@@ -71,6 +77,7 @@
 
     &.categs .subject p {
       margin-top: 0.3em;
+      margin-bottom: 0.3em;
     }
   }
 }

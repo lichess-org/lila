@@ -25,17 +25,19 @@ val dgt = lila.web.ui.DgtUi(helpers)
 
 val relation = lila.relation.ui.RelationUi(helpers)
 
+val auth = lila.web.ui.AuthUi(helpers)
+
 object oAuth:
   val token = lila.oauth.ui.TokenUi(helpers)(account.ui.AccountPage, env.mode)
-  val authorize = lila.oauth.ui.AuthorizeUi(helpers)(lightUserFallback)
+  val authorize = lila.oauth.ui.AuthorizeUi(helpers)(lightUserFallback, auth.customLogo)
 
 val style = lila.plan.ui.PlanStyle(helpers)
 val plan = lila.plan.ui.PlanUi(helpers)(style, netConfig.email)
 val planPages = lila.plan.ui.PlanPages(helpers)(lila.fishnet.FishnetLimiter.maxPerDay)
 
 val feed =
-  lila.feed.ui.FeedUi(helpers, atomUi)(title => _ ?=> site.ui.SitePage(title, "news", ""))(using
-    env.executor
+  lila.feed.ui.FeedUi(helpers, atomUi, env.feed.markdown)(title => _ ?=> site.ui.SitePage(title, "news", ""))(
+    using env.executor
   )
 
 val cms = lila.cms.ui.CmsUi(helpers)(views.mod.ui.menu("cms"))
@@ -51,10 +53,7 @@ object account:
   val twoFactor = lila.pref.ui.TwoFactorUi(helpers, ui)(netConfig.domain)
   val security = lila.security.ui.AccountSecurity(helpers)(ui.AccountPage)
 
-val practice = lila.practice.ui.PracticeUi(helpers)(
-  csp = analyse.ui.bits.cspExternalEngine,
-  views.analyse.ui.explorerAndCevalConfig
-)
+val practice = lila.practice.ui.PracticeUi(helpers)(analyse.ui.bits.cspExternalEngine, analyseEndpoints)
 
 object forum:
   import lila.forum.ui.*
@@ -77,8 +76,6 @@ val video = lila.video.ui.VideoUi(helpers)
 
 val gameSearch = lila.gameSearch.ui.GameSearchUi(helpers)(views.game.widgets(_))
 
-val auth = lila.web.ui.AuthUi(helpers)
-
 val storm = lila.storm.ui.StormUi(helpers)
 
 val racer = lila.racer.ui.RacerUi(helpers)
@@ -89,7 +86,8 @@ val dev = lila.web.ui.DevUi(helpers)(views.mod.ui.menu)
 
 val jsBot = lila.jsBot.ui.JsBotUi(helpers)
 
-def mobile(p: lila.cms.CmsPage.Render)(using Context) =
-  lila.web.ui.mobile(helpers)(cms.render(p))
+def mobile(using Context) = lila.web.ui.mobile(helpers)
 
 val recap = lila.recap.ui.RecapUi(helpers)
+
+val insight = lila.insight.ui.InsightUi(helpers)

@@ -1,22 +1,33 @@
-import { objectStorage, type ObjectStorage } from 'lib/objectStorage';
+import { memoize } from 'lib';
+import { objectStorage } from 'lib/objectStorage';
 import { completeNode } from 'lib/tree/node';
 import * as treeOps from 'lib/tree/ops';
-import type { TreeNode, TreeNodeIncomplete, TreePath } from 'lib/tree/types';
+import type { ClientEval, LocalEval, TreeNodeLite, TreePath } from 'lib/tree/types';
 
 import type AnalyseCtrl from './ctrl';
+import type { AnalysisMeta } from './interfaces';
+import type { LocalAnalysisResult, ServerAnalysisDocument } from './local/localAnalysisEngine';
+import { hasUserComment, pruneMainlineAnalysis } from './util';
 
 export type DiscloseState = undefined | 'expanded' | 'collapsed';
-
 export class IdbTree {
-  private dirty = false;
-  private moveDb?: ObjectStorage<MoveState>;
-  private collapseDb?: ObjectStorage<TreePath[]>;
+  private readonly cacheMap = new Map<string, State>();
+  private readonly collapseDb = memoize(() => objectStorage<TreePath[]>({ store: 'analyse-collapse' }));
+  private readonly moveDb = memoize(() =>
+    objectStorage<{ root: TreeNodeLite | undefined }>({ store: 'analyse-state', db: 'lichess' }),
+  );
+  private readonly cevalDb = memoize(() =>
+    objectStorage<{ path: TreePath; ceval: LocalEval }, [string, TreePath]>({ store: 'analyse-ceval' }),
+  );
+  private readonly analysisDb = memoize(() =>
+    objectStorage<LocalAnalysisResult>({ store: 'analyse-static' }),
+  );
 
   constructor(private readonly ctrl: AnalyseCtrl) {}
 
   someCollapsedOf(collapsed: boolean, path = ''): boolean {
     return (
-      this.ctrl.disclosureMode() &&
+      this.ctrl.settings.disclosureMode &&
       this.ctrl.tree.walkUntilTrue(
         (n, m) => this.isCollapsible(n, m) && collapsed === Boolean(n.collapsed),
         path,
@@ -24,20 +35,6 @@ export class IdbTree {
       )
     );
   }
-
-  // getCollapseTarget(path: TreePath): TreePath | undefined {
-  //   if (this.ctrl.legacyVariationsProp()) return undefined;
-  //   const { tree } = this.ctrl;
-  //   const depth = (n: TreeNode) => n.ply - tree.root.ply;
-
-  //   for (const node of tree
-  //     .getNodeList(path)
-  //     .slice(depth(tree.lastMainlineNode(path)))
-  //     .reverse()) {
-  //     if (!node.collapsed && this.isCollapsible(node)) return path.slice(0, depth(node) * 2);
-  //   }
-  //   return undefined;
-  // }
 
   stepLine(fromPath: TreePath = this.ctrl.path, which: 'prev' | 'next' = 'next'): TreePath {
     let [path, kids] = this.familyOf(fromPath);
@@ -81,55 +78,89 @@ export class IdbTree {
     if (save) this.saveCollapsed();
   }
 
-  discloseOf(node: TreeNode | undefined, isMainline: boolean): DiscloseState {
+  discloseOf(node: TreeNodeLite | undefined, isMainline: boolean): DiscloseState {
     if (!node) return undefined;
     return this.isCollapsible(node, isMainline)
-      ? this.ctrl.disclosureMode() && node.collapsed
+      ? this.ctrl.settings.disclosureMode && node.collapsed
         ? 'collapsed'
         : 'expanded'
       : undefined;
   }
 
-  onAddNode(node: TreeNode, path: TreePath): void {
-    if (this.ctrl.study || this.ctrl.synthetic || this.dirty) return;
-    this.dirty = !this.ctrl.tree.pathExists(path + node.id);
+  onAddNode(node: TreeNodeLite, path: TreePath): void {
+    if (this.noop || this.cache.movesDirty) return;
+    this.cache.movesDirty = !this.ctrl.tree.pathExists(path + node.id);
   }
 
-  clear = async (): Promise<void> => {
-    await this.collapseDb?.remove(this.id);
-    if (!this.ctrl.study && !this.ctrl.synthetic) await this.moveDb?.put(this.id, { root: undefined });
-    site.reload();
+  clear = async (what?: 'analysis' | 'ceval' | 'collapse' | 'moves'): Promise<void> => {
+    if (this.noop) return;
+    await Promise.all([
+      (!what || what === 'ceval') && this.cevalDb().then(db => db.remove(this.cevalRange())),
+      (!what || what === 'analysis') && this.analysisDb().then(db => db.removeVerified(this.id)),
+      (!what || what === 'collapse') && this.collapseDb().then(db => db.remove(this.id)),
+      !this.ctrl.study && (!what || what === 'moves') && this.moveDb().then(db => db.remove(this.id)),
+    ]);
+    if (what !== 'analysis') site.reload();
+    else this.cache.localAnalysis = undefined;
   };
 
   async saveMoves(force = false): Promise<IDBValidKey | undefined> {
-    if (this.ctrl.study || this.ctrl.synthetic || !(this.dirty || force)) return;
-    return this.moveDb?.put(this.id, { root: IdbTree.serializeNode(this.ctrl.tree.root) });
+    if (this.noop || this.ctrl.study || !(this.cache.movesDirty || force)) return undefined;
+    const root = treeOps.structuredCloneLite(this.ctrl.tree.root);
+    treeOps.updateAll(root, node => {
+      delete node.ceval;
+      delete node.threat;
+    });
+    pruneMainlineAnalysis(root);
+    return this.moveDb().then(db => db.put(this.id, { root }));
   }
 
-  static serializeNode = (n: TreeNode): TreeNodeIncomplete =>
-    ({
-      ...n,
-      pos: undefined,
-      dests: undefined,
-      drops: undefined,
-      check: undefined,
-      outcome: undefined,
-      children: n.children.map(IdbTree.serializeNode),
-    }) as TreeNodeIncomplete;
+  async saveAnalysis(analysis: LocalAnalysisResult) {
+    if (this.noop) return undefined;
+    this.cache.localAnalysis = analysis.localUpdate.analysis;
+    return this.analysisDb().then(db => db.putVerified(this.id, analysis));
+  }
 
-  async merge(): Promise<void> {
-    if (!('indexedDB' in window) || !window.indexedDB) return;
+  async serverDocument(): Promise<ServerAnalysisDocument | undefined> {
+    return this.analysisDb()
+      .then(db => db.getVerified(this.id))
+      .then(result => result?.serverDocument);
+  }
+
+  async saveCeval(path: TreePath, ceval: ClientEval): Promise<IDBValidKey | undefined> {
+    if (this.noop || ceval.cloud) return undefined;
+    const id = this.id;
+    this.cache.cevals.set(path, ceval);
+    return this.cevalDb().then(db => db.put([id, path], { path, ceval }));
+  }
+
+  async load(): Promise<void> {
+    if (this.noop || !('indexedDB' in window) || !window.indexedDB) return;
     try {
-      if (!this.ctrl.study && !this.ctrl.synthetic) {
-        this.moveDb ??= await objectStorage<MoveState>({ store: 'analyse-state', db: 'lichess' });
-        const state = await this.moveDb.get(this.ctrl.data.game.id);
-        if (state?.root) {
-          this.ctrl.tree.merge(completeNode(this.ctrl.variantKey)(state.root));
-          this.dirty = true;
-        }
+      this.cacheMap.set(this.id, { movesDirty: false, cevals: new Map() });
+      const [analysis, collapsedPaths, moves, cevals] = await Promise.all([
+        this.analysisDb().then(db => db.getVerified(this.id)),
+        this.collapseDb().then(db => db.getOpt(this.id)),
+        !this.ctrl.study && this.moveDb().then(db => db.getOpt(this.id)),
+        this.cevalDb().then(db => db.getMany(this.cevalRange(this.id))),
+      ]);
+      if (analysis) {
+        this.cache.localAnalysis = analysis.localUpdate.analysis;
+        this.ctrl.mergeMainlineAnalysisData(analysis.localUpdate);
       }
-      this.collapseDb ??= await objectStorage<TreePath[]>({ store: 'analyse-collapse' });
-      const collapsedPaths = await this.collapseDb.getOpt(this.id);
+      if (moves !== false && moves?.root) {
+        this.ctrl.tree.merge(completeNode(this.ctrl.variantKey)(moves.root));
+        this.cache.movesDirty = true;
+      }
+      for (const { path, ceval } of cevals) {
+        this.ctrl.tree.updateAt(path, node => {
+          if (node.fen === ceval.fen && this.ctrl.ceval.preferLatestEval(ceval, node.ceval)) {
+            ceval.engineId ??= 'legacy'; // for now this is preferable to a messy idb version upgrade
+            node.ceval = ceval;
+          }
+        });
+        this.cache.cevals.set(path, ceval);
+      }
       if (!collapsedPaths) return this.collapseDefault();
       for (const path of collapsedPaths) {
         this.ctrl.tree.updateAt(path, n => (n.collapsed = true));
@@ -139,33 +170,65 @@ export class IdbTree {
     }
   }
 
-  get isDirty(): boolean {
-    return this.dirty;
+  get hasLocalCeval(): boolean {
+    return this.cache.cevals.size > 0;
   }
 
-  private get id(): string {
-    return this.ctrl.study?.data.chapter.id ?? this.ctrl.data.game.id;
+  get hasLocalAnalysis(): boolean {
+    return Boolean(this.cache.localAnalysis);
+  }
+
+  get localAnalysis(): AnalysisMeta | undefined {
+    return this.cache.localAnalysis;
+  }
+
+  get localAnalysisNpm(): number | undefined {
+    return this.cache.localAnalysis?.engine?.nodesPerMove;
+  }
+
+  get movesDirty(): boolean {
+    return this.cache.movesDirty;
+  }
+
+  get id(): string {
+    return this.ctrl.opts.study?.chapter.id ?? this.ctrl.data.game.id;
+  }
+
+  private get noop(): boolean {
+    return this.id === 'synthetic';
+  }
+
+  private get cache() {
+    if (this.cacheMap.has(this.id)) return this.cacheMap.get(this.id)!;
+    const state: State = { movesDirty: false, cevals: new Map() };
+    this.cacheMap.set(this.id, state);
+    return state;
+  }
+
+  private cevalRange(id = this.id): IDBKeyRange {
+    return IDBKeyRange.bound([id], [id, []]);
   }
 
   private async saveCollapsed() {
-    return this.collapseDb?.put(this.id, this.getCollapsed());
+    return this.collapseDb().then(db => db.put(this.id, this.getCollapsed()));
   }
 
-  private isCollapsible(node: TreeNode, isMainline: boolean): boolean {
-    const [first, second, third] = node.children.filter(n => this.ctrl.showFishnetAnalysis() || !n.comp);
+  private isCollapsible(node: TreeNodeLite, isMainline: boolean): boolean {
+    if (!node) return false;
+    const [first, second, third] = node.children.filter(
+      n => this.ctrl.settings.showMainlineAnalysis || !n.comp,
+    );
     return Boolean(
       first?.forceVariation ||
       third ||
       (second && treeOps.hasBranching(second, 6)) ||
-      (isMainline &&
-        this.ctrl.treeView.mode === 'column' &&
-        (second || first?.comments?.filter(Boolean).length)),
+      (isMainline && this.ctrl.treeView.mode === 'column' && (second || hasUserComment(first))),
     );
   }
 
   private getCollapsed(): TreePath[] {
     const collapsedPaths: TreePath[] = [];
-    function traverse(node: TreeNode, path: TreePath): void {
+    function traverse(node: TreeNodeLite, path: TreePath): void {
       if (node.collapsed) collapsedPaths.push(path);
       for (const c of node.children) traverse(c, path + c.id);
     }
@@ -176,7 +239,7 @@ export class IdbTree {
   private collapseDefault() {
     const depthThreshold = 1;
 
-    const traverse = (node: TreeNode, depth: number) => {
+    const traverse = (node: TreeNodeLite, depth: number) => {
       if (depth === depthThreshold && this.isCollapsible(node, false)) {
         node.collapsed = true;
       }
@@ -185,15 +248,15 @@ export class IdbTree {
     traverse(this.ctrl.tree.root, 0);
   }
 
-  private familyOf(path: TreePath): [TreePath, TreeNode[]] {
+  private familyOf(path: TreePath): [TreePath, TreeNodeLite[]] {
     const parentPath = path.slice(0, -2);
     return [
       parentPath,
-      this.ctrl.tree.nodeAtPath(parentPath).children.filter(x => !x.comp || this.ctrl.showFishnetAnalysis()),
+      this.ctrl.tree
+        .nodeAtPath(parentPath)
+        .children.filter(x => !x.comp || this.ctrl.settings.showMainlineAnalysis),
     ];
   }
 }
 
-interface MoveState {
-  root: TreeNodeIncomplete | undefined;
-}
+type State = { movesDirty: boolean; cevals: Map<TreePath, LocalEval>; localAnalysis?: AnalysisMeta };

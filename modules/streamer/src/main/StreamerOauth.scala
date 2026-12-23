@@ -1,16 +1,23 @@
 package lila.streamer
 
-import play.api.mvc.{ RequestHeader, DiscardingCookie }
 import com.github.blemale.scaffeine.Scaffeine
-import play.api.libs.ws.StandaloneWSClient
+import play.api.libs.json.*
 import play.api.libs.ws.DefaultBodyWritables.*
 import play.api.libs.ws.JsonBodyReadables.*
-import play.api.libs.json.*
+import play.api.libs.ws.StandaloneWSClient
+import play.api.mvc.DiscardingCookie
+
+import lila.core.config.RouteUrl
+import lila.common.Json.given
+import lila.common.HTTPRequest.queryStringGet
 
 /* let lichess users associate their twitch/youtube accounts */
-final class StreamerOauth(ws: StandaloneWSClient, youtubeCfg: YoutubeConfig, twitchCfg: TwitchConfig)(using
-    Executor
-):
+final class StreamerOauth(
+    ws: StandaloneWSClient,
+    youtubeCfg: YoutubeConfig,
+    twitchCfg: TwitchConfig,
+    routeUrl: RouteUrl
+)(using Executor):
 
   type State = String
 
@@ -20,7 +27,7 @@ final class StreamerOauth(ws: StandaloneWSClient, youtubeCfg: YoutubeConfig, twi
 
     def name(platform: Platform) = s"${platform}_oauth_state"
 
-    def get(platform: Platform)(using req: RequestHeader) =
+    def get(platform: Platform)(using req: Req) =
       req.cookies.get(name(platform)).map(_.value)
 
     def unset(platform: Platform) = DiscardingCookie(name(platform), path = "/")
@@ -32,11 +39,30 @@ final class StreamerOauth(ws: StandaloneWSClient, youtubeCfg: YoutubeConfig, twi
     def put(state: State, idsMap: Map[String, String])(using me: Me) =
       if idsMap.nonEmpty then cache.put(state, (me.userId, idsMap))
 
-    def find(channelId: String)(using me: Me)(using RequestHeader): Option[(UserId, Map[String, String])] =
+    def find(channelId: String)(using me: Me)(using Req): Option[(UserId, Map[String, String])] =
       cookie
         .get("youtube")
         .flatMap(cache.getIfPresent)
         .filter((userId, idsMap) => me.is(userId) && idsMap.contains(channelId))
+
+  def popupJson(platform: Platform, result: Either[Url, Map[String, String]]) = Json.obj(
+    "platform" -> platform,
+    "href" -> routeUrl(routes.Streamer.edit),
+    "result" -> result.fold(identity, Json.toJsObject)
+  )
+
+  def youtubeRedirect(using Req)(using me: Me): Either[String, (String, State)] =
+    (queryStringGet("code"), queryStringGet("state"), cookie.get("youtube")) match
+      case (Some(code), Some(state), Some(expected)) if expected == state => Right(code -> state)
+      case (code, state, cookie) =>
+        val reason = queryStringGet("error") match
+          case Some(err) => s"Google returned error=${err.take(100)}"
+          case None if code.isEmpty => "no code in the URL"
+          case None if state.isEmpty => "no state in the URL"
+          case None if cookie.isEmpty => s"no ${this.cookie.name("youtube")} cookie"
+          case None => "state does not match the cookie"
+        lila.log("streamer.youtube").info(s"oauth redirect 400 for ${me.username}: $reason")
+        Left(s"Could not link your YouTube channel: $reason. Close this window and try again.")
 
   object authorizeUrl:
 
@@ -57,8 +83,6 @@ final class StreamerOauth(ws: StandaloneWSClient, youtubeCfg: YoutubeConfig, twi
         "redirect_uri" -> redirectUri.value,
         "response_type" -> "code",
         "scope" -> "https://www.googleapis.com/auth/youtube.readonly",
-        "access_type" -> "offline",
-        "include_granted_scopes" -> "true",
         "state" -> state
       ) ++ forceVerify.option("prompt" -> "consent")
       "https://accounts.google.com/o/oauth2/v2/auth?" + lila.common.url.queryString(params)
@@ -74,7 +98,7 @@ final class StreamerOauth(ws: StandaloneWSClient, youtubeCfg: YoutubeConfig, twi
     ws.url(s"${twitchCfg.authEndpoint}/token")
       .post(body)
       .flatMap: rsp =>
-        if rsp.status != 200 then fufail(s"twitch.codeForUser ${lila.log.http(rsp.status, rsp.body)}}")
+        if rsp.status != 200 then fufail(s"twitch.codeForUser ${lila.log.http(rsp)}}")
         else
           val accessToken = (rsp.body[JsValue] \ "access_token").as[String]
           ws.url(s"${twitchCfg.helixEndpoint}/users")
@@ -85,7 +109,7 @@ final class StreamerOauth(ws: StandaloneWSClient, youtubeCfg: YoutubeConfig, twi
             .get()
             .flatMap: userRsp =>
               if userRsp.status != 200
-              then fufail(s"twitch.codeForUser ${lila.log.http(rsp.status, rsp.body)}}")
+              then fufail(s"twitch.codeForUser ${lila.log.http(rsp)}}")
               else
                 userRsp
                   .body[JsValue]
@@ -106,7 +130,7 @@ final class StreamerOauth(ws: StandaloneWSClient, youtubeCfg: YoutubeConfig, twi
       .post(body)
       .flatMap: rsp =>
         if rsp.status != 200 then
-          fufail(s"Youtube token exchange failed: ${rsp.status} ${lila.log.http(rsp.status, rsp.body)}")
+          fufail(s"Youtube token exchange failed: ${rsp.status} ${lila.log.http(rsp)}")
         else
           val accessToken = (rsp.body[JsValue] \ "access_token").as[String]
           ws.url(s"${youtubeCfg.v3Endpoint}/channels")

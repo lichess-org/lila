@@ -7,8 +7,8 @@ import scalalib.paginator.Paginator
 import lila.rating.PerfType
 import lila.tournament.Schedule.Freq
 import lila.ui.*
-
-import ScalatagsTemplate.{ *, given }
+import lila.ui.ScalatagsTemplate.{ *, given }
+import lila.core.i18n.I18nKey
 
 final class TournamentList(helpers: Helpers, ui: TournamentUi)(
     communityMenu: Context ?=> Frag,
@@ -35,18 +35,6 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
       ):
         main(cls := "tour-home")(
           st.aside(cls := "tour-home__side")(
-            h2(
-              a(href := routes.Tournament.leaderboard)(trans.site.leaderboard())
-            ),
-            ul(cls := "leaderboard")(
-              winners.top.map: w =>
-                li(
-                  userIdLink(w.userId.some),
-                  a(title := w.tourName, href := routes.Tournament.show(w.tourId))(
-                    ui.scheduledTournamentNameShortHtml(w.tourName)
-                  )
-                )
-            ),
             p(cls := "tour__links")(
               ctx.me.map: me =>
                 frag(
@@ -60,8 +48,20 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
               a(href := routes.Tournament.help)(trans.site.tournamentFAQ()),
               br,
               a(href := routes.Cms.lonePage(lila.core.id.CmsPageKey("leagues-and-battles")))(
-                "Leagues & Streamer Battles"
+                trans.arena.leaguesAndStreamerBattles()
               )
+            ),
+            h2(
+              a(href := routes.Tournament.leaderboard)(trans.site.leaderboard())
+            ),
+            ul(cls := "leaderboard")(
+              winners.top.map: w =>
+                li(
+                  userIdLink(w.userId.some),
+                  a(title := w.tourName, href := routes.Tournament.show(w.tourId))(
+                    ui.scheduledTournamentNameShortHtml(w.tourName)
+                  )
+                )
             ),
             h2(trans.site.lichessTournaments()),
             div(cls := "scheduled")(
@@ -73,7 +73,8 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
                       strong(tour.name(full = false)),
                       momentFromNow(tour.startsAt)
                     )
-            )
+            ),
+            a(cls := "button button-empty", href := routes.Tournament.calendar)(trans.site.more(), " »")
           ),
           st.section(cls := "tour-home__schedule box")(
             boxTop(
@@ -84,7 +85,7 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
                     href := routes.Tournament.form,
                     cls := "button button-green text",
                     dataIcon := Icon.PlusButton
-                  )(trans.site.createANewTournament())
+                  )(trans.site.newTournament())
                 )
               )
             ),
@@ -149,11 +150,11 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
           frag(
             spot.iconImg
               .map { i =>
-                img(cls := "img", src := assetUrl(s"images/$i"))
+                img(cls := "img", src := assetPath(s"images/$i"))
               }
               .getOrElse {
                 spot.iconFont.fold[Frag](iconTag(Icon.Trophy)(cls := "img")) {
-                  case Icon.Globe => img(cls := "img icon", src := assetUrl(s"images/globe.svg"))
+                  case Icon.Globe => img(cls := "img icon", src := assetPath(s"images/globe.svg"))
                   case i => iconTag(i)(cls := "img")
                 }
               },
@@ -213,10 +214,10 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
 
   object leaderboard:
 
-    private def freqWinner(w: Winner, freq: String)(using Translate) =
+    private def freqWinner(freq: I18nKey)(w: Winner)(using Translate) =
       li(
         userIdLink(w.userId.some),
-        a(title := w.tourName, href := routes.Tournament.show(w.tourId))(freq)
+        a(title := w.tourName, href := routes.Tournament.show(w.tourId))(freq())
       )
 
     private val section = st.section(cls := "tournament-leaderboards__item")
@@ -225,14 +226,10 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
       section(
         h2(cls := "text", dataIcon := perfType.icon)(name),
         ul(
-          fws.yearly.map: w =>
-            freqWinner(w, "Yearly"),
-          fws.monthly.map: w =>
-            freqWinner(w, "Monthly"),
-          fws.weekly.map: w =>
-            freqWinner(w, "Weekly"),
-          fws.daily.map: w =>
-            freqWinner(w, "Daily")
+          fws.yearly.map(freqWinner(trans.arena.yearly)),
+          fws.monthly.map(freqWinner(trans.arena.monthly)),
+          fws.weekly.map(freqWinner(trans.arena.weekly)),
+          fws.daily.map(freqWinner(trans.arena.daily))
         )
       )
 
@@ -248,7 +245,7 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
         )
       )
       def marathonWinners = section(
-        h2(cls := "text", dataIcon := Icon.Globe)("Marathon"),
+        h2(cls := "text", dataIcon := Icon.Globe)(trans.arena.marathon()),
         ul(
           winners.marathon.map { w =>
             li(
@@ -270,15 +267,15 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
               div(cls := "tournament-leaderboards")(
                 eliteWinners,
                 freqWinners(winners.hyperbullet, PerfType.Bullet, "HyperBullet"),
-                freqWinners(winners.bullet, PerfType.Bullet, "Bullet"),
+                freqWinners(winners.bullet, PerfType.Bullet, trans.site.bullet.txt()),
                 freqWinners(winners.superblitz, PerfType.Blitz, "SuperBlitz"),
-                freqWinners(winners.blitz, PerfType.Blitz, "Blitz"),
-                freqWinners(winners.rapid, PerfType.Rapid, "Rapid"),
+                freqWinners(winners.blitz, PerfType.Blitz, trans.site.blitz.txt()),
+                freqWinners(winners.rapid, PerfType.Rapid, trans.site.rapid.txt()),
                 marathonWinners,
                 lila.tournament.WinnersApi.variants.map: v =>
                   PerfKey.byVariant(v).map { pk =>
                     winners.variants.get(chess.variant.Variant.LilaKey(pk.value)).map {
-                      freqWinners(_, pk, v.name)
+                      freqWinners(_, pk, v.variantTrans.txt())
                     }
                   }
               )
@@ -290,7 +287,7 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
     private val section = st.section(cls := "tournament-shields__item")
 
     def apply(history: TournamentShield.History)(using Context) =
-      Page("Tournament shields")
+      Page(trans.arena.tournamentShields.txt())
         .css("tournament.leaderboard")
         .flag(_.fullScreen):
           main(cls := "page-menu")(
@@ -300,10 +297,10 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
               div(cls := "tournament-shields")(
                 history.sorted.map { (categ, awards) =>
                   section(
-                    h2(
-                      a(href := routes.Tournament.categShields(categ.key))(
+                    a(href := routes.Tournament.categShields(categ.key))(
+                      h2(
                         span(cls := "shield-trophy")(categ.icon),
-                        categ.name
+                        categ.i18n()
                       )
                     ),
                     ol(awards.map { aw =>
@@ -319,15 +316,15 @@ final class TournamentList(helpers: Helpers, ui: TournamentUi)(
           )
 
     def byCateg(categ: TournamentShield.Category, awards: List[TournamentShield.Award])(using Context) =
-      Page("Tournament shields")
-        .css("tournament.leaderboard", "slist"):
+      Page(trans.arena.tournamentShields.txt())
+        .css("tournament.leaderboard"):
           main(cls := "page-menu page-small tournament-categ-shields")(
             shieldMenu,
             div(cls := "page-menu__content box")(
               boxTop(
                 h1(
                   a(href := routes.Tournament.shields, dataIcon := Icon.LessThan, cls := "text"),
-                  frag(categ.name, " • ", trans.arena.tournamentShields())
+                  frag(categ.i18n.txt(), " • ", trans.arena.tournamentShields())
                 )
               ),
               ol(awards.map { aw =>

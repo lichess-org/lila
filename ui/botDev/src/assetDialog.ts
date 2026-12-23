@@ -1,7 +1,7 @@
 import { wireCropDialog } from 'bits/crop';
 
-import { frag } from 'lib';
-import * as licon from 'lib/licon';
+import { frag, isComposing } from 'lib';
+import { licon } from 'lib/licon';
 import { domDialog, type Dialog, alert, confirm } from 'lib/view';
 
 import { env } from './devEnv';
@@ -17,7 +17,7 @@ const mimeTypes: Record<AssetType, string[]> = {
 
 export class AssetDialog {
   private dlg: Dialog;
-  private resolve?: (key: string | undefined) => void;
+  private resolve?: (key?: string) => void;
   private type: AssetType;
   private readonly isChooser: boolean;
   constructor(type?: AssetType) {
@@ -42,15 +42,17 @@ export class AssetDialog {
     return new Promise<string | undefined>(resolve =>
       (async () => {
         if (this.isChooser)
-          this.resolve = (key: string) => {
+          this.resolve = (key?: string) => {
             resolve(key);
             this.resolve = undefined;
             this.dlg.close();
           };
         this.dlg = await domDialog({
+          closeButton: true,
           class: `dev-view asset-dialog${this.isChooser ? ' chooser' : ''}`,
           htmlText: this.bodyHtml(),
-          onClose: () => this.resolve?.(undefined),
+          easyClose: 'clickOutside',
+          onClose: () => this.resolve?.(),
           actions: [
             { event: ['dragover', 'drop'], listener: this.dragDrop },
             { selector: '[data-action="add"]', listener: this.addItem },
@@ -91,20 +93,19 @@ export class AssetDialog {
   }
 
   private renderAsset([key, name]: [string, string]) {
-    const wrap = frag<HTMLElement>(`<div class="asset-item${
-      env.assets.isLocalOnly(key) ? ' local-only' : ''
-    }" data-asset="${key}">
+    const localOnly = env.assets.isLocalOnly(key);
+    const wrap =
+      frag<HTMLElement>(`<div class="asset-item${localOnly ? ' local-only' : ''}" data-asset="${key}">
         <div class="asset-preview"></div>
-        <input type="text" class="asset-label" data-type="string" value="${name}"
-${this.isChooser || !env.canPost ? ' disabled' : ''} spellcheck="false"></input>
+        <input type="text" class="asset-label" data-type="string" value="${name}" ${this.isChooser || !env.canPost ? ' disabled' : ''} spellcheck="false" />
       </div>`);
     if (!this.isChooser) {
-      const localOnly = env.assets.isLocalOnly(key);
       if (localOnly || env.canPost) wrap.append(renderRemoveButton('upper-right'));
       if (localOnly && env.canPost) {
         wrap.append(
-          frag(`<button class="button button-empty icon-btn upper-left" tabindex="0"
-          data-icon="${licon.UploadCloud}" data-action="push" title="upload asset to server">`),
+          frag(
+            `<button class="button button-empty icon-btn upper-left" tabindex="0" data-icon="${licon.UploadCloud}" data-action="push" title="upload asset to server">`,
+          ),
         );
       }
     }
@@ -138,6 +139,7 @@ ${this.isChooser || !env.canPost ? ' disabled' : ''} spellcheck="false"></input>
   };
 
   private readonly nameKeyDown = (e: KeyboardEvent): void => {
+    if (isComposing(e)) return;
     const el = e.target as HTMLElement;
     if (e.key === 'Enter') {
       const key = el.closest('.asset-item')!.getAttribute('data-asset')!;
@@ -167,8 +169,10 @@ ${this.isChooser || !env.canPost ? ' disabled' : ''} spellcheck="false"></input>
     const name = (
       await domDialog({
         class: 'alert',
+        closeButton: true,
         htmlText: `<div>push as: <input type="text" value="${this.local.get(key) ?? key}"></div>
           <span><button class="button">upload</button></span>`,
+        easyClose: 'clickOutside',
         actions: {
           selector: 'button',
           listener: async (_, dlg) => {
@@ -182,7 +186,8 @@ ${this.isChooser || !env.canPost ? ' disabled' : ''} spellcheck="false"></input>
     ).returnValue;
     if (!name || name === 'cancel') return key;
     try {
-      await env.push.pushAsset(env.assets.assetBlob(this.type, key));
+      const blob = env.assets.assetBlob(this.type, key);
+      if (blob) await env.push.pushAsset(blob);
     } catch (x) {
       console.error('push failed', x);
       return undefined;
@@ -284,6 +289,7 @@ ${this.isChooser || !env.canPost ? ' disabled' : ''} spellcheck="false"></input>
           const suggested = file.name.endsWith('.pgn') ? file.name.slice(0, -4) : file.name;
           domDialog({
             class: 'dev-view import-dialog',
+            closeButton: true,
             htmlText: `<h2>import opening book</h2>
               <div class="options">
                 <span>
@@ -300,7 +306,6 @@ ${this.isChooser || !env.canPost ? ' disabled' : ''} spellcheck="false"></input>
             show: true,
             modal: true,
             focus: '.name',
-            noClickAway: true,
             actions: [
               {
                 selector: '.options',

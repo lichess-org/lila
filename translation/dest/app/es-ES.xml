@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="lichessMobileApp">Aplicación móvil de Lichess</string>
+  <string name="returningToApp" comment="Displayed on interstitial page that automatically opens the Lichess app">Volviendo a la aplicación de Lichess</string>
+  <string name="ifAppDoesNotOpenAutomatically">Si la aplicación no se abre automáticamente, pulsa el botón \"%s\".</string>
+  <string name="openTheApp" comment="Button text to open the Lichess app on the device">Abrir la aplicación de Lichess</string>
+  <string name="viewAllReleases" comment="To view a list of all mobile app releases on Github">Ver %s en GitHub</string>
+  <string name="allReleases">todos los lanzamientos</string>
+  <string name="downloadOnAppleAppStore">Descargar desde la Apple App Store</string>
+  <string name="downloadOnGooglePlay">Descargar desde Google Play</string>
+  <string name="downloadOnFdroid">Descargar desde F-Droid</string>
+  <string name="lichessMobileScreen" comment="Alt text for screenshot of the Lichess mobile app">Pantalla móvil de Lichess</string>
+  <string name="asFreeAsLichess">Tan gratis como Lichess</string>
+  <string name="builtForTheLoveOfChessNotMoney">Hecho por amor al ajedrez, no al dinero</string>
+  <string name="noAdsNoTracking">Sin anuncios, sin seguimiento</string>
+  <string name="entirelyOpenSource" comment="Link to the mobile app source code">Completamente de código abierto</string>
+  <string name="fullyFeatured">Con todas las funciones</string>
+  <string name="phoneAndTablet">Teléfono y tableta</string>
+  <string name="bulletBlitzClassicalVariants">Bullet, blitz, clásico, variantes</string>
+  <string name="correspondenceChess">Ajedrez por correspondencia</string>
+  <string name="unlimitedPuzzles">Ejercicios ilimitados</string>
+  <string name="gameAnalysis">Análisis de la partida</string>
+</resources>

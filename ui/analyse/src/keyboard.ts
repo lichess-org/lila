@@ -1,7 +1,5 @@
-import type { VNode } from 'snabbdom';
-
 import { pubsub } from 'lib/pubsub';
-import { snabDialog } from 'lib/view';
+import { domDialog } from 'lib/view';
 import * as xhr from 'lib/xhr';
 
 import type AnalyseCtrl from './ctrl';
@@ -14,6 +12,7 @@ export const keyToMouseEvent = (key: string, eventName: string, selector: string
   );
 
 export const bind = (ctrl: AnalyseCtrl) => {
+  if (location.hash === '#keyboard') showHelp(ctrl);
   addModifierKeyListeners(ctrl);
   const kbd = window.site.mousetrap;
   kbd
@@ -40,16 +39,14 @@ export const bind = (ctrl: AnalyseCtrl) => {
       ctrl.treeView.requestAutoScroll('smooth');
       ctrl.redraw();
     })
-    .bind('shift+i', () => {
-      ctrl.treeView.toggleModePreference();
-      ctrl.redraw();
-    });
+    .bind('shift+i', () => ctrl.settings.set('inline', !ctrl.settings.inline));
   kbd.bind('space', () => {
     const gb = ctrl.gamebookPlay();
     if (gb) gb.onSpace();
-    else if (ctrl.practice || ctrl.study?.practice) return undefined;
+    else if (ctrl.practice || ctrl.study?.practice || ctrl.retro?.isSolving()) return undefined;
     else if (ctrl.cevalEnabled()) ctrl.playBestMove();
     else if (ctrl.isCevalAllowed() && ctrl.ceval.analysable) ctrl.cevalEnabled(!ctrl.cevalEnabled());
+    return undefined;
   });
 
   if (ctrl.study?.practice) return;
@@ -60,27 +57,14 @@ export const bind = (ctrl: AnalyseCtrl) => {
       ctrl.redraw();
     })
     .bind('f', ctrl.flip)
-    .bind('?', () => {
-      ctrl.keyboardHelp = !ctrl.keyboardHelp;
-      if (ctrl.keyboardHelp) pubsub.emit('analysis.closeAll');
-      ctrl.redraw();
-    })
+    .bind('b', () => window.location.assign(ctrl.boardEditorUrl()))
+    .bind('?', () => showHelp(ctrl))
     .bind('l', () => {
       if (ctrl.isCevalAllowed() && ctrl.ceval.analysable) ctrl.cevalEnabled(!ctrl.cevalEnabled());
     })
-    .bind('z', () => {
-      ctrl.toggleFishnetAnalysis();
-      ctrl.redraw();
-    })
-    .bind('a', () => {
-      ctrl.showBestMoveArrowsProp(!ctrl.showBestMoveArrowsProp());
-      ctrl.redraw();
-    })
-    .bind('v', () => {
-      ctrl.toggleVariationArrows();
-      ctrl.setAutoShapes();
-      ctrl.redraw();
-    })
+    .bind('z', () => ctrl.settings.set('showMainlineAnalysis', !ctrl.settings.showMainlineAnalysis))
+    .bind('a', () => ctrl.settings.set('showBestMoveArrows', !ctrl.settings.showBestMoveArrows))
+    .bind('v', () => ctrl.settings.set('showVariationArrows', !ctrl.settings.showVariationArrows))
     .bind('x', () => ctrl.toggleThreatMode())
     .bind('e', () => {
       ctrl.toggleExplorer();
@@ -113,16 +97,17 @@ export const bind = (ctrl: AnalyseCtrl) => {
   });
 };
 
-export const view = (ctrl: AnalyseCtrl): VNode =>
-  snabDialog({
+export const showHelp = (ctrl: AnalyseCtrl) => {
+  pubsub.emit('analysis.closeAll');
+  return domDialog({
+    closeButton: true,
     class: 'help.keyboard-help',
     htmlUrl: xhr.url('/analysis/help', { study: !!ctrl.study }),
     modal: true,
-    onClose() {
-      ctrl.keyboardHelp = false;
-      ctrl.redraw();
-    },
+    show: true,
+    easyClose: 'clickOutside',
   });
+};
 
 function addModifierKeyListeners(ctrl: AnalyseCtrl) {
   let modifierOnly = false;
@@ -136,7 +121,10 @@ function addModifierKeyListeners(ctrl: AnalyseCtrl) {
 
   document.addEventListener('keyup', e => {
     if (!modifierOnly) return;
+
     modifierOnly = false;
+    if (document.querySelector<HTMLElement>('dialog:modal')) return;
+
     const isShift = e.key === 'Shift' && !document.activeElement?.classList.contains('mchat__say');
 
     if (isShift && ctrl.fork.select('next')) ctrl.setAutoShapes();

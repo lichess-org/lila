@@ -1,10 +1,11 @@
 package lila.relay
 
 import monocle.syntax.all.*
+
 import java.time.temporal.ChronoUnit
-import lila.memo.CacheApi.buildAsyncTimeout
 
 import lila.db.dsl.*
+import lila.memo.CacheApi.buildAsyncTimeout
 
 private final class RelayListing(
     groupRepo: RelayGroupRepo,
@@ -16,9 +17,11 @@ private final class RelayListing(
 
   import RelayTour.tierPriority
 
-  def active: Fu[List[RelayCard]] = activeCache.get({}).recoverDefault
+  def active: Fu[List[RelayCard]] = activeCache.get {}.recoverDefault
 
-  val activeCacheTtl = 5.seconds
+  def activeTours: Fu[List[RelayTour.WithRounds]] = toursWithRounds
+
+  val activeCacheTtl = 11.seconds
 
   private enum Spot:
     case UngroupedTour(tour: RelayTour.WithRounds) extends Spot
@@ -26,8 +29,8 @@ private final class RelayListing(
 
   private case class Selected(t: RelayTour.WithRounds, round: RelayRound, group: Option[RelayGroup.Name])
 
-  private val activeCache = cacheApi.unit[List[RelayCard]]:
-    _.expireAfterWrite(activeCacheTtl).buildAsyncTimeout(): _ =>
+  private val activeCache = cacheApi.unit[List[RelayCard]]("relayListing.active"):
+    _.refreshAfterWrite(activeCacheTtl).buildAsyncTimeout(): _ =>
       for
         spots <- getSpots
         selected = spots.flatMap:
@@ -53,8 +56,8 @@ private final class RelayListing(
 
   private def toRelayCard(s: NonEmptyList[Selected]): Fu[RelayCard] =
     val main = s.head
-    groupCrowd
-      .get(main.t.tour.id)
+    main.round.hasStarted
+      .so(groupCrowd.get(main.t.tour.id))
       .map: crowd =>
         RelayCard(
           tour = main.t.tour,
@@ -68,10 +71,8 @@ private final class RelayListing(
   private object dynamicTier:
 
     def apply(t: RelayTour.WithRounds): Option[RelayTour.WithRounds] =
-      nextRoundTier(t)
-        .orElse(lastRoundTier(t))
-        .map: tier =>
-          t.focus(_.tour.tier).replace(tier.some)
+      for tier <- nextRoundTier(t).orElse(lastRoundTier(t))
+      yield t.focus(_.tour.tier).replace(tier.some)
 
     private def nextRoundTier(t: RelayTour.WithRounds): Option[RelayTour.Tier] = for
       round <- t.rounds.find(!_.isFinished)
@@ -126,7 +127,7 @@ private final class RelayListing(
   private def toursWithRounds: Fu[List[RelayTour.WithRounds]] =
     val max = 200
     tourRepo.coll
-      .aggregateList(max): framework =>
+      .aggregateList(max, _.sec): framework =>
         import framework.*
         Match(RelayTourRepo.selectors.officialActive) -> List(
           Project(RelayTourRepo.unsetHeavyOptionalFields),

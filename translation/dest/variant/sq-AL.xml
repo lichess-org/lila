@@ -3,7 +3,12 @@
   <string name="standard">Standard</string>
   <string name="standardTitle">Rregulla standarde shahu (FIDE)</string>
   <string name="chess960">Chess960</string>
+  <string name="kingOfTheHillTitle">Silleni Mbretin tuaj te qendra që të fitoni lojën.</string>
   <string name="antichess">Antishah</string>
+  <string name="atomic">Atomik</string>
+  <string name="atomicTitle">Që të fitoni, hidhni në erë mbretin e kundërshtarit.</string>
+  <string name="horde">Hordhi</string>
+  <string name="hordeTitle">Njëra anë ka një numër të madh ushtarësh, tjetra ka një ushtri normale.</string>
   <string name="fromPosition">Nga Pozicion</string>
   <string name="fromPositionTitle">Shah standard nga një pozicion vetjak</string>
 </resources>

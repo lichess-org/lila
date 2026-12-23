@@ -1,11 +1,13 @@
 package controllers
 
+import play.api.libs.json.{ Json, Writes }
 import play.api.mvc.*
 
 import lila.app.{ *, given }
 import lila.coach.{ Coach as CoachModel, CoachPager, CoachProfileForm, allFlags }
-import lila.user.Flags
 import lila.core.user.FlagCode
+import lila.study.ui.StudyFormat
+import lila.user.Flags
 
 final class Coach(env: Env) extends LilaController(env):
 
@@ -14,38 +16,51 @@ final class Coach(env: Env) extends LilaController(env):
   def homeLang =
     LangPage(routes.Learn.index)(searchResults("all", CoachPager.Order.Login.key, allFlags, 1))
 
-  def all(page: Int) = Open:
+  def all(page: Int) = OpenOrScoped():
     searchResults("all", CoachPager.Order.Login.key, allFlags, page)
 
-  def search(l: String, o: String, c: FlagCode, page: Int) = Auth { _ ?=> me ?=>
-    val cost = if c == allFlags then 1 else 3
-    limit.coachSearch(me, rateLimited, cost = cost):
-      searchResults(l, o, c, page)
-  }
+  def search(l: String, o: String, c: FlagCode, page: Int) = OpenOrScoped():
+    searchResults(l, o, c, page)
 
   private def searchResults(l: String, o: String, c: FlagCode, page: Int)(using Context) =
-    val order = CoachPager.Order(o)
-    val lang = (l != "all").so(play.api.i18n.Lang.get(l))
-    val country = Flags.info(c)
-    for
-      langCodes <- env.coach.api.allLanguages
-      countries <- env.coach.api.countrySelection
-      pager <- env.coach.pager(lang, order, country, page)
-      page <- renderPage(views.coach.ui.index(pager, lang, order, langCodes, countries, country))
-    yield Ok(page)
+    RequireAuthIf(c != allFlags):
+      val order = CoachPager.Order(o)
+      val lang = (l != "all").so(play.api.i18n.Lang.get(l))
+      val country = Flags.info(c)
+      for
+        langCodes <- env.coach.api.allLanguages
+        countries <- env.coach.api.countrySelection
+        pager <- env.coach.pager(lang, order, country, page)
+        res <- negotiate(
+          html =
+            renderPage(views.coach.ui.index(pager, lang, order, langCodes, countries, country)).map(Ok(_)),
+          json = Ok(env.coach.jsonView.pager(pager, lang, order, country, langCodes, countries))
+        )
+      yield res
 
-  def show(username: UserStr) = Open:
+  def show(username: UserStr) = OpenOrScoped():
     Found(api.find(username)): c =>
       WithVisibleCoach(c):
         for
           stu <- env.study.api.publicByIds(c.coach.profile.studyIds)
-          studies <- env.study.pager.withChaptersAndLiking(4)(stu)
+          studies <-
+            given StudyFormat = StudyFormat.card
+            env.study.pager.withChaptersAndLiking(4)(stu)
           posts <- env.ublog.api.latestPosts(lila.ublog.UblogBlog.Id.User(c.user.id), 4)
-          page <- renderPage(views.coach.show(c, studies, posts))
-        yield Ok(page)
+          res <- negotiate(
+            html =
+              for page <- renderPage(views.coach.show(c, studies, posts))
+              yield Ok(page),
+            json =
+              import env.coach.jsonView.given
+              import env.ublog.jsonView.given
+              import env.study.jsonView.given
+              Ok(Json.toJsObject(c) ++ Json.obj("studies" -> studies, "posts" -> posts))
+          )
+        yield res
 
   private def WithVisibleCoach(c: CoachModel.WithUser)(f: Fu[Result])(using ctx: Context) =
-    if c.isListed || ctx.me.exists(_.is(c.coach)) || isGrantedOpt(_.Admin) then f
+    if c.isListed || ctx.is(c.coach) || isGrantedOpt(_.Admin) then f
     else notFound
 
   def edit = Secure(_.Coach) { ctx ?=> me ?=>

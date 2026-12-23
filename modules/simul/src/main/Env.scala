@@ -47,8 +47,9 @@ final class Env(
 
   private val simulSocket = wire[SimulSocket]
 
-  val allCreatedFeaturable = cacheApi.unit[List[Simul]]:
-    _.refreshAfterWrite(3.seconds).buildAsyncTimeout()(_ => repo.allCreatedFeaturable)
+  val allCreatedFeaturable = cacheApi.unit[List[Simul]]("simul.allCreatedFeaturable"):
+    _.refreshAfterWrite(3.seconds).buildAsyncTimeout(): _ =>
+      repo.allCreatedFeaturable
 
   val featurable = SimulIsFeaturable: simul =>
     simul.conditions.teamMember.isEmpty && featureLimiter.zero(simul.hostId)(true)
@@ -56,7 +57,7 @@ final class Env(
   private val featureLimiter = lila.memo.RateLimit[UserId](
     credits = config.featureViews.value,
     duration = 24.hours,
-    key = "simul.feature",
+    limiterKey = "simul.feature",
     log = false
   )
 

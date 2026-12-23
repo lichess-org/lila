@@ -1,14 +1,15 @@
 package lila.swiss
 package ui
-import lila.ui.*
 
-import ScalatagsTemplate.{ *, given }
+import lila.common.ClientName
+import lila.ui.*
+import lila.ui.ScalatagsTemplate.{ *, given }
 
 final class SwissBitsUi(helpers: Helpers, getName: GetSwissName):
   import helpers.{ *, given }
 
   def link(swiss: Swiss): Tag = link(swiss.id, swiss.name)
-  def link(swissId: SwissId): Tag = link(swissId, idToName(swissId))
+  def link(swissId: SwissId)(using ClientName): Tag = link(swissId, idToName(swissId))
   def link(swissId: SwissId, name: String): Tag =
     a(
       dataIcon := Icon.Trophy,
@@ -16,7 +17,8 @@ final class SwissBitsUi(helpers: Helpers, getName: GetSwissName):
       href := routes.Swiss.show(swissId).url
     )(name)
 
-  def idToName(id: SwissId): String = getName.sync(id).getOrElse(s"Swiss #$id")
+  def idToName(id: SwissId)(using client: ClientName): String =
+    client.isHuman.so(getName.sync(id)).getOrElse(s"Swiss #$id")
 
   def notFound(using Context) =
     Page(trans.site.tournamentNotFound.txt()):
@@ -51,7 +53,8 @@ final class SwissBitsUi(helpers: Helpers, getName: GetSwissName):
       )
     )
 
-  def teamSwissRow(s: Swiss)(using Translate) =
+  def teamSwissRow(showTeam: Boolean)(s: Swiss)(using Translate) =
+    val when = if s.isStarted then trans.site.eventInProgress() else momentFromNow(s.startsAt)
     tr(
       cls := List(
         "enterable" -> s.isNotFinished,
@@ -75,8 +78,7 @@ final class SwissBitsUi(helpers: Helpers, getName: GetSwissName):
       ),
       td(cls := "infos")(
         trans.swiss.xRoundsSwiss.plural(s.settings.nbRounds, s.settings.nbRounds.localize),
-        br,
-        if s.isStarted then trans.site.eventInProgress() else momentFromNow(s.startsAt)
+        if showTeam then frag(" ", when, br, teamLink(s.teamId)) else frag(br, when)
       ),
-      td(cls := "text", dataIcon := Icon.User)(s.nbPlayers.localize)
+      td(cls := "players text", dataIcon := Icon.User)(s.nbPlayers.localize)
     )

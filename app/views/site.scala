@@ -20,7 +20,9 @@ object page:
       title = p.title,
       active = active,
       contentCls = "page box box-pad force-ltr"
-    ).css("bits.page")(views.cms.pageContent(p))
+    ).css("bits.page")
+      .headAppend((active == "about").so(staticContent.organizationScript)):
+        views.cms.pageContent(p)
 
   def contact(using Context) =
     ui.SitePage(
@@ -33,10 +35,19 @@ object page:
   def webmasters(using Context) =
     ui.webmasters(lila.pref.PieceSet.all.map(_.name))
 
+  def survey =
+    Page(title = "User Survey")
+      .flag(_.noRobots)
+      .js(Esm("bits.survey"))(
+        main(cls := "survey-redirect")(
+          h1("Redirecting...")
+        )
+      )
+
 object variant:
 
   def show(
-      p: lila.cms.CmsPage.Render,
+      p: CmsPage.Render,
       variant: chess.variant.Variant,
       perfType: lila.rating.PerfType
   )(using Context) =

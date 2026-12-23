@@ -33,14 +33,10 @@
   <string name="weAreSmallTeam">Біз шағын ғана топпыз, сондықтан сіздің жәрдеміңіз зор пайда болады!</string>
   <string name="celebratedPatrons">Личесті жоқтан болдырған атақты Қамқоршыларымыз</string>
   <string name="whereMoneyGoes">Ақша қайда жұмсалады?</string>
-  <string name="serversAndDeveloper">Біріншіден, мықты серверлерге.
-Кейін – толық күн жұмыс істейтін әзірлеушіге: Личесті қалаған %s.</string>
   <string name="costBreakdown">Шығындар кестесін қараңыз</string>
   <string name="officialNonProfit">Личес, шынымен, табыс табуға көзделмеген бе?</string>
   <string name="actOfCreation">Иә. Міне – құру құжаты (француз тілінде)</string>
   <string name="changeMonthlySupport">Айлық қолдауымды өзгертсем/тоқтатсам бола ма?</string>
-  <string name="changeOrContact">Иә, кез-келген уақытта, осы бетте.
-Немесе %s.</string>
   <string name="contactSupport">Личес қолдау орталығына хабарлаңыз</string>
   <string name="otherMethods">Демеу берудің басқа жолдары бар ма?</string>
   <string name="lichessIsRegisteredWith">Личес %s-мен тіркелген.</string>

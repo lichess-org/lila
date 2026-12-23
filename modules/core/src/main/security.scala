@@ -5,6 +5,7 @@ import play.api.data.Mapping
 import play.api.mvc.RequestHeader
 
 import lila.core.email.EmailAddress
+import lila.core.id.SessionId
 import lila.core.net.IpAddress
 import lila.core.user.{ Me, User }
 import lila.core.userId.{ UserId, UserName }
@@ -28,7 +29,7 @@ trait LilaCookie:
 object LilaCookie:
   val sessionId = "sid"
   val noRemember = "noRemember"
-  def sid(req: RequestHeader): Option[String] = req.session.get(sessionId)
+  def sid(req: RequestHeader): Option[SessionId] = SessionId.from(req.session.get(sessionId))
 
 trait SecurityApi:
   def shareAnIpOrFp(users: PairOf[UserId]): Fu[Boolean]
@@ -84,6 +85,8 @@ object IsProxy extends OpaqueString[IsProxy]:
     def isSafeish: Boolean = a == empty || isVpn
     def isFloodish: Boolean = in(_.public, _.web, _.tor, _.server)
     def isCrawler: Boolean = a == search
+    def isHttp1: Boolean = a == http1
+    def couldBeEnum = isFloodish || isCrawler || isHttp1
     def name = a.value.nonEmpty.option(a.value)
   def unapply(a: IsProxy): Option[String] = a.name
   // https://blog.ip2location.com/knowledge-base/what-are-the-proxy-types-supported-in-ip2proxy/
@@ -96,10 +99,13 @@ object IsProxy extends OpaqueString[IsProxy]:
   val web = IsProxy("WEB") // web proxies (garbage)
   val search = IsProxy("SES") // search engine crawlers
   val residential = IsProxy("RES") // residential proxies (suspect)
+  val http1 = IsProxy("HT1") // not found in proxy lists, but uses http 1.x
   val empty = IsProxy("")
 
+type ReqProxy = RequestHeader => Fu[IsProxy]
+
 trait Ip2ProxyApi:
-  def ofReq(req: RequestHeader): Fu[IsProxy]
+  def ofReq: ReqProxy
   def ofIp(ip: IpAddress): Fu[IsProxy]
   def keepProxies(ips: Seq[IpAddress]): Fu[Map[IpAddress, String]]
 
@@ -108,8 +114,8 @@ object UserTrust extends YesNo[UserTrust]
 trait UserTrustApi:
   def get(id: UserId): Fu[UserTrust]
 
-def canUploadImages(toRel: String)(using me: Me) = !me.marks.troll && me.kid.no && {
+def canUploadImages(allowNewAccounts: Boolean)(using me: Me) = !me.marks.troll && me.kid.no && {
   me.isVerified ||
-  toRel == "ublogBody" ||
+  allowNewAccounts ||
   (me.createdSinceDays(7) && !me.marks.alt)
 }

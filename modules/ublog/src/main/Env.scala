@@ -2,10 +2,11 @@ package lila.ublog
 
 import com.softwaremill.macwire.*
 import play.api.{ ConfigLoader, Configuration }
+
+import lila.common.Bus
+import lila.common.autoconfig.{ *, given }
 import lila.core.config.*
 import lila.db.dsl.Coll
-import lila.common.autoconfig.{ *, given }
-import lila.common.Bus
 import lila.report.Automod
 
 @Module
@@ -32,10 +33,11 @@ final class Env(
     settingStore: lila.memo.SettingStore.Builder,
     client: lila.search.client.SearchClient,
     lightUser: lila.core.LightUser.GetterSync,
-    automod: lila.report.Automod
-)(using Executor, Scheduler, play.api.Mode):
+    automod: lila.report.Automod,
+    markdownCache: lila.memo.MarkdownCache
+)(using Executor, Scheduler, play.api.Mode, RateLimit):
 
-  export net.{ assetBaseUrl, baseUrl, domain, assetDomain }
+  export net.{ baseUrl, domain }
 
   private val config = appConfig.get[UblogConfig]("ublog")(using AutoConfig.loader)
   private val colls = UblogColls(db(CollName("ublog_blog")), db(CollName("ublog_post")))
@@ -56,8 +58,20 @@ final class Env(
 
   val jsonView = wire[UblogJsonView]
 
+  object markdown:
+
+    def htmlBody(post: UblogPost) =
+      markdownCache.toHtml(s"blog:${post.id}", post.markdown, lila.ublog.markdownOptions)
+
+    def atomBody(post: UblogPost) =
+      markdownCache.toHtmlSyncWithoutPgnEmbeds(
+        s"blog:${post.id}:nopgn",
+        post.markdown,
+        lila.ublog.markdownOptions
+      )
+
   Bus.sub[lila.core.mod.Shadowban]: s =>
-    api.setShadowban(s.user, s.value)
+    api.setShadowban(s.userId, s.value)
 
   Bus.sub[lila.core.security.ReopenAccount]: r =>
     api.resetDefaultTier(r.user)

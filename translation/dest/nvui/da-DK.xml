@@ -27,7 +27,7 @@
   <string name="announcePiecesOnRankOrFile">Annoncer brikker på en række eller en linje. Eksempel: s a, s 1.</string>
   <string name="goToBoard">Gå til brættet. Standardfelt er e-4. Du kan angive et felt: bræt a-1 eller b a-1 vil tage dig til felt a-1.</string>
   <string name="movePiece">For at flytte en brik, skal du bruge standard algebraisk notation.</string>
-  <string name="promotion">For at fremme til andet end en dronning, brug equals. For eksempel a-8-equals-n forfremmer til en springer.</string>
+  <string name="promotion">For at forvandle til noget andet end en dronning skal du bruge lighedstegn. For eksempel forvandler a-8-equals-n til en springer.</string>
   <string name="king">konge</string>
   <string name="whiteKing">hvid konge</string>
   <string name="blackKing">sort konge</string>
@@ -50,7 +50,7 @@
   <string name="sanTakes" comment="x in standard notation">slår</string>
   <string name="sanCheck" comment="+ in standard notation">skak</string>
   <string name="sanCheckmate" comment="# in standard notation">skakmat</string>
-  <string name="sanPromotesTo" comment="= in standard notation">forfremmer til</string>
+  <string name="sanPromotesTo" comment="= in standard notation">forvandles til</string>
   <string name="sanShortCastling" comment="O-O in standard notation">kort rokade</string>
   <string name="sanLongCastling" comment="O-O-O in standard notation">lang rokade</string>
   <string name="sanDroppedOn" comment="crazyhouse @">placeres på</string>

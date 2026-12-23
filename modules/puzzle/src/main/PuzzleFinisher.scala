@@ -1,8 +1,8 @@
 package lila.puzzle
 
-import chess.{ Rated, ByColor }
 import chess.rating.IntRatingDiff
 import chess.rating.glicko.{ Glicko, GlickoCalculator }
+import chess.{ ByColor, Rated }
 import scalalib.actor.AsyncActorSequencers
 
 import lila.common.Bus
@@ -18,7 +18,7 @@ final private[puzzle] class PuzzleFinisher(
     userApi: lila.core.user.UserApi,
     historyApi: lila.core.history.HistoryApi,
     colls: PuzzleColls
-)(using Executor)(using scheduler: Scheduler):
+)(using Executor, lila.core.config.RateLimit)(using scheduler: Scheduler):
 
   private val sequencer = AsyncActorSequencers[PuzzleId](
     maxSize = Max(64),
@@ -104,8 +104,10 @@ final private[puzzle] class PuzzleFinisher(
                         )
                     userApi
                       .dubiousPuzzle(me.userId, perf)
-                      .map: dubiousPuzzleRating =>
-                        val newPuzzleGlicko = (!dubiousPuzzleRating).so:
+                      .map: dubiousPlayer =>
+                        val updatePuzzleGlicko =
+                          !dubiousPlayer && canUpdatePuzzleRating(me.userId, false)(true)
+                        val newPuzzleGlicko = updatePuzzleGlicko.so:
                           ponder
                             .puzzle(
                               angle,
@@ -140,20 +142,18 @@ final private[puzzle] class PuzzleFinisher(
                     _ <- api.round
                       .upsert(round, angle)
                       .zip:
-                        colls.puzzle:
-                          _.update
-                            .one(
-                              $id(puzzle.id),
-                              $inc(Puzzle.BSONFields.plays -> $int(1)) ++ newPuzzleGlicko.so { glicko =>
-                                $set(Puzzle.BSONFields.glicko -> glicko)
-                              }
-                            )
-                      .zip:
                         (userPerf != perf).so:
                           userApi
                             .setPerf(me.userId, PerfType.Puzzle, userPerf.clearRecent)
                             .zip(historyApi.addPuzzle(user = me.value, completedAt = now, perf = userPerf))
                             .void
+                    _ <- colls.puzzle.map:
+                      _.updateUnchecked(
+                        bid(puzzle.id),
+                        inc(Puzzle.BSONFields.plays -> bint(1)) ++ newPuzzleGlicko.so { glicko =>
+                          set(Puzzle.BSONFields.glicko -> glicko)
+                        }
+                      )
                     _ = if prevRound.isEmpty then
                       Bus.pub:
                         Puzzle.UserResult(
@@ -163,6 +163,8 @@ final private[puzzle] class PuzzleFinisher(
                           perf.intRating -> userPerf.intRating
                         )
                   yield (round -> userPerf).some
+
+  private val canUpdatePuzzleRating = lila.memo.RateLimit[UserId](300, 1.day, "puzzle.canUpdatePuzzleRating")
 
   private object ponder:
 
@@ -211,4 +213,4 @@ final private[puzzle] class PuzzleFinisher(
       else glicko._1.average(glicko._2, weightOf(angle, win))
 
   def incPuzzlePlays(puzzleId: PuzzleId): Funit =
-    colls.puzzle.map(_.incFieldUnchecked($id(puzzleId), Puzzle.BSONFields.plays))
+    colls.puzzle.map(_.incFieldUnchecked(bid(puzzleId), Puzzle.BSONFields.plays))

@@ -1,22 +1,26 @@
 package controllers
+
 import play.api.data.Form
 import play.api.libs.json.*
 import play.api.mvc.*
+import scalalib.net.Bearer
 
 import lila.app.{ *, given }
 import lila.common.HTTPRequest
 import lila.common.Json.given
+import lila.core.email.UserStrOrEmail
 import lila.core.id.SessionId
-import lila.core.email.{ UserIdOrEmail, UserStrOrEmail }
+import lila.core.misc.AuthCustomUi
 import lila.core.net.ValidReferrer
 import lila.core.security.ClearPassword
 import lila.memo.RateLimit
 import lila.security.SecurityForm.{ MagicLink, PasswordReset }
-import lila.security.{ FingerPrint, Signup, EmailConfirm, IsPwned }
+import lila.security.{ EmailConfirm, FingerPrint, IsPwned, Signup }
 
 final class Auth(env: Env, accountC: => Account) extends LilaController(env):
 
   import env.security.{ api, forms }
+  def logger = lila.security.loggerAuth
 
   private given (using Context): Option[ValidReferrer] = env.web.referrerRedirect.fromReq
 
@@ -62,7 +66,7 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
 
   private def authenticateCookie(sessionId: SessionId, remember: Boolean)(
       result: Result
-  )(using RequestHeader) =
+  )(using Req) =
     result.withCookies(
       env.security.lilaCookie.withSession(remember = remember) {
         _ + (api.sessionIdKey -> sessionId.value) - EmailConfirm.cookie.name
@@ -79,23 +83,26 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
   def loginLang = LangPage(routes.Auth.login)(serveLogin)
 
   private def serveLogin(using ctx: Context, referrer: Option[ValidReferrer]) = NoBot:
-    val switch = get("switch").orElse(get("as"))
-    t3Counter(_.login.load)
-    referrer.ifTrue(ctx.isAuth).ifTrue(switch.isEmpty) match
-      case Some(url) =>
-        t3Counter(_.login.success)
-        Redirect(url.value) // redirect immediately if already logged in
-      case None =>
-        val prefillUsername = UserStrOrEmail(~switch.filter(_ != "1"))
-        val form = api.loginFormFilled(prefillUsername)
-        Ok.page(views.auth.login(form)).map(_.withCanonical(routes.Auth.login))
+    env.security.lilaCookie.ensureAndGet: sid =>
+      val switch = get("switch").orElse(get("as"))
+      t3Counter(_.login.load(sid))
+      referrer.ifTrue(ctx.isAuth).ifTrue(switch.isEmpty) match
+        case Some(url) =>
+          t3Counter(_.login.success)
+          Redirect(url.value) // redirect immediately if already logged in
+        case None =>
+          val prefillUsername = UserStrOrEmail(~switch.filter(_ != "1"))
+          val form = api.loginFormFilled(prefillUsername)
+          Ok.page(views.auth.login(form))
+            .map(_.withCanonical(routes.Auth.login))
+            .map(env.security.lilaCookie.ensure)
 
   def authenticate = OpenBody:
     NoCrawlers:
       Firewall:
         def redirectTo(url: String) = if HTTPRequest.isXhr(ctx.req) then Ok(s"ok:$url") else Redirect(url)
         val isRemember = api.rememberForm.bindFromRequest().value | true
-        val isLichobile = HTTPRequest.isLichobile(ctx.req)
+        val isLichobile = HTTPRequest.isLichobile
         if isLichobile && !env.security.lichobileLogin.get() then
           BadRequest(Json.obj("global" -> List("Please use our new mobile app! lichess.org/app")))
         else
@@ -111,26 +118,23 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
                 env.security.turnstile.verify()
               turnstileResult.flatMap:
                 if _ then
-                  LoginRateLimit(loginData.username.normalize, ctx.req): chargeLimiters =>
+                  env.security.passwordLimit.login(loginData, rateLimited): chargeLimiters =>
                     env.security.pwned
                       .isPwned(loginData.password)
                       .flatMap: pwned =>
                         if pwned.yes then chargeLimiters()
-                        val isEmail = EmailAddress.isValid(loginData.username.value)
                         api.loadLoginForm(loginData.username, pwned).flatMap {
                           _.bindFromRequest()
                             .fold(
                               err =>
                                 chargeLimiters()
-                                lila.mon.security.login
-                                  .attempt(isEmail, pwned = pwned.yes, result = false)
-                                  .increment()
                                 negotiate(
                                   lila.security.LoginCandidate.totpError(err) match
                                     case None =>
-                                      t3Counter(_.login.failure("credentials"))
+                                      t3Counter(_.login.fail("credentials", err.some))
                                       Unauthorized.page(views.auth.login(err, isRemember))
                                     case Some(err) =>
+                                      t3Counter(_.login.fail("2fa"))
                                       for cookie <- env.security.turnstileCookie.create(loginData)
                                       yield Ok(err).withCookies(cookie),
                                   Unauthorized(doubleJsonFormErrorBody(err))
@@ -139,7 +143,7 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
                               _.toOption match
                                 case None => InternalServerError("Authentication error")
                                 case Some(u) if u.enabled.no =>
-                                  t3Counter(_.login.failure("closed"))
+                                  t3Counter(_.login.fail("closed"))
                                   negotiate(
                                     env.mod.logApi.closedByTeacher(u).flatMap {
                                       if _ then
@@ -153,9 +157,6 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
                                     Unauthorized(jsonError("This account is closed."))
                                   )
                                 case Some(u) =>
-                                  lila.mon.security.login
-                                    .attempt(isEmail, pwned = pwned.yes, result = true)
-                                    .increment()
                                   t3Counter(_.login.success)
                                   env.user.repo.email(u.id).foreach(_.foreach(garbageCollect(u)))
                                   val ref = referrerOr(routes.Lobby.home)
@@ -163,7 +164,7 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
                             )
                         }
                 else
-                  t3Counter(_.login.failure("turnstile"))
+                  t3Counter(_.login.fail("turnstile"))
                   BadRequest.page:
                     views.auth
                       .login(
@@ -172,13 +173,8 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
                       )
           )
 
-  private def t3Counter(counter: lila.mon.signedClient.type => String => kamon.metric.Counter)(using
-      Option[ValidReferrer]
-  ) = simpleSignup.foreach: ss =>
-    counter(lila.mon.signedClient)(ss.client.value).increment()
-
-  private val clasLoginRateLimit =
-    env.security.ipTrust.rateLimit(300, 1.hour, "clas.login")
+  private def t3Counter(counter: lila.web.T3AuthMonitor => String => Unit)(using Option[ValidReferrer]) =
+    simpleSignup.map(_.client.clientId.value).foreach(counter(env.web.t3AuthMonitor))
 
   def clasLogin = OpenBody:
     Firewall:
@@ -186,21 +182,20 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
       bindForm(lila.clas.ClasForm.login)(
         _ => failRedir,
         code =>
-          clasLoginRateLimit(rateLimited):
-            for
-              found <- env.clas.login.login(code)
-              res <- found.fold(failRedir.toFuccess): (user, clsId) =>
-                val redir = Redirect(routes.Clas.show(clsId)).flashSuccess:
-                  lila.core.i18n.I18nKey.emails.welcome_subject.txt(user.username)
-                authenticateUser(user, IsPwned.No, false, redir.some)
-            yield res
+          for
+            found <- env.clas.login.login(code)
+            res <- found.fold(failRedir.toFuccess): (user, clsId) =>
+              val redir = Redirect(routes.Clas.show(clsId)).flashSuccess:
+                lila.core.i18n.I18nKey.emails.welcome_subject.txt(user.username)
+              authenticateUser(user, IsPwned.No, false, redir.some)
+          yield res
       )
 
   def logout = Open:
     val sid = env.security.api.reqSessionId(ctx.req)
     for
       _ <- sid.so(env.security.store.delete)
-      _ <- sid.so(env.push.webSubscriptionApi.unsubscribeBySession)
+      _ <- sid.so(env.push.browserSub.unsubscribeBySession)
       res <- negotiate(Redirect(routes.Auth.login), jsonOkResult)
     yield res.withCookies(env.security.lilaCookie.newSession)
 
@@ -217,51 +212,53 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
   def signupLang = LangPage(routes.Auth.signup)(serveSignup)
 
   private def serveSignup(using Context) = NoTor:
-    t3Counter(_.signup.load)
-    val form = forms.signup.full(simpleSignup)
-    Ok.page(views.auth.signup(form.form, form.simple))
+    env.security.lilaCookie.ensureAndGet: sid =>
+      t3Counter(_.signup.load(sid))
+      val form = forms.signup.full(simpleSignup)
+      Ok.page(views.auth.signup(form.form, form.simple))
 
   private def simpleSignup(using ref: Option[ValidReferrer]) =
     ref.flatMap(env.oAuth.signedClients.simpleSignupFrom)
 
+  private given (using ref: Option[ValidReferrer]): Option[AuthCustomUi] =
+    simpleSignup.flatMap(_.client.design)
+
   private def authLog(user: UserName, email: Option[EmailAddress], msg: String)(using ctx: Context) =
     for proxy <- env.security.ip2proxy.ofReq(ctx.req)
-    do lila.log("auth").info(s"$proxy $user ${email.fold("-")(_.value)} $msg")
+    do logger.info(s"$proxy $user ${email.fold("-")(_.value)} $msg")
 
   def signupPost = OpenBody:
     NoTor:
       Firewall:
-        WithProxy: _ ?=>
-          if HTTPRequest.isLichobile(ctx.req)
+        WithProxy:
+          if HTTPRequest.isLichobile
           then
-            BadRequest:
-              jsonError:
-                Json.obj("username" -> List("Please use our new mobile app! https://lichess.org/app"))
+            JsonBadRequest:
+              Json.obj("username" -> List("Please use our new mobile app! https://lichess.org/app"))
           else
-            limit.enumeration.signup(rateLimited):
-              import Signup.Result.*
-              env.security.signup
-                .website(ctx.blind, simpleSignup)
-                .flatMap:
-                  case RateLimited | ForbiddenNetwork | SimpleSignupDuplicate =>
-                    t3Counter(_.signup.failure("rateLimit"))
-                    rateLimited
-                  case TurnstileFail =>
-                    t3Counter(_.signup.failure("turnstile"))
-                    val f = forms.signup.full(simpleSignup)
-                    val form = f.form.withGlobalError("Invalid captcha")
-                    BadRequest.page(views.auth.signup(form, f.simple))
-                  case FormInvalid(err) =>
-                    t3Counter(_.signup.failure("form"))
-                    val f = forms.signup.full(simpleSignup)
-                    BadRequest.page(views.auth.signup(err, f.simple))
-                  case ConfirmEmail(user, email) =>
-                    t3Counter(_.signup.step("emailConfirm"))
-                    redirectWithReferrer(routes.Auth.checkYourEmail).withCookies:
-                      EmailConfirm.cookie.newSession(env.security.lilaCookie, user, email)
-                  case AllSet(user, email) =>
-                    t3Counter(_.signup.success)
-                    welcome(user, email, sendWelcomeEmail = true) >> redirectNewUser(user)
+            import Signup.Result.*
+            env.security.signup
+              .website(ctx.blind, simpleSignup)
+              .flatMap:
+                case RateLimited | ForbiddenNetwork | SimpleSignupDuplicate =>
+                  t3Counter(_.signup.fail("rateLimit"))
+                  rateLimited
+                case TurnstileFail =>
+                  t3Counter(_.signup.fail("turnstile"))
+                  val f = forms.signup.full(simpleSignup)
+                  val form = f.form.withGlobalError("Invalid captcha")
+                  BadRequest.page(views.auth.signup(form, f.simple))
+                case FormInvalid(err) =>
+                  t3Counter(_.signup.fail("form", err.some))
+                  val f = forms.signup.full(simpleSignup)
+                  BadRequest.page(views.auth.signup(err, f.simple))
+                case ConfirmEmail(user, email) =>
+                  t3Counter(_.signup.step("emailConfirm"))
+                  redirectWithReferrer(routes.Auth.checkYourEmail).withCookies:
+                    EmailConfirm.cookie.newSession(env.security.lilaCookie, user, email)
+                case AllSet(user, email) =>
+                  t3Counter(_.signup.success)
+                  welcome(user, email, sendWelcomeEmail = true) >> redirectNewUser(user)
 
   private def welcome(user: UserModel, email: EmailAddress, sendWelcomeEmail: Boolean)(using
       ctx: Context
@@ -269,7 +266,7 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
     garbageCollect(user)(email)
     if sendWelcomeEmail then env.mailer.automaticEmail.welcomeEmail(user, email)
     env.mailer.automaticEmail.welcomePM(user)
-    env.pref.api.saveNewUserPrefs(user, ctx.req)
+    env.pref.api.saveNewUserPrefs(user)
 
   private def garbageCollect(user: UserModel)(email: EmailAddress)(using ctx: Context) =
     env.security.garbageCollector.delay(user, email, ctx.req, quickly = lila.web.AnnounceApi.get.isDefined)
@@ -280,7 +277,7 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
         case None => Ok.async(accountC.renderCheckYourEmail)
         case Some(userEmail) =>
           env.user.repo
-            .exists(userEmail.username)
+            .existsPri(userEmail.username)
             .flatMap:
               if _ then Ok.async(accountC.renderCheckYourEmail)
               else Redirect(routes.Auth.signup).withCookies(env.security.lilaCookie.newSession)
@@ -360,7 +357,7 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
     lila.mon.http.fingerPrint.record(ms)
     api
       .setFingerPrint(ctx.req, FingerPrint(fp))
-      .logFailure(lila.log("fp"), _ => s"${HTTPRequest.print(ctx.req)} $fp")
+      .logFailure(logger, _ => s"FP ${HTTPRequest.print} $fp")
       .flatMapz { hash =>
         (!me.lame).so(for
           otherIds <- api.recentUserIdsByFingerHash(hash).map(_.filterNot(_.is(me)))
@@ -380,7 +377,7 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
       views.auth.passwordReset(form | env.security.forms.passwordReset, fail)
 
   def passwordReset = Open:
-    renderPasswordReset(none, fail = none).map { Ok(_) }
+    renderPasswordReset(none, fail = none).map(Ok(_))
 
   def passwordResetApply =
     OpenBody:
@@ -392,24 +389,27 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
             forms.passwordReset
               .bindFromRequest()
               .fold(
-                err => renderPasswordReset(err.some, fail = "".some).map { BadRequest(_) },
+                err => renderPasswordReset(err.some, fail = "".some).map(BadRequest(_)),
                 data =>
                   env.security.passwordReset
                     .limiter(data.email -> req.ipAddress, badRequest("Too many requests")):
+                      def redirect(email: EmailAddress) = Redirect(routes.Auth.passwordResetSent).withCookies:
+                        lila.security.PasswordReset.cookie.set(env.security.lilaCookie, email)
                       env.user.repo.notClosedForeverWithEmail(data.email.normalize).flatMap {
                         case Some(user, storedEmail) =>
                           lila.mon.user.auth.passwordResetRequest("success").increment()
                           for _ <- env.security.passwordReset.send(user, storedEmail)
-                          yield Redirect(routes.Auth.passwordResetSent(storedEmail.value))
+                          yield redirect(storedEmail)
                         case _ =>
                           lila.mon.user.auth.passwordResetRequest("noEmail").increment()
-                          Redirect(routes.Auth.passwordResetSent(data.email.value))
+                          redirect(data.email)
                       }
               )
           else badRequest("Invalid captcha")
 
-  def passwordResetSent(email: String) = Open:
-    Ok.page(views.auth.passwordResetSent(email))
+  def passwordResetSent = Open:
+    lila.security.PasswordReset.cookie.get.so: email =>
+      Ok.page(views.auth.passwordResetSent(email))
 
   def passwordResetConfirm(token: String) = Open:
     env.security.passwordReset
@@ -439,7 +439,7 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
           FormFuResult(forms.passwdResetForMe) { err =>
             renderPage(views.auth.passwordResetConfirm(token, err, false.some))
           } { data =>
-            HasherRateLimit:
+            env.security.passwordLimit.hasher(rateLimited):
               for
                 _ <- env.security.authenticator.setPassword(user.id, ClearPassword(data.newPasswd1))
                 _ <- env.mod.logApi.setPassword
@@ -448,9 +448,14 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
                   welcome(user, _, sendWelcomeEmail = false)
                 _ <- env.user.repo.disableTwoFactor(user.id)
                 _ <- env.security.store.closeAllSessionsOf(user.id)
-                _ <- env.push.webSubscriptionApi.unsubscribeByUser(user)
+                _ <- env.push.browserSub.unsubscribeByUser(user)
                 _ <- env.push.unregisterDevices(user)
-                res <- authenticateUser(user, remember = true, pwned = IsPwned.No)
+                res <- authenticateUser(
+                  user,
+                  remember = true,
+                  pwned = IsPwned.No,
+                  result = Redirect(routes.Lobby.home).some
+                )
               yield
                 lila.mon.user.auth.passwordResetConfirm("success").increment()
                 res
@@ -475,13 +480,10 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
             .fold(
               err => BadRequest.async(renderMagicLink(err.some, fail = true)),
               data =>
-                env.user.repo.notClosedForeverWithEmail(data.email.normalize).flatMap {
-                  case Some(user, storedEmail) =>
-                    env.security.loginToken.rateLimit[Result](user, storedEmail, ctx.req, rateLimited):
-                      for _ <- env.security.loginToken.send(user, storedEmail)
-                      yield Redirect(routes.Auth.magicLinkSent)
-                  case _ => Redirect(routes.Auth.magicLinkSent)
-                }
+                for
+                  limit <- env.security.loginToken.magicLink.send(data.email)
+                  res <- if limit.ok then Redirect(routes.Auth.magicLinkSent).toFuccess else rateLimited
+                yield res
             )
         else BadRequest.async(renderMagicLink(none, fail = true))
       }
@@ -489,26 +491,12 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
   def magicLinkSent = Open:
     Ok.page(views.auth.magicLinkSent)
 
-  def makeLoginToken = Auth { ctx ?=> me ?=>
-    JsonOk:
-      env.security.loginToken
-        .generate(me)
-        .map: token =>
-          Json.obj(
-            "userId" -> me.userId,
-            "url" -> routeUrl(routes.Auth.loginWithToken(token))
-          )
-  }
-
   def loginWithToken(token: String) = Open:
     if ctx.isAuth then Redirect(referrerOr(routes.Lobby.home))
     else
       Firewall:
         consumingToken(token): user =>
-          Ok.async:
-            env.security.loginToken
-              .generate(user)
-              .map(views.auth.tokenLoginConfirmation(user, _))
+          Ok.page(views.auth.tokenLoginConfirmation(user, token))
 
   def loginWithTokenPost(token: String) =
     Open:
@@ -518,6 +506,21 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
           consumingToken(token): user =>
             if user.enabled.yes then authenticateUser(user, remember = true, pwned = IsPwned.No)
             else authenticateAppealUser(user, Redirect(_))
+
+  def mobileCodeEmail = AnonBodyOf(parse.tolerantFormUrlEncoded): _ =>
+    Firewall:
+      NoTor:
+        for
+          limit <- env.security.loginToken.storedCode.createAndSend
+          res <- if limit.ok then NoContent.toFuccess else rateLimited
+        yield res
+
+  def mobileCodeBearer = AnonBodyOf(parse.tolerantFormUrlEncoded): _ =>
+    Firewall:
+      NoTor:
+        env.security.loginToken.storedCode.consume.flatMap:
+          case limit: RateLimit.LimitResult => if limit.ok then notFound else rateLimited
+          case token: lila.oauth.AccessToken => Ok(token.plain).toFuccess
 
   def check = OpenOrScoped() { ctx ?=>
     ctx.me match
@@ -533,38 +536,20 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
       case None => Unauthorized
   }
 
+  def apiEmailValidate = ScopedBody() { _ ?=> me ?=>
+    me.is(UserId.t3)
+      .so(bindForm(env.security.forms.signup.emailCheck)(jsonFormError, Ok(_)))
+  }
+
   private def consumingToken(token: String)(f: UserModel => Fu[Result])(using Context) =
-    env.security.loginToken
+    env.security.loginToken.magicLink
       .consume(token)
       .flatMap:
         case None =>
           BadRequest.page:
             import scalatags.Text.all.stringFrag
-            views.site.message("This token has expired.")(stringFrag("Please go back and try again."))
+            views.site.message("This token has expired.")("Please go back and try again.")
         case Some(user) => f(user)
-
-  private[controllers] object LoginRateLimit:
-    def apply(id: UserIdOrEmail, req: RequestHeader)(run: RateLimit.Charge => Fu[Result])(using
-        Context
-    ): Fu[Result] =
-      passwordCost(req).flatMap: cost =>
-        env.security.passwordHasher.rateLimit[Result](
-          rateLimited,
-          enforce = env.net.rateLimit,
-          ipCost = cost.toInt
-        )(id, req)(run)
-
-  private[controllers] def HasherRateLimit(run: => Fu[Result])(using me: Me, ctx: Context): Fu[Result] =
-    passwordCost(req).flatMap: cost =>
-      env.security.passwordHasher.rateLimit[Result](
-        rateLimited,
-        enforce = env.net.rateLimit,
-        ipCost = cost.toInt
-      )(me.userId.into(UserIdOrEmail), req)(_ => run)
-
-  private def passwordCost(req: RequestHeader): Fu[Float] =
-    env.security.ipTrust
-      .rateLimitCostFactor(req, _.proxyMultiplier(if HTTPRequest.nginxWhitelist(req) then 1 else 2))
 
   private[controllers] def EmailConfirmRateLimit = EmailConfirm.rateLimit[Result]
 

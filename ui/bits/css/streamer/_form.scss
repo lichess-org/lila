@@ -75,6 +75,10 @@
 
   .mod_log {
     @extend %break-word;
+
+    li {
+      @extend %zalgoverflow;
+    }
   }
 
   #site_header a.preview {
@@ -96,26 +100,5 @@
     margin-inline-end: 0.5em;
     vertical-align: middle;
     opacity: 0.8;
-  }
-}
-
-.streamer-picture {
-  form {
-    padding: 30px;
-    border-top: $border;
-    text-align: center;
-  }
-
-  .cancel {
-    padding: 40px;
-    border-top: $border;
-  }
-
-  .forms > *:first-child {
-    margin-top: 40px;
-  }
-
-  .picture_wrap {
-    text-align: center;
   }
 }

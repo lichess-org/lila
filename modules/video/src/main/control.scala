@@ -1,12 +1,10 @@
 package lila.video
 
-import scalalib.net.Crawler
-
-case class TagNb(_id: Tag, nb: Int):
+case class TagNb(_id: Tag, nb: Option[Int]):
 
   def tag = _id
 
-  def empty = nb == 0
+  def empty = nb.contains(0)
 
   def isNumeric = tag.forall(_.isDigit)
 
@@ -20,8 +18,7 @@ case class Filter(tags: List[String]):
 case class UserControl(
     filter: Filter,
     tags: List[TagNb],
-    query: Option[String],
-    crawler: Crawler
+    query: Option[String]
 ):
 
   def toggleTag(tag: String) =
@@ -33,9 +30,5 @@ case class UserControl(
   def queryString =
     List(
       filter.tags.nonEmpty.option(s"tags=${filter.tags.sorted.mkString("/")}".replace(' ', '+')),
-      query.map { q =>
-        s"q=$q"
-      }
+      query.map(q => s"q=$q")
     ).flatten.mkString("&")
-
-  def queryStringUnlessBot = crawler.no.so(queryString)

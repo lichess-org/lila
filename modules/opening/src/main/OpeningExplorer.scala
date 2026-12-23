@@ -1,15 +1,16 @@
 package lila.opening
 
+import chess.IntRating
 import chess.format.Uci
 import chess.format.pgn.SanStr
 import chess.opening.Opening
-import chess.IntRating
 import play.api.libs.json.{ JsObject, JsValue, Json, Reads }
 import play.api.libs.ws.JsonBodyReadables.*
 import play.api.libs.ws.StandaloneWSClient
-import scala.util.{ Failure, Success, Try }
-import scalalib.net.Crawler
 
+import scala.util.{ Failure, Success, Try }
+
+import lila.common.ClientName
 import lila.core.config.Secret
 import lila.mon.extensions.*
 
@@ -23,16 +24,16 @@ final private class OpeningExplorer(
   private val requestTimeout = 4.seconds
 
   // weird looking return type, but it was convenient here
-  def stats(play: Vector[Uci], config: OpeningConfig, crawler: Crawler): Fu[Try[Option[Position]]] =
+  def stats(play: Vector[Uci], config: OpeningConfig)(using client: ClientName): Fu[Try[Option[Position]]] =
     ws.url(s"$explorerEndpoint/lichess")
       .withHttpHeaders("Authorization" -> s"Bearer ${oauthToken.value}")
       .withQueryStringParameters(
         "since" -> OpeningQuery.firstMonth,
         "play" -> play.map(_.uci).mkString(","),
-        "ratings" -> config.ratings.mkString(","),
-        "speeds" -> config.speeds.map(_.key).mkString(","),
+        "ratings" -> config.ratings.toList.sorted.mkString(","),
+        "speeds" -> config.speeds.toList.sorted.map(_.key).mkString(","),
         "history" -> "yes",
-        "source" -> (if crawler.yes then "openingCrawler" else "opening")
+        "source" -> (if client.isCrawler then "openingCrawler" else "opening")
       )
       .withRequestTimeout(requestTimeout)
       .get()

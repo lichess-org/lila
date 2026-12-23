@@ -70,7 +70,7 @@ Zde je odkaz pro přístup ke třídě.</string>
   <string name="releaseTheAccount">Uvolněte účet, aby jej student mohl spravovat samostatně.</string>
   <string name="releaseDesc1">Uvolněný účet nemůže být znovu spravován. Student bude schopen přepnout režim dětských oprávnění a sám obnovit heslo.</string>
   <string name="releaseDesc2">Student zůstane ve třídě poté, co bude uvolněn jeho účet.</string>
-  <string name="realUniqueEmail">Skutečná, jedinečná e-mailová adresa studenta. Pošleme na ni potvrzovací e-mail s odkazem na vytvoření účtu.</string>
+  <string name="realUniqueEmail">Skutečná a jednoznačná emailová adresa studenta. Pošleme na ni potvrzovací email s odkazem na dokončení studia. Platnost odkazu vyprší za 10 minut.</string>
   <string name="closeStudent">Zrušit účet</string>
   <string name="closeTheAccount">Trvale zrušit účet studenta.</string>
   <string name="closeDesc1">Váš student se k tomuto účtu již nikdy nebude moc přihlásit. Uzavření účtu je konečné, proto se ujistěte, že student ví a souhlasí se zrušením účtu.</string>
@@ -128,5 +128,7 @@ Zobrazí se vodorovná čára.</string>
   <string name="allowMessagingBetweenStudentsDesc">Tohle platí pouze pro účty, které jste vytvořil pro studenty.</string>
   <string name="quickLoginCode">Kód pro rychlé přihlášení</string>
   <string name="quickLoginCodes">Kód pro rychlé přihlášení</string>
+  <string name="quickLoginCodesDesc1" comment="String is a URL">Použijte tyto kódy na %s pro přihlášení studenstva do Lichess.</string>
+  <string name="quickLoginCodesDesc2">Po vypršení platnosti kódů zůstane vaše studenstvo přihlášeno, dokud se ručně neodhlásí.</string>
   <string name="expirationInMomentFromNow" comment="String is the translation of, for example, 'in 2 hours'">Vyprší za %s</string>
 </resources>

@@ -43,7 +43,7 @@
   <string name="pawnsMoveOneSquareOnly">Bønder rykker kun ét felt. Men når de frem til modsatte side af brættet, bliver de til en stærk brik!</string>
   <string name="mostOfTheTimePromotingToAQueenIsBest">For det meste er det bedst at forvandle til en dronning. Men nogle gange kan en springer være nyttig!</string>
   <string name="pawnsMoveForward">Bønder bevæger sig fremad, men tager diagonalt!</string>
-  <string name="captureThenPromote">Tag og forfrem derefter!</string>
+  <string name="captureThenPromote">Slå, og forvandl så!</string>
   <string name="useAllThePawns">Brug alle bønder! Ingen grund til at forvandle.</string>
   <string name="aPawnOnTheSecondRank">En bonde på anden række kan flytte 2 felter på én gang!</string>
   <string name="grabAllTheStarsNoNeedToPromote">Fang alle stjernerne! Ingen grund til at forvandle.</string>
@@ -83,7 +83,7 @@
   <string name="youCanGetOutOfCheckByTaking">Du kan komme ud af skak ved at tage den angribende brik.</string>
   <string name="thisKnightIsCheckingThroughYourDefenses">Springeren stiller skak gennem dit forsvar!</string>
   <string name="escapeOrBlock">Undslip med kongen eller bloker angrebet!</string>
-  <string name="outOfCheckComplete" comment="A brief description indicating that the user has reached the end of the out of check chapter.&#10;&#10;Note: In March 2026, this was changed from &quot;can never be taken&quot; to &quot;must never be taken&quot;.">Tillykke! Din konge må aldrig tages, vær sikker på du kan forsvare mod skak!</string>
+  <string name="outOfCheckComplete">Tillykke! Din konge må aldrig tages, vær sikker på du kan forsvare mod skak!</string>
   <string name="mateInOne">Mat i ét</string>
   <string name="defeatTheOpponentsKing">Nedkæmp modstanderens konge</string>
   <string name="mateInOneIntro">Du vinder, når din modstander ikke kan forsvare mod skak.</string>
@@ -102,6 +102,7 @@
   <string name="pawnsFormTheFrontLine">Bønder udgør frontlinjen. Lav et træk for at fortsætte.</string>
   <string name="boardSetupComplete">Tillykke! Du ved nu, hvordan man stiller brættet op.</string>
   <string name="castling">Rokade</string>
+  <string name="enPassant">En passant</string>
   <string name="theSpecialKingMove">Det særlige kongetræk</string>
   <string name="castlingIntro">Bring din konge i sikkerhed og gør dit tårn klar til angreb!</string>
   <string name="castleKingSide">Flyt din konge to felter

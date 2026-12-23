@@ -1,6 +1,8 @@
 import { h, type VNode } from 'snabbdom';
 
+import { pad2 } from '@/common';
 import { defined } from '@/index';
+import { onInsert } from '@/view';
 
 import type { Run, TimeMod } from '../interfaces';
 import { getNow } from '../util';
@@ -13,11 +15,10 @@ let lastText: string;
 export default function renderClock(run: Run, onFlag: OnFlag, withBonus: boolean): VNode {
   return h('div.puz-clock__time', {
     hook: {
-      insert(node) {
-        const el = node.elm as HTMLDivElement;
+      ...onInsert(el => {
         el.innerText = formatMs(run.clock.millis());
         refreshInterval = setInterval(() => renderIn(run, onFlag, el, withBonus), 100);
-      },
+      }),
       destroy() {
         if (refreshInterval) clearInterval(refreshInterval);
       },
@@ -37,13 +38,11 @@ function renderIn(run: Run, onFlag: OnFlag, el: HTMLElement, withBonus: boolean)
   if (millis < 1 && !run.endAt) onFlag();
 }
 
-const pad = (x: number): string => (x < 10 ? '0' : '') + x;
-
 const formatMs = (millis: number): string => {
-  const date = new Date(Math.max(0, Math.ceil(millis / 1000) * 1000)),
-    minutes = date.getUTCMinutes(),
-    seconds = date.getUTCSeconds();
-  return minutes + ':' + pad(seconds);
+  const date = new Date(Math.max(0, Math.ceil(millis / 1000) * 1000));
+  const minutes = date.getUTCMinutes();
+  const seconds = date.getUTCSeconds();
+  return minutes + ':' + pad2(seconds);
 };
 
 function computeModifierDiff(now: number, mod?: TimeMod) {

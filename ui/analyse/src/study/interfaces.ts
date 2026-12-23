@@ -1,5 +1,5 @@
 import type { Prop } from 'lib';
-import type { TreeNodeIncomplete, TreePath } from 'lib/tree/types';
+import type { TreeNodeBase, TreePath } from 'lib/tree/types';
 
 import type AnalyseCtrl from '../ctrl';
 import type { Opening } from '../explorer/interfaces';
@@ -125,6 +125,7 @@ export interface StudyChapter {
 export interface StudyChapterServerEval {
   done: boolean;
   path: string;
+  version?: number;
 }
 
 interface StudyChapterSetup {
@@ -144,14 +145,14 @@ interface StudyChapterFeatures {
 
 export type StudyMember = {
   user: {
-    id: string;
+    id: UserId;
     name: string;
     title?: string;
   };
   role: string;
 };
 
-export type StudyMemberMap = Record<string, StudyMember>;
+export type StudyMemberMap = Record<UserId, StudyMember>;
 
 export type TagTypes = string[];
 export type TagArray = [string, string];
@@ -182,10 +183,7 @@ export interface ChapterPreview extends ChapterPreviewBase {
   playing: boolean;
 }
 
-export interface StudyPlayers {
-  white: StudyPlayer;
-  black: StudyPlayer;
-}
+export type StudyPlayers = ByColor<StudyPlayer>;
 
 export type FederationId = string;
 export interface Federation {
@@ -234,7 +232,6 @@ export interface EditChapterData {
 export interface AnaMove {
   orig: string;
   dest: string;
-  fen: FEN;
   path: string;
   variant?: VariantKey;
   ch?: string;
@@ -245,12 +242,11 @@ export interface AnaDrop {
   role: Role;
   pos: Key;
   variant?: VariantKey;
-  fen: FEN;
   path: string;
   ch?: string;
 }
 export interface ServerNodeMsg extends WithWhoAndPos {
-  n: TreeNodeIncomplete;
+  n: TreeNodeBase;
   o: Opening;
   s: boolean;
   relayPath?: TreePath;

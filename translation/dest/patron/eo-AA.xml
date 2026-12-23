@@ -34,14 +34,10 @@
   <string name="weAreSmallTeam">Ni estas malgranda teamo, tial via subteno faras grandegan diferencon!</string>
   <string name="celebratedPatrons">La elstaraj Patronoj, kiuj ebligas Lichess</string>
   <string name="whereMoneyGoes">Kien iras la mono?</string>
-  <string name="serversAndDeveloper">Unue potencaj serviloj.
-Tiam ni pagas plentempan programiston: %s, la fondinto de Lichess.</string>
   <string name="costBreakdown">Vidu la detalan enspezon pri kosto</string>
   <string name="officialNonProfit">Ĉu Lichess estas oficiale neprofitcela organizo?</string>
   <string name="actOfCreation">Jes, jen la fondiĝdokumento (en la franca)</string>
   <string name="changeMonthlySupport">Ĉu mi povas ŝanĝi/nuligi mian monatan subtenon?</string>
-  <string name="changeOrContact">Jes, en ajna momento, en ĉi tiu paĝo.
-Aŭ vi povas %s.</string>
   <string name="contactSupport">kontaktu la subtenon de Lichess</string>
   <string name="otherMethods">Ĉu estas aliaj metodoj por donaci?</string>
   <string name="lichessIsRegisteredWith">Lichess estas registrita kun %s.</string>

@@ -63,7 +63,7 @@ export class DevBotCtrl extends BotLoader {
     return move?.uci !== '0000' ? move : undefined;
   }
 
-  setUids({ white, black }: { white?: string | undefined; black?: string | undefined }): void {
+  setUids({ white, black }: { white?: string; black?: string }): void {
     this.uids.white = white;
     this.uids.black = black;
     this.reset();
@@ -134,14 +134,16 @@ export class DevBotCtrl extends BotLoader {
     };
   }
 
-  groupedCard(bot: BotInfo, isDirty?: (b: BotInfo) => boolean): CardData | undefined {
+  groupedCard(bot: BotInfo, isDirty: (b: BotInfo) => boolean): CardData | undefined {
     const cd = this.card(bot);
+    if (!cd) return undefined;
+
     const local = this.localBots[bot.uid];
     const server = this.serverBots[bot.uid];
-    if (isDirty?.(local ?? server)) cd?.classList.push('dirty');
-    if (!server) cd?.classList.push('local-only');
-    else if (server.version > bot.version) cd?.classList.push('upstream-changes');
-    else if (local && !botEquals(local, server)) cd?.classList.push('local-changes');
+    if (isDirty(local ?? server)) cd.classList.push('dirty');
+    if (!server) cd.classList.push('local-only');
+    else if (server.version > bot.version) cd.classList.push('upstream-changes');
+    else if (local && !botEquals(local, server)) cd.classList.push('local-changes');
     return cd;
   }
 
@@ -156,7 +158,7 @@ export class DevBotCtrl extends BotLoader {
     };
   }
 
-  async getBook(key: string | undefined): Promise<OpeningBook | undefined> {
+  async getBook(key: string): Promise<OpeningBook | undefined> {
     if (!key) return undefined;
     if (this.book.has(key)) return this.book.get(key);
     if (!env.assets.idb.book.keyNames.has(key)) return super.getBook(key);
@@ -202,12 +204,12 @@ export class DevBotCtrl extends BotLoader {
   };
 }
 
-export function uidToDomId(uid: string | undefined): string | undefined {
+export function uidToDomId(uid: string): string | undefined {
   return uid?.startsWith('#') ? `bot-id-${uid.slice(1)}` : undefined;
 }
 
 export function domIdToUid(domId: string | undefined): string | undefined {
-  return domId && domId.startsWith('bot-id-') ? `#${domId.slice(7)}` : undefined;
+  return domId?.startsWith('bot-id-') ? `#${domId.slice(7)}` : undefined;
 }
 
 export function botEquals(a: BotInfo | undefined, b: BotInfo | undefined): boolean {
@@ -248,7 +250,7 @@ function isEmpty(prop: any): boolean {
 
 function migrate(oldDbVersion: number, oldBot: any): BotInfo {
   const bot = structuredClone(oldBot);
-  if (oldDbVersion < currentBotDbVersion && bot && bot.fish) {
+  if (oldDbVersion < currentBotDbVersion && bot?.fish) {
     // fish search params recently flattened in BotInfo schema, delete before release
     bot.fish.depth = 'by' in bot.fish && 'depth' in bot.fish.by ? bot.fish.by.depth : 10;
   }

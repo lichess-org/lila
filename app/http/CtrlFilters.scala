@@ -13,19 +13,6 @@ trait CtrlFilters(using Executor) extends ControllerHelpers with ResponseBuilder
 
   export Granter.{ apply as isGranted, opt as isGrantedOpt }
 
-  def NoCurrentGame(a: => Fu[Result])(using ctx: Context): Fu[Result] =
-    ctx
-      .useMe(env.preloader.currentGameMyTurn)
-      .flatMap:
-        _.fold(a): current =>
-          negotiate(keyPages.home(Results.Forbidden), currentGameJsonError(current))
-
-  private def currentGameJsonError(current: lila.app.mashup.Preload.CurrentGame) = fuccess:
-    Forbidden(
-      jsonError:
-        s"You are already playing ${current.opponent}"
-    ).as(JSON)
-
   def NoPlaybanOrCurrent(a: => Fu[Result])(using Context): Fu[Result] =
     NoPlayban(NoCurrentGame(a))
 
@@ -37,8 +24,12 @@ trait CtrlFilters(using Executor) extends ControllerHelpers with ResponseBuilder
     if env.security.firewall.accepts(ctx.req) then a
     else keyPages.blacklisted
 
-  def WithProxy[A](res: IsProxy ?=> Fu[A])(using req: RequestHeader): Fu[A] =
-    env.security.ip2proxy.ofIp(req.ipAddress).flatMap(res(using _))
+  def WithProxy[A](res: IsProxy ?=> Fu[A])(using req: Req): Fu[A] =
+    env.security.ip2proxy.ofReq(req).flatMap(res(using _))
+
+  def couldBeEnum(using ctx: Context): Fu[Boolean] =
+    if ctx.isAuth then fuFalse
+    else env.security.ip2proxy.ofReq(ctx.req).dmap(_.couldBeEnum)
 
   def NoTor(res: => Fu[Result])(using ctx: Context): Fu[Result] =
     env.security.ipTrust
@@ -48,12 +39,12 @@ trait CtrlFilters(using Executor) extends ControllerHelpers with ResponseBuilder
         else res
 
   def NoEngine[A <: Result](a: => Fu[A])(using ctx: Context): Fu[Result] =
-    if ctx.me.exists(_.marks.engine)
+    if ctx.userIs(_.marks.engine)
     then Forbidden.page(views.site.message.noEngine)
     else a
 
   def NoBooster[A <: Result](a: => Fu[A])(using ctx: Context): Fu[Result] =
-    if ctx.me.exists(_.marks.boost)
+    if ctx.userIs(_.marks.boost)
     then Forbidden.page(views.site.message.noBooster)
     else a
 
@@ -73,7 +64,7 @@ trait CtrlFilters(using Executor) extends ControllerHelpers with ResponseBuilder
     else a
 
   def NoShadowban[A <: Result](a: => Fu[A])(using ctx: Context): Fu[Result] =
-    if ctx.me.exists(_.marks.troll) then notFound else a
+    if ctx.userIs(_.marks.troll) then notFound else a
 
   def NoPlayban(a: => Fu[Result])(using ctx: Context): Fu[Result] =
     ctx.userId
@@ -81,6 +72,16 @@ trait CtrlFilters(using Executor) extends ControllerHelpers with ResponseBuilder
       .flatMap:
         _.fold(a): ban =>
           negotiate(keyPages.home(Results.Forbidden), playbanJsonError(ban))
+
+  private def NoCurrentGame(a: => Fu[Result])(using ctx: Context): Fu[Result] =
+    ctx
+      .useMe(env.preloader.currentGameMyTurnOrJustMoved)
+      .flatMap:
+        _.fold(a): current =>
+          negotiate(
+            keyPages.home(Results.Forbidden),
+            Forbidden(jsonError(s"You are already playing ${current.opponent}"))
+          )
 
   def AuthOrTrustedIp(f: => Fu[Result])(using ctx: Context): Fu[Result] =
     if ctx.isAuth then f
@@ -93,7 +94,7 @@ trait CtrlFilters(using Executor) extends ControllerHelpers with ResponseBuilder
 
   private val csrfForbiddenResult = Forbidden("Cross origin request forbidden")
 
-  def CSRF(f: => Fu[Result])(using req: RequestHeader): Fu[Result] =
+  def CSRF(f: => Fu[Result])(using req: Req): Fu[Result] =
     if env.security.csrfRequestHandler.check(req) then f else csrfForbiddenResult
 
   def XhrOnly(res: => Fu[Result])(using ctx: Context): Fu[Result] =
@@ -110,19 +111,19 @@ trait CtrlFilters(using Executor) extends ControllerHelpers with ResponseBuilder
   )(result: => Fu[Result]): Fu[Result] =
     if page <= max.value && page > 0 then result else errorPage
 
+  def RequireAuthIf(cond: => Boolean)(result: Context ?=> Fu[Result])(using ctx: Context): Fu[Result] =
+    if ctx.isAnon && cond then authenticationFailed else result
+
   def NotForKids(f: => Fu[Result])(using ctx: Context): Fu[Result] =
     if ctx.kid.no then f else notFound
 
-  def NoCrawlers(result: => Fu[Result])(using ctx: Context): Fu[Result] =
-    if HTTPRequest.isCrawler(ctx.req).yes then notFound else result
-
-  def NoCrawlersUnlessPreview(result: => Fu[Result])(using ctx: Context): Fu[Result] =
-    if HTTPRequest.isCrawler(ctx.req).yes && HTTPRequest.isImagePreviewCrawler(ctx.req).no
-    then notFound
-    else result
+  def NoCrawlersRes(result: => Fu[Result])(using ctx: Context): Fu[Result] =
+    if ctx.req.client.isCrawler then notFound else result
 
   def NoCrawlers[A](computation: => A)(using ctx: Context, default: Zero[A]): A =
-    if HTTPRequest.isCrawler(ctx.req).yes then default.zero else computation
+    if ctx.req.client.isCrawler && !ctx.isOAuth
+    then default.zero
+    else computation
 
   def NotManaged(result: => Fu[Result])(using ctx: Context): Fu[Result] =
     ctx.me

@@ -1,2 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<resources>
+  <string name="coordinates">Коордінаты</string>
+  <string name="coordinateTraining">Учіня координату</string>
+  <string name="averageScoreAsWhiteX">Середньый резултат за білых: %s</string>
+  <string name="averageScoreAsBlackX">Середньый резултат за чорных: %s</string>
+  <string name="knowingTheChessBoard">Знатя коордінат дощкы дуже важный навык позад даякых причин:</string>
+  <string name="mostChessCourses">Булшина шахматных курсу хоснувут шахматну анотацію.</string>
+  <string name="talkToYourChessFriends">Вам буде май легко приказовати з цімбором, котрый бавит у шахматы, кідь вы обыдва знаєте «бисіду шахмат».</string>
+  <string name="youCanAnalyseAGameMoreEffectively">Аналізовати бавку май легко, кой нараз находиш клітку по координаті.</string>
+  <string name="aCoordinateAppears">Вам треба клопкнути на клітку, коордінаты котрої ся появлявут на дощці.</string>
+  <string name="aSquareIsHighlightedExplanation">Клітка ся выділят на дощці и вы маєте записати єї коордінаты (приміром, «e4»).</string>
+  <string name="youHaveThirtySeconds">Маєте 30 секунд убы правилно позначити кам май много кліток!</string>
+  <string name="goAsLongAsYouWant">Ниє ограничіня часу, можете клопкати кулько хочете!</string>
+  <string name="showCoordinates">Указати коордінаты</string>
+  <string name="showCoordsOnAllSquares">Коордінаты в каждуй клітці</string>
+  <string name="showPieces">Указовати фіґуры</string>
+  <string name="startTraining">Зачати тренерованя</string>
+  <string name="findSquare">Найти клітку</string>
+  <string name="nameSquare">Назвати клітку</string>
+  <string name="practiceOnlySomeFilesAndRanks" comment="Label for a checkbox, keep it very short">Учити лем даякі лінії</string>
+  <string name="enterTheCoordinate">Впишіт коордінату</string>
+  <string name="pressEnterToStart">Клопкніт %s убы зачати</string>
+</resources>

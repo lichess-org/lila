@@ -11,6 +11,7 @@ import scalalib.data.LazyFu
 import lila.mon.extensions.*
 
 final private class FirebasePush(
+    unifiedPush: UnifiedWebPush,
     deviceApi: DeviceApi,
     ws: StandaloneWSClient,
     configs: FirebasePush.BothConfigs
@@ -30,6 +31,7 @@ final private class FirebasePush(
     )
 
   def apply(userId: UserId, data: LazyFu[PushApi.Data]): Funit =
+    unifiedPush(userId, data)
     deviceApi
       .findLastManyByUserId("firebase", 3)(userId)
       .flatMap:
@@ -63,6 +65,12 @@ final private class FirebasePush(
                     yield ()
                 yield ()
 
+  private def androidNotification(device: Device, data: PushApi.Data): Option[JsObject] =
+    data.androidChannel
+      .ifTrue(device.isMobile && !data.firebaseMod.contains(PushApi.Data.FirebaseMod.DataOnly))
+      .map: channel =>
+        Json.obj("channel_id" -> channel.toString)
+
   opaque type StatusCode = Int
   object StatusCode extends OpaqueInt[StatusCode]
   private val errorCounter = FrequencyThreshold[StatusCode](50, 10.minutes)
@@ -81,28 +89,23 @@ final private class FirebasePush(
       )
       .post:
         Json.obj(
-          "message" -> Json
-            .obj(
-              "token" -> device._id,
-              "data" -> toDataKeyValue:
-                data.firebaseMod.match
-                  case Some(PushApi.Data.FirebaseMod.NotifOnly(mod)) => mod(data.payload.userData)
-                  case _ =>
-                    data.payload.userData ++ (data.iosBadge.map: number =>
-                      "iosBadge" -> number.toString),
-              "android" -> Json.obj("priority" -> "high")
-            )
-            .add:
-              "notification" -> data.firebaseMod.match
-                case Some(PushApi.Data.FirebaseMod.DataOnly) => none
-                case _ => Json.obj("body" -> data.body, "title" -> data.title).some
-            .add:
-              "apns" -> data.iosBadge.map: number =>
-                Json.obj(
-                  "headers" -> Json.obj("apns-priority" -> "10"),
-                  "payload" -> Json.obj:
-                    "aps" -> Json.obj("badge" -> number)
-                )
+          "message" ->
+            FirebasePush
+              .makeMobilePayload(data)
+              .add:
+                "token" -> device._id.some
+              .add:
+                "android" -> Json
+                  .obj("priority" -> "high")
+                  .add("notification" -> androidNotification(device, data))
+                  .some
+              .add:
+                "apns" -> data.iosBadge.map: number =>
+                  Json.obj(
+                    "headers" -> Json.obj("apns-priority" -> "10"),
+                    "payload" -> Json.obj:
+                      "aps" -> Json.obj("badge" -> number)
+                  )
         )
       .flatMap: res =>
         val project = if device.isMobile then "mobileV2" else "lichobile"
@@ -118,18 +121,15 @@ final private class FirebasePush(
           if errorCounter(res.status) then logger.warn(s"[push] firebase: ${res.status}")
           funit
 
-  private def toDataKeyValue(data: PushApi.Data.KeyValue): JsObject = JsObject:
-    data.view
-      .map: (k, v) =>
-        s"lichess.$k" -> JsString(v)
-      .toMap
-
 private object FirebasePush:
 
-  final class Config(val url: String, val json: lila.core.config.Secret):
+  final class Config(val url: String, val json: lila.core.config.Secret, val jsonPath: String):
     lazy val googleCredentials: Option[GoogleCredentials] =
       try
-        json.value.nonEmptyOption.map: json =>
+        val jsonStr =
+          if jsonPath.nonEmpty then scala.io.Source.fromFile(jsonPath).mkString
+          else json.value
+        jsonStr.nonEmptyOption.map: json =>
           import java.nio.charset.StandardCharsets.UTF_8
           import scala.jdk.CollectionConverters.*
           ServiceAccountCredentials
@@ -144,3 +144,24 @@ private object FirebasePush:
   import lila.common.config.given
   given ConfigLoader[Config] = AutoConfig.loader[Config]
   given ConfigLoader[BothConfigs] = AutoConfig.loader[BothConfigs]
+
+  def makeMobilePayload(data: PushApi.Data): JsObject =
+    Json
+      .obj(
+        "data" -> toDataKeyValue:
+          data.firebaseMod.match
+            case Some(PushApi.Data.FirebaseMod.NotifOnly(mod)) => mod(data.payload.userData)
+            case _ =>
+              data.payload.userData ++ (data.iosBadge.map: number =>
+                "iosBadge" -> number.toString)
+      )
+      .add:
+        "notification" -> data.firebaseMod.match
+          case Some(PushApi.Data.FirebaseMod.DataOnly) => none
+          case _ => Json.obj("body" -> data.body, "title" -> data.title).some
+
+  private def toDataKeyValue(data: PushApi.Data.KeyValue): JsObject = JsObject:
+    data.view
+      .map: (k, v) =>
+        s"lichess.$k" -> JsString(v)
+      .toMap

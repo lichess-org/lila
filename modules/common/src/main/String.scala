@@ -1,11 +1,9 @@
 package lila.common
 
-import play.api.libs.json.*
-import scalalib.StringUtils.{ escapeHtmlRaw, safeJsonString }
+import scalalib.StringUtils.escapeHtmlRaw
 import scalatags.Text.all.*
 
 import lila.core.config.NetDomain
-import lila.core.data.SafeJsonStr
 
 object String:
 
@@ -22,7 +20,7 @@ object String:
     try play.utils.UriEncoding.decodePathSegment(input, "UTF-8").some
     catch case _: play.utils.InvalidUriEncodingException => None
 
-  def isShouting(text: String) =
+  private[common] def isShouting(text: String) =
     text.lengthIs >= 5 && {
       import java.lang.Character.*
       import chess.format.Fen
@@ -53,7 +51,6 @@ object String:
 
   def noShouting(str: String): String = if isShouting(str) then str.toLowerCase else str
 
-  val atUsernameRegex = RawHtml.atUsernameRegex
   val forumPostPathRegex = """(?:(?<= )|^)\b([\w-]+/[\w-]+)\b(?:(?= )|$)""".r
 
   object html:
@@ -75,22 +72,5 @@ object String:
 
     def markdownLinksOrRichText(text: String)(using NetDomain): Frag =
       val escaped = Html(escapeHtmlRaw(text))
-      val marked = RawHtml.justMarkdownLinks(escaped)
-      if marked == escaped then richText(text)
-      else nl2brUnsafe(marked.value)
-
-    def safeJsonValue(jsValue: JsValue): SafeJsonStr = SafeJsonStr:
-      // Borrowed from:
-      // https://github.com/playframework/play-json/blob/160f66a84a9c5461c52b50ac5e222534f9e05442/play-json/js/src/main/scala/StaticBinding.scala#L65
-      jsValue match
-        case JsNull => "null"
-        case JsString(s) => safeJsonString(s)
-        case JsNumber(n) => n.toString
-        case JsFalse => "false"
-        case JsTrue => "true"
-        case JsArray(items) => items.map(safeJsonValue).mkString("[", ",", "]")
-        case JsObject(fields) =>
-          fields
-            .map: (k, v) =>
-              s"${safeJsonString(k)}:${safeJsonValue(v)}"
-            .mkString("{", ",", "}")
+      if RawHtml.hasMarkdownLinks(escaped) then nl2brUnsafe(RawHtml.markdownLinksWithBareLinks(escaped).value)
+      else richText(text)

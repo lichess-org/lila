@@ -1,7 +1,8 @@
 package lila.streamer
 
 import scala.collection.concurrent.TrieMap
-import akka.stream.scaladsl.*
+
+import org.apache.pekko.stream.scaladsl.*
 import play.api.i18n.Lang
 import play.api.libs.json.*
 import play.api.libs.ws.DefaultBodyWritables.*
@@ -11,8 +12,7 @@ import play.api.libs.ws.{ StandaloneWSClient, StandaloneWSResponse }
 import play.api.mvc.Headers
 
 import lila.common.Json.given
-import lila.core.config.Secret
-import lila.core.config.NetConfig
+import lila.core.config.{ RouteUrl, Secret }
 
 private object Twitch:
 
@@ -57,14 +57,14 @@ final private class TwitchApi(
     ws: StandaloneWSClient,
     repo: StreamerRepo,
     cfg: TwitchConfig,
-    net: NetConfig,
+    routeUrl: RouteUrl,
     cacheApi: lila.memo.CacheApi
-)(using Executor, akka.stream.Materializer):
+)(using Executor, org.apache.pekko.stream.Materializer):
 
   import Twitch.{ given, * }
 
-  private val logger = lila.streamer.logger.branch("twitch")
-  private val webhook = net.routeUrl(routes.Streamer.onTwitchEventSub)
+  private lazy val logger = lila.log("streamer.twitch")
+  private val webhook = routeUrl(routes.Streamer.onTwitchEventSub)
   private val eventSubEndpoint = s"${cfg.helixEndpoint}/eventsub/subscriptions"
   private val eventVersions = Map("stream.online" -> "1", "stream.offline" -> "1", "channel.update" -> "2")
   private val reqsPerMinute = 30
@@ -89,7 +89,7 @@ final private class TwitchApi(
               (s.twitch.exists(_.id == helix.user_id)) && filter(TwitchStream(helix, s))
             .map: streamer =>
               if streamer.twitch.exists(_.login != helix.user_login)
-              then discard { repo.setTwitchLogin(streamer.id, helix.user_login) } // rare
+              then discard(repo.setTwitchLogin(streamer.id, helix.user_login)) // rare
               Twitch.TwitchStream(helix, streamer)
 
   def onMessage(rawBody: String, headers: Headers): Fu[Option[String]] =
@@ -263,7 +263,7 @@ final private class TwitchApi(
       .void
 
   private def logFailed(context: String)(res: StandaloneWSResponse) =
-    if res.status / 100 != 2 then logger.warn(s"$context failed: ${lila.log.http(res.status, res.body)}")
+    if res.status / 100 != 2 then logger.warn(s"$context failed: ${lila.log.http(res)}")
 
   private def fetchStreams(ids: Seq[TwitchId]): Fu[Seq[HelixStream]] =
     ids.nonEmpty.so:
@@ -290,11 +290,11 @@ final private class TwitchApi(
 
   private object bearerToken:
 
-    private val cache = cacheApi.unit[Secret]:
+    private val cache = cacheApi.unit[Secret]("twitch.bearerToken"):
       _.refreshAfterWrite(55.minutes).buildAsyncFuture: _ =>
         renewToken()
 
-    def get: Fu[Secret] = cache.get({})
+    def get: Fu[Secret] = cache.get {}
 
     private def renewToken(): Fu[Secret] =
       ws.url(s"${cfg.authEndpoint}/token")
@@ -310,8 +310,8 @@ final private class TwitchApi(
               case Some(token) =>
                 logger.info("token renewed")
                 fuccess(Secret(token))
-              case _ => fufail(s"twitch.renewToken ${lila.log.http(res.status, res.body)}")
-          case res => fufail(s"twitch.renewToken ${lila.log.http(res.status, res.body)}")
+              case _ => fufail(s"twitch.renewToken ${lila.log.http(res)}")
+          case res => fufail(s"twitch.renewToken ${lila.log.http(res)}")
 
   private def headersAuth = bearerToken.get.map { tmpToken =>
     Seq(

@@ -1,0 +1,118 @@
+main.round--streamer {
+  @include mq-at-least-col2 {
+    .round__underboard {
+      display: none;
+    }
+
+    .round__app {
+      grid-template-columns: minmax(
+          calc(70vmin * var(---board-scale)),
+          calc(
+            100vh * var(---board-scale) - calc(var(---site-header-height) + var(---site-header-margin)) - 3rem
+          )
+        ) minmax(240px, 400px);
+      grid-template-rows: 35px 1fr auto min-content auto auto min-content auto 1fr 35px;
+      grid-template-areas:
+        'user-top voice'
+        'board .'
+        'board mat-top'
+        'board expi-top'
+        'board moves'
+        'board controls'
+        'board expi-bot'
+        'board mat-bot'
+        'board .'
+        'user-bot .'
+        'kb-move .';
+
+      &__board {
+        z-index: 2;
+
+        // outer file coordinates hang 15px below the board, see lib/css/theme/board/_coords.scss
+        body.coords-out & {
+          margin-bottom: 15px;
+        }
+      }
+
+      &__table {
+        grid-area: 4 / 2 / 8 / 3;
+      }
+    }
+
+    .rclock {
+      /* that weird shit is required so the clock goes above the player since they share the same grid cell */
+      justify-self: flex-end;
+      z-index: 1;
+
+      &-top {
+        grid-area: user-top;
+        margin-bottom: 5px;
+      }
+
+      &-bottom {
+        grid-area: user-bot;
+        margin-top: 5px;
+      }
+
+      .tour-rank,
+      .moretime,
+      .berserked {
+        order: -1;
+      }
+
+      .bar {
+        display: none;
+      }
+
+      .time {
+        font-size: 1.7em !important;
+        line-height: 30px;
+        border-radius: $box-radius-size;
+      }
+    }
+
+    .ruser {
+      font-size: 1.4em;
+      padding: 0 0.3em;
+      line-height: 35px;
+
+      a {
+        flex: none;
+      }
+    }
+  }
+
+  @include mq-at-least-col3 {
+    &.playing {
+      height: 100vh;
+      overflow: hidden !important;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Layout to re-align board */
+    .round {
+      --chat-top-margin: calc(35px - 0.5rem);
+
+      grid-template-areas: 'side app app' 'uchat app app';
+      grid-template-rows: calc(var(--chat-top-margin) + var(---cg-height)) 35px;
+      row-gap: 0;
+
+      /* Re-align left sidebar to top of board */
+      &__side {
+        margin-top: var(--chat-top-margin);
+      }
+
+      /* Vertically center list of spectators underneath chat */
+      &__underchat {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+    }
+
+    .chat__members {
+      height: auto !important;
+    }
+  }
+}

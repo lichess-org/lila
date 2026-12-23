@@ -68,7 +68,6 @@ Aqui está o link para acederes à aula.</string>
   <string name="releaseTheAccount">Liberta a conta para que o aluno possa geri-la com autonomia.</string>
   <string name="releaseDesc1">Uma conta libertada não pode ser administrada novamente. O aluno será capaz de alternar o modo de criança e redefinir a palavra-passe por si mesmo.</string>
   <string name="releaseDesc2">O aluno permanecerá na aula após a libertação da sua conta.</string>
-  <string name="realUniqueEmail">Endereço de e-mail real e exclusivo do aluno. Enviar-lhe-emos um e-mail de confirmação, com um link para libertar a conta.</string>
   <string name="closeStudent">Encerrar conta</string>
   <string name="closeTheAccount">Encerrar permanentemente a conta do aluno.</string>
   <string name="closeDesc1">O aluno nunca mais vai poder usar esta conta. O encerramento é definitivo. Certifica-te que o aluno percebe e concorda.</string>
@@ -119,4 +118,9 @@ Aqui está o link para acederes à aula.</string>
   <string name="moveToAnotherClass">Mover para outra aula</string>
   <string name="allowMessagingBetweenStudents">Permitir mensagens entre alunos</string>
   <string name="allowMessagingBetweenStudentsDesc">Isso só se aplica às contas que criastes para os teus alunos.</string>
+  <string name="quickLoginCode">Código de acesso rápido</string>
+  <string name="quickLoginCodes">Códigos de acesso rápido</string>
+  <string name="quickLoginCodesDesc1" comment="String is a URL">Utiliza estes códigos em %s para iniciar a sessão dos teus alunos no Lichess.</string>
+  <string name="quickLoginCodesDesc2">Quando os códigos expirarem, os teus alunos continuarão com sessão iniciada até que eles terminem a sessão manualmente.</string>
+  <string name="expirationInMomentFromNow" comment="String is the translation of, for example, 'in 2 hours'">Expiram %s</string>
 </resources>

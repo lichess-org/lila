@@ -12,6 +12,7 @@ object userId:
     extension (id: UserId)
       def isGhost: Boolean = id == ghost || id.startsWith("!")
       def noGhost: Boolean = !isGhost
+      def userStr: UserStr = id
     given UserIdOf[UserId] = _.value
     val lichess: UserId = "lichess"
     val lichessAsMe: MyId = lichess.into(MyId)
@@ -45,10 +46,10 @@ object userId:
   object MyId extends TotalWrapper[MyId, String]:
     given Conversion[MyId, UserId] = UserId(_)
     given UserIdOf[MyId] = u => u
-    given (using id: MyId): Option[MyId] = Some(id)
+    given (using id: MyId): Option[MyId] = Option(id)
     given (using me: Me): MyId = me.myId
+    given (using me: Option[Me]): Option[MyId] = me.map(_.myId)
     given [M[_]]: Conversion[M[MyId], M[UserId]] = u => UserId.from(MyId.raw(u))
-    given Conversion[Me, MyId] = _.myId
     extension (me: MyId)
       inline def userId: UserId = me.into(UserId)
       inline def modId: ModId = me.into(ModId)
@@ -63,6 +64,11 @@ object userId:
     val anonymous: UserName = "Anonymous"
     val lichess: UserName = "lichess"
     val anonMod: String = "A Lichess Moderator"
+    // Matches a lichess username with an '@' prefix if it is used as a single
+    // word (i.e. preceded and followed by space or appropriate punctuation):
+    // Yes: everyone says @ornicar is a pretty cool guy
+    // No: contact@lichess.org, @1, http://example.com/@happy0, @lichess.org
+    val atRegex = """@(?<![\w@#/\[]@)([\w-]{2,30}+)(?![@\w-]|\.\w)""".r
 
   // maybe an Id, maybe a Name... something that's probably cased wrong
   opaque type UserStr = String
@@ -71,7 +77,7 @@ object userId:
       def couldBeUsername: Boolean = UserId.noGhost(e.id) && UserName.historicalRegex.matches(e)
       def validate: Option[UserStr] = e.couldBeUsername.option(e)
       def validateId: Option[UserId] = validate.map(_.id)
-    given UserIdOf[UserStr] = n => UserId(n.value.toLowerCase)
+    given UserIdOf[UserStr] = u => UserId(u.value.toLowerCase)
     // these conversions are using when generating routes containing UserStr
     // so we can give them usernames and userIds
     given Conversion[UserName, UserStr] = _.value
@@ -88,7 +94,8 @@ object userId:
     private val regex = "(?i)[a-z0-9][a-z0-9_-]{2,28}".r
     def read(str: String): Option[UserSearch] =
       val clean = str.trim.takeWhile(' ' !=)
-      if regex.matches(clean) then Some(clean.toLowerCase) else None
+      Option.when(regex.matches(clean))(clean.toLowerCase)
 
   opaque type ModId = String
-  object ModId extends OpaqueUserId[ModId]
+  object ModId extends OpaqueUserId[ModId]:
+    val lichess: ModId = UserId.lichess

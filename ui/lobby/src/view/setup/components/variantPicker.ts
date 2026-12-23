@@ -1,7 +1,8 @@
+import perfIcons from 'lib/game/perfIcons';
 import { option } from 'lib/setup/option';
-import { dataIcon, enter, hl } from 'lib/view';
+import { dataIcon, enter, hl, onChange } from 'lib/view';
 
-import { variants, variantsForGameType } from '@/options';
+import { variantsForGameType } from '@/options';
 import type SetupController from '@/setupCtrl';
 
 export const variantPicker = (setupCtrl: SetupController) => {
@@ -10,19 +11,15 @@ export const variantPicker = (setupCtrl: SetupController) => {
       hl('label', { attrs: { for: 'sf_variant' } }, i18n.site.variant),
       hl(
         'select#sf_variant',
-        {
-          on: {
-            change: (e: Event) => setupCtrl.variant((e.target as HTMLSelectElement).value as VariantKey),
-          },
-        },
-        variantsForGameType(variants, setupCtrl.gameType!).map(variant =>
-          option(variant, setupCtrl.variant()),
+        { on: onChange(setupCtrl.variant) },
+        variantsForGameType(setupCtrl.gameType!).map(variant =>
+          option({ key: variant, name: i18n.variant[variant] }, setupCtrl.variant()),
         ),
       ),
     ]);
   }
 
-  const currentVariant = variants.find(v => v.key === setupCtrl.variant()) || variants[0];
+  const currentVariant = setupCtrl.variant();
   const isOpen = setupCtrl.variantMenuOpen();
   const inputId = 'mselect-variant';
 
@@ -44,42 +41,45 @@ export const variantPicker = (setupCtrl: SetupController) => {
         attrs: { for: inputId },
       },
       [
-        hl('span.icon', { attrs: dataIcon(currentVariant.icon) }),
-        hl('div.text', [hl('span.name', currentVariant.name), hl('span.desc', currentVariant.description)]),
+        hl('span.icon', { attrs: dataIcon(perfIcons[currentVariant]) }),
+        hl('div.text', [
+          hl('span.name', i18n.variant[currentVariant]),
+          hl('span.desc', i18n.variant[`${currentVariant}Title`]),
+        ]),
       ],
     ),
   ];
 
   if (isOpen) {
-    children.push(hl('label.fullscreen-mask', { on: { click: updateCheckboxAndToggle } }));
     children.push(
+      hl('div.fullscreen-mask', { on: { click: updateCheckboxAndToggle } }),
       hl(
         'div.mselect__list',
         hl(
           'table',
           hl(
             'tbody',
-            variantsForGameType(variants, setupCtrl.gameType!).map(v =>
+            variantsForGameType(setupCtrl.gameType!).map(v =>
               hl(
                 'tr.mselect__item',
                 {
-                  class: { current: v.key === setupCtrl.variant() },
+                  class: { current: v === setupCtrl.variant() },
                   attrs: { tabindex: '0' },
                   on: {
                     click: () => {
-                      setupCtrl.variant(v.key);
+                      setupCtrl.variant(v);
                       updateCheckboxAndToggle();
                     },
                     keydown: enter(() => {
-                      setupCtrl.variant(v.key);
+                      setupCtrl.variant(v);
                       updateCheckboxAndToggle();
                     }),
                   },
                 },
                 [
-                  hl('td.icon', hl('span', { attrs: dataIcon(v.icon) })),
-                  hl('td.name', v.name),
-                  hl('td.desc', v.description),
+                  hl('td.icon', hl('span', { attrs: dataIcon(perfIcons[v]) })),
+                  hl('td.name', i18n.variant[v]),
+                  hl('td.desc', i18n.variant[`${v}Title`]),
                 ],
               ),
             ),

@@ -1,11 +1,18 @@
 import type { VNode } from 'snabbdom';
 
-import type { ExternalEngineInfo } from 'lib/ceval';
+import type { ExternalEngineInfoFromServer } from 'lib/ceval';
 import type { ChatCtrl, ChatPlugin, ChatOpts } from 'lib/chat/interfaces';
 import type { Player, Status, Source, Clock } from 'lib/game';
 import type { Coords, MoveEvent } from 'lib/prefs';
 import type { EnhanceOpts } from 'lib/richText';
-import type { PvDataServer, ServerEval, TreeNode, TreeNodeIncomplete, TreePath } from 'lib/tree/types';
+import type {
+  PvDataServer,
+  ServerEval,
+  TreeNode,
+  TreeNodeBase,
+  TreeNodeLite,
+  TreePath,
+} from 'lib/tree/types';
 
 import type { ExplorerOpts } from './explorer/interfaces';
 import type { ForecastData } from './forecast/interfaces';
@@ -40,11 +47,11 @@ export interface AnalyseData {
   spectator?: boolean; // for compat with GameData, for game functions
   takebackable: boolean;
   moretimeable: boolean;
-  analysis?: Analysis;
+  analysis?: AnalysisMeta;
   userAnalysis: boolean;
   forecast?: ForecastData;
   sidelines?: TreeNode[][];
-  treeParts: TreeNodeIncomplete[];
+  treeParts: TreeNodeBase[];
   practiceGoal?: PracticeGoal;
   clock?: Clock;
   pref: AnalysePref;
@@ -52,7 +59,7 @@ export interface AnalyseData {
     id: string;
   };
   puzzle?: OpeningPuzzle;
-  externalEngines?: ExternalEngineInfo[];
+  externalEngines?: ExternalEngineInfoFromServer[];
 }
 
 export interface AnalysePref {
@@ -68,15 +75,16 @@ export interface AnalysePref {
   moveEvent: MoveEvent;
 }
 
-export interface ServerEvalData {
+export interface AnalysisUpdate {
   ch: string;
-  analysis?: Analysis;
-  tree: TreeNodeIncomplete;
+  analysis?: AnalysisMeta;
+  tree: TreeNodeLite;
   division?: Division;
 }
 
 export interface EvalHit {
   fen: FEN;
+  engineId?: string;
   knodes: number;
   depth: number;
   pvs: PvDataServer[];
@@ -108,7 +116,7 @@ export interface Game {
   importedBy?: string;
   division?: Division;
   opening?: Opening;
-  perf: string;
+  perf: Perf;
   rated?: boolean;
   threefold?: boolean;
 }
@@ -124,19 +132,28 @@ export interface Division {
   end?: number;
 }
 
-export interface Analysis {
+export interface AnalysisMeta {
   id: string;
-  white: AnalysisSide;
-  black: AnalysisSide;
+  white: AnalysisMetaSide;
+  black: AnalysisMetaSide;
   partial?: boolean;
+  engine?: AnalysisEngineInfo;
 }
 
-export interface AnalysisSide {
+export interface AnalysisEngineInfo {
+  nodesPerMove: number;
+  version: string;
+}
+
+export type GamePhase = 'opening' | 'middlegame' | 'endgame';
+
+export interface AnalysisMetaSide {
   acpl: number;
   inaccuracy: number;
   mistake: number;
   blunder: number;
   accuracy: number;
+  phases?: Partial<Record<GamePhase, number>>;
 }
 
 export interface AnalyseOpts {
@@ -179,6 +196,7 @@ export interface EvalGetData {
 
 export interface EvalPutData extends ServerEval {
   variant?: VariantKey;
+  engineId: string;
 }
 
 export type Conceal = false | 'conceal' | 'hide' | null;

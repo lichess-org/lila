@@ -14,15 +14,13 @@ import { sharedWasmMemory } from '../util';
 
 export class StockfishWebEngine implements CevalEngine {
   failed: Error;
-  protocol: Protocol;
   module?: StockfishWeb;
 
   constructor(
     readonly info: BrowserEngineInfo,
-    readonly status?: EngineNotifier | undefined,
-    readonly variantMap?: (v: VariantKey) => string,
+    readonly status: EngineNotifier,
+    private readonly protocol: Protocol = new Protocol(info),
   ) {
-    this.protocol = new Protocol(variantMap);
     this.boot().catch(e => {
       this.failed = e;
       this.status?.({ error: String(e) });
@@ -35,7 +33,7 @@ export class StockfishWebEngine implements CevalEngine {
 
   async boot(): Promise<void> {
     const [root, js] = [this.info.assets.root, this.info.assets.js];
-    const scriptUrl = site.asset.url(`${root}/${js}`, { documentOrigin: true });
+    const scriptUrl = site.asset.url(`${root}/${js}`);
     const makeModule = await import(scriptUrl);
     const module: StockfishWeb = await makeModule.default({
       wasmMemory: sharedWasmMemory(this.info.minMem!),
@@ -44,15 +42,14 @@ export class StockfishWebEngine implements CevalEngine {
     });
     if (this.info.tech === 'NNUE') {
       if (this.info.variants?.length === 1) {
-        const model = this.info.variants[0].toLowerCase(); // set variant first for fairy stockfish
-        module.uci(`setoption name UCI_Variant value ${model === 'threecheck' ? '3check' : model}`);
+        module.uci(`setoption name UCI_Variant value ${this.protocol.uciVariant(this.info.variants[0])}`);
       }
       module.onError = this.makeErrorHandler(module);
       const nnueFilenames: string[] = this.info.assets.nnue ?? [];
       if (!nnueFilenames.length)
         for (let i = 0; ; i++) {
           const nnueFilename = module.getRecommendedNnue(i);
-          if (!nnueFilename || nnueFilenames.includes(nnueFilename)) break;
+          if (!nnueFilename) break;
           nnueFilenames.push(nnueFilename);
         }
       await Promise.all(
@@ -65,8 +62,16 @@ export class StockfishWebEngine implements CevalEngine {
           );
         }),
       );
+      this.status?.();
     }
-    module.listen = (data: string) => this.protocol.received(data);
+    module.listen = (data: string) => {
+      try {
+        this.protocol.received(data);
+      } catch (e) {
+        this.failed = e as Error;
+        this.status?.({ error: String(e) });
+      }
+    };
     this.protocol.connected(cmd => module.uci(cmd));
     this.module = module;
   }
@@ -97,7 +102,7 @@ export class StockfishWebEngine implements CevalEngine {
 
   start = (work?: Work): void => this.protocol.compute(work);
   stop = (): void => this.protocol.compute(undefined);
-  engineName = (): string | undefined => this.protocol.engineName;
+  version = (): string | undefined => this.protocol.engineName;
   destroy = (): void => {
     this.module?.uci('quit');
     this.module = undefined;

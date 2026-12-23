@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="lichessMobileApp">Lichessi mobiilirakendus</string>
+  <string name="returningToApp" comment="Displayed on interstitial page that automatically opens the Lichess app">Lichessi rakenduse juurde naasmine</string>
+  <string name="ifAppDoesNotOpenAutomatically">Kui rakendus ei avane automaatselt, puuduta nuppu \"%s\".</string>
+  <string name="openTheApp" comment="Button text to open the Lichess app on the device">Ava Lichessi rakendus</string>
+  <string name="viewAllReleases" comment="To view a list of all mobile app releases on Github">Kuva %s GitHubis</string>
+  <string name="allReleases">kõik väljalasked</string>
+  <string name="downloadOnAppleAppStore">Laadi alla Apple App Store’ist</string>
+  <string name="downloadOnGooglePlay">Lae alla Google Playst</string>
+  <string name="downloadOnFdroid">Lae alla F-Droidist</string>
+  <string name="lichessMobileScreen" comment="Alt text for screenshot of the Lichess mobile app">Lichessi mobiiliekraan</string>
+  <string name="asFreeAsLichess">Tasuta nagu Lichess</string>
+  <string name="builtForTheLoveOfChessNotMoney">Loodud malearmastusest, mitte raha pärast</string>
+  <string name="noAdsNoTracking">Ei reklaame, ei jälgimist</string>
+  <string name="entirelyOpenSource" comment="Link to the mobile app source code">Täielikult avatud lähtekoodiga</string>
+  <string name="fullyFeatured">Täisfunktsionaalne</string>
+  <string name="phoneAndTablet">Telefon ja tahvelarvuti</string>
+  <string name="bulletBlitzClassicalVariants">Supervälk, välk, klassikaline, variandid</string>
+  <string name="correspondenceChess">Kirimale</string>
+  <string name="unlimitedPuzzles">Piiramatult puslesi</string>
+  <string name="gameAnalysis">Mängu analüüs</string>
+</resources>

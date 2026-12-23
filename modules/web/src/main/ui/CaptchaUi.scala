@@ -3,11 +3,11 @@ package ui
 
 import play.api.data.{ Field, Form }
 import play.api.libs.json.Json
+import scalalib.json.Json.safeStringify
 
 import lila.core.captcha.Captcha
 import lila.ui.*
-
-import ScalatagsTemplate.{ *, given }
+import lila.ui.ScalatagsTemplate.{ *, given }
 
 final class CaptchaUi(helpers: Helpers):
   import helpers.{ *, given }
@@ -32,7 +32,7 @@ final class CaptchaUi(helpers: Helpers):
           div(cls := "challenge")(
             chessgroundMini(captcha.fen, captcha.color) {
               div(
-                dataMoves := safeJsonValue(Json.toJson(captcha.moves)),
+                dataMoves := safeStringify(Json.toJson(captcha.moves)),
                 dataPlayable := 1
               )
             }

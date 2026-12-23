@@ -1,11 +1,11 @@
 package lila.round
 package ui
 
+import chess.Square
 import chess.variant.{ Crazyhouse, Variant }
 
 import lila.ui.*
-
-import ScalatagsTemplate.{ *, given }
+import lila.ui.ScalatagsTemplate.{ *, given }
 
 final class RoundUi(helpers: Helpers, gameUi: lila.game.ui.GameUi):
   import helpers.{ *, given }
@@ -16,14 +16,15 @@ final class RoundUi(helpers: Helpers, gameUi: lila.game.ui.GameUi):
       .css(ctx.pref.hasKeyboardMove.option("keyboardMove"))
       .css(ctx.pref.hasVoice.option("voice"))
       .css(ctx.blind.option("round.nvui"))
+      .i18nOpt(ctx.pref.hasVoice, _.voiceCommands)
       .i18nOpt(ctx.speechSynthesis, _.nvui)
-      .i18nOpt(ctx.blind, _.keyboardMove)
+      .i18nOpt(ctx.blind, _.keyboardMove, _.variant)
       .flag(_.zoom)
-      .csp(_.withPeer.withWebAssembly)
+      .csp(_.withWebAssembly)
 
   def povOpenGraph(pov: Pov)(using Translate) =
     OpenGraph(
-      image = cdnUrl(routes.Export.gameThumbnail(pov.gameId, None, None).url).some,
+      image = routeUrl(routes.Export.gameThumbnail(pov.gameId, None, None)).some,
       title = titleGame(pov.game),
       url = routeUrl(routes.Round.watcher(pov.gameId, pov.color)),
       description = describePov(pov)
@@ -98,19 +99,66 @@ final class RoundUi(helpers: Helpers, gameUi: lila.game.ui.GameUi):
     s"$p1 $plays $p2 in a $rated $speedAndClock game of $variant. $result after ${pluralize("move", moves)}. Click to replay, analyse, and discuss the game!"
 
   def povChessground(pov: Pov)(using ctx: Context): Frag =
-    chessground(
-      board = pov.game.position,
-      orient = pov.color,
-      lastMove = pov.game.history.lastMove
-        .map(_.origDest)
-        .so: (orig, dest) =>
-          List(orig, dest),
-      blindfold = pov.player.blindfold,
-      pref = ctx.pref
-    )
+    val orient = pov.color
+    val lastMove = pov.game.history.lastMove
+      .map(_.origDest)
+      .so: (orig, dest) =>
+        List(orig, dest)
+    chessgroundWrap:
+      cgBoard:
+        raw:
+          if ctx.pref.is3d then ""
+          else
+            def top(p: Square) = orient.fold(7 - p.rank.value, p.rank.value) * 12.5
+            def left(p: Square) = orient.fold(p.file.value, 7 - p.file.value) * 12.5
+            val highlights = ctx.pref.highlight
+              .so(lastMove.distinct.map { pos =>
+                s"""<square class="last-move" style="top:${top(pos)}%;left:${left(pos)}%"></square>"""
+              })
+              .mkString("")
+            val pieces =
+              if pov.player.blindfold then ""
+              else
+                pov.game.position.pieces
+                  .map: (pos, piece) =>
+                    val klass = s"${piece.color.name} ${piece.role.name}"
+                    s"""<piece class="$klass" style="top:${top(pos)}%;left:${left(pos)}%"></piece>"""
+                  .mkString("")
+            s"$highlights$pieces"
 
   def roundAppPreload(pov: Pov)(using Context): Tag =
     div(cls := "round__app")(
       div(cls := "round__app__board main-board")(povChessground(pov)),
       div(cls := "col1-rmoves-preload")
     )
+
+  object blindLobby:
+
+    def apply(games: UrgentGames)(using Context) =
+      div(
+        h2(trans.swiss.ongoingGames(games.value.size)),
+        games.value.nonEmpty.option(ongoingGames(games)),
+        div(cls := "lobby__app")
+      )
+
+    private def ongoingGames(games: UrgentGames)(using Context) =
+      val (myTurn, opTurn) = games.value.partition(_.isMyTurn)
+      frag(
+        h3(trans.site.yourTurn(), " : ", trans.site.nbGames.plural(myTurn.size, myTurn.size.localize)),
+        ul(myTurn.map(renderGame)),
+        h3(
+          trans.site.waitingForOpponent(),
+          " : ",
+          trans.site.nbGames.plural(opTurn.size, opTurn.size.localize)
+        ),
+        ul(opTurn.map(renderGame))
+      )
+
+    private def renderGame(pov: Pov)(using Context) =
+      li(
+        a(href := gameUrl(pov.game, pov.color))(
+          playerText(pov.opponent),
+          " ",
+          pov.isMyTurn.so(pov.remainingSeconds).map(secondsFromNow(_, alwaysRelative = true))
+        )
+      )
