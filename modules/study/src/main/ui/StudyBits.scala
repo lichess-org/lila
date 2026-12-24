@@ -4,6 +4,7 @@ package ui
 import lila.common.String.removeMultibyteSymbols
 import lila.core.study.StudyOrder
 import lila.ui.*
+import lila.ui.SvgHelper.svgUse
 import lila.ui.ScalatagsTemplate.{ *, given }
 
 final class StudyBits(helpers: Helpers):
@@ -69,7 +70,8 @@ final class StudyBits(helpers: Helpers):
                 " "
               )
             ),
-            iconTag(if s.liked then Icon.Heart else Icon.HeartOutline),
+            if s.liked then svgUse(assetPath("images/icons/heart.svg"))(cls := "study-heart")
+            else svgUse(assetPath("images/icons/heart-outline.svg"))(cls := "study-heart"),
             " ",
             s.study.likes.value,
             " • ",

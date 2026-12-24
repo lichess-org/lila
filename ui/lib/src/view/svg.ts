@@ -8,6 +8,8 @@ export function svgUse(src: string, color?: string, id = 'icon'): VNode {
     {
       ns: SVG_NS,
       attrs: {
+        width: '1em',
+        height: '1em',
         'aria-hidden': 'true',
         tabindex: '-1',
         ...(color ? { color } : {}),
