@@ -1,2 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<resources>
+  <string name="analyse" comment="A button label describing an action. &quot;Analyse&quot; or evaluate a chess position or game.">Elemzés</string>
+  <string name="local" comment="A short inline label describing the property of being computed on a user's own device rather than the Lichess server, usually preceding an engine name">Helyi</string>
+  <string name="quality" comment="Label for a slider control to choose the overall strength/quality for an upcoming analysis.">Minőség</string>
+  <string name="startingPosition" comment="A progress label that shows after Analyse is clicked but before results for the first move have been calculated. Once move results begin arriving, this text becomes &quot;Move X of Y&quot; to indicate progress.">Kezdőállás</string>
+  <string name="keepThisBrowserTabActive" comment="A reminder not to close the browser tab while analysis is running.">Ne zárd be a lapot, amíg az elemzés folyamatban van</string>
+  <string name="moveXOfY" comment="%$1s is the current move being processed, where %2$s is the total number of moves.">Lépés: %1$s / %2$s</string>
+</resources>
