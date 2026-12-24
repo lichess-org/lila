@@ -676,7 +676,7 @@ Kolleegen am Spillen: %2$s</string>
   <string name="webmasters">Webmasters</string>
   <string name="about">Iwwer</string>
   <string name="aboutX">Iwwer %s</string>
-  <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s ass en gratis (%2$s), fräien, keng-Reklammen, Open Source Schach Server.</string>
+  <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s ass e gratis (%2$s) a fräien Open-Source-Schachserver ouni Reklammen.</string>
   <string name="really">wierklech</string>
   <string name="contribute">Bäidroen</string>
   <string name="termsOfService">AGB</string>
@@ -824,8 +824,8 @@ Kolleegen am Spillen: %2$s</string>
   <string name="perfRatingLabel">Wäertung: %s.</string>
   <string name="yourRatingIsX">Deng Wäertung ass %s</string>
   <plurals name="nbSecondsToPlayTheFirstMove">
-    <item quantity="one">%s Sekonn fir den éischten Zuch ze maachen</item>
-    <item quantity="other">%s Sekonne fir den éischten Zuch ze maachen</item>
+    <item quantity="one">%s Sekonn fir den éischten Zuch ze spillen</item>
+    <item quantity="other">%s Sekonnen, fir den éischten Zuch ze maachen</item>
   </plurals>
   <string name="practiceWithComputer">Mam Computer üben</string>
   <string name="anotherWasX">En aneren war %s</string>
