@@ -2,7 +2,6 @@ package lila.ublog
 package ui
 
 import lila.ui.*
-import lila.ui.SvgHelper.svgUse
 import lila.ui.ScalatagsTemplate.{ *, given }
 
 final class UblogPostUi(helpers: Helpers, ui: UblogUi, structured: UblogStructuredData)(connectLinks: Frag):
@@ -156,10 +155,10 @@ final class UblogPostUi(helpers: Helpers, ui: UblogUi, structured: UblogStructur
       dataRel := post.id,
       title := text
     )(
-      svgUse(assetPath("images/icons/heart-outline.svg"))(
+      Licons.HeartOutline(
         cls := "ublog-post__like__icon ublog-post__like__icon--outline"
       ),
-      svgUse(assetPath("images/icons/heart.svg"))(
+      Licons.Heart(
         cls := "ublog-post__like__icon ublog-post__like__icon--filled"
       ),
       span(cls := "ublog-post__like__nb")(post.likes.value.localize),

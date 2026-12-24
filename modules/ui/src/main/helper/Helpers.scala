@@ -14,4 +14,6 @@ trait Helpers
     with PaginatorHelper
     with TeamHelper:
 
+  lazy val Licons = new lila.ui.Licons(assetPath)
+
   export ChessHelper.*

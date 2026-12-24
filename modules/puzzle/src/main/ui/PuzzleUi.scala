@@ -8,7 +8,6 @@ import lila.common.Json.given
 import lila.common.LilaOpeningFamily
 import lila.core.i18n.I18nKey
 import lila.ui.*
-import lila.ui.SvgHelper.svgUse
 import lila.ui.ScalatagsTemplate.{ *, given }
 
 final class PuzzleUi(helpers: Helpers, val bits: PuzzleBits)(
@@ -96,7 +95,7 @@ final class PuzzleUi(helpers: Helpers, val bits: PuzzleBits)(
 
   private def themeInfo(using Context) =
     p(cls := "puzzle-themes__db text")(
-      svgUse(assetPath("images/icons/heart.svg"))(cls := "puzzle-themes__db__icon"),
+      Licons.Heart(cls := "puzzle-themes__db__icon"),
       trans.puzzleTheme.puzzleDownloadInformation:
         a(href := "https://database.lichess.org/")("database.lichess.org")
     )
