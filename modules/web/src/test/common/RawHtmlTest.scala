@@ -91,6 +91,20 @@ class RawHtmlTest extends munit.FunSuite:
       addLinks(s"""img to $url here"""),
       s"""img to <img class="embed" src="$path" alt="$path"/> here"""
     )
+  test("fake img lichess endpoint"):
+    val path = "/dgt#.png"
+    val url = "lichess.org/dgt#.png"
+    assertEquals(
+      addLinks(s"""img to https://$url here"""),
+      s"""img to <a href="$path">$url</a> here"""
+    )
+  test("fake img third party"):
+    val path = "//example.com/foo#.png"
+    val url = "lichess.org//example.com/foo#.png"
+    assertEquals(
+      addLinks(s"""img to $url here"""),
+      s"""img to <a href="$path">$url</a> here"""
+    )
 
   test("internal links"):
     assertEquals(
