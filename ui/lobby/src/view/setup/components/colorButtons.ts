@@ -1,6 +1,7 @@
 import { colorChoiceName, colors, type ColorProp } from 'lib/setup/color';
 import { colorButtons as renderButtons } from 'lib/setup/view/color';
-import { hl, onChange, option, type VNode } from 'lib/view';
+import { option } from 'lib/setup/option';
+import { hl, onChange, type VNode } from 'lib/view';
 
 import { variantsWhereWhiteIsBetter } from '@/options';
 import type SetupController from '@/setupCtrl';
