@@ -59,7 +59,7 @@ object Branches:
     // suboptimal due to using List instead of Vector
     def addNode(node: Branch): Branches =
       get(node.id).fold(nodes :+ node): prev =>
-        nodes.filterNot(_.id == node.id) :+ prev.merge(node)
+        nodes.filterNot(_.id == node.id) :+ prev.merge(node, false)
 
     // doesn't check if a node with the same ID exists!
     def prependUnchecked(b: Branch): Branches = b :: nodes
@@ -122,6 +122,15 @@ object Branches:
     def lastMainlineNode: Option[Node] =
       first.map: first =>
         first.children.lastMainlineNode | first
+
+    def mergeBranches(incoming: Branches): Branches = incoming.toList.foldLeft(nodes)(_.addNode(_))
+
+    def mergeBranchesPreferExisting(incoming: Branches): Branches =
+      incoming.toList.foldLeft(nodes) { (branches, incomingBranch) =>
+        branches.get(incomingBranch.id) match
+          case Some(existingBranch) => branches.update(existingBranch.merge(incomingBranch, true))
+          case None => branches.addNode(incomingBranch)
+      }
 
 sealed trait Node:
   def ply: Ply
@@ -264,7 +273,7 @@ case class Root(
     eval = n.eval.orElse(eval),
     clock = n.clock.orElse(clock),
     crazyData = n.crazyData.orElse(crazyData),
-    children = n.children.toList.foldLeft(children)(_.addNode(_))
+    children = children.mergeBranches(n.children)
   )
 
   override def toString = s"$ply $children"
@@ -366,18 +375,21 @@ case class Branch(
 
   def setComp = copy(comp = true)
 
-  def merge(n: Branch): Branch =
+  def merge(n: Branch, preferExisting: Boolean): Branch =
+    val favoured = if preferExisting then this else n
+    val unfavoured = if preferExisting then n else this
     copy(
-      shapes = shapes ++ n.shapes,
-      comments = comments ++ n.comments,
-      startingComments = startingComments ++ n.startingComments,
-      gamebook = n.gamebook.orElse(gamebook),
-      glyphs = glyphs.merge(n.glyphs),
-      eval = n.eval.orElse(eval),
-      clock = n.clock.orElse(clock),
-      crazyData = n.crazyData.orElse(crazyData),
-      children = n.children.toList.foldLeft(children)(_.addNode(_)),
-      forceVariation = n.forceVariation || forceVariation
+      shapes = if preferExisting && shapes.nonEmpty then shapes else shapes ++ n.shapes,
+      comments = comments.merge(n.comments),
+      startingComments = startingComments.merge(n.startingComments),
+      gamebook = favoured.gamebook.orElse(unfavoured.gamebook),
+      glyphs = unfavoured.glyphs.merge(favoured.glyphs),
+      eval = favoured.eval.orElse(unfavoured.eval),
+      clock = favoured.clock.orElse(unfavoured.clock),
+      crazyData = favoured.crazyData.orElse(unfavoured.crazyData),
+      children = if preferExisting then children.mergeBranchesPreferExisting(n.children)
+      else children.mergeBranches(n.children),
+      forceVariation = favoured.forceVariation || unfavoured.forceVariation
     )
 
   override def toString = s"$ply.${move.san}${forceVariation.so(" FV")} (Branches: $children)"
@@ -489,6 +501,8 @@ object Node:
       def ++(comments: Comments): Comments = a ::: comments.value
       def filterEmpty: Comments = a.filterNot(_.text.value.isBlank)
       def nonEmpty = a.nonEmpty
+      def merge(comments: Comments): Comments =
+        a ::: comments.value.filterNot(incoming => a.exists(_.text == incoming.text))
     val empty = Comments(Nil)
 
   case class Gamebook(deviation: Option[String], hint: Option[String]):
