@@ -320,7 +320,7 @@ function metadata(ctrl: StudyCtrl): VNode {
         title,
       ]),
       hl(
-        'span.liking.text',
+        'span.liking',
         {
           class: { liked: d.liked },
           attrs: {

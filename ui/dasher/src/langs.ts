@@ -37,7 +37,7 @@ export class LangsCtrl extends PaneCtrl {
           ),
         ),
       ),
-      a('https://crowdin.com/project/lichess')('.help.text', [
+      a('https://crowdin.com/project/lichess')('.help', [
         span('.heart-icon', svgIcon('heart')),
         'Help translate Lichess',
       ]),
