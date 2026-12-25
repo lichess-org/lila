@@ -1,19 +1,18 @@
 import perfIcons from 'lib/game/perfIcons';
-import { option } from 'lib/setup/option';
-import { dataIcon, enter, hl, onChange } from 'lib/view';
+import { dataIcon, enter, hl, onChange, option } from 'lib/view';
 
 import { variantsForGameType } from '@/options';
 import type SetupController from '@/setupCtrl';
 
 export const variantPicker = (setupCtrl: SetupController) => {
-  if (site.blindMode) {
+  if (site.blindMode && setupCtrl.gameType) {
     return hl('div.variant.label-select', [
       hl('label', { attrs: { for: 'sf_variant' } }, i18n.site.variant),
       hl(
         'select#sf_variant',
         { on: onChange(setupCtrl.variant) },
-        variantsForGameType(setupCtrl.gameType!).map(variant =>
-          option({ key: variant, name: i18n.variant[variant] }, setupCtrl.variant()),
+        variantsForGameType(setupCtrl.gameType).map(variant =>
+          option(variant, setupCtrl.variant())(i18n.variant[variant]),
         ),
       ),
     ]);
@@ -50,7 +49,7 @@ export const variantPicker = (setupCtrl: SetupController) => {
     ),
   ];
 
-  if (isOpen) {
+  if (isOpen && setupCtrl.gameType) {
     children.push(
       hl('div.fullscreen-mask', { on: { click: updateCheckboxAndToggle } }),
       hl(
@@ -59,7 +58,7 @@ export const variantPicker = (setupCtrl: SetupController) => {
           'table',
           hl(
             'tbody',
-            variantsForGameType(setupCtrl.gameType!).map(v =>
+            variantsForGameType(setupCtrl.gameType).map(v =>
               hl(
                 'tr.mselect__item',
                 {

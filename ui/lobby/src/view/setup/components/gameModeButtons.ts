@@ -1,7 +1,6 @@
 import { h } from 'snabbdom';
 
-import { option } from 'lib/setup/option';
-import { onChange, type MaybeVNode } from 'lib/view';
+import { onChange, option, type MaybeVNode } from 'lib/view';
 import { radioGroup } from 'lib/view/radio';
 
 import type LobbyController from '@/ctrl';
@@ -16,7 +15,7 @@ export const gameModeButtons = ({ setupCtrl, me }: LobbyController): MaybeVNode 
         h(
           'select#game-mode',
           { on: onChange(setupCtrl.gameMode) },
-          gameModes.map(gm => option({ key: gm, name: i18n.site[gm] }, setupCtrl.gameMode())),
+          gameModes.map(gm => option(gm, setupCtrl.gameMode())(i18n.site[gm])),
         ),
       ])
     : h('div.config-group.game-mode', [
