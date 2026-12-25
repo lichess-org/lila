@@ -39,6 +39,7 @@ const formView = (ctrl: TopicsCtrl, userId?: string) =>
     class: 'study-topics study-modal',
     show: true,
     modal: true,
+    noScrollable: true, // lets the tagify dropdown overflow the dialog content
     render: (_, dlg) => [
       h('h2', i18n.study.topics),
       h(
@@ -53,11 +54,13 @@ const formView = (ctrl: TopicsCtrl, userId?: string) =>
           }),
         },
         [
-          h(
-            'textarea',
-            { hook: onInsert(elm => setupTagify(elm as HTMLTextAreaElement, userId)) },
-            ctrl.getTopics().join(', ').replace(/[<>]/g, ''),
-          ),
+          h('div.study-topics__input', [
+            h(
+              'textarea',
+              { hook: onInsert(elm => setupTagify(elm as HTMLTextAreaElement, userId)) },
+              ctrl.getTopics().join(', ').replace(/[<>]/g, ''),
+            ),
+          ]),
           h('button.button', { type: 'submit' }, i18n.site.save),
         ],
       ),
@@ -67,7 +70,12 @@ const formView = (ctrl: TopicsCtrl, userId?: string) =>
 function setupTagify(elm: HTMLInputElement | HTMLTextAreaElement, userId?: string) {
   site.asset.loadCss({ key: 'bits.tagify' });
   site.asset.loadIife('npm/tagify.min.js').then(() => {
-    const tagi = (tagify = new window.Tagify(elm, { pattern: /.{2,}/, maxTags: 30 }));
+    const tagi = (tagify = new window.Tagify(elm, {
+      pattern: /.{2,}/,
+      maxTags: 30,
+      // render the dropdown inside the transformed dialog; css fixes its position
+      dropdown: { appendTarget: elm.parentElement!, placeAbove: false },
+    }));
     let abortCtrl: AbortController | undefined; // for aborting the call
     tagi.on('input', e => {
       const term = (e.detail as Tagify.TagData).value.trim();
