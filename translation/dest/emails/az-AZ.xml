@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="emailConfirm_subject">Lichess.org hesabınızı təsdiqləyin, %s</string>
+  <string name="emailConfirm_intro">Lichess-də qeydiyyatdan keçdiyiniz üçün təşəkkür edirik!</string>
   <string name="emailConfirm_click" comment="emailConfirm_click&#10;&#10;Part of the confirmation email upon registering for a Lichess account.&#10;&#10;The unique reset link is presented just after this string.">Lichess hesabınızı aktivləşdirmək üçün bu linkə klikləyin:</string>
+  <string name="emailConfirm_justIgnore">Əgər Lichess-də qeydiyyatdan keçməmisinizsə, bu mesajı nəzərə almaya bilərsiniz. Təsdiqlənməmiş hesab və e-poçt ünvanınıza aid bütün məlumatlar 48 saatdan sonra sistemimizdən silinəcək.</string>
   <string name="passwordReset_subject">Lichess.org şifrənizi sıfırlayın, %s</string>
   <string name="passwordReset_intro">Hesabınızın şifrəsini sıfırlamaq üçün bir sorğu aldıq.</string>
   <string name="passwordReset_clickOrIgnore">Əgər bu sorğunu siz etmisinizsə, aşağıdakı linkə klikləyin. Siz etməmisinizsə, bu e-poçta əhəmiyyət verməyin.</string>
@@ -15,6 +17,7 @@ Profil səhifəniz: %1$s. Profilinizi %2$s üzərindən özəlləşdirə bilərs
 
 Əylənin, fiqurlarınız hər zaman rəqib şahına gedən yolu tapa bilsin!</string>
   <string name="logInToLichess">\"Lichess.org\"-a giriş edin, %s</string>
+  <string name="common_linkNotWorking" comment="common_orPaste&#10;&#10;Part of the e-mail received from lichess when changing your e-mail address.">(Link işləmir? Brauzerə yapışdırmağa cəhd edin!)</string>
   <string name="common_note">Bu, %s istifadənizlə əlaqəli bir xidmət e-poçtudur.</string>
   <string name="common_contact">Bizimlə əlaqə üçün, zəhmət olmasa bu linkdən istifadə edin: %s.</string>
 </resources>

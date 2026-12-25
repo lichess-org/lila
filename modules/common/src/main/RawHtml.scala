@@ -151,8 +151,8 @@ object RawHtml:
       do last -= 1
     last + 1
 
-  private val localRegex = """/.+\.(?:webp|jpe?g|png|gif)""".r
-  private val lichessRegex = """lichess\.org/.+\.(?:webp|jpe?g|png|gif)""".r
+  private val localRegex = """/(?:assets|files)/[\w-/]+\.(?:webp|jpe?g|png|gif)""".r
+  private val lichessRegex = """lichess\.org/(?:assets|files)/[\w-/]+\.(?:webp|jpe?g|png|gif)""".r
   private val imgurRegex = """(?:i\.)?imgur\.com/(\w++)(?:\.jpe?g|\.png|\.gif)?""".r
   private val giphyRegex =
     """(?:media\.giphy\.com/media/|giphy\.com/gifs/(?:\w+-)*+)(\w+)(?:/giphy\.gif)?""".r

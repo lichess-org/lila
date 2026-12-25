@@ -38,12 +38,13 @@ final class Limiters(using Executor, lila.core.config.RateLimit):
                 else if ClientName(ctx.req).isMobile then 5
                 else 10
               val reqCost = (cost * multiplier * strategy(proxy)).toInt
-              def postAsn = ipLimit(HTTPRequest.ipAddress(ctx.req), limited, reqCost)(compute)
+              def ip = HTTPRequest.ipAddress(ctx.req)
+              def postAsn = ipLimit(ip, limited, reqCost)(compute)
               HTTPRequest
                 .asn(ctx.req)
                 .fold(postAsn): asn =>
                   val asnCost = if proxy.isFloodish then 3 else if proxy.isVpn then 1 else 0
-                  asnLimit(asn, limited, reqCost * asnCost)(compute)
+                  asnLimit(asn, limited, reqCost * asnCost, msg = s"$proxy $ip")(compute)
 
     (cost, limited) =>
       compute =>

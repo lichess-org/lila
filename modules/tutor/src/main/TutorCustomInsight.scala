@@ -24,7 +24,7 @@ final private class TutorCustomInsight[A: TutorNumber](
             InsightStorage.selectUserId(users.head.user.id) ++
               InsightStorage.gameMatcher(question.timeFilter(config).filters)
         .map(docs => TutorBuilder.AnswerMine(Answer(question, clusterParser(docs), Nil)))
-        .monSuccess(lila.mon.tutor.askMine(monitoringKey, "all"))
+        .monSuccess(lila.mon.tutor.askMine(monitoringKey))
       peerDocs <- users.toList.map { u =>
         u.peerMatch.flatMap(peerMatch).map(_.peer) match
           case Some(cached) =>
@@ -36,7 +36,7 @@ final private class TutorCustomInsight[A: TutorNumber](
             insightColl
               .aggregateList(maxDocs = Int.MaxValue)(_ => aggregatePeer(peerSelect))
               .map(clusterParser)
-              .monSuccess(lila.mon.tutor.askPeer(monitoringKey, u.perfType.key))
+              .monSuccess(lila.mon.tutor.askPeer(monitoringKey))
       }.parallel
       peer = TutorBuilder.AnswerPeer(Answer(question, peerDocs.flatten, Nil))
     yield TutorBuilder.Answers(mine, peer)
