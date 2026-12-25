@@ -173,7 +173,7 @@ export class LocalAnalysisEngine {
     const rsp = await fetch('/analysis/review', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ analysis: withServerEngine, division }),
+      body: JSON.stringify({ analysis: withServerEngine, division, variant: this.ctrl.variantKey }),
     });
     if (!rsp.ok) throw new Error(`${rsp.status} ${rsp.statusText}`);
 

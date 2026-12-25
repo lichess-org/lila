@@ -20,7 +20,7 @@ object TreeBuilder:
     val setup = chess.Position.AndFullMoveNumber(game.variant, initialFen)
     val fen = Fen.write(setup)
     val infos: Vector[Info] = analysis.so(_.infos.toVector)
-    val advices: Map[Ply, Advice] = analysis.so(_.advices.mapBy(_.ply))
+    val advices: Map[Ply, Advice] = analysis.so(_.advices(game.variant).mapBy(_.ply))
 
     val root = Root(
       ply = setup.ply,

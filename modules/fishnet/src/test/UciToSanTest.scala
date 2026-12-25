@@ -243,7 +243,7 @@ final class UciToSanTest extends munit.FunSuite:
       "d4 d5 f3 e6 f4 g6 g3 Bg7 Nf3 Nf6 e3 O-O Bh3 Nc6 g4 h6 g5 hxg5 Nxg5 Ne4 Bxe6 fxe6 Nxe6 Bxe6 Rg1 Qh4+ Ke2 Qxh2+ Kd3 Nb4#"
     val andPly = Position.AndFullMoveNumber(chess.variant.Standard, none)
     val positions = andPly.playPositions(SanStr.from(pgn.split(' ').toList)).toOption.get
-    UciToSan(positions, andPly.ply, uciAnalysis) match
+    UciToSan(positions, andPly.ply, uciAnalysis, chess.variant.Standard) match
       case (_, errs) => assertEquals(errs, Nil)
   test("even in KotH"):
     val pgn = SanStr.from(
@@ -317,5 +317,5 @@ final class UciToSanTest extends munit.FunSuite:
     val andPly = Position.AndFullMoveNumber(chess.variant.KingOfTheHill, none)
     val positions = andPly.playPositions(pgn).toOption.get
     val uciAnalysis = Analysis(Analysis.Id(GameId("g5hX8efz")), None, Nil, 0, now, Engine.unknown)
-    UciToSan(positions, andPly.ply, uciAnalysis) match
+    UciToSan(positions, andPly.ply, uciAnalysis, chess.variant.KingOfTheHill) match
       case (_, errs) => assertEquals(errs, Nil)

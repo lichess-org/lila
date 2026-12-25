@@ -2,6 +2,7 @@ package lila.tree
 
 import chess.eval.*
 import chess.format.pgn.{ Comment, Glyph }
+import chess.variant.Variant
 
 sealed trait Advice:
   val judgment: Advice.Judgement
@@ -32,7 +33,8 @@ object Advice:
   object Judgement:
     val all = values.toList
 
-  def apply(prev: Info, info: Info): Option[Advice] = CpAdvice(prev, info).orElse(MateAdvice(prev, info))
+  def apply(prev: Info, info: Info, variant: Variant): Option[Advice] =
+    CpAdvice(prev, info, variant).orElse(MateAdvice(prev, info))
 
 private[tree] case class CpAdvice(
     judgment: Advice.Judgement,
@@ -48,12 +50,12 @@ private[tree] object CpAdvice:
     .1 -> Advice.Judgement.Inaccuracy
   )
 
-  def apply(prev: Info, info: Info): Option[CpAdvice] =
+  def apply(prev: Info, info: Info, variant: Variant): Option[CpAdvice] =
     for
       cp <- prev.cp
       infoCp <- info.cp
-      prevWinningChances = WinPercent.winningChances(cp)
-      currentWinningChances = WinPercent.winningChances(infoCp)
+      prevWinningChances = WinningChances(variant, cp)
+      currentWinningChances = WinningChances(variant, infoCp)
       delta = (currentWinningChances - prevWinningChances).pipe(d => info.color.fold(-d, d))
       judgement <- winningChanceJudgements.find((d, _) => d <= delta)._2F
     yield CpAdvice(judgement, info, prev)

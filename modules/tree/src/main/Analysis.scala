@@ -3,6 +3,7 @@ package lila.tree
 import play.api.libs.json.JsObject
 import chess.eval.WhiteScore
 import chess.format.pgn.{ Pgn, PgnStr }
+import chess.variant.Variant
 import chess.{ Color, Ply }
 
 import lila.tree.Analysis.EngineId
@@ -31,6 +32,7 @@ trait AnalysisJson:
   def bothPlayers(
       startedAtPly: Ply,
       analysis: Analysis,
+      variant: Variant,
       withAccuracy: Boolean = true,
       division: chess.Division = chess.Division.empty
   ): JsObject
@@ -46,19 +48,20 @@ case class Analysis(
   lazy val infosWithInitial: List[Info] =
     Info(startPly, initialScore.fold(evals.legacyInitial)(evals.fromScore), Nil) :: infos
 
-  lazy val infoAdvices: InfoAdvices =
+  def infoAdvices(variant: Variant): InfoAdvices =
     infosWithInitial
       .sliding(2)
       .collect:
-        case List(prev, info) => info -> info.hasVariation.so(Advice(prev, info))
+        case List(prev, info) => info -> info.hasVariation.so(Advice(prev, info, variant))
       .toList
 
-  lazy val advices: List[Advice] = infoAdvices.flatMap(_._2)
+  def advices(variant: Variant): List[Advice] = infoAdvices(variant).flatMap(_._2)
   def nodesPerMove: Int = engine.nodesPerMove
-  def summary: List[(Color, List[(Advice.Judgement, Int)])] =
+  def summary(variant: Variant): List[(Color, List[(Advice.Judgement, Int)])] =
+    val all = advices(variant)
     Color.all.map { color =>
       color -> (Advice.Judgement.all.map { judgment =>
-        judgment -> (advices.count { adv =>
+        judgment -> (all.count { adv =>
           adv.color == color && adv.judgment == judgment
         })
       })
