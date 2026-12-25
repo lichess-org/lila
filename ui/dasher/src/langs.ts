@@ -1,7 +1,6 @@
 import { type VNode } from 'snabbdom';
 
-import { licon } from 'lib/licon';
-import { a, button, div, form, span } from 'lib/view';
+import { a, button, div, form, span, svgIcon } from 'lib/view';
 
 import { PaneCtrl } from './interfaces';
 import { header } from './util';
@@ -38,11 +37,10 @@ export class LangsCtrl extends PaneCtrl {
           ),
         ),
       ),
-      a('https://crowdin.com/project/lichess')(
-        '.help.text',
-        { 'data-icon': licon.Heart },
+      a('https://crowdin.com/project/lichess')('.help', [
+        span('.heart-icon', svgIcon('heart')),
         'Help translate Lichess',
-      ),
+      ]),
     ]);
 
   private get data() {

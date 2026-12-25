@@ -71,6 +71,10 @@
         font-size: 0.9rem;
         display: block;
         color: $c-font-dim;
+
+        .study-heart {
+          vertical-align: middle;
+        }
       }
 
       .study__icon {

@@ -34,6 +34,7 @@
       height: 144px;
       transition: all 0.15s ease-out;
       filter: drop-shadow(0.5px 0.5px 0 rgb(from var(--c-dimmer) r g b/calc(alpha * 0.8)));
+      pointer-events: none;
 
       .car__body {
         @include inline-start(0);

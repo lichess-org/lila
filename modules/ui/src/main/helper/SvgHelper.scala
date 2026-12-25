@@ -6,6 +6,8 @@ object SvgHelper:
 
   def svgUse(src: Path): Tag =
     svgTag(
+      widthA := "1em",
+      heightA := "1em",
       aria.hidden := "true",
       tabindex := "-1"
     )(
