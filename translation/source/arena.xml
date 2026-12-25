@@ -91,6 +91,7 @@ For example, a rank average of 3% means you typically finish in the top 3% (such
   <string name="weekly">Weekly</string>
   <string name="daily">Daily</string>
   <string name="marathon">Marathon</string>
+  <string name="eliteArena">Elite Arena</string>
   <string name="onlyTitled">Only titled players</string>
   <string name="onlyTitledHelp">Require an official title to join the tournament</string>
   <string name="tournamentPairingsAreNowClosed">The tournament pairings are now closed.</string>
