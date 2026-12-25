@@ -1,2 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<resources>
+	<string name="hiUser" comment="%s is the title+username e.g. 'GM ABC' or simply ABC if there is no title">Salam, %s</string>
+	<string name="initTitle">Nə möhtəşəm şahmat ili keçirmisiniz!</string>
+	<string name="noGamesText">Bu il heç bir oyun oynamadınız.</string>
+	<string name="gamesYouWon" comment="%s is the number of games won">Və siz qazandınız, %s!</string>
+	<string name="gamesNextQuestion">Bu nəticəyə necə nail oldunuz?</string>
+	<string name="timeSpentPlaying" comment="Title above a clock and the time the user spent playing chess this year">Oynamağa sərf olunan vaxt</string>
+	<string name="timeDedication" comment="Shown to players who played more than 10 days of chess this year">Bax, bu, əsl fədakarlıqdır!</string>
+	<string name="timeEveryMinuteCounted" comment="Shown to players who played between 5 and 10 days of chess this year">O dəqiqələrin hər biri öz bəhrəsini verdi.</string>
+	<string name="timeWellSpent" comment="Shown to players who played less than 5 days of chess this year">Hər gedişlə bir az da irəlilədiniz.</string>
+	<string name="timeHowManyMoves">Bu müddət ərzində ümumilikdə neçə gediş etmisiniz?</string>
+	<string name="movesOfWoodPushed" comment="%s is a weight in grams, kilograms, ounces or pounds">Fiqurları düz %s dəfə hərəkət etdirmisiniz!</string>
+	<string name="firstMoveTitle" comment="Title above the first move the user played most often as white, e.g. '1. e4'">Sizə xas olan ilk gediş</string>
+	<string name="recapReady" comment="%s is the year of the recap">%s üzrə xülasəniz hazırdır!</string>
+</resources>
