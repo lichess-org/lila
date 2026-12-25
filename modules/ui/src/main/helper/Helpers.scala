@@ -12,8 +12,7 @@ trait Helpers
     with GameHelper
     with FlashHelper
     with PaginatorHelper
-    with TeamHelper:
-
-  lazy val Licons = new lila.ui.Licons(assetPath)
+    with TeamHelper
+    with SvgIcons:
 
   export ChessHelper.*

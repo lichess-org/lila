@@ -1,9 +1,8 @@
 package lila.ui
 
-import lila.ui.ScalatagsTemplate.*
+trait SvgIcons:
+  self: AssetHelper =>
 
-final class Licons(assetPath: String => Path):
-
-  val Heart: Tag = SvgHelper.svgUse(assetPath("images/icons/heart.svg"))
-  val HeartOutline: Tag = SvgHelper.svgUse(assetPath("images/icons/heart-outline.svg"))
-  val Prune: Tag = SvgHelper.svgUse(assetPath("images/icons/prune.svg"))
+  enum icons:
+    case heart, `heart-outline`, `prune`
+    def svg = SvgHelper.svgUse(assetPath(s"images/icons/$this.svg"))

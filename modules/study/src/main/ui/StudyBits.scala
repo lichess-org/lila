@@ -69,8 +69,7 @@ final class StudyBits(helpers: Helpers):
                 " "
               )
             ),
-            if s.liked then Licons.Heart(cls := "study-heart")
-            else Licons.HeartOutline(cls := "study-heart"),
+            (if s.liked then icons.heart else icons.`heart-outline`).svg(cls := "study-heart"),
             " ",
             s.study.likes.value,
             " • ",

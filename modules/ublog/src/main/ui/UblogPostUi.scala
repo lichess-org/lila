@@ -155,10 +155,10 @@ final class UblogPostUi(helpers: Helpers, ui: UblogUi, structured: UblogStructur
       dataRel := post.id,
       title := text
     )(
-      Licons.HeartOutline(
+      icons.`heart-outline`.svg(
         cls := "ublog-post__like__icon ublog-post__like__icon--outline"
       ),
-      Licons.Heart(
+      icons.heart.svg(
         cls := "ublog-post__like__icon ublog-post__like__icon--filled"
       ),
       span(cls := "ublog-post__like__nb")(post.likes.value.localize),
