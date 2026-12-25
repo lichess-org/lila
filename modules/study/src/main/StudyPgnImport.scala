@@ -180,7 +180,7 @@ object StudyPgnImport:
    * with the same continuation: 2. Nf3 (2. Nf3 Nc6) 2... Nc6
    */
   private def sameMoves(a: Branch, b: Branch): Boolean =
-    a.id == b.id && a.forceVariation == b.forceVariation && {
+    a.id == b.id && {
       val (as, bs) = (a.children.toList, b.children.toList)
       as.sizeCompare(bs) == 0 && as.lazyZip(bs).forall(sameMoves)
     }
