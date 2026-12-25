@@ -1,6 +1,6 @@
 import { type VNode } from 'snabbdom';
 
-import { a, button, div, form, span, svgUse } from 'lib/view';
+import { a, button, div, form, span, svgIcon } from 'lib/view';
 
 import { PaneCtrl } from './interfaces';
 import { header } from './util';
@@ -38,7 +38,7 @@ export class LangsCtrl extends PaneCtrl {
         ),
       ),
       a('https://crowdin.com/project/lichess')('.help.text', [
-        span('.heart-icon', svgUse(site.asset.url('images/icons/heart.svg'))),
+        span('.heart-icon', svgIcon('heart')),
         'Help translate Lichess',
       ]),
     ]);

@@ -6,7 +6,7 @@ import { renderChat } from 'lib/chat/renderChat';
 import { displayColumns, shareIcon } from 'lib/device';
 import { licon } from 'lib/licon';
 import type { TreeNode, TreePath } from 'lib/tree/types';
-import { type VNode, bind, dataIcon, type LooseVNodes, onInsert, hl, icon, svgUse } from 'lib/view';
+import { type VNode, bind, dataIcon, type LooseVNodes, onInsert, hl, icon, svgIcon } from 'lib/view';
 import { verticalResize } from 'lib/view/verticalResize';
 import { watchers } from 'lib/view/watchers';
 
@@ -328,10 +328,7 @@ function metadata(ctrl: StudyCtrl): VNode {
           },
           hook: bind('click', ctrl.toggleLike),
         },
-        [
-          hl('span.heart-icon', svgUse(site.asset.url(`images/icons/heart${d.liked ? '' : '-outline'}.svg`))),
-          d.likes,
-        ],
+        [hl('span.heart-icon', svgIcon(`heart${d.liked ? '' : '-outline'}`)), d.likes],
       ),
     ]),
     topicsView(ctrl),
