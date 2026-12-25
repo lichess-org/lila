@@ -30,7 +30,7 @@ class ExplorerGameTest extends LilaTest:
       game: Root,
       variant: Variant = Standard
   ): Option[(Branch, UciPath)] =
-    ExplorerGameApi.merge(cursor._1, cursor._2, game, variant, GameId("explorerG"))
+    ExplorerGameApi.merge(cursor._1, cursor._2, game, variant, ExplorerGameRef.Game(GameId("explorerG")))
 
   private def mergeOrFail(cursor: (Node, UciPath), game: Root, variant: Variant = Standard)(using
       munit.Location

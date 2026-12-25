@@ -9,6 +9,7 @@ import scalalib.actor.SyncActorMap
 
 import lila.common.Bus
 import lila.common.Json.{ *, given }
+import lila.core.id.RelayRoundId
 import lila.core.socket.{ protocol as P, * }
 import lila.core.study.Visibility
 import lila.room.RoomSocket.{ Protocol as RP, * }
@@ -459,7 +460,20 @@ object StudySocket:
       given Reads[StudyForm.FormData] = Json.reads
       given Reads[SetTag] = Json.reads
       given Reads[Gamebook] = Json.reads
-      given Reads[ExplorerGame] = Json.reads
+      given Reads[ExplorerGameRef] =
+        (__ \ "gameId")
+          .read[GameId]
+          .map(ExplorerGameRef.Game(_))
+          .orElse:
+            (__ \ "roundId")
+              .read[RelayRoundId]
+              .and((__ \ "chapterId").read[StudyChapterId])(ExplorerGameRef.Broadcast(_, _))
+      given Reads[ExplorerGame] =
+        (__ \ "ch")
+          .read[StudyChapterId]
+          .and((__ \ "path").read[UciPath])
+          .and(__.read[ExplorerGameRef])
+          .and((__ \ "insert").read[Boolean])(ExplorerGame.apply)
 
     object Out:
       def getIsPresent(reqId: Int, studyId: StudyId, userId: UserId) =

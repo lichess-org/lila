@@ -4,48 +4,79 @@ import chess.format.pgn.{ Comment as CommentStr, Parser, Tags }
 import chess.format.{ Fen, Uci, UciPath }
 import chess.variant.Variant
 
+import lila.common.Bus
 import lila.tree.Node.Comment
 import lila.tree.{ Branch, Branches, Node, Root }
 
 final private class ExplorerGameApi(
     explorer: lila.core.game.Explorer,
+    studyRepo: StudyRepo,
+    chapterRepo: ChapterRepo,
     namer: lila.core.game.Namer,
     lightUserApi: lila.core.user.LightUserApi,
     net: lila.core.config.NetConfig
-)(using Executor):
+)(using Executor, Scheduler):
 
   import ExplorerGameApi.*
 
-  def quote(gameId: GameId): Fu[Option[Comment]] =
-    explorer(gameId).map2(gameComment)
+  def quote(ref: ExplorerGameRef, by: UserId): Fu[Option[Comment]] =
+    fetch(ref, by).map2(_.comment)
 
-  def insert(study: Study, position: Position, gameId: GameId): Fu[Option[(Chapter, UciPath)]] =
+  def insert(
+      study: Study,
+      position: Position,
+      ref: ExplorerGameRef,
+      by: UserId
+  ): Fu[Option[(Chapter, UciPath)]] =
     if position.chapter.isOverweight then
       logger.error(s"Overweight chapter ${study.id}/${position.chapter.id}")
       fuccess(none)
     else
-      explorer(gameId).mapz: game =>
+      fetch(ref, by).mapz: source =>
         position.node.so: fromNode =>
-          GameToRoot(game, none, withClocks = false)
+          source
+            .root()
             .pipe: root =>
               root.setCommentAt(
-                comment = gameComment(game),
+                comment = source.comment,
                 path = UciPath.fromIds(root.mainline.map(_.id))
               )
             .so: gameRoot =>
               val variant = position.chapter.setup.variant
-              merge(fromNode, position.path, gameRoot, variant, gameId).flatMap { (newNode, path) =>
+              merge(fromNode, position.path, gameRoot, variant, ref).flatMap { (newNode, path) =>
                 position.chapter.addNode(newNode, path).map(_ -> path)
               }
 
-  private def gameComment(game: Game) =
+  private def fetch(ref: ExplorerGameRef, by: UserId): Fu[Option[Source]] =
+    ref match
+      case ExplorerGameRef.Game(id) =>
+        explorer(id).map2: game =>
+          Source(
+            makeComment(gameTitle(game), s"${net.baseUrl}/${game.id}"),
+            () => GameToRoot(game, none, withClocks = false)
+          )
+      case ExplorerGameRef.Broadcast(roundId, chapterId) =>
+        studyRepo
+          .byIdWithChapter(chapterRepo.coll)(roundId.studyId, chapterId)
+          .map(_.filter(_.study.canView(by.some)))
+          .flatMapz: sc =>
+            Bus
+              .ask[Option[RelayInfo], GetRelayInfo](GetRelayInfo(roundId, _))
+              .map2: relay =>
+                Source(
+                  makeComment(
+                    broadcastTitle(relay.tourName, sc.chapter.tags),
+                    s"${net.baseUrl}${relay.roundPath}/${sc.chapter.id}"
+                  ),
+                  () => bareMainline(sc.chapter.root)
+                )
+
+  private def makeComment(title: String, url: String) =
     Comment(
       id = Comment.Id.make,
-      text = CommentStr(s"${gameTitle(game)}, ${gameUrl(game.id)}"),
+      text = CommentStr(s"$title, $url"),
       by = Comment.Author.Lichess
     )
-
-  private def gameUrl(gameId: GameId) = s"${net.baseUrl}/$gameId"
 
   private def gameTitle(g: Game): String =
     val tags = g.pgnImport.flatMap(pgni => Parser.tags(pgni.pgn).toOption).getOrElse(Tags.empty)
@@ -54,22 +85,57 @@ final private class ExplorerGameApi(
   private def gameTitle(g: Game, tags: Tags): String =
     val white = tags(_.White) | namer.playerTextBlocking(g.whitePlayer)(using lightUserApi.sync)
     val black = tags(_.Black) | namer.playerTextBlocking(g.blackPlayer)(using lightUserApi.sync)
-    val result = chess.Outcome.showResult(chess.Outcome(g.winnerColor).some)
-    val event: Option[String] =
-      (tags(_.Event), tags.year.map(_.toString)) match
+    showTitle(white, black, chess.Outcome(g.winnerColor).some, tags(_.Event), tags)
+
+  private def broadcastTitle(tourName: String, tags: Tags): String =
+    showTitle(
+      tags(_.White) | "?",
+      tags(_.Black) | "?",
+      tags.outcome,
+      tourName.some,
+      tags
+    )
+
+  private def showTitle(
+      white: String,
+      black: String,
+      outcome: Option[chess.Outcome],
+      event: Option[String],
+      tags: Tags
+  ): String =
+    val eventAndYear: Option[String] =
+      (event, tags.year.map(_.toString)) match
         case (Some(event), Some(year)) if event.contains(year) => event.some
         case (Some(event), Some(year)) => s"$event, $year".some
         case (eventO, yearO) => eventO.orElse(yearO)
-    s"$white - $black, $result, ${event | "-"}"
+    s"$white - $black, ${chess.Outcome.showResult(outcome)}, ${eventAndYear | "-"}"
 
 private object ExplorerGameApi:
+
+  private case class Source(comment: Comment, root: () => Root)
+
+  // only the moves: no variations, comments, glyphs, evals or clocks
+  def bareMainline(root: Root): Root =
+    val moves = root.mainline.foldRight(Branches.empty): (node, children) =>
+      Branches(
+        List(
+          Branch(
+            ply = node.ply,
+            move = node.move,
+            fen = node.fen,
+            crazyData = node.crazyData,
+            children = children
+          )
+        )
+      )
+    Root(ply = root.ply, fen = root.fen, crazyData = root.crazyData, children = moves)
 
   def merge(
       fromNode: Node,
       fromPath: UciPath,
       game: Root,
       variant: Variant,
-      gameId: GameId
+      ref: ExplorerGameRef
   ): Option[(Branch, UciPath)] =
     @annotation.tailrec
     def dropKnown(parent: Node, path: UciPath, nodes: List[Branch]): (Node, UciPath, List[Branch]) =
@@ -80,9 +146,14 @@ private object ExplorerGameApi:
             case None => (parent, path, nodes)
         case Nil => (parent, path, nodes)
     val (parent, path, newNodes) = dropKnown(fromNode, UciPath.root, gameNodes(fromNode, game))
-    replay(parent, newNodes, variant, gameId).map(_ -> fromPath.+(path))
+    replay(parent, newNodes, variant, ref).map(_ -> fromPath.+(path))
 
-  private def replay(parent: Node, nodes: List[Branch], variant: Variant, gameId: GameId): Option[Branch] =
+  private def replay(
+      parent: Node,
+      nodes: List[Branch],
+      variant: Variant,
+      ref: ExplorerGameRef
+  ): Option[Branch] =
     val setup = chess.Position.AndFullMoveNumber(variant, parent.fen)
     val sources = nodes.toVector
     val (result, error) = setup.position.foldRight(nodes.map(_.move.uci), parent.ply)(
@@ -93,7 +164,7 @@ private object ExplorerGameApi:
         acc.fold(branch)(branch.prependChildUnchecked).some
     )
     error.foreach: err =>
-      logger.warn(s"ExplorerGame replay /$gameId ${err.value}")
+      logger.warn(s"ExplorerGame replay $ref ${err.value}")
     result
 
   private def gameNodes(fromNode: Node, game: Root): List[Branch] =
