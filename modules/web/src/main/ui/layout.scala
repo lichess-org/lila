@@ -70,9 +70,8 @@ final class layout(helpers: Helpers, assetHelper: lila.web.ui.AssetFullHelper)(
         tpe := "button",
         cls := "friend_box_button toggle link",
         title := titleTxt,
-        aria.label := titleTxt,
-        dataIcon := Icon.Friends
-      )
+        aria.label := titleTxt
+      )(icons.friends.svg)
 
   def clinput(using ctx: Context) =
     val label = trans.search.search.txt()

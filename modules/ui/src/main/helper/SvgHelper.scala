@@ -8,6 +8,7 @@ object SvgHelper:
     svgTag(
       widthA := "1em",
       heightA := "1em",
+      style := "outline: none",
       aria.hidden := "true",
       tabindex := "-1"
     )(
