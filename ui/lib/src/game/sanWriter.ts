@@ -1,6 +1,7 @@
 // no side effects allowed due to re-export by index.ts
 
-import { charToRole, makeSquare, type Square } from 'chessops';
+import type { Square } from 'chessops/types';
+import { charToRole, makeSquare } from 'chessops/util';
 
 import { fixCrazySan } from './chess';
 
