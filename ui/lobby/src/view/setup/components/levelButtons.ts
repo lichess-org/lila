@@ -1,7 +1,6 @@
 import { h } from 'snabbdom';
 
-import { option } from 'lib/setup/option';
-import { onChange } from 'lib/view';
+import { onChange, option } from 'lib/view';
 import { radioGroup } from 'lib/view/radio';
 
 import type SetupController from '@/setupCtrl';
@@ -15,7 +14,7 @@ export const levelButtons = ({ aiLevel }: SetupController) => {
         h(
           'select#sf_level',
           { on: onChange(l => aiLevel(parseInt(l))) },
-          levels.map(l => l).map(key => option({ key, name: key }, aiLevel().toString())),
+          levels.map(l => l).map(key => option(key, aiLevel().toString())(key)),
         ),
       ]
     : h('div.config-group', [
