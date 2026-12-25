@@ -20,7 +20,7 @@ export const ucfirst = (str: string) => `${str[0].toUpperCase()}${str.slice(1)}`
 
 export interface MoveArrowOpts {
   fen: FEN;
-  onClick: (e: MouseEvent, uci: string | null) => void;
+  onClick?: (e: MouseEvent, uci: string | null) => void;
 }
 
 export const moveArrowAttributes = (ctrl: AnalyseCtrl, opts: MoveArrowOpts) => ({
@@ -41,7 +41,7 @@ export const moveArrowAttributes = (ctrl: AnalyseCtrl, opts: MoveArrowOpts) => (
       const uci = $(e.target as HTMLElement)
         .parents('tr')
         .attr('data-uci');
-      opts.onClick(e, uci);
+      opts.onClick?.(e, uci);
     });
   }),
 });

@@ -153,6 +153,11 @@ final class Env(
     case lila.study.IsOfficialRelay(studyId, promise) =>
       promise.completeWith(api.isOfficial(studyId.into(RelayRoundId)))
 
+  Bus.sub[lila.study.GetRelayInfo]:
+    case lila.study.GetRelayInfo(roundId, promise) =>
+      promise.completeWith:
+        api.byIdWithTour(roundId).map2(rt => lila.study.RelayInfo(rt.tour.name.value, rt.path))
+
   Bus.sub[lila.study.StudyMembers.OnChange]: change =>
     studyPropagation.onStudyMembersChange(change.study)
 
