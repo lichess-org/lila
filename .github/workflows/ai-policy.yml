@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
         with:
-          ref: ${{ github.event.pull_request.base.ref }}
+          persist-credentials: false
 
       - uses: actions/github-script@v9.0.0
         with:
