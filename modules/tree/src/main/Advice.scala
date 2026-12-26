@@ -97,11 +97,11 @@ private[tree] object MateAdvice:
       povCpOrZero = povScore.cp.so(_.centipawns)
       sequence <- MateSequence(prevPovScore, povScore)
       judgement <- sequence match
-        case MateCreated if prevPovCpOrZero < -999 => Some(Advice.Judgement.Inaccuracy)
-        case MateCreated if prevPovCpOrZero < -700 => Some(Advice.Judgement.Mistake)
+        case MateCreated if prevPovCpOrZero < -596 => Some(Advice.Judgement.Inaccuracy)
+        case MateCreated if prevPovCpOrZero < -471 => Some(Advice.Judgement.Mistake)
         case MateCreated => Some(Advice.Judgement.Blunder)
-        case MateLost if povCpOrZero > 999 => Some(Advice.Judgement.Inaccuracy)
-        case MateLost if povCpOrZero > 700 => Some(Advice.Judgement.Mistake)
+        case MateLost if povCpOrZero > 596 => Some(Advice.Judgement.Inaccuracy)
+        case MateLost if povCpOrZero > 471 => Some(Advice.Judgement.Mistake)
         case MateLost => Some(Advice.Judgement.Blunder)
         case MateDelayed => None
     yield MateAdvice(sequence, judgement, info, prev)
