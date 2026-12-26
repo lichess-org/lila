@@ -90,7 +90,7 @@ export default async function (
     const y = Math.pow(Math.log(0.005 * Math.min(centis, 12e4) + 3), 2) - logC;
     let title = turn + (color ? '. ' : '... ') + san;
     const movePoint: MovePoint = {
-      x: node ? node.ply : tree[x].ply + 1,
+      x: ply,
       y: color ? y : -y,
     };
 
@@ -118,7 +118,7 @@ export default async function (
     if (clock) {
       label.push(`${i18n.site.clock}: ${formatClock(clock)}`);
       totalSeries[colorName].push({
-        x: node ? node.ply : tree[x].ply + 1,
+        x: ply,
         y: color ? clock : -clock,
       });
     }
@@ -223,7 +223,7 @@ export default async function (
     },
   };
 
-  if (moveCentis) addGameDuration(el, moveCentis);
+  addGameDuration(el, moveCentis);
 
   const movetimeChart = new Chart(el, config) as PlyChart;
   movetimeChart.selectPly = selectPly.bind(movetimeChart);

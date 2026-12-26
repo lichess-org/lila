@@ -59,7 +59,7 @@ export default class OnlineFriends {
     friends.forEach((f, i) => {
       const friend = this.insert(f);
       friend.patronColor = msg.patronColors[i];
-      friend.playing = msg.playing.includes(friend.id!);
+      friend.playing = msg.playing.includes(friend.id);
     });
     this.repaint();
   };
@@ -123,7 +123,7 @@ export default class OnlineFriends {
     this.repaint();
   };
 
-  insert = (titleName: TitleName): Partial<Friend> => {
+  insert = (titleName: TitleName): Friend => {
     const id = this.getId(titleName);
     const found = this.users.get(id);
     if (found) return found;
