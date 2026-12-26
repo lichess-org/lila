@@ -7,4 +7,12 @@
   <string name="cancelKeepAccount">Cancelar y mantener la mía cuenta</string>
   <string name="closeAccountAreYouSure">Yes seguro de querer zarrar la tuya cuenta?</string>
   <string name="thisAccountIsClosed">Esta cuenta estió zarrada.</string>
+  <string name="wereSorryToSeeYouGo">Nos fa duelo que te\'n vaigas.</string>
+  <string name="closeAccountForeverLabel">Zarrar pa cutio: fa que siga imposible reubrir-la</string>
+  <string name="closeAccountForeverWarning">Priva que la cuenta se torna a ubrir dimpués. Si lo marca ni sisquiera los administradors no podrán reburir la cuenta encara que lo demandes.</string>
+  <string name="deleteYourAccount">Borrar la tuya cuenta</string>
+  <string name="deleteAccountWarning">Malas que borres la tuya cuenta, s\'elimina de Lichess y ni los nuestros administradors no podrán recuperar-la.</string>
+  <string name="wouldYouLikeToXInstead" comment="%s is close your account">Quiers %s en cuenta?</string>
+  <string name="closeYourAccount">zarrar la tuya cuenta</string>
+  <string name="deleteAccountConfirmText">Entiendo que las cuentas borradas no se pueden recuperar</string>
 </resources>

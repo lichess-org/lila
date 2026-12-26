@@ -1,2 +1,130 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<resources>
+	<string name="hiUser" comment="%s is the title+username e.g. 'GM ABC' or simply ABC if there is no title">ሃይ፣ %s</string>
+	<string name="awaitQuestion" comment="Displayed while waiting for results">በዚህ ዓመት ምን እየሠራህ ነበር?</string>
+	<string name="initTitle">ምንኛ አስደናቂ የቼስ ዓመት ነበርህ!</string>
+	<string name="noGamesText">በዚህ ዓመት ምንም ጨዋታዎችን አልተጫወትክም።</string>
+	<string name="gamesYouWon" comment="%s is the number of games won">እናም አሸነፍክ %s!</string>
+	<string name="gamesNextQuestion">እዚያ ለመድረስ ምን አስፈለገ?</string>
+	<string name="timeSpentPlaying" comment="Title above a clock and the time the user spent playing chess this year">ለመጫወት የተመደበ ጊዜ</string>
+	<string name="timeDedication" comment="Shown to players who played more than 10 days of chess this year">ይህ በእውነት ከፍተኛ ቁርጠኝነት ነው!</string>
+	<string name="timeEveryMinuteCounted" comment="Shown to players who played between 5 and 10 days of chess this year">ከእነዚያ ደቂቃዎች እያንዳንዳቸው ዋጋ ነበራቸው።</string>
+	<string name="timeWellSpent" comment="Shown to players who played less than 5 days of chess this year">በአንድ ጊዜ አንድ እንቅስቃሴ በማድረግ፣ ጊዜን በአግባቡ መጠቀም።</string>
+	<plurals name="timeLordOfTheRings" comment="%s is a number. The Lord of the Rings extended trilogy lasts about 11 hours and 26 minutes">
+		<item quantity="one">የ«Lord of the Rings» ፊልም ተከታታዮችን (trilogy) ረዘም ያለውን ስሪት %s ጊዜ መመልከት ትችል ነበር።</item>
+		<item quantity="other">የ«Lord of the Rings» ፊልም ተከታታይ (trilogy) የተራዘሙ ስሪቶችን %s ጊዜ መመልከት ትችል ነበር</item>
+	</plurals>
+	<string name="timeHowManyMoves">በዚያ ሁሉ ጊዜ ውስጥ ስንት እንቅስቃሴዎችን አደረግህ?</string>
+	<plurals name="nbMovesPlayed">
+		<item quantity="one">%s እንቅስቃሴ ተጫውቷል</item>
+		<item quantity="other">%s እንቅስቃሴዎች ተጫውተዋል</item>
+	</plurals>
+	<string name="movesOfWoodPushed" comment="%s is a weight in grams, kilograms, ounces or pounds">ያ %s ያህል እንጨት ነው የተገፋው!</string>
+	<string name="movesStandardPiecesWeight">መደበኛ ክፍሎች እያንዳንዳቸው 40 ግራም ያህል ይመዝናሉ</string>
+	<string name="movesStandardPiecesWeightImperial">መደበኛ ክፍሎች እያንዳንዳቸው 1.4 አውንስ ያህል ይመዝናሉ</string>
+	<plurals name="movesGrandPianos" comment="%s is a number of grand pianos weighing about 450kg each">
+		<item quantity="one">የ%s ግራንድ ፒያኖ ክብደት ያህል</item>
+		<item quantity="other">እንደ %s ግራንድ ፒያኖዎች ክብደት ያህል</item>
+	</plurals>
+	<plurals name="nbMoves">
+		<item quantity="one">%s እንቅስቃሴ</item>
+		<item quantity="other">%s ይንቀሳቀሳል</item>
+	</plurals>
+	<plurals name="nbGamesAnalysedByStockfish" comment="%s is a number of games that got a computer analysis, shown with how many moves, games and players Lichess sees in a few minutes">
+		<item quantity="one">%s ጨዋታ በStockfish ተተንትኗል</item>
+		<item quantity="other">በStockfish የተተነተኑ %s ጨዋታዎች</item>
+	</plurals>
+	<plurals name="nbNewGames" comment="%s is a number of games started, shown with how many moves, players and students Lichess sees in a few minutes">
+		<item quantity="one">%s አዲስ ጨዋታ</item>
+		<item quantity="other">%s አዳዲስ ጨዋታዎች</item>
+	</plurals>
+	<string name="mostFrequentOpponents">በብዛት የምትጋጠሟቸው ተቃዋሚዎች</string>
+	<plurals name="nbGrams">
+		<item quantity="one">%s ግራም</item>
+		<item quantity="other">%s ግራም</item>
+	</plurals>
+	<plurals name="nbKilograms">
+		<item quantity="one">%s ኪሎግራም</item>
+		<item quantity="other">%s ኪሎግራም</item>
+	</plurals>
+	<plurals name="nbOunces">
+		<item quantity="one">%s አውንስ</item>
+		<item quantity="other">%s አውንስ</item>
+	</plurals>
+	<plurals name="nbPounds">
+		<item quantity="one">%s ፓውንድ</item>
+		<item quantity="other">%s ፓውንድ</item>
+	</plurals>
+	<string name="firstMoveTitle" comment="Title above the first move the user played most often as white, e.g. '1. e4'">የእርስዎ መለያ የሆነ የመጀመሪያ እርምጃ</string>
+	<string name="firstMoveStats" comment="Subtitle to your most played move e.g. '1. e4'. %s is the number of games played and its percentage in parentheses. e.g. '50 (67%)'">ይህ በነጭ ቀለም የተጫወትካቸው ጨዋታዎችህ %s ያህሉን የጀመርክበት መንገድ ነው</string>
+	<plurals name="puzzlesThanksVoting" comment="%s is the number of puzzles. It is also translated.">
+		<item quantity="one">ለ%s እንቆቅልሽ ድምጽ ስለሰጡ እናመሰግናለን።</item>
+		<item quantity="other">ለ%s እንቆቅልሾች ድምጽ ስለሰጡ እናመሰግናለን።</item>
+	</plurals>
+	<string name="puzzlesHelpedTagging" comment="%s is a number e.g. 5">ከእነሱም %s የሚሆኑትን ምልክት ለማድረግ ረድተሃል።</string>
+	<string name="puzzlesYouSolvedOnFirstTry" comment="%s is a number of puzzles">በመጀመሪያው ሙከራ ከእነሱ ውስጥ %s ያህሉን ፈትተሃል!</string>
+	<string name="puzzlesFirstTry" comment="Legend of a chart: puzzles solved on the first try">የመጀመሪያ ሙከራ</string>
+	<string name="puzzlesAnotherGo" comment="Legend of a chart: puzzles that were not solved on the first try">ሌላ ሙከራ ያስፈልግ ነበር</string>
+	<string name="sourcesTitle">ጨዋታዎችን የት አገኘህ?</string>
+	<string name="perfsTitle">ምን ዓይነት የጊዜ ገደቦችን እና ልዩነቶችን ተጫወትክ?</string>
+	<string name="malwareNoneLoaded" comment="%s is 0">%s ማስታወቂያዎች እና መከታተያዎች ተጭነዋል</string>
+	<string name="malwareAds" comment="Label of something Lichess blocks or doesn't do">ማስታወቂያዎች</string>
+	<string name="malwareTrackers" comment="Label of something Lichess blocks or doesn't do">መከታተያዎች</string>
+	<string name="malwareDataBrokers" comment="Label of something Lichess blocks or doesn't do">የመረጃ አከፋፋዮች</string>
+	<string name="malwarePopups" comment="Label of something Lichess blocks or doesn't do">ብቅ-ባይ መስኮቶች</string>
+	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">የክፍያ ግድግዳዎች</string>
+	<string name="malwareNoSell">የእርስዎን የግል መረጃ አልሸጥንም</string>
+	<string name="malwareNoAbuse">መሳሪያዎን በእርስዎ ላይ አልተጠቀምንበትም</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s በሊቼስ ላይ የተጫወቱት ጨዋታዎች %2$s</string>
+	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">ከእነሱ %s ያንተ ነበሩ።</string>
+	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">አንተ</string>
+	<string name="thanksTitle">በLichess ላይ ስለተጫወቱ እናመሰግናለን!</string>
+	<string name="thanksHaveAGreat" comment="%s is the next year">እዚህ በመገኘትዎ ደስተኞች ነን። መልካም %s ይሁንልዎ!</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">የእኔ የ%s Lichess ማጠቃለያ</string>
+	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">በመጫወት ያሳለፈ</string>
+	<string name="shareableMostPlayedOpponent">በብዛት የተገጠመ ተጋጣሚ</string>
+	<string name="shareableFavouriteVariant">ተወዳጅ ስሪት</string>
+	<string name="shareableFavouriteTimeControl">ተወዳጅ የጊዜ ቁጥጥር</string>
+	<string name="shareableFavouriteFirstMove">ተወዳጅ የመጀመሪያ እንቅስቃሴ</string>
+	<plurals name="shareableNbPuzzlesSolved">
+		<item quantity="one">%s እንቆቅልሽ ተፈቷል</item>
+		<item quantity="other">%s እንቆቅልሾች ተፈትተዋል</item>
+	</plurals>
+	<string name="donateOneMoreThing">ሌላም ነገር አለ…</string>
+	<string name="donateAlreadyPatron">እርስዎ ቀድሞውኑ ደጋፊ Patron ነዎት፣ እናመሰግናለን! አንድ ተጨማሪ ነገር…</string>
+	<plurals name="donateYouPlayedMinutes" comment="%s is the number of minutes the user played this year">
+		<item quantity="one">በዚህ ዓመት በLichess ላይ ወደ %s ደቂቃ ያህል ተጫውተሃል!</item>
+		<item quantity="other">በዚህ ዓመት በLichess ላይ ወደ %s ደቂቃዎች ያህል ተጫውተሃል!</item>
+	</plurals>
+	<string name="donateConsiderMonthly" comment="%s is a duration e.g. '5 minutes'">እነሱን ከወደዳችኋቸው፣ በየወሩ ከዓለም አቀፍ የሥራ ጊዜ uptime %s ያህል ለመለገስ አስቡበት፦</string>
+	<string name="donateConsiderOnce" comment="%s is a duration e.g. '60 minutes'">እነሱን ከወደዳችኋቸው፣ የአለም አቀፍ የስራ ጊዜ uptime %s ያህል ድጋፍ ለማድረግ አስቡበት፦</string>
+	<string name="donateConsiderMonthlyNoGames" comment="For players who did not play this year. %s is a duration e.g. '5 minutes'">እባክዎ በየወሩ፣ ከአጠቃላይ የስራ ጊዜ uptime %s ያህሉን ለመለገስ ያስቡበት፦</string>
+	<string name="donateConsiderOnceNoGames" comment="For players who did not play this year. %s is a duration e.g. '60 minutes'">እባክዎ ከዓለም አቀፍ የሥራ ጊዜ uptime %s ያህል ለመለገስ ያስቡበት፦</string>
+	<plurals name="donateMinutesOfUptimePerMonth" comment="%s is a number of minutes, possibly with decimals e.g. 2.5">
+		<item quantity="one">በወር %s ደቂቃ የስራ ጊዜ uptime</item>
+		<item quantity="other">በወር ውስጥ %s ደቂቃዎች የስራ ጊዜ uptime</item>
+	</plurals>
+	<plurals name="donateMinutesOfUptime" comment="%s is a number of minutes">
+		<item quantity="one">%s ደቂቃ ያለማቋረጥ የሰራበት ጊዜ</item>
+		<item quantity="other">%s ደቂቃዎች የስራ ጊዜ</item>
+	</plurals>
+	<string name="donateNotToday">ዛሬ አይደለም</string>
+	<string name="donateAnotherAmount" comment="Link to the donation page, where any amount can be chosen">ሌላ መጠን ይለግሱ</string>
+	<string name="donateCharity">ሊቼስ Lichess የበጎ አድራጎት ድርጅት ነው።</string>
+	<string name="donateUptimeCosts" comment="%1$s is a duration e.g. '5 minutes'. %2$s is an amount of money e.g. '$7.50'">Lichessን በዓለም ዙሪያ ለ%1$s ያህል እንዲቀጥል ለማድረግ %2$s ወጪ ይጠይቀናል።</string>
+	<string name="donateSameAs" comment="%s is something that costs about the same, e.g. 'a Starbucks coffee in New York'">ያ ልክ እንደ %s</string>
+	<string name="donateAnchorNewYork">በኒውዮርክ ከተማ ላቴ</string>
+	<string name="donateAnchorLondon">በመካከለኛው ለንደን አንድ ፓይንት ቢራ</string>
+	<string name="donateAnchorParis">በፓሪስ አንድ ብርጭቆ የቦታው ወይን</string>
+	<string name="donateAnchorBerlin">በበርሊን የሚገኝ ዶነር ከባብ</string>
+	<string name="donateAnchorTokyo">በቶኪዮ የሚገኝ አንድ ጎድጓዳ ሳህን ራመን</string>
+	<string name="donateAnchorSaoPaulo">በሳኦ ፓውሎ ውስጥ የ feijoada ሳህን</string>
+	<string name="donateAnchorCapeTown">በኬፕ ታውን የሲኒማ ቲኬት</string>
+	<string name="donateAnchorMelbourne">ሜልቦርን ውስጥ አንድ ፍላት ዋይት flat white እና አንድ መጋገሪያ pastry</string>
+	<string name="donateInThoseMinutes" comment="%s is a duration e.g. '5 minutes'. Followed by numbers of moves, games, players and games analysed by Stockfish">በእነዚያ %s ውስጥ፣ ሊቼስ ታያለች</string>
+	<string name="donateNoWorries">ችግር የለም! ከማህበረሰቡ የሚገኝ ማንኛውም ዓይነት ድጋፍ ለእኛ እጅግ ጠቃሚ ነው፤ እዚህ መገኘትዎ ራሱም እንደ ድጋፍ ይቆጠራል።</string>
+	<string name="donateReplay">ማጠቃለያዬን እንደገና አጫውት</string>
+	<string name="donateChangedMyMind">ሀሳቤን ቀየርኩ</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">የእርስዎ የLichess ማጠቃለያ</string>
+	<string name="recapReady" comment="%s is the year of the recap">ማጠቃ %s ለያዎ ዝግጁ ነው!</string>
+</resources>
