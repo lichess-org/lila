@@ -104,6 +104,7 @@ export default class AnalyseCtrl implements CevalHandler {
   // state flags
   justPlayed?: string; // pos
   justDropped?: string; // role
+  selectedPocketPiece?: Exclude<Role, 'king'>;
   justCaptured?: JustCaptured;
   redirecting = false;
   onMainline = true;
@@ -297,6 +298,7 @@ export default class AnalyseCtrl implements CevalHandler {
   };
 
   private readonly setPath = (path: TreePath): void => {
+    this.selectedPocketPiece = undefined;
     this.nav.setPath(this, path);
     this.onMainline = this.tree.pathIsMainline(path);
     this.fenInput = undefined;
