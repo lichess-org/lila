@@ -211,14 +211,17 @@
   <string name="correspondence">ยาวนาน</string>
   <string name="daysPerTurn">วันต่อตาเดิน</string>
   <string name="oneDay">หนึ่งวัน</string>
-  <plurals name="nbDays">
-    <item quantity="other">%s วัน</item>
+  <plurals name="nbSeconds">
+    <item quantity="other">%s วินาที</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="other">%s นาที</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="other">%s ชั่วโมง</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="other">%s นาที</item>
+  <plurals name="nbDays">
+    <item quantity="other">%s วัน</item>
   </plurals>
   <string name="time">เวลา</string>
   <string name="rating">ระดับคะแนน</string>
@@ -870,9 +873,6 @@
   <string name="reviewWhiteMistakes">ทบทวนความผิดพลาดของขาว</string>
   <string name="reviewBlackMistakes">ทบทวนความผิดพลาดของดำ</string>
   <string name="advantage">ความได้เปรียบ</string>
-  <plurals name="nbSeconds">
-    <item quantity="other">%s วินาที</item>
-  </plurals>
   <string name="opening">การเปิดเกม</string>
   <string name="middlegame">กลางเกม</string>
   <string name="endgame">ท้ายเกม</string>

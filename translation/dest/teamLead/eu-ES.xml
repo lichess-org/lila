@@ -17,6 +17,7 @@
   <string name="permAdminName">Administratzailea</string>
   <string name="permAdminDesc">Kudeatu liderren baimenak</string>
   <string name="demoteLeaderNote">Lider bat kargugabetzeko, kendu baimen guztiak.</string>
+  <string name="editTeam">Editatu taldea</string>
   <string name="manuallyReviewAdmissionRequests">Eskuz egiaztatu sartzeko eskaerak</string>
   <string name="manuallyReviewAdmissionRequestsHelp">Markatuta badago, jokalariek taldean sartzeko eskaera egin beharko dute, eta zuk onartu edo ukatu ahal izango dituzu.</string>
   <string name="hideMembersDesc" comment="Checkbox label: option to hide the team member list from non-members">Ezkutatu taldearen kide-zerrenda kide ez direnentzat.</string>

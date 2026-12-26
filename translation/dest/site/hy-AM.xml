@@ -187,17 +187,21 @@
   <string name="correspondence">Նամակագրական</string>
   <string name="daysPerTurn">Օրեր քայլի համար</string>
   <string name="oneDay">Մեկ օր</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s օր</item>
-    <item quantity="other">%s օր</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s վայրկյան</item>
+    <item quantity="other">%s վարկյաններ</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s րոպե</item>
+    <item quantity="other">%s րոպե</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s ժամ</item>
     <item quantity="other">%s ժամ</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s րոպե</item>
-    <item quantity="other">%s րոպե</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s օր</item>
+    <item quantity="other">%s օր</item>
   </plurals>
   <string name="time">Ժամանակ</string>
   <string name="rating">Վարկանիշ</string>
@@ -780,10 +784,6 @@
   <string name="reviewWhiteMistakes">Վերլուծել սպիտակների սխալները</string>
   <string name="reviewBlackMistakes">Վերլուծել սևերի սխալները</string>
   <string name="advantage">Առավելություն</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s վայրկյան</item>
-    <item quantity="other">%s վարկյաններ</item>
-  </plurals>
   <string name="opening">Սկզբնախաղ</string>
   <string name="middlegame">Միջնախաղ</string>
   <string name="endgame">Վերջնախաղ</string>

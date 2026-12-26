@@ -49,10 +49,12 @@ final class UblogPostUi(helpers: Helpers, ui: UblogUi, structured: UblogStructur
                 href := routes.Ublog.index(user.username),
                 dataHref := routes.User.show(user.username)
               )(userLinkContent(user)),
-              iconTag(Icon.InfoCircle)(
-                cls := "ublog-post__meta__disclaimer",
-                st.title := trans.ublog.opinionsExpressedByContributorsAreTheirOwn.txt()
-              ),
+              (!UserId.isOfficial(user)).option:
+                iconTag(Icon.InfoCircle)(
+                  cls := "ublog-post__meta__disclaimer",
+                  st.title := trans.ublog.opinionsExpressedByContributorsAreTheirOwn.txt()
+                )
+              ,
               post.lived.map: live =>
                 span(cls := "ublog-post__meta__date")(semanticDate(live.at)),
               post.live.option(likeButton(post, liked, showText = false)),
@@ -145,7 +147,7 @@ final class UblogPostUi(helpers: Helpers, ui: UblogUi, structured: UblogStructur
     button(
       tpe := "button",
       cls := List(
-        "ublog-post__like is" -> true,
+        "ublog-post__like" -> true,
         "ublog-post__like--liked" -> liked,
         "ublog-post__like--big button button-metal" -> showText,
         "ublog-post__like--mini button-link" -> !showText
@@ -153,6 +155,12 @@ final class UblogPostUi(helpers: Helpers, ui: UblogUi, structured: UblogStructur
       dataRel := post.id,
       title := text
     )(
+      icons.`heart-outline`.svg(
+        cls := "ublog-post__like__icon ublog-post__like__icon--outline"
+      ),
+      icons.heart.svg(
+        cls := "ublog-post__like__icon ublog-post__like__icon--filled"
+      ),
       span(cls := "ublog-post__like__nb")(post.likes.value.localize),
       showText.option(
         span(

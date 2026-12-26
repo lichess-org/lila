@@ -5,6 +5,7 @@ import play.api.libs.json.*
 
 import lila.core.id.CmsPageKey
 import lila.ui.*
+import lila.ui.SvgHelper.svgUse
 import lila.ui.ScalatagsTemplate.{ *, given }
 
 final class RacerUi(helpers: Helpers):
@@ -19,13 +20,22 @@ final class RacerUi(helpers: Helpers):
           h1(cls := "box__top")("Puzzle Racer"),
           div(cls := "racer-home__buttons")(
             postForm(cls := "racer-home__lobby", action := routes.Racer.lobby)(
-              submitButton(cls := "button button-fat")(iconTag(cls := "car")(1), s.joinPublicRace())
+              submitButton(cls := "button button-fat")(
+                carIcon(1),
+                s.joinPublicRace()
+              )
             ),
             postForm(cls := "racer-home__create", action := routes.Racer.create)(
-              submitButton(cls := "button button-fat")(iconTag(cls := "car")(0), s.raceYourFriends())
+              submitButton(cls := "button button-fat")(
+                carIcon(0),
+                s.raceYourFriends()
+              )
             ),
             postForm(cls := "racer-home__practice", action := routes.Racer.practice)(
-              submitButton(cls := "button button-fat")(iconTag(cls := "car jeep")(2), trans.site.practice())
+              submitButton(cls := "button button-fat")(
+                carIcon(2),
+                trans.site.practice()
+              )
             )
           ),
           div(cls := "racer-home__about")(
@@ -46,3 +56,11 @@ final class RacerUi(helpers: Helpers):
             div(cls := "racer__side")
           )
         )
+
+  private def carIcon(index: Int) =
+    span(cls := s"car vehicle$index")(
+      svgUse(assetPath(s"images/racer/car-$index.svg"))(cls := "car__body"),
+      boostSvg
+    )
+
+  private val boostSvg = svgUse(assetPath("images/racer/car-boost.svg"))(cls := "car__boost")

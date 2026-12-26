@@ -12,11 +12,9 @@ import { json as xhrJson } from 'lib/xhr';
 
 import { DasherCtrl } from './ctrl';
 
-const patch = initSnabbdom([classModule, attributesModule, eventListenersModule]);
+export type { DasherCtrl };
 
-export function load(): Promise<DasherCtrl> {
-  return site.asset.loadEsm<DasherCtrl>('dasher');
-}
+const patch = initSnabbdom([classModule, attributesModule, eventListenersModule]);
 
 export default async function initModule(): Promise<DasherCtrl> {
   let vnode: VNode;

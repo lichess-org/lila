@@ -26,3 +26,19 @@ export const upgradeServerData = (d: RoundData): void => {
 
   if (d.expiration) d.expiration.movedAt = Date.now() - d.expiration.idleMillis;
 };
+
+export function cleanDom(): void {
+  setTimeout(
+    () => {
+      document.querySelectorAll('html>div:not([class],[id])').forEach(div => {
+        try {
+          div.attachShadow({ mode: 'open' }).innerHTML = '<slot>';
+        } catch (_) {
+          div.remove();
+        }
+      });
+      cleanDom();
+    },
+    1000 * (Math.random() * 15 + 5),
+  );
+}

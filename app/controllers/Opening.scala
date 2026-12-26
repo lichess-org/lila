@@ -4,7 +4,6 @@ import lila.app.{ *, given }
 import lila.common.HTTPRequest
 import lila.core.security.IsProxy
 import lila.opening.OpeningQuery.queryFromUrl
-import lila.security.UserAgentParser
 
 final class Opening(env: Env) extends LilaController(env):
 
@@ -19,35 +18,31 @@ final class Opening(env: Env) extends LilaController(env):
       FoundPage(env.opening.api.index): page =>
         isGrantedOpt(_.OpeningWiki)
           .so(env.opening.wiki.popularOpeningsWithShortWiki)
-          .map:
-            views.opening.ui.index(page, _)
+          .map(views.opening.ui.index(page, _))
 
-  private val ipRateLimit =
-    env.security.ipTrust.rateLimit(60, 10.minutes, "opening.byKeyAndMoves")
+  val limiter = limit.authOrAsnIp("opening.byKeyAndMoves")(60, 10.minutes)
 
   def byKeyAndMoves(key: String, moves: String) = Open:
     WithProxy: proxy ?=>
       RequireAuthIf((moves.sizeIs > 10 && req.client.isCrawler) || (moves.sizeIs > 6 && proxy.couldBeEnum)):
-        limit.enumeration.opening(rateLimited):
-          val cost = if ctx.isAuth then 1 else if UserAgentParser.trust.isSuspicious then 5 else 2
-          ipRateLimit.knownProxy(rateLimited, cost = cost):
-            env.opening.api
-              .lookup(queryFromUrl(key, moves.some), proxy)
-              .flatMap:
-                case None => Redirect(routes.Opening.index(key.some))
-                case Some(page) =>
-                  val query = page.query.query
-                  if query.key.isEmpty then Redirect(routes.Opening.index(key.some))
-                  else if query.key != key then Redirect(routes.Opening.byKeyAndMoves(query.key, moves))
-                  else if moves.nonEmpty && page.query.pgnUnderscored != moves && !getBool("r") then
-                    Redirect:
-                      s"${routes.Opening.byKeyAndMoves(query.key, page.query.pgnUnderscored)}?r=1"
-                  else
-                    Ok.async:
-                      page.query.exactOpening.so(env.puzzle.opening.getClosestTo(_)).map { puzzle =>
-                        val puzzleKey = puzzle.map(_.fold(_.family.key.value, _.opening.key.value))
-                        views.opening.ui.show(page, puzzleKey)
-                      }
+        limiter(1, rateLimited):
+          env.opening.api
+            .lookup(queryFromUrl(key, moves.some), proxy)
+            .flatMap:
+              case None => Redirect(routes.Opening.index(key.some))
+              case Some(page) =>
+                val query = page.query.query
+                if query.key.isEmpty then Redirect(routes.Opening.index(key.some))
+                else if query.key != key then Redirect(routes.Opening.byKeyAndMoves(query.key, moves))
+                else if moves.nonEmpty && page.query.pgnUnderscored != moves && !getBool("r") then
+                  Redirect:
+                    s"${routes.Opening.byKeyAndMoves(query.key, page.query.pgnUnderscored)}?r=1"
+                else
+                  Ok.async:
+                    page.query.exactOpening.so(env.puzzle.opening.getClosestTo(_)).map { puzzle =>
+                      val puzzleKey = puzzle.map(_.fold(_.family.key.value, _.opening.key.value))
+                      views.opening.ui.show(page, puzzleKey)
+                    }
 
   def config(thenTo: String) = OpenBody:
     NoCrawlersRes:

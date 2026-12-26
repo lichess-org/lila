@@ -220,17 +220,21 @@
   <string name="correspondence">Kirjeshakki</string>
   <string name="daysPerTurn">Päivää per vuoro</string>
   <string name="oneDay">Yksi päivä</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s päivä</item>
-    <item quantity="other">%s päivää</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s sekunti</item>
+    <item quantity="other">%s sekuntia</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s minuutti</item>
+    <item quantity="other">%s minuuttia</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s tunti</item>
     <item quantity="other">%s tuntia</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minuutti</item>
-    <item quantity="other">%s minuuttia</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s päivä</item>
+    <item quantity="other">%s päivää</item>
   </plurals>
   <string name="time">Aika</string>
   <string name="rating">Vahvuusluku</string>
@@ -338,6 +342,10 @@
   <plurals name="nbRated">
     <item quantity="one">%s pisteytetty</item>
     <item quantity="other">%s pisteytettyä</item>
+  </plurals>
+  <plurals name="nbRatedGames">
+    <item quantity="one">%s pisteytetty peli</item>
+    <item quantity="other">%s pisteytettyä peliä</item>
   </plurals>
   <plurals name="nbWins">
     <item quantity="one">%s voittoa</item>
@@ -714,6 +722,7 @@ Kavereita pelaamassa: %2$s</string>
   <string name="hostColorX">Isännän väri: %s</string>
   <string name="yourPendingSimuls">Odottavat simultaanisi</string>
   <string name="createdSimuls">Äskettäin luodut simultaanit</string>
+  <string name="newSimul">Uusi simultaani</string>
   <string name="signUpToHostOrJoinASimul">Kirjaudu sisään, jotta voit pitää simultaanin tai liittyä simultaaniin</string>
   <string name="noSimulFound">Simultaania ei löydy</string>
   <string name="noSimulExplanation">Tätä simultaania ei ole olemassa.</string>
@@ -755,7 +764,7 @@ Kavereita pelaamassa: %2$s</string>
   <string name="playSelectedMove">tee valittu siirto</string>
   <string name="newTournament">Uusi turnaus</string>
   <string name="tournamentHomeTitle">Shakkiturnaus, jossa on monia aikarajoja ja variantteja</string>
-  <string name="tournamentHomeDescription">Pelaa nopeita shakkiturnauksia! Osallistu aikataulutettuihin turnauksiin tai luo omasi. Tarjolla monia variantteja loputtomaan hauskanpitoon: Bullet, Pikapeli, Klassinen, Shakki960, King of the Hill, Threecheck ja paljon muuta.</string>
+  <string name="tournamentHomeDescription">Pelaa nopeita shakkiturnauksia! Osallistu aikataulutettuihin turnauksiin tai luo omasi. Tarjolla monia variantteja loputtomaan hauskanpitoon: Luoti, Pikapeli, Klassinen, Shakki960, King of the Hill, Threecheck ja paljon muuta.</string>
   <string name="tournamentNotFound">Turnausta ei löydy</string>
   <string name="tournamentDoesNotExist">Tätä turnausta ei ole olemassa.</string>
   <string name="tournamentMayHaveBeenCanceled">Se on saatettua perua, jos kaikki pelaajat poistuivat turnauksesta ennen sen alkamista.</string>
@@ -908,10 +917,6 @@ Kavereita pelaamassa: %2$s</string>
   <string name="reviewWhiteMistakes">Tarkastele valkean virheitä</string>
   <string name="reviewBlackMistakes">Tarkastele mustan virheitä</string>
   <string name="advantage">Etu</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s sekunti</item>
-    <item quantity="other">%s sekuntia</item>
-  </plurals>
   <string name="opening">Avausvaihe</string>
   <string name="middlegame">Keskipeli</string>
   <string name="endgame">Loppupeli</string>
@@ -947,8 +952,8 @@ Kavereita pelaamassa: %2$s</string>
   <string name="agreementMultipleAccounts" comment="%s will be replaced with the translation of 'termsOfService'">Hyväksyn, että en luo useampaa kuin yhtä käyttäjätunnusta (paitsi kohdassa %s mainituista syistä).</string>
   <string name="searchOrStartNewDiscussion">Hae tai aloita uusi keskustelu</string>
   <string name="edit">Muokkaa</string>
-  <string name="ultraBullet" comment="Probably best left untranslated. Leave it as 'UltraBullet' unless your language has a better word for it.">UltraBullet</string>
-  <string name="bullet" comment="Probably best left untranslated. Leave it as 'Bullet' unless your language has a better word for it.">Bullet</string>
+  <string name="ultraBullet" comment="Probably best left untranslated. Leave it as 'UltraBullet' unless your language has a better word for it.">UltraLuoti</string>
+  <string name="bullet" comment="Probably best left untranslated. Leave it as 'Bullet' unless your language has a better word for it.">Luoti</string>
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Pikapeli</string>
   <string name="rapid">Nopea</string>
   <string name="classical">Klassinen</string>

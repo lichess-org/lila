@@ -618,6 +618,7 @@ object I18nKey:
     val `common_linkNotWorking`: I18nKey = "emails:common_linkNotWorking"
     val `common_note`: I18nKey = "emails:common_note"
     val `common_contact`: I18nKey = "emails:common_contact"
+    val `passwordReset_linkExpires`: I18nKey = "emails:passwordReset_linkExpires"
 
   object faq:
     val `faqAbbreviation`: I18nKey = "faq:faqAbbreviation"
@@ -2733,13 +2734,15 @@ object I18nKey:
     val `nbGames`: I18nKey = "nbGames"
     val `ratingXOverYGames`: I18nKey = "ratingXOverYGames"
     val `nbBookmarks`: I18nKey = "nbBookmarks"
-    val `nbDays`: I18nKey = "nbDays"
-    val `nbHours`: I18nKey = "nbHours"
+    val `nbSeconds`: I18nKey = "nbSeconds"
     val `nbMinutes`: I18nKey = "nbMinutes"
+    val `nbHours`: I18nKey = "nbHours"
+    val `nbDays`: I18nKey = "nbDays"
     val `rankIsUpdatedEveryNbMinutes`: I18nKey = "rankIsUpdatedEveryNbMinutes"
     val `nbPuzzles`: I18nKey = "nbPuzzles"
     val `nbGamesWithYou`: I18nKey = "nbGamesWithYou"
     val `nbRated`: I18nKey = "nbRated"
+    val `nbRatedGames`: I18nKey = "nbRatedGames"
     val `nbWins`: I18nKey = "nbWins"
     val `nbLosses`: I18nKey = "nbLosses"
     val `nbDraws`: I18nKey = "nbDraws"
@@ -2763,7 +2766,6 @@ object I18nKey:
     val `nbPerfTypePlayersThisWeek`: I18nKey = "nbPerfTypePlayersThisWeek"
     val `availableInNbLanguages`: I18nKey = "availableInNbLanguages"
     val `nbSecondsToPlayTheFirstMove`: I18nKey = "nbSecondsToPlayTheFirstMove"
-    val `nbSeconds`: I18nKey = "nbSeconds"
     val `andSaveNbPremoveLines`: I18nKey = "andSaveNbPremoveLines"
 
   object storm:

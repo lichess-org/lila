@@ -203,20 +203,25 @@
   <string name="correspondence">התכתבות</string>
   <string name="daysPerTurn">ימים למהלך</string>
   <string name="oneDay">יום אחד</string>
-  <plurals name="nbDays">
-    <item quantity="one">יום %s</item>
-    <item quantity="two">%s ימים</item>
-    <item quantity="other">%s ימים</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s שניה</item>
+    <item quantity="two">%s שניות</item>
+    <item quantity="other">%s שניות</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s דקות</item>
+    <item quantity="two">%s דקות</item>
+    <item quantity="other">%s דקות</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">שעה %s</item>
     <item quantity="two">%s שעות</item>
     <item quantity="other">%s שעות</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s דקות</item>
-    <item quantity="two">%s דקות</item>
-    <item quantity="other">%s דקות</item>
+  <plurals name="nbDays">
+    <item quantity="one">יום %s</item>
+    <item quantity="two">%s ימים</item>
+    <item quantity="other">%s ימים</item>
   </plurals>
   <string name="time">זמן</string>
   <string name="rating">דירוג</string>
@@ -862,11 +867,6 @@
   <string name="reviewWhiteMistakes">בדיקת טעויות ללבן</string>
   <string name="reviewBlackMistakes">בדיקת טעויות לשחור</string>
   <string name="advantage">יתרון</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s שניה</item>
-    <item quantity="two">%s שניות</item>
-    <item quantity="other">%s שניות</item>
-  </plurals>
   <string name="opening">פתיחה</string>
   <string name="middlegame">מציעה</string>
   <string name="endgame">סיום</string>

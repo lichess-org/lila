@@ -163,13 +163,17 @@
   <string name="correspondence">طویل مدتی</string>
   <string name="daysPerTurn">چال کیلیے دن</string>
   <string name="oneDay">ایک دن</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s دن</item>
-    <item quantity="other">%s دن</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s سیکنڈ</item>
+    <item quantity="other">%s سیکنڈز</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s گھنٹے</item>
     <item quantity="other">%s گھنٹے</item>
+  </plurals>
+  <plurals name="nbDays">
+    <item quantity="one">%s دن</item>
+    <item quantity="other">%s دن</item>
   </plurals>
   <string name="time">دورانیہ</string>
   <string name="rating">درجہ</string>
@@ -670,10 +674,6 @@
   <string name="reviewWhiteMistakes">سفید کی غلطیوں کا جائزہ لیں</string>
   <string name="reviewBlackMistakes">سیاہ کی غلطیوں کا جائزہ لیں</string>
   <string name="advantage">بہتر</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s سیکنڈ</item>
-    <item quantity="other">%s سیکنڈز</item>
-  </plurals>
   <string name="opening">ابتدا</string>
   <string name="middlegame">درمیان کی بازی</string>
   <string name="endgame">اختتامی بازی</string>

@@ -27,3 +27,6 @@ object JSON:
     case obj: BSONDocument => jval(obj)
     case BSONArray(values) => JsArray(values.map(jval))
     case v => JsString(v.toString)
+
+  given BSONDocumentReader[JsObject] with
+    def readDocument(doc: BSONDocument) = scala.util.Success(jval(doc))

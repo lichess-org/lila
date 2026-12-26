@@ -7,8 +7,11 @@
   <string name="lastMove">Senaste draget</string>
   <string name="actions">Åtgärder</string>
   <string name="yourClock">Din klocka</string>
+  <string name="opponentClock">Motståndarens klocka</string>
   <string name="gameStart">Spelstart</string>
   <string name="announcePossibleMoves">Meddela möjliga drag för den valda pjäsen.</string>
+  <string name="moveToRank">Flytta till rank 1 till 8.</string>
+  <string name="moveToFile">Flytta till fil a till h.</string>
   <string name="king">kung</string>
   <string name="whiteKing">vit kung</string>
   <string name="blackKing">svart kung</string>
@@ -18,7 +21,7 @@
   <string name="rook">torn</string>
   <string name="whiteRook">vitt torn</string>
   <string name="blackRook">svart torn</string>
-  <string name="bishop">biskop</string>
+  <string name="bishop">löpare</string>
   <string name="whiteBishop">vit löpare</string>
   <string name="blackBishop">svart löpare</string>
   <string name="knight">springare</string>

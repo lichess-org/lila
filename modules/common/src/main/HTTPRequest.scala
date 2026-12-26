@@ -37,7 +37,8 @@ object HTTPRequest:
         reqOrigin == appOrigin || reqOrigin.value.startsWith(s"$appOrigin:")
 
   def isApi(req: Req) = req.path.startsWith("/api/")
-  def isApiOrApp(req: Req) = isApi(req) || appOrigin(req).isDefined
+  def isApiOrPgn(req: Req) = isApi(req) || req.path.endsWith(".pgn")
+  def isApiOrApp(req: Req) = isApiOrPgn(req) || appOrigin(req).isDefined
 
   def isAssets(req: Req) = req.path.startsWith("/assets/")
 
@@ -159,7 +160,7 @@ enum ClientName:
   def name = toString
   def isCrawler = this == crawler
   def isFishnet = this == fishnet
-  def isHuman = !isCrawler && !isFishnet
+  def isHuman = !isCrawler && !isFishnet && !isPlaybot
   def isMobile = this == mobile
   def isLichobile = this == lichobile
   def isXhr = this == xhr

@@ -71,7 +71,7 @@
 }
 
 .user-note__text {
-  @extend %break-word-hard;
+  @extend %break-word-hard, %zalgoverflow;
 
   font-size: 0.9em;
 }

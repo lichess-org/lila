@@ -1,6 +1,8 @@
 package lila.streamer
 
+import org.apache.pekko.stream.scaladsl.Source
 import reactivemongo.api.bson.*
+import reactivemongo.pekkostream.cursorProducer
 
 import lila.db.dsl.{ *, given }
 import lila.memo.CacheApi.*
@@ -10,7 +12,7 @@ import Twitch.TwitchId
 final class StreamerRepo(
     coll: Coll,
     cacheApi: lila.memo.CacheApi
-)(using Executor, Scheduler):
+)(using Executor, Scheduler, org.apache.pekko.stream.Materializer):
 
   import BsonHandlers.given
 
@@ -65,6 +67,17 @@ final class StreamerRepo(
         )
       .map:
         _.so(~_.getAsOpt[Seq[Id]]("ids"))
+
+  import play.api.libs.json.JsObject
+  def approvedChannels: Source[JsObject, ?] =
+    import lila.db.JSON.given
+    coll
+      .find(
+        bdoc("approval.granted" -> true),
+        bdoc("tier" -> "$approval.tier", "youtube" -> "$youtube.channelId", "twitch" -> "$twitch.id").some
+      )
+      .cursor[JsObject](ReadPref.sec)
+      .documentSource()
 
   private[streamer] def approvedByChannelId(channelId: String): Fu[Option[Streamer]] =
     coll

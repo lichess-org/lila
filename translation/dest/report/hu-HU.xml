@@ -1,2 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<resources>
+  <string name="cheat">Csalás</string>
+  <string name="troll">Trollkodás</string>
+  <string name="reportStall">időhúzás / játszma elhagyása</string>
+  <string name="reportVerbalAbuse">Szóbeli sértés / káromkodás / trollkodás</string>
+  <string name="reportViolence">Erőszak / fenyegetőzés</string>
+  <string name="reportSpam">Spamelés</string>
+  <string name="reportMaximumCharacters">Legfeljebb 3000 karakter.</string>
+  <string name="thanksForTheReport">Köszönjük a jelentést</string>
+</resources>

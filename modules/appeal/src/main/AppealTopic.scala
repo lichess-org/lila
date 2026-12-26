@@ -8,7 +8,7 @@ import lila.core.i18n.I18nKey.appeal as trans
 
 object AppealTopicApi:
 
-  val irrelevant = Set(AppealTopic.play, AppealTopic.chat, AppealTopic.legacy)
+  val irrelevant = Set(AppealTopic.play, AppealTopic.chat, AppealTopic.warning, AppealTopic.legacy)
   val relevant = AppealTopic.values.filterNot(irrelevant).toList
 
   val userLabel: AppealTopic => String =
@@ -44,7 +44,8 @@ object AppealTopicApi:
       u.marks.reportban.option(report),
       u.playban.option(play),
       u.chatTimeout.option(chat),
-      u.ublogHidden.option(blog)
+      u.ublogHidden.option(blog),
+      u.modMessage.option(warning)
     ).flatten
 
   def select(u: UserStatus, appeals: UserAppeals): Option[AppealTopic] =
@@ -55,8 +56,6 @@ object AppealTopicApi:
         else topics
       .find: topic =>
         appeals.get(topic).forall(_.isOpen)
-      .orElse:
-        List(AppealTopic.warning).find(t => appeals.get(t).exists(_.isOpen))
 
   def unmark(user: UserStatus, topic: AppealTopic): Option[(String, Call)] =
     candidatesFor(user)

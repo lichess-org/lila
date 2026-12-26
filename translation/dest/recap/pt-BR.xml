@@ -7,6 +7,9 @@
 	<string name="gamesYouWon" comment="%s is the number of games won">E você ganhou %s!</string>
 	<string name="gamesNextQuestion">O que foi preciso para chegar lá?</string>
 	<string name="timeSpentPlaying" comment="Title above a clock and the time the user spent playing chess this year">Tempo jogando</string>
+	<string name="timeDedication" comment="Shown to players who played more than 10 days of chess this year">Isso sim é dedicação de verdade!</string>
+	<string name="timeEveryMinuteCounted" comment="Shown to players who played between 5 and 10 days of chess this year">Cada um daqueles minutos contou.</string>
+	<string name="timeWellSpent" comment="Shown to players who played less than 5 days of chess this year">Tempo bem gasto, um movimento de cada vez.</string>
 	<string name="timeHowManyMoves">Quantos lances você jogou ao longo desse tempo?</string>
 	<plurals name="nbMovesPlayed">
 		<item quantity="one">%s lance jogado</item>
@@ -53,6 +56,7 @@
 		<item quantity="other">%s problemas resolvidos</item>
 	</plurals>
 	<string name="donateNotToday">Hoje não</string>
+	<string name="donateChangedMyMind">Mudei de ideia</string>
 	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Sua Recapitulação de Lichess</string>
 	<string name="recapReady" comment="%s is the year of the recap">Sua recapitulação de %s está pronta!</string>
 </resources>

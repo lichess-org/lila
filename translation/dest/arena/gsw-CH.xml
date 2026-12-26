@@ -7,7 +7,7 @@
   <string name="isRated">Das Turnier isch g\'wertet, es wird dini Wertig beiflusse.</string>
   <string name="isNotRated">Das Turnier isch *nöd* g\'wertet und wird dini Wertig *nöd* beiflusse.</string>
   <string name="someRated">Einigi Turnier sind g\'wertet und werded dini Wertig beiflusse.</string>
-  <string name="howAreScoresCalculated">Wie werded d\'Wertigspünkt errächnet?</string>
+  <string name="howAreScoresCalculated">Wie werded d\'Pünkt berächnet?</string>
   <string name="howAreScoresCalculatedAnswer">En Sieg git 2 Pünkt, es Remis 1 Punkt, e Niderlag 0. Nach 2 Sieg in Serie, gits für jede witeri Sieg doppleti Pünkt, was dur e Flamme, bi de Punktzahl, azeigt wird. Doppleti Pünkt gits so lang, bis es Schpil verlore gaht oder Remis ändet.  
 Bischpil: 4 Sieg und dänn Remis ergit 14 Pkt. ( 2 + 2 + 2x2 + 2x2 + 2x1 = 14 ) ab dänn, wider normal.</string>
   <string name="berserk">Berserk</string>

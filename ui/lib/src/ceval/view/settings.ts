@@ -135,12 +135,14 @@ export function renderCevalSettings(ctrl: CevalHandler): VNode | null {
                         update: (_, v) => setupTick(v, ceval),
                         insert: v => {
                           setupTick(v, ceval);
-                          let animationFrameRequestId: number;
-                          observer = new ResizeObserver(() => {
-                            cancelAnimationFrame(animationFrameRequestId);
-                            animationFrameRequestId = requestAnimationFrame(() => setupTick(v, ceval));
-                          });
-                          observer.observe(v.elm!.parentElement!);
+                          if (v.elm!.parentElement) {
+                            let animationFrameRequestId: number;
+                            observer = new ResizeObserver(() => {
+                              cancelAnimationFrame(animationFrameRequestId);
+                              animationFrameRequestId = requestAnimationFrame(() => setupTick(v, ceval));
+                            });
+                            observer.observe(v.elm!.parentElement);
+                          }
                         },
                         destroy: () => observer?.disconnect(),
                       },
@@ -260,9 +262,7 @@ export function engineSelect(
   return select(
     `#${id}`,
     { hook: bind('change', event => onChange((event.target as HTMLSelectElement).value)) },
-    engines.map(engine =>
-      option({ key: engine.id, value: engine.id, selected: activeId === engine.id }, engine.name),
-    ),
+    engines.map(engine => option(engine.id, activeId || '')({ key: engine.id }, engine.name)),
   );
 }
 

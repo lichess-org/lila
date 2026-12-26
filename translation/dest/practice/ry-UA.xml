@@ -30,4 +30,9 @@
   <string name="stNamUnderpromotion">Некоролевська переміна</string>
   <string name="stNamDesperado">Десперадо</string>
   <string name="stNamCounterCheck">Контр-шах</string>
+  <string name="stNamUndermining">Пудкоп</string>
+  <string name="stNamClearance">Очищіня</string>
+  <string name="stNamKeySquares">Ключові кліткы</string>
+  <string name="stNamOpposition">Опозіція</string>
+  <string name="stNamBasicRookEndgames">Базові турові ендшпілі</string>
 </resources>

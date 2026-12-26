@@ -103,6 +103,10 @@
     <item quantity="one">Itsatsi zure PGN testua hemen, gehienez partida %s.</item>
     <item quantity="other">Itsatsi partidak PGN testu gisa hemen. Partida bakoitzeko kapitulu berri bat sortzen da. Azterlanak gehienez %s kapitulu izan ditzake.</item>
   </plurals>
+  <plurals name="onlyFirstNbGamesCanBeImported">
+    <item quantity="one">Lehenengo partida inportatu daiteke bakarrik. Sortu azterlan bat gainontzekoak inportatzeko.</item>
+    <item quantity="other">Lehenengo %s partidak inportatu daitezke bakarrik. Sortu azterlan bat gainontzekoak inportatzeko.</item>
+  </plurals>
   <string name="urlOfTheGame">Partidaren URLa</string>
   <string name="createChapter">Kapitulua sortu</string>
   <string name="createStudy">Azterlana sortu</string>

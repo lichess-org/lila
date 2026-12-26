@@ -2,8 +2,8 @@
 <resources>
   <string name="lichessClasses">Урокы</string>
   <string name="features">Можности</string>
-  <string name="reopen">Переудкрыти</string>
-  <string name="removedStudents">Удалені</string>
+  <string name="reopen">Перевудкрыти</string>
+  <string name="removedStudents">Вудалені</string>
   <string name="aLinkToTheClassWillBeAdded">Одкликованя на клас буде автоматічно придано у кінцьови уповісткы, завто вам не треба придавати ї самому.</string>
   <string name="pending">Чеканя</string>
   <string name="declined">Одказано</string>

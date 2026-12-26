@@ -116,7 +116,7 @@ final class RelayRound(env: Env, studyC: => Study) extends LilaController(env):
 
   def apiShow(@nowarn ts: String, @nowarn rs: String, id: RelayRoundId) =
     AnonOrScoped(_.Study.Read, _.Web.Mobile):
-      limit.relay.apiGet(rateLimited):
+      studyC.apiGetLimit(1, rateLimited):
         doApiShow(id)
 
   def embedShow(@nowarn ts: String, @nowarn rs: String, id: RelayRoundId): EssentialAction =
@@ -212,15 +212,14 @@ final class RelayRound(env: Env, studyC: => Study) extends LilaController(env):
     )
 
   def apiMyRounds = Scoped(_.Study.Read) { ctx ?=> _ ?=>
-    val source = api.myRounds(MaxPerSecond(20), getIntAs[Max]("nb")).map(jsonView.myRound)
-    limit.GlobalConcurrencyLimitPerIP.download.use(source)(jsToNdJson)
+    limit.download(api.myRounds(MaxPerSecond(20), getIntAs[Max]("nb")).map(jsonView.myRound))(jsToNdJson)
   }
 
   def apiSpotlightRounds = SecuredScoped(_.StudyAdmin) { ctx ?=> _ ?=>
-    val source = api
+    def source = api
       .spotlightRounds(MaxPerSecond(120), getIntAs[Max]("nb"), getTimestamp("since"), getTimestamp("until"))
       .map(jsonView.withSpotlight)
-    limit.GlobalConcurrencyLimitPerIP.download.use(source)(jsToNdJson)
+    limit.download(source)(jsToNdJson)
   }
 
   def streamRound(id: RelayRoundId) = AnonOrScoped(): ctx ?=>
@@ -239,7 +238,7 @@ final class RelayRound(env: Env, studyC: => Study) extends LilaController(env):
       pgnStreamResponse(pgnStream.streamGroupGames(group))
 
   private def pgnStreamResponse(source: => Source[PgnStr, ?])(using Context) =
-    limit.relay.stream()(source): limited =>
+    limit.relay.stream(source): limited =>
       Ok.chunked[PgnStr](limited.keepAlive(60.seconds, () => PgnStr(" "))).noProxyBuffer
 
   def chapter(ts: String, rs: String, id: RelayRoundId, chapterId: StudyChapterId) =

@@ -152,11 +152,14 @@
   <string name="correspondence">masno</string>
   <string name="daysPerTurn">lo se djedi be lo kelka\'u</string>
   <string name="oneDay">djedi li pa</string>
-  <plurals name="nbDays">
-    <item quantity="other">djedi li %s</item>
+  <plurals name="nbSeconds">
+    <item quantity="other">snidu li %s</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="other">cacra li %s</item>
+  </plurals>
+  <plurals name="nbDays">
+    <item quantity="other">djedi li %s</item>
   </plurals>
   <string name="time">temci</string>
   <string name="rating">nilcre</string>
@@ -585,9 +588,6 @@
   <string name="reviewWhiteMistakes">catlu lo se srera be lo se caxmati</string>
   <string name="reviewBlackMistakes">catlu lo se srera be lo te caxmati</string>
   <string name="advantage">prali</string>
-  <plurals name="nbSeconds">
-    <item quantity="other">snidu li %s</item>
-  </plurals>
   <string name="opening">cfari kelka\'u</string>
   <string name="middlegame">nunjvi midju</string>
   <string name="endgame">nunjvi fanmo</string>

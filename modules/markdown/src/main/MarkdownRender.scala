@@ -176,8 +176,9 @@ object MarkdownRender:
         "googleusercontent.com",
         "i.postimg.cc",
         "imgs.xkcd.com",
-        "image.lichess1.org",
         "image.lichess.org",
+        "lichess.org",
+        "image.lichess1.org",
         "lichess1.org",
         "pic.lichess.org",
         "127.0.0.1"

@@ -40,6 +40,7 @@ case class Modlog(
     case Modlog.scheduleDelete => "schedule delete"
     case Modlog.deleteAccount => "delete account"
     case Modlog.reopenAccount => "reopen account"
+    case Modlog.selfReopenAccount => "self reopen account"
     case Modlog.openTopic => "reopen topic"
     case Modlog.closeTopic => "close topic"
     case Modlog.showTopic => "show topic" // BC
@@ -198,6 +199,7 @@ object Modlog:
   val deleteAccount = "deleteAccount"
   val teacherCloseAccount = "teacherCloseAccount"
   val reopenAccount = "reopenAccount"
+  val selfReopenAccount = "selfReopenAccount"
   val deletePost = "deletePost"
   val openTopic = "openTopic"
   val closeTopic = "closeTopic"

@@ -168,17 +168,21 @@
   <string name="correspondence">Brævtalv</string>
   <string name="daysPerTurn">Dagar fyri hvønn leik</string>
   <string name="oneDay">Ein dag</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s dag</item>
-    <item quantity="other">%s dagar</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s sekund</item>
+    <item quantity="other">%s sekundir</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s minuttur</item>
+    <item quantity="other">%s minuttir</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s tími</item>
     <item quantity="other">%s tímar</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minuttur</item>
-    <item quantity="other">%s minuttir</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s dag</item>
+    <item quantity="other">%s dagar</item>
   </plurals>
   <string name="time">Tíð</string>
   <string name="rating">Styrkital</string>
@@ -695,10 +699,6 @@
   <string name="reviewWhiteMistakes">Met um hvít mistøk</string>
   <string name="reviewBlackMistakes">Met um svørt mistøk</string>
   <string name="advantage">Fyrimunur</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s sekund</item>
-    <item quantity="other">%s sekundir</item>
-  </plurals>
   <string name="opening">Byrjanartalv</string>
   <string name="middlegame">Miðtalv</string>
   <string name="endgame">Endatalv</string>

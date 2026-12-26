@@ -41,7 +41,7 @@ object Recap:
     mode.notProd || nowInstant.isAfter(availableAt) || Granter(_.LichessTeam)
 
   private val promotedFrom = instantOf(yearToRecap, 12, 9, 0, 0)
-  private val promotedUntil = instantOf(yearToRecap, 12, 21, 0, 0)
+  private val promotedUntil = instantOf(yearToRecap + 1, 1, 1, 0, 0)
   def promotedYear(using ctx: Context): Option[Int] =
     Option.when(
       ctx.user.exists(_.createdSinceDays(30)) &&

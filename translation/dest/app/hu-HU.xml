@@ -1,2 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<resources>
+  <string name="lichessMobileApp">Lichess mobilalkalmazás</string>
+  <string name="openTheApp" comment="Button text to open the Lichess app on the device">Lichess alkalmazás megnyitása</string>
+  <string name="downloadOnAppleAppStore">Letöltés Apple App Store-ból</string>
+  <string name="downloadOnGooglePlay">Letöltés Google Play-ből</string>
+  <string name="downloadOnFdroid">Letöltés F-Droidról</string>
+  <string name="phoneAndTablet">Telefon és tablet</string>
+  <string name="unlimitedPuzzles">Korlátlan feladvány</string>
+</resources>

@@ -222,20 +222,25 @@
   <string name="correspondence">Dopisni šah</string>
   <string name="daysPerTurn">Dana po potezu</string>
   <string name="oneDay">Jedan dan</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s dan</item>
-    <item quantity="few">%s dana</item>
-    <item quantity="other">%s dana</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s sekunda</item>
+    <item quantity="few">%s sekundi</item>
+    <item quantity="other">%s sekundi</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s minuta</item>
+    <item quantity="few">%s minuta</item>
+    <item quantity="other">%s minute</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s sat</item>
     <item quantity="few">%s sati</item>
     <item quantity="other">%s sati</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minuta</item>
-    <item quantity="few">%s minuta</item>
-    <item quantity="other">%s minute</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s dan</item>
+    <item quantity="few">%s dana</item>
+    <item quantity="other">%s dana</item>
   </plurals>
   <string name="time">Vrijeme</string>
   <string name="rating">Rejting</string>
@@ -915,11 +920,6 @@ računarsku analizu, mogućnost dopisivanja i link za slanje drugima.</string>
   <string name="reviewWhiteMistakes">Pregled grešaka bijelog</string>
   <string name="reviewBlackMistakes">Pregled grešaka crnog</string>
   <string name="advantage">Prednost</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s sekunda</item>
-    <item quantity="few">%s sekundi</item>
-    <item quantity="other">%s sekundi</item>
-  </plurals>
   <string name="opening">Otvaranje</string>
   <string name="middlegame">Središnjica</string>
   <string name="endgame">Završnica</string>

@@ -3,6 +3,11 @@
   <string name="permPublicName">Nyilvános</string>
   <string name="permSettingsName">Beállítás</string>
   <string name="permTourName">Versenyek</string>
+  <string name="permRequestName">Kérelmek</string>
+  <string name="permRequestDesc">Csatlakozási kérelmek elfogadása vagy elutasítása</string>
+  <string name="permPmAllName">Frissítések</string>
+  <string name="permRemoveName">Eltávolítás</string>
+  <string name="permRemoveDesc">Tagok kirugása</string>
   <string name="manuallyReviewAdmissionRequests">Egyénenkénti csatlakozási kérelmek</string>
   <string name="onlyLeaderLeavesTeam">Kérjük válassz egy új csapatvezetőt mielőtt kilépsz, vagy szüntesd meg a csapatot.</string>
   <plurals name="xJoinRequests">
@@ -19,5 +24,5 @@
   <string name="thisTeamBattleIsOver">A verseny véget ért, a csapatok már nem változhatnak.</string>
   <string name="oneTeamPerLine">Soronként egy csapat. Használd az automatikus kitöltést.</string>
   <string name="numberOfLeadsPerTeam">Vezetők száma csapatonként. Pontjaik összege a csapatpont.</string>
-  <string name="numberOfLeadsPerTeamHelp">Nem kellene változtatnod ezt az értéket a verseny kezdete után!</string>
+  <string name="numberOfLeadsPerTeamHelp">Nem jó megváltoztatni ezt az értéket, miután a verseny elkezdődött!</string>
 </resources>

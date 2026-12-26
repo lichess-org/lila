@@ -134,20 +134,19 @@ object Study:
   def makeId = StudyId(ThreadLocalRandom.nextString(8))
 
   def make(
-      user: User,
       from: From,
       id: Option[StudyId],
       name: Option[StudyName],
       settings: Option[Settings],
       visibility: Visibility = Visibility.unlisted
-  ) =
-    val owner = StudyMember(id = user.id, role = StudyMember.Role.Write)
+  )(using me: Me) =
+    val owner = StudyMember(id = me.userId, role = StudyMember.Role.Write)
     Study(
       id = id | makeId,
-      name = name | StudyName(s"${user.username}'s Study"),
-      members = StudyMembers(Map(user.id -> owner)),
+      name = name | StudyName(s"${me.username}'s Study"),
+      members = StudyMembers(Map(me.userId -> owner)),
       position = Position.Ref(StudyChapterId(""), UciPath.root),
-      ownerId = user.id,
+      ownerId = me.userId,
       visibility = visibility,
       settings = settings | Settings.init,
       from = from,

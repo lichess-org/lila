@@ -211,17 +211,21 @@
   <string name="correspondence">Кореспондентски</string>
   <string name="daysPerTurn">Дни за ход</string>
   <string name="oneDay">Един ден</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s ден</item>
-    <item quantity="other">%s дни</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s секунда</item>
+    <item quantity="other">%s секунди</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s минута</item>
+    <item quantity="other">%s минути</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s час</item>
     <item quantity="other">%s часа</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s минута</item>
-    <item quantity="other">%s минути</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s ден</item>
+    <item quantity="other">%s дни</item>
   </plurals>
   <string name="time">Време</string>
   <string name="rating">Рейтинг</string>
@@ -853,10 +857,6 @@
   <string name="reviewWhiteMistakes">Преглед на грешки при белите</string>
   <string name="reviewBlackMistakes">Преглед на грешки при черните</string>
   <string name="advantage">Предимство</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s секунда</item>
-    <item quantity="other">%s секунди</item>
-  </plurals>
   <string name="opening">Дебют</string>
   <string name="middlegame">Мителшпил</string>
   <string name="endgame">Ендшпил</string>

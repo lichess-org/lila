@@ -51,6 +51,10 @@
 		<item quantity="one">%s unts</item>
 		<item quantity="other">%s untsi</item>
 	</plurals>
+	<plurals name="nbPounds">
+		<item quantity="one">%s nael</item>
+		<item quantity="other">%s naela</item>
+	</plurals>
 	<string name="firstMoveTitle" comment="Title above the first move the user played most often as white, e.g. '1. e4'">Sinu tunnusomane esimene käik</string>
 	<string name="firstMoveStats" comment="Subtitle to your most played move e.g. '1. e4'. %s is the number of games played and its percentage in parentheses. e.g. '50 (67%)'">nii oled sa %s mängu alustanud valgetega</string>
 	<plurals name="puzzlesThanksVoting" comment="%s is the number of puzzles. It is also translated.">
@@ -91,10 +95,10 @@
 		<item quantity="one">Sel aastal mängisid Lichessis umbes %s minuti!</item>
 		<item quantity="other">Sel aastal mängisid Lichessis umbes %s minutit!</item>
 	</plurals>
-	<string name="donateConsiderMonthly" comment="%s is a duration e.g. '5 minutes'">Kui need sulle meeldisid, kaalu iga kuu %s minuti jagu üleilmse tööaja annetamist:</string>
-	<string name="donateConsiderOnce" comment="%s is a duration e.g. '60 minutes'">Kui need sulle meeldisid, kaalu %s minuti jagu üleilmse tööaja annetamist:</string>
-	<string name="donateConsiderMonthlyNoGames" comment="For players who did not play this year. %s is a duration e.g. '5 minutes'">Palun kaalu iga kuu %s minuti annetamist ülemaailmsest tööajast:</string>
-	<string name="donateConsiderOnceNoGames" comment="For players who did not play this year. %s is a duration e.g. '60 minutes'">Palun kaalu %s minuti annetamist ülemaailmsest tööajast:</string>
+	<string name="donateConsiderMonthly" comment="%s is a duration e.g. '5 minutes'">Kui need sulle meeldisid, kaalu iga kuu %s jagu üleilmse tööaja annetamist:</string>
+	<string name="donateConsiderOnce" comment="%s is a duration e.g. '60 minutes'">Kui need sulle meeldisid, kaalu %s jagu üleilmse tööaja annetamist:</string>
+	<string name="donateConsiderMonthlyNoGames" comment="For players who did not play this year. %s is a duration e.g. '5 minutes'">Palun kaalu iga kuu %s annetamist ülemaailmsest tööajast:</string>
+	<string name="donateConsiderOnceNoGames" comment="For players who did not play this year. %s is a duration e.g. '60 minutes'">Palun kaalu %s annetamist ülemaailmsest tööajast:</string>
 	<plurals name="donateMinutesOfUptimePerMonth" comment="%s is a number of minutes, possibly with decimals e.g. 2.5">
 		<item quantity="one">%s minut tööaega kuus</item>
 		<item quantity="other">%s minutit tööaega kuus</item>
@@ -106,7 +110,7 @@
 	<string name="donateNotToday">Mitte täna</string>
 	<string name="donateAnotherAmount" comment="Link to the donation page, where any amount can be chosen">Anneta muu summa</string>
 	<string name="donateCharity">Lichess on heategevusorganisatsioon.</string>
-	<string name="donateUptimeCosts" comment="%1$s is a duration e.g. '5 minutes'. %2$s is an amount of money e.g. '$7.50'">Lichessi käigushoidmine %1$s minutit kogu maailmas maksab meile %2$s.</string>
+	<string name="donateUptimeCosts" comment="%1$s is a duration e.g. '5 minutes'. %2$s is an amount of money e.g. '$7.50'">Lichessi käigushoidmine %1$s kogu maailmas maksab meile %2$s.</string>
 	<string name="donateSameAs" comment="%s is something that costs about the same, e.g. 'a Starbucks coffee in New York'">See on umbes sama mis %s</string>
 	<string name="donateAnchorNewYork">latte New Yorgis</string>
 	<string name="donateAnchorLondon">pint õlut Londoni kesklinnas</string>
@@ -116,9 +120,10 @@
 	<string name="donateAnchorSaoPaulo">taldrik feijoadat São Paulos</string>
 	<string name="donateAnchorCapeTown">kinopilet Kaplinnas</string>
 	<string name="donateAnchorMelbourne">*flat white* ja küpsetis Melbourne’is</string>
-	<string name="donateInThoseMinutes" comment="%s is a duration e.g. '5 minutes'. Followed by numbers of moves, games, players and games analysed by Stockfish">Sellest %s minutist saab Lichess</string>
+	<string name="donateInThoseMinutes" comment="%s is a duration e.g. '5 minutes'. Followed by numbers of moves, games, players and games analysed by Stockfish">%s aega annab Lichessile</string>
 	<string name="donateNoWorries">Pole muret! Igasugune toetus kogukonnalt on meile ülioluline, sealhulgas ka lihtsalt siin olemine.</string>
 	<string name="donateReplay">Vaata kokkuvõtet uuesti</string>
 	<string name="donateChangedMyMind">Muutsin meelt</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Sinu Lichessi kokkuvõte</string>
 	<string name="recapReady" comment="%s is the year of the recap">Sinu %s kokkuvõte on valmis!</string>
 </resources>

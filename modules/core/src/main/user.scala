@@ -337,7 +337,7 @@ object user:
   trait FlairApi:
     val adminFlairs: Set[Flair]
     def formField(anyFlair: Boolean = false, asAdmin: Boolean = false): play.api.data.Mapping[Option[Flair]]
-    def find(name: String): Option[Flair]
+    def set(name: String)(using Me): Option[Flair]
 
   /* User who is currently logged in */
   opaque type Me = User

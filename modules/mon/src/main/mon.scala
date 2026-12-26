@@ -204,8 +204,8 @@ object tutor:
     tags("hit" -> hitTag(hit), "perf" -> perf)
   val parallelism = gauge("tutor.build.parallelism").withoutTags()
   val fishnetMissing = histogram("tutor.fishnet.missing").withoutTags()
-  private def askAs(as: "mine" | "peer")(question: String, perf: PerfKey | "all") =
-    future("tutor.insight.ask", tags("question" -> question, "perf" -> perf, "as" -> as))
+  private def askAs(as: "mine" | "peer")(question: String) =
+    future("tutor.insight.ask", tags("question" -> question, "as" -> as))
 object anySearch:
   def time(found: Boolean, auth: Boolean) =
     timer("anySearch.time").withTags(tags("found" -> found, "auth" -> auth))
@@ -366,6 +366,7 @@ object email:
     val welcome = c.withTag("type", "welcome")
     def time(mailer: String) = future("email.send.time", tags("mailer" -> mailer))
   val disposableDomain = gauge("email.disposableDomain").withoutTags()
+  val secondaryPermille = gauge("email.secondaryPermille").withoutTags()
 object security:
   val torNodes = gauge("security.tor.node").withoutTags()
   object firewall:
@@ -379,8 +380,6 @@ object security:
       counter("security.proxy.hit").withTags(tags("proxy" -> prox, "action" -> action))
   def rateLimit(key: String) = counter("security.rateLimit.count").withTag("key", key)
   def concurrencyLimit(key: String) = counter("security.concurrencyLimit.count").withTag("key", key)
-  def concurrencyLevel(key: String, client: String) =
-    gauge("security.concurrencyLimit.level").withTags(tags("key" -> key, "client" -> client))
   object dnsApi:
     val mx = future("security.dnsApi.mx.time")
   object verifyMailApi:
@@ -721,7 +720,6 @@ object study:
   object pgn:
     val time = timer("study.pgn.time").withoutTags()
 object api:
-  val users = counter("api.cost").withTag("endpoint", "users")
   object challenge:
     object bulk:
       def scheduleNb(by: UserId) = counter("api.challenge.bulk.schedule.nb").withTag("by", by)

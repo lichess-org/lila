@@ -124,7 +124,6 @@ object ScalatagsTemplate extends ScalatagsTemplate
 // generic extensions
 trait ScalatagsExtensions:
 
-  export Context.ctxMe
   export lila.core.perm.Granter
 
   given Render[Icon] = _.value

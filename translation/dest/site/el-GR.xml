@@ -217,17 +217,21 @@
   <string name="correspondence">Αλληλογραφία</string>
   <string name="daysPerTurn">Ημέρες ανά κίνηση</string>
   <string name="oneDay">Μία ημέρα</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s ημέρα</item>
-    <item quantity="other">%s ημέρες</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s δευτερόλεπτο</item>
+    <item quantity="other">%s δευτερόλεπτα</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s λεπτό</item>
+    <item quantity="other">%s λεπτά</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s ώρα</item>
     <item quantity="other">%s ώρες</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s λεπτό</item>
-    <item quantity="other">%s λεπτά</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s ημέρα</item>
+    <item quantity="other">%s ημέρες</item>
   </plurals>
   <string name="time">Χρόνος</string>
   <string name="rating">Βαθμολογία</string>
@@ -334,6 +338,10 @@
   <plurals name="nbRated">
     <item quantity="one">%s βαθμολογημένο</item>
     <item quantity="other">%s βαθμολογημένα</item>
+  </plurals>
+  <plurals name="nbRatedGames">
+    <item quantity="one">%s βαθμολογημένο παιχνίδι</item>
+    <item quantity="other">%s βαθμολογημένα παιχνίδια</item>
   </plurals>
   <plurals name="nbWins">
     <item quantity="one">%s νίκη</item>
@@ -843,6 +851,8 @@
   <string name="hue">Χροιά</string>
   <string name="boardReset">Επαναφορά χρωμάτων στα προκαθορισμένα</string>
   <string name="pieceSet">Επιλογή κομματιών</string>
+  <string name="showLess">Εμφάνιση λιγότερων</string>
+  <string name="showMore">Εμφάνιση περισσότερων</string>
   <string name="embedInYourWebsite">Ενσωματώστε στην ιστοσελίδα σας</string>
   <string name="usernameAlreadyUsed">Αυτό το όνομα χρήστη ήδη χρησιμοποιείται, παρακαλώ δοκιμάστε ένα άλλο.</string>
   <string name="usernamePrefixInvalid">Το όνομα χρήστη πρέπει να αρχίζει με ένα γράμμα.</string>
@@ -898,10 +908,6 @@
   <string name="reviewWhiteMistakes">Ανασκόπηση λαθών λευκών</string>
   <string name="reviewBlackMistakes">Ανασκόπηση λαθών μαύρων</string>
   <string name="advantage">Πλεονέκτημα</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s δευτερόλεπτο</item>
-    <item quantity="other">%s δευτερόλεπτα</item>
-  </plurals>
   <string name="opening">Άνοιγμα</string>
   <string name="middlegame">Μέσο</string>
   <string name="endgame">Φινάλε</string>

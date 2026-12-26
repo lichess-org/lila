@@ -8,7 +8,7 @@
     <item quantity="few">%s партій</item>
     <item quantity="other">%s партій</item>
   </plurals>
-  <string name="remove">Удалити</string>
+  <string name="remove">Вудалити</string>
   <string name="pgnTags">PGN міткы</string>
   <string name="like">Полюбити</string>
   <string name="newTag">Нова мітка</string>
@@ -17,7 +17,7 @@
   <string name="next">Дале</string>
   <string name="cloneStudy">Клоновати</string>
   <string name="copyChapterPgn">Копіровати PGN</string>
-  <string name="open">Удкрыти</string>
+  <string name="open">Вудкрыти</string>
   <string name="noPinnedComment">Не є</string>
   <string name="empty">Пустый</string>
   <string name="editor">Міняч</string>

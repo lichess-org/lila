@@ -366,6 +366,7 @@ GET   /$lang<\w\w\w?>/practice                    controllers.Practice.indexLang
 # Streamer
 GET   /streamer                        controllers.Streamer.index(page: Int ?= 1)
 GET   /api/streamer/live               controllers.Streamer.live
+GET   /api/streamer/channels           controllers.Streamer.apiChannels
 POST  /api/x/streamer/youtube-pubsub   controllers.Streamer.onYoutubeVideo
 GET   /api/x/streamer/youtube-pubsub   controllers.Streamer.youtubePubSubChallenge
 POST  /api/streamer/twitch-eventsub    controllers.Streamer.onTwitchEventSub
@@ -791,7 +792,6 @@ GET   /api/account                     controllers.Account.apiMe
 GET   /api/account/playing             controllers.Account.apiNowPlaying
 GET   /api/account/email               controllers.Account.apiEmail
 GET   /api/account/kid                 controllers.Account.apiKid
-POST  /api/account/kid                 controllers.Account.apiKidPost
 GET   /api/account/preferences         controllers.Pref.apiGet
 POST  /api/account/preferences/:name   controllers.Pref.apiSet(name)
 GET   /api/challenge                   controllers.Challenge.apiList

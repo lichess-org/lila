@@ -211,14 +211,17 @@
   <string name="correspondence">通信チェス</string>
   <string name="daysPerTurn">1 手あたり日数</string>
   <string name="oneDay">1日</string>
-  <plurals name="nbDays">
-    <item quantity="other">%s日</item>
+  <plurals name="nbSeconds">
+    <item quantity="other">%s 秒</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="other">%s 分</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="other">%s時間</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="other">%s 分</item>
+  <plurals name="nbDays">
+    <item quantity="other">%s日</item>
   </plurals>
   <string name="time">時間</string>
   <string name="rating">レーティング</string>
@@ -322,6 +325,9 @@
   <string name="freeOnlineChess">無料オンラインチェス</string>
   <plurals name="nbRated">
     <item quantity="other">%s 局レート戦</item>
+  </plurals>
+  <plurals name="nbRatedGames">
+    <item quantity="other">レート戦 %s 局</item>
   </plurals>
   <plurals name="nbWins">
     <item quantity="other">%s 勝</item>
@@ -870,9 +876,6 @@
   <string name="reviewWhiteMistakes">白の悪手をチェックする</string>
   <string name="reviewBlackMistakes">黒の悪手をチェックする</string>
   <string name="advantage">優位</string>
-  <plurals name="nbSeconds">
-    <item quantity="other">%s 秒</item>
-  </plurals>
   <string name="opening">序盤</string>
   <string name="middlegame">中盤</string>
   <string name="endgame">終盤</string>

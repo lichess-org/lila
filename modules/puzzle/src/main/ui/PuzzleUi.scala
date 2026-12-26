@@ -94,9 +94,11 @@ final class PuzzleUi(helpers: Helpers, val bits: PuzzleBits)(
         )
 
   private def themeInfo(using Context) =
-    p(cls := "puzzle-themes__db text", dataIcon := Icon.Heart):
+    p(cls := "puzzle-themes__db")(
+      icons.heart.svg(cls := "puzzle-themes__db__icon"),
       trans.puzzleTheme.puzzleDownloadInformation:
         a(href := "https://database.lichess.org/")("database.lichess.org")
+    )
 
   private def themeCategory(cat: I18nKey, themes: List[PuzzleTheme.WithCount])(using Context) =
     frag(

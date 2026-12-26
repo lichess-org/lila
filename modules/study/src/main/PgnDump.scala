@@ -7,6 +7,7 @@ import scalalib.StringOps.slug
 
 import lila.tree.Node.{ Shape, Shapes }
 import lila.tree.{ Analysis, Branch, Node, Root }
+import lila.core.Context
 
 final class PgnDump(
     chapterRepo: ChapterRepo,
@@ -18,10 +19,11 @@ final class PgnDump(
 
   import PgnDump.*
 
-  def chaptersOf(study: Study, flags: Chapter => WithFlags): Source[PgnStr, ?] =
+  def chaptersOf(study: Study, flags: Chapter => WithFlags)(using Context): Source[PgnStr, ?] =
     chapterRepo
       .orderedByStudySource(study.id)
       .mapAsync(1)(chapter => ofChapter(study, flags(chapter))(chapter))
+      .throttle(chaptersPerSecond, 1.second)
 
   def ofFirstChapter(study: Study, flags: WithFlags): Fu[Option[PgnStr]] =
     chapterRepo
@@ -129,6 +131,11 @@ final class PgnDump(
     annotator.toPgnString(analysis.fold(pgn)(annotator.addEvals(pgn, _)))
 
 object PgnDump:
+
+  def chaptersPerSecond(using ctx: lila.core.Context) =
+    if ctx.userIs(_.isVerified) then 100
+    else if ctx.isAuth then 30
+    else 10
 
   case class WithFlags(
       comments: Boolean,

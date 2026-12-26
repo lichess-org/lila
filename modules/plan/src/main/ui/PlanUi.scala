@@ -63,7 +63,7 @@ final class PlanUi(helpers: Helpers)(style: PlanStyle, contactEmail: EmailAddres
                     iconTag(patronIconChar),
                     div(
                       h1(cls := "box__top")(trp.thankYou()),
-                      if ctx.me.exists(_.plan.lifetime) then trp.youHaveLifetime()
+                      if ctx.userIs(_.plan.lifetime) then trp.youHaveLifetime()
                       else
                         patron.expiresAt.map: expires =>
                           frag(
@@ -162,9 +162,9 @@ final class PlanUi(helpers: Helpers)(style: PlanStyle, contactEmail: EmailAddres
                               tpe := "radio",
                               name := "freq",
                               id := "freq_lifetime",
-                              ctx.me.exists(_.plan.lifetime).option(disabled),
+                              ctx.userIs(_.plan.lifetime).option(disabled),
                               value := "lifetime",
-                              cls := List("lifetime-check" -> ctx.me.exists(_.plan.lifetime))
+                              cls := List("lifetime-check" -> ctx.userIs(_.plan.lifetime))
                             ),
                             label(`for` := "freq_lifetime")(trp.lifetime())
                           )

@@ -45,31 +45,31 @@ class RawHtmlTest extends munit.FunSuite:
       s"""link to <a rel="nofollow noreferrer" href="$url" target="_blank">$url</a> here"""
     )
   test("detect direct giphy gif URL"):
-    val url = "https://media.giphy.com/media/s0mE1d/giphy.gif"
+    val url = "media.giphy.com/media/s0mE1d/giphy.gif"
     val picUrl = "https://media.giphy.com/media/s0mE1d/giphy.gif"
     assertEquals(
-      addLinks(s"""img to $url here"""),
+      addLinks(s"""img to https://$url here"""),
       s"""img to <img class="embed" src="$picUrl" alt="$url"/> here"""
     )
   test("detect indirect without tags giphy gif URL"):
-    val url = "https://giphy.com/gifs/s0mE1d"
+    val url = "giphy.com/gifs/s0mE1d"
     val picUrl = "https://media.giphy.com/media/s0mE1d/giphy.gif"
     assertEquals(
-      addLinks(s"""img to $url here"""),
+      addLinks(s"""img to https://$url here"""),
       s"""img to <img class="embed" src="$picUrl" alt="$url"/> here"""
     )
   test("detect indirect with tags giphy gif URL"):
-    val url = "https://giphy.com/gifs/some-text-1-s0mE1d"
+    val url = "giphy.com/gifs/some-text-1-s0mE1d"
     val picUrl = "https://media.giphy.com/media/s0mE1d/giphy.gif"
     assertEquals(
-      addLinks(s"""img to $url here"""),
+      addLinks(s"""img to https://$url here"""),
       s"""img to <img class="embed" src="$picUrl" alt="$url"/> here"""
     )
   test("detect imgur image URL"):
-    val url = "https://imgur.com/NXy19Im"
+    val url = "imgur.com/NXy19Im"
     val picUrl = "https://i.imgur.com/NXy19Im.jpg"
     assertEquals(
-      addLinks(s"""img to $url here"""),
+      addLinks(s"""img to https://$url here"""),
       s"""img to <img class="embed" src="$picUrl" alt="$url"/> here"""
     )
   test("ignore imgur image URL >> quotes"):
@@ -83,6 +83,27 @@ class RawHtmlTest extends munit.FunSuite:
     assertEquals(
       addLinks(s"""link to $url here"""),
       s"""link to <a rel="nofollow noreferrer" href="$url" target="_blank">$url</a> here"""
+    )
+  test("lichess image URL"):
+    val path = "/files/assets/banners/lichess-org-profile-banner.png"
+    val url = "https://lichess.org/files/assets/banners/lichess-org-profile-banner.png"
+    assertEquals(
+      addLinks(s"""img to $url here"""),
+      s"""img to <img class="embed" src="$path" alt="$path"/> here"""
+    )
+  test("fake img lichess endpoint"):
+    val path = "/dgt#.png"
+    val url = "lichess.org/dgt#.png"
+    assertEquals(
+      addLinks(s"""img to https://$url here"""),
+      s"""img to <a href="$path">$url</a> here"""
+    )
+  test("fake img third party"):
+    val path = "//example.com/foo#.png"
+    val url = "lichess.org//example.com/foo#.png"
+    assertEquals(
+      addLinks(s"""img to $url here"""),
+      s"""img to <a href="$path">$url</a> here"""
     )
 
   test("internal links"):

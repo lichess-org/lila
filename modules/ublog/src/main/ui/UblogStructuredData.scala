@@ -13,8 +13,12 @@ final class UblogStructuredData(helpers: Helpers, net: NetConfig):
   private given Writes[Instant] = Writes: d =>
     JsString(isoDateTimeFormatter.print(d))
 
-  def apply(user: User, post: UblogPost, image: Option[Url]) =
+  def apply(user: User, post: UblogPost, image: Option[Url])(using Translate) =
     post.lived.map: live =>
+      val author = user
+        .is(UserId.lichess)
+        .so(lila.ui.bits.organizationJson(net))
+        .getOrElse(authorJson(user))
       lila.ui.bits.structuredData("BlogPosting"):
         Json.obj(
           "headline" -> post.title,
@@ -25,11 +29,14 @@ final class UblogStructuredData(helpers: Helpers, net: NetConfig):
           "datePublished" -> live.at,
           "dateModified" -> post.updated.map(_.at).getOrElse(live.at),
           "discussionUrl" -> Option.when(~post.discuss)(routeUrl(routes.Ublog.discuss(post.id))),
-          "author" -> user
-            .is(UserId.lichess)
-            .so(lila.ui.bits.organizationJson(net))
-            .getOrElse(authorJson(user)),
-          "publisher" -> lila.ui.bits.organizationJson(net)
+          "author" -> author,
+          "publisher" -> lila.ui.bits.organizationJson(net),
+          "isPartOf" -> Json.obj(
+            "@type" -> "Blog",
+            "@id" -> routeUrl(routes.Ublog.index(user.username)),
+            "name" -> trans.ublog.xBlog.txt(user.username),
+            "author" -> author
+          )
         )
 
   private def authorJson(user: User) =

@@ -187,17 +187,21 @@
   <string name="correspondence">Цоцахъе хъвай</string>
   <string name="daysPerTurn">Хъурщиялъе къо</string>
   <string name="oneDay">Цо къо</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s къо</item>
-    <item quantity="other">%s къо</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s секунд</item>
+    <item quantity="other">%s секунд</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s минут</item>
+    <item quantity="other">%s минут</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s сагӀат</item>
     <item quantity="other">%s сагӀат</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s минут</item>
-    <item quantity="other">%s минут</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s къо</item>
+    <item quantity="other">%s къо</item>
   </plurals>
   <string name="time">Заман</string>
   <string name="rating">Рейтинг</string>
@@ -779,10 +783,6 @@
   <string name="reviewWhiteMistakes">ХъахӀазул гъалатӀазухъ балагьизе</string>
   <string name="reviewBlackMistakes">ЧӀегӀеразул гъалатӀазухъ балагьизе</string>
   <string name="advantage">ТӀокӀлъи</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s секунд</item>
-    <item quantity="other">%s секунд</item>
-  </plurals>
   <string name="opening">Байбихьи</string>
   <string name="middlegame">БакьулъхӀай</string>
   <string name="endgame">АхирхӀай</string>

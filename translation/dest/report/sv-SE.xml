@@ -1,2 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<resources>
+  <string name="whatIsTheMatter">Vad är problemet?</string>
+  <string name="cheat">Fusk</string>
+  <string name="troll">Troll</string>
+  <string name="reportVerbalAbuse">Verbala trakasserier/svordomar/trolling</string>
+  <string name="reportViolence">Våld / hot</string>
+  <string name="reportSelfHarm">Självmord / självskada</string>
+  <string name="reportHate">Hattal / sexism</string>
+  <string name="reportSpam">Spam</string>
+  <string name="readMoreAboutLichessReports">Läs mer om Lichess rapporter</string>
+  <string name="reportMaximumCharacters">Max 3000 tecken.</string>
+  <string name="reportCheatBoostHelp">Klistra in länken till partiet/partierna och förklara vad som är fel med den här användarens beteende. Säg inte bara \"de fuskar\", utan säg oss hur du kom fram till denna slutsats.</string>
+  <string name="reportUsernameHelp">Förklara varför detta användarnamn är kränkande. Säg inte bara \"det är stötande/olämpligt\", utan säg till oss hur ni kom fram till denna slutsats, särskilt om brottet är fördunkelt, inte på engelska, i slang, eller en historisk/kulturell referens.</string>
+  <string name="processReportFasterInEnglish" comment="Appears on the &quot;Report a user&quot; page https://lichess.org/report, to encourage users to write in English, so any Lichess moderator can process it.">Vi kan behandla din anmälan snabbare om du skriver på engelska.</string>
+  <string name="provideOneCheatedGameLink">Vänligen ange minst en länk till ett spel för granskning.</string>
+  <string name="thanksForTheReport">Tack för rapporten</string>
+  <string name="moderatorsWillReviewSoon">Moderatorerna kommer att granska det mycket snart, och vidta lämpliga åtgärder.</string>
+  <string name="blockUserInMeantime">Under tiden kan du blockera denna användare:</string>
+</resources>

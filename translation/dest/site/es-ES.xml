@@ -220,17 +220,21 @@
   <string name="correspondence">Correspondencia</string>
   <string name="daysPerTurn">Días por turno</string>
   <string name="oneDay">Un día</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s día</item>
-    <item quantity="other">%s días</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s segundo</item>
+    <item quantity="other">%s segundos</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s minuto</item>
+    <item quantity="other">%s minutos</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s hora</item>
     <item quantity="other">%s horas</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minuto</item>
-    <item quantity="other">%s minutos</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s día</item>
+    <item quantity="other">%s días</item>
   </plurals>
   <string name="time">Tiempo</string>
   <string name="rating">Puntuación</string>
@@ -338,6 +342,10 @@
   <plurals name="nbRated">
     <item quantity="one">%s por puntos</item>
     <item quantity="other">%s por puntos</item>
+  </plurals>
+  <plurals name="nbRatedGames">
+    <item quantity="one">%s partida por puntos</item>
+    <item quantity="other">%s partidas por puntos</item>
   </plurals>
   <plurals name="nbWins">
     <item quantity="one">%s victoria</item>
@@ -910,10 +918,6 @@ Amigos jugando: %2$s</string>
   <string name="reviewWhiteMistakes">Revisar los errores del blanco</string>
   <string name="reviewBlackMistakes">Revisar los errores del negro</string>
   <string name="advantage">Ventaja</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s segundo</item>
-    <item quantity="other">%s segundos</item>
-  </plurals>
   <string name="opening">Apertura</string>
   <string name="middlegame">Medio juego</string>
   <string name="endgame">Final</string>

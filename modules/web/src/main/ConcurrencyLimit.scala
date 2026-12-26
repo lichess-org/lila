@@ -20,7 +20,6 @@ final class ConcurrencyLimit[K](
 
   private val storage = ConcurrencyLimit.Storage(ttl, maxConcurrency, toString)
   private val limitedMon = lila.mon.security.concurrencyLimit(key)
-  private def levelMon(k: K) = lila.mon.security.concurrencyLevel(key, toString(k))
 
   def compose[T](k: K)(using Req): Option[Source[T, ?] => Source[T, ?]] =
     if storage.get(k) >= maxConcurrency then
@@ -28,13 +27,11 @@ final class ConcurrencyLimit[K](
       limitedMon.increment()
       none
     else
-      val level = storage.inc(k)
-      if level >= 3 then levelMon(k).update(level)
+      storage.inc(k)
       some:
         _.watchTermination(): (_, done) =>
           done.onComplete: _ =>
-            val level = storage.dec(k)
-            if level >= 2 then levelMon(k).update(level)
+            storage.dec(k)
 
   def apply[T](k: K)(using Req): Limiter[T] = makeSource =>
     makeResult =>

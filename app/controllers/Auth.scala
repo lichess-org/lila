@@ -230,37 +230,35 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
   def signupPost = OpenBody:
     NoTor:
       Firewall:
-        WithProxy: _ ?=>
+        WithProxy:
           if HTTPRequest.isLichobile
           then
-            BadRequest:
-              jsonError:
-                Json.obj("username" -> List("Please use our new mobile app! https://lichess.org/app"))
+            JsonBadRequest:
+              Json.obj("username" -> List("Please use our new mobile app! https://lichess.org/app"))
           else
-            limit.enumeration.signup(rateLimited):
-              import Signup.Result.*
-              env.security.signup
-                .website(ctx.blind, simpleSignup)
-                .flatMap:
-                  case RateLimited | ForbiddenNetwork | SimpleSignupDuplicate =>
-                    t3Counter(_.signup.fail("rateLimit"))
-                    rateLimited
-                  case TurnstileFail =>
-                    t3Counter(_.signup.fail("turnstile"))
-                    val f = forms.signup.full(simpleSignup)
-                    val form = f.form.withGlobalError("Invalid captcha")
-                    BadRequest.page(views.auth.signup(form, f.simple))
-                  case FormInvalid(err) =>
-                    t3Counter(_.signup.fail("form", err.some))
-                    val f = forms.signup.full(simpleSignup)
-                    BadRequest.page(views.auth.signup(err, f.simple))
-                  case ConfirmEmail(user, email) =>
-                    t3Counter(_.signup.step("emailConfirm"))
-                    redirectWithReferrer(routes.Auth.checkYourEmail).withCookies:
-                      EmailConfirm.cookie.newSession(env.security.lilaCookie, user, email)
-                  case AllSet(user, email) =>
-                    t3Counter(_.signup.success)
-                    welcome(user, email, sendWelcomeEmail = true) >> redirectNewUser(user)
+            import Signup.Result.*
+            env.security.signup
+              .website(ctx.blind, simpleSignup)
+              .flatMap:
+                case RateLimited | ForbiddenNetwork | SimpleSignupDuplicate =>
+                  t3Counter(_.signup.fail("rateLimit"))
+                  rateLimited
+                case TurnstileFail =>
+                  t3Counter(_.signup.fail("turnstile"))
+                  val f = forms.signup.full(simpleSignup)
+                  val form = f.form.withGlobalError("Invalid captcha")
+                  BadRequest.page(views.auth.signup(form, f.simple))
+                case FormInvalid(err) =>
+                  t3Counter(_.signup.fail("form", err.some))
+                  val f = forms.signup.full(simpleSignup)
+                  BadRequest.page(views.auth.signup(err, f.simple))
+                case ConfirmEmail(user, email) =>
+                  t3Counter(_.signup.step("emailConfirm"))
+                  redirectWithReferrer(routes.Auth.checkYourEmail).withCookies:
+                    EmailConfirm.cookie.newSession(env.security.lilaCookie, user, email)
+                case AllSet(user, email) =>
+                  t3Counter(_.signup.success)
+                  welcome(user, email, sendWelcomeEmail = true) >> redirectNewUser(user)
 
   private def welcome(user: UserModel, email: EmailAddress, sendWelcomeEmail: Boolean)(using
       ctx: Context

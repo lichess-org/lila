@@ -6,7 +6,7 @@ import lila.core.config.RateLimit as Enforce
 
 /** Throttler that allows X operations per Y unit of time Not thread safe */
 final class RateLimit[K](
-    credits: Int,
+    credits: RateLimit.Credits,
     duration: FiniteDuration,
     limiterKey: String,
     log: Boolean = true
@@ -63,6 +63,7 @@ final class RateLimit[K](
 
 object RateLimit:
 
+  type Credits = Int
   type ChargeWith = Cost => Unit
   type Charge = () => Unit
   type Cost = Int
