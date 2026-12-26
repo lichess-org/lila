@@ -133,17 +133,17 @@
   <string name="realTime">ପ୍ରକୃତ ସମୟ</string>
   <string name="correspondence">ବହୁତ ଲମ୍ବା ସମୟ ର ଖେଳ</string>
   <string name="oneDay">ଦିନେ</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s ଦିନ</item>
-    <item quantity="other">%s ଦିନ</item>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s ମିନିଟ୍</item>
+    <item quantity="other">%s ମିନିଟ୍</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s ଘଣ୍ଟା</item>
     <item quantity="other">%s ଘଣ୍ଟା</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s ମିନିଟ୍</item>
-    <item quantity="other">%s ମିନିଟ୍</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s ଦିନ</item>
+    <item quantity="other">%s ଦିନ</item>
   </plurals>
   <string name="time">ସମୟ</string>
   <string name="rating">ମୂଲ୍ୟାୟନ</string>

@@ -20,6 +20,8 @@ trait ResponseBuilder(using Executor)
 
   given Conversion[Result, Fu[Result]] = fuccess(_)
 
+  def pageCost(page: Int, step: Int = 3) = (page / step).atLeast(1)
+
   def rateLimitedMsg(using ctx: Context) =
     if !ctx.isAuth && HTTPRequest.isApiOrPgn(ctx.req)
     then "Use an oauth token to get more requests per minute."

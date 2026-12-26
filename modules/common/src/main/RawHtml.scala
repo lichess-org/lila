@@ -98,24 +98,21 @@ object RawHtml:
           lazy val isHttp = domainS - start == 7
           lazy val url = s"${(if isHttp then "http://" else "https://")}$allButScheme"
           lazy val text = if isHttp then url else allButScheme
+          def img = expandImg.so(end == sArr.length || sArr(end) != '"').so(imgUrl(text))
 
           sb.append:
-            if isTldInternal then
-              linkRender
-                .flatMap(_(allButScheme, text).map(_.render))
-                .getOrElse(s"""<a href="${
-                    if allButScheme.isEmpty then "/"
-                    else allButScheme
-                  }">${allButScheme match
-                    case USER_LINK(user) => s"@$user"
-                    case _ => s"${netDomain}$allButScheme"
-                  }</a>""")
-            else
-              {
-                if (end < sArr.length && sArr(end) == '"') || !expandImg then None
-                else imgUrl(url)
-              }.getOrElse:
-                s"""<a rel="nofollow noreferrer" href="$url" target="_blank">$text</a>"""
+            img | {
+              if isTldInternal then
+                linkRender
+                  .flatMap(_(allButScheme, text).map(_.render))
+                  .getOrElse:
+                    val href = if allButScheme.isEmpty then "/" else allButScheme
+                    val body = allButScheme match
+                      case USER_LINK(user) => s"@$user"
+                      case _ => s"${netDomain}$allButScheme"
+                    s"""<a href="$href">$body</a>"""
+              else s"""<a rel="nofollow noreferrer" href="$url" target="_blank">$text</a>"""
+            }
 
           lastAppendIdx = end
           m.find
@@ -154,21 +151,23 @@ object RawHtml:
       do last -= 1
     last + 1
 
-  private val lichessRegex = """https://lichess\.org/.+\.(?:webp|jpe?g|png|gif)""".r
-  private val imgurRegex = """https?://(?:i\.)?imgur\.com/(\w++)(?:\.jpe?g|\.png|\.gif)?""".r
+  private val localRegex = """/(?:assets|files)/[\w-/]+\.(?:webp|jpe?g|png|gif)""".r
+  private val lichessRegex = """lichess\.org/(?:assets|files)/[\w-/]+\.(?:webp|jpe?g|png|gif)""".r
+  private val imgurRegex = """(?:i\.)?imgur\.com/(\w++)(?:\.jpe?g|\.png|\.gif)?""".r
   private val giphyRegex =
-    """https://(?:media\.giphy\.com/media/|giphy\.com/gifs/(?:\w+-)*+)(\w+)(?:/giphy\.gif)?""".r
-  private val postimgRegex = """https://(?:i\.)?postimg\.cc/([\w/-]+)(?:\.jpe?g|\.png|\.gif)?""".r
-  private val ibbRegex = """https?://i\.ibb\.co/(?:[\w]+/[\w]+\.(?:jpe?g|png|gif|webp))""".r
+    """(?:media\.giphy\.com/media/|giphy\.com/gifs/(?:\w+-)*+)(\w+)(?:/giphy\.gif)?""".r
+  private val postimgRegex = """(?:i\.)?postimg\.cc/([\w/-]+)(?:\.jpe?g|\.png|\.gif)?""".r
+  private val ibbRegex = """i\.ibb\.co/(?:[\w]+/[\w]+\.(?:jpe?g|png|gif|webp))""".r
 
   private def imgUrl(url: String): Option[Html] =
     url
       .match
-        case lichessRegex() => Option(url)
+        case localRegex() => Option(url)
+        case lichessRegex() => Option(s"https://$url")
         case imgurRegex(id) => Option(s"""https://i.imgur.com/$id.jpg""")
         case giphyRegex(id) => Option(s"""https://media.giphy.com/media/$id/giphy.gif""")
         case postimgRegex(id) => Option(s"""https://i.postimg.cc/$id.jpg""")
-        case ibbRegex() => Option(url)
+        case ibbRegex() => Option(s"https://$url")
         case _ => None
       .map: img =>
         Html(s"""<img class="embed" src="$img" alt="$url"/>""")

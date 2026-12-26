@@ -187,17 +187,17 @@
   <string name="correspondence">Maalinle</string>
   <string name="daysPerTurn">Maalmood doorkiiba</string>
   <string name="oneDay">Hal maalin</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s maalin</item>
-    <item quantity="other">%s maalmood</item>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s mirir</item>
+    <item quantity="other">%s mirir</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s saacad</item>
     <item quantity="other">%s saacadood</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s mirir</item>
-    <item quantity="other">%s mirir</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s maalin</item>
+    <item quantity="other">%s maalmood</item>
   </plurals>
   <string name="time">Waqtiga</string>
   <string name="rating">Qiimaynta</string>

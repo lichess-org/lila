@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="swissTournaments">İsveçrə Sistemli Turnirlər</string>
+  <string name="swissTournaments">İsveçrə sistemli turnirlər</string>
   <plurals name="viewAllXRounds" comment="viewAllXRounds [one] [other]&#10;&#10;%s is the number of rounds in the Swiss tournament.">
     <item quantity="one">Tura bax</item>
     <item quantity="other">Hər %s tura bax</item>
   </plurals>
+  <string name="earlyDrawsAnswer">İsveçrə oyunları zamanı oyunçular 30 gediş tamamlanana qədər heç-heçə razılaşa bilməzlər. Bu tədbir əvvəlcədən razılaşdırılmış heç-heçəni əngəlləyə bilməsə də, oyunun gedişində ani şəkildə heç-heçə razılaşmanı çətinləşdirir.</string>
+  <string name="roundRobinA">Biz bunu əlavə etmək istərdik, amma təəssüf ki, Round Robin onlayn formada işləmir.
+Bunun səbəbi turniri erkən tərk edən iştirakçılarla ədalətli şəkildə mübarizənin mümkünsüz olmasıdır. Onlayn tədbirdə bütün oyunçuların bütün oyunlarını oynamağını gözləyə bilmərik. Bu baş verməyəcək və nəticədə əksər Round Robin turnirləri qüsurlu və ədalətsiz olacaq ki, bu da onun əsas məqsədini puç edir. 
+Onlayn Round Robin turnirinə ən yaxın variant çox yüksək raund sayına malik İsveçrə turniri oynamaqdır. Beləliklə, turnir bitməzdən əvvəl bütün mümkün qarşılaşmalar oynanılmış olacaq.</string>
+  <string name="pairingWaitTimeSwiss">Yavaş: bütün oyunçuları gözləməlisiniz</string>
+  <string name="tieBreak">Tay-breklər</string>
 </resources>

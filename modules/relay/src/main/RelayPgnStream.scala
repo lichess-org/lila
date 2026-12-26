@@ -10,6 +10,7 @@ import lila.db.dsl.*
 import lila.relay.BSONHandlers.given
 import lila.relay.RelayRoundRepo.selectors.notLongFinished
 import lila.study.{ Chapter, ChapterRepo, PgnDump, Study, StudyRepo }
+import lila.core.Context
 
 final class RelayPgnStream(
     pgnExport: RelayPgnExport,
@@ -22,21 +23,21 @@ final class RelayPgnStream(
 
   import pgnExport.*
 
-  def ofGames(rt: RelayRound.WithTourAndStudy, flags: PgnDump.WithFlags): Source[PgnStr, ?] =
+  def ofGames(rt: RelayRound.WithTourAndStudy, flags: PgnDump.WithFlags)(using Context): Source[PgnStr, ?] =
     studyPgnDump.chaptersOf(rt.study, flagsFor(rt.withTour, _, flags))
 
-  def ofStudy(s: Study)(using Req): Fu[Option[Source[PgnStr, ?]]] =
+  def ofStudy(s: Study)(using Context): Fu[Option[Source[PgnStr, ?]]] =
     roundRepo
       .byIdWithTour(s.id.into(RelayRoundId))
       .map2: rt =>
         ofGames(rt.withStudy(s), requestPgnFlags)
 
-  def exportFullTourAs(tour: RelayTour, me: Option[User])(using Req): Source[PgnStr, ?] =
+  def exportFullTourAs(tour: RelayTour, authorized: Option[Me])(using Context): Source[PgnStr, ?] =
     Source.futureSource:
       for
         rounds <- roundRepo.byTourOrdered(tour.id)
         studies <- studyRepo.byOrderedIds(rounds.map(_.studyId))
-        visible = studies.filter(_.canView(me.map(_.id)))
+        visible = studies.filter(_.canView(authorized.map(_.userId)))
         withStudy =
           for
             r <- rounds
@@ -62,7 +63,7 @@ final class RelayPgnStream(
         yield date
       case _ => none
 
-  def exportFullMonth(since: Instant): Source[PgnStr, ?] =
+  def exportFullMonth(since: Instant)(using Context): Source[PgnStr, ?] =
     roundRepo.coll
       .aggregateWith[Bdoc](readPreference = ReadPref.sec): framework =>
         import framework.*
@@ -98,7 +99,7 @@ final class RelayPgnStream(
       .flatMapConcat(ofGames(_, defaultFlags))
       .throttle(100, 1.second)
 
-  def streamRoundGames(rs: RelayRound.WithStudy)(using Req): Source[PgnStr, ?] =
+  def streamRoundGames(rs: RelayRound.WithStudy)(using Context): Source[PgnStr, ?] =
     val flags = requestPgnFlags
     Source.futureSource:
       tourRepo
@@ -108,7 +109,7 @@ final class RelayPgnStream(
         .map: rt =>
           initialSource(rt, flags).concat(pgnSource(flags, SyncResult.roundBusChannel(rt.relay.id)))
 
-  def streamTourGames(tour: RelayTour)(using Req): Source[PgnStr, ?] =
+  def streamTourGames(tour: RelayTour)(using Context): Source[PgnStr, ?] =
     val flags = requestPgnFlags
     Source.futureSource:
       for
@@ -118,7 +119,7 @@ final class RelayPgnStream(
         .flatMapConcat(initialSource(_, flags))
         .concat(pgnSource(flags, SyncResult.tourBusChannel(tour.id)))
 
-  def streamGroupGames(group: RelayGroup)(using Req, Option[Me]): Source[PgnStr, ?] =
+  def streamGroupGames(group: RelayGroup)(using Context): Source[PgnStr, ?] =
     val flags = requestPgnFlags
     Source.futureSource:
       for
@@ -161,7 +162,7 @@ final class RelayPgnStream(
 
   private case class SyncEvent(chapterIds: Set[StudyChapterId], in: RelayRound.WithTourAndStudy)
 
-  private def initialSource(rt: RelayRound.WithTourAndStudy, flags: PgnDump.WithFlags) =
+  private def initialSource(rt: RelayRound.WithTourAndStudy, flags: PgnDump.WithFlags)(using Context) =
     if rt.relay.hasStarted
-    then ofGames(rt, flags).throttle(32, 1.second)
+    then ofGames(rt, flags)
     else Source.empty[PgnStr]

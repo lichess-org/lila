@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { kingCastleUci } from '../src/game/chess';
+import { kingCastleUci } from '../src/game/kingCastleUci';
 
 const castles = 'r3k2r/8/8/8/8/8/8/R3K2R w KQkq - 0 1';
 

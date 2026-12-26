@@ -193,17 +193,21 @@
   <string name="correspondence">نامە ناردن</string>
   <string name="daysPerTurn">بۆ هەر جوڵەیەک یەک رۆژ</string>
   <string name="oneDay">یەک رۆژ</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s رۆژ</item>
-    <item quantity="other">%s رۆژ</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s چرکە</item>
+    <item quantity="other">%s چرکە</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s خولەکێک</item>
+    <item quantity="other">%s خولەکێک</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s کاتژمێرێک</item>
     <item quantity="other">%s کاتژمێرێک</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s خولەکێک</item>
-    <item quantity="other">%s خولەکێک</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s رۆژ</item>
+    <item quantity="other">%s رۆژ</item>
   </plurals>
   <string name="time">کات</string>
   <string name="rating">هەڵسەنگاندن</string>
@@ -814,10 +818,6 @@
   <string name="reviewWhiteMistakes">پێداچوونەوە بە هەڵەکانی سپی</string>
   <string name="reviewBlackMistakes">پێداچوونەوە بە هەڵەکانی ڕەش</string>
   <string name="advantage">سوود</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s چرکە</item>
-    <item quantity="other">%s چرکە</item>
-  </plurals>
   <string name="opening">دەستپێک</string>
   <string name="middlegame">ناوەڕاستی یاری</string>
   <string name="endgame">بەشی کۆتایی یاری</string>

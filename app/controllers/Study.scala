@@ -31,13 +31,9 @@ final class Study(
     apiC: => Api
 ) extends LilaController(env):
 
-  private def pgnDump = env.study.pgnDump
+  import env.study.pgnDump
 
-  val apiGetLimit = limit.authOrIp("study.api.get")(
-    period = 3.minutes,
-    credits = 120 * 3,
-    anon = Left(15 * 3)
-  )
+  val apiGetLimit = limit.authOrAsnIp("study.api.get")(120 * 3, 3.minutes)
 
   def search(text: String, page: Int, order: Option[StudyOrder]) =
     OpenOrScopedBody(parse.anyContent)(_.Study.Read, _.Web.Mobile):
@@ -59,7 +55,7 @@ final class Study(
                 )
               yield res
             case Some(clean) =>
-              limit.enumeration.search(rateLimited):
+              apiGetLimit(pageCost(page), rateLimited):
                 env
                   .studySearch(clean.take(100), order | StudyOrder.relevant, page)
                   .flatMap: pag =>
@@ -459,13 +455,13 @@ final class Study(
 
   private def doPgn(study: StudyModel, flags: Update[WithFlags])(using ctx: Context) =
     def makeStudySource = pgnDump.chaptersOf(study, _ => flags(pgnDump.requestPgnFlags()))
-    limit.studyDownload()(
+    limit.download(
       org.apache.pekko.stream.scaladsl.Source.futureSource:
         if study.isRelay
         then env.relay.pgnStream.ofStudy(study).map(_ | makeStudySource)
         else fuccess(makeStudySource)
-    ): pgnSource =>
-      Ok.chunked(pgnSource.throttle(limit.studyDownload.perSecond, 1.second))
+    ): source =>
+      Ok.chunked(source)
         .asAttachmentStream(s"${pgnDump.filename(study)}.pgn")
         .as(PGN)
         .publicCache(pgnResultCache(study, 15))
@@ -522,11 +518,10 @@ final class Study(
       else username.into(UserName)
     val userId = name.id
     val isMe = ctx.is(userId)
-    val makeStream = env.study.studyRepo
+    def makeStream = env.study.studyRepo
       .sourceByOwner(userId, isMe)
       .flatMapConcat(pgnDump.chaptersOf(_, _ => pgnDump.requestPgnFlags()))
-      .throttle(if isMe then 20 else 10, 1.second)
-    apiC.GlobalConcurrencyLimitPerIpAndUserOption(userId.some)(makeStream): source =>
+    limit.download(makeStream): source =>
       Ok.chunked(source)
         .asAttachmentStream(s"${name}-${if isMe then "all" else "public"}-studies.pgn")
         .as(PGN)

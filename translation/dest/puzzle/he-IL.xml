@@ -13,8 +13,8 @@
   <string name="origin">מקור</string>
   <string name="specialMoves">צעדים מיוחדים</string>
   <string name="didYouLikeThisPuzzle">אהבת את החידה?</string>
-  <string name="upVote">הצבעה בעד החידה</string>
-  <string name="downVote">הצבעה נגד החידה</string>
+  <string name="upVote">חידה נהדרת!</string>
+  <string name="downVote">חידה רעה!</string>
   <string name="yourPuzzleRatingWillNotChange">דירוג החידות שלך לא ישתנה. שימו לב כי פתירת חידות אינה תחרות. הדירוג נועד לאפשר בחירה של חידות המתאימות לרמה הנוכחית שלך.</string>
   <string name="findTheBestMoveForWhite">מצא/י את המהלך הטוב ביותר ללבן.</string>
   <string name="findTheBestMoveForBlack">מצא/י את המהלך הטוב ביותר לשחור.</string>
@@ -80,6 +80,11 @@
   <string name="searchPuzzles">חיפוש פאזלים</string>
   <string name="fromMyGamesNone">אין פאזלים מהמשחקים שלך במאגר, אך אנחנו עדיין אוהבים אותך!
 שחק/י משחקי Rapid ו־Classical כדי להגדיל את הסבירות שיתווסף פאזל משלך!</string>
+  <plurals name="puzzlesFoundInUserGames">
+    <item quantity="one">חידה אחת נמצאה במשחקים של %2$s</item>
+    <item quantity="two">שתי חידות נמצאו במשחקים של %2$s</item>
+    <item quantity="other">%1$s חידות נמצאו במשחקים של %2$s</item>
+  </plurals>
   <string name="puzzleDashboardDescription">אימון וניתוח יובילו לשיפור</string>
   <plurals name="nbPlayed">
     <item quantity="one">%s שוּחק</item>

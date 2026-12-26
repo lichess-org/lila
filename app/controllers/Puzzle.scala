@@ -76,10 +76,10 @@ final class Puzzle(env: Env, apiC: => Api) extends LilaController(env):
   def apiMany(idsStr: String) = AnonOrScoped(_.Web.Mobile): ctx ?=>
     val ids = idsStr.split(',').take(50).flatMap(Puz.toId).toList
     val cost =
-      if ctx.isMobileOauth then ids.length / 10
-      else if HTTPRequest.isLichessMobile then ids.length / 5
+      if ctx.isMobileOauth then pageCost(ids.length, 10)
+      else if HTTPRequest.isLichessMobile then pageCost(ids.length, 5)
       else ids.length
-    fetchRateLimit.ofReq(cost.atLeast(1), rateLimited):
+    getRateLimit(cost.atLeast(1), rateLimited):
       WithPuzzlePerf:
         for
           puzzles <- env.puzzle.api.puzzle.findMany(ids)
@@ -305,11 +305,10 @@ final class Puzzle(env: Env, apiC: => Api) extends LilaController(env):
               .flatMap:
                 _.fold(redirectNoPuzzle)(renderShow(_, angle, color = color))
 
-  private val fetchRateLimit =
-    env.security.ipTrust.rateLimit(400, 1.hour, "puzzle.fetch.ip", _.antiScraping(dch = 5, others = 1))
+  private val getRateLimit = limit.authOrAsnIp("puzzle.fetch")(400, 1.hour)
 
   def apiNext = AnonOrScoped(_.Puzzle.Read):
-    fetchRateLimit.ofReq(if ctx.isAuth then 1 else 5, rateLimited):
+    getRateLimit(if ctx.isAuth then 1 else 3, rateLimited):
       PuzzleSettings.validate.fold(
         JsonBadRequest,
         (angle, settings) =>
@@ -331,7 +330,7 @@ final class Puzzle(env: Env, apiC: => Api) extends LilaController(env):
       before = getTimestamp("before"),
       since = getTimestamp("since")
     )
-    apiC.GlobalConcurrencyLimitPerIpAndUserOption(me.some)(env.puzzle.activity.stream(config))(jsToNdJson)
+    apiC.jsonDownload(env.puzzle.activity.stream(config))
   }
 
   def apiDashboard(days: Days) = AuthOrScoped(_.Puzzle.Read, _.Web.Mobile) { _ ?=> me ?=>
@@ -384,11 +383,11 @@ final class Puzzle(env: Env, apiC: => Api) extends LilaController(env):
   def apiBatchSelect(angleStr: String) = AnonOrScoped(_.Puzzle.Read, _.Web.Mobile): ctx ?=>
     val nb = (getInt("nb") | 15).atLeast(1).atMost(50)
     val cost =
-      if ctx.isMobileOauth then 0
-      else if HTTPRequest.isLichessMobile then (nb / 5).atLeast(1)
-      else if ctx.isAuth then (nb / 3).atLeast(1)
+      if ctx.isMobileOauth then pageCost(nb, 15)
+      else if HTTPRequest.isLichessMobile then pageCost(nb, 5)
+      else if ctx.isAuth then pageCost(nb, 3)
       else nb
-    fetchRateLimit.ofReq(cost, rateLimited):
+    getRateLimit(cost, rateLimited):
       PuzzleAngle
         .find(angleStr)
         .fold(fuccess(notFoundJson(s"No $angleStr puzzles found"))): angle =>
@@ -399,8 +398,7 @@ final class Puzzle(env: Env, apiC: => Api) extends LilaController(env):
   private def batchSelect(angle: PuzzleAngle, settings: PuzzleSettings, nb: Int)(using Option[Me], Perf) =
     env.puzzle.batch.nextForMe(angle, settings, nb.atMost(50)).flatMap(env.puzzle.jsonView.batch)
 
-  private val solveRateLimit =
-    env.security.ipTrust.rateLimit(500, 1.hour, "puzzle.solve.ip", _.proxyMultiplier(2))
+  private val solveRateLimit = limit.authOrAsnIp("puzzle.solve")(500, 1.hour)
 
   def apiBatchSolve(angleStr: String) = AnonOrScopedBody(parse.json)(_.Puzzle.Write, _.Web.Mobile): ctx ?=>
     if !PuzzleForm.batch.isValid(ctx.body.body)
@@ -414,7 +412,7 @@ final class Puzzle(env: Env, apiC: => Api) extends LilaController(env):
             val cost = data.solutions.size * {
               if ctx.isMobileOauth then 1 else if ctx.isAuth then 2 else 5
             }
-            solveRateLimit.ofReq(cost, rateLimited):
+            solveRateLimit(cost, rateLimited):
               val angle = PuzzleAngle.find(angleStr) | PuzzleAngle.mix
               for
                 rounds <- ctx.me match

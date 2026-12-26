@@ -20,10 +20,13 @@ final class PasswordReset(
 
   import Mailer.html.*
 
+  private val linkLifetime = 10.minutes
+
   def send(user: User, email: EmailAddress)(using lang: Lang): Funit =
     tokener.make(user.id).flatMap { token =>
       lila.mon.email.send.resetPassword.increment()
       val url = routeUrl(routes.Auth.passwordResetConfirm(token))
+      val expiry = trans.passwordReset_linkExpires.pluralSameTxt(linkLifetime.toMinutes)
       mailer.sendOrFail:
         Mailer.Message(
           to = email,
@@ -35,11 +38,14 @@ ${trans.passwordReset_clickOrIgnore.txt()}
 
 $url
 
-${trans.common_linkNotWorking.txt()}"""),
+${trans.common_linkNotWorking.txt()}
+
+$expiry"""),
           htmlBody = emailMessage(
             pDesc(trans.passwordReset_intro()),
             p(trans.passwordReset_clickOrIgnore()),
             potentialAction(metaName("Reset password"), Mailer.html.url(url)),
+            p(expiry),
             serviceNote
           ).some
         )
@@ -59,7 +65,7 @@ ${trans.common_linkNotWorking.txt()}"""),
 
   private val tokener = StringToken.withLifetimeAndFutureValue[UserId](
     secret = tokenerSecret,
-    lifetime = 10.minutes,
+    lifetime = linkLifetime,
     getCurrentValue = id =>
       for
         hash <- userRepo.getPasswordHash(id)

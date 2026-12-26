@@ -1,7 +1,5 @@
 package lila.web
 
-import chess.format.pgn.PgnStr
-
 import lila.common.{ ClientName, HTTPRequest }
 import lila.core.limit.*
 import lila.core.net.{ ASN, IpAddress }
@@ -10,59 +8,53 @@ import lila.core.security.IsProxy
 import lila.core.socket.Sri
 import lila.memo.RateLimit
 import lila.ui.Context
+import lila.core.security.ReqProxy
 
 final class Limiters(using Executor, lila.core.config.RateLimit):
 
   import RateLimit.*
 
-  private given (using ctx: lila.core.Context): Req = ctx.req
-
-  def authOrIp(key: String)(
-      period: FiniteDuration,
-      credits: Credits,
-      anon: Either[Credits, ReqLimiter]
+  def authOrAsnIp(key: String)(credits: Credits, period: FiniteDuration)(using
+      reqProxy: ReqProxy
   ): ReqLimiter =
+
     def authCost(using ctx: lila.core.Context) =
       if Granter.opt(_.ApiHog)(using ctx.me) then 2
       else if ctx.userIs(_.isVerified) then 3
       else 10
-    val auth = RateLimit[UserId](credits * 10, period, s"$key.auth")
-    val anonLimiter: ReqLimiter = anon.fold(
-      credits =>
-        val limit = RateLimit[IpAddress](credits * 2, period, s"$key.anon")
-        (cost, limited) =>
-          compute =>
-            ctx ?=>
-              val deviceCost = if ClientName(ctx.req).isMobile then 1 else 2
-              limit(HTTPRequest.ipAddress(ctx.req), limited, cost * deviceCost)(compute)
-      ,
-      identity
-    )
+
+    val authLimiter = RateLimit[UserId](credits * 10, period, s"$key.auth")
+
+    val anonLimiter: ReqLimiter =
+      val strategy = lila.common.constants.defaultRateLimitStrategy
+      val asnLimit = RateLimit[ASN](200, 3.minutes, s"$key.asn")
+      val ipLimit = RateLimit[IpAddress](credits * 10, period, s"$key.anon")
+      (cost, limited) =>
+        compute =>
+          ctx ?=>
+            reqProxy(ctx.req).flatMap: proxy =>
+              val multiplier =
+                if HTTPRequest.ipTier(ctx.req).yes then 1
+                else if ClientName(ctx.req).isMobile then 5
+                else 10
+              val reqCost = (cost * multiplier * strategy(proxy)).toInt
+              def ip = HTTPRequest.ipAddress(ctx.req)
+              def postAsn = ipLimit(ip, limited, reqCost)(compute)
+              HTTPRequest
+                .asn(ctx.req)
+                .fold(postAsn): asn =>
+                  val asnCost = if proxy.isFloodish then 3 else if proxy.isVpn then 1 else 0
+                  asnLimit(asn, limited, reqCost * asnCost, msg = s"$proxy $ip")(compute)
+
     (cost, limited) =>
       compute =>
         ctx ?=>
           ctx.me match
-            case Some(me) => auth(me.userId, limited, cost * authCost)(compute)
+            case Some(me) => authLimiter(me.userId, limited, cost * authCost)(compute)
             case None => anonLimiter(cost, limited)(compute)
 
-  object GlobalConcurrencyLimitPerIP:
-
-    def events(using ctx: Context): ConcurrencyLimit[IpAddress] =
-      if !ctx.isAuth then eventsForAnon
-      else if ctx.userIs(_.isVerified) then eventsForVerifiedUser
-      else eventsForUser
-
-    def download(using ctx: Context): ConcurrencyLimit[IpAddress] =
-      if ctx.userIs(_.isVerified) then downloadForVerifiedUser
-      else downloadBase
-
-    private val eventsForAnon = ConcurrencyLimit[IpAddress](4, "api.ip.events.anon")
-    private val eventsForUser = ConcurrencyLimit[IpAddress](8, "api.ip.events.user")
-    private val eventsForVerifiedUser = ConcurrencyLimit[IpAddress](16, "api.ip.events.verified")
-
-    private val downloadBase = ConcurrencyLimit[IpAddress](2, "api.ip.download")
-    private val downloadForVerifiedUser = ConcurrencyLimit[IpAddress](8, "api.ip.download")
-    val generous = ConcurrencyLimit[IpAddress](20, "api.ip.generous")
+  val events = CtxConcurrencyLimiter("api.events", 4, 4, 8)
+  val download = CtxConcurrencyLimiter("api.download", 2, 3, 8)
 
   val setupPost = RateLimit[IpAddress](5, 1.minute, "setup.post", log = false)
 
@@ -195,22 +187,8 @@ final class Limiters(using Executor, lila.core.config.RateLimit):
 
   val anyPageByUser = RateLimit[MyId](40, 2.minutes, "page.user")
 
-  object studyDownload:
-    private val auth = ConcurrencyLimit[UserId](3, "study.download.auth")
-    private val anon = ConcurrencyLimit[IpAddress](1, "study.download.anon")
-    def perSecond(using ctx: Context) = if ctx.isAuth then 30 else 10
-    def apply[T]()(using ctx: Context): ConcurrencyLimit.Limiter[PgnStr] =
-      ctx.userId.fold(anon(ctx.ip))(auth(_))
-
   val teamKick =
     RateLimit.composite[MyId](key = "team.kick.api.user")(("fast", 10, 2.minutes), ("slow", 50, 1.day))
-
-  def userProfileLimiter[A](rateLimited: => Fu[A])(using
-      me: Option[Me]
-  )(using IsProxy, Context)(op: => Fu[A]): Fu[A] =
-    enumeration.userProfile(rateLimited):
-      val myCost = if Granter.opt(_.UserModView) then 0 else 1
-      anyPageByUser.option(me.map(_.myId), rateLimited, myCost)(op)
 
   object relay:
 
@@ -235,53 +213,13 @@ final class Limiters(using Executor, lila.core.config.RateLimit):
     val push = RateLimit[UserId](120 * 3, 1.minutes, "broadcast.round.push").myCost:
       if Granter(_.Relay) then 1 else 3
 
-    object stream:
-      private val auth = ConcurrencyLimit[UserId](8, "broadcast.stream.auth")
-      private val verified = ConcurrencyLimit[UserId](32, "broadcast.stream.verified")
-      private val anon = ConcurrencyLimit[IpAddress](2, "broadcast.stream.anon")
-      def apply[T]()(using ctx: Context): ConcurrencyLimit.Limiter[PgnStr] = ctx.me match
-        case None => anon(ctx.ip)
-        case Some(me) if me.isVerified => verified(me.userId)
-        case Some(me) => auth(me.userId)
+    val stream = CtxConcurrencyLimiter("broadcast.stream", 2, 8, 32)
 
-  object enumeration:
-
-    private val maxCost = 3
-
-    private val openingLimiter = RateLimit[ASN](15 * maxCost, 1.minute, "opening.byKeyAndMoves.proxy")
-    def opening[A]: AsnLimit[A] = asnLimit(openingLimiter)
-
-    private val userProfileLimiter = RateLimit[ASN](60 * maxCost, 1.minute, "user.profile.page.proxy")
-    def userProfile[A]: AsnLimit[A] = asnLimit(userProfileLimiter)
-
-    private val searchLimiter = RateLimit[ASN](15 * maxCost, 1.minute, "search.proxy")
-    def search[A]: AsnLimit[A] = asnLimit(searchLimiter)
-
-    private val cloudEvalLimiter = RateLimit[ASN](30 * maxCost, 1.minute, "cloudEval.proxy")
-    def cloudEval[A]: AsnLimit[A] = asnLimit(cloudEvalLimiter)
-
-    private val fidePlayerLimiter = RateLimit[ASN](60 * maxCost, 1.minute, "fide.player.proxy")
-    def fidePlayer[A]: AsnLimit[A] = asnLimit(fidePlayerLimiter)
-
-    private val signupLimiter = RateLimit[ASN](20 * maxCost, 1.minute, "user.signup.proxy")
-    def signup[A]: AsnLimit[A] = asnLimit(signupLimiter, flatCost(maxCost))
-
-    private type AsnLimit[A] = (IsProxy, Req, Option[MyId]) ?=> (=> Fu[A]) => (=> Fu[A]) => Fu[A]
-
-    private def asnLimit[A](
-        limiter: RateLimiter[ASN],
-        cost: IsProxy ?=> Int = defaultCost
-    ): AsnLimit[A] =
-      (proxy, req, me) ?=>
-        default =>
-          f =>
-            if proxy.no || me.isDefined || HTTPRequest.ipTier(req).yes then f
-            else HTTPRequest.asn(req).fold(f)(asn => limiter(asn, default, cost)(f))
-
-    private def defaultCost(using proxy: IsProxy): Int =
-      if proxy.isFloodish then maxCost
-      else if proxy.isVpn then 1
-      else 0
-
-    private def flatCost(cost: Int)(using proxy: IsProxy): Int =
-      if proxy.yes then cost else 0
+  final class CtxConcurrencyLimiter(key: String, anon: Int, auth: Int, verified: Int):
+    private val anonLimit = ConcurrencyLimit[IpAddress](anon, s"$key.anon")
+    private val authLimit = ConcurrencyLimit[UserId](auth, s"$key.auth")
+    private val verifiedLimit = ConcurrencyLimit[UserId](verified, s"$key.verified")
+    def apply[T](using ctx: Context): ConcurrencyLimit.Limiter[T] = ctx.me match
+      case None => anonLimit(ctx.ip)
+      case Some(me) if me.isVerified => verifiedLimit(me.userId)
+      case Some(me) => authLimit(me.userId)

@@ -127,7 +127,7 @@ private object TutorBuilder:
       ec: Executor
   ): Fu[AnswerMine[Dim]] = insightApi
     .ask(question.timeFilter(config).filter(Filter(user.perfType)), user.user, withPovs = false)
-    .monSuccess(lila.mon.tutor.askMine(question.monKey, user.perfType.key))
+    .monSuccess(lila.mon.tutor.askMine(question.monKey))
     .map(AnswerMine.apply)
 
   def answerPeer[Dim](question: Question[Dim], user: TutorPlayer, nbGames: Max = peerNbGames)(using
@@ -135,7 +135,7 @@ private object TutorBuilder:
       ec: Executor
   ): Fu[AnswerPeer[Dim]] = insightApi
     .askPeers(question.filter(Filter(user.perfType)), user.perfStats.rating, nbGames = nbGames)
-    .monSuccess(lila.mon.tutor.askPeer(question.monKey, user.perfType.key))
+    .monSuccess(lila.mon.tutor.askPeer(question.monKey))
     .map(AnswerPeer.apply)
 
   def answerManyPerfs[Dim](
@@ -152,7 +152,7 @@ private object TutorBuilder:
         tutorUsers.head.user,
         withPovs = false
       )
-      .monSuccess(lila.mon.tutor.askMine(question.monKey, "all"))
+      .monSuccess(lila.mon.tutor.askMine(question.monKey))
       .map(AnswerMine.apply)
     peerByPerf <- tutorUsers.toList.map(answerPeer(question, _)).parallel
     peer = AnswerPeer(InsightAnswer(question, peerByPerf.flatMap(_.answer.clusters), Nil))

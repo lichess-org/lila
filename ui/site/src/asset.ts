@@ -1,4 +1,4 @@
-import { COLORS } from 'chessops';
+import { COLORS } from 'chessops/types';
 
 import { memoize } from 'lib';
 import { script as xhrScript } from 'lib/xhr';

@@ -1,8 +1,6 @@
 // no side effects allowed due to re-export by index.ts
 
-import { type Chess, type NormalMove, parseUci, makeUci, opposite, kingCastlesTo } from 'chessops';
-import { normalizeMove } from 'chessops/chess';
-import { parseFen } from 'chessops/fen';
+import { parseUci, opposite } from 'chessops/util';
 
 import { shuffle } from '@/algo';
 
@@ -40,31 +38,10 @@ export function fen960(): string {
   return `${board.join('')}/pppppppp/8/8/8/8/PPPPPPPP/${board.join('').toUpperCase()}`;
 }
 
-export function normalMove(chess: Chess, uci: Uci): { uci: Uci; move: NormalMove } | undefined {
-  const bareMove = parseUci(uci);
-  const move =
-    bareMove && 'from' in bareMove ? { ...bareMove, ...normalizeMove(chess, bareMove) } : undefined;
-  return move && chess.isLegal(move) ? { uci: makeUci(move), move } : undefined;
-}
-
 export function isUci(maybeUci: string): maybeUci is Uci {
   return !!parseUci(maybeUci);
 }
 
 export function validUci(maybeUci: string): Uci | undefined {
   return isUci(maybeUci) ? maybeUci : undefined;
-}
-
-// castling is encoded as the king taking its own rook.
-// returns the same move as the king going two squares, like chessground when rookCastle is off.
-export function kingCastleUci(fen: FEN, uci: Uci): Uci {
-  if (!uci.startsWith('e')) return uci;
-  const move = parseUci(uci);
-  const setup = parseFen(fen);
-  if (!move || !('from' in move) || 'error' in setup) return uci;
-  const { board } = setup.value;
-  const king = board.get(move.from);
-  const rook = board.get(move.to);
-  if (king?.role !== 'king' || rook?.role !== 'rook' || rook.color !== king.color) return uci;
-  return makeUci({ from: move.from, to: kingCastlesTo(king.color, move.to > move.from ? 'h' : 'a') });
 }

@@ -3,13 +3,21 @@
   <string name="secHeadCheckmates">Mattok</string>
   <string name="secHeadPawnEndgames">Gyalogvégjátékok</string>
   <string name="secHeadRookEndgames">Bástyavégjátékok</string>
+  <string name="stNamCheckmatePatternsI">Mattképek I</string>
+  <string name="stNamCheckmatePatternsII">Mattképek II</string>
+  <string name="stNamCheckmatePatternsIII">Mattképek III</string>
+  <string name="stNamCheckmatePatternsIV">Mattképek IV</string>
   <string name="stNamThePin">A kötés</string>
   <string name="stNamTheSkewer">A nyárs</string>
   <string name="stNamTheFork">A villa</string>
   <string name="stNamDiscoveredAttacks">Felfedett támadás</string>
   <string name="stNamDoubleCheck">Kettős sakk</string>
+  <string name="stNamXRay">Röntgen</string>
   <string name="stNamZugzwang">Lépéskényszer</string>
   <string name="stNamGreekGift">Görögajándék</string>
   <string name="stNamKeySquares">Kulcsmezők</string>
   <string name="stNamOpposition">Oppozíció</string>
+  <string name="stNam7thRankRookPawn">7. sori bástyagyalog</string>
+  <string name="stNamBasicRookEndgames">Alapvető bástyavégjátékok</string>
+  <string name="stDesVersusAQueen">Egy vezér ellen</string>
 </resources>

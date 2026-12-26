@@ -160,7 +160,7 @@ enum ClientName:
   def name = toString
   def isCrawler = this == crawler
   def isFishnet = this == fishnet
-  def isHuman = !isCrawler && !isFishnet
+  def isHuman = !isCrawler && !isFishnet && !isPlaybot
   def isMobile = this == mobile
   def isLichobile = this == lichobile
   def isXhr = this == xhr

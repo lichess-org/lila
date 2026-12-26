@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="challengeAFriend" comment="be mindful how 'friend' translates in gendered languages. look for a more neutral term if there's an issue, or base your translation on a different phrase like 'invite to a game'. keep it short and convey the button's meaning without offense.">ጓደኛህን ፈታተን</string>
+  <string name="playAgainstComputer">ከኮምፒውተር ጋር ይጫወቱ</string>
+  <string name="gameMode">የጨዋታ ሁኔታ</string>
+  <string name="createLobbyGame">የሎቢ ጨዋታ ይፍጠሩ</string>
   <string name="toInviteSomeoneToPlayGiveThisUrl">ሌላ ሰው ለመጋበዝ ፣ ይህን ማስፈንጠሪያ ያጋሩ</string>
   <string name="gameOver">ጨዋታው አልቋል</string>
   <string name="waitingForOpponent">ተጫዋቹን እየጠበቀ</string>
   <string name="orLetYourOpponentScanQrCode">ወይም ተቃዋሚዎ ይህን የQR ኮድ እንዲቃኝ ይፍቀዱለት</string>
+  <string name="reusableChallengeUrl">እንደገና ጥቅም ላይ ሊውል የሚችል የፈተና ዩአርኤል</string>
+  <string name="permanentLinkForAnyoneToChallengeYou">ማንኛውም ሰው በእነዚህ ትክክለኛ ቅንብሮች አማካኝነት እርስዎን እንዲገዳደር የሚያስችል ቋሚ አገናኝ።</string>
   <string name="waiting">እየጠበቀ</string>
   <string name="yourTurn">የእርስዎ ተራ</string>
   <string name="aiNameLevelAiLevel">%1$s ደረጃ %2$s</string>
@@ -20,6 +26,7 @@
   <string name="asBlack">እንደ ጥቁር</string>
   <string name="randomColor">ከሁለት በአንዱ</string>
   <string name="createAGame">ጨዋታ ይፍጠሩ</string>
+  <string name="createTheGame">ጨዋታውን ፍጠር</string>
   <string name="whiteIsVictorious">ነጭ አሸንፏል</string>
   <string name="blackIsVictorious">ጥቁር አሸንፏል</string>
   <string name="youPlayTheWhitePieces">በነጭ ነው የምትጫወተው</string>
@@ -50,6 +57,8 @@
   <string name="blackLeftTheGame">ጥቁር ጨዋታውን ትቶ ሄዷል</string>
   <string name="whiteDidntMove">ነጭ አልሄደም</string>
   <string name="blackDidntMove">ጥቁር አልሄደም</string>
+  <string name="whiteAborted">ዋይት ጨዋታውን አቋረጠ</string>
+  <string name="blackAborted">ጥቁር ጨዋታውን አቋረጠ</string>
   <string name="requestAComputerAnalysis">የኮሞፒውተር ትንተና ይጠይቁ</string>
   <string name="computerAnalysis">የኮምፒውተር ትንተና</string>
   <string name="computerAnalysisAvailable">የኮምፒውተር ትንተና ይገኛል</string>
@@ -57,11 +66,45 @@
   <string name="analysis">የትንተና ሰሌዳ</string>
   <string name="depthX">ጥልቀት %s</string>
   <string name="usingServerAnalysis">የሰርቨር ትንተና</string>
+  <string name="loadingEngine">ሞተር በመጫን ላይ...</string>
+  <string name="calculatingMoves">እንቅስቃሴዎችን በማስላት ላይ...</string>
+  <string name="engineFailed">ሞተሩን በመጫን ላይ ስህተት ተከስቷል</string>
+  <string name="cloudAnalysis">የደመና ትንተና</string>
+  <string name="goDeeper">ወደ ጥልቁ ግባ</string>
+  <string name="showThreat">ዛቻ አሳይ</string>
+  <string name="inLocalBrowser">በአካባቢያዊ አሳሽ</string>
+  <string name="toggleLocalEvaluation">የአካባቢ ግምገማን ይቀያይሩ</string>
+  <string name="promoteVariation">ልዩነትን አበረታታ</string>
+  <string name="makeMainLine">ዋና መስመር ፍጠር</string>
+  <string name="deleteFromHere">ከዚህ ሰርዝ</string>
+  <string name="collapseVariations">የመውደቅ ልዩነቶች</string>
+  <string name="expandVariations">ልዩነቶችን አስፋ</string>
+  <string name="forceVariation">ወደ ልዩነት ቀይር</string>
   <string name="move">ማንቀሳቀስ</string>
   <string name="capture">ተያዘ</string>
   <string name="close">ዝጋ</string>
   <string name="winning">አሸናፊ</string>
+  <plurals name="mateInXHalfMoves">
+    <item quantity="one">በ%s ግማሽ እንቅስቃሴ ቼክሜት</item>
+    <item quantity="other">በ%s ግማሽ እንቅስቃሴዎች ማት</item>
+  </plurals>
   <string name="openings">መክፈቻ</string>
   <string name="winPreventedBy50MoveRule">በ 50-እንቅስቃሴ ሕግ አሸናፊው ተገቷል</string>
   <string name="lossSavedBy50MoveRule">በ 50-እንቅስቃሴ ሕግ ሽንፈት ተገቷል</string>
+  <plurals name="numberBlunders">
+    <item quantity="one">%s ስህተት</item>
+    <item quantity="other">የ%s ስህተቶች</item>
+  </plurals>
+  <plurals name="numberMistakes">
+    <item quantity="one">%s ስህተት</item>
+    <item quantity="other">%s ስህተቶች</item>
+  </plurals>
+  <plurals name="numberInaccuracies">
+    <item quantity="one">%s ትክክል አለመሆን</item>
+    <item quantity="other">%s ትክክል ያልሆኑ ነገሮች</item>
+  </plurals>
+  <plurals name="nbPlayers">
+    <item quantity="one">%s ተጫዋች</item>
+    <item quantity="other">%s ተጫዋቾች</item>
+  </plurals>
 </resources>

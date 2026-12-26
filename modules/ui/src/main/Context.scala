@@ -11,7 +11,7 @@ import lila.core.user.KidMode
 
 /* Data available in every HTTP request */
 trait Context extends lila.core.Context:
-  def isAuth: Boolean
+  val lang: Lang
   def isOAuth: Boolean
   def user: Option[User]
   def userId: Option[UserId]
@@ -33,9 +33,6 @@ trait Context extends lila.core.Context:
   lazy val acceptLanguages: Set[Language] =
     playAcceptLanguages(req).view.map(toLanguage).toSet + defaultLanguage ++
       user.flatMap(_.realLang.map(toLanguage)).toSet
-
-object Context:
-  given ctxMe(using ctx: Context): Option[Me] = ctx.me
 
 /* data necessary to render the lichess website layout */
 trait PageContext extends Context:

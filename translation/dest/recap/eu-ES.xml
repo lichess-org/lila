@@ -10,6 +10,10 @@
 	<string name="timeDedication" comment="Shown to players who played more than 10 days of chess this year">Hau da benetako dedikazioa!</string>
 	<string name="timeEveryMinuteCounted" comment="Shown to players who played between 5 and 10 days of chess this year">Minutu horietako bakoitzak balioa zuen.</string>
 	<string name="timeWellSpent" comment="Shown to players who played less than 5 days of chess this year">Ondo emandako denbora, jokaldiz jokaldi.</string>
+	<plurals name="timeLordOfTheRings" comment="%s is a number. The Lord of the Rings extended trilogy lasts about 11 hours and 26 minutes">
+		<item quantity="one">Eraztunen Jaunaren hiru pelikula luzatuak behin ikusi zenitzakeen.</item>
+		<item quantity="other">Eraztunen Jaunaren hiru pelikula luzatuak %s aldiz ikusi zenitzakeen</item>
+	</plurals>
 	<string name="timeHowManyMoves">Zenbat jokaldi egin dituzu denbora guzti horretan?</string>
 	<plurals name="nbMovesPlayed">
 		<item quantity="one">Jokaldi %s mugitu duzu</item>
@@ -18,9 +22,21 @@
 	<string name="movesOfWoodPushed" comment="%s is a weight in grams, kilograms, ounces or pounds">Hori %s egun mugitzea da!</string>
 	<string name="movesStandardPiecesWeight">Pieza arruntek, bakoitzak 40g inguru pisatzen dute</string>
 	<string name="movesStandardPiecesWeightImperial">Pieza arruntek, bakoitzak 1,4 oz inguru pisatzen dute</string>
+	<plurals name="movesGrandPianos" comment="%s is a number of grand pianos weighing about 450kg each">
+		<item quantity="one">Piano handi %sen pisua inguru</item>
+		<item quantity="other">%s piano handiren pisua beste</item>
+	</plurals>
 	<plurals name="nbMoves">
 		<item quantity="one">Jokaldi %s</item>
 		<item quantity="other">%s jokaldi</item>
+	</plurals>
+	<plurals name="nbGamesAnalysedByStockfish" comment="%s is a number of games that got a computer analysis, shown with how many moves, games and players Lichess sees in a few minutes">
+		<item quantity="one">Stockfishek aztertutako partida %s</item>
+		<item quantity="other">Stockfishek aztertutako %s partida</item>
+	</plurals>
+	<plurals name="nbNewGames" comment="%s is a number of games started, shown with how many moves, players and students Lichess sees in a few minutes">
+		<item quantity="one">Partida berri %s</item>
+		<item quantity="other">%s partida berri</item>
 	</plurals>
 	<string name="mostFrequentOpponents">Gehienetan jokatu dituzun aurkariak</string>
 	<plurals name="nbGrams">
@@ -30,6 +46,14 @@
 	<plurals name="nbKilograms">
 		<item quantity="one">Kilogramo %s</item>
 		<item quantity="other">%s kilogramo</item>
+	</plurals>
+	<plurals name="nbOunces">
+		<item quantity="one">Ontza %s</item>
+		<item quantity="other">%s ontza</item>
+	</plurals>
+	<plurals name="nbPounds">
+		<item quantity="one">Libra %s</item>
+		<item quantity="other">%s libra</item>
 	</plurals>
 	<string name="firstMoveTitle" comment="Title above the first move the user played most often as white, e.g. '1. e4'">Zure lehen jokaldi bereizgarria</string>
 	<string name="firstMoveStats" comment="Subtitle to your most played move e.g. '1. e4'. %s is the number of games played and its percentage in parentheses. e.g. '50 (67%)'">eginez hasi dituzu zure %s partida</string>
@@ -68,10 +92,22 @@
 	</plurals>
 	<string name="donateOneMoreThing">Gauza bat gehiago…</string>
 	<string name="donateAlreadyPatron">Jada Babesle zara, eskerrik asko! Gauza bat gehiago…</string>
+	<plurals name="donateYouPlayedMinutes" comment="%s is the number of minutes the user played this year">
+		<item quantity="one">Aurten, minutu %s inguru jokatu duzu Lichessen!</item>
+		<item quantity="other">Aurten %s minutu inguru jokatu dituzu Lichessen!</item>
+	</plurals>
 	<string name="donateConsiderMonthly" comment="%s is a duration e.g. '5 minutes'">Gustatu bazaizkizu, anima zaitez hilero %s ematera Lichess mundu osoan martxan mantentzeko:</string>
 	<string name="donateConsiderOnce" comment="%s is a duration e.g. '60 minutes'">Gustatu bazaizkizu, anima zaitez %s ematera Lichess mundu osoan martxan mantentzeko:</string>
 	<string name="donateConsiderMonthlyNoGames" comment="For players who did not play this year. %s is a duration e.g. '5 minutes'">Mesedez, anima zaitez hilero %s ematera Lichess mundu osoan martxan mantentzeko:</string>
 	<string name="donateConsiderOnceNoGames" comment="For players who did not play this year. %s is a duration e.g. '60 minutes'">Mesedez, anima zaitez %s ematera Lichess mundu osoan martxan mantentzeko:</string>
+	<plurals name="donateMinutesOfUptimePerMonth" comment="%s is a number of minutes, possibly with decimals e.g. 2.5">
+		<item quantity="one">Hilabeteko minutu %seko lan-denbora</item>
+		<item quantity="other">Hilebeteko %s minutuko lan-denbora</item>
+	</plurals>
+	<plurals name="donateMinutesOfUptime" comment="%s is a number of minutes">
+		<item quantity="one">Minutu %seko lan-denbora</item>
+		<item quantity="other">%s minutuko lan-denbora</item>
+	</plurals>
 	<string name="donateNotToday">Ez gaur</string>
 	<string name="donateAnotherAmount" comment="Link to the donation page, where any amount can be chosen">Eman beste zenbateko bat</string>
 	<string name="donateCharity">Lichess irabazi-asmorik gabeko erakundea da.</string>

@@ -12,6 +12,7 @@ trait Helpers
     with GameHelper
     with FlashHelper
     with PaginatorHelper
-    with TeamHelper:
+    with TeamHelper
+    with SvgIcons:
 
   export ChessHelper.*

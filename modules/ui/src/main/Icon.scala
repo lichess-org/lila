@@ -119,11 +119,9 @@ object Icon:
   val ScreenDesktop: Icon = "" // e061
   val PhoneMobile: Icon = "" // e062
   val Multiboard: Icon = "" // e063
-  val HeartOutline: Icon = "" // e064
   val FlagRacingKings: Icon = "" // e065
   val Crazyhouse: Icon = "" // e066
   val Tshirt: Icon = "" // e067
-  val Heart: Icon = "" // e068
   val RadioTower: Icon = "" // e069
   val BellOutline: Icon = "" // e06a
   val Disc: Icon = "" // e06b
@@ -143,5 +141,4 @@ object Icon:
   val Logo: Icon = "" // e07a
   val Switch: Icon = "" // e07b
   val Cpu: Icon = "" // e07e
-  val Prune: Icon = "" // e07f
   val Friends: Icon = "" // e080

@@ -74,9 +74,6 @@ final class User(
     for res <- userGames(u, filter, page)
     yield Ok(env.game.userGameApi.jsPaginator(res) ++ Json.obj("filter" -> GameFilter.all.name))
 
-  private val userShowHtmlRateLimit =
-    env.security.ipTrust.rateLimit(5_000, 1.day, "user.show.html.ip", _.antiScraping(dch = 10, others = 4))
-
   def show(username: UserStr) = OpenBody:
     WithProxy: proxy ?=>
       EnabledUser(username, proxy.some): u =>
@@ -97,28 +94,24 @@ final class User(
   private def renderShow(u: UserModel, status: Results.Status = Results.Ok)(using
       ctx: Context
   )(using IsProxy): Fu[Result] =
-    limit.userProfileLimiter(rateLimited):
+    val cost = if isGrantedOpt(_.UserModView) then 0 else if env.socket.isOnline.exec(u.id) then 1 else 2
+    userShowLimit(cost, rateLimited):
       val showActivityAndGames = isRestricted.not && !UserId.isOfficial(u.id)
       def fetchActivity = showActivityAndGames.so(env.activity.read.recentAndPreload(u))
       if HTTPRequest.isSynchronousHttp(ctx.req)
       then
-        val cost =
-          if isGrantedOpt(_.UserModView) then 0
-          else if env.socket.isOnline.exec(u.id) then 1
-          else 2
-        userShowHtmlRateLimit.knownProxy(cost, rateLimited):
-          for
-            as <- fetchActivity
-            nbs <- showActivityAndGames
-              .so(ctx.me)
-              .soUse(env.userNbGames(u, withCrosstable = false, withPlaying = false))
-            info <- env.userInfo.fetch(u, nbs, isRestricted)
-            _ <- env.userInfo.preloadTeams(info)
-            social <- env.socialInfo(u)
-            page <- renderPage:
-              lila.mon.chronoSync(lila.mon.user.segment("renderSync")):
-                views.user.show.page.activity(as, info, social)
-          yield status(page).withCanonical(routes.User.show(u.username))
+        for
+          as <- fetchActivity
+          nbs <- showActivityAndGames
+            .so(ctx.me)
+            .soUse(env.userNbGames(u, withCrosstable = false, withPlaying = false))
+          info <- env.userInfo.fetch(u, nbs, isRestricted)
+          _ <- env.userInfo.preloadTeams(info)
+          social <- env.socialInfo(u)
+          page <- renderPage:
+            lila.mon.chronoSync(lila.mon.user.segment("renderSync")):
+              views.user.show.page.activity(as, info, social)
+        yield status(page).withCanonical(routes.User.show(u.username))
       else
         for
           withPerfs <- env.user.perfsRepo.withPerfs(u)
@@ -140,9 +133,9 @@ final class User(
       Reasonable(page):
         val isSearch = filter == GameFilter.search.name
         RequireAuthIf(UserAgentParser.trust.isSuspicious || page > 1 || isSearch):
-          WithProxy: proxy ?=>
-            limit.userProfileLimiter(rateLimited):
-              EnabledUser(username): u =>
+          userShowLimit(pageCost(page), rateLimited):
+            EnabledUser(username): u =>
+              WithProxy:
                 val full = !isRestricted
                 negotiate(
                   html = for
@@ -556,24 +549,23 @@ final class User(
   }
 
   def perfStat(username: UserStr, perfKey: PerfKey) = Open: _ ?=>
-    WithProxy:
-      val canCompute = req.client.isHuman && ctx.isAuth
-      limit.userProfileLimiter(rateLimited):
-        Found(env.perfStat.api.data(username, perfKey, computeIfNeeded = canCompute)): data =>
-          negotiate(
-            Ok.async:
-              env.history
-                .ratingChartApi(data.user.user, computeIfNeeded = canCompute)
-                .map(views.user.perfStatPage(data, _))
-            ,
-            JsonOk: // lichobile only
-              getBool("graph")
-                .optionFu:
-                  env.history.ratingChartApi.singlePerf(data.user.user, data.stat.perfType.key)
-                .map: graph =>
-                  env.perfStat.jsonView(data).add("graph", graph)
-            .map(_.privateCache(1.minute))
-          )
+    val canCompute = req.client.isHuman && ctx.isAuth
+    userShowLimit(1, rateLimited):
+      Found(env.perfStat.api.data(username, perfKey, computeIfNeeded = canCompute)): data =>
+        negotiate(
+          Ok.async:
+            env.history
+              .ratingChartApi(data.user.user, computeIfNeeded = canCompute)
+              .map(views.user.perfStatPage(data, _))
+          ,
+          JsonOk: // lichobile only
+            getBool("graph")
+              .optionFu:
+                env.history.ratingChartApi.singlePerf(data.user.user, data.stat.perfType.key)
+              .map: graph =>
+                env.perfStat.jsonView(data).add("graph", graph)
+          .map(_.privateCache(1.minute))
+        )
 
   def autocomplete = OpenOrScoped(): ctx ?=>
     NoTor:

@@ -7,9 +7,10 @@ import { parseUci, makeSquare } from 'chessops/util';
 
 import { winningChances } from 'lib/ceval';
 import { fenColor } from 'lib/game';
-import { isUci, kingCastleUci } from 'lib/game/chess';
+import { isUci } from 'lib/game/chess';
 import { endgameShapesForNode } from 'lib/game/endgame';
 import { annotationShapes, analysisGlyphs } from 'lib/game/glyphs';
+import { kingCastleUci } from 'lib/game/kingCastleUci';
 import { last } from 'lib/tree/ops';
 import type { ServerEval, TreeNode } from 'lib/tree/types';
 

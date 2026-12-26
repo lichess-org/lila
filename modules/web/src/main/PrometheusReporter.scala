@@ -16,10 +16,8 @@ class PrometheusReporter(configPath: String = DefaultConfigPath, initialConfig: 
 
   import kamon.prometheus.PrometheusSettings.environmentTags
 
-  private val period = Duration.ofSeconds(24 * 60 * 60 + 1)
-  private val stalePeriod = Duration.ofSeconds(60 * 60 + 1)
-  private val _snapshotAccumulator =
-    PeriodSnapshot.accumulator(period, Duration.ZERO, stalePeriod)
+  private val period = Duration.ofHours(1).plusSeconds(1)
+  private val snapshotAccumulator = PeriodSnapshot.accumulator(period, Duration.ZERO, period)
 
   @volatile private var _preparedScrapeData: String =
     "# The kamon-prometheus module didn't receive any data just yet.\n"
@@ -39,8 +37,8 @@ class PrometheusReporter(configPath: String = DefaultConfigPath, initialConfig: 
     _reporterSettings = PrometheusSettings.readSettings(newConfig.getConfig(configPath))
 
   override def reportPeriodSnapshot(snapshot: PeriodSnapshot): Unit =
-    _snapshotAccumulator.add(snapshot)
-    val currentData = _snapshotAccumulator.peek()
+    snapshotAccumulator.add(snapshot)
+    val currentData = snapshotAccumulator.peek()
     val scrapeDataBuilder =
       new ScrapeDataBuilder(_reporterSettings, environmentTags(_reporterSettings))
 

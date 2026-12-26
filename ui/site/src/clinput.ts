@@ -1,4 +1,4 @@
-import { load as loadDasher } from 'dasher';
+import type { DasherCtrl } from 'dasher';
 import debounce from 'debounce-promise';
 
 import { defined, escapeHtml } from 'lib';
@@ -6,6 +6,8 @@ import { domDialog, alert, enter } from 'lib/view';
 import { complete, type CompleteOpts } from 'lib/view/complete';
 import { checkDebouncedResultAgainstTerm, fetchUsers, renderUserEntry } from 'lib/view/userComplete';
 import { profileUrl } from 'lib/view/userLink';
+
+import { loadEsm } from './asset';
 
 type Entry = LightUserOnline | HTMLAnchorElement;
 
@@ -74,6 +76,8 @@ function isLink(e: Entry): e is HTMLAnchorElement {
 function isUser(e: string | LightUserOnline): e is LightUserOnline {
   return defined((e as LightUserOnline).name);
 }
+
+const loadDasher = () => loadEsm<DasherCtrl>('dasher');
 
 function command(q: string) {
   const parts = q.split(' ');

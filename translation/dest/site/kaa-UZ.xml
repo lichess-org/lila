@@ -139,17 +139,17 @@
   <string name="variants">Variantlar</string>
   <string name="timeControl">Waqıttı basqarıw</string>
   <string name="oneDay">Bir kún</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s kún</item>
-    <item quantity="other">%s kún</item>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s minut</item>
+    <item quantity="other">%s minut</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s kún</item>
     <item quantity="other">%s kún</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minut</item>
-    <item quantity="other">%s minut</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s kún</item>
+    <item quantity="other">%s kún</item>
   </plurals>
   <string name="time">Waqıt</string>
   <string name="username">Paydalanıwshı atı</string>

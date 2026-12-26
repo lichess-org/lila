@@ -4,7 +4,7 @@
   <string name="hostedALiveStream">Canlı yayım etdi</string>
   <plurals name="supportedNbMonths">
     <item quantity="one">Lichess.org\'u %1$s aylığına %2$s olaraq dəstəklədi</item>
-    <item quantity="other">Lichess.org\'u %1$s aylığına %2$s olaraq dəstəklədi</item>
+    <item quantity="other">\"Lichess.org\"u %1$s aylığına %2$s olaraq dəstəklədi</item>
   </plurals>
   <plurals name="practicedNbPositions">
     <item quantity="one">%2$s mövzusunda %1$s pozisiya məşq etdi</item>

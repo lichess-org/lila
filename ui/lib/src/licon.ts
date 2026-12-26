@@ -111,11 +111,9 @@ export const licon = {
   ScreenDesktop: '' as const, // e061
   PhoneMobile: '' as const, // e062
   Multiboard: '' as const, // e063
-  HeartOutline: '' as const, // e064
   FlagRacingKings: '' as const, // e065
   Crazyhouse: '' as const, // e066
   Tshirt: '' as const, // e067
-  Heart: '' as const, // e068
   RadioTower: '' as const, // e069
   BellOutline: '' as const, // e06a
   Disc: '' as const, // e06b
@@ -135,7 +133,6 @@ export const licon = {
   Logo: '' as const, // e07a
   Switch: '' as const, // e07b
   Cpu: '' as const, // e07e
-  Prune: '' as const, // e07f
   Friends: '' as const, // e080
 };
 

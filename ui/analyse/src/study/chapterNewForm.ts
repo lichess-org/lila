@@ -28,13 +28,12 @@ import {
   input,
   textarea,
   select,
-  option as opt,
+  option,
 } from 'lib/view';
 import { json as xhrJson, text as xhrText } from 'lib/xhr';
 
 import type AnalyseCtrl from '../ctrl';
 import type { StudySocketSend } from '../socket';
-import { option } from '../view/util';
 import type {
   ChapterData,
   ChapterMode,
@@ -398,8 +397,8 @@ export class StudyChapterNewForm {
                     }),
                   },
                   gameOrPgn
-                    ? [opt({ value: 'standard' }, i18n.study.automatic)]
-                    : this.variants.map(v => option(v.key, currentChapter.setup.variant.key, v.name)),
+                    ? [option('standard', '')(i18n.study.automatic)]
+                    : this.variants.map(v => option(v.key, currentChapter.setup.variant.key)(v.name)),
                 ),
               ]),
               div('.form-group.form-half', [
@@ -419,13 +418,9 @@ export class StudyChapterNewForm {
                     ),
                   },
                   [...(this.tab() === 'pgn' ? ['automatic' as const] : []), ...COLORS].map(orientation =>
-                    option(
-                      orientation,
-                      this.orientation,
+                    option(orientation, this.orientation)(
+                      { key: orientation },
                       orientation === 'automatic' ? i18n.study[orientation] : i18n.site[orientation],
-                      {
-                        key: orientation,
-                      },
                     ),
                   ),
                 ),
@@ -465,7 +460,7 @@ export class StudyChapterNewForm {
               label('.form-label', { for: 'chapter-mode' }, i18n.study.analysisMode),
               select(
                 '#chapter-mode.form-control',
-                modeChoices.map(c => option(c[0], mode, c[1])),
+                modeChoices.map(c => option(c[0], mode)(c[1])),
               ),
             ]),
             div('.form-actions.single', [button('.button', { type: 'submit' }, i18n.study.createChapter)]),

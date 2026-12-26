@@ -220,17 +220,21 @@
   <string name="correspondence">Posta bidezko partidak</string>
   <string name="daysPerTurn">Zenbat egun txandako</string>
   <string name="oneDay">Egun bat</string>
-  <plurals name="nbDays">
-    <item quantity="one">Egun %s</item>
-    <item quantity="other">%s egun</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">Segundo %s</item>
+    <item quantity="other">%s segundo</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">Minutu %s</item>
+    <item quantity="other">%s minutu</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">ordu %s</item>
     <item quantity="other">%s ordu</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">Minutu %s</item>
-    <item quantity="other">%s minutu</item>
+  <plurals name="nbDays">
+    <item quantity="one">Egun %s</item>
+    <item quantity="other">%s egun</item>
   </plurals>
   <string name="time">Denbora</string>
   <string name="rating">Puntuazioa</string>
@@ -338,6 +342,10 @@
   <plurals name="nbRated">
     <item quantity="one">Sailkatutako %s</item>
     <item quantity="other">Sailkatutako %s</item>
+  </plurals>
+  <plurals name="nbRatedGames">
+    <item quantity="one">Puntuaziorako balio duen partida %s</item>
+    <item quantity="other">Puntuaziorako balio duten %s partida</item>
   </plurals>
   <plurals name="nbWins">
     <item quantity="one">irabazita %s</item>
@@ -910,10 +918,6 @@ Jokatzen ari diren lagunak: %2$s</string>
   <string name="reviewWhiteMistakes">Zurien akatsak bilatu</string>
   <string name="reviewBlackMistakes">Beltzen akatsak bilatu</string>
   <string name="advantage">Abantaila</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">Segundo %s</item>
-    <item quantity="other">%s segundo</item>
-  </plurals>
   <string name="opening">Irekiera</string>
   <string name="middlegame">Erdi-jokoa</string>
   <string name="endgame">Partida-bukaera</string>

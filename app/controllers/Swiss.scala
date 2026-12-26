@@ -247,7 +247,7 @@ final class Swiss(
         perSecond = GameApiV2.gamesPerSecond,
         player = getUserStr("player").map(_.id)
       )
-      limit.GlobalConcurrencyLimitPerIP.download.use(env.api.gameApiV2.exportBySwiss(config)): source =>
+      limit.download(env.api.gameApiV2.exportBySwiss(config)): source =>
         val filename = env.api.gameApiV2.filename(swiss, config.format)
         Ok.chunked(source).asAttachmentStream(filename).as(config.contentType)
 

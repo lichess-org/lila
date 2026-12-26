@@ -2,7 +2,7 @@ package lila.user
 package ui
 
 import lila.ui.*
-import lila.ui.ScalatagsTemplate.{ *, given }
+import lila.ui.ScalatagsTemplate.*
 
 final class UserActionMenu(helpers: Helpers):
   import helpers.{ *, given }

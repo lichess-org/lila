@@ -32,6 +32,12 @@
       opacity: 0.7;
       transition: 0.3s;
 
+      .heart-icon {
+        display: inline-flex;
+        vertical-align: middle;
+        margin-inline-end: 0.4rem;
+      }
+
       &:hover {
         opacity: 1;
         color: $c-bad;

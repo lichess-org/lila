@@ -312,8 +312,10 @@ export default class AnalyseCtrl implements CevalHandler {
     this.chessground?.set({
       orientation: this.bottomColor(),
     });
-    if (this.retro && this.data.game.variant.key !== 'racingKings')
+    if (this.retro && this.data.game.variant.key !== 'racingKings') {
       this.retro = makeRetro(this, this.bottomColor());
+      this.setAutoShapes();
+    }
     if (this.practice) {
       this.practice.onFlip();
       this.startCevalIfEnabled();
@@ -728,6 +730,7 @@ export default class AnalyseCtrl implements CevalHandler {
   private readonly onNewCeval = (ev: ClientEval, path: TreePath, isThreat?: boolean): void => {
     this.tree.updateAt(path, (node: TreeNode) => {
       if (this.path !== path || !ev.fen.startsWith(node.fen.split(' ')[0])) return;
+      if (ev.cloud && this.ceval.engines.external()) return;
 
       if (isThreat) {
         node.threat = ev as LocalEval;
@@ -762,6 +765,7 @@ export default class AnalyseCtrl implements CevalHandler {
           endpoint: this.opts.externalEngineEndpoint,
         })) || [],
       onSelectEngine: () => {
+        if (this.ceval.engines.external()) this.tree.removeCeval();
         this.initCeval();
         this.redraw();
       },

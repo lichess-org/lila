@@ -24,7 +24,7 @@ final class RelayTour(env: Env, apiC: => Api, roundC: => RelayRound, studyC: => 
     Reasonable(page, Max(20)):
       q.trim.take(100).nonEmptyOption match
         case Some(query) =>
-          studyC.apiGetLimit(searchPageCost(page), rateLimited):
+          studyC.apiGetLimit(pageCost(page), rateLimited):
             env.relay.pager
               .search(query, page)
               .flatMap: pager =>
@@ -258,10 +258,8 @@ final class RelayTour(env: Env, apiC: => Api, roundC: => RelayRound, studyC: => 
   def pgn(id: RelayTourId) = OpenOrScoped(): ctx ?=>
     Found(api.tourById(id)): tour =>
       val canViewPrivate = ctx.isWebAuth || ctx.scopes.has(_.Study.Read)
-      limit.studyDownload()(
-        env.relay.pgnStream
-          .exportFullTourAs(tour, ctx.me.ifTrue(canViewPrivate))
-          .throttle(limit.studyDownload.perSecond, 1.second)
+      limit.download(
+        env.relay.pgnStream.exportFullTourAs(tour, ctx.me.ifTrue(canViewPrivate))
       ): source =>
         Ok.chunked(source)
           .asAttachmentStream(s"${env.relay.pgnStream.filename(tour)}.pgn")
@@ -285,7 +283,7 @@ final class RelayTour(env: Env, apiC: => Api, roundC: => RelayRound, studyC: => 
     Reasonable(page, Max(20)):
       q.trim.take(100).nonEmptyOption match
         case Some(query) =>
-          studyC.apiGetLimit(searchPageCost(page), rateLimited):
+          studyC.apiGetLimit(pageCost(page), rateLimited):
             for
               tour <- env.relay.pager.search(query, page)
               res <- JsonOk(jsonView.search(tour))
@@ -303,8 +301,6 @@ final class RelayTour(env: Env, apiC: => Api, roundC: => RelayRound, studyC: => 
           user <- fideId.so(env.title.api.publicUserOf)
         yield player.map(RelayPlayer.json.full(tour)(_, fp.map(_.player), user, fp.map(_.follow)))
       Found(json)(JsonOk)
-
-  private def searchPageCost(page: Int) = (page / 3).atLeast(1)
 
   private given (using Req): RelayJsonView.Config = RelayJsonView.Config(html = getBool("html"))
 

@@ -190,17 +190,21 @@
   <string name="correspondence">Yazışmalı</string>
   <string name="daysPerTurn">Gediş başına gün</string>
   <string name="oneDay">Bir gün</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s gün</item>
-    <item quantity="other">%s gün</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s saniyə</item>
+    <item quantity="other">%s saniyə</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s dəqiqə</item>
+    <item quantity="other">%s dəqiqələr</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s saat</item>
     <item quantity="other">%s saat</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s dəqiqə</item>
-    <item quantity="other">%s dəqiqələr</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s gün</item>
+    <item quantity="other">%s gün</item>
   </plurals>
   <string name="time">Vaxt</string>
   <string name="rating">Reytinq</string>
@@ -758,10 +762,6 @@
   <string name="reviewWhiteMistakes">Ağların səhvlərini nəzərdən keçirin</string>
   <string name="reviewBlackMistakes">Qaraların səhvlərini nəzərdən keçirin</string>
   <string name="advantage">Üstünlük</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s saniyə</item>
-    <item quantity="other">%s saniyə</item>
-  </plurals>
   <string name="opening">Debüt</string>
   <string name="middlegame">Mittelşpil</string>
   <string name="endgame">Endşpil</string>

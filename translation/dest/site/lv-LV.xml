@@ -196,20 +196,25 @@
   <string name="correspondence">Korespondencšahs</string>
   <string name="daysPerTurn">Dienu skaits uz gājienu</string>
   <string name="oneDay">Viena diena</string>
-  <plurals name="nbDays">
-    <item quantity="zero">%s dienas</item>
-    <item quantity="one">%s diena</item>
-    <item quantity="other">%s dienas</item>
+  <plurals name="nbSeconds">
+    <item quantity="zero">%s sekundes</item>
+    <item quantity="one">%s sekunde</item>
+    <item quantity="other">%s sekundes</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="zero">%s minūšu</item>
+    <item quantity="one">%s minūte</item>
+    <item quantity="other">%s minūtes</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="zero">%s stundas</item>
     <item quantity="one">%s stunda</item>
     <item quantity="other">%s stundas</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="zero">%s minūšu</item>
-    <item quantity="one">%s minūte</item>
-    <item quantity="other">%s minūtes</item>
+  <plurals name="nbDays">
+    <item quantity="zero">%s dienas</item>
+    <item quantity="one">%s diena</item>
+    <item quantity="other">%s dienas</item>
   </plurals>
   <string name="time">Laiks</string>
   <string name="rating">Reitings</string>
@@ -831,11 +836,6 @@
   <string name="reviewWhiteMistakes">Pārskatīt balto kļūdas</string>
   <string name="reviewBlackMistakes">Pārskatīt melno kļūdas</string>
   <string name="advantage">Pārsvars</string>
-  <plurals name="nbSeconds">
-    <item quantity="zero">%s sekundes</item>
-    <item quantity="one">%s sekunde</item>
-    <item quantity="other">%s sekundes</item>
-  </plurals>
   <string name="opening">Atklātne</string>
   <string name="middlegame">Vidusspēle</string>
   <string name="endgame">Galotne</string>

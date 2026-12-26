@@ -102,8 +102,10 @@ object IsProxy extends OpaqueString[IsProxy]:
   val http1 = IsProxy("HT1") // not found in proxy lists, but uses http 1.x
   val empty = IsProxy("")
 
+type ReqProxy = RequestHeader => Fu[IsProxy]
+
 trait Ip2ProxyApi:
-  def ofReq(req: RequestHeader): Fu[IsProxy]
+  def ofReq: ReqProxy
   def ofIp(ip: IpAddress): Fu[IsProxy]
   def keepProxies(ips: Seq[IpAddress]): Fu[Map[IpAddress, String]]
 

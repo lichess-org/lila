@@ -198,17 +198,21 @@
   <string name="correspondence">પત્રવ્યવહાર</string>
   <string name="daysPerTurn">દિવસો પ્રતિ વારો</string>
   <string name="oneDay">એક દિવસ</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s દિવસ</item>
-    <item quantity="other">%s દિવસો</item>
+  <plurals name="nbSeconds">
+    <item quantity="one">%s સેકન્ડ</item>
+    <item quantity="other">%s સેકન્ડ</item>
+  </plurals>
+  <plurals name="nbMinutes">
+    <item quantity="one">%s મિનિટ</item>
+    <item quantity="other">%s મિનિટ</item>
   </plurals>
   <plurals name="nbHours">
     <item quantity="one">%s કલાક</item>
     <item quantity="other">%s કલાક</item>
   </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s મિનિટ</item>
-    <item quantity="other">%s મિનિટ</item>
+  <plurals name="nbDays">
+    <item quantity="one">%s દિવસ</item>
+    <item quantity="other">%s દિવસો</item>
   </plurals>
   <string name="time">સમય</string>
   <string name="rating">રેટિંગ</string>
@@ -835,10 +839,6 @@
   <string name="reviewWhiteMistakes">સાફેડ ભૂલ જુઓ</string>
   <string name="reviewBlackMistakes">જુઓ કાડા ભૂલ</string>
   <string name="advantage">ફાયદો</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s સેકન્ડ</item>
-    <item quantity="other">%s સેકન્ડ</item>
-  </plurals>
   <string name="opening">શરૂઆત</string>
   <string name="middlegame">મિડલગેમ</string>
   <string name="endgame">એન્ડગેમ</string>
