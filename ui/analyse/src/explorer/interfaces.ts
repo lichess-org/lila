@@ -51,6 +51,8 @@ export interface OpeningGame {
   round?: string | null;
 }
 
+export type ExplorerGameRef = { gameId: string } | { roundId: string; chapterId: string };
+
 export interface OpeningPlayer {
   title?: string;
   name: string;

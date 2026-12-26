@@ -12,6 +12,7 @@ import type { Glyph, Shape, TreeComment, TreeNode, TreePath } from 'lib/tree/typ
 import { alert } from 'lib/view';
 
 import type AnalyseCtrl from '../ctrl';
+import type { ExplorerGameRef } from '../explorer/interfaces';
 import type { EvalHitMulti, EvalHitMultiArray } from '../interfaces';
 import type { StudySocketSendParams } from '../socket';
 import { CommentForm } from './commentForm';
@@ -649,8 +650,8 @@ export default class StudyCtrl {
     if (!o) this.xhrReload();
     else if (o === 'analyse') this.ctrl.startCevalIfEnabled();
   };
-  explorerGame = (gameId: string, insert: boolean) =>
-    this.makeChange('explorerGame', this.withPosition({ gameId, insert }));
+  explorerGame = (ref: ExplorerGameRef, insert: boolean) =>
+    this.makeChange('explorerGame', this.withPosition({ ...ref, insert }));
   onPremoveSet = () => this.gamebookPlay?.onPremoveSet();
   baseUrl = () => {
     const current = location.href;

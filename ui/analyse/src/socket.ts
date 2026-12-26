@@ -2,6 +2,7 @@ import { ops as treeOps } from 'lib/tree/tree';
 import type { Shape } from 'lib/tree/types';
 
 import type AnalyseCtrl from './ctrl';
+import type { ExplorerGameRef } from './explorer/interfaces';
 import type { EvalGetData, EvalPutData, Opening, AnalysisUpdate } from './interfaces';
 import type { AnaDrop, AnaMove, ChapterData, EditChapterData } from './study/interfaces';
 import type { FormData as StudyFormData } from './study/studyForm';
@@ -34,7 +35,7 @@ export interface StudySocketSendParams {
   deleteComment: (d: ReqPosition & { id: string }) => void;
   setGamebook: (d: ReqPosition & { gamebook: { deviation?: string; hint?: string } }) => void;
   toggleGlyph: (d: ReqPosition & { id: number }) => void;
-  explorerGame: (d: ReqPosition & { gameId: string; insert: boolean }) => void;
+  explorerGame: (d: ReqPosition & ExplorerGameRef & { insert: boolean }) => void;
   setChapter: (chapterId: string) => void;
   setRole: (d: { userId: string; role: string }) => void;
   addChapter: (d: ChapterData & { sticky?: boolean; showRatings?: boolean }) => void;

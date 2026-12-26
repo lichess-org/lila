@@ -9,6 +9,7 @@ import scalalib.actor.SyncActorMap
 
 import lila.common.Bus
 import lila.common.Json.{ *, given }
+import lila.core.id.RelayRoundId
 import lila.core.socket.{ protocol as P, * }
 import lila.core.study.Visibility
 import lila.room.RoomSocket.{ Protocol as RP, * }
@@ -62,8 +63,8 @@ final private class StudySocket(
 
       tpe match
         case "setPath" =>
-          reading[AtPosition](o): position =>
-            applyWho(api.setPath(studyId, position.ref))
+          reading[Position.Ref](o): position =>
+            applyWho(api.setPath(studyId, position))
 
         case "like" =>
           (o \ "d" \ "liked")
@@ -84,26 +85,26 @@ final private class StudySocket(
               applyWho(moveOrDrop(studyId, drop, MoveOpts.parse(o))(using _))
 
         case "deleteNode" =>
-          reading[AtPosition](o): position =>
+          reading[Position.Ref](o): position =>
             (o \ "d" \ "jumpTo")
               .asOpt[UciPath]
               .foreach: jumpTo =>
-                applyWho(api.setPath(studyId, position.ref.withPath(jumpTo)))
-                applyWho(api.deleteNodeAt(studyId, position.ref))
+                applyWho(api.setPath(studyId, position.withPath(jumpTo)))
+                applyWho(api.deleteNodeAt(studyId, position))
 
         case "promote" =>
-          reading[AtPosition](o): position =>
+          reading[Position.Ref](o): position =>
             (o \ "d" \ "toMainline")
               .asOpt[Boolean]
               .foreach: toMainline =>
-                applyWho(api.promote(studyId, position.ref, toMainline)(using _))
+                applyWho(api.promote(studyId, position, toMainline)(using _))
 
         case "forceVariation" =>
-          reading[AtPosition](o): position =>
+          reading[Position.Ref](o): position =>
             (o \ "d" \ "force")
               .asOpt[Boolean]
               .foreach: force =>
-                applyWho(api.forceVariation(studyId, position.ref, force))
+                applyWho(api.forceVariation(studyId, position, force))
 
         case "setRole" =>
           reading[SetRole](o): d =>
@@ -121,11 +122,11 @@ final private class StudySocket(
             api.kick(studyId, w.u, w.myId)
 
         case "shapes" =>
-          reading[AtPosition](o): position =>
+          reading[Position.Ref](o): position =>
             (o \ "d" \ "shapes")
               .asOpt[List[Shape]]
               .foreach: shapes =>
-                applyWho(api.setShapes(studyId, position.ref, Shapes(shapes.take(32))))
+                applyWho(api.setShapes(studyId, position, Shapes(shapes.take(32))))
 
         case "addChapter" =>
           reading[ChapterMaker.Data](o): data =>
@@ -187,32 +188,32 @@ final private class StudySocket(
             applyWho(api.setTagFromUI(studyId, setTag))
 
         case "setComment" =>
-          reading[AtPosition](o): position =>
+          reading[Position.Ref](o): position =>
             for text <- (o \ "d" \ "text").asOpt[String]
-            do applyWho(api.setComment(studyId, position.ref, CommentParser.sanitize(text)))
+            do applyWho(api.setComment(studyId, position, CommentParser.sanitize(text)))
 
         case "deleteComment" =>
-          reading[AtPosition](o): position =>
+          reading[Position.Ref](o): position =>
             (o \ "d" \ "id")
               .asOpt[String]
               .foreach: id =>
-                applyWho(api.deleteComment(studyId, position.ref, Comment.Id(id)))
+                applyWho(api.deleteComment(studyId, position, Comment.Id(id)))
 
         case "setGamebook" =>
-          reading[AtPosition](o): position =>
+          reading[Position.Ref](o): position =>
             (o \ "d" \ "gamebook")
               .asOpt[Gamebook]
               .map(_.cleanUp)
               .foreach: gamebook =>
-                applyWho(api.setGamebook(studyId, position.ref, gamebook))
+                applyWho(api.setGamebook(studyId, position, gamebook))
 
         case "toggleGlyph" =>
-          reading[AtPosition](o): position =>
+          reading[Position.Ref](o): position =>
             (o \ "d" \ "id")
               .asOpt[Int]
               .flatMap(Glyph.find)
               .foreach: glyph =>
-                applyWho(api.toggleGlyph(studyId, position.ref, glyph))
+                applyWho(api.toggleGlyph(studyId, position, glyph))
 
         case "setTopics" =>
           o.strs("d")
@@ -441,10 +442,8 @@ object StudySocket:
             reader.reads(d).asOpt
           .foreach(f)
 
-      case class AtPosition(path: UciPath, chapterId: StudyChapterId):
-        def ref = Position.Ref(chapterId, path)
-      given Reads[AtPosition] =
-        ((__ \ "path").read[UciPath].and((__ \ "ch").read[StudyChapterId]))(AtPosition.apply)
+      given Reads[Position.Ref] =
+        ((__ \ "ch").read[StudyChapterId].and((__ \ "path").read[UciPath]))(Position.Ref.apply)
       case class SetRole(userId: UserId, role: String)
       given Reads[SetRole] = Json.reads
       given Reads[ChapterMaker.Mode] = optRead(ChapterMaker.Mode.apply)
@@ -459,7 +458,18 @@ object StudySocket:
       given Reads[StudyForm.FormData] = Json.reads
       given Reads[SetTag] = Json.reads
       given Reads[Gamebook] = Json.reads
-      given Reads[ExplorerGame] = Json.reads
+      given Reads[ExplorerGameRef] =
+        (__ \ "gameId")
+          .read[GameId]
+          .map(ExplorerGameRef.Game(_))
+          .orElse:
+            (__ \ "roundId")
+              .read[RelayRoundId]
+              .and((__ \ "chapterId").read[StudyChapterId])(ExplorerGameRef.Broadcast(_, _))
+      given Reads[ExplorerGame] =
+        __.read[Position.Ref]
+          .and(__.read[ExplorerGameRef])
+          .and((__ \ "insert").read[Boolean])(ExplorerGame.apply)
 
     object Out:
       def getIsPresent(reqId: Int, studyId: StudyId, userId: UserId) =

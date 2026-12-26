@@ -591,7 +591,7 @@ final class StudyApi(
         Contribute(who.u, study):
           if data.insert then
             explorerGameHandler
-              .insert(study, Position(chapter, data.position.path), data.gameId)
+              .insert(study, Position(chapter, data.position.path), data.ref, who.u)
               .flatMap:
                 case None =>
                   reloadSriBecauseOf(study, who.sri, chapter.id)
@@ -604,7 +604,7 @@ final class StudyApi(
                   }
           else
             explorerGameHandler
-              .quote(data.gameId)
+              .quote(data.ref, who.u)
               .flatMapz:
                 doSetComment(study, Position(chapter, data.position.path), _, who)
 

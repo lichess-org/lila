@@ -16,6 +16,7 @@ import {
   type OpeningGame,
   type OpeningPlayer,
   type ExplorerDb,
+  type ExplorerGameRef,
 } from './interfaces';
 import { showTablebase } from './tablebaseView';
 
@@ -107,41 +108,40 @@ const showResult = (winner?: Color): VNode =>
       ? hl('result.black', '0-1')
       : hl('result.draws', '½-½');
 
+const gameKey = (game: OpeningGame): string => game.id || game.url;
+
+function studyGameRef(game: OpeningGame): ExplorerGameRef | undefined {
+  if (game.id) return { gameId: game.id };
+  const [, roundId, chapterId] = game.url.match(/\/broadcast\/[^/]+\/[^/]+\/(\w{8})\/(\w{8})$/) || [];
+  return chapterId ? { roundId, chapterId } : undefined;
+}
+
 function showGameTable(ctrl: AnalyseCtrl, fen: FEN, title: string, games: OpeningGame[]): MaybeVNode {
   if (!ctrl.explorer.withGames || !games.length) return null;
-  const openedId = ctrl.explorer.gameMenu();
+  const openedKey = ctrl.explorer.gameMenu();
   const isMasters = ctrl.explorer.db() === 'masters';
   return hl('table.games', [
     hl('thead', [hl('tr', [hl('th.title', { attrs: { colspan: isMasters ? 4 : 5 } }, title)])]),
     hl(
       'tbody',
-      moveArrowAttributes(ctrl, {
-        fen,
-        onClick: e => {
-          const $tr = $(e.target as HTMLElement).parents('tr');
-          if (!$tr.length) return;
-          const id = $tr.data('id');
-          if (!id) window.open($tr.data('url'), '_blank');
-          else if (ctrl.study?.members.canContribute()) {
-            ctrl.explorer.gameMenu(id);
-            ctrl.redraw();
-          } else openGame(ctrl, id);
-        },
-      }),
+      moveArrowAttributes(ctrl, { fen }),
       games.map(game =>
-        game.id && openedId === game.id
-          ? gameActions(ctrl, game.id, game)
+        openedKey === gameKey(game)
+          ? gameActions(ctrl, game)
           : hl(
               'tr',
               {
-                key: game.id || game.url,
-                attrs: game.id
-                  ? { 'data-id': game.id, 'data-uci': game.uci || '' }
-                  : {
-                      'data-url': game.url,
-                      'data-uci': game.uci || '',
-                      title: [game.broadcastName, game.round].filter(Boolean).join(', '),
-                    },
+                key: gameKey(game),
+                attrs: {
+                  'data-uci': game.uci || '',
+                  ...(!game.id && { title: [game.broadcastName, game.round].filter(Boolean).join(', ') }),
+                },
+                hook: bind('click', () => {
+                  if (ctrl.study?.members.canContribute() && studyGameRef(game)) {
+                    ctrl.explorer.gameMenu(gameKey(game));
+                    ctrl.redraw();
+                  } else openGame(ctrl, game);
+                }),
               },
               [
                 ctrl.explorer.opts.showRatings &&
@@ -174,28 +174,33 @@ function showGameTable(ctrl: AnalyseCtrl, fen: FEN, title: string, games: Openin
   ]);
 }
 
-function openGame(ctrl: AnalyseCtrl, gameId: string) {
+function openGame(ctrl: AnalyseCtrl, game: OpeningGame) {
+  if (!game.id) {
+    window.open(game.url, '_blank');
+    return;
+  }
   const orientation = ctrl.chessground.state.orientation;
   const fenParam = ctrl.node.ply > 0 ? '?fen=' + ctrl.node.fen : '';
   const prefix = ctrl.explorer.db() === 'masters' ? '/import/master/' : '/game/';
-  const url = prefix + gameId + '/' + orientation + fenParam;
+  const url = prefix + game.id + '/' + orientation + fenParam;
   window.open(url, '_blank');
 }
 
-function gameActions(ctrl: AnalyseCtrl, id: string, game: OpeningGame): VNode {
+function gameActions(ctrl: AnalyseCtrl, game: OpeningGame): VNode {
+  const ref = studyGameRef(game);
   const send = (insert: boolean) => {
-    ctrl.study!.explorerGame(id, insert);
+    if (ref) ctrl.study!.explorerGame(ref, insert);
     ctrl.explorer.gameMenu(null);
     ctrl.redraw();
   };
-  return hl('tr', { key: id + '-m' }, [
+  return hl('tr', { key: gameKey(game) + '-m' }, [
     hl('td.game_menu', { attrs: { colspan: ctrl.explorer.db() === 'masters' ? 4 : 5 } }, [
       hl(
         'div.game_title',
         `${playerText(game.white, false)} - ${playerText(game.black, false)}, ${showResult(game.winner).text}, ${game.year}`,
       ),
       hl('div.menu', [
-        hl('a.text', { attrs: dataIcon(licon.Eye), hook: bind('click', () => openGame(ctrl, id)) }, 'View'),
+        hl('a.text', { attrs: dataIcon(licon.Eye), hook: bind('click', () => openGame(ctrl, game)) }, 'View'),
         ctrl.study &&
           hl(
             'a.text',

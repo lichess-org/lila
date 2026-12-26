@@ -1,19 +1,24 @@
 package lila.study
 
-import chess.format.{ Fen, UciPath }
+import chess.format.Fen
 import chess.variant.Variant
 
+import lila.core.id.RelayRoundId
 import lila.tree.Branch
 
-private case class ExplorerGame(ch: StudyChapterId, path: UciPath, gameId: GameId, insert: Boolean):
-  def chapterId = ch
-  val position = Position.Ref(chapterId, path)
+private enum ExplorerGameRef:
+  case Game(id: GameId) // lichess or masters
+  case Broadcast(roundId: RelayRoundId, chapterId: StudyChapterId)
+
+private case class ExplorerGame(position: Position.Ref, ref: ExplorerGameRef, insert: Boolean)
 
 case class Who(u: UserId, sri: lila.core.socket.Sri):
   def myId = u.into(MyId)
 case class RelayToggle(studyId: StudyId, v: Boolean, who: Who)
 case class Kick(studyId: StudyId, userId: UserId, who: MyId)
 case class IsOfficialRelay(studyId: StudyId, promise: Promise[Boolean])
+case class RelayInfo(tourName: String, roundPath: String)
+case class GetRelayInfo(roundId: RelayRoundId, promise: Promise[Option[RelayInfo]])
 
 case class AddNode(
     studyId: StudyId,
