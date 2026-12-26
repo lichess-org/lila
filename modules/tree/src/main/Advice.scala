@@ -16,7 +16,8 @@ sealed trait Advice:
         case MateAdvice(seq, _, _, _) => seq.desc
         case CpAdvice(judgment, _, _) => judgment.toString) + "." +
       info.variation.headOption.so: move =>
-        s" $move was best."
+        // a pawn drop is P@e4 on the server, and shown as @e4
+        s" ${move.value.stripPrefix("P")} was best."
 
   def evalComment: Option[String] =
     List(prev.evalComment, info.evalComment).flatten.mkString(" → ").nonEmptyOption
