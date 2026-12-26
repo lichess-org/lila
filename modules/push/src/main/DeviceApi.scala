@@ -44,7 +44,7 @@ final private class DeviceApi(coll: Coll)(using Executor):
       // The registration token of an app instance starts with its FID: once the app registers its
       // FID, forget the token, or the device would get every notification twice.
       _ <- device.isFirebaseInstallationId.so:
-        coll.delete.one(bdoc("_id".regexStart(s"$deviceId:"))).void
+        coll.delete.one(bdoc("userId" -> user.id, "_id".regexStart(s"$deviceId:"))).void
     yield ()
 
   def unregister(user: User) =
