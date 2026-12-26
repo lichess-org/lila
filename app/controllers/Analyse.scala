@@ -29,8 +29,8 @@ final class Analyse(
             system = false
           )
         )
-        .map:
-          _.error.fold(NoContent)(BadRequest(_))
+        .map: res =>
+          res.error.fold(NoContent)(err => BadRequest(err))
   }
 
   private[controllers] def replay(pov: Pov, userTv: Option[lila.user.User])(using ctx: Context) =
@@ -69,8 +69,7 @@ final class Analyse(
                 analysis,
                 opening.map(_.opening),
                 initialFen = initialFen,
-                tv = userTv.map: u =>
-                  lila.round.OnTv.User(u.id),
+                tv = userTv.map(u => lila.round.OnTv.User(u.id)),
                 withFlags = ExportOptions(
                   movetimes = true,
                   clocks = true,
@@ -120,7 +119,7 @@ final class Analyse(
                   )
           case _ =>
             render:
-              case AcceptsPgn() => NotFound("*")
+              case AcceptsPgn() => NotFound("PGN not found")
               case _ => NotFound.snip(views.analyse.embed.notFound)
 
   private def RedirectAtFen(pov: Pov, initialFen: Option[Fen.Full])(or: => Fu[Result])(using
@@ -131,8 +130,8 @@ final class Analyse(
       chess.Replay
         .plyAtFen(pov.game.sans, initialFen, pov.game.variant, atFen)
         .fold(
-          _ => Redirect(url),
-          ply => Redirect(s"$url#$ply")
+          _ => Redirect(url).toFuccess,
+          ply => Redirect(s"$url#$ply").toFuccess
         )
 
   private def replayForCrawler(pov: Pov)(using Context) = for
