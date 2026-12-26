@@ -5,15 +5,17 @@ import lila.ui.ScalatagsTemplate.*
 object SvgHelper:
 
   def svgUse(src: Path): Tag =
-    svgTag(
-      widthA := "1em",
-      heightA := "1em",
-      aria.hidden := "true",
-      tabindex := "-1"
-    )(
-      tag("use")(
-        href := s"$src#icon",
-        widthA := "100%",
-        heightA := "100%"
-      )
-    )
+    cachedSvgTag:
+      cachedUseTag(href := s"$src#icon")
+
+  private val cachedSvgTag = tag("svg")(
+    widthA := "1em",
+    heightA := "1em",
+    style := "outline:none",
+    aria.hidden := "true",
+    tabindex := "-1"
+  )
+  private val cachedUseTag = tag("use")(
+    widthA := "100%",
+    heightA := "100%"
+  )

@@ -133,7 +133,6 @@ export const licon = {
   Logo: '' as const, // e07a
   Switch: '' as const, // e07b
   Cpu: '' as const, // e07e
-  Friends: '' as const, // e080
 };
 
 export type Licon = typeof licon;
