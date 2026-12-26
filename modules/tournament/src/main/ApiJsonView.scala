@@ -64,6 +64,8 @@ final class ApiJsonView(lightUserApi: lila.core.user.LightUserApi, routeUrl: Rou
       .add[Condition.RatingCondition]("maxRating", tour.conditions.maxRating)
       .add[Condition.RatingCondition]("minRating", tour.conditions.minRating)
       .add("minRatedGames", tour.conditions.nbRatedGame)
+      .add("botsAllowed", tour.conditions.allowsBots)
+      .add("minAccountAgeInDays", tour.conditions.accountAge.map(_.days))
       .add("onlyTitled", tour.conditions.titled.isDefined)
       .add("teamMember", tour.singleTeamId)
       .add("private", tour.isPrivate)
