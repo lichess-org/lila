@@ -11,6 +11,7 @@ import lila.core.user.KidMode
 
 /* Data available in every HTTP request */
 trait Context extends lila.core.Context:
+  val lang: Lang
   def isOAuth: Boolean
   def user: Option[User]
   def userId: Option[UserId]
