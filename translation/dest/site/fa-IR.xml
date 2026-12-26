@@ -97,7 +97,7 @@
   <string name="whiteDrawBlack">سفید / مساوی / سیاه</string>
   <string name="averageRatingX">میانگین درجه‌بندی: %s</string>
   <string name="minRatingX">کمینهٔ درجه‌بندیِ %s</string>
-  <string name="maxRatingX">بیشینهٔ درجه‌بندیِ %s</string>
+  <string name="maxRatingX">بیشینهٔ ریتینگ%s</string>
   <string name="recentGames">بازی‌های اخیر</string>
   <string name="topGames">بازی‌های برتر</string>
   <string name="masterDbExplanation">بازی‌های OTB/سین.میم %1$s+ بازیکنان فیده-درجه‌دار از %2$s تا %3$s</string>
@@ -105,8 +105,7 @@
     <item quantity="one">در %s نیم‌حرکت مات می‌شود</item>
     <item quantity="other">در %s نیم‌حرکت مات می‌شود</item>
   </plurals>
-  <string name="dtzWithRounding">ف.ت.صاد.۵۰′′/DTZ50′′ با گرد کردن، بر اساس تعداد نیم‌حرکت‌ها تا زدن یا حرکت پیاده بعدی
-</string>
+  <string name="dtzWithRounding">DTZ50\" با گِرد کردن، بر اساس تعداد نیم‌حرکت تا حرکت بعدی مهره یا پیاده</string>
   <string name="noGameFound">هیچ بازی‌ای یافت نشد</string>
   <string name="maxDepthReached">عمق به حداکثر رسیده!</string>
   <string name="maybeIncludeMoreGamesFromThePreferencesMenu">شاید بازی‌های بیشتری با توجه به نام‌چین تنظیمات، وجود داشته باشد.</string>
@@ -119,7 +118,7 @@
   <string name="lossSavedBy50MoveRule">قانون ۵۰ حرکت از شکست جلوگیری کرد</string>
   <string name="winOr50MovesByPriorMistake">برد یا ۵٠ حرکت بعد از اشتباه قبلی</string>
   <string name="lossOr50MovesByPriorMistake">باخت یا ۵٠ حرکت از اشتباه قبلی</string>
-  <string name="unknownDueToRounding">با توجه به امکان گِرد کردن مقدارهای ف.ت.صاد/DTZ در پاجَدهای اِقتِران/Syzygy، برد/باخت تنها در صورتی تضمین می‌شود که شاخه پیشنهادیِ پاجَدِ از آخرین زدنِ مهره یا حرکتِ سرباز دنبال شده باشد.</string>
+  <string name="unknownDueToRounding">با توجه به گرد کردن احتمالی مقادیر DTZ در پایگاه‌داده‌های Syzygy، برد یا باخت تنها زمانی تضمین می‌شود که شاخه توصیه‌شده از آخرین گرفتن یا حرکت پیاده دنبال شده باشد.</string>
   <string name="allSet">همه چیز آماده است!</string>
   <string name="importPgn">PGN را وارد کنید</string>
   <string name="delete">حذف</string>
@@ -144,7 +143,7 @@
   <string name="cpus">پردازنده(ها)</string>
   <string name="memory">حافظه</string>
   <string name="memoryDescription">مقدارهای بالاتر ممکن است عملکرد را بهبود بخشد</string>
-  <string name="infiniteAnalysis">تحلیل بی‌کران</string>
+  <string name="infiniteAnalysis">تحلیل بی نهایت</string>
   <string name="removesTheDepthLimit">محدودیت عمق را برمی‌دارد و رایانه‌تان داغ می‌ماند</string>
   <string name="blunder">خَبط</string>
   <string name="mistake">اشتباه</string>
@@ -189,7 +188,7 @@
   <string name="xGamesXRated">%1$s (%2$s رسمی)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="one">درجه‌بندی %1$s در %2$s بازی</item>
-    <item quantity="other">درجه‌بندی %1$s در %2$s بازی</item>
+    <item quantity="other">ریتینگ %1$s در %2$s بازی</item>
   </plurals>
   <plurals name="nbBookmarks">
     <item quantity="one">%s نشانک</item>

@@ -8,6 +8,7 @@
   <string name="advanced">Abanzau</string>
   <string name="lengths">Longaria</string>
   <string name="mates">Mates</string>
+  <string name="mateThemes">Temas de mate</string>
   <string name="goals">Obchectivos</string>
   <string name="origin">Orichen</string>
   <string name="specialMoves">Movimientos especials</string>
@@ -76,6 +77,10 @@
   <string name="searchPuzzles">Mirar problemas</string>
   <string name="fromMyGamesNone">No i hai problemas de las tuyas partidas en a base de datos, pero Lichess te quiere muito igual.
 Chuga partidas rapidas y clasica pa tener mas opcions de que anyadamos un problemas tuyo.</string>
+  <plurals name="puzzlesFoundInUserGames">
+    <item quantity="one">S\'ha trobau un problema en as partidas de %2$s</item>
+    <item quantity="other">S\'ha trobau %1$s problemas en as partidas de %2$s</item>
+  </plurals>
   <string name="puzzleDashboardDescription">Entrena, analisa, millora</string>
   <plurals name="nbPlayed">
     <item quantity="one">%s chugau</item>
