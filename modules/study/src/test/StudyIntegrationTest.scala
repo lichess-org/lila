@@ -8,7 +8,6 @@ import play.api.libs.json.*
 import java.time.Instant
 
 import lila.study.Node.extensions.*
-import lila.study.StudySocket.Protocol.In.AtPosition
 import lila.tree.Node.{ Comment, Shape, Shapes }
 import lila.tree.Root
 
@@ -72,12 +71,12 @@ object TestCase:
 enum StudyAction:
   case Move(m: AnaMove)
   case Drop(m: AnaDrop)
-  case DeleteNode(p: AtPosition)
-  case SetComment(p: AtPosition, text: CommentStr)
+  case DeleteNode(p: Position.Ref)
+  case SetComment(p: Position.Ref, text: CommentStr)
   // case DeleteComment(id: String) because ids are generated, so we don't have them statically at the beginning
-  case SetShapes(p: AtPosition, shapes: List[Shape])
-  case Promote(p: AtPosition, toMainline: Boolean)
-  case ToggleGlyph(p: AtPosition, glyph: Glyph)
+  case SetShapes(p: Position.Ref, shapes: List[Shape])
+  case Promote(p: Position.Ref, toMainline: Boolean)
+  case ToggleGlyph(p: Position.Ref, glyph: Glyph)
   case ClearVariations
   case ClearAnnotations
 
@@ -107,21 +106,21 @@ object StudyAction:
       case Some("anaDrop") =>
         Drop(AnaDrop.parse(jsObject).get)
       case Some("deleteNode") =>
-        DeleteNode(jsObject.get[AtPosition]("d").get)
+        DeleteNode(jsObject.get[Position.Ref]("d").get)
       case Some("shapes") =>
-        val p = jsObject.get[AtPosition]("d").get
+        val p = jsObject.get[Position.Ref]("d").get
         val shapes = (jsObject \ "d" \ "shapes").asOpt[List[Shape]].get
         SetShapes(p, shapes)
       case Some("setComment") =>
-        val p = jsObject.get[AtPosition]("d").get
+        val p = jsObject.get[Position.Ref]("d").get
         val text = (jsObject \ "d" \ "text").asOpt[String].get
         SetComment(p, CommentParser.sanitize(text))
       case Some("promote") =>
-        val p = jsObject.get[AtPosition]("d").get
+        val p = jsObject.get[Position.Ref]("d").get
         val toMainline = (jsObject \ "d" \ "toMainline").asOpt[Boolean].get
         Promote(p, toMainline)
       case Some("toggleGlyph") =>
-        val p = jsObject.get[AtPosition]("d").get
+        val p = jsObject.get[Position.Ref]("d").get
         val glyph = (jsObject \ "d" \ "id").asOpt[Int].flatMap(Glyph.find).get
         ToggleGlyph(p, glyph)
       case Some("clearAnnotations") =>
@@ -178,15 +177,15 @@ object StudyAction:
         case StudyAction.Drop(drop) =>
           moveOrDrop(chapter, drop)
         case StudyAction.DeleteNode(pos) =>
-          deleteNodeAt(chapter, pos.ref)
+          deleteNodeAt(chapter, pos)
         case StudyAction.SetComment(pos, text) =>
-          setComment(chapter, pos.ref, text)
+          setComment(chapter, pos, text)
         case StudyAction.SetShapes(pos, shapes) =>
-          setShapes(chapter, pos.ref, Shapes(shapes))
+          setShapes(chapter, pos, Shapes(shapes))
         case StudyAction.Promote(p, toMainline) =>
-          promote(chapter, p.ref, toMainline)
+          promote(chapter, p, toMainline)
         case StudyAction.ToggleGlyph(p, glyph) =>
-          toggleGlyph(chapter, p.ref, glyph)
+          toggleGlyph(chapter, p, glyph)
         case StudyAction.ClearVariations =>
           clearVariations(chapter)
         case StudyAction.ClearAnnotations =>
