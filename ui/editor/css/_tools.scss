@@ -28,6 +28,12 @@
     margin: 0.5rem 0;
   }
 
+  @media (min-width: at-least($x-small)) {
+    > :first-child {
+      margin-top: 0;
+    }
+  }
+
   .ceval {
     padding: 3px;
 
