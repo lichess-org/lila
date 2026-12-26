@@ -1,8 +1,7 @@
 @import 'coords-in';
 
-/* handle outer coords */
-@include mq-at-least-col2 {
-  .coords-out coords {
+@mixin outside-coords {
+  coords {
     text-shadow: none;
 
     &.ranks {
@@ -20,6 +19,13 @@
       left: 0;
       text-align: center;
     }
+  }
+}
+
+/* handle outer coords */
+@include mq-at-least-col2 {
+  .coords-out {
+    @include outside-coords;
   }
 
   .coords-out coords.ranks,

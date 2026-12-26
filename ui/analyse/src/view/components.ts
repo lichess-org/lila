@@ -66,6 +66,7 @@ export interface RelayViewContext extends StudyViewContext {
 
 export function viewContext(ctrl: AnalyseCtrl, deps?: typeof studyDeps): ViewContext {
   const playerBars = deps?.renderPlayerBars(ctrl);
+  const gaugeOn = ctrl.showEvalGauge();
   return {
     ctrl,
     deps,
@@ -76,8 +77,8 @@ export function viewContext(ctrl: AnalyseCtrl, deps?: typeof studyDeps): ViewCon
     gamebookPlayView: ctrl.study?.gamebookPlay && deps?.gbPlay.render(ctrl.study.gamebookPlay),
     playerBars,
     playerStrips: playerBars ? undefined : renderPlayerStrips(ctrl),
-    gaugeOn: ctrl.showEvalGauge(),
-    needsInnerCoords: ctrl.showEvalGauge() || !!playerBars,
+    gaugeOn,
+    needsInnerCoords: gaugeOn || !!playerBars,
     hasRelayTour: ctrl.study?.relay?.tourShow() || false,
   };
 }
@@ -112,6 +113,8 @@ export function renderMain(
         'comp-off': !ctrl.settings.showMainlineAnalysis,
         'gauge-on': gaugeOn,
         'has-players': !!playerBars,
+        'study-outside-coords':
+          !!playerBars && !hasRelayTour && !ctrl.isEmbed && ctrl.data.pref.coords === Prefs.Coords.Outside,
         'gamebook-play': !!gamebookPlayView,
         'has-relay-tour': hasRelayTour,
         'is-relay': isRelay,
