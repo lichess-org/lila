@@ -118,7 +118,7 @@ function showGameTable(ctrl: AnalyseCtrl, fen: FEN, title: string, games: Openin
       moveArrowAttributes(ctrl, {
         fen,
         onClick: e => {
-          const $tr = $(e.target as HTMLElement).parents('tr');
+          const $tr = $(e.target as HTMLElement).parents('tr[data-uci]');
           if (!$tr.length) return;
           const id = $tr.data('id');
           if (!id) window.open($tr.data('url'), '_blank');
