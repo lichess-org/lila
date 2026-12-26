@@ -1,6 +1,6 @@
 package lila.study
 
-import chess.format.{ Fen, UciPath }
+import chess.format.Fen
 import chess.variant.Variant
 
 import lila.core.id.RelayRoundId
@@ -10,9 +10,7 @@ private enum ExplorerGameRef:
   case Game(id: GameId) // lichess or masters
   case Broadcast(roundId: RelayRoundId, chapterId: StudyChapterId)
 
-private case class ExplorerGame(ch: StudyChapterId, path: UciPath, ref: ExplorerGameRef, insert: Boolean):
-  def chapterId = ch
-  val position = Position.Ref(chapterId, path)
+private case class ExplorerGame(position: Position.Ref, ref: ExplorerGameRef, insert: Boolean)
 
 case class Who(u: UserId, sri: lila.core.socket.Sri):
   def myId = u.into(MyId)
