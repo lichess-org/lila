@@ -15,7 +15,7 @@ export const lichessClockIsRunning = (fen: string, color: Color): boolean =>
   color === 'white' ? !fen.includes('PPPPPPPP/RNBQKBNR') : !fen.startsWith('rnbqkbnr/pppppppp');
 
 export function setClockWidget(el: HTMLElement, opts: Opts): void {
-  const instance = data.get(el, 'clock') as ClockWidget;
+  const instance = data.get<ClockWidget>(el, 'clock');
   if (instance) instance.set(opts);
   else data.set(el, 'clock', new ClockWidget(el, opts));
 }

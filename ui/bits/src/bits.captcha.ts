@@ -10,7 +10,7 @@ function init() {
     const $captcha = $(this);
     const $board = $captcha.find('.mini-board');
     const $input = $captcha.find('input').val('');
-    const cg = domData.get($board[0]!, 'chessground') as CgApi;
+    const cg = $board[0] && domData.get<CgApi>($board[0], 'chessground');
     if (!cg) {
       failed = true;
       return;
@@ -59,7 +59,7 @@ function init() {
       $input.val(solution);
       xhr.text(xhr.url($captcha.data('check-url'), { solution })).then(data => {
         $captcha.toggleClass('success', data === '1').toggleClass('failure', data !== '1');
-        if (data === '1') domData.get($board[0]!, 'chessground').stop();
+        if (data === '1') cg.stop();
         else
           setTimeout(
             () =>
