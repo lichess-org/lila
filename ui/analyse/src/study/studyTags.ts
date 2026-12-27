@@ -156,7 +156,7 @@ function renderPgnTags(tags: TagsForm, showRatings: boolean): VNode {
         },
         [
           h('option', i18n.study.newTag),
-          ...tags.types.map(t => (!existingTypes.has(t) ? option(t, t)() : undefined)),
+          ...tags.types.map(t => (!existingTypes.has(t) ? option(t, '')(t) : undefined)),
         ],
       ),
       editable('', '', (_, value, el) => {
