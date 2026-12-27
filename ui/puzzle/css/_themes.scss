@@ -118,5 +118,10 @@
     @extend %box-padding;
 
     text-align: center;
+
+    &__icon {
+      margin-inline-end: 0.5em;
+      vertical-align: middle;
+    }
   }
 }

@@ -2,10 +2,10 @@ import { h, thunk, type VNode } from 'snabbdom';
 
 import { licon } from 'lib/licon';
 import { richHTML } from 'lib/richText';
-import { bind, bindNonPassive, dataIcon, type MaybeVNodes, spinnerVdom as spinner } from 'lib/view';
+import { bind, bindNonPassive, dataIcon, type MaybeVNodes, spinnerVdom as spinner, option } from 'lib/view';
 import { cmnToggleWrapProp } from 'lib/view/cmn-toggle';
 
-import { option, plural } from '@/view/util';
+import { plural } from '@/view/util';
 
 import { view as descView } from '../description';
 import type StudyCtrl from '../studyCtrl';
@@ -23,7 +23,7 @@ const selector = (data: StudyPracticeData) =>
           'optgroup',
           { attrs: { label: section.name } },
           section.studies.map(study =>
-            option(`/practice/${section.id}/${study.slug}/${study.id}`, data.url, study.name),
+            option(`/practice/${section.id}/${study.slug}/${study.id}`, data.url)(study.name),
           ),
         ),
       ),

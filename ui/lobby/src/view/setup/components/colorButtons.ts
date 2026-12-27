@@ -24,6 +24,6 @@ const blindModeColorPicker = (colorProp: ColorProp): VNode[] => [
     {
       on: onChange(colorProp),
     },
-    colors.map(color => option({ key: color, name: colorChoiceName(color) }, colorProp())),
+    colors.map(color => option(color, colorProp())(colorChoiceName(color))),
   ),
 ];

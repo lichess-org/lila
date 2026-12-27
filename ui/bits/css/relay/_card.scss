@@ -1,3 +1,5 @@
+@import '../live-badge';
+
 .relay-cards {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -63,6 +65,14 @@
     }
   }
 
+  &__thumbnail {
+    position: relative;
+  }
+
+  &__live {
+    @include live-badge;
+  }
+
   &__body {
     @extend %flex-column;
 
@@ -75,14 +85,14 @@
     margin-right: 1rem;
     color: $c-font-dim;
     gap: 1ch;
-  }
 
-  &__live {
-    @extend %flex-between;
-
-    flex: 1;
-    color: $c-live;
-    font-weight: bold;
+    .relay-card__crowd {
+      display: inline-flex;
+      align-items: center;
+      margin-left: auto;
+      font-weight: 600;
+      color: $c-live;
+    }
   }
 
   &__finished {

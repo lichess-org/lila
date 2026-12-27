@@ -79,19 +79,15 @@ function studyButton(ctrl: EditorCtrl, state: EditorState): VNode {
 }
 
 function variantOption(key: VariantKey, current: VariantKey): VNode {
-  return option({ value: key, selected: key === current }, `${i18n.site.variant} | ${i18n.variant[key]}`);
+  return option(key, current)(`${i18n.site.variant} | ${i18n.variant[key]}`);
 }
 
 function endgamePositionOption(pos: EndgamePosition): VNode {
-  return option({ value: pos.epd || pos.fen, 'data-fen': pos.fen }, pos.name);
+  return option(pos.epd || pos.fen, '')({ 'data-fen': pos.fen }, pos.name);
 }
 
-function positionOption(pos: OpeningPosition): VNode {
-  return option(
-    { value: pos.epd || pos.fen, 'data-fen': pos.fen },
-    pos.eco ? `${pos.eco} ${pos.name}` : pos.name,
-  );
-}
+const positionOption = (pos: OpeningPosition): VNode =>
+  option(pos.epd || pos.fen, '')({ 'data-fen': pos.fen }, pos.eco ? `${pos.eco} ${pos.name}` : pos.name);
 
 function controlsButtonStart(ctrl: EditorCtrl, icon?: LiconValue) {
   return button(
@@ -183,15 +179,7 @@ function controls(ctrl: EditorCtrl, state: EditorState): VNode {
             },
             props: { value: ctrl.turn },
           },
-          COLORS.map(c =>
-            option(
-              {
-                value: c,
-                selected: c === ctrl.turn,
-              },
-              i18n.site[`${c}Plays`],
-            ),
-          ),
+          COLORS.map(c => option(c, ctrl.turn)(i18n.site[`${c}Plays`])),
         ),
       ),
       div('.castling', [
@@ -219,10 +207,8 @@ function controls(ctrl: EditorCtrl, state: EditorState): VNode {
           },
           ['', ...[ctrl.turn === 'black' ? 3 : 6].flatMap(r => 'abcdefgh'.split('').map(f => f + r))].map(
             key =>
-              option(
+              option(key, (key ? parseSquare(key) : undefined) === ctrl.epSquare ? key : '')(
                 {
-                  value: key,
-                  selected: (key ? parseSquare(key) : undefined) === ctrl.epSquare,
                   hidden: Boolean(key && !state.enPassantOptions.includes(key)),
                   disabled: Boolean(key && !state.enPassantOptions.includes(key)) /*Safari*/,
                 },
@@ -258,7 +244,7 @@ function controls(ctrl: EditorCtrl, state: EditorState): VNode {
                 },
               },
               [
-                option({ value: '' }, i18n.site.setTheBoard),
+                option('', '')(i18n.site.setTheBoard),
                 optgroup(i18n.site.popularOpenings)(ctrl.cfg.positions.map(positionOption)),
                 optgroup(i18n.site.endgamePositions)(ctrl.cfg.endgamePositions.map(endgamePositionOption)),
               ],

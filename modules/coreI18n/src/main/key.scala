@@ -618,6 +618,7 @@ object I18nKey:
     val `common_linkNotWorking`: I18nKey = "emails:common_linkNotWorking"
     val `common_note`: I18nKey = "emails:common_note"
     val `common_contact`: I18nKey = "emails:common_contact"
+    val `passwordReset_linkExpires`: I18nKey = "emails:passwordReset_linkExpires"
 
   object faq:
     val `faqAbbreviation`: I18nKey = "faq:faqAbbreviation"

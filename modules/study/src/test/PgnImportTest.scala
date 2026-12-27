@@ -56,6 +56,47 @@ class PgnImportTest extends LilaTest:
           "1. e4 ( { or } 1. c4 { english })"
         )
 
+  test("forced variation survives an export and import round trip"):
+    val exported = "1. e4 e5 2. Nf3 (2. Nf3 Nc6) 2... Nc6"
+    StudyPgnImport
+      .result(exported, Nil)
+      .assertRight: parsed =>
+        val e5 = parsed.root.mainline(1)
+        assertEquals(parsed.root.mainlineNodeList.map(_.ply.value), List(0, 1, 2))
+        assertEquals(e5.children.toList.map(_.move.san.value), List("Nf3"))
+        assert(e5.children.toList.head.forceVariation)
+        assertEquals(Helpers.rootToPgn(parsed.root).value, exported)
+
+  test("forced variation without continuation, next to another variation"):
+    val exported = "1. e4 (1. e4) (1. d4 d5)"
+    StudyPgnImport
+      .result(exported, Nil)
+      .assertRight: parsed =>
+        assertEquals(parsed.root.mainlineNodeList.map(_.ply.value), List(0))
+        assertEquals(parsed.root.children.toList.map(_.forceVariation), List(true, false))
+        assertEquals(Helpers.rootToPgn(parsed.root).value, exported)
+
+  test("forced variation inside a forced variation"):
+    val exported = "1. e4 (1. e4 e5 (1... e5 2. Nf3) 2. Nf3) 1... e5 (1... e5 2. Nf3) 2. Nf3"
+    StudyPgnImport
+      .result(exported, Nil)
+      .assertRight: parsed =>
+        val e4 = parsed.root.children.toList.head
+        val e5 = e4.children.toList.head
+        assert(e4.forceVariation)
+        assert(e5.forceVariation)
+        assertEquals(e5.children.toList.map(_.forceVariation), List(false))
+        assertEquals(Helpers.rootToPgn(parsed.root).value, exported)
+
+  test("repeated move with another continuation is merged, not forced"):
+    StudyPgnImport
+      .result("1. e4 e5 2. c4 (2. c4 Nf6) (2. c4 d6) 2... Nc6", Nil)
+      .assertRight: parsed =>
+        assertEquals(parsed.root.mainline.map(_.move.san.value), List("e4", "e5", "c4", "Nc6"))
+        val c4 = parsed.root.mainline(2)
+        assert(!c4.forceVariation)
+        assertEquals(c4.children.toList.map(_.move.san.value), List("Nc6", "Nf6", "d6"))
+
   test("starting comment before the first move of a subvariation"):
     StudyPgnImport
       .result("1.e4 (1.c4 e5 ({or} 1...e6))", Nil)

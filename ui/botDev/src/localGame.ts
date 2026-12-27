@@ -3,8 +3,8 @@ import * as co from 'chessops';
 import { deepFreeze, randomId } from 'lib/algo';
 import type { LocalSetup } from 'lib/bot/types';
 import { type Status, type RoundStep, statusOf } from 'lib/game';
-import { normalMove } from 'lib/game/chess';
 import { hashBoard } from 'lib/game/hash';
+import { normalMove } from 'lib/game/normalMove';
 
 type LocalMove = {
   uci: Uci;

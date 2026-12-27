@@ -11,7 +11,7 @@
 
   @media (min-width: at-least($x-small)) {
     grid-template-columns: minmax(30vmin, $board-width) 2vmin minmax(200px, 300px);
-    grid-template-rows: min-content auto min-content;
-    grid-template-areas: '.            . tools' 'spare-top    . tools' 'board        . tools' 'spare-bottom . tools' '.            . tools' 'copyables    . .    ';
+    grid-template-rows: repeat(4, auto) 1fr;
+    grid-template-areas: 'spare-top    . tools' 'board        . tools' 'spare-bottom . tools' 'copyables    . tools' '.            . tools';
   }
 }

@@ -1,7 +1,7 @@
 import * as co from 'chessops';
 
 import { clamp } from '@/algo';
-import { normalMove } from '@/game';
+import { normalMove } from '@/game/normalMove';
 
 import { Bot } from '../bot';
 import type { FilterResult } from '../filter';

@@ -130,6 +130,7 @@ class AnalyserTest extends munit.FunSuite:
 
   test("russian"):
     assertEquals(find("сука пидор пидорас пизда пиздюк"), List("сука", "пидор", "пидорас", "пизда", "пиздюк"))
+    assertEquals(find("иди нах"), List("иди нах"))
 
   test("russian with punctuation"):
     assertEquals(find("сука! ?пизда"), List("сука", "пизда"))

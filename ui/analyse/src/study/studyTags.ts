@@ -3,9 +3,8 @@ import { h, thunk, type VNode } from 'snabbdom';
 import { prop } from 'lib';
 import { throttle } from 'lib/async';
 import type { StatusName } from 'lib/game';
-import { enter, onInsert } from 'lib/view';
+import { enter, onInsert, option } from 'lib/view';
 
-import { option } from '../view/util';
 import type { TagArray, TagMap } from './interfaces';
 import { looksLikeLichessGame } from './studyChapters';
 import type StudyCtrl from './studyCtrl';
@@ -157,7 +156,7 @@ function renderPgnTags(tags: TagsForm, showRatings: boolean): VNode {
         },
         [
           h('option', i18n.study.newTag),
-          ...tags.types.map(t => (!existingTypes.has(t) ? option(t, '', t) : undefined)),
+          ...tags.types.map(t => (!existingTypes.has(t) ? option(t, t)() : undefined)),
         ],
       ),
       editable('', '', (_, value, el) => {

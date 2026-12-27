@@ -1,15 +1,8 @@
-import {
-  attributesModule,
-  classModule,
-  eventListenersModule,
-  init,
-  propsModule,
-  type VNodeData,
-} from 'snabbdom';
+import { attributesModule, classModule, eventListenersModule, init, propsModule } from 'snabbdom';
 
 import { fixCrazySan, plyToTurn } from 'lib/game/chess';
 import type { TreeNode } from 'lib/tree/types';
-import { img, option as opt } from 'lib/view';
+import { img } from 'lib/view';
 
 import type { Federation } from '@/study/interfaces';
 
@@ -30,9 +23,6 @@ export function titleNameToId(titleName: string): string {
   const split = titleName.split(' ');
   return (split.length === 1 ? split[0] : split[1]).toLowerCase();
 }
-
-export const option = (value: string, current: string | undefined, name: string, data?: VNodeData) =>
-  opt({ attrs: { value, selected: value === current }, ...data }, name);
 
 export const playerFedFlag = (fed?: Federation) =>
   fed && img(site.asset.fideFedSrc(fed.id), undefined, `Federation: ${fed.i18nName}`)('.mini-game__flag');

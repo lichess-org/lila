@@ -1,8 +1,7 @@
 import type { Prop } from '@/index';
-import { hl, onChange, type MaybeVNode, type VNode } from '@/view';
+import { hl, onChange, option, type MaybeVNode, type VNode } from '@/view';
 
 import type { InputValue } from '../interfaces';
-import { option } from '../option';
 import {
   sliderTimes,
   sliderInitVal,
@@ -30,7 +29,7 @@ const blindModeTimePickers = (tc: TimeControl) => {
           'select#sf_time',
           { on: onChange(v => tc.timeV(parseFloat(v))) },
           sliderTimes.map((sliderTime, timeV) =>
-            option({ key: timeV.toString(), name: showTime(sliderTime) }, tc.timeV().toString()),
+            option(timeV.toString(), tc.timeV().toString())(showTime(sliderTime)),
           ),
         ),
       ]),
@@ -41,11 +40,8 @@ const blindModeTimePickers = (tc: TimeControl) => {
           'select#sf_increment',
           { on: onChange(v => tc.incrementV(parseInt(v))) },
           // 31 because the range below goes from 0 to 30
-          Array.from(Array(31).keys()).map(incrementV =>
-            option(
-              { key: incrementV.toString(), name: incrementVToIncrement(incrementV).toString() },
-              tc.incrementV().toString(),
-            ),
+          Array.from(Array(31).keys()).map(incV =>
+            option(incV.toString(), tc.incrementV().toString())(incrementVToIncrement(incV)),
           ),
         ),
       ]),
@@ -57,10 +53,7 @@ const blindModeTimePickers = (tc: TimeControl) => {
           { on: onChange(v => tc.daysV(parseInt(v))) },
           // 7 because the range below goes from 1 to 7
           Array.from(Array(7).keys()).map(daysV =>
-            option(
-              { key: (daysV + 1).toString(), name: daysVToDays(daysV + 1).toString() },
-              tc.daysV().toString(),
-            ),
+            option((daysV + 1).toString(), tc.daysV().toString())(daysVToDays(daysV + 1)),
           ),
         ),
       ]),
@@ -79,7 +72,7 @@ const renderTimeModePicker = (tc: TimeControl) =>
       },
       timeModes
         .filter(m => tc.modes.includes(m))
-        .map(timeMode => option({ key: timeMode, name: i18n.site[timeMode] }, tc.mode())),
+        .map(timeMode => option(timeMode, tc.mode())(i18n.site[timeMode])),
     ),
   ]);
 

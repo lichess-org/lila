@@ -1175,6 +1175,8 @@ interface I18n {
     passwordReset_clickOrIgnore: string;
     /** We received a request to reset the password for your account. */
     passwordReset_intro: string;
+    /** This link expires after %s minutes. */
+    passwordReset_linkExpires: I18nPlural;
     /** Reset your lichess.org password, %s */
     passwordReset_subject: I18nFormat;
     /** Welcome to lichess.org, %s */

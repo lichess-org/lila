@@ -162,7 +162,6 @@ export const h2: TagFunction = makeTag('h2');
 
 export const form: TagFunction = makeTag('form');
 export const select: TagFunction = makeTag('select');
-export const option: TagFunction = makeTag('option');
 
 export const table: TagFunction = makeTag('table');
 export const thead: TagFunction = makeTag('thead');
@@ -180,5 +179,7 @@ export const input: TagFactory<[type: HTMLInputElement['type']]> = type => makeT
 export const optgroup: TagFactory<[label: string]> = label => makeTag('optgroup', { label });
 export const textarea: TagFactory<[rows?: number, cols?: number]> = (rows, cols) =>
   makeTag('textarea', { rows, cols });
+export const option: TagFactory<[value: string, selected: string]> = (value, selected) =>
+  makeTag('option', { value, selected: value === selected });
 
 export const icon: TagFactory<[icon: LiconValue]> = icon => makeExoticTag('icon', { 'data-icon': icon });

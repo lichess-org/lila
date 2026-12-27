@@ -2,7 +2,7 @@
 
 import { Chessground as makeChessground } from '@lichess-org/chessground';
 import { uciToMove } from '@lichess-org/chessground/util';
-import { COLORS } from 'chessops';
+import { COLORS } from 'chessops/types';
 import { h, type VNode } from 'snabbdom';
 
 import * as domData from '@/data';

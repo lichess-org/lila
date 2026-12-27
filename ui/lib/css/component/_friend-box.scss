@@ -8,8 +8,10 @@
     line-height: $site-header-height;
     padding: 0 0.7rem;
 
-    &::before {
+    > svg {
       font-size: 1.3em;
+      vertical-align: middle;
+      margin-top: -3px; // TODO(simek): remove after converting all icons to SVG
     }
   }
 

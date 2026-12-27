@@ -129,7 +129,7 @@ final class Tournament(env: Env, apiC: => Api)(using org.apache.pekko.stream.Mat
 
   def apiShow(id: TourId) = AnonOrScoped(): ctx ?=>
     WithVisibleTournament(id): tour =>
-      val maxPage = if ctx.isMobileOauth then 5_000 else 200
+      val maxPage = if ctx.isMobileOauth || ctx.isTakex3 then 5_000 else 200
       val page = (getInt("page") | 1).atLeast(1).atMost(maxPage)
       given GetMyTeamIds = me => env.team.cached.teamIdsList(me.userId)
       for

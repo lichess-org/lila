@@ -98,6 +98,12 @@
       display: block;
       padding: 0.7rem 0.7rem 0.7rem 1rem;
 
+      .heart-icon {
+        display: inline-flex;
+        margin-inline-end: 0.5em;
+        vertical-align: middle;
+      }
+
       &:hover {
         @extend %box-radius-bottom-left;
 

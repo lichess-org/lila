@@ -204,8 +204,8 @@ object tutor:
     tags("hit" -> hitTag(hit), "perf" -> perf)
   val parallelism = gauge("tutor.build.parallelism").withoutTags()
   val fishnetMissing = histogram("tutor.fishnet.missing").withoutTags()
-  private def askAs(as: "mine" | "peer")(question: String, perf: PerfKey | "all") =
-    future("tutor.insight.ask", tags("question" -> question, "perf" -> perf, "as" -> as))
+  private def askAs(as: "mine" | "peer")(question: String) =
+    future("tutor.insight.ask", tags("question" -> question, "as" -> as))
 object anySearch:
   def time(found: Boolean, auth: Boolean) =
     timer("anySearch.time").withTags(tags("found" -> found, "auth" -> auth))
@@ -662,8 +662,10 @@ object push:
       val create = send("challengeCreate")
       val accept = send("challengeAccept")
   val googleTokenTime = timer("push.send.googleToken").withoutTags()
-  def firebaseStatus(project: String, typ: String, status: Int) =
-    counter("push.firebase.status").withTags(tags("status" -> status, "project" -> project, "type" -> typ))
+  def firebaseStatus(project: String, typ: String, target: "token" | "fid", status: Int) =
+    counter("push.firebase.status").withTags(
+      tags("status" -> status, "project" -> project, "type" -> typ, "target" -> target)
+    )
 object fishnet:
   object client:
     object result:

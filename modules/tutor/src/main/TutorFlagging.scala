@@ -29,10 +29,10 @@ private object TutorFlagging:
       for
         mine <- insightApi
           .ask(question.timeFilter(config), user.user, withPovs = false)
-          .monSuccess(lila.mon.tutor.askMine(question.monKey, user.perfType.key))
+          .monSuccess(lila.mon.tutor.askMine(question.monKey))
         peer <- insightApi
           .askPeers(question, user.perfStats.rating, nbGames = maxPeerGames)
-          .monSuccess(lila.mon.tutor.askPeer(question.monKey, user.perfType.key))
+          .monSuccess(lila.mon.tutor.askPeer(question.monKey))
       yield
         def valueCountOf(answer: Answer[Result], result: Result): Option[ValueCount[GoodPercent]] =
           answer.clusters.collectFirst:

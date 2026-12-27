@@ -83,14 +83,22 @@
   }
 
   &__like {
-    &::before {
+    &__icon {
       margin-right: 0.4em;
       color: $c-bad;
-      content: $licon-HeartOutline;
+      vertical-align: sub;
+
+      &--filled {
+        display: none;
+      }
     }
 
-    &.ublog-post__like--liked::before {
-      content: $licon-Heart;
+    &.ublog-post__like--liked &__icon--outline {
+      display: none;
+    }
+
+    &.ublog-post__like--liked &__icon--filled {
+      display: inline;
     }
 
     &--mini {

@@ -18,10 +18,11 @@ import {
   input,
   snabH as h,
   type VNode,
+  option,
 } from 'lib/view';
 
 import type { StudySocketSend } from '../socket';
-import { option, emptyRedButton } from '../view/util';
+import { emptyRedButton } from '../view/util';
 import { fieldValue, modeChoices } from './chapterNewForm';
 import type {
   ChapterMode,
@@ -137,14 +138,14 @@ function viewLoaded(ctrl: StudyChapterEditForm, data: StudyChapterConfig): VNode
         label('.form-label', { for: 'chapter-orientation' }, i18n.study.orientation),
         select(
           '#chapter-orientation.form-control',
-          COLORS.map(color => option(color, data.orientation, i18n.site[color])),
+          COLORS.map(color => option(color, data.orientation || '')(i18n.site[color])),
         ),
       ]),
       div('.form-group.form-half', { class: { none: ctrl.isBroadcast } }, [
         label('.form-label', { for: 'chapter-mode' }, i18n.study.analysisMode),
         select(
           '#chapter-mode.form-control',
-          modeChoices.map(c => option(c[0], mode, c[1])),
+          modeChoices.map(c => option(c[0], mode)(c[1])),
         ),
       ]),
     ]),
@@ -155,7 +156,7 @@ function viewLoaded(ctrl: StudyChapterEditForm, data: StudyChapterConfig): VNode
         [
           ['', i18n.study.noPinnedComment],
           ['1', i18n.study.rightUnderTheBoard],
-        ].map(v => option(v[0], data.description ? '1' : '', v[1])),
+        ].map(v => option(v[0], data.description ? '1' : '')(v[1])),
       ),
     ]),
     div('.form-actions-secondary.destructive', [
