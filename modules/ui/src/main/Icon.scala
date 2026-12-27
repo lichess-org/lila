@@ -123,7 +123,6 @@ object Icon:
   val Crazyhouse: Icon = "" // e066
   val Tshirt: Icon = "" // e067
   val RadioTower: Icon = "" // e069
-  val BellOutline: Icon = "" // e06a
   val Disc: Icon = "" // e06b
   val Wings: Icon = "" // e06c
   val DiscOutline: Icon = "" // e06d
