@@ -50,8 +50,7 @@ object EventForm:
       default -> "Microphone",
       "lichess.event.png" -> "Lichess",
       "trophy.event.png" -> "Trophy",
-      broadcast -> "Broadcast",
-      "offerspill.logo.png" -> "Offerspill"
+      broadcast -> "Broadcast"
     )
 
   case class Data(
