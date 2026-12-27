@@ -71,7 +71,7 @@ final class Pref(env: Env) extends LilaController(env):
             form => fuccess(BadRequest(form.errors.flatMap(_.messages).mkString("\n"))),
             v =>
               for _ <- ctx.me.so(api.setPref(_, change.update(v)))
-              yield Ok(()).withCookies(env.security.lilaCookie.session(name, v.toString))
+              yield Ok(()).withCookies(env.security.lilaCookie.withPreferences(name -> v.toString))
           )
 
   def apiSet(name: String) = ScopedBody(_.Web.Mobile, _.Preference.Write) { ctx ?=> me ?=>

@@ -23,6 +23,12 @@ final class LilaCookie(baker: SessionCookieBaker, config: NetConfig) extends lil
   def newSession(using Req): Cookie =
     withSession(remember = false)(_ => Session.emptyCookie)
 
+  def withPreferences(entries: (String, String)*)(using req: Req): Cookie =
+    withSession(isRememberMe(req)): fresh =>
+      // Keep the sid that owns pending anonymous challenges and lobby offers.
+      val session = if req.session.data.contains(LilaCookie.sessionId) then req.session else fresh
+      entries.foldLeft(session)(_ + _)
+
   def withSession(remember: Boolean)(op: Session => Session)(using req: Req): Cookie =
     cookie(
       baker.COOKIE_NAME,
