@@ -77,7 +77,7 @@ final class Setup(
                         .flatMap:
                           case Some(challenge) =>
                             negotiate(
-                              Redirect(routes.Round.watcher(challenge.gameId, Color.white)),
+                              Redirect(routes.Challenge.show(challenge.id)),
                               challengeC.showChallenge(challenge, justCreated = true)
                             )
                           case None =>

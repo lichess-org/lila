@@ -25,8 +25,16 @@ final class Challenge(env: Env) extends LilaController(env):
     yield Ok(env.challenge.jsonView.all(all))
   }
 
-  def show(id: ChallengeId, @annotation.nowarn color: Option[Color]) = Open:
-    showId(id)
+  def show(id: ChallengeId, color: Option[Color]) = Open:
+    api
+      .byId(id)
+      .flatMap:
+        case Some(c) => showChallenge(c)
+        case None =>
+          // The game can outlive its challenge.
+          val gameId = id.into(GameId)
+          Found(env.game.gameRepo.exists(gameId)):
+            Redirect(routes.Round.watcher(gameId, color | Color.white))
 
   def apiShow(id: ChallengeId) = AnonOrScoped(_.Challenge.Read, _.Web.Mobile) { ctx ?=>
     Found(api.byId(id)): c =>
