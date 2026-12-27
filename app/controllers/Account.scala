@@ -164,7 +164,12 @@ final class Account(
     _ <- env.push.browserSub.unsubscribeByUser(me)
     _ <- env.push.unregisterDevices(me)
     sessionId <- env.security.api.saveAuthentication(me, ctx.mobileApiVersion, pwned)
-  yield result.withCookies(env.security.lilaCookie.session(env.security.api.sessionIdKey, sessionId.value))
+  yield result.withCookies:
+    env.security.lilaCookie.session(
+      env.security.api.sessionIdKey,
+      sessionId.value,
+      remember = env.security.lilaCookie.isRememberMe(ctx.req)
+    )
 
   private def emailForm(using me: Me) =
     env.user.repo.email(me).flatMap(env.security.forms.changeEmail)
