@@ -52,7 +52,7 @@ final private class ExplorerGameApi(
       case ExplorerGameRef.Game(id) =>
         explorer(id).map2: game =>
           Source(
-            makeComment(gameTitle(game), s"${net.baseUrl}/${game.id}"),
+            makeComment(gameTitle(game), net.routeUrl(routes.Round.watcher(game.id, Color.White))),
             () => GameToRoot(game, none, withClocks = false)
           )
       case ExplorerGameRef.Broadcast(roundId, chapterId) =>
@@ -66,12 +66,12 @@ final private class ExplorerGameApi(
                 Source(
                   makeComment(
                     broadcastTitle(relay.tourName, sc.chapter.tags),
-                    s"${net.baseUrl}${relay.roundPath}/${sc.chapter.id}"
+                    Url(s"${net.baseUrl}${relay.roundPath}/${sc.chapter.id}")
                   ),
                   () => bareMainline(sc.chapter.root)
                 )
 
-  private def makeComment(title: String, url: String) =
+  private def makeComment(title: String, url: Url) =
     Comment(
       id = Comment.Id.make,
       text = CommentStr(s"$title, $url"),
