@@ -2,8 +2,14 @@ import { h } from 'snabbdom';
 
 import { licon } from 'lib/licon';
 import { initMiniBoard } from 'lib/view';
+import { url as xhrUrl } from 'lib/xhr';
 
 import type SetupController from '@/setupCtrl';
+
+const editorUrl = (ctrl: SetupController, fen: string) => {
+  const path = '/editor' + (fen && `/${fen.replace(/ /g, '_')}`);
+  return `${xhrUrl(path, { user: ctrl.friendUser || undefined })}#${ctrl.gameType}`;
+};
 
 export const fenInput = (ctrl: SetupController) => {
   if (ctrl.variant() !== 'fromPosition') return null;
@@ -26,13 +32,13 @@ export const fenInput = (ctrl: SetupController) => {
         attrs: {
           'data-icon': licon.Pencil,
           title: i18n.site.boardEditor,
-          href: '/editor' + (fen && !ctrl.fenError ? `/${fen.replace(/ /g, '_')}` : ''),
+          href: editorUrl(ctrl, ctrl.fenError ? '' : fen),
         },
       }),
     ]),
     h(
       'a.fen__board',
-      { attrs: { href: `/editor/${ctrl.lastValidFen.replace(/ /g, '_')}` } },
+      { attrs: { href: editorUrl(ctrl, ctrl.lastValidFen) } },
       !ctrl.lastValidFen || !ctrl.validFen()
         ? null
         : h('div.position.mini-board.cg-wrap.is2d', {
