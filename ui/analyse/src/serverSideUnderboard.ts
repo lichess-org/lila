@@ -1,6 +1,6 @@
 import type { ChartGame, AcplChart } from 'chart';
 
-import { escapeHtml } from 'lib';
+import { blurIfPrimaryClick, escapeHtml } from 'lib';
 import { licon } from 'lib/licon';
 import { pubsub } from 'lib/pubsub';
 import { storage } from 'lib/storage';
@@ -118,7 +118,8 @@ export default function (element: HTMLElement, ctrl: AnalyseCtrl) {
     if ((panel === 'computer-analysis' || ctrl.opts.hunter) && $('#acpl-chart-container').length)
       setTimeout(startAdvantageChart, 200);
   };
-  $menu.on('click', 'button', function (this: HTMLElement) {
+  $menu.on('click', 'button', function (this: HTMLElement, e: Event) {
+    blurIfPrimaryClick(e);
     const panel = this.dataset.panel!;
     if (panel === 'computer-analysis' && !ctrl.settings.showMainlineAnalysis)
       ctrl.settings.set('showMainlineAnalysis', true);
