@@ -32,6 +32,11 @@
     font-family: lichess;
     filter: hue-rotate(190deg);
 
+    &::before {
+      font-size: inherit;
+      vertical-align: baseline;
+    }
+
     &:hover {
       opacity: 1;
     }
