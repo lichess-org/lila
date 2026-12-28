@@ -1,3 +1,5 @@
+import { ctrl as makeKeyboardMove, type KeyboardMove } from 'keyboard-move';
+
 import { type Prop, defined, prop } from 'lib';
 import { throttle } from 'lib/async';
 import { type WithGround } from 'lib/game/ground';
@@ -39,6 +41,7 @@ export default class RacerCtrl implements PuzCtrl {
   vm: RacerVm;
   filters: PuzFilters;
   promotion: PromotionCtrl;
+  keyboardMove?: KeyboardMove;
   countdown: Countdown;
   boost: Boost = new Boost();
   skipAvailable = true;
@@ -83,6 +86,17 @@ export default class RacerCtrl implements PuzCtrl {
       () => setTimeout(this.redraw),
     );
     this.promotion = new PromotionCtrl(this.withGround, this.setGround, this.redraw);
+    if (this.pref.keyboardMove)
+      this.keyboardMove = makeKeyboardMove({
+        data: {
+          game: { variant: { key: 'standard' } },
+          player: { color: this.run.pov },
+        },
+        pluginMove: this.playUserMove,
+        // removing the focused input at the end of the race fires blur during the patch
+        redraw: () => requestAnimationFrame(this.redraw),
+        flipNow: this.flip,
+      });
     this.serverUpdate(opts.data);
     wsConnect(`/racer/${this.race.id}`, false, {
       events: {
@@ -170,6 +184,7 @@ export default class RacerCtrl implements PuzCtrl {
 
   userMove = (orig: Key, dest: Key): void => {
     if (!this.promotion.start(orig, dest, { submit: this.playUserMove })) this.playUserMove(orig, dest);
+    else this.updateKeyboardMove();
   };
 
   playUserMove = (orig: Key, dest: Key, promotion?: Role): void =>
@@ -240,7 +255,24 @@ export default class RacerCtrl implements PuzCtrl {
           orientation: this.run.pov,
         };
 
-  private readonly setGround = () => this.withGround(g => g.set(this.cgOpts()));
+  setChessground = (cg: CgApi): void => {
+    this.ground(cg);
+    this.updateKeyboardMove();
+  };
+
+  private readonly setGround = () => {
+    this.withGround(g => g.set(this.cgOpts()));
+    this.updateKeyboardMove();
+  };
+
+  private readonly updateKeyboardMove = () =>
+    this.withGround(cg =>
+      this.keyboardMove?.update({
+        fen: this.run.current.makeFen(),
+        canMove: cg.state.turnColor === this.run.pov,
+        cg,
+      }),
+    );
 
   private readonly incPuzzle = (win: boolean): boolean => {
     this.pushToHistory(win);

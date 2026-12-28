@@ -43,9 +43,10 @@ final class RacerUi(helpers: Helpers):
           )
         )
 
-  def show(data: JsObject) =
+  def show(data: JsObject)(using ctx: Context) =
     Page("Puzzle Racer")
       .css("racer")
+      .css(ctx.pref.hasKeyboardMove.option("keyboardMove"))
       .i18n(_.storm)
       .js(PageModule("racer", data))
       .flag(_.zoom)

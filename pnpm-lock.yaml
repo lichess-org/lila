@@ -651,6 +651,9 @@ importers:
 
   ui/racer:
     dependencies:
+      keyboard-move:
+        specifier: workspace:*
+        version: link:../keyboardMove
       lib:
         specifier: workspace:*
         version: link:../lib
