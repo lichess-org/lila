@@ -54,6 +54,7 @@ export default class EditorCtrl implements CevalHandler {
   ceval: CevalCtrl;
   cevalNode: TreeNode;
   ongoing = false;
+  setup?: { hash: string; user?: string }; // the lobby game setup that opened the editor
   showEvalGauge: Prop<boolean> = prop(false);
   threatMode: Prop<boolean> = prop(false);
   private readonly cevalEnabledProp = prop(false);
@@ -112,6 +113,8 @@ export default class EditorCtrl implements CevalHandler {
 
     if (!this.cfg.embed) {
       this.options.orientation = params.get('color') === 'black' ? 'black' : 'white';
+      if (['#ai', '#friend'].includes(location.hash))
+        this.setup = { hash: location.hash, user: params.get('user') ?? undefined };
       (window as any).lichess.chessground = () => this.chessground;
     }
 
