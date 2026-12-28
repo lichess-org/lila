@@ -7,6 +7,12 @@
   <string name="passwordReset_subject">Obnovení hesla na lichess.org, %s</string>
   <string name="passwordReset_intro">Dostali jsme žádost k obnovení hesla k Vašemu účtu.</string>
   <string name="passwordReset_clickOrIgnore">Pokud jste provedli tento požadavek, klepněte na odkaz níže. Pokud tomu tak není, můžete tento email ignorovat.</string>
+  <plurals name="passwordReset_linkExpires">
+    <item quantity="one">Platnost tohoto odkazu vyprší po %s minutě.</item>
+    <item quantity="few">Platnost tohoto odkazu vyprší po %s minutách.</item>
+    <item quantity="many">Platnost tohoto odkazu vyprší po %s minutách.</item>
+    <item quantity="other">Platnost tohoto odkazu vyprší po %s minutách.</item>
+  </plurals>
   <string name="emailChange_subject">Potvrďte svou emailovou adresu, %s</string>
   <string name="emailChange_intro">Požádali jste o změnu vaší emailové adresy.</string>
   <string name="emailChange_click">Pro ověření, zda máte přístup k tomuto e-mailu, klikněte na odkaz níže:</string>

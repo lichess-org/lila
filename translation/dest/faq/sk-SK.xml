@@ -66,6 +66,7 @@ Je to opísané v časti 3.7(d) z %2$s:
 Pozrite sa na %3$s na tomto ťahu, aby ste si s ním trochu zacvičili.</string>
   <string name="goodIntroduction">dobrý úvod</string>
   <string name="lichessTraining">Lichess tréning</string>
+  <string name="watchIMRosenCheckmate">Sledujte ako medzinárodný majster Eric Rosen dá mat ťahom &lt;a href=\'%s\' target=\'_blank\'&gt;en passant&lt;/a&gt;.</string>
   <string name="threefoldRepetition">Trojnásobné opakovanie</string>
   <string name="threefoldRepetitionExplanation">Ak sa pozícia objaví trikrát, hráči môžu reklamovať remízu %1$s. Lichess uplatňuje oficiálne pravidlá FIDE, ako je opísané v článku 9.2 %2$s.</string>
   <string name="threefoldRepetitionLowerCase">trojnásobným opakovaním pozície</string>
@@ -144,11 +145,21 @@ Kliknite na ikonu zámku vedľa adresy lichess.org v paneli URL vášho prehliad
 
 Potom vyberte, či chcete povoliť alebo blokovať upozornenia od Lichess.</string>
   <string name="enableAutoplayForSoundsQ">Umožniť automatické prehrávanie zvukov?</string>
+  <string name="mostBrowsersPreventSoundAutoplay">Väčšina prehliadačov z bezpečnostných dôvodov zabraňuje prehrávaniu zvuku na novo navštívených stránkach.
+
+Ikona stlmenia zvuku sa zobrazí, keď váš prehliadač zabráni stránke lichess.org v prehrávaní zvuku. Toto obmedzenie sa zvyčajne zruší, keď na niečo kliknete.
+V niektorých mobilných prehliadačoch sa ťahanie figúr prstom nepovažuje za kliknutie. V takom prípade musíte na začiatku každej hry ťuknúť na šachovnicu, aby ste povolili zvuk.
+
+Keď k tomu dôjde, zobrazíme červenú ikonu stlmenia zvuku, aby sme vás na to upozornili. Vo väčšine prehliadačov môžete výslovne povoliť stránke lichess.org prehrávanie zvukov. Tu nájdete pokyny, ako povoliť tejto webovej stránke prehrávanie zvuku v najnovších verziách niektorých populárnych prehliadačov:</string>
   <string name="desktop">počítač</string>
   <string name="enableAutoplayForSoundsFirefox">1. Prejdite na stránku lichess.org
 2. Stlačte Ctrl-i v systéme Linux/Windows alebo cmd-i v systéme MacOS
 3. Kliknite na kartu Oprávnenia
 4. Povoľte Audio a Video na lichess.org</string>
+  <string name="enableAutoplayForSoundsChromeSiteInformation" comment="Guidance for Google Chrome users on how to enable audio auto-play if they have sound issues.">1. Prejdite na stránku lichess.org
+2. Kliknite na ikonu informácií o stránke v adresnom riadku
+3. Kliknite na položku Nastavenia webu
+4. Povoľte zvuk</string>
   <string name="enableAutoplayForSoundsSafari">1. Prejdite na stránku lichess.org
 2. Kliknite na položku Safari na paneli s ponukami
 3. Kliknite na položku Nastavenia pre lichess.org ...
@@ -158,6 +169,8 @@ Potom vyberte, či chcete povoliť alebo blokovať upozornenia od Lichess.</stri
 3. Kliknite na položku Súbory cookie a povolenia stránky
 4. Prejdite nadol a kliknite na položku Automatické prehrávanie médií
 5. Pridajte lichess.org do položky Povoliť</string>
+  <string name="makeBotTitle">Vytvoriť bota na Lichess?</string>
+  <string name="makeBotDescription">Ak sa chcete dozvedieť, ako vytvoriť &lt;a href=\'%1$s\'&gt;vlastného šachového bota&lt;/a&gt; pre hranie na Lichess, prečítajte si prosím, &lt;a href=\'%2$s\'&gt;tento blogový príspevok o vytváraní botov&lt;/a&gt;.</string>
   <string name="stopMyselfFromPlaying">Ako mám prestať hrať?</string>
   <string name="mentalHealthCondition">samostatný stav duševného zdravia</string>
   <string name="lichessUserstyles">Používateľské štýly Lichess</string>

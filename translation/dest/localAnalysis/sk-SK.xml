@@ -1,2 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<resources>
+  <string name="analyse" comment="A button label describing an action. &quot;Analyse&quot; or evaluate a chess position or game.">Analyzovať</string>
+  <string name="local" comment="A short inline label describing the property of being computed on a user's own device rather than the Lichess server, usually preceding an engine name">Lokálne</string>
+  <string name="published" comment="Equivalent in meaning to &quot;On the server&quot;, this inline label refers to the property of being stored/published remotely. But whereas &quot;On the server&quot; is a header label used in contrast with &quot;Current analysis&quot;, &quot;Published&quot; is used inline like &quot;Local&quot; in brief text descriptions of analysis provenance">Zverejnený</string>
+  <string name="quality" comment="Label for a slider control to choose the overall strength/quality for an upcoming analysis.">Kvalita</string>
+  <string name="publish" comment="Label for an action button that uploads/publishes a local analysis to the server to share it with others.">Zverejniť</string>
+</resources>

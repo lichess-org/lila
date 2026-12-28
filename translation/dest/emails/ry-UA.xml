@@ -7,6 +7,11 @@
   <string name="passwordReset_subject">Звержіт свою паролу на lichess.org, %s</string>
   <string name="passwordReset_intro">Мы дустали запрос на звержіня паролы на вашому акаунтови.</string>
   <string name="passwordReset_clickOrIgnore">Кідь вы чинили сись запрос, клопкніт долу. Кідь ньит, просто проіґноруйте.</string>
+  <plurals name="passwordReset_linkExpires">
+    <item quantity="one">Сесе удкликованя стане недійсным через %s минуту.</item>
+    <item quantity="few">Сесе удкликованя стане недійсным через %s минуты.</item>
+    <item quantity="other">Сесе удкликованя стане недійсным через %s минут.</item>
+  </plurals>
   <string name="emailChange_subject">Потвердіт нову електрону почту, %s</string>
   <string name="emailChange_intro">Мы дустали ваш запрос на переміну почты.</string>
   <string name="emailChange_click">Обы потвердити ож маєте приступ ид почті, клопкніт долу:</string>

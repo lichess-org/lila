@@ -26,7 +26,7 @@
   <string name="whenTimeRemainingLessThanTenSeconds" comment="whenTimeRemainingLessThanTenSeconds&#10;&#10;The &amp;lt; symbol is not required (you can write it as a word), just do NOT use &lt; in its place.&#10;&#10;Technical information: &lt; is a reserved character in HTML, which is why it cannot be used.">Keď ostáva &lt; 10 sekúnd</string>
   <string name="horizontalGreenProgressBars">Vodorovné zelené ukazovatele priebehu</string>
   <string name="soundWhenTimeGetsCritical">Zapnúť zvukové varovanie v prípade kritického množstva času</string>
-  <string name="giveMoreTime">Pridať čas</string>
+  <string name="giveMoreTime">Pridať viac času</string>
   <string name="gameBehavior" comment="gameBehavior&#10;&#10;In the user settings page, &quot;Game behavior&quot; is the title of the tab for configuring how the player can interact with the game.">Nastavenia partie</string>
   <string name="howDoYouMovePieces">Akým spôsobom ťaháte figúrkami?</string>
   <string name="clickTwoSquares">Kliknutím na dve polia</string>
@@ -36,6 +36,7 @@
   <string name="takebacksWithOpponentApproval">Vrátenie ťahu (so súhlasom súpera)</string>
   <string name="inCasualGamesOnly">Iba pri priateľských partiách</string>
   <string name="promoteToQueenAutomatically">Automaticky premeniť pešiaka na dámu</string>
+  <string name="explainPromoteToQueenAutomatically">Podržte klávesu ctrl počas ťahu premeny pre dočasné vypnutie automatickej premeny</string>
   <string name="whenPremoving">Pri predťahu</string>
   <string name="claimDrawOnThreefoldRepetitionAutomatically">Automaticky vyžiadať remízu pri treťom opakovaní pozície</string>
   <string name="whenTimeRemainingLessThanThirtySeconds">Keď ostáva &lt; 30 sekúnd a menej</string>
@@ -55,8 +56,13 @@
   <string name="scrollOnTheBoardToReplayMoves">Rolovaním po šachovnici prehrávať ťahy</string>
   <string name="correspondenceEmailNotification">Denný mailový výpis Vašich korešpondenčných partií</string>
   <string name="notifyStreamStart">Streamer začal vysielať</string>
+  <string name="notifyDirectMessage" comment="notifyInboxMsg&#10;&#10;A notification setting - notifies players when they receive a new message in their Lichess inbox">Nová priama správa</string>
+  <string name="notifyForumMentions" comment="notifyForumMention&#10;&#10; A notification setting - notifies players when someone has @mentioned their name in the Lichess Forum (https://lichess.org/forum)">Spomenutia na fóre</string>
+  <string name="notifyStudyInvites" comment="notifyInvitedStudy&#10;&#10; A notification setting - notifies players about invites to studies (https://lichess.org/study/)">Pozvánky do štúdie</string>
   <string name="notifyGameEvent">Aktualizácie korešpondenčných partií</string>
   <string name="notifyChallenge">Výzvy</string>
+  <string name="notifyTournamentStartReminders" comment="notifyTournamentSoon&#10;&#10;A notification setting - notifies players if a tournament is starting soon.">Pripomienky začiatku turnajov</string>
+  <string name="notifyBroadcasts">Vysielania</string>
   <string name="notifyTimeAlarm">Dochádza čas v korešpondenčnej partii</string>
   <string name="notifyBell">Upozornenie zvončekom v rámci Lichess-u</string>
   <string name="notifyPush">Upozornenie zariadenia v čase keď nie ste na Lichess-e</string>
@@ -66,6 +72,7 @@
   <string name="blindfold" comment="As in Blindfold chess">Naslepo</string>
   <string name="showClockOnTheLeft" comment="During the game on a mobile device, show the clock on the left side of the screen. Only applies to mobile devices.">Zobraziť vľavo na mobilných zariadeniach</string>
   <string name="inlineNotation">Vložená notácia</string>
+  <string name="showMainlineAnalysis">Zobraziť analýzu hlavnej línie</string>
   <string name="showBestMoveArrows">Zobraziť šípky najlepších ťahov</string>
   <string name="showManeuverArrows">Zobraziť šípky manévrov</string>
   <string name="showGauge">Zobraziť hodnotiaci ukazovateľ</string>
@@ -75,10 +82,18 @@
   <string name="showUndefendedPieces">Ukázať nechránené figúrky</string>
   <string name="showPinnedPieces">Ukázať pripnuté figúrky</string>
   <string name="showCheckableKing">Ukázať kráľa, ktorému možno dať šach</string>
+  <string name="showTrappedPieces">Zobraziť uväznené figúry</string>
   <string name="disclosureMode">Zapnúť skrytie variácií</string>
   <string name="generalSettings">Všeobecné</string>
   <string name="moveListSettings">Zoznam pohybov</string>
   <string name="boardSettings">Šachovnica</string>
   <string name="analysisSettings">Nastavenia analýzy</string>
   <string name="maneuverArrowsHelp">Poradie strojových pohybov pre jednu figúrku</string>
+  <string name="hoverOverSettingLabelsForHelp">Pomoc zobrazíte podržaním kurzora myši nad štítkami nastavení</string>
+  <string name="network">Sieť</string>
+  <string name="youAreCurrentlyUsingDirectRouting">Aktuálne používate priame smerovanie.</string>
+  <string name="youAreCurrentlyUsingCdnRouting">Aktuálne používate Content Delivery Network (CDN) smerovanie.</string>
+  <string name="frequentDisconnectsAdvice">Ak mávate časté odpájania, skúste zmeniť smerovanie.</string>
+  <string name="useDirectRouting">Použiť priame smerovanie</string>
+  <string name="useCdnRouting">Použiť CDN smerovanie</string>
 </resources>

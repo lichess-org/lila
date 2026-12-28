@@ -1,2 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<resources>
+  <string name="whatIsTheMatter">Čo sa deje?</string>
+  <string name="cheat">Podvod</string>
+  <string name="troll">Trol</string>
+  <string name="reportStall">Zdržiavanie hry / Opúšťanie hier</string>
+  <string name="reportBoost">Sandbagging / Boosting / Manipulácia so zápasmi</string>
+  <string name="reportVerbalAbuse">Slovné napádanie / Nadávky / Trolovanie</string>
+  <string name="reportViolence">Násilie / Hrozby</string>
+  <string name="reportHarass">Obťažovanie / Šikanovanie / Prenasledovanie</string>
+  <string name="reportSelfHarm">Samovražda / Sebapoškodzovanie</string>
+  <string name="reportHate">Nenávistné prejavy / Sexizmus</string>
+  <string name="reportSpam">Spam</string>
+  <string name="readMoreAboutLichessReports">Prečítajte si viac o hláseniach na Lichess</string>
+  <string name="reportMaximumCharacters">Maximum 3000 znakov.</string>
+  <string name="reportCheatBoostHelp">Vložte odkaz na hru(y) a vysvetlite, čo je na správaní tohto používateľa zlé. Nehovorte len \"podvádza\", ale povedzte, ako ste k tomuto záveru dospeli.</string>
+  <string name="reportUsernameHelp">Vysvetlite, prečo je toto používateľské meno urážlivé. Nehovorte len „je to urážlivé/nevhodné“, ale povedzte nám, ako ste k tomuto záveru dospeli, najmä ak je urážka významovo zahmlená, nie je v angličtine, je v slangu alebo odkazuje na niečo z historie/kultúry.</string>
+  <string name="processReportFasterInEnglish" comment="Appears on the &quot;Report a user&quot; page https://lichess.org/report, to encourage users to write in English, so any Lichess moderator can process it.">Vaše nahlásenie môžeme vybaviť rýchlejšie ak ho napíšete v angličtine.</string>
+  <string name="provideOneCheatedGameLink">Prosím, uveďte aspoň jeden odkaz na hru pre kontrolu.</string>
+  <string name="thanksForTheReport">Ďakujeme za nahlásenie</string>
+  <string name="moderatorsWillReviewSoon">Moderátori to veľmi skoro posúdia a podniknú príslušné kroky.</string>
+  <string name="blockUserInMeantime">Medzitým môžete tohto používateľa zablokovať:</string>
+</resources>

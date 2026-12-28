@@ -21,7 +21,7 @@
   <string name="patronUntil">Máte Patron účet do %s.</string>
   <string name="ifNotRenewedThenAccountWillRevert">Pokud si neobnovíš svůj účet, tvůj účet se vrátí na běžný účet.</string>
   <string name="weAreNonProfit">Jsme neziskovým sdružením, protože jsme přesvědčeni, že každý by měl mít přístup k bezplatné, prvotřídní šachové platformě.</string>
-  <string name="weRelyOnSupport">Spoléháme na podporu lidí, jako jste Vy, aby nám to umožnili. Pokud se vám líbí používání Lichess, zvažte prosím podporu tím, že přispějete a stanete se Patronem!</string>
+  <string name="weRelyOnSupport">Spoléháme na podporu lidí, jako jste Vy, aby nám to umožnili. Pokud se Vám líbí používání Lichess, zvažte prosím podporu tím, že přispějete a stanete se Patronem!</string>
   <string name="lifetime">Doživotní</string>
   <string name="payLifetimeOnce">Zaplaťte %s jednou. Buďte navždy Lichess Patronem!</string>
   <string name="lifetimePatron">Doživotní Lichess Patron</string>
@@ -50,8 +50,8 @@ Pak platíme vývojáře na plný úvazek: %s, zakladatel Lichess.</string>
   <string name="bankTransfers">Přijímáme také bankovní převody</string>
   <string name="onlyDonationFromAbove">Vezměte prosím na vědomí, že pouze příspěvek pomocí formuláře výše vám poskytne Patron status.</string>
   <string name="patronFeatures">Jsou některé funkce vyhrazeny pro Patrony?</string>
-  <string name="noPatronFeatures">Ne, protože Lichess je zcela zdarma, navždy a pro všechny. To je slib.
-Patroni se však blýsknou novou cool ikonou profilu.</string>
+  <string name="noPatronFeatures">Ne, protože Lichess je zcela zdarma, navždy a pro všechny. To slibujeme.
+Patroni se však blýsknou novou cool ikonou na profilu.</string>
   <string name="featuresComparison">Zobrazit podrobné porovnání funkcí</string>
   <plurals name="patronForMonths">
     <item quantity="one">Lichess Patron na %s měsíc</item>

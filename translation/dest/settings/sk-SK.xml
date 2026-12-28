@@ -7,4 +7,8 @@
   <string name="cancelKeepAccount">Zrušiť a ponechať si účet</string>
   <string name="closeAccountAreYouSure">Ste si istí, že chcete zrušiť svoj účet?</string>
   <string name="thisAccountIsClosed">Účet zrušený.</string>
+  <string name="wereSorryToSeeYouGo">Je nám ľúto, že odchádzate.</string>
+  <string name="deleteYourAccount">Zmazať svoj účet</string>
+  <string name="closeYourAccount">zavrieť svoj účet</string>
+  <string name="deleteAccountConfirmText">Rozumiem že zmazané účty sú neobnoviteľné</string>
 </resources>

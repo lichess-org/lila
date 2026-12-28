@@ -7,7 +7,7 @@
   <string name="myPrivateStudies">Moje súkromné učivo</string>
   <string name="myFavoriteStudies">Moje obľúbené štúdie</string>
   <string name="whatAreStudies">Čo sú štúdie?</string>
-  <string name="allStudies">Všetko učivo</string>
+  <string name="allStudies">Všetky štúdie</string>
   <string name="studiesCreatedByX">Štúdie vytvorené %s</string>
   <string name="noneYet">Zatiaľ žiadne.</string>
   <string name="hot">Teraz populárne</string>
@@ -42,10 +42,11 @@
   <string name="searchByUsername">Hľadať podľa použív. mena</string>
   <string name="spectator">Divák</string>
   <string name="contributor">Prispievateľ</string>
+  <string name="remove">Odstrániť</string>
   <string name="leaveTheStudy">Opustiť štúdiu</string>
   <string name="youAreNowAContributor">Od teraz ste prispievateľom</string>
   <string name="youAreNowASpectator">Od teraz ste divákom</string>
-  <string name="pgnTags">PGN značka</string>
+  <string name="pgnTags">PGN značky</string>
   <string name="like">Páči sa mi</string>
   <string name="newTag">Nová značka</string>
   <string name="commentThisPosition">Komentovať túto pozíciu</string>
@@ -69,6 +70,7 @@
   <string name="downloadGame">Stiahnúť hru</string>
   <string name="studyUrl">URL štúdie</string>
   <string name="currentChapterUrl">URL aktuálnej kapitoly</string>
+  <string name="pasteToEmbedChapterInForumOrBlog" comment="youCanPasteThisInTheForumToEmbed&#10;&#10;The thing you are pasting is a link to a study. This will make it appear in the correct section as well.&#10;&#10;Please note this used to say &quot;in the forum to embed&quot;. It was then changed to include &quot;or a Lichess Blog&quot;. A further update was made to say &quot;or your Lichess blog&quot;, since you can only create blog posts as an individual.">Toto môžete vložiť do fóra alebo do svojho blogu na Lichess, aby ste kapitolu embedli.</string>
   <string name="startAtInitialPosition">Začať zo základného postavenia</string>
   <string name="startAtX">Začať na %s</string>
   <string name="embedInYourWebsite">Vložte na svoju webstránku alebo blog</string>
@@ -103,6 +105,18 @@
   <string name="loadAPositionFromFen">Načítať pozíciu z FEN</string>
   <string name="loadAGameFromPgn">Načítať hru z PGN</string>
   <string name="automatic">Automatická</string>
+  <plurals name="pasteYourPgnTextHereUpToNbGames" comment="It is possible to create multiple chapters in one go. Please try to convey this using a short translation.">
+    <item quantity="one">Sem vložte svoj PGN text, maximálne %s partiu.</item>
+    <item quantity="few">Sem vložte partie vo formáte PGN. Pre každú partiu sa vytvorí nová kapitola. Štúdia môže obsahovať až %s kapitoly.</item>
+    <item quantity="many">Sem vložte partie vo formáte PGN. Pre každú partiu sa vytvorí nová kapitola. Štúdia môže obsahovať až %s kapitol.</item>
+    <item quantity="other">Sem vložte partie vo formáte PGN. Pre každú partiu sa vytvorí nová kapitola. Štúdia môže obsahovať až %s kapitol.</item>
+  </plurals>
+  <plurals name="onlyFirstNbGamesCanBeImported">
+    <item quantity="one">Importovať možno iba prvú partiu. Ak chcete importovať zvyšok, vytvorte novú štúdiu.</item>
+    <item quantity="few">Importovať možno len prvé %s partie. Ak chcete importovať zvyšok, vytvorte novú štúdiu.</item>
+    <item quantity="many">Importovať možno len prvých %s partií. Ak chcete importovať zvyšok, vytvorte novú štúdiu.</item>
+    <item quantity="other">Importovať možno len prvých %s partií. Ak chcete importovať zvyšok, vytvorte novú štúdiu.</item>
+  </plurals>
   <string name="urlOfTheGame">URL hry</string>
   <string name="createChapter">Vytvoriť kapitolu</string>
   <string name="createStudy">Vytvoriť štúdiu</string>
@@ -183,6 +197,8 @@
   <string name="fromInitialPositionText">Len nastavenie šachovnice pre novú partiu.&lt;br&gt;Vhodné na štúdium otvorení.</string>
   <string name="customPositionTitle">Vlastná pozícia</string>
   <string name="customPositionText">Nastavte si šachovnicu podľa seba.&lt;br&gt;Vhodné na štúdium koncoviek.</string>
+  <string name="loadGameFromTheWebTitle">Načítať hru z webu</string>
+  <string name="loadGameFromTheWebText" comment="The special text tags must be retained in exact order, for example &amp;lt;br&amp;gt; must stay exactly as-is. You do not need to add spaces or new lines before or after them.&#10;&#10;Note that &quot;br&quot; in particular means &quot;line break&quot;. In other words, it will start a new line in the final text.">Vložte URL adresu partie&lt;br&gt;(ako lichess.org/game/7fHIU0XI)&lt;br&gt;pre načítanie ťahov partie v kapitole.</string>
   <string name="fromFenStringTitle">Z reťazca FEN</string>
   <string name="fromFenStringText">Vloženie pozície vo formáte FEN&lt;br&gt;&lt;i&gt;4k3/4rb2/8/7p/8/5Q2/1PP5/1K6 w&lt;/i&gt;&lt;br&gt;na spustenie kapitoly od pozície.</string>
   <string name="fromPgnGameTitle">Z PGN partie</string>
@@ -193,4 +209,11 @@
   <string name="doubleDefeat">Dvojitá prehra</string>
   <string name="blackDefeatWhiteCanNotWin">Čierny porazený, ale biely nedokáže vyhrať</string>
   <string name="whiteDefeatBlackCanNotWin">Biely porazený, ale čierny nedokáže vyhrať</string>
+  <string name="analysisEditor">Editor analýzy</string>
+  <string name="clearLocal">Vyčistiť lokálnu analýzu?</string>
+  <string name="clearPublished">Vyčistiť zverejnenú analýzu?</string>
+  <string name="requestAServerAnalysis">Požiadať o serverovú analýzu</string>
+  <string name="analyzeOnYourDevice">Analyzovať na vašom zariadení</string>
+  <string name="searchChapters">Hľadať kapitoly</string>
+  <string name="searchGames">Hľadať hry</string>
 </resources>

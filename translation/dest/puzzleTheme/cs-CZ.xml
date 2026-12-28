@@ -29,6 +29,7 @@
   <string name="collinearMove">Kolineární tah</string>
   <string name="collinearMoveDescription">Dvě soupeřící figurky stojí proti sobě a jedna se posouvá podél útočné linie, aniž by zajala nepřátelskou figurku.</string>
   <string name="cornerMate">Mat v rohu</string>
+  <string name="cornerMateKnightDeliversDescription" comment="Description for the &quot;Corner mate&quot; puzzle theme.">Uvězněte krále v rohu pomocí věže nebo dámy a jezdce, abyste dosáhli matu.</string>
   <string name="crushing">Potrestání</string>
   <string name="crushingDescription">Odhalte chybu soupeře a získejte drtivou výhodu. (eval ≥ 600cp)</string>
   <string name="discoveredCheck">Odtažný šach</string>

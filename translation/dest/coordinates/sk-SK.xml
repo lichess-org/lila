@@ -19,4 +19,6 @@
   <string name="findSquare">Nájsť pole</string>
   <string name="nameSquare">Pomenovať pole</string>
   <string name="practiceOnlySomeFilesAndRanks" comment="Label for a checkbox, keep it very short">Vybrať konkrétne stĺpce a rady</string>
+  <string name="enterTheCoordinate">Zadajte súradnicu</string>
+  <string name="pressEnterToStart">Stlačte %s pre štart</string>
 </resources>

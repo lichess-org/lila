@@ -7,6 +7,10 @@
   <string name="passwordReset_subject">Cambia o teu contrasinal de lichess.org, %s</string>
   <string name="passwordReset_intro">Recibimos unha solicitude para cambia-lo contrasinal da túa conta.</string>
   <string name="passwordReset_clickOrIgnore">Se fixeches esta solicitude, pincha a ligazón abaixo. Se non, podes ignorar este correo.</string>
+  <plurals name="passwordReset_linkExpires">
+    <item quantity="one">Esta ligazón caduca en %s minuto.</item>
+    <item quantity="other">Esta ligazón caduca en %s minutos.</item>
+  </plurals>
   <string name="emailChange_subject">Confirma o teu novo enderezo de correo electrónico, %s</string>
   <string name="emailChange_intro">Solicitaches modificar o teu enderezo de correo electrónico.</string>
   <string name="emailChange_click">Para confirmar que tés acceso ao teu enderezo de correo electrónico, por favor pincha na ligazón abaixo:</string>

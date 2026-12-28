@@ -7,6 +7,9 @@
   <string name="passwordReset_subject">%s さん、lichess.org のパスワードをリセットして</string>
   <string name="passwordReset_intro">あなたの Lichess アカウントのパスワード変更申請を受信しました。</string>
   <string name="passwordReset_clickOrIgnore">申請した覚えがあれば下のリンクをクリックしてください。そうでないなら無視して大丈夫です。</string>
+  <plurals name="passwordReset_linkExpires">
+    <item quantity="other">このリンクは %s 分後に有効期限が切れます。</item>
+  </plurals>
   <string name="emailChange_subject">%s さん、新しいメールアドレスの確認を</string>
   <string name="emailChange_intro">あなたはメールアドレスの変更を申請しました。</string>
   <string name="emailChange_click">このメールアドレスが利用できると確認するため、下のリンクをクリックしてください。</string>
