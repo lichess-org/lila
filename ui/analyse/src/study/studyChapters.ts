@@ -169,6 +169,7 @@ function onListUpdate({ chapters, members }: StudyCtrl, vnode: VNode) {
   if (members.canContribute() && chapters.list.size() > 1 && !vData.sortableRequested) {
     vData.sortableRequested = true;
     site.asset.loadEsm<typeof Sortable>('sortable.esm', { npm: true }).then(s => {
+      if (!el.isConnected) return;
       vData.sortable = s.create(el, {
         draggable: '.draggable',
         handle: 'ontouchstart' in window ? 'span' : undefined,
