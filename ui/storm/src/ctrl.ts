@@ -9,7 +9,7 @@ import { Clock } from 'lib/puz/clock';
 import { Combo } from 'lib/puz/combo';
 import CurrentPuzzle from 'lib/puz/current';
 import { PuzFilters } from 'lib/puz/filters';
-import type { PuzCtrl, Run } from 'lib/puz/interfaces';
+import type { PuzCtrl, Run, UserMove } from 'lib/puz/interfaces';
 import { playAndTestMutatingPosition } from 'lib/puz/moveTest';
 import { makeCgOpts } from 'lib/puz/run';
 import sign from 'lib/puz/sign';
@@ -55,7 +55,13 @@ export default class StormCtrl implements PuzCtrl {
       signed: prop(undefined),
       lateStart: false,
     };
-    this.promotion = new PromotionCtrl(this.withGround, this.setGround, this.redraw);
+    this.promotion = new PromotionCtrl(
+      this.withGround,
+      this.setGround,
+      this.redraw,
+      undefined,
+      this.pref.autoQueen,
+    );
     setTimeout(() => {
       this.run.current.moveIndex = 0;
       this.setGround();
@@ -95,8 +101,8 @@ export default class StormCtrl implements PuzCtrl {
     this.end();
   };
 
-  userMove = (orig: Key, dest: Key): void => {
-    if (!this.promotion.start(orig, dest, { submit: this.playUserMove })) this.playUserMove(orig, dest);
+  userMove: UserMove = (orig, dest, meta) => {
+    if (!this.promotion.start(orig, dest, { submit: this.playUserMove }, meta)) this.playUserMove(orig, dest);
     else if (this.keyboardMove) this.updateKeyboardMove(this.run.current.makeFen(), false);
   };
 

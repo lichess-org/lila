@@ -10,6 +10,7 @@ trait Pref:
   val keyboardMove: Int
   val voice: Option[Int]
   val rookCastle: Int
+  val autoQueen: Int
   val animation: Int
   val destination: Boolean
   val moveEvent: Int

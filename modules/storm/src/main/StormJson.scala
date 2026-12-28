@@ -55,6 +55,7 @@ object StormJson:
     Json.obj(
       "coords" -> p.coords,
       "rookCastle" -> p.rookCastle,
+      "autoQueen" -> p.autoQueen,
       "destination" -> p.destination,
       "moveEvent" -> p.moveEvent,
       "highlight" -> p.highlight,

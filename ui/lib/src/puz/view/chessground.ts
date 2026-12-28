@@ -23,6 +23,9 @@ export function makeConfig(opts: CgConfig, pref: PuzPrefs, userMove: UserMove): 
       dests: opts.movable!.dests,
       showDests: pref.destination,
       rookCastle: pref.rookCastle,
+      events: {
+        after: userMove,
+      },
     },
     draggable: {
       enabled: pref.moveEvent > 0,
@@ -32,7 +35,6 @@ export function makeConfig(opts: CgConfig, pref: PuzPrefs, userMove: UserMove): 
       enabled: pref.moveEvent !== 1,
     },
     events: {
-      move: userMove,
       insert(elements) {
         resizeHandle(elements, ShowResizeHandle.OnlyAtStart, 0, p => p === 0);
       },

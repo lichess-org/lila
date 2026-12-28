@@ -7,7 +7,7 @@ import { Clock } from 'lib/puz/clock';
 import { Combo } from 'lib/puz/combo';
 import CurrentPuzzle from 'lib/puz/current';
 import { PuzFilters } from 'lib/puz/filters';
-import type { PuzCtrl, Run } from 'lib/puz/interfaces';
+import type { PuzCtrl, Run, UserMove } from 'lib/puz/interfaces';
 import { playAndTestUciMutatingPosition } from 'lib/puz/moveTest';
 import { makeCgOpts } from 'lib/puz/run';
 import { getNow, puzzlePov, sound } from 'lib/puz/util';
@@ -82,7 +82,13 @@ export default class RacerCtrl implements PuzCtrl {
       },
       () => setTimeout(this.redraw),
     );
-    this.promotion = new PromotionCtrl(this.withGround, this.setGround, this.redraw);
+    this.promotion = new PromotionCtrl(
+      this.withGround,
+      this.setGround,
+      this.redraw,
+      undefined,
+      this.pref.autoQueen,
+    );
     this.serverUpdate(opts.data);
     wsConnect(`/racer/${this.race.id}`, false, {
       events: {
@@ -168,8 +174,8 @@ export default class RacerCtrl implements PuzCtrl {
     }
   };
 
-  userMove = (orig: Key, dest: Key): void => {
-    if (!this.promotion.start(orig, dest, { submit: this.playUserMove })) this.playUserMove(orig, dest);
+  userMove: UserMove = (orig, dest, meta) => {
+    if (!this.promotion.start(orig, dest, { submit: this.playUserMove }, meta)) this.playUserMove(orig, dest);
   };
 
   playUserMove = (orig: Key, dest: Key, promotion?: Role): void =>

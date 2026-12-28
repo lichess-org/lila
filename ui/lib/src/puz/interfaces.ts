@@ -1,4 +1,6 @@
-import type { Coords } from '../prefs';
+import type { MoveMetadata } from '@lichess-org/chessground/types';
+
+import type { AutoQueen, Coords } from '../prefs';
 import type { Clock } from './clock';
 import type { Combo } from './combo';
 import type CurrentPuzzle from './current';
@@ -15,13 +17,14 @@ export interface PuzPrefs {
   is3d: boolean;
   destination: boolean;
   rookCastle: boolean;
+  autoQueen: AutoQueen;
   moveEvent: number;
   highlight: boolean;
   animation: number;
   ratings: boolean;
 }
 
-export type UserMove = (orig: Key, dest: Key) => void;
+export type UserMove = (orig: Key, dest: Key, meta: MoveMetadata) => void;
 
 export interface Puzzle {
   id: string;
