@@ -609,7 +609,7 @@ Amizades xogando: %2$s</string>
   <string name="reportUsernameHelp">Explica que ten de ofensivo este nome de usuario. Non digas soamente \"é ofensivo/inadecuado\". Cóntanos como chegaches a esta conclusión, especialmente se o insulto está camuflado, non está en inglés, é xerga ou é unha referencia histórica ou cultural.</string>
   <string name="processReportFasterInEnglish" comment="Appears on the &quot;Report a user&quot; page https://lichess.org/report, to encourage users to write in English, so any Lichess moderator can process it.">Poderemos procesar máis rápido a túa denuncia se escribes en Inglés.</string>
   <string name="by">por %s</string>
-  <string name="importedByX">Importado por %s</string>
+  <string name="importedByX">Importada por %s</string>
   <string name="thisTopicIsNowClosed">Este tema xa está pechado.</string>
   <string name="blog">Blog</string>
   <string name="notes">Notas</string>

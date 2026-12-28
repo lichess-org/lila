@@ -343,6 +343,10 @@
     <item quantity="one">%s rated</item>
     <item quantity="other">%s rated</item>
   </plurals>
+  <plurals name="nbRatedGames">
+    <item quantity="one">%s rated game</item>
+    <item quantity="other">%s rated games</item>
+  </plurals>
   <plurals name="nbWins">
     <item quantity="one">%s win</item>
     <item quantity="other">%s wins</item>

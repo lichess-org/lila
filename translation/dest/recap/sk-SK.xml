@@ -6,6 +6,7 @@
 	<string name="noGamesText">Tento rok si nehral žiadnu hru.</string>
 	<string name="gamesYouWon" comment="%s is the number of games won">Vyhral si %s hier!</string>
 	<string name="gamesNextQuestion">Čo bolo potrebné na to, aby som sa tam dostal?</string>
+	<string name="timeSpentPlaying" comment="Title above a clock and the time the user spent playing chess this year">Čas strávený hraním</string>
 	<string name="timeHowManyMoves">Koľko ťahov si za ten čas odohral?</string>
 	<plurals name="nbMovesPlayed">
 		<item quantity="one">%s odohraný ťah</item>
@@ -44,6 +45,8 @@
 	<string name="sourcesTitle">Kde si našiel hry?</string>
 	<string name="perfsTitle">Aké časové kontroly a varianty si hral/a?</string>
 	<string name="malwareNoneLoaded" comment="%s is 0">%s načítaných reklám a sledovacích programov</string>
+	<string name="malwareAds" comment="Label of something Lichess blocks or doesn't do">Reklamy</string>
+	<string name="malwareTrackers" comment="Label of something Lichess blocks or doesn't do">Sledovače</string>
 	<string name="malwareNoSell">Nepredali sme vaše osobné dáta</string>
 	<string name="malwareNoAbuse">Nepoužívame vaše zariadenie proti vám</string>
 	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s hier odohraných na Lichesse za %2$s</string>
@@ -60,5 +63,6 @@
 		<item quantity="many">%s vyriešených úloh</item>
 		<item quantity="other">%s vyriešené úlohy</item>
 	</plurals>
+	<string name="donateNotToday">Dnes nie</string>
 	<string name="recapReady" comment="%s is the year of the recap">Vaše zhrnutie %s je pripravené!</string>
 </resources>

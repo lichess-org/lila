@@ -7,6 +7,10 @@
   <string name="passwordReset_subject">የእርስዎን lichess.org ይለፍ ቃል፣%s ዳግም ያስጀምሩ</string>
   <string name="passwordReset_intro">የመለያዎን የይለፍ ቃል ዳግም እንድናስጀምር ጥያቄ ደርሶናል።.</string>
   <string name="passwordReset_clickOrIgnore">ይህን ጥያቄ ካቀረብክ ከታች ያለውን ሊንክ ይጫኑ። ካልሆነ፣ ይህን ኢሜይል ችላ ማለት ይችላሉ።.</string>
+  <plurals name="passwordReset_linkExpires">
+    <item quantity="one">ይህ አገናኝ ከ %s ደቂቃ በኋላ ጊዜው ያበቃል።</item>
+    <item quantity="other">ይህ አገናኝ ከ %s ደቂቃዎች በኋላ ጊዜው ያበቃል።</item>
+  </plurals>
   <string name="emailChange_subject">አዲስ ኢሜይል አድራሻ፣ %s ያረጋግጡ</string>
   <string name="emailChange_intro">የኢሜል አድራሻዎን ለመቀየር ጠይቀዋል።.</string>
   <string name="emailChange_click">የዚህ ኢሜይል መዳረሻ እንዳለዎት ለማረጋገጥ፣ እባክዎ ከታች ያለውን ሊንክ ይጫኑ፡-:</string>

@@ -3,8 +3,12 @@
   <string name="permPublicName">Verejné</string>
   <string name="permSettingsName">Nastavenia</string>
   <string name="permTourName">Turnaje</string>
+  <string name="permRemoveName">Odstrániť</string>
+  <string name="permAdminName">Správca</string>
+  <string name="editTeam">Upraviť tím</string>
   <string name="manuallyReviewAdmissionRequests">Ručne skontrolujte žiadosti o prijatie</string>
   <string name="onlyLeaderLeavesTeam">Pred odchodom prosím pridajte nového lídra tímu, alebo zrušte tím.</string>
+  <string name="blockedUsers">Blokovaní používatelia</string>
   <plurals name="xJoinRequests">
     <item quantity="one">%s žiadosť o vstup</item>
     <item quantity="few">%s žiadosti o vstup</item>

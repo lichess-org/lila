@@ -36,11 +36,15 @@
   <string name="startDateHelp">Voliteľné, ak viete kedy sa udalosť začne</string>
   <string name="currentGameUrl">Adresa URL aktuálnej partie</string>
   <string name="downloadAllRounds">Stiahnuť všetky kolá</string>
+  <string name="shareThisBroadcastByUrl">Zdieľať toto vysielanie cez URL</string>
+  <string name="downloadPgn">Stiahnuť PGN</string>
   <string name="resetRound">Resetovať toto kolo</string>
   <string name="deleteRound">Vymazať toto kolo</string>
+  <string name="permanentlyDeleteRound" comment="Refers to live tournaments being broadcast on Lichess (https://lichess.org/broadcast).&#10;&#10;Description (also translateable): Delete all games of this round. The source will need to be active in order to re-create them. This string has been amended since its initial publication; it didn't say &quot;all its games&quot; at the time.">Chcete toto kolo a všetky jeho partie natrvalo zmazať?</string>
   <string name="deleteAllGamesOfThisRound">Vymazať všetky partie tohto kola. K opätovnému vytvoreniu partií bude potrebné aby bol zdroj aktívny.</string>
   <string name="editRoundStudy">Upraviť kolo štúdií</string>
   <string name="deleteTournament">Vymazať tento turnaj</string>
+  <string name="permanentlyDeleteTournament" comment="definitivelyDeleteTournament&#10;&#10;Confirmation prompt, when attempting to delete a broadcast on https://lichess.org/broadcast">Chcete tento turnaj, vrátane všetkých kôl a partií natrvalo zmazať?</string>
   <string name="showScores">Zobraziť skóre hráčov na základe výsledkov partií</string>
   <string name="replacePlayerTags">Voliteľné: nahradiť mená hráčov, hodnotenia a tituly</string>
   <string name="fideFederations">FIDE federácie</string>
@@ -59,6 +63,7 @@
   <string name="subscribeTitle">Prihláste sa, aby ste boli informovaní o začiatku každého kola. V nastaveniach účtu môžete prepnúť zvončekové alebo push upozornenia na vysielanie.</string>
   <string name="uploadImage">Nahrať obrázok pre turnaj</string>
   <string name="noBoardsYet">Zatiaľ žiadne šachovnice. Objavia sa po nahratí partií.</string>
+  <string name="noPlayersYet">Zatiaľ žiadni hráči. Objavia sa po nahratí partií.</string>
   <string name="boardsCanBeLoaded" comment="%s is 'Broadcaster App'">Šachovnice možno načítať pomocou zdroja alebo pomocou %s</string>
   <string name="startsAfter">Začína po %s</string>
   <string name="startVerySoon">Vysielanie sa začne čoskoro.</string>
@@ -109,6 +114,10 @@
   <string name="tiebreaks">Tajbrejk</string>
   <string name="gameX">Partia %s</string>
   <string name="knockouts">Play-off</string>
+  <string name="pinPlayer">Pripnúť hráča</string>
+  <string name="pinned">Pripnuté</string>
+  <string name="pinPlayersHint">Pripnite si vysielajúcich hráčov pre zobrazenie iba ich partií na tomto mieste</string>
   <string name="underXAgeTournament" comment="%s is the maximum age set by the organiser for a tournament. e.g.  'U18' will mean it is an tournament for under-18 years.  Please use your language's conventions in sporting activities for how the 'U' should be translated and keep it short.">Do %s</string>
   <string name="underXEloTournament" comment="%s is the maximum Elo rating set by the organiser for a tournament.  e.g. 'U2000' will mean it is an tournament for players with Elo under 2000.  Please use your language's conventions in sporting activities for how the 'U' should be translated and keep it short.">Do %s</string>
+  <string name="mentionPositionInChat" comment="Title of a button next to the broadcast chat input. It adds the board number and current move, e.g. &quot;board 5 23... Nf6&quot;, to the chat message, so others can click it to see that move.">Spomenúť túto pozíciu v chate</string>
 </resources>

@@ -377,6 +377,12 @@
     <item quantity="many">%s hodnocených</item>
     <item quantity="other">%s hodnocených</item>
   </plurals>
+  <plurals name="nbRatedGames">
+    <item quantity="one">%s hodnocená hra</item>
+    <item quantity="few">%s hodnocené hry</item>
+    <item quantity="many">%s hodnocených her</item>
+    <item quantity="other">%s hodnocené hry</item>
+  </plurals>
   <plurals name="nbWins">
     <item quantity="one">%s výhra</item>
     <item quantity="few">%s výhry</item>
@@ -792,6 +798,7 @@ Přátelé ve hře: %2$s</string>
   <string name="hostColorX">Barva zakladatele: %s</string>
   <string name="yourPendingSimuls">Tvoje simulace ve frontě</string>
   <string name="createdSimuls">Nově vytvořené simultánky</string>
+  <string name="newSimul">Nová simultánka</string>
   <string name="signUpToHostOrJoinASimul">Zaregistruj se abys mohl založit nebo se připojit k simulaci</string>
   <string name="noSimulFound">Simultánka nenalezena</string>
   <string name="noSimulExplanation">Tato simultánka neexistuje</string>

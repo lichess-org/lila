@@ -7,6 +7,12 @@
   <string name="passwordReset_subject">%s, zresetuj swoje hasło na lichess.org</string>
   <string name="passwordReset_intro">Otrzymaliśmy prośbę o zresetowanie hasła do Twojego konta.</string>
   <string name="passwordReset_clickOrIgnore">Jeśli to Ty wysłałeś tę prośbę, użyj poniższego odnośnika. W przeciwnym razie możesz zignorować tę wiadomość.</string>
+  <plurals name="passwordReset_linkExpires">
+    <item quantity="one">Ten link wygaśnie za %s minutę.</item>
+    <item quantity="few">Ten link wygaśnie za %s minuty.</item>
+    <item quantity="many">Ten link wygaśnie za %s minut.</item>
+    <item quantity="other">Ten link wygaśnie za %s minut.</item>
+  </plurals>
   <string name="emailChange_subject">Potwierdzenie nowego adresu e-mail użytkownika %s</string>
   <string name="emailChange_intro">Poprosiłeś o zmianę swojego adresu e-mail.</string>
   <string name="emailChange_click">Aby potwierdzić, że masz dostęp do tego adresu e-mail, użyj poniższego odnośnika:</string>

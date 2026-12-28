@@ -22,6 +22,7 @@ Besnenie nie je umožnené pri hrách s nulovým počiatočným časom (0+1, 0+2
 Besnenie Vám zabezpečí 1 bod naviac iba v prípade odohrania aspoň 7 ťahov v partii.</string>
   <string name="howIsTheWinnerDecided">Ako sa rozhodne o víťazovi?</string>
   <string name="howIsTheWinnerDecidedAnswer">Hráč, ktorý má po uplynutí časového limitu turnaja najvyšší počet bodov sa stane víťazom.</string>
+  <string name="howArePlayersPaired">Ako sú hráči spárovaní?</string>
   <string name="howDoesPairingWorkAnswer">Na začiatku turnaja sa hráči spárujú na základe ich ratingu.
 Akonáhle ukončíte partiu, vráťte sa do turnajovej miestnosti: budete spárovaný so súperom, ktorý má podobný rating ako Vy. Takýto postup Vám zabezpečí minimum čakacieho času, avšak môže sa stať, že nebudete hrať so všetkými hráčmi v turnaji.
 Hrajte rýchlo a vráťte sa vždy čo najrýchlejšie do turnajovej miestnosti aby ste stihli odohrať viac partií a získať tak viac bodov.</string>
@@ -49,6 +50,8 @@ Hrajte rýchlo a vráťte sa vždy čo najrýchlejšie do turnajovej miestnosti 
     <item quantity="other">Prezerať všetkých %s tímov</item>
   </plurals>
   <string name="newTeamBattle">Nový tímový súboj</string>
+  <string name="startDate">Dátum začiatku</string>
+  <string name="entryConditions">Podmienky vstupu</string>
   <string name="customStartDate">Vlastný dátum začiatku</string>
   <string name="customStartDateHelp">Vo Vašom miestnom časovom pásme. Toto nastavenie je nadradené nastaveniu \"Čas pred začiatkom turnaja\"</string>
   <string name="allowBerserk">Povoliť besnenie</string>
@@ -63,6 +66,7 @@ Hrajte rýchlo a vráťte sa vždy čo najrýchlejšie do turnajovej miestnosti 
   <string name="myTournaments">Moje turnaje</string>
   <string name="editTournament">Editovať turnaj</string>
   <string name="editTeamBattle">Editovať turnaj tímov</string>
+  <string name="defenderLabel" comment="In this context, this is the current holder of a shield trophy, who is defending their trophy in the next shield tournament of that variant. https://lichess.org/tournament/shields">Obhajca:</string>
   <string name="pickYourTeam">Zvoľte si tím</string>
   <string name="whichTeamWillYouRepresentInThisBattle">Ktorý tím budete v tomto turnaji reprezentovať?</string>
   <string name="youMustJoinOneOfTheseTeamsToParticipate">Ak sa chcete zúčastniť, musíte sa pridať k jednému z týchto tímov!</string>
@@ -70,6 +74,10 @@ Hrajte rýchlo a vráťte sa vždy čo najrýchlejšie do turnajovej miestnosti 
   <string name="recentlyPlayed">Naposledy odohrané</string>
   <string name="bestResults">Najlepšie výsledky</string>
   <string name="tournamentStats">Turnajové štatistiky</string>
+  <string name="rankAverageHelp">Váš priemerný rebríčkový výsledok predstavuje vaše typické umiestnenie v porovnaní s celkovým počtom hráčov v každom turnaji.
+Ide o ukazovateľ vášho umiestnenia v turnaji, nie o vaše celkové hodnotenie.
+
+Napríklad priemerný rebríčkový výsledok 3% znamená, že sa zvyčajne umiestňujete v prvých 3% (napríklad na 30. mieste spomedzi 1 000 hráčov).</string>
   <string name="medians">mediány</string>
   <string name="allAveragesAreX">Všetky priemery na tejto stránke sú %s.</string>
   <string name="total">Spolu</string>
@@ -78,8 +86,16 @@ Hrajte rýchlo a vráťte sa vždy čo najrýchlejšie do turnajovej miestnosti 
   <string name="rankAvg">Priemer umiestnení</string>
   <string name="tournamentWinners">Víťazi turnajov</string>
   <string name="tournamentShields">Shield turnaje</string>
+  <string name="yearly">Ročný</string>
+  <string name="monthly">Mesačný</string>
+  <string name="weekly">Týždenný</string>
+  <string name="daily">Denný</string>
+  <string name="marathon">Maratón</string>
   <string name="onlyTitled">Iba hráči s titulom</string>
   <string name="onlyTitledHelp">Na účasť v turnaji je potrebný oficiálny titul</string>
   <string name="tournamentPairingsAreNowClosed">Párovanie hráčov v turnaji je už uzavreté.</string>
   <string name="berserkRate">Miera besnenia</string>
+  <string name="leaguesAndStreamerBattles">Ligy &amp; súboje streamerov</string>
+  <string name="allowBotAccounts">Povoliť účty botov</string>
+  <string name="allowBotAccountsDescription">Nech sa &lt;a href=\'%s\' target=\'_blank\'&gt;boti&lt;/a&gt; prihlásia do turnaja a hrajú so svojimi enginmi. Toto často odrádza ľudských hráčov.</string>
 </resources>

@@ -15,12 +15,17 @@
   <string name="stNamPieceCheckmatesII">Šachy maty s figurkami II</string>
   <string name="stNamKnightAndBishopMate">Šach mat s koněm a střelcem</string>
   <string name="stNamThePin">Vazba</string>
+  <string name="stNamTheSkewer">Napíchnutí</string>
   <string name="stNamTheFork">Vidlička</string>
   <string name="stNamDiscoveredAttacks">Odhalené útoky</string>
   <string name="stNamDoubleCheck">Dvojitý šach</string>
   <string name="stNamOverloadedPieces">Přehlcené Figurky</string>
   <string name="stNamZwischenzug">Zwischenzug</string>
+  <string name="stNamXRay">Rentgenový útok</string>
   <string name="stNamZugzwang">Zugzwang</string>
+  <string name="stNamInterference">Přerušení vazby</string>
+  <string name="stNamGreekGift">Řecký dar</string>
+  <string name="stNamDeflection">Odvedení obránce</string>
   <string name="stNamDesperado">Desperado</string>
   <string name="stNamCounterCheck">Protišach</string>
   <string name="stNamKeySquares">Klíčová pole</string>

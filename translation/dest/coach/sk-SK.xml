@@ -24,6 +24,7 @@
   <string name="teachingMethod">Metodológia výučby</string>
   <string name="publicStudies">Verejné štúdie</string>
   <string name="youtubeVideos">YouTube videá</string>
+  <string name="allRegions">Všetky regióny</string>
   <string name="lastLogin">Posledné prihlásenie</string>
   <string name="lichessRating">Lichess rating</string>
 </resources>

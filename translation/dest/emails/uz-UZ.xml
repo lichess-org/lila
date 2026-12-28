@@ -7,6 +7,10 @@
   <string name="passwordReset_subject">%s, lichess.org parolingizni tiklang</string>
   <string name="passwordReset_intro">Akkauntingiz parolini tiklaş böyiça bizga sörov kelib tuşdi.</string>
   <string name="passwordReset_clickOrIgnore">Agar uşbu sörovni siz yuborgan bölsangiz, quyidagi havolani bosing. Aks holda, uşbu xatga eʼtibor bermang.</string>
+  <plurals name="passwordReset_linkExpires">
+    <item quantity="one">Uşbu havola %s daqiqadan söng öz kuçini yöqotadi.</item>
+    <item quantity="other">Uşbu havola %s daqiqadan söng öz kuçini yöqotadi.</item>
+  </plurals>
   <string name="emailChange_subject">%s, yangi e‑poçta manzilingizni tasdiqlang</string>
   <string name="emailChange_intro">Siz e‑poçta manzilingizni özgartiriş haqida sörov yubordingiz.</string>
   <string name="emailChange_click">Uşbu poçta sizga tegişli ekanligini tasdiqlaş uçun quyidagi havolani bosing:</string>
