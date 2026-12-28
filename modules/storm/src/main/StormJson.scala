@@ -35,7 +35,7 @@ object StormJson:
 
   given OWrites[StormHigh] = Json.writes
 
-  private val dateFormatter = java.time.format.DateTimeFormatter.ofPattern("Y/M/d")
+  private val dateFormatter = java.time.format.DateTimeFormatter.ofPattern("y/M/d")
 
   given Writes[StormDay.Id] = Writes { id =>
     JsString(dateFormatter.print(id.day.toInstant))
