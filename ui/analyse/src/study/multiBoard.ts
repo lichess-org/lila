@@ -4,7 +4,7 @@ import type { Color } from 'chessops';
 import { EMPTY_BOARD_FEN } from 'chessops/fen';
 import { h } from 'snabbdom';
 
-import { type Prop, type Toggle, defined, notNull, prop, toggle } from 'lib';
+import { blurIfPrimaryClick, type Prop, type Toggle, defined, notNull, prop, toggle } from 'lib';
 import { fenColor } from 'lib/game/chess';
 import { otbClockIsRunning, formatMs } from 'lib/game/clock/clockWidget';
 import { licon } from 'lib/licon';
@@ -236,6 +236,7 @@ function pagerButton(icon: string, click: () => void, enable: boolean, ctrl: Mul
   return h('button.fbt', {
     attrs: { 'data-icon': icon, disabled: !enable },
     hook: bind('mousedown', click, ctrl.redraw),
+    on: { click: blurIfPrimaryClick },
   });
 }
 
