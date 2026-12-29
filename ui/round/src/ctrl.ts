@@ -414,6 +414,12 @@ export default class RoundController implements MoveRootCtrl {
 
   apiMove = (o: ApiMove): true => {
     const d = this.data;
+    if (!d.local && o.ply !== this.lastPly() + 1) {
+      // A move event went missing or arrived twice; the local move list and
+      // ply would diverge from the server. Reload instead of desyncing.
+      this.socket.reload();
+      return true;
+    }
     const playing = this.isPlaying();
     d.game.turns = o.ply;
     d.game.player = plyColor(o.ply);
