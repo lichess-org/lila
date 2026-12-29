@@ -88,7 +88,7 @@ export class ExternalEngine implements CevalEngine {
         }),
       });
       await readNdJson<ExternalEngineOutput>(res, line => {
-        this.state = CevalState.Computing;
+        this.state = 'bestmove' in line ? CevalState.Idle : CevalState.Computing;
         if ('keepalive' in line) return;
         work.emit(
           {
