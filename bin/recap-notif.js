@@ -47,7 +47,12 @@ let lastPrinted = 0;
 let hasRecap = new Set();
 async function reloadHasRecap() {
   console.log('Loading existing recaps...');
-  const ids = await colls.recap_report.distinct('_id');
+  // not distinct, which fails above 16MB of ids
+  const ids = await colls.recap_report
+    .find({}, { projection: { _id: 1 } })
+    .hint({ _id: 1 }) // only read the index, not the documents
+    .map(r => r._id)
+    .toArray();
   hasRecap = new Set(ids);
   console.log('Loaded ' + hasRecap.size + ' recaps');
 }
