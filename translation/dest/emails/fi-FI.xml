@@ -7,6 +7,10 @@
   <string name="passwordReset_subject">Nollaa lichess.org-salasanasi %s</string>
   <string name="passwordReset_intro">Olemme saaneet pyynnön nollata tunnuksesi salasana.</string>
   <string name="passwordReset_clickOrIgnore">Jos pyyntö tuli sinulta, klikkaa alla olevaa linkkiä. Jos ei, voit jättää tämän viestin huomiotta.</string>
+  <plurals name="passwordReset_linkExpires">
+    <item quantity="one">Tämä linkki vanhenee %s minuutin kuluttua.</item>
+    <item quantity="other">Tämä linkki vanhenee %s minuutin kuluttua.</item>
+  </plurals>
   <string name="emailChange_subject">Vahvista uusi sähköpostiosoite, %s</string>
   <string name="emailChange_intro">Olet pyytänyt sähköpostiosoitteen vaihtoa.</string>
   <string name="emailChange_click">Klikkaa tätä linkkiä vahvistaaksesi, että sinulla on pääsy tähän sähköpostiosoitteeseen:</string>
