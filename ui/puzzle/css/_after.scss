@@ -1,7 +1,9 @@
 .puzzle__feedback.after {
-  flex-flow: row nowrap;
+  display: grid;
+  grid-template-columns: 2fr 3fr;
 
   @include mq-at-least-col2 {
+    display: flex;
     flex-flow: column;
   }
 
@@ -47,15 +49,17 @@
   .puzzle__more {
     @extend %flex-between;
 
-    display: none;
+    grid-column: 1 / -1;
     padding: 0.5em 2em;
 
     .practice {
       color: $c-font;
     }
 
-    @include mq-at-least-col2 {
-      display: flex;
+    @include mq-is-col1 {
+      &:empty {
+        display: none;
+      }
     }
   }
 }
