@@ -177,6 +177,11 @@ trait Handlers:
     pos => BSONString(pos.key)
   )
 
+  given chessStatusHandler: BSONHandler[chess.Status] = tryHandler[chess.Status](
+    { case BSONInteger(v) => chess.Status(v).toTry(s"No such status: $v") },
+    x => BSONInteger(x.id)
+  )
+
   val minutesHandler = BSONIntegerHandler.as[FiniteDuration](_.minutes, _.toMinutes.toInt)
 
   val variantByKeyHandler: BSONHandler[Variant] = quickHandler[Variant](

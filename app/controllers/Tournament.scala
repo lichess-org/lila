@@ -76,7 +76,7 @@ final class Tournament(env: Env, apiC: => Api)(using org.apache.pekko.stream.Mat
           if _ then Ok.async(views.tournament.restricted(tour))
           else
             for
-              myInfo <- ctx.me.so(jsonView.fetchMyInfo(tour, _))
+              myInfo <- ctx.me.soUse(jsonView.fetchMyInfoAndFixPairing(tour))
               verdicts <- api.getVerdicts(tour, myInfo.isDefined)
               version <- env.tournament.version(tour.id)
               playerId = getUserStr("player").map(_.id)
@@ -124,6 +124,7 @@ final class Tournament(env: Env, apiC: => Api)(using org.apache.pekko.stream.Mat
           jsChat = chatOpt.map(env.chat.json.mobile(_))
         yield Ok(json.add("chat" -> jsChat)).noCache
       )
+        .addFailureEffect(api.onInconsistentPairing)
         .monSuccess:
           lila.mon.tournament.apiShowPartial(partial = getBool("partial"), ctx.req.client.name)
 
@@ -134,16 +135,18 @@ final class Tournament(env: Env, apiC: => Api)(using org.apache.pekko.stream.Mat
       given GetMyTeamIds = me => env.team.cached.teamIdsList(me.userId)
       for
         socketVersion <- getBool("socketVersion").optionFu(env.tournament.version(tour.id))
-        data <- env.tournament.jsonView(
-          tour = tour,
-          page = page.some,
-          playerInfoExt = none,
-          socketVersion = socketVersion,
-          partial = false,
-          withScores = true,
-          withDescription = true,
-          withAllowList = true
-        )
+        data <- env.tournament
+          .jsonView(
+            tour = tour,
+            page = page.some,
+            playerInfoExt = none,
+            socketVersion = socketVersion,
+            partial = false,
+            withScores = true,
+            withDescription = true,
+            withAllowList = true
+          )
+          .addFailureEffect(api.onInconsistentPairing)
         chatOpt <- getBool("chat").so(loadChat(tour, data))
         jsChat = chatOpt.map(env.chat.json.mobile(_))
       yield Ok(data.add("chat", jsChat))

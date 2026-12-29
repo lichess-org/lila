@@ -17,7 +17,7 @@ import lila.game.GameExt.*
 
 final class GameRepo(c: Coll)(using Executor) extends lila.core.game.GameRepo(c):
 
-  export BSONHandlers.{ statusHandler, gameHandler }
+  export BSONHandlers.gameHandler
   import BSONHandlers.given
   import lila.game.Game.BSONFields as F
   import lila.game.Player.{ BSONFields as PF, HoldAlert, given }
