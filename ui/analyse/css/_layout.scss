@@ -66,7 +66,7 @@ $analyse-gauge-gap: 4px;
   .eval-gauge {
     grid-area: gauge;
     display: none;
-    margin: 0 $analyse-gauge-gap;
+    margin-inline: $analyse-gauge-gap;
   }
 
   .keyboard-move {

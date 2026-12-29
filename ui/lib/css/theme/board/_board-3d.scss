@@ -121,6 +121,13 @@ $piece-files: (
   margin-top: calc(var(---cg-height) * 2 / 100);
 }
 
+@include mq-at-least-col2 {
+  .analyse:not(.is-relay) .analyse__tools,
+  .puzzle__tools {
+    margin-top: calc(var(---cg-height) * 2 / 100);
+  }
+}
+
 .board-resize {
   $resize-width: 20px;
 
