@@ -89,7 +89,7 @@ final class layout(helpers: Helpers, assetHelper: lila.web.ui.AssetFullHelper)(
   def clinput(using ctx: Context) =
     val label = trans.search.search.txt()
     div(id := "clinput")(
-      a(cls := "link", dataIcon := Icon.Search),
+      a(cls := "link")(icons.search.svg),
       input(
         spellcheck := "false",
         autocomplete := ctx.blind.toString,

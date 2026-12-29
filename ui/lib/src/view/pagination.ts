@@ -3,6 +3,7 @@ import { h, type VNode } from 'snabbdom';
 import { isComposing } from '../common';
 import { licon } from '../licon';
 import { bind, onInsert, type MaybeVNodes } from './snabbdom';
+import { svgIcon } from './svg';
 import { userComplete, type UserCompleteOpts } from './userComplete';
 
 export const maxPerPage = 10;
@@ -110,11 +111,15 @@ export function myPage(ctrl: PaginatedCtrl<unknown>): number | undefined {
 }
 
 export function searchButton(ctrl: PaginatedCtrl<unknown>): VNode {
-  return h('button.fbt', {
-    class: { active: ctrl.searching },
-    attrs: { 'data-icon': ctrl.searching ? licon.X : licon.Search, title: 'Search tournament players' },
-    hook: bind('click', ctrl.toggleSearch, ctrl.redraw),
-  });
+  return h(
+    'button.fbt',
+    {
+      class: { active: ctrl.searching },
+      attrs: { ...(ctrl.searching ? { 'data-icon': licon.X } : {}), title: 'Search tournament players' },
+      hook: bind('click', ctrl.toggleSearch, ctrl.redraw),
+    },
+    ctrl.searching ? [] : [svgIcon('search')],
+  );
 }
 
 export function searchInput(ctrl: PaginatedCtrl<unknown>, completeOpts: Partial<UserCompleteOpts>): VNode {

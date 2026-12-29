@@ -282,7 +282,7 @@ final class UblogUi(
                 h1(cls := "collapsible")("Search"),
                 span(cls := "search-input")(
                   input(name := "text", value := text, size := "8", enterkeyhint := "search"),
-                  submitButton(cls := "button", name := "by", value := by.toString)(dataIcon := Icon.Search)
+                  submitButton(cls := "button", name := "by", value := by.toString)(icons.search.svg)
                 ),
                 span(cls := "search-sort")(
                   "Sort",
