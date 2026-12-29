@@ -7,6 +7,9 @@
   <string name="passwordReset_subject">%s，请重置您的 lichess.org 密码。</string>
   <string name="passwordReset_intro">我们收到了重置您账户密码的请求。</string>
   <string name="passwordReset_clickOrIgnore">如果您提出了此请求，请点击下面的链接。如果没有，请忽略此邮件。</string>
+  <plurals name="passwordReset_linkExpires">
+    <item quantity="other">此链接将在 %s 分钟后过期。</item>
+  </plurals>
   <string name="emailChange_subject">%s，请确认您的新邮箱地址。</string>
   <string name="emailChange_intro">您已请求更改邮箱地址。</string>
   <string name="emailChange_click">为确认您有权访问此邮箱，请点击下面的链接：</string>

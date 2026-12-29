@@ -7,6 +7,12 @@
   <string name="passwordReset_subject">%s, скидання вашого паролю lichess.org</string>
   <string name="passwordReset_intro">Ми отримали запит на скидання пароля для вашого облікового запису.</string>
   <string name="passwordReset_clickOrIgnore">Якщо цей запит виконали ви, перейдіть за посиланням нижче. Якщо ні, проігноруйте цей лист.</string>
+  <plurals name="passwordReset_linkExpires">
+    <item quantity="one">Термін дії цього посилання закінчується через %s хвилину.</item>
+    <item quantity="few">Термін дії цього посилання закінчується через %s хвилини.</item>
+    <item quantity="many">Термін дії цього посилання закінчується через %s хвилин.</item>
+    <item quantity="other">Термін дії цього посилання закінчується через %s хвилин.</item>
+  </plurals>
   <string name="emailChange_subject">Підтвердьте нову електронну адресу, %s</string>
   <string name="emailChange_intro">Ми отримали запит на зміну вашої електронної адреси.</string>
   <string name="emailChange_click">Щоб підтвердити ваш доступ до цієї пошти, перейдіть за посиланням нижче:</string>

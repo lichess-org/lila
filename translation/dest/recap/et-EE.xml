@@ -95,10 +95,10 @@
 		<item quantity="one">Sel aastal mängisid Lichessis umbes %s minuti!</item>
 		<item quantity="other">Sel aastal mängisid Lichessis umbes %s minutit!</item>
 	</plurals>
-	<string name="donateConsiderMonthly" comment="%s is a duration e.g. '5 minutes'">Kui need sulle meeldisid, kaalu iga kuu %s jagu üleilmse tööaja annetamist:</string>
-	<string name="donateConsiderOnce" comment="%s is a duration e.g. '60 minutes'">Kui need sulle meeldisid, kaalu %s jagu üleilmse tööaja annetamist:</string>
-	<string name="donateConsiderMonthlyNoGames" comment="For players who did not play this year. %s is a duration e.g. '5 minutes'">Palun kaalu iga kuu %s annetamist ülemaailmsest tööajast:</string>
-	<string name="donateConsiderOnceNoGames" comment="For players who did not play this year. %s is a duration e.g. '60 minutes'">Palun kaalu %s annetamist ülemaailmsest tööajast:</string>
+	<string name="donateConsiderMonthly" comment="%s is a duration e.g. '5 minutes'">Kui need sulle meeldisid, kaalu iga kuu %s üleilmse tööaja annetamist:</string>
+	<string name="donateConsiderOnce" comment="%s is a duration e.g. '60 minutes'">Kui need sulle meeldisid, kaalu %s üleilmse tööaja annetamist:</string>
+	<string name="donateConsiderMonthlyNoGames" comment="For players who did not play this year. %s is a duration e.g. '5 minutes'">Palun kaalu iga kuu %s ülemaailmse tööaja annetamist:</string>
+	<string name="donateConsiderOnceNoGames" comment="For players who did not play this year. %s is a duration e.g. '60 minutes'">Palun kaalu %s ülemaailmse tööaja annetamist:</string>
 	<plurals name="donateMinutesOfUptimePerMonth" comment="%s is a number of minutes, possibly with decimals e.g. 2.5">
 		<item quantity="one">%s minut tööaega kuus</item>
 		<item quantity="other">%s minutit tööaega kuus</item>

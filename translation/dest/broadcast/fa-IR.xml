@@ -58,8 +58,8 @@
   <string name="overview">نمای کلی</string>
   <string name="subscribeTitle">مشترک شوید تا از آغاز هر دور باخبر شوید. می‌توانید اعلان‌های زنگی یا رانشی برای فَراخ‌پخش‌ها را در تنظیمات حساب‌تان تغییر دهید.</string>
   <string name="uploadImage">بارگذاری تصویر مسابقات</string>
-  <string name="noBoardsYet">تاکنون هیچی. وقتی بازی‌ها بارگذاری شدند، میزها پدیدار خواهند شد.</string>
-  <string name="noPlayersYet">تاکنون هیچی. وقتی بازی‌ها بارگذاری شدند، بازیکنان پدیدار خواهند شد.</string>
+  <string name="noBoardsYet">تاکنون هیچ. وقتی بازی‌ها بارگذاری شدند، میزها پدیدار خواهند شد.</string>
+  <string name="noPlayersYet">تاکنون هیچ. وقتی بازی‌ها بارگذاری شدند، بازیکنان پدیدار خواهند شد.</string>
   <string name="boardsCanBeLoaded" comment="%s is 'Broadcaster App'">میزها را می‌توان از یک منبع یا از راه %s بارگذاری کرد</string>
   <string name="startsAfter">شروع کنید بعد %s</string>
   <string name="startVerySoon">فَراخ‌پخش به زودی خواهد آغازید.</string>

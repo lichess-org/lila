@@ -1,2 +1,130 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources></resources>
+<resources>
+	<string name="hiUser" comment="%s is the title+username e.g. 'GM ABC' or simply ABC if there is no title">Hola, %s</string>
+	<string name="awaitQuestion" comment="Displayed while waiting for results">¿Qué tuvisti faciendo esti añu?</string>
+	<string name="initTitle">¡Menudu añu axedrecísticu tuvisti!</string>
+	<string name="noGamesText">Nun xugasti nenguna partida esti añu.</string>
+	<string name="gamesYouWon" comment="%s is the number of games won">¡Y ganasti %s!</string>
+	<string name="gamesNextQuestion">¿Cómo consiguisti tou esto?</string>
+	<string name="timeSpentPlaying" comment="Title above a clock and the time the user spent playing chess this year">Tiempu total xugao</string>
+	<string name="timeDedication" comment="Shown to players who played more than 10 days of chess this year">¡Eso sí que ye dedicación!</string>
+	<string name="timeEveryMinuteCounted" comment="Shown to players who played between 5 and 10 days of chess this year">Caún d\'esos minutos cuntó.</string>
+	<string name="timeWellSpent" comment="Shown to players who played less than 5 days of chess this year">Tiempu bien usáu, un movimientu a pocu y a pocu.</string>
+	<plurals name="timeLordOfTheRings" comment="%s is a number. The Lord of the Rings extended trilogy lasts about 11 hours and 26 minutes">
+		<item quantity="one">Podríes haber vistu la triloxía d\'El Señor de los Aniellos %s vegada</item>
+		<item quantity="other">Podríes haber vistu la triloxía d\'El Señor de los Aniellos %s vegaes</item>
+	</plurals>
+	<string name="timeHowManyMoves">¿Cuántos movimientos realizasti en tou esi tiempu?</string>
+	<plurals name="nbMovesPlayed">
+		<item quantity="one">%s movimientu xugao</item>
+		<item quantity="other">%s movimientos xugaos</item>
+	</plurals>
+	<string name="movesOfWoodPushed" comment="%s is a weight in grams, kilograms, ounces or pounds">¡Movisti %s de madera!</string>
+	<string name="movesStandardPiecesWeight">Cada pieza estándar pesa alredor de 40 g</string>
+	<string name="movesStandardPiecesWeightImperial">Cada pieza estándar pesa alredor de 1,4 oz</string>
+	<plurals name="movesGrandPianos" comment="%s is a number of grand pianos weighing about 450kg each">
+		<item quantity="one">Casi tantu como lo que pesa %s pianu de cola</item>
+		<item quantity="other">Casi tantu como lo que pesen %s pianos de cola</item>
+	</plurals>
+	<plurals name="nbMoves">
+		<item quantity="one">%s movimientu</item>
+		<item quantity="other">%s movimientos</item>
+	</plurals>
+	<plurals name="nbGamesAnalysedByStockfish" comment="%s is a number of games that got a computer analysis, shown with how many moves, games and players Lichess sees in a few minutes">
+		<item quantity="one">%s partida analizada por Stockfish</item>
+		<item quantity="other">%s partíes analizaes por Stockfish</item>
+	</plurals>
+	<plurals name="nbNewGames" comment="%s is a number of games started, shown with how many moves, players and students Lichess sees in a few minutes">
+		<item quantity="one">%s partida nueva</item>
+		<item quantity="other">%s partíes nueves</item>
+	</plurals>
+	<string name="mostFrequentOpponents">Los tos oponentes más frecuentes</string>
+	<plurals name="nbGrams">
+		<item quantity="one">%s gramu</item>
+		<item quantity="other">%s gramos</item>
+	</plurals>
+	<plurals name="nbKilograms">
+		<item quantity="one">%s quilogramu</item>
+		<item quantity="other">%s quilogramos</item>
+	</plurals>
+	<plurals name="nbOunces">
+		<item quantity="one">%s onza</item>
+		<item quantity="other">%s onces</item>
+	</plurals>
+	<plurals name="nbPounds">
+		<item quantity="one">%s llibra</item>
+		<item quantity="other">%s llibres</item>
+	</plurals>
+	<string name="firstMoveTitle" comment="Title above the first move the user played most often as white, e.g. '1. e4'">El to primer movimientu más usáu</string>
+	<string name="firstMoveStats" comment="Subtitle to your most played move e.g. '1. e4'. %s is the number of games played and its percentage in parentheses. e.g. '50 (67%)'">foi\'l to primer movimientu\'l %s de les tos partíes con blanques</string>
+	<plurals name="puzzlesThanksVoting" comment="%s is the number of puzzles. It is also translated.">
+		<item quantity="one">Gracies por votar en %s exerciciu.</item>
+		<item quantity="other">Gracies por votar en %s exercicios.</item>
+	</plurals>
+	<string name="puzzlesHelpedTagging" comment="%s is a number e.g. 5">Tamién ayudasti a etiquetar %s dellos.</string>
+	<string name="puzzlesYouSolvedOnFirstTry" comment="%s is a number of puzzles">¡Resolvisti %s dellos nel primer intentu!</string>
+	<string name="puzzlesFirstTry" comment="Legend of a chart: puzzles solved on the first try">Primer intentu</string>
+	<string name="puzzlesAnotherGo" comment="Legend of a chart: puzzles that were not solved on the first try">Precisasti otru intentu</string>
+	<string name="sourcesTitle">¿Ónde atopasti partíes?</string>
+	<string name="perfsTitle">¿Qué controles de tiempu y variantes xugasti?</string>
+	<string name="malwareNoneLoaded" comment="%s is 0">%s anuncios y rastrexadores cargaos</string>
+	<string name="malwareAds" comment="Label of something Lichess blocks or doesn't do">Anuncios</string>
+	<string name="malwareTrackers" comment="Label of something Lichess blocks or doesn't do">Rastrexadores</string>
+	<string name="malwareDataBrokers" comment="Label of something Lichess blocks or doesn't do">Corredores de datos</string>
+	<string name="malwarePopups" comment="Label of something Lichess blocks or doesn't do">Ventanes emerxentes</string>
+	<string name="malwarePaywalls" comment="Label of something Lichess blocks or doesn't do">Murios de pagu</string>
+	<string name="malwareNoSell">Nun vendimos los tos datos personales</string>
+	<string name="malwareNoAbuse">Nun atacamos el to dispositivu</string>
+	<string name="lichessGamesPlayedIn" comment="%1$s is the number of games, %2$s is the year">%1$s partíes xugadas en Lichess en %2$s</string>
+	<string name="lichessGamesOfThemYours" comment="%s is the percentage of games that are yours">%s delles fueron tos.</string>
+	<string name="lichessGamesYou" comment="Label pointing at a single dot among millions, representing the user">tu</string>
+	<string name="thanksTitle">¡Gracies por xugar en Lichess!</string>
+	<string name="thanksHaveAGreat" comment="%s is the next year">Allégranos que teas equí. ¡Qué tengas un bon %s!</string>
+	<string name="shareableTitleLichess" comment="%s is the current year">El mio resume de Lichess de %s</string>
+	<string name="shareableSpentPlaying" comment="subtitle to the translated time they have spent playing">xugaos</string>
+	<string name="shareableMostPlayedOpponent">oponente más frecuente</string>
+	<string name="shareableFavouriteVariant">variante favorita</string>
+	<string name="shareableFavouriteTimeControl">control de tiempu favoritu</string>
+	<string name="shareableFavouriteFirstMove">primer movimientu favoritu</string>
+	<plurals name="shareableNbPuzzlesSolved">
+		<item quantity="one">%s exerciciu resueltu</item>
+		<item quantity="other">%s exercicios resueltos</item>
+	</plurals>
+	<string name="donateOneMoreThing">Xuna cosa más...</string>
+	<string name="donateAlreadyPatron">Ya yes un patrón, ¡gracies! Xuna cosa más...</string>
+	<plurals name="donateYouPlayedMinutes" comment="%s is the number of minutes the user played this year">
+		<item quantity="one">¡Esti añu xugasti alredor de %s minutu en Lichess!</item>
+		<item quantity="other">¡Esti añu xugasti alredor de %s minutos en Lichess!</item>
+	</plurals>
+	<string name="donateConsiderMonthly" comment="%s is a duration e.g. '5 minutes'">Si te prestó, considera donar %s de tiempu cada mes:</string>
+	<string name="donateConsiderOnce" comment="%s is a duration e.g. '60 minutes'">Si te prestó, considera donar %s de tiempu:</string>
+	<string name="donateConsiderMonthlyNoGames" comment="For players who did not play this year. %s is a duration e.g. '5 minutes'">Considera donar %s de tiempu cada mes:</string>
+	<string name="donateConsiderOnceNoGames" comment="For players who did not play this year. %s is a duration e.g. '60 minutes'">Considera donar %s de tiempu:</string>
+	<plurals name="donateMinutesOfUptimePerMonth" comment="%s is a number of minutes, possibly with decimals e.g. 2.5">
+		<item quantity="one">%s minutu de tiempu al mes</item>
+		<item quantity="other">%s minutos de tiempu al mes</item>
+	</plurals>
+	<plurals name="donateMinutesOfUptime" comment="%s is a number of minutes">
+		<item quantity="one">%s minutu de tiempo</item>
+		<item quantity="other">%s minutos de tiempu</item>
+	</plurals>
+	<string name="donateNotToday">Agora non</string>
+	<string name="donateAnotherAmount" comment="Link to the donation page, where any amount can be chosen">Donar otra cantidá</string>
+	<string name="donateCharity">Lichess ye xuna organización non gubernamental.</string>
+	<string name="donateUptimeCosts" comment="%1$s is a duration e.g. '5 minutes'. %2$s is an amount of money e.g. '$7.50'">Caltener Lichess funcionando por %1$s en tol mundu cuéstanos %2$s.</string>
+	<string name="donateSameAs" comment="%s is something that costs about the same, e.g. 'a Starbucks coffee in New York'">Eso ye casi lo mesmo que %s</string>
+	<string name="donateAnchorNewYork">un café con lleche en Nueva York</string>
+	<string name="donateAnchorLondon">xuna pinta de cerveza nel centru de Londres</string>
+	<string name="donateAnchorParis">xuna copa de vinu de la casa en París</string>
+	<string name="donateAnchorBerlin">un kebab en Berlín</string>
+	<string name="donateAnchorTokyo">un concu de ramen en Tokiu</string>
+	<string name="donateAnchorSaoPaulo">un platu de feijoada en São Paulo</string>
+	<string name="donateAnchorCapeTown">xuna entrada de cine en Ciudá d\'El Cabu</string>
+	<string name="donateAnchorMelbourne">un café blanco y xuna pasta en Melbourne</string>
+	<string name="donateInThoseMinutes" comment="%s is a duration e.g. '5 minutes'. Followed by numbers of moves, games, players and games analysed by Stockfish">Nesos %s, Lichess va ver</string>
+	<string name="donateNoWorries">¡Nun se preocupe! Toles formes d\'apoyu de la comunidá son vitales pa nós y eso inclúi tar equí.</string>
+	<string name="donateReplay">Volver ver el mio resume</string>
+	<string name="donateChangedMyMind">Camudé d\'opinión</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">El to resume de Lichess</string>
+	<string name="recapReady" comment="%s is the year of the recap">¡El to resume de %s yá ta llistu!</string>
+</resources>
