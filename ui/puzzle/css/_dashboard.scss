@@ -1,6 +1,8 @@
 @import 'history';
 
 .puzzle-dashboard {
+  min-width: 0;
+
   .box__top {
     display: flex;
     flex-flow: nowrap;
