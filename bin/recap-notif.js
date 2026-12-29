@@ -196,6 +196,7 @@ async function sendToRandomOfflinePlayers() {
 // Updates the existing notification of users who didn't open their recap.
 // The `followup` field ensures that each user gets at most one, so it's safe to stop and run again.
 async function sendFollowups() {
+  const delay = 25;
   const processBatch = async batch => {
     countAll += batch.length;
     const reachable = new Set(
@@ -209,7 +210,6 @@ async function sendFollowups() {
     const notifs = batch.filter(n => reachable.has(n.notifies));
     const unreadIds = notifs.filter(n => !n.read).map(n => n.notifies);
     const pushIds = await hasPushDevice(unreadIds);
-    const delay = (await colls.config.findOne({ _id: 'recap-notif-delay' })).v;
     const now = new Date();
     if (!dry)
       await colls.notifyPri.updateMany(
@@ -217,9 +217,10 @@ async function sendFollowups() {
         [{ $set: { read: false, createdAt: now, followup: { at: now, wasRead: '$read' } } }],
       );
     for (const _id of unreadIds.filter(id => pushIds.has(id))) {
-      push({ _id });
+      push({ _id }).catch(console.error);
       await sleep(delay);
     }
+    await sleep(delay * notifs.length);
     countSent += notifs.length;
     console.log(`S:${countSent},P:${countPush} / ${countAll} (d:${delay})`);
   };
