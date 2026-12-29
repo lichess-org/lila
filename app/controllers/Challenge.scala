@@ -109,12 +109,16 @@ final class Challenge(env: Env) extends LilaController(env):
           api
             .accept(c, ctx.req.sid.map(_.value), color)
             .flatMap:
-              _.fold("The Challenge has already been accepted".raise): pov =>
+              case None =>
+                negotiate(
+                  Redirect(routes.Challenge.show(c.id, color)),
+                  notFoundJson("The Challenge has already been accepted")
+                )
+              case Some(pov) =>
                 negotiateApi(
                   html = Redirect(routes.Round.watcher(pov.gameId, color | Color.white)),
                   api = _ => env.api.roundApi.player(pov, scalalib.data.Preload.none, none).map(Ok(_))
-                )
-            .flatMap(withChallengeAnonCookie(ctx.isAnon, c, owner = false))
+                ).flatMap(withChallengeAnonCookie(ctx.isAnon, c, owner = false))
         .rescue: err =>
           negotiate(
             Redirect(routes.Round.watcher(c.gameId, color | Color.white)),
