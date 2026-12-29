@@ -1,3 +1,6 @@
+$dark-shadow: 0.5px 0.5px 0 rgb(from $c-dimmer r g b / calc(alpha * 0.8));
+$light-shadow: 0.5px 0.5px 0 rgb(from $c-clearer r g b / calc(alpha * 0.7));
+
 .button {
   @extend %roboto, %box-radius;
   @include prevent-select;
@@ -12,10 +15,10 @@
   cursor: pointer;
   text-align: center;
   display: inline-block;
-  text-shadow: 0.5px 0.5px 0 rgb(from $c-dimmer r g b / calc(alpha * 0.8));
+  text-shadow: $dark-shadow;
 
   @include if-light {
-    text-shadow: 0.5px 0.5px 0 rgb(from $c-clearer r g b / calc(alpha * 0.7));
+    text-shadow: $light-shadow;
   }
 
   @include with-button-shadow(
@@ -24,6 +27,16 @@
     hsl(from $c-primary h s calc(l + 44)),
     hsl(from $c-primary h s calc(l - 14))
   );
+
+  svg {
+    font-size: 1.2em;
+    vertical-align: middle;
+    filter: drop-shadow($dark-shadow);
+
+    @include if-light {
+      filter: drop-shadow($light-shadow);
+    }
+  }
 
   &,
   &:visited,
@@ -100,7 +113,7 @@
 
     @include if-light {
       box-shadow: none;
-      text-shadow: 0.5px 0.5px 0 rgb(from $c-dimmer r g b / calc(alpha * 0.8));
+      text-shadow: $dark-shadow;
     }
 
     &,

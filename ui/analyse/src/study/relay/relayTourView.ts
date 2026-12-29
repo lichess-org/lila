@@ -7,7 +7,7 @@ import { commonDateFormat, timeago } from 'lib/i18n';
 import { licon } from 'lib/licon';
 import { pubsub } from 'lib/pubsub';
 import { innerHTML, richHTML } from 'lib/richText';
-import { bind, dataIcon, onInsert, hl, type LooseVNode, copyMeInput } from 'lib/view';
+import { bind, dataIcon, onInsert, hl, svgIcon, type LooseVNode, copyMeInput } from 'lib/view';
 import { cmnToggleWrap } from 'lib/view/cmn-toggle';
 import { radioGroup } from 'lib/view/radio';
 import { userLink } from 'lib/view/userLink';
@@ -89,10 +89,13 @@ export const tourSide = (ctx: RelayViewContext, kid: LooseVNode) => {
                   },
                   hook: bind('click', relay.showStreamerMenu.toggle, relay.redraw),
                 }),
-              hl('button.relay-tour__side__search', {
-                attrs: dataIcon(licon.Search),
-                hook: bind('click', study.search.open),
-              }),
+              hl(
+                'button.relay-tour__side__search',
+                {
+                  hook: bind('click', study.search.open),
+                },
+                svgIcon('search'),
+              ),
             ]),
           ],
       !ctrl.isEmbed && relay.showStreamerMenu() && renderStreamerMenu(relay),

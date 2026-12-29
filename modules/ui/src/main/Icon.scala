@@ -106,7 +106,6 @@ object Icon:
   val Eye: Icon = "" // e054
   val Power: Icon = "" // e055
   val Download: Icon = "" // e056
-  val Search: Icon = "" // e057
   val Forward: Icon = "" // e058
   val UltraBullet: Icon = "" // e059
   val Storm: Icon = "" // e05a

@@ -98,7 +98,6 @@ export const licon = {
   Eye: '' as const, // e054
   Power: '' as const, // e055
   Download: '' as const, // e056
-  Search: '' as const, // e057
   Forward: '' as const, // e058
   UltraBullet: '' as const, // e059
   Storm: '' as const, // e05a

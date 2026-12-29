@@ -241,7 +241,7 @@ final class StudyListUi(helpers: Helpers, bits: StudyBits):
     form(cls := "search", action := routes.Study.search(), method := "get")(
       form3.hidden("order", order.key),
       input(name := "q", st.placeholder := placeholder, st.value := value, enterkeyhint := "search"),
-      submitButton(cls := "button", dataIcon := Icon.Search)
+      submitButton(cls := "button")(icons.search.svg)
     )
 
   private def formatToggle(using format: StudyFormat) =

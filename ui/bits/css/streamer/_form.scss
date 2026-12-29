@@ -59,9 +59,23 @@
     margin-bottom: 2em;
     background: $c-bg-zebra;
 
-    &::before {
-      font-size: 2em;
-      margin-inline-end: 0.4em;
+    &::before,
+    .status-icon {
+      font-size: 1.75em;
+      margin-inline-end: 0.3em;
+    }
+
+    .status-icon {
+      vertical-align: middle;
+    }
+
+    &.is-green .status-icon {
+      color: $c-good;
+    }
+
+    strong {
+      display: block;
+      margin-block-start: 0.3em;
     }
 
     form {

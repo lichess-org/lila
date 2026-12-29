@@ -65,7 +65,7 @@ final class FidePlayerUi(helpers: Helpers, fideUi: FideUi, picfitUrl: lila.memo.
         autocomplete := "off",
         spellcheck := "false"
       ),
-      submitButton(cls := "button", dataIcon := Icon.Search)
+      submitButton(cls := "button")(icons.search.svg)
     )
 
   def playerList(
