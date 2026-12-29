@@ -9,7 +9,7 @@ import _root_.chess.{ ByColor, Centis, Clock, Color, Division, Ply, Speed, Statu
 import cats.derived.*
 import play.api.libs.json.*
 import reactivemongo.api.bson.collection.BSONCollection
-import reactivemongo.api.bson.{ BSONDocumentHandler, BSONHandler }
+import reactivemongo.api.bson.BSONDocumentHandler
 import reactivemongo.pekkostream.PekkoStreamCursor
 
 import lila.core.id.{ GameFullId, GameId, GamePlayerId, TeamId }
@@ -100,7 +100,6 @@ trait GameApi:
 
 abstract class GameRepo(val coll: BSONCollection):
   given gameHandler: BSONDocumentHandler[Game]
-  given statusHandler: BSONHandler[Status]
   val light: GameLightRepo
   def game(gameId: GameId): Fu[Option[Game]]
   def gameFromSecondary(gameId: GameId): Fu[Option[Game]]

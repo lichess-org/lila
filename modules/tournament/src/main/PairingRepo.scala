@@ -73,19 +73,22 @@ final class PairingRepo(coll: Coll)(using Executor, Materializer):
           }
           .toSet
 
-  def recentIdsByTourAndUserId(tourId: TourId, userId: UserId, nb: Int): Fu[List[GameId]] =
+  private[tournament] def recentIdsByTourAndUserId(
+      tourId: TourId,
+      userId: UserId,
+      nb: Int
+  ): Fu[List[GameId]] =
     coll
       .find(
         selectTourUser(tourId, userId),
-        bdoc("_id" -> true).some
+        bdoc("_id" -> true, "s" -> true).some
       )
       .sort(recentSort)
       .cursor[Bdoc]()
       .list(nb)
-      .dmap:
-        _.flatMap(_.getAsOpt[GameId]("_id"))
+      .map(_.flatMap(_.getAsOpt[GameId]("_id")))
 
-  def playingByTourAndUserId(tourId: TourId, userId: UserId): Fu[Option[GameId]] =
+  private[tournament] def playingByTourAndUserId(tourId: TourId, userId: UserId): Fu[Option[GameId]] =
     coll
       .find(
         selectTourUser(tourId, userId) ++ selectPlaying,
@@ -93,8 +96,7 @@ final class PairingRepo(coll: Coll)(using Executor, Materializer):
       )
       .sort(recentSort)
       .one[Bdoc]
-      .dmap:
-        _.flatMap(_.getAsOpt[GameId]("_id"))
+      .dmap(_.flatMap(_.getAsOpt[GameId]("_id")))
 
   def removeByTour(tourId: TourId) = coll.delete.one(selectTour(tourId)).void
 
@@ -147,6 +149,9 @@ final class PairingRepo(coll: Coll)(using Executor, Materializer):
 
   def isPlaying(tourId: TourId, userId: UserId): Fu[Boolean] =
     coll.exists(selectTourUser(tourId, userId) ++ selectPlaying)
+
+  def isPlaying(id: GameId): Fu[Boolean] =
+    coll.exists(bid(id) ++ selectPlaying)
 
   def playingUserIds(tourId: TourId): Fu[Set[UserId]] =
     coll.distinctEasy[UserId, Set]("u", selectTour(tourId) ++ selectPlaying)

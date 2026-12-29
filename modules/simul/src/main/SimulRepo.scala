@@ -4,13 +4,11 @@ import chess.variant.Variant
 import chess.{ Clock, Status }
 import reactivemongo.api.bson.*
 
-import lila.core.game.GameRepo
 import lila.db.BSON
 import lila.db.dsl.{ *, given }
 
-final private[simul] class SimulRepo(val coll: Coll, gameRepo: GameRepo)(using Executor):
+final private class SimulRepo(val coll: Coll)(using Executor):
 
-  import gameRepo.given
   private given BSONHandler[SimulStatus] = tryHandler(
     { case BSONInteger(v) => SimulStatus(v).toTry(s"No such simul status: $v") },
     x => BSONInteger(x.id)

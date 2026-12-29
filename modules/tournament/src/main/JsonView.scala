@@ -61,7 +61,7 @@ final class JsonView(
   )(using Lang): Fu[JsObject] =
     for
       data <- cachableData.get(tour.id)
-      myInfo <- myInfo.orLoad(me.so(fetchMyInfo(tour, _)))
+      myInfo <- myInfo.orLoad(me.soUse(fetchMyInfoAndFixPairing(tour)))
       pauseDelay = me.flatMap: me =>
         pause.remainingDelay(me.userId, tour)
       full = !partial
@@ -148,14 +148,21 @@ final class JsonView(
     standingApi.clearCache(tour)
     cachableData.invalidate(tour.id)
 
-  def fetchMyInfo(tour: Tournament, me: User): Fu[Option[MyInfo]] =
-    playerRepo.find(tour.id, me.id).flatMapz { player =>
+  def fetchMyInfoAndFixPairing(tour: Tournament)(using me: Me): Fu[Option[MyInfo]] =
+    playerRepo.find(tour.id, me.userId).flatMapz { player =>
       for
-        gameId <- fetchCurrentGameId(tour, me)
+        gameId <- fetchCurrentGameId(tour)
         pov <- gameId.so(gameProxy.pov(_, me))
+        _ <- pov.so(failIfCurrentPairingHasFinishedGame(tour, _))
         rank <- getOrGuessRank(tour, player)
       yield MyInfo(rank + 1, player.withdraw, pov.map(_.fullId), player.team).some
     }
+
+  private def failIfCurrentPairingHasFinishedGame(tour: Tournament, pov: Pov)(using me: Me): Funit =
+    pov.game.finished.so:
+      pairingRepo
+        .isPlaying(pov.game.id)
+        .flatMapz(fufail(InconsistentPairing(tour.id, pov.game, me.userId)))
 
   // if the user is not yet in the cached ranking,
   // guess its rank based on other players scores in the DB
@@ -206,10 +213,10 @@ final class JsonView(
           .add("berserk" -> pov.player.berserk)
     )
 
-  private def fetchCurrentGameId(tour: Tournament, user: User): Fu[Option[GameId]] =
+  private def fetchCurrentGameId(tour: Tournament)(using me: Me): Fu[Option[GameId]] =
     if Uptime.startedSinceSeconds(60)
-    then fuccess(duelStore.find(tour, user.id))
-    else pairingRepo.playingByTourAndUserId(tour.id, user.id)
+    then fuccess(duelStore.find(tour, me.userId))
+    else pairingRepo.playingByTourAndUserId(tour.id, me.userId)
 
   private def fetchFeaturedGame(tour: Tournament): Fu[Option[FeaturedGame]] =
     tour.featured

@@ -215,7 +215,7 @@ final class TournamentApi(
         socket.reload(tour.id)
         publish()
 
-  private[tournament] def destroy(tour: Tournament): Funit = for
+  private def destroy(tour: Tournament): Funit = for
     _ <- tournamentRepo.remove(tour).void
     _ <- pairingRepo.removeByTour(tour.id)
     _ <- playerRepo.removeByTour(tour.id)
@@ -465,6 +465,12 @@ final class TournamentApi(
                     case _ => funit
         }
 
+  def onInconsistentPairing(err: Throwable): Funit = err match
+    case err: InconsistentPairing =>
+      logger.error(err.message)
+      finishGame(err.game).logFailure(logger, _ => err.message)
+    case _ => funit
+
   private[tournament] def finishGame(game: Game): Funit =
     game.tournamentId.so: tourId =>
       pairingRepo
@@ -481,8 +487,7 @@ final class TournamentApi(
 
   private def updatePlayerAfterGame(tour: Tournament, game: Game, pairing: Pairing)(userId: UserId): Funit =
     tour.rated.yes
-      .so:
-        userApi.perfOptionOf(userId, tour.perfType)
+      .so(userApi.perfOptionOf(userId, tour.perfType))
       .flatMap: perf =>
         playerRepo.update(tour.id, userId): player =>
           for
