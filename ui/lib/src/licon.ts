@@ -115,7 +115,6 @@ export const licon = {
   Crazyhouse: '' as const, // e066
   Tshirt: '' as const, // e067
   RadioTower: '' as const, // e069
-  BellOutline: '' as const, // e06a
   Disc: '' as const, // e06b
   Wings: '' as const, // e06c
   DiscOutline: '' as const, // e06d

@@ -43,6 +43,13 @@
     @extend %top-icon;
   }
 
+  #notify-toggle > .data-count > svg {
+    width: 1.2em;
+    height: 1.2em;
+    vertical-align: middle;
+    opacity: 0.9;
+  }
+
   .initiating {
     @extend %flex-center-center;
 
