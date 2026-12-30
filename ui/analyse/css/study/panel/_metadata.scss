@@ -132,13 +132,7 @@
       top: 100% !important;
       left: 0 !important;
       width: 100% !important;
-      transform: none !important;
       text-align: start;
     }
   }
-}
-
-// touch dialogs scroll by default, which would clip the tagify dropdown
-dialog.touch-scroll:has(.study-topics) {
-  overflow: visible;
 }
