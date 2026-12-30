@@ -57,8 +57,40 @@
     }
 
     @include mq-is-col1 {
+      flex-wrap: wrap;
+      padding: 0;
+
       &:empty {
         display: none;
+      }
+
+      .puzzle__vote,
+      .puzzle__vote__buttons {
+        display: contents;
+      }
+
+      .puzzle__vote__help {
+        flex: 1 0 100%;
+        order: -1;
+        margin: 0;
+        padding: 0.5em 1em;
+        border-top: $border;
+        text-align: center;
+      }
+
+      .button {
+        display: flex;
+        flex: 1 1 0;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding-inline: 0;
+        border-top: $border;
+        border-radius: 0;
+
+        &:not(:last-child) {
+          border-inline-end: $border;
+        }
       }
     }
   }
