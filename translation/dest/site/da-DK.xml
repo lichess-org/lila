@@ -343,6 +343,10 @@
     <item quantity="one">%s ratet</item>
     <item quantity="other">%s ratede</item>
   </plurals>
+  <plurals name="nbRatedGames">
+    <item quantity="one">%s ratet parti</item>
+    <item quantity="other">%s ratede partier</item>
+  </plurals>
   <plurals name="nbWins">
     <item quantity="one">%s sejr</item>
     <item quantity="other">%s sejre</item>
