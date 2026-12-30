@@ -61,7 +61,7 @@ const makeEmojiData = async () => {
           {
             id: key,
             name,
-            keywords: [categ, ...name.split('-')],
+            keywords: [categ, ...name.split('-'), ...extraKeywords(name)],
             skins: [
               {
                 src: site.asset.flairSrc(key),
@@ -73,6 +73,10 @@ const makeEmojiData = async () => {
     ),
   };
 };
+
+// flairs are only searchable by the words of their file name, so add the terms people actually look for
+const extraKeywords = (name: string): string[] =>
+  name.includes('health-worker') ? ['doctor', 'nurse', 'medical'] : [];
 
 const CATEGORIES: [string, string][] = [
   ['smileys', 'Smileys'],
