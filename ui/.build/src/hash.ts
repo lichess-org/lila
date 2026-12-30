@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { relative, join, resolve } from 'node:path';
+import { relative, join, resolve, basename } from 'node:path';
 import pc from 'picocolors';
 
 import { isEquivalent } from './algo.ts';
@@ -61,6 +61,36 @@ export async function hash(): Promise<void> {
       }),
     ),
   );
+  await inlineSvgIconsTask();
+}
+
+async function inlineSvgIconsTask() {
+  return makeTask({
+    key: 'inlineSvgIcons',
+    ctx: 'hash',
+    root: env.rootDir,
+    includes: [{ cwd: env.rootDir, path: 'public/images/icons/*.svg' }],
+    execute: async (_, files) => {
+      const svgIcons: Record<string, { viewBox: string; contents: string }> = {};
+      await Promise.all(
+        [...files].sort().map(async file => {
+          const source = await fs.promises.readFile(join(env.rootDir, file), 'utf8');
+          const root = source.match(/^<svg\b([^>]*)>([\s\S]*)<\/svg>\s*$/);
+          if (!root) throw new Error(`Invalid SVG icon source: ${file}`);
+          if (!/\sid=(["'])icon\1/.test(root[1])) return;
+
+          const viewBox = root[1].match(/\sviewBox=(["'])(.*?)\1/);
+          if (!viewBox) throw new Error(`SVG icon has no viewBox: ${file}`);
+
+          svgIcons[basename(file, '.svg')] = {
+            viewBox: viewBox[2],
+            contents: root[2],
+          };
+        }),
+      );
+      updateManifest({ svgIcons });
+    },
+  });
 }
 
 export async function symlinkTargetHashes(newLinks?: string[]) {

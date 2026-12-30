@@ -5,7 +5,7 @@ import scalalib.json.SafeJsonStr
 
 import lila.core.config.NetConfig
 import lila.ui.ScalatagsTemplate.{ *, given }
-import lila.ui.{ ContentSecurityPolicy, Context, Optionce }
+import lila.ui.{ ContentSecurityPolicy, Context, Optionce, SvgHelper }
 
 trait AssetFullHelper:
   self: lila.ui.AssetHelper & lila.ui.I18nHelper =>
@@ -24,6 +24,12 @@ trait AssetFullHelper:
 
   def assetPath(path: String): Path = Path:
     s"/assets/${manifest.hashed(path).getOrElse(s"_$assetVersion/$path")}"
+
+  def inlineSvgIcon(name: String): Tag =
+    manifest
+      .svgIcon(name)
+      .map(icon => SvgHelper.svgInline(icon.viewBox, icon.contents))
+      .getOrElse(throw new IllegalArgumentException(s"Missing inline SVG icon: $name"))
 
   private val dataCssKey = attr("data-css-key")
   def cssTag(key: String): Frag =
