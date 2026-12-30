@@ -10,6 +10,8 @@ const createdSince = new Date(2010, 0, 1);
 const dry = false;
 const followup = process.argv.includes('--followup');
 
+console.log(`Recap notification script for ${year}, followup: ${followup}, dry: ${dry}`);
+
 const oauthToken = process.env.OAUTH_TOKEN;
 if (!dry && !oauthToken) {
   console.error('OAUTH_TOKEN env var is required to send notifications');
@@ -196,7 +198,7 @@ async function sendToRandomOfflinePlayers() {
 // Updates the existing notification of users who didn't open their recap.
 // The `followup` field ensures that each user gets at most one, so it's safe to stop and run again.
 async function sendFollowups() {
-  const delay = 25;
+  const delay = 100;
   const processBatch = async batch => {
     countAll += batch.length;
     const reachable = new Set(
