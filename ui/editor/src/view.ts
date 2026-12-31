@@ -268,8 +268,7 @@ function controls(ctrl: EditorCtrl, state: EditorState): VNode {
                 on: {
                   change(e) {
                     const value = (e.target as HTMLSelectElement).value;
-                    if (value === 'chess960') ctrl.setRandom960Position();
-                    ctrl.setVariant(value as VariantKey);
+                    ctrl.setVariant(value as VariantKey, value === 'chess960');
                   },
                 },
               },
