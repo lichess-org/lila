@@ -107,7 +107,7 @@ final class Challenge(env: Env) extends LilaController(env):
       isForMe(c).so:
         allow:
           api
-            .accept(c, ctx.req.sid.map(_.value), color)
+            .accept(c, ctx.req.sessionId.map(_.value), color)
             .flatMap:
               case None =>
                 negotiate(
@@ -401,4 +401,4 @@ final class Challenge(env: Env) extends LilaController(env):
   }
 
   private def anonSecretFromCookieOrMobileSri(using Req) =
-    req.sid.map(_.value) orElse lila.security.Mobile.LichessMobileUa.sriFromUA.map(_.value)
+    req.sessionId.map(_.value) orElse lila.security.Mobile.LichessMobileUa.sriFromUA.map(_.value)

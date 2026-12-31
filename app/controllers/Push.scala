@@ -18,7 +18,7 @@ final class Push(env: Env) extends LilaController(env):
   def webSubscribe = AuthOrScopedBodyWithParser(parse.json)(_.Web.Mobile) { ctx ?=> me ?=>
     val currentAuthId =
       if ctx.isMobileOauth then HTTPRequest.bearer._1F.map(AccessToken.idFrom)
-      else env.security.api.reqAuthId(ctx.req)
+      else env.security.api.reqAuthId
 
     currentAuthId match
       case Some(reqAuthId) =>

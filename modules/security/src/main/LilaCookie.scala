@@ -12,14 +12,7 @@ final class LilaCookie(baker: SessionCookieBaker, config: NetConfig) extends lil
 
   private val cookieDomain = config.domain.value.split(":").head
 
-  def generateSessionId(): SessionId = SessionId(SecureRandom.nextString(22))
-
-  // def session(name: String, value: String, remember: Boolean = true)(using Req): Cookie =
-  //   withSession(remember):
-  //     _ + (name -> value)
-  //
-  // def newSession(using Req): Cookie =
-  //   withSession(remember = false)(_ => new Session)
+  private def generateSessionId(): SessionId = SessionId(SecureRandom.nextString(22))
 
   def withSession(andRemember: Option[Boolean] = None)(op: Session => Session)(using req: Req): Cookie =
     val session = op:
@@ -66,7 +59,6 @@ final class LilaCookie(baker: SessionCookieBaker, config: NetConfig) extends lil
       sameSite = Cookie.SameSite.Lax.some
     )
 
-  def isRememberMe(req: Req): Boolean = isRememberMe(req.session)
   def isRememberMe(session: Session): Boolean = !session.get(LilaCookie.noRemember).has("1")
 
   def ensure(res: Result)(using req: Req): Result =

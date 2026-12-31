@@ -14,7 +14,7 @@ trait CtrlExtensions extends play.api.mvc.ControllerHelpers with ResponseHeaders
   extension (req: Req)
     def ipAddress = HTTPRequest.ipAddress(req)
     def client = ClientName(req)
-    def sid = lila.core.security.LilaCookie.sessionId(req)
+    def sessionId = lila.core.security.LilaCookie.sessionId(req)
 
   extension (result: Result)
     def toFuccess = Future.successful(result)

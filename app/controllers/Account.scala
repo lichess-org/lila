@@ -345,11 +345,11 @@ final class Account(
 
   def security = Auth { _ ?=> me ?=>
     for
-      _ <- env.security.api.dedup(me, req)
+      _ <- env.security.api.dedup(me)
       sessions <- env.security.api.locatedOpenSessions(me, 50)
       clients <- env.oAuth.tokenApi.listClients(50)
       personalAccessTokens <- env.oAuth.tokenApi.countPersonal
-      currentAuthId = env.security.api.reqAuthId(req)
+      currentAuthId = env.security.api.reqAuthId
       page <- Ok.async:
         views.account.security(me, sessions, currentAuthId, clients, personalAccessTokens)
     yield page.hasPersonalData

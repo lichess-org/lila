@@ -4,7 +4,6 @@ import com.softwaremill.tagging.*
 import play.api.data.*
 import play.api.data.Forms.*
 import play.api.data.validation.{ Constraint, Invalid, Valid as FormValid, ValidationError }
-import play.api.mvc.Session
 import reactivemongo.api.bson.*
 import scalalib.SecureRandom
 
@@ -177,7 +176,7 @@ final class SecurityApi(
   def restoreUser(using req: Req): Fu[Option[AppealOrUser]] =
     if isXhrFromEmbed then fuccess(none)
     else
-      firewall.accepts(req).so(reqAuthId(req)).so { authId =>
+      firewall.accepts(req).so(reqAuthId).so { authId =>
         appeal.authenticate(authId) match
           case Some(userId) => userRepo.byId(userId).map2(u => Left(AppealUser(Me(u))))
           case None =>
@@ -232,22 +231,16 @@ final class SecurityApi(
         _.map: session =>
           LocatedSession(session, geoIP(session.ip))
 
-  def dedup(userId: UserId, req: Req): Funit =
-    reqAuthId(req).so(store.dedup(userId, _))
+  def dedup(userId: UserId)(using Req): Funit =
+    reqAuthId.so(store.dedup(userId, _))
 
-  def setFingerPrint(req: Req, fp: FingerPrint): Fu[Option[FingerHash]] =
-    reqAuthId(req).traverse(store.setFingerPrint(_, fp))
+  def setFingerPrint(fp: FingerPrint)(using Req): Fu[Option[FingerHash]] =
+    reqAuthId.traverse(store.setFingerPrint(_, fp))
 
   val authIdKey = "sessionId" // ugh, but we need compat with existing cookies
 
-  def reqAuthId(req: Req): Option[AuthId] =
-    import play.api.mvc.request.{ Cell, RequestAttrKey }
-    req.attrs.get[Cell[Session]](RequestAttrKey.Session) match
-      case Some(session) =>
-        session.value.get(authIdKey).orElse(req.headers.get(authIdKey)).map(AuthId.apply)
-      case None =>
-        logger.warn(s"No session in request attrs: ${HTTPRequest.print(using req)}")
-        none
+  def reqAuthId(using req: Req): Option[AuthId] =
+    req.session.get(authIdKey).orElse(req.headers.get(authIdKey)).map(AuthId.apply)
 
   def recentUserIdsByFingerHash(fh: FingerHash) = recentUserIdsByField("fp")(fh.value)
 

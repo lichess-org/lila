@@ -190,7 +190,7 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
       )
 
   def logout = Open:
-    val authId = env.security.api.reqAuthId(ctx.req)
+    val authId = env.security.api.reqAuthId
     for
       _ <- authId.so(env.security.store.delete)
       _ <- authId.so(env.push.browserSub.unsubscribeByAuth)
@@ -201,7 +201,7 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
   def logoutGet = Auth { ctx ?=> _ ?=>
     negotiate(
       html = Ok.page(views.auth.logout),
-      json = ctx.req.session.get(api.authIdKey).map(AuthId.apply).so(env.security.store.delete) >>
+      json = env.security.api.reqAuthId.so(env.security.store.delete) >>
         jsonOkResult.withCookies(env.security.lilaCookie.withNewSession())
     )
   }
@@ -354,7 +354,7 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
   def setFingerPrint(fp: String, ms: Int) = Auth { ctx ?=> me ?=>
     lila.mon.http.fingerPrint.record(ms)
     api
-      .setFingerPrint(ctx.req, FingerPrint(fp))
+      .setFingerPrint(FingerPrint(fp))
       .logFailure(logger, _ => s"FP ${HTTPRequest.print} $fp")
       .flatMapz { hash =>
         (!me.lame).so(for
