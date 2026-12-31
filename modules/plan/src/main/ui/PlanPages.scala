@@ -14,7 +14,7 @@ final class PlanPages(helpers: Helpers)(fishnetPerDay: Int):
       st.tr(th(name), th(trp.freeAccount()), th(trp.lichessPatron()))
     )
     val unlimited =
-      span(dataIcon := Icon.Checkmark, cls := "is is-green text unlimited")(trans.site.unlimited())
+      span(dataIcon := Icon.Checkmark, cls := "is is-green text unlimited")(trans.features.unlimitedUse())
     val custom = span(dataIcon := Icon.Checkmark, cls := "is is-green text check")
     val check = custom(trans.site.yes())
     def all(content: Frag) = frag(td(content), td(content))
