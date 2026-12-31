@@ -176,10 +176,16 @@ describe('round apiMove', () => {
     // Simulates a lost move event: local history stops at ply 51 while the
     // server sends White's promotion at ply 53.
     const { ctrl, cg } = makeCtrl(51, [{ ply: 51, fen: beforeFen, san: 'fxg7', uci: 'f6g7', check: false }]);
+    const fenBefore = cg.getFen();
     ctrl.apiMove(promotionEvent);
 
-    assert.equal(reloads.length, 1);
-    assert.notEqual(cg.state.turnColor, 'white');
-    assert.notEqual(cg.state.check, 'g1');
+    assert.deepEqual(reloads, ['abcdefgh']);
+    // The stale event must not have been applied to the local state.
+    assert.equal(ctrl.lastPly(), 51);
+    assert.equal(ctrl.data.steps.length, 1);
+    assert.equal(ctrl.data.game.turns, 51);
+    assert.equal(cg.getFen(), fenBefore);
+    assert.equal(cg.state.turnColor, 'black');
+    assert.ok(!cg.state.check);
   });
 });
