@@ -1,13 +1,14 @@
 import { h, type VNode } from 'snabbdom';
 
 import { blurOnEscape, prop } from 'lib';
-import { throttle } from 'lib/async';
+import { throttle, throttleWithFlush } from 'lib/async';
 import { storage } from 'lib/storage';
 import type { TreeNode, TreePath } from 'lib/tree/types';
 import { onInsert } from 'lib/view';
 
 import type AnalyseCtrl from '../ctrl';
-import type { ChapterId } from './interfaces';
+import { parseClockComment } from './clockComment';
+import type { ChapterId, ClockCentis } from './interfaces';
 import { currentComments, isAuthorObj } from './studyComments';
 
 interface Current {
@@ -26,6 +27,13 @@ export class CommentForm {
   doSubmit = throttle(500, (text: string) => {
     const cur = this.current();
     if (cur) this.root.study!.makeChange('setComment', { ch: cur.chapterId, path: cur.path, text });
+  });
+
+  submitClock = (centis: ClockCentis) => this.current() && this.doSubmitClock(centis);
+
+  doSubmitClock = throttleWithFlush(500, (centis: ClockCentis) => {
+    const cur = this.current();
+    if (cur) this.root.study!.makeChange('setClock', { ch: cur.chapterId, path: cur.path, centis });
   });
 
   start = (chapterId: string, path: TreePath, node: TreeNode): void => {
@@ -85,7 +93,15 @@ export function view(root: AnalyseCtrl): VNode {
             insert(vnode) {
               setupTextarea(vnode);
               const el = vnode.elm as HTMLInputElement;
-              el.oninput = () => setTimeout(() => ctrl.submit(el.value), 50);
+              el.oninput = () =>
+                setTimeout(() => {
+                  const parsed = parseClockComment(el.value);
+                  if (parsed.clock !== undefined) {
+                    el.value = parsed.text;
+                    ctrl.submitClock(parsed.clock);
+                  }
+                  ctrl.submit(parsed.text);
+                }, 50);
               const heightStore = storage.make('study.comment.height');
               el.onmouseup = () => heightStore.set(String(el.offsetHeight));
               el.style.height = parseInt(heightStore.get() || '80') + 'px';

@@ -52,6 +52,31 @@ $clock-height: 20px;
     box-shadow: none;
   }
 
+  &.editable {
+    cursor: pointer;
+  }
+
+  &.editable:hover {
+    filter: brightness(1.08);
+  }
+
+  &.editing {
+    padding: 0;
+  }
+
+  &__input {
+    width: 7em;
+    height: 100%;
+    border: 0;
+    padding: 0 0.4em;
+    font: inherit;
+    font-weight: bold;
+    text-align: center;
+    background: $c-bg-input;
+    color: $c-font;
+    outline: 2px solid $c-primary;
+  }
+
   tenths {
     font-size: 80%;
   }

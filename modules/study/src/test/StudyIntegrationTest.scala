@@ -2,14 +2,14 @@ package lila.study
 
 import chess.format.pgn.{ Comment as CommentStr, Glyph, Tag, Tags }
 import chess.variant.*
-import chess.{ Square, White }
+import chess.{ Centis, Square, White }
 import play.api.libs.json.*
 
 import java.time.Instant
 
 import lila.study.Node.extensions.*
 import lila.tree.Node.{ Comment, Shape, Shapes }
-import lila.tree.Root
+import lila.tree.{ Clock, Root }
 
 val studyId = StudyId("studyId")
 val chapterId = StudyChapterId("chapterId")
@@ -56,6 +56,17 @@ class StudyIntegrationTest extends munit.FunSuite:
       val output = chapter.execute(testCase.actions).get
       assertEquals(rootToPgn(output.root, annotatorTags).value.cleanTags, testCase.expected)
 
+  test("setClock from UI socket message"):
+    val chapter = defaultChapter(Standard)
+    val move = StudyAction.parse(
+      """{"t":"anaMove","d":{"orig":"d2","dest":"d4","fen":"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1","path":"","ch":"kMOZO15F"}}"""
+    )
+    val clock = StudyAction.parse(
+      """{"t":"setClock","d":{"ch":"kMOZO15F","path":".>","centis":383600}}"""
+    )
+    val output = chapter.execute(List(move, clock)).get
+    assertEquals(output.root.mainline.last.clock.map(_.centis), Some(Centis(383600)))
+
 case class TestCase(variant: Variant, actions: List[StudyAction], expected: String)
 
 object TestCase:
@@ -73,6 +84,7 @@ enum StudyAction:
   case Drop(m: AnaDrop)
   case DeleteNode(p: Position.Ref)
   case SetComment(p: Position.Ref, text: CommentStr)
+  case SetClock(p: Position.Ref, centis: Int)
   // case DeleteComment(id: String) because ids are generated, so we don't have them statically at the beginning
   case SetShapes(p: Position.Ref, shapes: List[Shape])
   case Promote(p: Position.Ref, toMainline: Boolean)
@@ -115,6 +127,10 @@ object StudyAction:
         val p = jsObject.get[Position.Ref]("d").get
         val text = (jsObject \ "d" \ "text").asOpt[String].get
         SetComment(p, CommentParser.sanitize(text))
+      case Some("setClock") =>
+        val p = jsObject.get[Position.Ref]("d").get
+        val centis = (jsObject \ "d" \ "centis").asOpt[Int].get
+        SetClock(p, centis)
       case Some("promote") =>
         val p = jsObject.get[Position.Ref]("d").get
         val toMainline = (jsObject \ "d" \ "toMainline").asOpt[Boolean].get
@@ -148,6 +164,9 @@ object StudyAction:
     )
     chapter.setComment(comment, position.path)
 
+  def setClock(chapter: Chapter, position: Position.Ref, centis: Int) =
+    chapter.setClock(Clock(Centis(centis)).some, position.path).map(_._1)
+
   def setShapes(chapter: Chapter, position: Position.Ref, shapes: Shapes) =
     chapter.setShapes(shapes, position.path)
 
@@ -180,6 +199,8 @@ object StudyAction:
           deleteNodeAt(chapter, pos)
         case StudyAction.SetComment(pos, text) =>
           setComment(chapter, pos, text)
+        case StudyAction.SetClock(pos, centis) =>
+          setClock(chapter, pos, centis)
         case StudyAction.SetShapes(pos, shapes) =>
           setShapes(chapter, pos, Shapes(shapes))
         case StudyAction.Promote(p, toMainline) =>
