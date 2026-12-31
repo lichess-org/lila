@@ -55,7 +55,7 @@ final class Env(
   lazy val pushApi = wire[PushApi]
 
   Bus.sub[lila.core.misc.oauth.TokenRevoke]: token =>
-    unifiedSub.unsubscribeBySession(token.id)
+    unifiedSub.unsubscribeByAuth(token.id)
 
   Bus.sub[lila.core.game.FinishGame]: f =>
     logUnit(pushApi.finish(f.game))

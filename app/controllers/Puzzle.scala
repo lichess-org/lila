@@ -224,7 +224,7 @@ final class Puzzle(env: Env, apiC: => Api) extends LilaController(env):
               .so(env.puzzle.session.setDifficulty)
               .inject:
                 Redirect(routes.Puzzle.show(theme))
-                  .withCookies(env.security.lilaCookie.session(difficultyCookie, diff))
+                  .withCookies(env.security.lilaCookie.withSession()(_ + (difficultyCookie -> diff)))
       )
   }
 

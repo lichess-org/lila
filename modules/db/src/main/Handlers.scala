@@ -35,6 +35,7 @@ trait Handlers:
 
   given NoDbHandler[lila.core.game.Blurs] with {}
   given NoDbHandler[chess.eval.WinPercent] with {}
+  given NoDbHandler[lila.core.id.SessionId] with {}
 
   given NoBSONWriter[UserId] with {}
   given userIdHandler: BSONHandler[UserId] = stringIsoHandler

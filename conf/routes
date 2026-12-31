@@ -869,7 +869,7 @@ GET   /account/personal-data           controllers.Account.data
 
 # App BC
 GET   /account/security                controllers.Account.security
-POST  /account/signout/:sessionId      controllers.Account.signout(sessionId)
+POST  /account/signout/:authIdStr      controllers.Account.signout(authIdStr)
 GET   /account/now-playing             controllers.Account.nowPlaying
 
 GET   /tutor                           controllers.Tutor.home()

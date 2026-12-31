@@ -188,7 +188,7 @@ object EmailConfirm:
     private val sep = ":"
 
     def newSession(lilaCookie: LilaCookie, user: User, email: EmailAddress)(using Req): Cookie =
-      lilaCookie.withSession(remember = false): _ =>
+      lilaCookie.withSession(): _ =>
         Session.emptyCookie + (name -> s"${user.username}$sep${email.value}")
 
     def has(req: Req) = req.session.data contains name

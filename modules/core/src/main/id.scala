@@ -6,8 +6,13 @@ import scalalib.newtypes.OpaqueString
 // to makes sure opaque types don't leak out
 object id:
 
+  // Cookie session ID. Anons have one too.
   opaque type SessionId = String
   object SessionId extends OpaqueString[SessionId]
+
+  // Login auth ID. Only registered users have one.
+  opaque type AuthId = String
+  object AuthId extends OpaqueString[AuthId]
 
   opaque type GameId = String
   object GameId extends OpaqueString[GameId]:

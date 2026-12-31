@@ -11,7 +11,7 @@ import scalalib.SecureRandom
 import lila.common.Form.into
 import lila.common.HTTPRequest
 import lila.core.email.UserStrOrEmail
-import lila.core.id.SessionId
+import lila.core.id.AuthId
 import lila.core.misc.oauth.AccessTokenId
 import lila.core.mod.{ LoginWithBlankedPassword, LoginWithWeakPassword }
 import lila.core.net.{ ApiVersion, IpAddress }
@@ -148,7 +148,7 @@ final class SecurityApi(
 
   def saveAuthentication(userId: UserId, apiVersion: Option[ApiVersion], pwned: IsPwned)(using
       req: Req
-  ): Fu[SessionId] =
+  ): Fu[AuthId] =
     userRepo
       .mustConfirmEmail(userId)
       .flatMap:
@@ -159,8 +159,8 @@ final class SecurityApi(
             proxy <- ip2proxy.ofReq(req)
             _ = proxy.name.foreach: p =>
               logger.info(s"Proxy login $p $userId ${HTTPRequest.print}")
-            sessionId <- store.save(isSignup = false, userId, req, apiVersion, fp = none, proxy, pwned)
-          yield sessionId
+            authId <- store.save(isSignup = false, userId, req, apiVersion, fp = none, proxy, pwned)
+          yield authId
 
   def saveSignup(userId: UserId, apiVersion: Option[ApiVersion], fp: Option[FingerPrint], pwned: IsPwned)(
       using req: Req
@@ -177,11 +177,11 @@ final class SecurityApi(
   def restoreUser(using req: Req): Fu[Option[AppealOrUser]] =
     if isXhrFromEmbed then fuccess(none)
     else
-      firewall.accepts(req).so(reqSessionId(req)).so { sessionId =>
-        appeal.authenticate(sessionId) match
+      firewall.accepts(req).so(reqAuthId(req)).so { authId =>
+        appeal.authenticate(authId) match
           case Some(userId) => userRepo.byId(userId).map2(u => Left(AppealUser(Me(u))))
           case None =>
-            store.loginWithSessionId(sessionId).flatMapz { d =>
+            store.loginWithAuthId(authId).flatMapz { d =>
               userRepo
                 .me(d.user)
                 .dmap:
@@ -233,18 +233,18 @@ final class SecurityApi(
           LocatedSession(session, geoIP(session.ip))
 
   def dedup(userId: UserId, req: Req): Funit =
-    reqSessionId(req).so(store.dedup(userId, _))
+    reqAuthId(req).so(store.dedup(userId, _))
 
   def setFingerPrint(req: Req, fp: FingerPrint): Fu[Option[FingerHash]] =
-    reqSessionId(req).traverse(store.setFingerPrint(_, fp))
+    reqAuthId(req).traverse(store.setFingerPrint(_, fp))
 
-  val sessionIdKey = "sessionId"
+  val authIdKey = "sessionId" // ugh, but we need compat with existing cookies
 
-  def reqSessionId(req: Req): Option[SessionId] =
+  def reqAuthId(req: Req): Option[AuthId] =
     import play.api.mvc.request.{ Cell, RequestAttrKey }
     req.attrs.get[Cell[Session]](RequestAttrKey.Session) match
       case Some(session) =>
-        session.value.get(sessionIdKey).orElse(req.headers.get(sessionIdKey)).map(SessionId.apply)
+        session.value.get(authIdKey).orElse(req.headers.get(authIdKey)).map(AuthId.apply)
       case None =>
         logger.warn(s"No session in request attrs: ${HTTPRequest.print(using req)}")
         none
@@ -276,14 +276,14 @@ final class SecurityApi(
 
     private val prefix = "appeal:"
 
-    private val store = cacheApi.notLoadingSync[SessionId, UserId](512, "security.session.appeal"):
+    private val store = cacheApi.notLoadingSync[AuthId, UserId](512, "security.session.appeal"):
       _.expireAfterAccess(2.days).build()
 
-    def authenticate(sessionId: SessionId): Option[UserId] =
-      sessionId.value.startsWith(prefix).so(store.getIfPresent(sessionId))
+    def authenticate(authId: AuthId): Option[UserId] =
+      authId.value.startsWith(prefix).so(store.getIfPresent(authId))
 
-    def saveAuthentication(userId: UserId): Fu[SessionId] =
-      val sessionId = SessionId(s"$prefix${SecureRandom.nextString(22)}")
+    def saveAuthentication(userId: UserId): Fu[AuthId] =
+      val sessionId = AuthId(s"$prefix${SecureRandom.nextString(22)}")
       store.put(sessionId, userId)
       logger.info(s"Appeal login by $userId")
       fuccess(sessionId)

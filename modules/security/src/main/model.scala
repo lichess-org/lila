@@ -3,7 +3,7 @@ package lila.security
 import scalalib.net.UserAgent
 import scalalib.time.AtInstant
 
-import lila.core.id.SessionId
+import lila.core.id.AuthId
 import lila.core.net.IpAddress
 
 case class Dated[V](value: V, date: Instant):
@@ -21,7 +21,7 @@ case class FingerPrintedUser(me: Me, hasFingerPrint: Boolean)
 case class AppealUser(me: Me)
 
 case class UserSession(
-    _id: SessionId,
+    _id: AuthId,
     ip: IpAddress,
     ua: UserAgent,
     api: Option[Int],
