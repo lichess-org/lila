@@ -1,10 +1,12 @@
 import { parseFen } from 'chessops/fen';
 import { parseUci, makeUci, kingCastlesTo } from 'chessops/util';
 
-// castling is encoded as the king taking its own rook.
-// returns the same move as the king going two squares, like chessground when rookCastle is off.
+// e1h1 -> e1g1
+// e1a1 -> e1c1
+// e8h8 -> e8g8
+// e8a8 -> e8c8
 export function kingCastleUci(fen: FEN, uci: Uci): Uci {
-  if (!uci.startsWith('e')) return uci;
+  if (uci !== 'e1h1' && uci !== 'e1a1' && uci !== 'e8h8' && uci !== 'e8a8') return uci;
   const move = parseUci(uci);
   const setup = parseFen(fen);
   if (!move || !('from' in move) || 'error' in setup) return uci;

@@ -10,7 +10,6 @@ import { fenColor } from 'lib/game';
 import { isUci } from 'lib/game/chess';
 import { endgameShapesForNode } from 'lib/game/endgame';
 import { annotationShapes, analysisGlyphs } from 'lib/game/glyphs';
-import { kingCastleUci } from 'lib/game/kingCastleUci';
 import { last } from 'lib/tree/ops';
 import type { ServerEval, TreeNode } from 'lib/tree/types';
 
@@ -28,10 +27,6 @@ const pieceDrop = (key: Key, role: Role, color: Color): DrawShape => ({
 });
 
 const MAX_MANEUVER_ARROWS = 3;
-
-// point castling arrows at the square the user would move the king to
-export const arrowUci = (ctrl: AnalyseCtrl, uci?: Uci, fen: FEN = ctrl.node.fen): Uci | undefined =>
-  uci && !ctrl.data.pref.rookCastle ? kingCastleUci(fen, uci) : uci;
 
 function interferingArrow(from: Square, to: Square, occupied: Uint8Array): boolean {
   if (from === to) return true; // Ignore null moves
@@ -80,9 +75,9 @@ function drawManeuver(ctrl: AnalyseCtrl, color: Color, moves: Uci[], brush: stri
       } else if (interferingArrow(move.from, move.to, occupied)) break;
 
       // only the first move is played from the current position
-      makeShapesFromUci(color, brush, i === 0 ? arrowUci(ctrl, uci) : uci).forEach(s => shapes.push(s));
+      makeShapesFromUci(color, brush, i === 0 ? ctrl.arrowUci(uci) : uci).forEach(s => shapes.push(s));
     }
-  } else if (moves[0]) makeShapesFromUci(color, brush, arrowUci(ctrl, moves[0])).forEach(s => shapes.push(s));
+  } else if (moves[0]) makeShapesFromUci(color, brush, ctrl.arrowUci(moves[0])).forEach(s => shapes.push(s));
 }
 
 export function makeShapesFromUci(
@@ -107,10 +102,10 @@ export function compute(ctrl: AnalyseCtrl): DrawShape[] {
   const rcolor = opposite(color);
   if (ctrl.practice) {
     const hovering = ctrl.practice.hovering();
-    if (hovering) return makeShapesFromUci(color, 'green', arrowUci(ctrl, hovering.uci));
+    if (hovering) return makeShapesFromUci(color, 'green', ctrl.arrowUci(hovering.uci));
     const hint = ctrl.practice.hinting();
     if (hint) {
-      if (hint.mode === 'move') return makeShapesFromUci(color, 'paleBlue', arrowUci(ctrl, hint.uci));
+      if (hint.mode === 'move') return makeShapesFromUci(color, 'paleBlue', ctrl.arrowUci(hint.uci));
       else
         return [
           {
@@ -143,16 +138,16 @@ export function compute(ctrl: AnalyseCtrl): DrawShape[] {
   }
   let badNode: TreeNode | undefined;
   if ((badNode = ctrl.retro?.showBadNode()) && badNode.uci) {
-    return makeShapesFromUci(color, 'paleRed', arrowUci(ctrl, badNode.uci), { lineWidth: 8 });
+    return makeShapesFromUci(color, 'paleRed', ctrl.arrowUci(badNode.uci), { lineWidth: 8 });
   }
   if (hovering?.fen === nFen)
-    shapes = shapes.concat(makeShapesFromUci(color, 'paleBlue', arrowUci(ctrl, hovering.uci)));
+    shapes = shapes.concat(makeShapesFromUci(color, 'paleBlue', ctrl.arrowUci(hovering.uci)));
   if (hovering?.uci) ctrl.fork.hover(hovering.uci);
 
   if (ctrl.isCevalAllowed() && ctrl.showBestMoveArrows() && ctrl.showEvaluation()) {
     if (nEval.best && isUci(nEval.best)) {
       // the best move was to be played from the previous position
-      const best = arrowUci(ctrl, nEval.best, ctrl.nodeList[ctrl.nodeList.length - 2]?.fen);
+      const best = ctrl.arrowUci(nEval.best, ctrl.nodeList[ctrl.nodeList.length - 2]?.fen);
       shapes = shapes.concat(makeShapesFromUci(rcolor, 'paleGreen', best));
     }
     if (!hovering && ctrl.ceval.search.multiPv) {
@@ -169,7 +164,7 @@ export function compute(ctrl: AnalyseCtrl): DrawShape[] {
           const shift = winningChances.povDiff(color, nCeval.pvs[0], pv);
           if (shift >= 0 && shift < 0.2) {
             shapes.push(
-              ...makeShapesFromUci(color, 'paleGrey', arrowUci(ctrl, pv.moves[0]), {
+              ...makeShapesFromUci(color, 'paleGrey', ctrl.arrowUci(pv.moves[0]), {
                 lineWidth: Math.round(12 - shift * 50), // 12 to 2
               }),
             );
@@ -188,7 +183,7 @@ export function compute(ctrl: AnalyseCtrl): DrawShape[] {
       const shift = winningChances.povDiff(rcolor, pv0, pv);
       if (shift >= 0 && shift < 0.2) {
         shapes = shapes.concat(
-          makeShapesFromUci(rcolor, 'paleRed', arrowUci(ctrl, pv.moves[0]), {
+          makeShapesFromUci(rcolor, 'paleRed', ctrl.arrowUci(pv.moves[0]), {
             lineWidth: Math.round(11 - shift * 45), // 11 to 2
           }),
         );
@@ -236,7 +231,7 @@ function hiliteVariations(ctrl: AnalyseCtrl, autoShapes: DrawShape[]) {
   const chap = ctrl.study?.data.chapter;
   const isGamebookEditor = chap?.gamebook && !ctrl.study?.gamebookPlay;
   for (const [i, node] of visible.entries()) {
-    const uci = arrowUci(ctrl, node.uci);
+    const uci = ctrl.arrowUci(node.uci);
     const existing = autoShapes.find(s => s.orig + s.dest === uci);
     if (existing) existing.modifiers = { hilite: i === ctrl.fork.selectedIndex ? 'white' : '#aaa' };
     else {
