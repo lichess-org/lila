@@ -1473,7 +1473,7 @@ interface I18n {
     tvForumBlogTeamsMessagingFriendsChallenges: string;
     /** UltraBullet, Bullet, Blitz, Rapid, Classical, Correspondence Chess */
     ultraBulletBulletBlitzRapidClassicalAndCorrespondenceChess: string;
-    /** Unlimited use */
+    /** Unlimited */
     unlimitedUse: string;
     /** We believe every chess player deserves the best, and so: */
     weBelieveEveryChessPlayerDeservesTheBest: string;
