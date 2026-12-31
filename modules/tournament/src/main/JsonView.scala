@@ -96,7 +96,6 @@ final class JsonView(
             "id" -> tour.id,
             "createdBy" -> tour.createdBy,
             "startsAt" -> isoDateTimeFormatter.print(tour.startsAt),
-            "system" -> "arena", // BC
             "fullName" -> tour.name(),
             "minutes" -> tour.minutes,
             "perf" -> tour.perfType,
@@ -287,7 +286,6 @@ final class JsonView(
         "id" -> game.id,
         "fen" -> chess.format.Fen.writeBoardAndColor(game.position),
         "orientation" -> game.naturalOrientation.name,
-        "color" -> game.naturalOrientation.name, // app BC https://github.com/lichess-org/lila/issues/7195
         "lastMove" -> (game.lastMoveKeys | ""),
         "white" -> ofPlayer(featured.white, game.player(chess.White)),
         "black" -> ofPlayer(featured.black, game.player(chess.Black))
@@ -573,16 +571,6 @@ object JsonView:
 
   private[tournament] given (using Translate): OWrites[PerfType] =
     OWrites: pt =>
-      Json
-        .obj("key" -> pt.key, "name" -> pt.trans)
-        .add("icon" -> mobileBcIcons.get(pt)) // mobile BC only
+      Json.obj("key" -> pt.key, "name" -> pt.trans)
 
   private[tournament] given Writes[TournamentStats] = Json.writes[TournamentStats]
-
-  private[tournament] val mobileBcIcons: Map[PerfType, String] = Map(
-    PerfType.UltraBullet -> "{",
-    PerfType.Bullet -> "T",
-    PerfType.Blitz -> ")",
-    PerfType.Rapid -> "#",
-    PerfType.Classical -> "+"
-  )

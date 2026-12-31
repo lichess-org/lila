@@ -43,7 +43,6 @@ final class ApiJsonView(lightUserApi: lila.core.user.LightUserApi, routeUrl: Rou
       .obj(
         "id" -> tour.id,
         "createdBy" -> tour.createdBy,
-        "system" -> "arena", // BC
         "minutes" -> tour.minutes,
         "clock" -> tour.clock,
         "rated" -> tour.rated,
@@ -60,7 +59,6 @@ final class ApiJsonView(lightUserApi: lila.core.user.LightUserApi, routeUrl: Rou
         "perf" -> perfJson(tour.perfType)
       )
       .add("secondsToStart", tour.secondsToStart.some.filter(_.nonZero))
-      .add("hasMaxRating", tour.conditions.maxRating.isDefined) // BC
       .add[Condition.RatingCondition]("maxRating", tour.conditions.maxRating)
       .add[Condition.RatingCondition]("minRating", tour.conditions.minRating)
       .add("minRatedGames", tour.conditions.nbRatedGame)
@@ -111,4 +109,3 @@ final class ApiJsonView(lightUserApi: lila.core.user.LightUserApi, routeUrl: Rou
         "name" -> p.trans,
         "position" -> { ~perfPositions.get(p): Int }
       )
-      .add("icon" -> mobileBcIcons.get(p)) // mobile BC only
