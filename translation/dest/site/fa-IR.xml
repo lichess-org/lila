@@ -817,7 +817,7 @@
   <string name="inKidModeTheLichessLogoGetsIconX">در حالت کودک، نماد لیچس نقشک %s را می‌گیرد، بنابراین می‌دانید کودکان‌تان در امانند.</string>
   <string name="askYourChessTeacherAboutLiftingKidMode">حسابتان مدیریت می‌شود. از آموزگار شطرنج‌تان درباره برداشتن حالت کودک بپرسید.</string>
   <string name="enableKidMode">فعال‌سازی حالت کودک</string>
-  <string name="disableKidMode">ازکاراندازی حالت کودک</string>
+  <string name="disableKidMode">نافعالیدنِ حالت کودک</string>
   <string name="security">امنیت</string>
   <string name="activeSessionsDescription">این فهرستی از اَفزاره‌ها و بَرک‌هایی است که به حساب‌تان وارد شده‌اند. در صورت مشاهده هرگونه فعالیت مشکوک، حتماً &lt;a href=\'%1$s\'&gt;نشانیِ رایانامهٔ پشتیبان‌تان بررسید&lt;/a&gt; و &lt;a href=\'%2$s\'&gt;گذرواژه‌تان را تغییر دهید&lt;/a&gt;.</string>
   <string name="sessions">جلسه</string>
@@ -1048,7 +1048,7 @@
   <string name="youCantStartNewGame">تا وقتی نوبتت است، نمی‌توانی بازیِ جدیدی را بیاغازی.</string>
   <string name="since">از وقتی که</string>
   <string name="until">تا وقتی که</string>
-  <string name="lichessDbExplanation">بازی‌های رسمی برگزاریده در لیچس</string>
+  <string name="lichessDbExplanation">بازی‌های رسمی برگزاریده در Lichess</string>
   <string name="switchSides">تعویض سمت</string>
   <string name="closingAccountWithdrawAppeal">با بستن حساب خود درخواست تجدید نظر خود را پس خواهید گرفت</string>
   <string name="ourEventTips">پیشنهادهای ما برای برگزاری رویدادها</string>

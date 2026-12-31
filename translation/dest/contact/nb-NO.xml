@@ -64,6 +64,7 @@
   <string name="falsePositives">Beklageligvis kan falske positiver forekomme.</string>
   <string name="ifLegit">Hvis klagen din blir godtatt, opphever vi utestengelsen så snart som mulig.</string>
   <string name="accountLost">Hvis det viser seg at du faktisk fikk maskinhjelp, selv om det bare skjedde én gang, er kontoen din dessverre tapt.</string>
+  <string name="admitMistakeForNewAccount">Hvis du ønsker å få lov til å opprette en ny konto, så kan du ikke benekte at du jukset. Innrøm heller det du har gjort, og vis at du skjønner at du ikke skulle ha gjort det.</string>
   <string name="otherRestriction">Annen restriksjon</string>
   <string name="collaboration">Samarbeid, jus, kommersielt</string>
   <string name="monetizing">Tjene penger på Lichess</string>
