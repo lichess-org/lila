@@ -1,4 +1,6 @@
-import { Picker } from 'emoji-mart';
+import type { EmojiMartData } from '@emoji-mart/data';
+import emojiData from '@emoji-mart/data/sets/15/native.json';
+import { Data, getEmojiDataFromNative, init, Picker } from 'emoji-mart';
 
 import { currentTheme } from 'lib/device';
 import { pubsub } from 'lib/pubsub';
@@ -13,18 +15,21 @@ export async function initModule(cfg: Config): Promise<void> {
   if (cfg.element.classList.contains('emoji-done')) return;
 
   const locale = getPickerLang();
-  const pickerLocaleData = locale !== 'en' ? (await localeLoaders[locale]()).default : undefined;
+  const [custom, translation] = await Promise.all([
+    getPickerEmojiData(),
+    locale === 'en' ? undefined : localeLoaders[locale](),
+  ]);
 
   const opts = {
     ...cfg,
     onClickOutside: cfg.close,
-    data: makeEmojiData,
-    categories: CATEGORIES.map(categ => categ[0]),
+    custom,
+    categories: CATEGORIES.map(([id]) => id),
     categoryIcons,
     previewEmoji: 'people.backhand-index-pointing-up',
     noResultsEmoji: 'smileys.crying-face',
     skinTonePosition: 'none',
-    i18n: pickerLocaleData,
+    i18n: translation?.default,
     locale,
     theme: currentTheme(),
     exceptEmojis: cfg.element.dataset.exceptEmojis?.split(' '),
@@ -34,6 +39,7 @@ export async function initModule(cfg: Config): Promise<void> {
   cfg.element.prepend(picker as unknown as HTMLElement);
   cfg.element.classList.add('emoji-done');
   $(cfg.element).find('em-emoji-picker').attr('trap-bypass', '1'); // disable mousetrap within the shadow DOM
+
   pubsub.on('theme', () => picker.update({ theme: currentTheme() }));
 }
 
@@ -43,38 +49,54 @@ function getPickerLang(): PickerLocale {
   return (lang === 'en' || lang in localeLoaders ? lang : 'en') as PickerLocale;
 }
 
-const makeEmojiData = async () => {
-  const res = await fetch(site.asset.url('flair/list.txt', { pathVersion: true }));
-  const text = await res.text();
-  const lines = text.split('\n').slice(0, -1);
-  return {
-    categories: CATEGORIES.map(([id, name]) => ({
-      id,
-      name,
-      emojis: lines.filter(line => line.startsWith(id)),
-    })),
-    emojis: Object.fromEntries(
-      lines.map(key => {
-        const [categ, name] = key.split('.');
-        return [
-          key,
-          {
-            id: key,
-            name,
-            keywords: [categ, ...name.split('-')],
-            skins: [
-              {
-                src: site.asset.flairSrc(key),
-              },
-            ],
-          },
-        ];
-      }),
-    ),
-  };
-};
+async function makePickerEmojiData() {
+  const url = site.asset.url('flair/list.txt', { pathVersion: true });
+  const response = await fetch(url);
+  const keys = (await response.text()).split(/\s+/).filter(Boolean);
+  const data: EmojiMartData = { ...emojiData, emojis: { ...emojiData.emojis } };
+  await init({ data });
 
-const CATEGORIES: [string, string][] = [
+  const customData = await Promise.all(
+    CATEGORIES.map(async ([id, name]) => {
+      const prefix = `${id}.`;
+      const emojis = await Promise.all(
+        keys
+          .filter(key => key.startsWith(prefix) && key.length > prefix.length)
+          .map(async key => {
+            const name = key.slice(prefix.length);
+            const words = name.split('-');
+            const native = await getEmojiDataFromNative(words.join(' '));
+
+            return {
+              id: key,
+              name,
+              keywords: [...new Set([id, ...words, ...(native?.keywords ?? [])])],
+              skins: [{ src: site.asset.flairSrc(key) }],
+            };
+          }),
+      );
+
+      return { id, name, icon: categoryIcons[id] ?? {}, emojis };
+    }),
+  );
+
+  data.emojis = {};
+  data.categories = [];
+  Data.originalCategories = customData;
+
+  return customData;
+}
+
+let pickerEmojiData: ReturnType<typeof makePickerEmojiData> | undefined;
+
+function getPickerEmojiData() {
+  return (pickerEmojiData ??= makePickerEmojiData().catch(error => {
+    pickerEmojiData = undefined;
+    throw error;
+  }));
+}
+
+const CATEGORIES = [
   ['smileys', 'Smileys'],
   ['people', 'People'],
   ['nature', 'Animals & Nature'],
@@ -85,7 +107,10 @@ const CATEGORIES: [string, string][] = [
   ['symbols', 'Symbols'],
 ];
 
-const categoryIcons = {
+type CategoryId = (typeof CATEGORIES)[number][0];
+type CategoryIcons = Partial<Record<CategoryId, { svg: string }>>;
+
+const categoryIcons: CategoryIcons = {
   smileys: {
     svg: $html`
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
