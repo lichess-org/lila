@@ -5,8 +5,6 @@ import play.api.libs.json.*
 import lila.common.Json.given
 import lila.core.config.RouteUrl
 import lila.core.i18n.Translate
-import lila.gathering.Condition
-import lila.gathering.ConditionHandlers.JSONHandlers.given
 import lila.gathering.GatheringJson.*
 import lila.rating.PerfType
 
@@ -43,7 +41,6 @@ final class ApiJsonView(lightUserApi: lila.core.user.LightUserApi, routeUrl: Rou
       .obj(
         "id" -> tour.id,
         "createdBy" -> tour.createdBy,
-        "system" -> "arena", // BC
         "minutes" -> tour.minutes,
         "clock" -> tour.clock,
         "rated" -> tour.rated,
@@ -59,12 +56,8 @@ final class ApiJsonView(lightUserApi: lila.core.user.LightUserApi, routeUrl: Rou
         "status" -> tour.status.id,
         "perf" -> perfJson(tour.perfType)
       )
+      .++(Json.toJsObject(tour.conditions))
       .add("secondsToStart", tour.secondsToStart.some.filter(_.nonZero))
-      .add("hasMaxRating", tour.conditions.maxRating.isDefined) // BC
-      .add[Condition.RatingCondition]("maxRating", tour.conditions.maxRating)
-      .add[Condition.RatingCondition]("minRating", tour.conditions.minRating)
-      .add("minRatedGames", tour.conditions.nbRatedGame)
-      .add("onlyTitled", tour.conditions.titled.isDefined)
       .add("teamMember", tour.singleTeamId)
       .add("private", tour.isPrivate)
       .add("position", tour.position.map(position))
@@ -109,4 +102,3 @@ final class ApiJsonView(lightUserApi: lila.core.user.LightUserApi, routeUrl: Rou
         "name" -> p.trans,
         "position" -> { ~perfPositions.get(p): Int }
       )
-      .add("icon" -> mobileBcIcons.get(p)) // mobile BC only

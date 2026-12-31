@@ -39,7 +39,7 @@ final class JsonView(
 )(using Executor, lila.core.i18n.Translator, PublicTitleOf)(using lightUserApi: LightUserApi):
 
   import JsonView.{ *, given }
-  import lila.gathering.ConditionHandlers.JSONHandlers.{ *, given }
+  import lila.gathering.ConditionHandlers.JSONHandlers.verdictsFor
 
   private given Ordering[TeamId] = stringOrdering
 
@@ -96,7 +96,6 @@ final class JsonView(
             "id" -> tour.id,
             "createdBy" -> tour.createdBy,
             "startsAt" -> isoDateTimeFormatter.print(tour.startsAt),
-            "system" -> "arena", // BC
             "fullName" -> tour.name(),
             "minutes" -> tour.minutes,
             "perf" -> tour.perfType,
@@ -104,6 +103,7 @@ final class JsonView(
             "variant" -> tour.variant.key,
             "rated" -> tour.rated
           )
+          .++(Json.toJsObject(tour.conditions))
           .add("spotlight" -> tour.spotlight)
           .add("berserkable" -> tour.berserkable)
           .add("noStreak" -> tour.noStreak)
@@ -128,12 +128,6 @@ final class JsonView(
           .add("description" -> withDescription.so(tour.description))
           .add("payouts" -> tour.payouts)
           .add("myUsername" -> me.map(_.username))
-          .add[Condition.RatingCondition]("minRating", tour.conditions.minRating)
-          .add[Condition.RatingCondition]("maxRating", tour.conditions.maxRating)
-          .add("minRatedGames", tour.conditions.nbRatedGame)
-          .add("botsAllowed", tour.conditions.allowsBots)
-          .add("minAccountAgeInDays", tour.conditions.accountAge.map(_.days))
-          .add("onlyTitled", tour.conditions.titled.isDefined)
           .add("teamMember", tour.singleTeamId)
           .add("allowList", withAllowList.so(tour.conditions.allowList).map(_.userIds))
           .add("reloadEndpoint" -> addReloadEndpoint.map: useLilaHttp =>
@@ -287,7 +281,6 @@ final class JsonView(
         "id" -> game.id,
         "fen" -> chess.format.Fen.writeBoardAndColor(game.position),
         "orientation" -> game.naturalOrientation.name,
-        "color" -> game.naturalOrientation.name, // app BC https://github.com/lichess-org/lila/issues/7195
         "lastMove" -> (game.lastMoveKeys | ""),
         "white" -> ofPlayer(featured.white, game.player(chess.White)),
         "black" -> ofPlayer(featured.black, game.player(chess.Black))
@@ -547,6 +540,17 @@ object JsonView:
             .add("team" -> p.team)
             .add("realName" -> getRealName(p.userId))
 
+  private[tournament] given OWrites[TournamentCondition.All] = OWrites: cond =>
+    import lila.gathering.ConditionHandlers.JSONHandlers.given
+    Json
+      .obj()
+      .add[Condition.RatingCondition]("maxRating", cond.maxRating)
+      .add[Condition.RatingCondition]("minRating", cond.minRating)
+      .add("minRatedGames", cond.nbRatedGame)
+      .add("botsAllowed", cond.allowsBots)
+      .add("minAccountAgeInDays", cond.accountAge.map(_.days))
+      .add("onlyTitled", cond.titled.isDefined)
+
   private[tournament] def sheetJson(streakFire: Boolean, withScores: Boolean)(s: arena.Sheet) =
     Json
       .obj()
@@ -573,16 +577,6 @@ object JsonView:
 
   private[tournament] given (using Translate): OWrites[PerfType] =
     OWrites: pt =>
-      Json
-        .obj("key" -> pt.key, "name" -> pt.trans)
-        .add("icon" -> mobileBcIcons.get(pt)) // mobile BC only
+      Json.obj("key" -> pt.key, "name" -> pt.trans)
 
   private[tournament] given Writes[TournamentStats] = Json.writes[TournamentStats]
-
-  private[tournament] val mobileBcIcons: Map[PerfType, String] = Map(
-    PerfType.UltraBullet -> "{",
-    PerfType.Bullet -> "T",
-    PerfType.Blitz -> ")",
-    PerfType.Rapid -> "#",
-    PerfType.Classical -> "+"
-  )
