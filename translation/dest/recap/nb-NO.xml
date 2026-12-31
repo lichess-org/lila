@@ -125,5 +125,6 @@
 	<string name="donateNoWorries">Det går helt fint! All støtte fra fellesskapet betyr mye for oss, også det at du bare er her.</string>
 	<string name="donateReplay">Se årsoppsummeringen min på nytt</string>
 	<string name="donateChangedMyMind">Jeg har ombestemt meg</string>
+	<string name="homepageTitle" comment="Title of the link to the recap on the homepage">Ditt Lichess-år</string>
 	<string name="recapReady" comment="%s is the year of the recap">Oppsummeringen din for %s er klar!</string>
 </resources>

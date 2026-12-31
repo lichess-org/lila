@@ -64,7 +64,7 @@
   <string name="dutchSystem">سیستم هلندی</string>
   <string name="FIDEHandbook">کتابچه فدراسیون جهانی شطرنج</string>
   <string name="pairingsA">با %1$s، اجرا با %2$s، مطابق با %3$s.</string>
-  <string name="moreRoundsThanPlayersQ">اگر در تورنمت راند ها بیشتر از بازیکنان شود چه اتفاقی میافتد؟</string>
+  <string name="moreRoundsThanPlayersQ">اگر دورهای مسابقات از بازیکنان بیشتر باشد، چه اتفاقی می‌افتد؟</string>
   <string name="moreRoundsThanPlayersA">هنگامی که تمام جفت های ممکن بازی شد، مسابقات به پایان می رسد و یک برنده اعلام می شود.</string>
   <string name="whyAreSwissTournamentsRestrictedToTeams">چرا مسابقاتِ سوئیسی محدود به تیم‌ها است؟</string>
   <string name="restrictedToTeamsA">مسابقات سوئیسی برای شطرنج برخط طراحی نشده‌اند. آنها به وقت‌شناسی، فداکاری و صبر بازیکنان نیاز دارند.

@@ -179,11 +179,13 @@
   <string name="drawByMutualAgreement">Remis ved overenskomst</string>
   <string name="fiftyMovesWithoutProgress">Femti trekk uten framgang</string>
   <string name="currentGames">Partier som spilles nå</string>
+  <string name="joined">Ble med</string>
   <string name="joinedX">Ble med %s</string>
   <plurals name="nbGames">
     <item quantity="one">%s parti</item>
     <item quantity="other">%s partier</item>
   </plurals>
+  <string name="xGamesXRated">%1$s (%2$s ratede)</string>
   <plurals name="ratingXOverYGames">
     <item quantity="one">%1$s-rating over %2$s parti</item>
     <item quantity="other">%1$s-rating over %2$s partier</item>
@@ -285,6 +287,7 @@
     <item quantity="other">%s nøtter</item>
   </plurals>
   <string name="gamesPlayed">partier spilt</string>
+  <string name="timeSpentPlaying">Tid brukt på å spille</string>
   <plurals name="nbGamesWithYou">
     <item quantity="one">%s partier mot deg</item>
     <item quantity="other">%s partier mot deg</item>
@@ -339,6 +342,10 @@
   <plurals name="nbRated">
     <item quantity="one">%s ratet</item>
     <item quantity="other">%s ratede</item>
+  </plurals>
+  <plurals name="nbRatedGames">
+    <item quantity="one">%s ratet parti</item>
+    <item quantity="other">%s ratede partier</item>
   </plurals>
   <plurals name="nbWins">
     <item quantity="one">%s seier</item>
@@ -716,6 +723,7 @@ Venner som spiller: %2$s</string>
   <string name="hostColorX">Vertsfarge: %s</string>
   <string name="yourPendingSimuls">Dine ventende simultaner</string>
   <string name="createdSimuls">Nylig opprettede simultaner</string>
+  <string name="newSimul">Ny simultan</string>
   <string name="signUpToHostOrJoinASimul">Registrer deg for å være vert for eller deltaker i en simultan</string>
   <string name="noSimulFound">Simultan ikke funnet</string>
   <string name="noSimulExplanation">Denne simultanoppvisningen eksisterer ikke.</string>
@@ -831,6 +839,7 @@ Venner som spiller: %2$s</string>
   <string name="quickPairing">Raskt parti</string>
   <string name="lobby">Lobby</string>
   <string name="anonymous">Anonym</string>
+  <string name="yourScoreLabel">Din poengsum</string>
   <string name="yourScore">Din poengsum: %s</string>
   <string name="language">Språk</string>
   <string name="allLanguages">Alle språk</string>
@@ -852,6 +861,8 @@ Venner som spiller: %2$s</string>
   <string name="hue">Fargetone</string>
   <string name="boardReset">Tilbake til standardfarger</string>
   <string name="pieceSet">Brikkesett</string>
+  <string name="showLess">Vis mindre</string>
+  <string name="showMore">Vis mer</string>
   <string name="embedInYourWebsite">Bygg inn på nettstedet ditt</string>
   <string name="usernameAlreadyUsed">Brukernavnet er allerede i bruk, prøv et annet et.</string>
   <string name="usernamePrefixInvalid">Det første tegnet i brukernavnet må være en bokstav.</string>

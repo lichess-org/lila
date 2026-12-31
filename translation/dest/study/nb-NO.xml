@@ -103,6 +103,10 @@
     <item quantity="one">Lim inn opptil %s parti som PGN-tekst her.</item>
     <item quantity="other">Lim inn partier som PGN-tekst her. Hvert parti blir et nytt kapittel. Studien kan ha opptil %s kapitler.</item>
   </plurals>
+  <plurals name="onlyFirstNbGamesCanBeImported">
+    <item quantity="one">Bare det første partiet kan importeres. Opprett en ny studie for å importere resten.</item>
+    <item quantity="other">Bare de første %s partiene kan importeres. Opprett en ny studie for å importere resten.</item>
+  </plurals>
   <string name="urlOfTheGame">URL for partiene, én pr. linje</string>
   <string name="createChapter">Opprett kapittel</string>
   <string name="createStudy">Opprett en studie</string>

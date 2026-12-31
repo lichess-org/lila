@@ -78,6 +78,11 @@ En prosentrangering på 3 % betyr for eksempel at du vanligvis ender blant de be
   <string name="rankAvg">Prosentrangering</string>
   <string name="tournamentWinners">Turneringsvinnere</string>
   <string name="tournamentShields">Turneringsskjold</string>
+  <string name="yearly">Årlig</string>
+  <string name="monthly">Månedlig</string>
+  <string name="weekly">Ukentlig</string>
+  <string name="daily">Daglig</string>
+  <string name="marathon">Maraton</string>
   <string name="onlyTitled">Kun spillere med sjakktittel</string>
   <string name="onlyTitledHelp">Krev en offisiell sjakktittel for å kunne bli med i turneringen</string>
   <string name="tournamentPairingsAreNowClosed">Turneringsparingene er nå lukket.</string>
