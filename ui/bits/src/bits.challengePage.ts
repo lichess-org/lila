@@ -29,7 +29,7 @@ export function initModule(opts: ChallengeOpts): void {
   function init() {
     if (!accepting)
       $('#challenge-redirect').each(function (this: HTMLAnchorElement) {
-        location.href = this.href;
+        location.replace(this.href);
       });
     $(selector)
       .find('form.accept')
