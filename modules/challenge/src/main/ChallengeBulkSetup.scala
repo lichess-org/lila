@@ -192,8 +192,9 @@ object ChallengeBulkSetup:
       pairedAt: Option[Instant] = None,
       fen: Option[Fen.Full] = None
   ):
-    def userSet = Set(games.flatMap(g => List(g.white, g.black)))
-    def collidesWith(other: ScheduledBulk) = {
+    def userSet = games.flatMap(g => List(g.white, g.black)).toSet
+    // players can have many correspondence games at once, but only one real-time game
+    def collidesWith(other: ScheduledBulk) = clock.isLeft && other.clock.isLeft && {
       pairAt == other.pairAt || startClocksAt.exists(other.startClocksAt.contains)
     } && userSet.exists(other.userSet.contains)
     def nonEmptyRules = rules.nonEmpty.option(rules)
