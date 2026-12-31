@@ -48,20 +48,33 @@ final class layout(helpers: Helpers, assetHelper: lila.web.ui.AssetFullHelper)(
   def allNotifications(challenges: Int, notifs: Int)(using Translate) =
     val challengeTitle = trans.challenge.challengesX.txt(challenges)
     val notifTitle = trans.site.notificationsX.txt(notifs)
-    spaceless:
-      s"""
-<div>
-  <button id="challenge-toggle" class="toggle link" type="button">
-    <span title="$challengeTitle" role="status" aria-label="$challengeTitle" class="data-count" data-count="$challenges" data-icon="${Icon.Swords}"></span>
-  </button>
-  <div id="challenge-app" class="dropdown"></div>
-</div>
-<div>
-  <button id="notify-toggle" class="toggle link" type="button">
-    <span title="$notifTitle" role="status" aria-label="$notifTitle" class="data-count" data-count="$notifs" data-icon="${Icon.BellOutline}"></span>
-  </button>
-  <div id="notify-app" class="dropdown"></div>
-</div>"""
+    frag(
+      div(
+        button(id := "challenge-toggle", cls := "toggle link", tpe := "button")(
+          span(
+            title := challengeTitle,
+            role := "status",
+            aria.label := challengeTitle,
+            cls := "data-count",
+            dataCount := challenges.toString,
+            dataIcon := Icon.Swords
+          )
+        ),
+        div(id := "challenge-app", cls := "dropdown")
+      ),
+      div(
+        button(id := "notify-toggle", cls := "toggle link", tpe := "button")(
+          span(
+            title := notifTitle,
+            role := "status",
+            aria.label := notifTitle,
+            cls := "data-count",
+            dataCount := notifs.toString
+          )(icons.`bell-outline`.svg)
+        ),
+        div(id := "notify-app", cls := "dropdown")
+      )
+    )
 
   private def friendBox(using Translate) =
     val titleTxt = trans.site.friends.txt()
@@ -70,14 +83,13 @@ final class layout(helpers: Helpers, assetHelper: lila.web.ui.AssetFullHelper)(
         tpe := "button",
         cls := "friend_box_button toggle link",
         title := titleTxt,
-        aria.label := titleTxt,
-        dataIcon := Icon.Friends
-      )
+        aria.label := titleTxt
+      )(icons.friends.svg)
 
   def clinput(using ctx: Context) =
     val label = trans.search.search.txt()
     div(id := "clinput")(
-      a(cls := "link", dataIcon := Icon.Search),
+      a(cls := "link")(icons.search.svg),
       input(
         spellcheck := "false",
         autocomplete := ctx.blind.toString,

@@ -44,11 +44,6 @@ object BSONHandlers:
   private[game] given checkCountWriter: BSONWriter[CheckCount] with
     def writeTry(cc: CheckCount) = Success(BSONArray(cc.white, cc.black))
 
-  given statusHandler: BSONHandler[Status] = tryHandler[Status](
-    { case BSONInteger(v) => Status(v).toTry(s"No such status: $v") },
-    x => BSONInteger(x.id)
-  )
-
   private[game] given BSONHandler[UnmovedRooks] = tryHandler[UnmovedRooks](
     { case bin: BSONBinary => byteArrayHandler.readTry(bin).map(BinaryFormat.unmovedRooks.read) },
     x => byteArrayHandler.writeTry(BinaryFormat.unmovedRooks.write(x)).get

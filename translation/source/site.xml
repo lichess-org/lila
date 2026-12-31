@@ -217,7 +217,6 @@
   <string name="variantsDescription">More ways to play</string>
   <string name="timeControl">Time control</string>
   <string name="realTime">Real time</string>
-  <string name="correspondence">Correspondence</string>
   <string name="daysPerTurn">Days per turn</string>
   <string name="oneDay">One day</string>
   <plurals name="nbSeconds">
@@ -954,10 +953,13 @@ Friends playing: %2$s</string>
   <string name="searchOrStartNewDiscussion">Search or start new conversation</string>
   <string name="edit">Edit</string>
   <string name="ultraBullet" comment="Probably best left untranslated. Leave it as 'UltraBullet' unless your language has a better word for it.">UltraBullet</string>
+  <string name="hyperBullet" comment="A very fast time control used by some arena tournaments, faster than Bullet. Games count towards the Bullet rating, so if possible use your translation of 'Bullet' as part of the word. You may keep it as HyperBullet if that is common in your language.">HyperBullet</string>
   <string name="bullet" comment="Probably best left untranslated. Leave it as 'Bullet' unless your language has a better word for it.">Bullet</string>
+  <string name="superBlitz" comment="A fast time control used by some arena tournaments, between Blitz and Bullet. Games count towards the Blitz rating, so if possible use your translation of 'Blitz' as part of the word. You may keep it as SuperBlitz if that is common in your language.">SuperBlitz</string>
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Blitz</string>
   <string name="rapid">Rapid</string>
   <string name="classical">Classical</string>
+  <string name="correspondence">Correspondence</string>
   <string name="ultraBulletDesc">Insanely fast games: less than 30 seconds</string>
   <string name="bulletDesc">Very fast games: less than 3 minutes</string>
   <string name="blitzDesc">Fast games: 3 to 8 minutes</string>

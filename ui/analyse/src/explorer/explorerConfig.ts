@@ -226,6 +226,7 @@ const radioButton =
     h(
       'button',
       {
+        key: String(v),
         attrs: { 'aria-pressed': `${storage().includes(v)}`, title: ucfirst(String(v)) },
         hook: bind('click', _ => ctrl.toggleMany(storage)(v), ctrl.root.redraw),
       },

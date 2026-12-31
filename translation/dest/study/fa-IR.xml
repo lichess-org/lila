@@ -9,7 +9,7 @@
   <string name="whatAreStudies">مطالعه‌ها چه هستند؟</string>
   <string name="allStudies">همه مطالعه‌ها</string>
   <string name="studiesCreatedByX">مطالعه‌هایی که %s ساخته است</string>
-  <string name="noneYet">هیچکدام تا به حال.</string>
+  <string name="noneYet">هنوز، هیچ.</string>
   <string name="hot">داغ</string>
   <string name="dateAddedNewest">تاریخ افزوده شدن (نوترین)</string>
   <string name="dateAddedOldest">تاریخ افزوده شدن (کهنه‌ترین)</string>
@@ -116,7 +116,7 @@
   <string name="unlisted">فهرست‌نشده</string>
   <string name="inviteOnly">فقط توسط دعوتنامه</string>
   <string name="allowCloning">اجازه همسانِش</string>
-  <string name="nobody">هیچ کس</string>
+  <string name="nobody">هیچکس</string>
   <string name="onlyMe">تنها من</string>
   <string name="contributors">مشارکت‌گران</string>
   <string name="members">اعضا</string>

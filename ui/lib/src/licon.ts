@@ -98,7 +98,6 @@ export const licon = {
   Eye: '' as const, // e054
   Power: '' as const, // e055
   Download: '' as const, // e056
-  Search: '' as const, // e057
   Forward: '' as const, // e058
   UltraBullet: '' as const, // e059
   Storm: '' as const, // e05a
@@ -115,7 +114,6 @@ export const licon = {
   Crazyhouse: '' as const, // e066
   Tshirt: '' as const, // e067
   RadioTower: '' as const, // e069
-  BellOutline: '' as const, // e06a
   Disc: '' as const, // e06b
   Wings: '' as const, // e06c
   DiscOutline: '' as const, // e06d
@@ -133,7 +131,6 @@ export const licon = {
   Logo: '' as const, // e07a
   Switch: '' as const, // e07b
   Cpu: '' as const, // e07e
-  Friends: '' as const, // e080
 };
 
 export type Licon = typeof licon;

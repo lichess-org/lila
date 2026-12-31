@@ -79,6 +79,7 @@ export function addDomHandlers() {
       }
       return false;
     })
+    .on('click', '.mselect__toggle', blurIfPrimaryClick)
     .on('change', '.mselect__toggle--mask', function (this: HTMLInputElement) {
       const mselectMask = document.querySelector<HTMLLabelElement>('.mselect__fullscreen-mask');
       const active = this.checked

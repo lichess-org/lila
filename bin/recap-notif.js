@@ -8,6 +8,9 @@ const activityDayThousand = 6;
 const batchSize = 500;
 const createdSince = new Date(2010, 0, 1);
 const dry = false;
+const followup = process.argv.includes('--followup');
+
+console.log(`Recap notification script for ${year}, followup: ${followup}, dry: ${dry}`);
 
 const oauthToken = process.env.OAUTH_TOKEN;
 if (!dry && !oauthToken) {
@@ -46,7 +49,12 @@ let lastPrinted = 0;
 let hasRecap = new Set();
 async function reloadHasRecap() {
   console.log('Loading existing recaps...');
-  const ids = await colls.recap_report.distinct('_id');
+  // not distinct, which fails above 16MB of ids
+  const ids = await colls.recap_report
+    .find({}, { projection: { _id: 1 } })
+    .hint({ _id: 1 }) // only read the index, not the documents
+    .map(r => r._id)
+    .toArray();
   hasRecap = new Set(ids);
   console.log('Loaded ' + hasRecap.size + ' recaps');
 }
@@ -187,7 +195,60 @@ async function sendToRandomOfflinePlayers() {
   await process(); // flush the generator
 }
 
-await sendToRandomOfflinePlayers();
+// Updates the existing notification of users who didn't open their recap.
+// The `followup` field ensures that each user gets at most one, so it's safe to stop and run again.
+async function sendFollowups() {
+  const delay = 100;
+  const processBatch = async batch => {
+    countAll += batch.length;
+    const reachable = new Set(
+      await colls.user4.distinct('_id', {
+        _id: { $in: batch.map(n => n.notifies).filter(id => !hasRecap.has(id)) },
+        enabled: true,
+        marks: { $nin: ['boost', 'engine'] },
+        seenAt: { $lt: new Date(Date.now() - 1000 * 60 * 20) }, // avoid the lila notif cache!
+      }),
+    );
+    const notifs = batch.filter(n => reachable.has(n.notifies));
+    const unreadIds = notifs.filter(n => !n.read).map(n => n.notifies);
+    const pushIds = await hasPushDevice(unreadIds);
+    const now = new Date();
+    if (!dry)
+      await colls.notifyPri.updateMany(
+        { _id: { $in: notifs.map(n => n._id) }, followup: { $exists: false } },
+        [{ $set: { read: false, createdAt: now, followup: { at: now, wasRead: '$read' } } }],
+      );
+    for (const _id of unreadIds.filter(id => pushIds.has(id))) {
+      push({ _id }).catch(console.error);
+      await sleep(delay);
+    }
+    await sleep(delay * notifs.length);
+    countSent += notifs.length;
+    console.log(`S:${countSent},P:${countPush} / ${countAll} (d:${delay})`);
+  };
+
+  const cursor = colls.notify
+    .find({
+      // uses the createdAt index, and excludes the notifications we update along the way
+      createdAt: { $gte: new Date(year, 11, 1), $lt: new Date(Date.now() - 1000 * 60 * 60 * 24 * 7) },
+      'content.type': 'recap',
+      'content.year': year,
+      followup: { $exists: false },
+    })
+    .batchSize(batchSize);
+  let batch = [];
+  for await (const notif of cursor) {
+    batch.push(notif);
+    if (batch.length >= batchSize) {
+      await processBatch(batch);
+      batch = [];
+    }
+  }
+  if (batch.length) await processBatch(batch);
+}
+
+if (followup) await sendFollowups();
+else await sendToRandomOfflinePlayers();
 
 console.log('Dry : ' + dry);
 console.log('Scan: ' + countAll);

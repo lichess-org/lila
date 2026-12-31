@@ -294,6 +294,8 @@
       text-align: center;
       color: $c-over;
       margin: 3px 0 1px 0;
+      white-space: normal;
+      overflow-wrap: anywhere;
     }
 
     .menu {

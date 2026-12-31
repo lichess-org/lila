@@ -106,7 +106,6 @@ object Icon:
   val Eye: Icon = "" // e054
   val Power: Icon = "" // e055
   val Download: Icon = "" // e056
-  val Search: Icon = "" // e057
   val Forward: Icon = "" // e058
   val UltraBullet: Icon = "" // e059
   val Storm: Icon = "" // e05a
@@ -123,7 +122,6 @@ object Icon:
   val Crazyhouse: Icon = "" // e066
   val Tshirt: Icon = "" // e067
   val RadioTower: Icon = "" // e069
-  val BellOutline: Icon = "" // e06a
   val Disc: Icon = "" // e06b
   val Wings: Icon = "" // e06c
   val DiscOutline: Icon = "" // e06d
@@ -141,4 +139,3 @@ object Icon:
   val Logo: Icon = "" // e07a
   val Switch: Icon = "" // e07b
   val Cpu: Icon = "" // e07e
-  val Friends: Icon = "" // e080

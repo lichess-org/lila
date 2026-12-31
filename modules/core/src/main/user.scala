@@ -85,7 +85,7 @@ object user:
     def isBot = title.contains(PlayerTitle.BOT)
     def noBot = !isBot
 
-    def rankable = enabled.yes && noBot && !marks.rankban
+    def rankable = enabled.yes && noBot && !lame && !marks.rankban
 
     def withPerf(perf: Perf): WithPerf = WithPerf(this, perf)
 

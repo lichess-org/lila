@@ -263,13 +263,26 @@
       }
     }
 
+    td {
+      svg {
+        font-size: 1.2em;
+        vertical-align: middle;
+      }
+    }
+
     th {
       vertical-align: bottom;
       color: $c-font-dim;
 
-      icon {
+      icon,
+      svg {
         font-size: 2em;
         display: block;
+        margin-inline: auto;
+      }
+
+      svg {
+        margin-top: 0.3em;
       }
     }
   }

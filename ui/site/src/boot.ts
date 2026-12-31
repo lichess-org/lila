@@ -36,16 +36,13 @@ export function boot() {
     renderLocalizedTimestamps();
     pubsub.on('content-loaded', toggleBoxInit);
   });
+
   requestIdleCallbackSafe(() => {
     const friendsEl = document.getElementById('friend_box');
     if (friendsEl) new OnlineFriends(friendsEl);
 
     const chatMembers = document.querySelector<HTMLElement>('.chat__members');
     if (chatMembers) watchers(chatMembers);
-
-    $('.subnav__inner').each(function (this: HTMLElement) {
-      scrollToInnerSelector(this, '.active', true);
-    });
 
     powertip.watchMouse();
 
@@ -113,6 +110,7 @@ export function boot() {
     if (typeof mql.addEventListener === 'function')
       mql.addEventListener('change', e => applySystemThemeClasses(e.matches));
 
+    setupSubnav();
     upgradeNag();
     mirrorCheck();
     playerCounter();
@@ -139,4 +137,27 @@ function playerCounter() {
       if (once('playerCounter', { hours: 3 })) xhr.textRaw('/player-count', { method: 'post' });
     }, 1500);
   });
+}
+
+function setupSubnav() {
+  const smallViewportMediaQuery = window.matchMedia('(max-width: 799.29px)');
+  const subnavs = document.querySelectorAll<HTMLElement>('.subnav__inner');
+
+  function scrollSubnavWithWheel(this: HTMLElement, e: WheelEvent) {
+    if (e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+    e.preventDefault();
+    this.scrollLeft += e.deltaY;
+  }
+
+  function updateSubnavWheelListeners() {
+    subnavs.forEach(subnav => {
+      if (smallViewportMediaQuery.matches)
+        subnav.addEventListener('wheel', scrollSubnavWithWheel, { passive: false });
+      else subnav.removeEventListener('wheel', scrollSubnavWithWheel);
+    });
+  }
+
+  subnavs.forEach(subnav => scrollToInnerSelector(subnav, '.active', true));
+  updateSubnavWheelListeners();
+  smallViewportMediaQuery.addEventListener('change', updateSubnavWheelListeners);
 }

@@ -3,7 +3,7 @@
 
   cursor: default;
   grid-area: tools;
-  align-self: center;
+  align-self: start;
 
   button,
   .button,
@@ -28,8 +28,14 @@
     margin: 0.5rem 0;
   }
 
+  @media (min-width: at-least($x-small)) {
+    > :first-child {
+      margin-top: 0;
+    }
+  }
+
   .ceval {
-    padding: 3px;
+    padding-bottom: 3px;
 
     .settings-gear {
       margin-block: -3px;
@@ -152,13 +158,18 @@
 
     z-index: $z-mz-menu-4;
 
-    &,
     .ceval {
-      @extend %box-radius;
+      @extend %box-radius-force;
+
+      &:not(:last-child) {
+        @extend %box-radius-top;
+      }
     }
 
     .pv_box {
       @extend %box-radius-bottom;
+
+      overflow: hidden;
     }
   }
 }

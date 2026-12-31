@@ -43,6 +43,14 @@
     @extend %top-icon;
   }
 
+  svg {
+    width: 1.2em;
+    height: 1.2em;
+    vertical-align: middle;
+    opacity: 0.9;
+    margin-top: -3px; // TODO(simek): remove after converting all icons to SVG
+  }
+
   .initiating {
     @extend %flex-center-center;
 

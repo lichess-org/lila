@@ -153,7 +153,7 @@ final class OpeningUi(helpers: Helpers, bits: OpeningBits, wiki: WikiUi):
         autocomplete := "off",
         spellcheck := "false"
       ),
-      submitButton(cls := "button", dataIcon := Icon.Search)
+      submitButton(cls := "button")(icons.search.svg)
     )
 
   def resultsList(results: List[OpeningSearchResult]) =

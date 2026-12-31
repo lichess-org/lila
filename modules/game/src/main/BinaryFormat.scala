@@ -30,8 +30,11 @@ object BinaryFormat:
       ByteArray(ClockEncoder.encode(Centis.raw(timesToWrite).to(Array), start.centis))
 
     def readSide(start: Centis, ba: ByteArray, flagged: Boolean) =
-      val decoded: Vector[Centis] =
-        Centis.from(ClockEncoder.decode(ba.value, start.centis).to(Vector))
+      val decoded: Vector[Centis] = Centis.from:
+        ClockEncoder
+          .decode(ba.value, start.centis)
+          .valueOr(e => sys.error(e.message))
+          .to(Vector)
       if flagged then decoded :+ Centis(0) else decoded
 
     def read(start: Centis, bw: ByteArray, bb: ByteArray, flagged: Option[Color]) =

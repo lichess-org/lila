@@ -237,7 +237,7 @@ final class AccountPref(helpers: Helpers, helper: PrefHelper, bits: AccountUi):
                 thead(
                   tr(
                     th,
-                    th(trp.notifyBell(), iconTag(Icon.BellOutline)),
+                    th(trp.notifyBell(), icons.`bell-outline`.svg),
                     th(trp.notifyPush(), iconTag(Icon.PhoneMobile))
                   )
                 ),
@@ -288,7 +288,7 @@ final class AccountPref(helpers: Helpers, helper: PrefHelper, bits: AccountUi):
                 form3.hidden(name, "true"),
                 filterName match
                   case "challenge" => iconTag(Icon.Swords)
-                  case "privateMessage" => iconTag(Icon.BellOutline)
+                  case "privateMessage" => icons.`bell-outline`.svg
                   case _ => emptyFrag
               )
           )

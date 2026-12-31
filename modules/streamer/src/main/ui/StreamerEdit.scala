@@ -41,15 +41,17 @@ final class StreamerEdit(helpers: Helpers, bits: StreamerBits):
               val requested = s.streamer.approval.requested
               val declined = s.streamer.approval.reason.nonEmpty
               val (clas, icon) = (granted, requested, declined) match
-                case (true, true, _) => ("status is-green", Icon.Search)
-                case (true, false, _) => ("status is-green", Icon.Checkmark)
-                case (false, true, _) => ("status is-gold", Icon.CautionTriangle)
-                case (false, false, true) => ("status is-red", Icon.X)
-                case (false, false, false) => ("status is", Icon.InfoCircle)
+                case (true, true, _) => ("status is-green", none)
+                case (true, false, _) => ("status is-green", Icon.Checkmark.some)
+                case (false, true, _) => ("status is-gold", Icon.CautionTriangle.some)
+                case (false, false, true) => ("status is-red", Icon.X.some)
+                case (false, false, false) => ("status is", Icon.InfoCircle.some)
+              val isSearchIcon = granted && requested
               frag(
                 (ctx.is(s.user) && s.streamer.listed.value)
                   .option(
                     div(cls := clas, dataIcon := icon)(
+                      isSearchIcon.option(icons.search.svg(cls := "status-icon")),
                       if granted then
                         frag(
                           if requested then "Changes are under review." else trs.approved(),

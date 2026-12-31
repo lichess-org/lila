@@ -264,7 +264,7 @@
   <string name="emailConfirmHelp">کمک با تائید رایانامه</string>
   <string name="emailConfirmNotReceived">آیا رایانامهٔ تاییدتان را پس از نام‌نویسی دریافت نکردید؟</string>
   <string name="whatSignupUsername">از چه نام کاربری برای ثبت نام استفاده کردید؟</string>
-  <string name="usernameNotFound">ما هیچ کابری با این نام نیافتیم: %s.</string>
+  <string name="usernameNotFound">نتوانستیم کاربری با این نام بیابیم: %s.</string>
   <string name="usernameCanBeUsedForNewAccount">شما می‌توانید از این نام کاربری برای ایجاد حسابی جدید ببَهرید</string>
   <string name="emailSent">ما رایانامه‌ای به %s فرستاده‌ایم.</string>
   <string name="emailCanTakeSomeTime">ممکن است کمی طول بکشد تا برسد.</string>
@@ -637,7 +637,7 @@
   <string name="letOtherPlayersChallengeYou">اجازه دهید بازیکنان دیگر به شما پیشنهاد بازی دهند</string>
   <string name="letOtherPlayersInviteYouToStudy">بگذارید دیگر بازیکنان، شما را به مطالعه دعوت کنند</string>
   <string name="sound">صدا</string>
-  <string name="none">هیچ کدام</string>
+  <string name="none">هیچیک</string>
   <string name="fast">سریع</string>
   <string name="normal">متوسط</string>
   <string name="slow">آرام</string>
@@ -808,7 +808,7 @@
   <string name="letOtherPlayersMessageYou">ارسال پیام توسط بقیه به شما</string>
   <string name="receiveForumNotifications">دریافت اعلان هنگام نامبَری در انجمن</string>
   <string name="shareYourInsightsData">اشتراک گذاشتن داده های شما</string>
-  <string name="withNobody">هیچکس</string>
+  <string name="withNobody">با هیچکس</string>
   <string name="withFriends">با دوستان</string>
   <string name="withEverybody">با همه</string>
   <string name="kidMode">حالت کودک</string>
@@ -910,8 +910,8 @@
   <string name="tryAnotherMoveForBlack">حرکت دیگری را برای سیاه بیابید</string>
   <string name="solution">راه‌حل</string>
   <string name="waitingForAnalysis">در انتظار تحلیل</string>
-  <string name="noMistakesFoundForWhite">هیچی اشتباهی از سفید یافت نشد</string>
-  <string name="noMistakesFoundForBlack">هیچی اشتباهی از سیاه یافت نشد</string>
+  <string name="noMistakesFoundForWhite">هیچ اشتباهی از سفید یافت نشد</string>
+  <string name="noMistakesFoundForBlack">هیچ اشتباهی از سیاه یافت نشد</string>
   <string name="doneReviewingWhiteMistakes">اشتباهات سفید بررسی شد</string>
   <string name="doneReviewingBlackMistakes">اشتباهات سیاه بررسی شد.</string>
   <string name="doItAgain">دوباره</string>

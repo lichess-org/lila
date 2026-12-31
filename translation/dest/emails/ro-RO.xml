@@ -7,6 +7,11 @@
   <string name="passwordReset_subject">Resetați-vă parola pe lichess.org, %s</string>
   <string name="passwordReset_intro">Am primit o cerere de resetare a parolei pentru contul dvs.</string>
   <string name="passwordReset_clickOrIgnore">Dacă dvs. ați realizat cererea, dați clic pe adresa de mai jos. Dacă nu, puteți ignora acest email.</string>
+  <plurals name="passwordReset_linkExpires">
+    <item quantity="one">Acest link expiră după %s minut.</item>
+    <item quantity="few">Acest link expiră după %s minute.</item>
+    <item quantity="other">Acest link expiră după %s minute.</item>
+  </plurals>
   <string name="emailChange_subject">Confirmați noua adresă de e-mail, %s</string>
   <string name="emailChange_intro">Ați cerut schimbarea adresei de email a contului dvs.</string>
   <string name="emailChange_click">Pentru a confirma accesul la acest email, vă rugăm să dați clic pe linkul de mai jos:</string>

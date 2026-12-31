@@ -78,7 +78,7 @@
   <string name="checkInOneIntro">Убы покласти шах, атакуйте короля противника. Ун буде мусіти щитити го!</string>
   <string name="checkInOneGoal">Нападіт на чужого короля за єден ход!</string>
   <string name="checkInOneComplete">Ґратулації! Вы поклали шах свому противнику, заставши його щитити свого короля!</string>
-  <string name="outOfCheck">Выход из шаха</string>
+  <string name="outOfCheck">Вуход из шаха</string>
   <string name="defendYourKing">Защитіт свого короля</string>
   <string name="outOfCheckIntro">Вам поклали шах! Вы мусите утікнути вадь заблоковати атаку.</string>
   <string name="escapeWithTheKing">Утікніт корольом!</string>

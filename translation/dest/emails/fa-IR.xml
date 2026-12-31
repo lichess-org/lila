@@ -7,6 +7,10 @@
   <string name="passwordReset_subject">%s، رمز عبور خود در lichess.org را دوباره تعریف نمایید.</string>
   <string name="passwordReset_intro">ما یک درخواست برای تغییر رمز عبور حساب کاربری شما دریافت کرده ایم.</string>
   <string name="passwordReset_clickOrIgnore">اگر شما درخواست داده اید، بر روی لینک زیر کلیک کنید. اگر نه، میتوانید این ایمیل را نادیده بگیرید.</string>
+  <plurals name="passwordReset_linkExpires">
+    <item quantity="one">این پیوند پس از %s دقیقه منقضی می‌شود.</item>
+    <item quantity="other">این پیوند پس از %s دقیقه منقضی می‌شود.</item>
+  </plurals>
   <string name="emailChange_subject">آدرس ایمیل جدید خود را تایید کنید، %s</string>
   <string name="emailChange_intro">شما درخواست داده اید که آدرس ایمیل خود را تغییر دهید.</string>
   <string name="emailChange_click">برای تایید اینکه شما به این رایانامه دسترسی دارید، لطفا روی پیوندِ زیر بِتِلیکید:</string>

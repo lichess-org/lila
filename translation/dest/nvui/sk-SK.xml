@@ -52,6 +52,7 @@
   <string name="invalidMove">Nemožný ťah</string>
   <string name="premoveCancelled">Predťah zrušený</string>
   <string name="premoveRecorded">Predťah zaznamenaný: %s. Stlačte enter pre jeho zrušenie</string>
+  <string name="pockets" comment="Crazyhouse pockets">Vrecká</string>
   <string name="copyToClipboard">Kopírovať %s do schránky</string>
   <string name="copiedToClipboard">%s skopírované do schránky</string>
   <string name="pgnAndFen">PGN a FEN</string>

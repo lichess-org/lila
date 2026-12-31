@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="community">Komunita</string>
+  <string name="best">Najlepšie</string>
+  <string name="all">Všetky</string>
   <string name="byMonth">Poda mesiaca</string>
   <string name="byTopic">Podľa témy</string>
   <string name="byLichess">Lichess-om</string>
@@ -50,6 +52,7 @@
   <string name="noPostsInThisBlogYet">V tomto blogu zatiaľ nie sú žiadne príspevky.</string>
   <string name="noDrafts">Žiadne koncepty na zobrazenie.</string>
   <string name="latestBlogPosts">Najnovšie príspevky na blogu</string>
+  <string name="recentPosts">Nedávne príspevky</string>
   <plurals name="viewAllNbPosts">
     <item quantity="one">Prezrieť jeden príspevok</item>
     <item quantity="few">Prezrieť %s príspevky</item>
@@ -60,9 +63,22 @@
   <string name="imageCredit">Vlastník obrázka</string>
   <string name="deleteBlog">Definitívne vymazať tento blogový príspevok</string>
   <string name="selectPostTopics">Zvoľte témy o ktorých je Váš príspevok</string>
+  <string name="topicChess">Šach</string>
+  <string name="topicPuzzle">Hlavolam</string>
+  <string name="topicTactics">Taktiky</string>
+  <string name="topicStrategy">Stratégia</string>
+  <string name="topicChessEngine">Šachový engine</string>
+  <string name="topicChessBot">Šachový bot</string>
+  <string name="topicChessPersonalities">Šachové osobnosti</string>
+  <string name="topicOverTheBoard">Ponad šachovnicou</string>
+  <string name="topicSoftwareDevelopment">Vývoj softvéru</string>
+  <string name="topicOffTopic">Mimo témy</string>
+  <string name="topicPosts">%s príspevkov</string>
+  <string name="etiquette">Etiketa</string>
   <string name="safeAndRespectfulContent">Prosím, dbajte na to aby vaše príspevky neboli pohoršujúce a rešpektovali ostatných. Nekopírujte príspevky niekoho iného.</string>
   <string name="inappropriateContentAccountClosed">Akýkoľvek nevhodný obsah môže mať za následok zrušenie Vášho účtu.</string>
   <string name="blogTips">Naše jednoduché tipy ako písať skvelé blogové príspevky</string>
   <string name="discussThisBlogPostInTheForum">Diskutovať o tomto príspevku na fóre</string>
+  <string name="youMayAlsoLike">Môže sa vám tiež páčiť</string>
   <string name="youBlockedByBlogAuthor">Autor blogu Vás zablokoval.</string>
 </resources>

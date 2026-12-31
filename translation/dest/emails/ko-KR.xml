@@ -7,6 +7,9 @@
   <string name="passwordReset_subject">%s님, lichess.org 비밀번호를 재설정하십시오.</string>
   <string name="passwordReset_intro">귀하의 계정의 비밀번호 재설정 요청을 받았습니다.</string>
   <string name="passwordReset_clickOrIgnore">만약 요청을 하셨으면 아래 링크를 클릭하십시오. 요청하지 않으셨다면 이 이메일을 무시하셔도 됩니다.</string>
+  <plurals name="passwordReset_linkExpires">
+    <item quantity="other">이 링크는 %s분 후에 만료됩니다.</item>
+  </plurals>
   <string name="emailChange_subject">%s님, 새 이메일 주소를 확인하십시오.</string>
   <string name="emailChange_intro">귀하의 이메일 주소를 변경하려 했습니다.</string>
   <string name="emailChange_click">확인을 위하여 아래 링크를 클릭해 주십시오.</string>

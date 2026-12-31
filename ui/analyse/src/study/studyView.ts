@@ -93,12 +93,15 @@ export function studySideNodes(ctrl: StudyCtrl, withSearch: boolean): LooseVNode
     chaptersTab,
     ctrl.members.size() > 0 && makeTab('members', i18n.study.nbMembers(ctrl.members.size())),
     withSearch &&
-      hl('button.search.narrow', {
-        attrs: { ...dataIcon(licon.Search) },
-        on: {
-          click: ctrl.search.open,
+      hl(
+        'button.search.narrow',
+        {
+          on: {
+            click: ctrl.search.open,
+          },
         },
-      }),
+        svgIcon('search'),
+      ),
     ctrl.members.isOwner() &&
       hl('button.more.narrow', {
         attrs: { ...dataIcon(licon.Hamburger), title: i18n.study.editStudy },
