@@ -99,7 +99,7 @@ export default class GamebookPlayCtrl {
 
   solution = () => {
     this.root.chessground.setShapes(
-      makeShapesFromUci(this.root.turnColor(), 'green', this.root.node.children[0].uci),
+      makeShapesFromUci(this.root.turnColor(), 'green', this.root.arrowUci(this.root.node.children[0].uci)),
     );
   };
 

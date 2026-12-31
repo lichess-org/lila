@@ -26,6 +26,7 @@ import { ChatCtrl } from 'lib/chat/chatCtrl';
 import { displayColumns } from 'lib/device';
 import { playable, fenToEpd, validUci, finished } from 'lib/game';
 import { plyColor } from 'lib/game/chess';
+import { kingCastleUci } from 'lib/game/kingCastleUci';
 import type { PromotionCtrl } from 'lib/game/promotion';
 import { pubsub } from 'lib/pubsub';
 import { storedBooleanProp } from 'lib/storage';
@@ -1102,6 +1103,9 @@ export default class AnalyseCtrl implements CevalHandler {
     const engineId = (this.node.ceval && 'engineId' in this.node.ceval && this.node.ceval.engineId) || '';
     return `${this.path}_${this.threatMode}_${engineId}`;
   }
+
+  arrowUci = (uci?: Uci, fen: FEN = this.node.fen): Uci | undefined =>
+    uci && !this.data.pref.rookCastle ? kingCastleUci(fen, uci) : uci;
 
   private readonly resetAutoShapes = () => {
     if (

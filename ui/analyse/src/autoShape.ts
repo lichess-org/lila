@@ -74,9 +74,10 @@ function drawManeuver(ctrl: AnalyseCtrl, color: Color, moves: Uci[], brush: stri
         occupied[move.to] = 1;
       } else if (interferingArrow(move.from, move.to, occupied)) break;
 
-      makeShapesFromUci(color, brush, uci).forEach(s => shapes.push(s));
+      // only the first move is played from the current position
+      makeShapesFromUci(color, brush, i === 0 ? ctrl.arrowUci(uci) : uci).forEach(s => shapes.push(s));
     }
-  } else if (moves[0]) makeShapesFromUci(color, brush, moves[0]).forEach(s => shapes.push(s));
+  } else if (moves[0]) makeShapesFromUci(color, brush, ctrl.arrowUci(moves[0])).forEach(s => shapes.push(s));
 }
 
 export function makeShapesFromUci(
@@ -101,10 +102,10 @@ export function compute(ctrl: AnalyseCtrl): DrawShape[] {
   const rcolor = opposite(color);
   if (ctrl.practice) {
     const hovering = ctrl.practice.hovering();
-    if (hovering) return makeShapesFromUci(color, 'green', hovering.uci);
+    if (hovering) return makeShapesFromUci(color, 'green', ctrl.arrowUci(hovering.uci));
     const hint = ctrl.practice.hinting();
     if (hint) {
-      if (hint.mode === 'move') return makeShapesFromUci(color, 'paleBlue', hint.uci);
+      if (hint.mode === 'move') return makeShapesFromUci(color, 'paleBlue', ctrl.arrowUci(hint.uci));
       else
         return [
           {
@@ -137,14 +138,18 @@ export function compute(ctrl: AnalyseCtrl): DrawShape[] {
   }
   let badNode: TreeNode | undefined;
   if ((badNode = ctrl.retro?.showBadNode()) && badNode.uci) {
-    return makeShapesFromUci(color, 'paleRed', badNode.uci, { lineWidth: 8 });
+    return makeShapesFromUci(color, 'paleRed', ctrl.arrowUci(badNode.uci), { lineWidth: 8 });
   }
-  if (hovering?.fen === nFen) shapes = shapes.concat(makeShapesFromUci(color, 'paleBlue', hovering.uci));
+  if (hovering?.fen === nFen)
+    shapes = shapes.concat(makeShapesFromUci(color, 'paleBlue', ctrl.arrowUci(hovering.uci)));
   if (hovering?.uci) ctrl.fork.hover(hovering.uci);
 
   if (ctrl.isCevalAllowed() && ctrl.showBestMoveArrows() && ctrl.showEvaluation()) {
-    if (nEval.best && isUci(nEval.best))
-      shapes = shapes.concat(makeShapesFromUci(rcolor, 'paleGreen', nEval.best));
+    if (nEval.best && isUci(nEval.best)) {
+      // the best move was to be played from the previous position
+      const best = ctrl.arrowUci(nEval.best, ctrl.nodeList[ctrl.nodeList.length - 2]?.fen);
+      shapes = shapes.concat(makeShapesFromUci(rcolor, 'paleGreen', best));
+    }
     if (!hovering && ctrl.ceval.search.multiPv) {
       const bestPvMoves = nCeval && ctrl.cevalEnabled() ? nCeval.pvs[0]?.moves : undefined;
       const nextBest = bestPvMoves?.[0] || ctrl.nextNodeBest();
@@ -159,7 +164,7 @@ export function compute(ctrl: AnalyseCtrl): DrawShape[] {
           const shift = winningChances.povDiff(color, nCeval.pvs[0], pv);
           if (shift >= 0 && shift < 0.2) {
             shapes.push(
-              ...makeShapesFromUci(color, 'paleGrey', pv.moves[0], {
+              ...makeShapesFromUci(color, 'paleGrey', ctrl.arrowUci(pv.moves[0]), {
                 lineWidth: Math.round(12 - shift * 50), // 12 to 2
               }),
             );
@@ -178,7 +183,7 @@ export function compute(ctrl: AnalyseCtrl): DrawShape[] {
       const shift = winningChances.povDiff(rcolor, pv0, pv);
       if (shift >= 0 && shift < 0.2) {
         shapes = shapes.concat(
-          makeShapesFromUci(rcolor, 'paleRed', pv.moves[0], {
+          makeShapesFromUci(rcolor, 'paleRed', ctrl.arrowUci(pv.moves[0]), {
             lineWidth: Math.round(11 - shift * 45), // 11 to 2
           }),
         );
@@ -226,7 +231,8 @@ function hiliteVariations(ctrl: AnalyseCtrl, autoShapes: DrawShape[]) {
   const chap = ctrl.study?.data.chapter;
   const isGamebookEditor = chap?.gamebook && !ctrl.study?.gamebookPlay;
   for (const [i, node] of visible.entries()) {
-    const existing = autoShapes.find(s => s.orig + s.dest === node.uci);
+    const uci = ctrl.arrowUci(node.uci);
+    const existing = autoShapes.find(s => s.orig + s.dest === uci);
     if (existing) existing.modifiers = { hilite: i === ctrl.fork.selectedIndex ? 'white' : '#aaa' };
     else {
       const move = parseUci(node.uci ?? '');
@@ -234,7 +240,7 @@ function hiliteVariations(ctrl: AnalyseCtrl, autoShapes: DrawShape[]) {
       const shapes = makeShapesFromUci(
         ctrl.turnColor(),
         !isGamebookEditor ? 'variation' : i === 0 ? 'paleGreen' : 'paleRed',
-        node.uci,
+        uci,
         { hilite },
       ).map(s => ({ ...s, below: true }));
       autoShapes.push(...shapes);
