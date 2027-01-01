@@ -32,7 +32,7 @@ final class PuzzleUi(helpers: Helpers, val bits: PuzzleBits)(
       .i18n(_.puzzle, _.puzzleTheme)
       .i18nOpt(ctx.pref.hasVoice, _.voiceCommands)
       .i18nOpt(ctx.speechSynthesis, _.nvui)
-      .i18nOpt(ctx.blind, _.keyboardMove)
+      .i18nOpt(ctx.blind, _.keyboardMove, _.nvui)
       .js(ctx.blind.option(Esm("puzzle.nvui")))
       .js(
         PageModule(
