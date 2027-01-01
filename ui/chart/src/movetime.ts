@@ -15,6 +15,7 @@ import { COLORS } from 'chessops';
 
 import { currentTheme, currentThemeVariant } from 'lib/device';
 import { pubsub } from 'lib/pubsub';
+import type { TreeNodeBase } from 'lib/tree/types';
 
 import division from './division';
 import {
@@ -28,6 +29,10 @@ import {
   tooltipBgColor,
   whiteFill,
   axisOpts,
+  orangeAccent,
+  glyphProperties,
+  nodesWithGlyphByColor,
+  analysisIsPartial,
 } from './index';
 import type { AnalyseData, Player, PlyChart } from './interface';
 
@@ -65,8 +70,10 @@ export default async function (
     label: [''],
   }));
   const blueLineColor = '#3893e8';
-  const pointStyles: { white: PointStyle[]; black: PointStyle[] } = { white: [], black: [] };
-  const pointRadius: { white: number[]; black: number[] } = { white: [], black: [] };
+  const pointStyles: ByColor<PointStyle[]> = { white: [], black: [] };
+  const pointRadius: ByColor<number[]> = { white: [], black: [] };
+  const adviceHoverColors: ByColor<string[]> = { white: [], black: [] };
+
   const showTotal = !hunter;
   const isLightTheme = currentTheme() === 'light';
   const isTransparentTheme = currentThemeVariant() === 'transparent';
@@ -101,6 +108,11 @@ export default async function (
     } else {
       pointStyles[colorName].push('circle');
       pointRadius[colorName].push(0);
+    }
+
+    const properties = glyphProperties(node);
+    if (properties.color) {
+      adviceHoverColors[colorName].push(properties.color);
     }
 
     const seconds = (centis / 100).toFixed(centis >= 200 ? 1 : 2);
@@ -229,6 +241,9 @@ export default async function (
   movetimeChart.selectPly = selectPly.bind(movetimeChart);
   pubsub.on('ply', movetimeChart.selectPly);
   pubsub.emit('ply.trigger');
+  if (!analysisIsPartial(data)) {
+    christmasTree(movetimeChart, data.treeParts, adviceHoverColors);
+  }
   return movetimeChart;
 }
 
@@ -254,3 +269,33 @@ const formatClock = (centis: number) => {
   else result += Math.floor(secs).toString().padStart(2, '0');
   return result;
 };
+
+function christmasTree(chart: PlyChart, mainline: TreeNodeBase[], hoverColors: ByColor<string[]>) {
+  $('div.advice-summary')
+    .on('mouseenter', 'div.symbol', function (this: HTMLElement) {
+      if (!chart.canvas.isConnected) return;
+      const symbol = this.getAttribute('data-symbol');
+      const color = this.getAttribute('data-color') === 'white' ? 'white' : 'black';
+      if (symbol === '??' || symbol === '?!' || symbol === '?') {
+        const points = nodesWithGlyphByColor(mainline, symbol, color).map(node => ({
+          datasetIndex: COLORS.indexOf(color),
+          index: Math.floor((node.ply - mainline[0].ply - 1) / 2),
+        }));
+        const movetimeDataset = chart.data.datasets[COLORS.indexOf(color)];
+        movetimeDataset.hoverBackgroundColor = hoverColors[color];
+        movetimeDataset.hoverBorderColor = hoverColors[color];
+        chart.setActiveElements(points);
+        chart.update('none');
+      }
+    })
+    .on('mouseleave', 'div.symbol', function (this: HTMLElement) {
+      if (!chart.canvas.isConnected) return;
+      chart.setActiveElements([]);
+      COLORS.forEach((_c, i) => {
+        const dataset = chart.data.datasets[i];
+        dataset.hoverBorderColor = orangeAccent;
+        dataset.hoverBackgroundColor = undefined;
+      });
+      chart.update('none');
+    });
+}
