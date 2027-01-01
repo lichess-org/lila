@@ -84,12 +84,17 @@ final class BotPlayer(
     if pov.game.drawable && pov.opponent.isOfferingDraw then
       tellRound(pov.gameId, RoundBus.Draw(pov.playerId, false))
 
-  private def offerDraw(pov: Pov): Unit =
-    if pov.game.drawable && (pov.game.playerCanOfferDraw(pov.color) || pov.opponent.isOfferingDraw) then
-      tellRound(pov.gameId, RoundBus.Draw(pov.playerId, true))
+  private def canOfferDraw(pov: Pov): Boolean =
+    pov.game.drawable && (pov.game.playerCanOfferDraw(pov.color) || pov.opponent.isOfferingDraw)
 
-  def setDraw(pov: Pov, v: Boolean): Unit =
-    if v then offerDraw(pov) else declineDraw(pov)
+  private def offerDraw(pov: Pov): Unit =
+    if canOfferDraw(pov) then tellRound(pov.gameId, RoundBus.Draw(pov.playerId, true))
+
+  def setDraw(pov: Pov, v: Boolean): Funit =
+    if !v then fuccess(declineDraw(pov))
+    else if canOfferDraw(pov) then fuccess(offerDraw(pov))
+    else if pov.game.drawable && pov.player.isOfferingDraw then funit
+    else clientError("You cannot offer a draw at this time")
 
   def setTakeback(pov: Pov, v: Boolean): Unit =
     if pov.game.playable && pov.game.canTakebackOrAddTime then
