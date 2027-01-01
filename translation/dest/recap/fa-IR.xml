@@ -66,7 +66,7 @@
 	<string name="puzzlesFirstTry" comment="Legend of a chart: puzzles solved on the first try">تلاشِ نخست</string>
 	<string name="puzzlesAnotherGo" comment="Legend of a chart: puzzles that were not solved on the first try">تلاش دیگری نیاز بود</string>
 	<string name="sourcesTitle">کجا بازی‌ها را یافتید؟</string>
-	<string name="perfsTitle">شما چه زمان‌بندی‌ها و وَرتاهایی را بازی کردید؟</string>
+	<string name="perfsTitle">شما چه زمان‌بندی و وَرتایی را بازی کردید؟</string>
 	<string name="malwareNoneLoaded" comment="%s is 0">%s آگهی و رَدیاب بار شد</string>
 	<string name="malwareAds" comment="Label of something Lichess blocks or doesn't do">آگهی‌ها</string>
 	<string name="malwareTrackers" comment="Label of something Lichess blocks or doesn't do">ردیاب‌ها</string>

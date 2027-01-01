@@ -310,7 +310,7 @@
   <string name="finished">تمام شده</string>
   <string name="abortGame">لغویدنِ بازی</string>
   <string name="gameAborted">بازی لغوید</string>
-  <string name="standard">معیار</string>
+  <string name="standard">اِستانده</string>
   <string name="customPosition">وضعیت به‌دلخواه</string>
   <string name="unlimited">نامحدود</string>
   <string name="unlimitedDescription">کل زمان برای شماست</string>
@@ -764,7 +764,7 @@
   <string name="variationArrowsInfo">پیکان های وَرتِش به شما امکان ناوِش بدون استفاده از فهرستِ حرکت را می‌دهد.</string>
   <string name="playSelectedMove">حرکت انتخاب شده را بازی کن</string>
   <string name="newTournament">مسابقه جدید</string>
-  <string name="tournamentHomeTitle">مسابقات شطرنج با وَرتاها و زمان‌بندی‌های گوناگون</string>
+  <string name="tournamentHomeTitle">مسابقات شطرنج با وَرتا و زمان‌بندیِ گوناگون</string>
   <string name="tournamentHomeDescription">هرچه زودتر شطرنج بازی کنید! به یک مسابقه رسمی برنامه‌ریزی‌شده بپیوندید یا مسابقات خودتان را بسازید. شطرنج گلوله، برق‌آسا، فکری، ۹۶۰، پادشاه تپه‌ها، سه‌کیش و دیگر گزینه‌ها، برای لذت بی‌پایان از شطرنج در دسترسند.</string>
   <string name="tournamentNotFound">مسابقات یافت نشد</string>
   <string name="tournamentDoesNotExist">این مسابقات وجود ندارد</string>
@@ -1010,9 +1010,9 @@
   <string name="titledPlayersBypassRestriction">بازیکنان عنوان‌دار شامل این محدودیت نمی‌شوند.</string>
   <string name="minimumRating">حداقل درجه‌بندی</string>
   <string name="maximumWeeklyRating">حداکثر درجه‌بندی هفتگی</string>
-  <string name="positionInputHelp">برای آغاز هر بازی از یک وضعیت مشخص، یک FEN معتبر جای‌گذارید.
-تنها برای شطرنج معیار کار می‌کند، نه با وَرتاها.
-می‌توانید از %s برای آزانیدن وضعیت FEN بَهرید، سپس آن را اینجا جای‌گذارید.
+  <string name="positionInputHelp">برای آغاز هر بازی از یک وضعیت مشخص، یک FEN معتبر جایگذارید.
+تنها برای شطرنج اِستانده کار می‌کند، نه با وَرتا.
+می‌توانید از %s برای آزانیدن وضعیت FEN بَهرید، سپس آن را اینجا جایگذارید.
 برای آغاز بازی از وضعیت نخستین معمولی، خالی بگذارید.</string>
   <string name="cancelSimul">لغوِ هَمگاه</string>
   <string name="simulHostcolor">رنگ مربوط به نمایش‌دهنده یا میزبان برای هر بازی</string>
