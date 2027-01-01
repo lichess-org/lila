@@ -7,7 +7,7 @@ import scalalib.net.UserAgent
 import scala.concurrent.blocking
 
 import lila.common.HTTPRequest
-import lila.core.id.SessionId
+import lila.core.id.AuthId
 import lila.core.misc.oauth.AccessTokenId
 import lila.core.net.{ ApiVersion, IpAddress }
 import lila.core.security.FingerHash
@@ -19,8 +19,8 @@ final class SessionStore(val coll: Coll, cacheApi: lila.memo.CacheApi)(using Exe
   import SessionStore.*
   import FingerHash.given
 
-  private val authCache = cacheApi[SessionId, Option[AuthInfo]](65_536, "security.session.info"):
-    _.expireAfterAccess(5.minutes).buildAsyncFuture[SessionId, Option[AuthInfo]]: id =>
+  private val authCache = cacheApi[AuthId, Option[AuthInfo]](65_536, "security.session.info"):
+    _.expireAfterAccess(5.minutes).buildAsyncFuture[AuthId, Option[AuthInfo]]: id =>
       coll
         .find(bdoc("_id" -> id, "up" -> true))
         .one[Bdoc]
@@ -30,25 +30,25 @@ final class SessionStore(val coll: Coll, cacheApi: lila.memo.CacheApi)(using Exe
               coll.updateFieldUnchecked(bid(id), "date", nowInstant)
             doc.getAsOpt[UserId]("user").map(AuthInfo(_, doc.contains("fp")))
 
-  def loginWithSessionId(sessionId: SessionId)(using Req): Fu[Option[AuthInfo]] =
-    if canLogin(sessionId) then authCache.get(sessionId)
+  def loginWithAuthId(authId: AuthId)(using Req): Fu[Option[AuthInfo]] =
+    if canLogin(authId) then authCache.get(authId)
     else
-      logger.warn(s"oauth session login attempt ($sessionId) by ${HTTPRequest.print}")
+      logger.warn(s"oauth session login attempt ($authId) by ${HTTPRequest.print}")
       fuccess(none)
 
-  private def canLogin(sessionId: SessionId): Boolean =
-    sessionId.value.startsWith(oauthSessionPrefix).not
+  private def canLogin(authId: AuthId): Boolean =
+    authId.value.startsWith(oauthAuthIdPrefix).not
 
-  private def uncache(sessionId: SessionId): Unit =
-    blocking(blockingUncache(sessionId))
+  private def uncache(authId: AuthId): Unit =
+    blocking(blockingUncache(authId))
   private def uncacheAllOf(userId: UserId): Funit =
-    coll.distinctEasy[SessionId, Seq]("_id", bdoc("user" -> userId)).map { ids =>
+    coll.distinctEasy[AuthId, Seq]("_id", bdoc("user" -> userId)).map { ids =>
       blocking:
         ids.foreach(blockingUncache)
     }
   // blocks loading values! https://github.com/ben-manes/caffeine/issues/148
-  private def blockingUncache(sessionId: SessionId) =
-    authCache.underlying.synchronous.invalidate(sessionId)
+  private def blockingUncache(authId: AuthId) =
+    authCache.underlying.synchronous.invalidate(authId)
 
   private[security] def save(
       isSignup: Boolean,
@@ -58,15 +58,15 @@ final class SessionStore(val coll: Coll, cacheApi: lila.memo.CacheApi)(using Exe
       fp: Option[FingerPrint],
       proxy: lila.core.security.IsProxy,
       pwned: IsPwned
-  ): Fu[SessionId] =
-    val sessionId = SessionId(scalalib.SecureRandom.nextString(22))
+  ): Fu[AuthId] =
+    val authId = AuthId(scalalib.SecureRandom.nextString(22))
     val baseDoc = bdoc(
       "user" -> userId,
       "ip" -> HTTPRequest.ipAddress(req),
       "ua" -> HTTPRequest.userAgent(req).some.filter(_ != UserAgent.zero)
     )
     val newDoc = baseDoc ++ bdoc(
-      "_id" -> sessionId,
+      "_id" -> authId,
       "date" -> nowInstant,
       "api" -> apiVersion, // lichobile
       "fp" -> fp.flatMap(lila.security.FingerHash.from),
@@ -84,7 +84,7 @@ final class SessionStore(val coll: Coll, cacheApi: lila.memo.CacheApi)(using Exe
           doc = newDoc ++ bdoc("up" -> true)
           _ <- coll.insert.one(doc)
         yield ()
-    for _ <- updateDb yield sessionId
+    for _ <- updateDb yield authId
 
   // this is only about keeping a trace of the connection; it cannot be used to log in.
   private[security] def upsertOAuth(
@@ -93,7 +93,7 @@ final class SessionStore(val coll: Coll, cacheApi: lila.memo.CacheApi)(using Exe
       mobile: Option[lila.core.net.LichessMobileUa],
       req: Req
   ): Funit =
-    val id = s"${oauthSessionPrefix}${tokenId.value.take(20)}"
+    val id = s"${oauthAuthIdPrefix}${tokenId.value.take(20)}"
     val ua = mobile
       .map(Mobile.LichessMobileUaTrim.write)
       .getOrElse(HTTPRequest.userAgent(req).value)
@@ -113,17 +113,17 @@ final class SessionStore(val coll: Coll, cacheApi: lila.memo.CacheApi)(using Exe
       )
       .void
 
-  def delete(sessionId: SessionId): Funit =
-    for _ <- coll.update.one(bid(sessionId), set("up" -> false))
-    yield uncache(sessionId)
+  def delete(authId: AuthId): Funit =
+    for _ <- coll.update.one(bid(authId), set("up" -> false))
+    yield uncache(authId)
 
-  def closeUserAndSessionId(userId: UserId, sessionId: SessionId): Funit =
-    for _ <- coll.update.one(bdoc("user" -> userId, "_id" -> sessionId, "up" -> true), set("up" -> false))
-    yield uncache(sessionId)
+  def closeUserAndAuthId(userId: UserId, authId: AuthId): Funit =
+    for _ <- coll.update.one(bdoc("user" -> userId, "_id" -> authId, "up" -> true), set("up" -> false))
+    yield uncache(authId)
 
-  def closeUserExceptSessionId(userId: UserId, sessionId: SessionId): Funit =
+  def closeUserExceptAuthId(userId: UserId, authId: AuthId): Funit =
     for _ <- coll.update.one(
-        bdoc("user" -> userId, "_id" -> neq(sessionId), "up" -> true),
+        bdoc("user" -> userId, "_id" -> neq(authId), "up" -> true),
         set("up" -> false),
         multi = true
       )
@@ -155,7 +155,7 @@ final class SessionStore(val coll: Coll, cacheApi: lila.memo.CacheApi)(using Exe
       .sort(bdoc("date" -> -1))
       .cursor[UserSession](ReadPref.sec)
 
-  def setFingerPrint(id: SessionId, fp: FingerPrint): Fu[FingerHash] =
+  def setFingerPrint(id: AuthId, fp: FingerPrint): Fu[FingerHash] =
     lila.security.FingerHash.from(fp) match
       case None => fufail(s"Can't hash $id's fingerprint $fp")
       case Some(hash) =>
@@ -184,22 +184,22 @@ final class SessionStore(val coll: Coll, cacheApi: lila.memo.CacheApi)(using Exe
   private[security] def deletePreviousSessions(user: User) =
     coll.delete.one(bdoc("user" -> user.id, "date".lt(user.createdAt))).void
 
-  private case class DedupInfo(_id: SessionId, ip: String, ua: String):
+  private case class DedupInfo(_id: AuthId, ip: String, ua: String):
     def compositeKey = s"$ip $ua"
   private given BSONDocumentReader[DedupInfo] = Macros.reader
 
-  def dedup(userId: UserId, keepSessionId: SessionId): Funit = for
-    sessions <- coll
+  def dedup(userId: UserId, keepAuthId: AuthId): Funit = for
+    auths <- coll
       .find(bdoc("user" -> userId, "up" -> true))
       .sort(bdoc("date" -> -1))
       .cursor[DedupInfo]()
       .list(1000)
-    olds = sessions
+    olds = auths
       .groupBy(_.compositeKey)
       .view
       .values
       .flatMap(_.drop(1))
-      .filter(_._id != keepSessionId)
+      .filter(_._id != keepAuthId)
       .map(_._id)
     _ <- coll.delete.one(inIds(olds)).void
     _ <- uncacheAllOf(userId)
@@ -240,7 +240,7 @@ final class SessionStore(val coll: Coll, cacheApi: lila.memo.CacheApi)(using Exe
 
 private object SessionStore:
 
-  val oauthSessionPrefix = "TOK-"
+  val oauthAuthIdPrefix = "TOK-"
 
   case class Info(ip: IpAddress, ua: UserAgent, fp: Option[FingerHash], date: Instant):
     def datedIp = Dated(ip, date)

@@ -119,7 +119,7 @@ object page:
               "zenable" -> zenable,
               "zen-auto" -> (zenable && pref.isZenAuto)
             ),
-          dataVapid := (ctx.isAuth && env.security.lilaCookie.isRememberMe(ctx.req))
+          dataVapid := (ctx.isAuth && env.security.lilaCookie.isRememberMe(ctx.req.session))
             .option(env.push.vapidPublicKey),
           dataUser := ctx.userId,
           dataUsername := ctx.username,

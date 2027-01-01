@@ -9,7 +9,7 @@ import lila.app.{ *, given }
 import lila.common.HTTPRequest
 import lila.common.Json.given
 import lila.core.email.UserStrOrEmail
-import lila.core.id.SessionId
+import lila.core.id.AuthId
 import lila.core.misc.AuthCustomUi
 import lila.core.net.ValidReferrer
 import lila.core.security.ClearPassword
@@ -34,7 +34,7 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
       result: => Option[Result] = None
   )(using ctx: Context): Fu[Result] = {
     for
-      sessionId <- api.saveAuthentication(u.id, ctx.mobileApiVersion, pwned)
+      authId <- api.saveAuthentication(u.id, ctx.mobileApiVersion, pwned)
       res <- negotiate(
         result | Redirect(referrerOr(routes.Lobby.home)),
         for
@@ -44,9 +44,9 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
         yield Ok:
           env.user.jsonView.full(u, perfs, withProfile = true) ++ Json.obj(
             "nowPlaying" -> JsArray(povs.value.take(20).map(env.api.lobbyApi.nowPlaying)),
-            "sessionId" -> sessionId
+            "sessionId" -> authId // lichobile BC
           )
-      ).map(authenticateCookie(sessionId, remember))
+      ).map(authenticateCookie(authId, remember))
     yield res
   }.recoverWith(authRecovery)
 
@@ -64,14 +64,12 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
           redirect(url.url)
       .recoverWith(authRecovery)
 
-  private def authenticateCookie(sessionId: SessionId, remember: Boolean)(
+  private def authenticateCookie(authId: AuthId, remember: Boolean)(
       result: Result
   )(using Req) =
-    result.withCookies(
-      env.security.lilaCookie.withSession(remember = remember) {
-        _ + (api.sessionIdKey -> sessionId.value) - EmailConfirm.cookie.name
-      }
-    )
+    result.withCookies:
+      env.security.lilaCookie.withSession(andRemember = remember.some):
+        _ + (api.authIdKey -> authId.value) - EmailConfirm.cookie.name
 
   private def authRecovery(using ctx: Context): PartialFunction[Throwable, Fu[Result]] =
     case lila.security.SecurityApi.MustConfirmEmail(_) =>
@@ -192,19 +190,19 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
       )
 
   def logout = Open:
-    val sid = env.security.api.reqSessionId(ctx.req)
+    val authId = env.security.api.reqAuthId
     for
-      _ <- sid.so(env.security.store.delete)
-      _ <- sid.so(env.push.browserSub.unsubscribeBySession)
+      _ <- authId.so(env.security.store.delete)
+      _ <- authId.so(env.push.browserSub.unsubscribeByAuth)
       res <- negotiate(Redirect(routes.Auth.login), jsonOkResult)
-    yield res.withCookies(env.security.lilaCookie.newSession)
+    yield res.withCookies(env.security.lilaCookie.withNewSession())
 
   // mobile app BC logout with GET
   def logoutGet = Auth { ctx ?=> _ ?=>
     negotiate(
       html = Ok.page(views.auth.logout),
-      json = ctx.req.session.get(api.sessionIdKey).map(SessionId.apply).so(env.security.store.delete) >>
-        jsonOkResult.withCookies(env.security.lilaCookie.newSession)
+      json = env.security.api.reqAuthId.so(env.security.store.delete) >>
+        jsonOkResult.withCookies(env.security.lilaCookie.withNewSession())
     )
   }
 
@@ -280,7 +278,7 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
             .existsPri(userEmail.username)
             .flatMap:
               if _ then Ok.async(accountC.renderCheckYourEmail)
-              else Redirect(routes.Auth.signup).withCookies(env.security.lilaCookie.newSession)
+              else Redirect(routes.Auth.signup).withCookies(env.security.lilaCookie.withNewSession())
 
   // after signup and before confirmation
   def fixEmail = OpenBody:
@@ -356,7 +354,7 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
   def setFingerPrint(fp: String, ms: Int) = Auth { ctx ?=> me ?=>
     lila.mon.http.fingerPrint.record(ms)
     api
-      .setFingerPrint(ctx.req, FingerPrint(fp))
+      .setFingerPrint(FingerPrint(fp))
       .logFailure(logger, _ => s"FP ${HTTPRequest.print} $fp")
       .flatMapz { hash =>
         (!me.lame).so(for

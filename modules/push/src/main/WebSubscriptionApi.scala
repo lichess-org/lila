@@ -4,7 +4,7 @@ import org.apache.pekko.stream.scaladsl.Source
 import reactivemongo.api.bson.*
 import reactivemongo.pekkostream.cursorProducer
 
-import lila.core.id.SessionId
+import lila.core.id.AuthId
 import lila.core.misc.oauth.AccessTokenId
 import lila.db.dsl.{ *, given }
 
@@ -12,7 +12,7 @@ final class WebSubscriptionApi(coll: Coll)(using Executor):
 
   import WebSubscription.given
 
-  def subscribe(user: User, subscription: WebSubscription, id: SessionId | AccessTokenId): Funit =
+  def subscribe(user: User, subscription: WebSubscription, id: AuthId | AccessTokenId): Funit =
     coll.update
       .one(
         bid(id.toString),
@@ -27,7 +27,7 @@ final class WebSubscriptionApi(coll: Coll)(using Executor):
       )
       .void
 
-  def unsubscribeBySession(id: SessionId | AccessTokenId): Funit =
+  def unsubscribeByAuth(id: AuthId | AccessTokenId): Funit =
     coll.delete.one(bid(id.toString)).void
 
   def unsubscribeByUser(user: User): Funit =

@@ -25,8 +25,16 @@ final class Challenge(env: Env) extends LilaController(env):
     yield Ok(env.challenge.jsonView.all(all))
   }
 
-  def show(id: ChallengeId, @annotation.nowarn color: Option[Color]) = Open:
-    showId(id)
+  def show(id: ChallengeId, color: Option[Color]) = Open:
+    api
+      .byId(id)
+      .flatMap:
+        case Some(c) => showChallenge(c)
+        case None =>
+          // The game can outlive its challenge.
+          val gameId = id.into(GameId)
+          Found(env.game.gameRepo.exists(gameId)):
+            Redirect(routes.Round.watcher(gameId, color | Color.white))
 
   def apiShow(id: ChallengeId) = AnonOrScoped(_.Challenge.Read, _.Web.Mobile) { ctx ?=>
     Found(api.byId(id)): c =>
@@ -99,14 +107,18 @@ final class Challenge(env: Env) extends LilaController(env):
       isForMe(c).so:
         allow:
           api
-            .accept(c, ctx.req.sid.map(_.value), color)
+            .accept(c, ctx.req.sessionId.map(_.value), color)
             .flatMap:
-              _.fold("The Challenge has already been accepted".raise): pov =>
+              case None =>
+                negotiate(
+                  Redirect(routes.Challenge.show(c.id, color)),
+                  notFoundJson("The Challenge has already been accepted")
+                )
+              case Some(pov) =>
                 negotiateApi(
                   html = Redirect(routes.Round.watcher(pov.gameId, color | Color.white)),
                   api = _ => env.api.roundApi.player(pov, scalalib.data.Preload.none, none).map(Ok(_))
-                )
-            .flatMap(withChallengeAnonCookie(ctx.isAnon, c, owner = false))
+                ).flatMap(withChallengeAnonCookie(ctx.isAnon, c, owner = false))
         .rescue: err =>
           negotiate(
             Redirect(routes.Round.watcher(c.gameId, color | Color.white)),
@@ -389,4 +401,4 @@ final class Challenge(env: Env) extends LilaController(env):
   }
 
   private def anonSecretFromCookieOrMobileSri(using Req) =
-    req.sid.map(_.value) orElse lila.security.Mobile.LichessMobileUa.sriFromUA.map(_.value)
+    req.sessionId.map(_.value) orElse lila.security.Mobile.LichessMobileUa.sriFromUA.map(_.value)

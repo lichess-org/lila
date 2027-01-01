@@ -7,7 +7,7 @@ import play.api.mvc.*
 import views.account.pages
 
 import lila.app.{ *, given }
-import lila.core.id.SessionId
+import lila.core.id.AuthId
 import lila.core.net.ValidReferrer
 import lila.core.security.ClearPassword
 import lila.core.user.KidMode
@@ -155,21 +155,18 @@ final class Account(
             _ <- env.security.authenticator.setPassword(me, newPass)
             _ <- env.mod.logApi.setPassword
             pwned <- env.security.pwned.isPwned(newPass)
-            res <- refreshSessionId(Redirect(routes.Account.passwd).flashSuccess, pwned)
+            res <- refreshAuthId(Redirect(routes.Account.passwd).flashSuccess, pwned)
           yield res
   }
 
-  private def refreshSessionId(result: Result, pwned: IsPwned)(using ctx: Context, me: Me): Fu[Result] = for
+  private def refreshAuthId(result: Result, pwned: IsPwned)(using ctx: Context, me: Me): Fu[Result] = for
     _ <- env.security.store.closeAllSessionsOf(me)
     _ <- env.push.browserSub.unsubscribeByUser(me)
     _ <- env.push.unregisterDevices(me)
-    sessionId <- env.security.api.saveAuthentication(me, ctx.mobileApiVersion, pwned)
+    authId <- env.security.api.saveAuthentication(me, ctx.mobileApiVersion, pwned)
   yield result.withCookies:
-    env.security.lilaCookie.session(
-      env.security.api.sessionIdKey,
-      sessionId.value,
-      remember = env.security.lilaCookie.isRememberMe(ctx.req)
-    )
+    env.security.lilaCookie.withNewSession:
+      _ + (env.security.api.authIdKey -> authId.value)
 
   private def emailForm(using me: Me) =
     env.user.repo.email(me).flatMap(env.security.forms.changeEmail)
@@ -256,7 +253,7 @@ final class Account(
         FormFuResult(form)(err => renderPage(views.account.twoFactor.setup(err))): data =>
           for
             _ <- env.user.repo.setupTwoFactor(me, lila.user.TotpSecret.decode(data.secret))
-            res <- refreshSessionId(Redirect(routes.Account.twoFactor).flashSuccess, pwned = IsPwned.No)
+            res <- refreshAuthId(Redirect(routes.Account.twoFactor).flashSuccess, pwned = IsPwned.No)
           yield res
   }
 
@@ -283,7 +280,7 @@ final class Account(
           negotiate(
             html = FormFuResult(form)(err => renderPage(pages.close(err, managed = false))): forever =>
               for _ <- doClose(forever)
-              yield Redirect(routes.Lobby.home).withCookies(env.security.lilaCookie.newSession),
+              yield Redirect(routes.Lobby.home).withCookies(env.security.lilaCookie.withNewSession()),
             json = bindForm(form)(badJsonFormError, forever => doClose(forever).inject(NoContent))
           )
   }
@@ -304,7 +301,7 @@ final class Account(
           negotiate(
             html = FormFuResult(form)(err => renderPage(pages.delete(err, managed = false))): _ =>
               for _ <- doDelete
-              yield Redirect(routes.Account.deleteDone).withCookies(env.security.lilaCookie.newSession),
+              yield Redirect(routes.Account.deleteDone).withCookies(env.security.lilaCookie.withNewSession()),
             json = bindForm(form)(badJsonFormError, _ => doDelete.inject(NoContent))
           )
   }
@@ -348,23 +345,24 @@ final class Account(
 
   def security = Auth { _ ?=> me ?=>
     for
-      _ <- env.security.api.dedup(me, req)
+      _ <- env.security.api.dedup(me)
       sessions <- env.security.api.locatedOpenSessions(me, 50)
       clients <- env.oAuth.tokenApi.listClients(50)
       personalAccessTokens <- env.oAuth.tokenApi.countPersonal
-      currentSessionId = env.security.api.reqSessionId(req)
+      currentAuthId = env.security.api.reqAuthId
       page <- Ok.async:
-        views.account.security(me, sessions, currentSessionId, clients, personalAccessTokens)
+        views.account.security(me, sessions, currentAuthId, clients, personalAccessTokens)
     yield page.hasPersonalData
   }
 
-  def signout(sessionId: String) = Auth { _ ?=> me ?=>
-    if sessionId == "all"
-    then refreshSessionId(Redirect(routes.Account.security).flashSuccess, pwned = IsPwned.No)
+  def signout(authIdStr: String) = Auth { _ ?=> me ?=>
+    if authIdStr == "all"
+    then refreshAuthId(Redirect(routes.Account.security).flashSuccess, pwned = IsPwned.No)
     else
       for
-        _ <- env.security.store.closeUserAndSessionId(me, SessionId(sessionId))
-        _ <- env.push.browserSub.unsubscribeBySession(SessionId(sessionId))
+        authId = AuthId(authIdStr)
+        _ <- env.security.store.closeUserAndAuthId(me, authId)
+        _ <- env.push.browserSub.unsubscribeByAuth(authId)
       yield NoContent
   }
 

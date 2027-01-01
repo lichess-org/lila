@@ -21,7 +21,7 @@ final class ChallengeUi(helpers: Helpers):
     Page(title)
       .graph(
         title = title,
-        url = routeUrl(routes.Round.watcher(c.gameId, Color.white)),
+        url = routeUrl(routes.Challenge.show(c.id, color)),
         description = "Join the challenge or watch the game here."
       )
       .js(Esm("bits.qrcode"))
@@ -111,7 +111,7 @@ final class ChallengeUi(helpers: Helpers):
         submitButton(cls := "button button-red text", dataIcon := Icon.X)(trans.site.cancel())
 
     page(c, json, owner = true):
-      val challengeLink = routeUrl(routes.Round.watcher(c.gameId, Color.white))
+      val challengeLink = routeUrl(routes.Challenge.show(c.id))
       main(cls := s"page-small challenge-page box box-pad challenge--${c.status.name}")(
         c.status match
           case Status.Created | Status.Offline =>

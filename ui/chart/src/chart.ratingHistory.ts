@@ -260,7 +260,7 @@ function renderChart({ data, singlePerfName }: Opts) {
   const opts: Options = {
     start: [initial.valueOf(), endDate.valueOf()],
     connect: true,
-    margin: 1000 * 60 * 60 * 24 * 7,
+    margin: oneDay * 7,
     direction: 'ltr',
     behaviour: 'drag',
     step: oneDay * 7,
@@ -319,7 +319,6 @@ function renderChart({ data, singlePerfName }: Opts) {
       { t: 'all', duration: dayjs.duration(endDate.diff(startDate, 'd'), 'd') },
     ];
     const btnClick = (min: number) => {
-      $('.time-selector-buttons .button').removeClass('active');
       slider.set([min, endDate.valueOf()]);
       chart.zoomScale('x', { min, max: endDate.valueOf() });
     };
@@ -396,9 +395,9 @@ function smoothDates(data: TsAndRating[], step: number, begin: number) {
     allDates.push(end);
   }
   const result: Point[] = [];
-  for (let j = 0; j < allDates.length; j++) {
-    const match = reversed.find(x => x.ts <= allDates[j]);
-    if (match) result.push({ x: allDates[j], y: match.rating });
+  for (const date of allDates) {
+    const match = reversed.find(x => x.ts <= date);
+    if (match) result.push({ x: date, y: match.rating });
   }
   return result;
 }

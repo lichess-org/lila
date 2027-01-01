@@ -54,7 +54,7 @@ final class Setup(
                   )
                 case None =>
                   import lila.challenge.Challenge.*
-                  (origUser, ctx.req.sid)
+                  (origUser, ctx.req.sessionId)
                     .match
                       case (Some(orig), _) => toRegistered(orig).some
                       case (_, Some(sid)) => Challenger.Anonymous(sid.value).some
@@ -77,7 +77,7 @@ final class Setup(
                         .flatMap:
                           case Some(challenge) =>
                             negotiate(
-                              Redirect(routes.Round.watcher(challenge.gameId, Color.white)),
+                              Redirect(routes.Challenge.show(challenge.id)),
                               challengeC.showChallenge(challenge, justCreated = true)
                             )
                           case None =>
@@ -112,7 +112,7 @@ final class Setup(
                   res <- processor.hook(
                     userConfig.withinLimits,
                     sri,
-                    req.sid,
+                    req.sessionId,
                     lila.core.pool.Blocking(blocking)
                   )(using me)
                 yield hookResponse(res)
@@ -137,7 +137,9 @@ final class Setup(
                 )(hookConfig.withRatingRange)
                 .updateFrom(game)
               allBlocking = lila.core.pool.Blocking(blocking ++ game.userIds)
-              hookResult <- processor.hook(hookConfigWithRating, sri, ctx.req.sid, allBlocking)(using orig)
+              hookResult <- processor.hook(hookConfigWithRating, sri, ctx.req.sessionId, allBlocking)(using
+                orig
+              )
             yield hookResponse(hookResult)
 
   def boardApiHook = WithBoardApiHookAuthor { (author, reqSri) => ctx ?=>

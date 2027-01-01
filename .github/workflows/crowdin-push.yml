@@ -24,7 +24,7 @@ jobs:
           git checkout $sha
 
       - name: crowdin action
-        uses: crowdin/github-action@v3.6.0
+        uses: crowdin/github-action@v3.6.1
         with:
           upload_sources: true
           upload_translations: false

@@ -16,18 +16,18 @@ final class Push(env: Env) extends LilaController(env):
   }
 
   def webSubscribe = AuthOrScopedBodyWithParser(parse.json)(_.Web.Mobile) { ctx ?=> me ?=>
-    val currentSessionId =
+    val currentAuthId =
       if ctx.isMobileOauth then HTTPRequest.bearer._1F.map(AccessToken.idFrom)
-      else env.security.api.reqSessionId(ctx.req)
+      else env.security.api.reqAuthId
 
-    currentSessionId match
-      case Some(currentSessionId) =>
+    currentAuthId match
+      case Some(reqAuthId) =>
         val api = if ctx.isMobileOauth then env.push.unifiedSub else env.push.browserSub
         ctx.body.body
           .validate[WebSubscription]
           .fold(
             err => BadRequest(err.toString),
-            data => api.subscribe(me, data, currentSessionId).inject(NoContent)
+            data => api.subscribe(me, data, reqAuthId).inject(NoContent)
           )
-      case None => BadRequest("Session ID is missing")
+      case None => BadRequest("Auth ID is missing")
   }

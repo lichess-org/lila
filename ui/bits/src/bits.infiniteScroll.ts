@@ -13,7 +13,8 @@ function register(el: HTMLElement, selector: string, backoff = 500) {
   const next = nav?.querySelector<HTMLAnchorElement>('a');
   const nextUrl = next?.href;
   const scrollSelector = el.dataset.scrollSelector;
-  const scrollEl: HTMLElement | Window = (scrollSelector && document.querySelector(scrollSelector)) || window;
+  const scrollEl: HTMLElement | Window =
+    (scrollSelector && document.querySelector<HTMLElement>(scrollSelector)) || window;
 
   if (nav && nextUrl)
     new Promise<void>(res => {

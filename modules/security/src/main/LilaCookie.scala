@@ -12,29 +12,34 @@ final class LilaCookie(baker: SessionCookieBaker, config: NetConfig) extends lil
 
   private val cookieDomain = config.domain.value.split(":").head
 
-  def makeSessionId(using Req): Cookie = session(LilaCookie.sessionId, generateSessionId().value)
+  private def generateSessionId(): SessionId = SessionId(SecureRandom.nextString(22))
 
-  def generateSessionId(): SessionId = SessionId(SecureRandom.nextString(22))
+  def withSession(andRemember: Option[Boolean] = None)(op: Session => Session)(using req: Req): Cookie =
+    val session = op:
+      val s1 = op(req.session)
+      val s2 = ensureSessionId(s1, none)
+      andRemember.fold(s2):
+        if _ then s2 - LilaCookie.noRemember
+        else s1 + (LilaCookie.noRemember -> "1")
+    sessionToCookie(op(session))
 
-  def session(name: String, value: String, remember: Boolean = true)(using Req): Cookie =
-    withSession(remember):
-      _ + (name -> value)
+  // only keep sessionId and noRemember
+  def withNewSession(op: Session => Session = identity)(using req: Req): Cookie =
+    withSession(): old =>
+      val s1 = new Session
+      val s2 = s1 + (LilaCookie.sessionIdKey -> (LilaCookie.sessionId(old) | generateSessionId()).value)
+      val s3 = if isRememberMe(old) then s2 else s2 + (LilaCookie.noRemember -> "1")
+      op(s3)
 
-  def newSession(using Req): Cookie =
-    withSession(remember = false)(_ => Session.emptyCookie)
+  def ensureSessionId(session: Session, sessionId: Option[SessionId]): Session =
+    if session.data.contains(LilaCookie.sessionIdKey) then session
+    else session + (LilaCookie.sessionIdKey -> sessionId.getOrElse(generateSessionId()).value)
 
-  def withSession(remember: Boolean)(op: Session => Session)(using req: Req): Cookie =
+  def sessionToCookie(session: Session): Cookie =
     cookie(
       baker.COOKIE_NAME,
-      baker.encode:
-        baker.serialize:
-          op:
-            val withRemember =
-              if remember then req.session - LilaCookie.noRemember
-              else req.session + (LilaCookie.noRemember -> "1")
-            withRemember + (LilaCookie.sessionId -> generateSessionId().value)
-      ,
-      Option.unless(remember)(0)
+      baker.encode(baker.serialize(session)),
+      Option.unless(isRememberMe(session))(0)
     )
 
   def cookie(
@@ -54,16 +59,16 @@ final class LilaCookie(baker: SessionCookieBaker, config: NetConfig) extends lil
       sameSite = Cookie.SameSite.Lax.some
     )
 
-  def isRememberMe(req: Req) = !req.session.get(LilaCookie.noRemember).has("1")
+  def isRememberMe(session: Session): Boolean = !session.get(LilaCookie.noRemember).has("1")
 
   def ensure(res: Result)(using req: Req): Result =
-    if req.session.data.contains(LilaCookie.sessionId) then res
-    else res.withCookies(makeSessionId(using req))
+    if LilaCookie.sessionId(req).isDefined then res
+    else res.withCookies(withSession(none)(identity))
 
   def ensureAndGet(res: SessionId => Fu[Result])(using req: Req)(using Executor): Fu[Result] =
-    LilaCookie.sid(req) match
+    LilaCookie.sessionId(req) match
       case Some(sessionId) => res(sessionId)
       case None =>
-        val sid = generateSessionId()
-        res(sid).map:
-          _.withCookies(session(LilaCookie.sessionId, sid.value)(using req))
+        val sessionId = generateSessionId()
+        res(sessionId).map:
+          _.withCookies(sessionToCookie(ensureSessionId(req.session, sessionId.some)))

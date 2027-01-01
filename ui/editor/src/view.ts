@@ -315,7 +315,12 @@ function controls(ctrl: EditorCtrl, state: EditorState): VNode {
                 disabled: !state.playable,
                 on: {
                   click: () => {
-                    if (state.playable)
+                    if (!state.playable) return;
+                    if (ctrl.setup)
+                      window.location.assign(
+                        xhrUrl('/', { fen: state.legalFen, user: ctrl.setup.user }) + ctrl.setup.hash,
+                      );
+                    else
                       domDialog({
                         closeButton: true,
                         cash: $('.continue-with'),

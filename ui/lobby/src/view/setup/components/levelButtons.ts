@@ -14,7 +14,7 @@ export const levelButtons = ({ aiLevel }: SetupController) => {
         h(
           'select#sf_level',
           { on: onChange(l => aiLevel(parseInt(l))) },
-          levels.map(l => l).map(key => option(key, aiLevel().toString())(key)),
+          levels.map(level => option(level, aiLevel().toString())(level)),
         ),
       ]
     : h('div.config-group', [

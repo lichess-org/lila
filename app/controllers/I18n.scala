@@ -18,7 +18,7 @@ final class I18n(env: Env) extends LilaController(env):
             val redir = Redirect:
               lila.common.HTTPRequest.referer | routes.Lobby.home.url
             if ctx.isAnon
-            then redir.withCookies(env.security.lilaCookie.session("lang", lang.code))
+            then redir.withCookies(env.security.lilaCookie.withSession()(_ + ("lang" -> lang.code)))
             else redir
           ,
           Ok(Json.obj("lang" -> lang.code))

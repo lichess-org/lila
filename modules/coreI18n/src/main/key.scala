@@ -767,6 +767,7 @@ object I18nKey:
     val `allFeaturesAreFreeForEverybody`: I18nKey = "features:allFeaturesAreFreeForEverybody"
     val `ifYouLoveLichess`: I18nKey = "features:ifYouLoveLichess"
     val `supportUsWithAPatronAccount`: I18nKey = "features:supportUsWithAPatronAccount"
+    val `unlimitedUse`: I18nKey = "features:unlimitedUse"
     val `gamesPerDay`: I18nKey = "features:gamesPerDay"
 
   object insight:

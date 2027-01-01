@@ -1,7 +1,7 @@
 package lila.security
 
 import play.api.i18n.Lang
-import play.api.mvc.{ Cookie, Session }
+import play.api.mvc.Cookie
 import scalatags.Text.all.*
 
 import lila.core.config.*
@@ -83,5 +83,5 @@ object PasswordReset:
       EmailAddress.from(req.session.get(name))
 
     def set(lilaCookie: LilaCookie, email: EmailAddress)(using Req): Cookie =
-      lilaCookie.withSession(remember = false): _ =>
-        Session.emptyCookie + (name -> email.value)
+      lilaCookie.withNewSession:
+        _ + (name -> email.value)

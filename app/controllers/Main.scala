@@ -108,8 +108,8 @@ final class Main(env: Env, assetsC: ExternalAssets) extends LilaController(env):
     if ctx.isAuth then Redirect(routes.Lobby.home)
     else
       Redirect(s"${routes.Lobby.home}#pool/10+0").withCookies:
-        env.security.lilaCookie.withSession(remember = true): s =>
-          s + ("theme" -> "ic") + ("pieceSet" -> "icpieces")
+        env.security.lilaCookie.withSession():
+          _ + ("theme" -> "ic") + ("pieceSet" -> "icpieces")
 
   def prometheusMetrics(key: String) = Anon:
     if key == env.web.config.prometheusKey

@@ -2,7 +2,7 @@ package lila.core
 package security
 
 import play.api.data.Mapping
-import play.api.mvc.RequestHeader
+import play.api.mvc.{ Session, RequestHeader }
 
 import lila.core.email.EmailAddress
 import lila.core.id.SessionId
@@ -27,9 +27,10 @@ trait LilaCookie:
   ): Cookie
 
 object LilaCookie:
-  val sessionId = "sid"
+  val sessionIdKey = "sid"
   val noRemember = "noRemember"
-  def sid(req: RequestHeader): Option[SessionId] = SessionId.from(req.session.get(sessionId))
+  def sessionId(req: RequestHeader): Option[SessionId] = sessionId(req.session)
+  def sessionId(session: Session): Option[SessionId] = SessionId.from(session.get(sessionIdKey))
 
 trait SecurityApi:
   def shareAnIpOrFp(users: PairOf[UserId]): Fu[Boolean]

@@ -3,7 +3,7 @@ package ui
 
 import play.api.data.Form
 
-import lila.core.id.SessionId
+import lila.core.id.AuthId
 import lila.ui.*
 import lila.ui.ScalatagsTemplate.{ *, given }
 
@@ -15,7 +15,7 @@ final class AccountSecurity(helpers: Helpers)(
   def apply(
       u: User,
       sessions: List[lila.security.LocatedSession],
-      curSessionId: Option[SessionId],
+      curAuthId: Option[AuthId],
       clients: List[lila.oauth.AccessTokenApi.Client],
       personalAccessTokens: Int
   )(using Context) =
@@ -36,13 +36,13 @@ final class AccountSecurity(helpers: Helpers)(
                 submitButton(cls := "button button-empty button-red yes-no-confirm"):
                   trans.site.revokeAllSessions()
           ),
-          table(sessions, curSessionId, clients, personalAccessTokens)
+          table(sessions, curAuthId, clients, personalAccessTokens)
         )
       )
 
   private def table(
       sessions: List[lila.security.LocatedSession],
-      curSessionId: Option[SessionId],
+      curAuthId: Option[AuthId],
       clients: List[lila.oauth.AccessTokenApi.Client],
       personalAccessTokens: Int
   )(using Translate) =
@@ -51,7 +51,7 @@ final class AccountSecurity(helpers: Helpers)(
         tr(
           td(cls := "icon")(
             span(
-              cls := curSessionId.map(cur => s"is-${if cur == s.session.id then "gold" else "green"}"),
+              cls := curAuthId.map(cur => s"is-${if cur == s.session.id then "gold" else "green"}"),
               dataIcon := (if s.session.isMobile then Icon.PhoneMobile else Icon.ScreenDesktop)
             )
           ),
@@ -63,11 +63,11 @@ final class AccountSecurity(helpers: Helpers)(
             s.session.date.map { date =>
               p(cls := "date")(
                 momentFromNow(date),
-                curSessionId.has(s.session.id).option(span(cls := "current")("[CURRENT]"))
+                curAuthId.has(s.session.id).option(span(cls := "current")("[CURRENT]"))
               )
             }
           ),
-          curSessionId.map { cur =>
+          curAuthId.map { cur =>
             td(
               (s.session != cur).option(
                 postForm(action := routes.Account.signout(s.session.id.value))(

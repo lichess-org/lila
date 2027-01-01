@@ -99,8 +99,10 @@ private final class RelayGroupForm:
       .split("\n")
       .toList
       .take(50)
-      .map(_.trim.takeWhile(' ' != _))
-      .flatMap(parseId)
+      .map(_.trim)
+      .flatMap: line =>
+        // toursAsText puts the name before the id, and names can contain commas
+        parseId(line.drop(line.lastIndexOf(',') + 1)).orElse(parseId(line.takeWhile(' ' != _)))
       .toNel
       .map(_.map(RelayTour.TourPreview(_, RelayTour.Name(""), active = false, live = none)))
 

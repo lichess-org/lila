@@ -25,18 +25,18 @@ final class T3AuthMonitor(using Executor):
     def fail(reason: String, formErr: Option[Form[?]] = none)(
         client: String
     )(using req: Req): Unit =
-      for sid <- LilaCookie.sid(req)
+      for sessionId <- LilaCookie.sessionId(req)
       do
         formErr.foreach: f =>
           mon
             .formError(listStr(f.errors.map(_.key)), listStr(f.errors.flatMap(_.messages.headOption)))(client)
             .increment()
           mon.failure(reason, unique = false)(client).increment()
-        if !hasFailed.get(sid) then mon.failure(reason, unique = true)(client).increment()
-        hasFailed.put(sid)
+        if !hasFailed.get(sessionId) then mon.failure(reason, unique = true)(client).increment()
+        hasFailed.put(sessionId)
 
     def success(client: String)(using req: Req): Unit =
-      mon.success(hasFailed = LilaCookie.sid(req).exists(hasFailed.get))(client).increment()
+      mon.success(hasFailed = LilaCookie.sessionId(req).exists(hasFailed.get))(client).increment()
 
     def step(s: String)(client: String): Unit =
       mon.step(s)(client).increment()

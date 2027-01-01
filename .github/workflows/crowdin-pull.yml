@@ -15,7 +15,7 @@ jobs:
         uses: actions/checkout@v7.0.1
 
       - name: crowdin action
-        uses: crowdin/github-action@v3.6.0
+        uses: crowdin/github-action@v3.6.1
         with:
           upload_sources: false
           upload_translations: false

@@ -466,9 +466,7 @@ final class TournamentApi(
         }
 
   def onInconsistentPairing(err: Throwable): Funit = err match
-    case err: InconsistentPairing =>
-      logger.error(err.message)
-      finishGame(err.game).logFailure(logger, _ => err.message)
+    case err: InconsistentPairing => finishGame(err.game).logFailure(logger, _ => err.message)
     case _ => funit
 
   private[tournament] def finishGame(game: Game): Funit =
