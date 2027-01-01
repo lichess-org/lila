@@ -14,10 +14,10 @@ workflows:
     '.github/workflows/codeql-cache-prune.yml': []
     '.github/workflows/crowdin-pull.yml':
         - 'actions/checkout@v7.0.1'
-        - 'crowdin/github-action@v3.6.0'
+        - 'crowdin/github-action@v3.6.1'
     '.github/workflows/crowdin-push.yml':
         - 'actions/checkout@v7.0.1'
-        - 'crowdin/github-action@v3.6.0'
+        - 'crowdin/github-action@v3.6.1'
     '.github/workflows/devenv.yml':
         - 'actions/checkout@v7.0.1'
         - 'cachix/cachix-action@v17'
@@ -138,9 +138,9 @@ dependencies:
         repo_id: 941189561
         uses:
             - 'carabiner-dev/actions@2fec8bd8e1dcfdea26080648070b4827f1fa0584'
-    'crowdin/github-action@v3.6.0':
-        ref: 'v3.6.0'
-        commit: 'sha1-d651c77756acbe11a31d77a6fb79d8a239e1e05a'
+    'crowdin/github-action@v3.6.1':
+        ref: 'v3.6.1'
+        commit: 'sha1-c056ce8775da27bb0648edc1b2164349b2a25cc0'
         owner_id: 861398
         repo_id: 258521306
     'docker/build-push-action@v7.4.0':
