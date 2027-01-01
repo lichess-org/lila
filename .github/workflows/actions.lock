@@ -43,7 +43,7 @@ workflows:
     '.github/workflows/scala-steward.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-java@v6.3.0'
-        - 'scala-steward-org/scala-steward-action@v2.97.0'
+        - 'scala-steward-org/scala-steward-action@v2.98.0'
     '.github/workflows/server.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-java@v6.3.0'
@@ -186,8 +186,8 @@ dependencies:
         uses:
             - 'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9'
             - 'carabiner-dev/actions@32587e82f960d49b36101e8c45d1956e511965d3'
-    'scala-steward-org/scala-steward-action@v2.97.0':
-        ref: 'v2.97.0'
-        commit: 'sha1-3e5cae868160200afda12b57c150e56cede989ab'
+    'scala-steward-org/scala-steward-action@v2.98.0':
+        ref: 'v2.98.0'
+        commit: 'sha1-65488ff3663eccd31904d6e6a829f01fd761e1c6'
         owner_id: 45183761
         repo_id: 260275735
