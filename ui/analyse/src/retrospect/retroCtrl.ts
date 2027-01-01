@@ -26,6 +26,8 @@ export interface RetroCtrl {
   onMergeAnalysisData(): void;
   completion(): [number, number];
   reset(): void;
+  hasMissed(): boolean;
+  retryMissed(): void;
   flip(): void;
   preventGoingToNextMove(): boolean;
   close(): void;
@@ -53,6 +55,8 @@ export function make(root: AnalyseCtrl, color: Color): RetroCtrl {
   let candidateNodes: TreeNode[] = [];
   const explorerCancelPlies: number[] = [];
   let solvedPlies: number[] = [];
+  let missedPlies: number[] = []; // solution viewed or skipped
+  let solvedBeforeRetry = 0; // left out of the progress count while retrying missed mistakes
   const current = prop<Retrospection | null>(null);
   const feedback = prop<Feedback>('find');
 
@@ -191,17 +195,24 @@ export function make(root: AnalyseCtrl, color: Color): RetroCtrl {
   function viewSolution() {
     feedback('view');
     root.userJump(current()!.solution.path);
-    solveCurrent();
+    missCurrent();
   }
 
   function skip() {
-    solveCurrent();
+    missCurrent();
     jumpToNext();
   }
 
   function solveCurrent() {
     if (current()) solvedPlies.push(current()!.fault.node.ply);
   }
+
+  function missCurrent() {
+    if (current()) missedPlies.push(current()!.fault.node.ply);
+    solveCurrent();
+  }
+
+  const isPlyMissed = (ply: Ply): boolean => missedPlies.includes(ply);
 
   const hideComputerLine = (node: TreeNode): boolean =>
     isPlyLearnCandidate(node.ply) && !isPlySolved(node.ply);
@@ -233,9 +244,18 @@ export function make(root: AnalyseCtrl, color: Color): RetroCtrl {
     onMergeAnalysisData,
     feedback,
     isSolving,
-    completion: () => [solvedPlies.length, candidateNodes.length],
+    completion: () => [solvedPlies.length - solvedBeforeRetry, candidateNodes.length - solvedBeforeRetry],
     reset() {
       solvedPlies = [];
+      missedPlies = [];
+      solvedBeforeRetry = 0;
+      jumpToNext();
+    },
+    hasMissed: () => candidateNodes.some(n => isPlyMissed(n.ply)),
+    retryMissed() {
+      solvedPlies = candidateNodes.map(n => n.ply).filter(ply => !isPlyMissed(ply));
+      solvedBeforeRetry = solvedPlies.length;
+      missedPlies = [];
       jumpToNext();
     },
     flip() {
