@@ -53,7 +53,7 @@ workflows:
     '.github/workflows/translations.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/setup-node@v7.1.0'
-        - 'awalsh128/cache-apt-pkgs-action@v2.0.0'
+        - 'awalsh128/cache-apt-pkgs-action@v2.1.0'
         - 'pnpm/action-setup@v6.1.1'
 dependencies:
     'actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9':
@@ -96,9 +96,9 @@ dependencies:
         commit: 'sha1-cf430e030ddbb5b0abf93d22962f4752f3646cd9'
         owner_id: 44036562
         repo_id: 192625955
-    'awalsh128/cache-apt-pkgs-action@v2.0.0':
-        ref: 'v2.0.0'
-        commit: 'sha1-009d70260b0f2e115cfa77447f8bd04c8e797064'
+    'awalsh128/cache-apt-pkgs-action@v2.1.0':
+        ref: 'v2.1.0'
+        commit: 'sha1-e2386ded6683564b40299d8b8e2ecd74275cd899'
         owner_id: 2087466
         repo_id: 408212054
     'cachix/cachix-action@v17':
