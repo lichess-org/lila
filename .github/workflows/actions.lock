@@ -21,7 +21,7 @@ workflows:
     '.github/workflows/devenv.yml':
         - 'actions/checkout@v7.0.1'
         - 'cachix/cachix-action@v17'
-        - 'cachix/install-nix-action@v32.1.0'
+        - 'cachix/install-nix-action@v32.1.1'
     '.github/workflows/flair.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/lint.yml':
@@ -106,9 +106,9 @@ dependencies:
         commit: 'sha1-38b082610b782e7e93e209c35fd730d399dee866'
         owner_id: 36824654
         repo_id: 211717886
-    'cachix/install-nix-action@v32.1.0':
-        ref: 'v32.1.0'
-        commit: 'sha1-382a9ed9481c7c1f94f68b72ef105b3417c73877'
+    'cachix/install-nix-action@v32.1.1':
+        ref: 'v32.1.1'
+        commit: 'sha1-f0447bf06aa65bf41cbcb8dc59be1676534b620c'
         owner_id: 36824654
         repo_id: 212301524
     'carabiner-dev/actions@16009dca48ac369882d4333f1d15d7cd3a4ded31':
