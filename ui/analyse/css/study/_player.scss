@@ -3,6 +3,10 @@
 
 $player-height: 1.6rem;
 
+body.header-margin:has(> .is3d) {
+  ---site-header-margin: calc(#{$site-header-margin-extra} + 2vmin);
+}
+
 .analyse.has-players {
   .main-board cg-board {
     border-radius: 0;
@@ -38,9 +42,9 @@ $player-height: 1.6rem;
     top: #{-$player-height};
 
     .is3d & {
-      @extend %box-radius;
-
       top: calc(#{-$player-height} - var(---cg-width) / 20);
+      box-sizing: content-box;
+      padding-bottom: calc(var(---cg-width) / 20);
     }
   }
 
