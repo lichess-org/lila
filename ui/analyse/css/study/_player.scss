@@ -4,7 +4,7 @@
 $player-height: 1.6rem;
 
 body.header-margin:has(> .is3d) {
-  ---site-header-margin: calc(#{$site-header-margin-extra} + 3vmin);
+  ---site-header-margin: calc(#{$site-header-margin-extra} + 2vmin);
 }
 
 .analyse.has-players {
