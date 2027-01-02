@@ -91,7 +91,7 @@ final class PlayApi(env: Env) extends LilaController(env):
             env.bot.player.resign(pov).pipe(toResult)
         case Array("game", id, "draw", bool) =>
           as(GameAnyId(id).gameId): pov =>
-            fuccess(env.bot.player.setDraw(pov, lila.common.Form.trueish(bool))).pipe(toResult)
+            env.bot.player.setDraw(pov, lila.common.Form.trueish(bool)).pipe(toResult)
         case Array("game", id, "takeback", bool) =>
           as(GameAnyId(id).gameId): pov =>
             fuccess(env.bot.player.setTakeback(pov, lila.common.Form.trueish(bool))).pipe(toResult)
