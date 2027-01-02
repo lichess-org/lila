@@ -4,7 +4,7 @@ import type { Shape } from 'lib/tree/types';
 import type AnalyseCtrl from './ctrl';
 import type { ExplorerGameRef } from './explorer/interfaces';
 import type { EvalGetData, EvalPutData, Opening, AnalysisUpdate } from './interfaces';
-import type { AnaDrop, AnaMove, ChapterData, EditChapterData } from './study/interfaces';
+import type { AnaDrop, AnaMove, ChapterData, ClockCentis, EditChapterData } from './study/interfaces';
 import type { FormData as StudyFormData } from './study/studyForm';
 
 interface MoveOpts {
@@ -33,6 +33,7 @@ export interface StudySocketSendParams {
   shapes: (d: ReqPosition & { shapes: Shape[] }) => void;
   setComment: (d: ReqPosition & { id?: string; text: string }) => void;
   deleteComment: (d: ReqPosition & { id: string }) => void;
+  setClock: (d: ReqPosition & { centis: ClockCentis }) => void;
   setGamebook: (d: ReqPosition & { gamebook: { deviation?: string; hint?: string } }) => void;
   toggleGlyph: (d: ReqPosition & { id: number }) => void;
   explorerGame: (d: ReqPosition & ExplorerGameRef & { insert: boolean }) => void;

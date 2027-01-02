@@ -466,6 +466,12 @@ final class StudyApi(
     sequenceStudyWithChapter(studyId, position.chapterId):
       doSetClock(_, position, clock)(who)
 
+  def setClockFromUI(studyId: StudyId, position: Position.Ref, clock: Clock)(who: Who): Funit =
+    sequenceStudyWithChapter(studyId, position.chapterId):
+      case sc @ Study.WithChapter(study, _) =>
+        Contribute(who.u, study):
+          doSetClock(sc, position, clock)(who)
+
   private def doSetClock(sc: Study.WithChapter, position: Position.Ref, clock: Clock)(
       who: Who
   ): Funit =

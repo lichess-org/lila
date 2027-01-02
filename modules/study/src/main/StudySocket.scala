@@ -13,7 +13,7 @@ import lila.core.id.RelayRoundId
 import lila.core.socket.{ protocol as P, * }
 import lila.core.study.Visibility
 import lila.room.RoomSocket.{ Protocol as RP, * }
-import lila.tree.Branch
+import lila.tree.{ Branch, Clock }
 import lila.tree.Node.{ Comment, Gamebook, Shape, Shapes, lichobileNodeJsonWriter }
 
 final private class StudySocket(
@@ -198,6 +198,14 @@ final private class StudySocket(
               .asOpt[String]
               .foreach: id =>
                 applyWho(api.deleteComment(studyId, position, Comment.Id(id)))
+
+        case "setClock" =>
+          reading[Position.Ref](o): position =>
+            (o \ "d" \ "centis")
+              .asOpt[Int]
+              .filter(_ >= 0)
+              .foreach: centis =>
+                applyWho(api.setClockFromUI(studyId, position, Clock(Centis(centis))))
 
         case "setGamebook" =>
           reading[Position.Ref](o): position =>
