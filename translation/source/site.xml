@@ -914,6 +914,7 @@ Friends playing: %2$s</string>
   <string name="doneReviewingWhiteMistakes">Done reviewing white's mistakes</string>
   <string name="doneReviewingBlackMistakes">Done reviewing black's mistakes</string>
   <string name="doItAgain">Do it again</string>
+  <string name="retryMissedMistakes" comment="Shown after reviewing all mistakes in Learn from your mistakes. Starts again with only the mistakes that were skipped, or whose solution was viewed.">Retry the ones you missed</string>
   <string name="reviewWhiteMistakes">Review white's mistakes</string>
   <string name="reviewBlackMistakes">Review black's mistakes</string>
   <string name="advantage">Advantage</string>
