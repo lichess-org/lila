@@ -30,7 +30,7 @@ import stepwiseScroll from '@/view/stepwiseScroll';
 
 import type { CevalCtrl } from '../ctrl';
 import { type CevalHandler, type NodeEvals, CevalState } from '../types';
-import { renderEval } from '../util';
+import { renderEval, renderNodes } from '../util';
 import { povChances } from '../winningChances';
 import { renderPvBoard } from './pvBoard';
 import { renderCevalSettings } from './settings';
@@ -69,17 +69,19 @@ function localEvalNodes(ctrl: CevalHandler, evs: NodeEvals): Array<VNode | strin
   }
   const { depthText, npsText } = localInfo(ctrl, evs.client);
 
-  t.push(depthText);
+  const title = renderNodes(evs.client.nodes);
+  t.push(span({ title }, depthText));
   if (evs.client.cloud && !ceval.isComputing)
     t.push(span('.cloud', { title: i18n.site.cloudAnalysis }, 'Cloud'));
   if (ceval.isInfinite) t.push(span('.infinite', { title: i18n.site.infiniteAnalysis }, '∞'));
-  if (npsText) t.push(' · ' + npsText);
+  if (npsText) t.push(span({ title }, ' · ' + npsText));
   return t;
 }
 
-function threatInfo(ctrl: CevalHandler, threat?: LocalEval | false): string {
+function threatInfo(ctrl: CevalHandler, threat?: LocalEval | false): VNode {
   const info = localInfo(ctrl, threat);
-  return info.depthText + (info.knps ? ' · ' + info.npsText : '');
+  const text = info.depthText + (info.knps ? ' · ' + info.npsText : '');
+  return span({ title: renderNodes(threat ? threat.nodes : undefined) }, text);
 }
 
 function localInfo(ctrl: CevalHandler, ev?: ClientEval | false): EvalInfo {
