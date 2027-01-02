@@ -48,6 +48,11 @@ a {
   }
 }
 
+// focus moved with a game controller shows the same ring as with the keyboard
+[data-gamepad-nav] :focus {
+  outline: $outline;
+}
+
 button {
   appearance: none;
   background: none;
