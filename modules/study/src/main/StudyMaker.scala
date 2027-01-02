@@ -83,6 +83,7 @@ final private class StudyMaker(
         order = 1,
         ownerId = me.userId,
         practice = false,
+        recall = false,
         gamebook = false,
         conceal = None
       )
