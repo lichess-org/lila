@@ -4,7 +4,7 @@ import { povChances } from 'lib/ceval/winningChances';
 import { storedBooleanPropWithEffect } from 'lib/storage';
 import type { ClientEval, TreeNode } from 'lib/tree/types';
 
-import type { EvalHitMulti } from '../interfaces';
+import type { EvalHitMulti, EvalHitMultiArray } from '../interfaces';
 import type { ServerNodeMsg } from './interfaces';
 import type { StudyChapters } from './studyChapters';
 
@@ -79,8 +79,10 @@ export class MultiCloudEval {
 
   private readonly requestNewEvals = debounce(this.sendRequestNow, 2000);
 
-  onCloudEval = (d: EvalHitMulti) => {
-    this.cloudEvals.set(d.fen, { ...d, chances: povChances('white', d) });
+  onCloudEval = (d: EvalHitMulti | EvalHitMultiArray): void => {
+    const hits = 'multi' in d ? d.multi : [d];
+    if (!hits.length) return;
+    for (const ev of hits) this.cloudEvals.set(ev.fen, { ...ev, chances: povChances('white', ev) });
     this.redraw();
   };
 

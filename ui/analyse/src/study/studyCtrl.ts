@@ -904,10 +904,8 @@ export default class StudyCtrl {
     error(msg: string) {
       alert(msg);
     },
-    evalHitMulti: (e: EvalHitMulti | EvalHitMultiArray) => {
-      ('multi' in e ? e.multi : [e]).forEach(ev => {
-        this.multiBoard.multiCloudEval?.onCloudEval(ev);
-      });
+    evalHitMulti: e => {
+      this.multiBoard.multiCloudEval?.onCloudEval(e);
     },
   };
 }
