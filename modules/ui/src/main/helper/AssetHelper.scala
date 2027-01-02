@@ -15,6 +15,7 @@ trait AssetHelper:
   def routeUrl: RouteUrl
   def assetFullUrl(path: String): Url
   def assetPath(path: String): Path
+  def inlineSvgIcon(name: String): Tag
   def imageGetOrigin: ImageGetOrigin
 
   given ImageGetOrigin = imageGetOrigin

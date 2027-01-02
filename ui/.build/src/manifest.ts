@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import { join } from 'node:path';
 import pc from 'picocolors';
 
-import { shallowSort, isContained } from './algo.ts';
+import { shallowSort, isContained, isEquivalent } from './algo.ts';
 import { jsLogger } from './console.ts';
 import { env } from './env.ts';
 import { getHash } from './parse.ts';
@@ -13,14 +13,16 @@ const manifest = {
   js: {} as Manifest,
   css: {} as Manifest,
   hashed: {} as Manifest,
+  svgIcons: {} as Record<string, SvgIcon>,
   dirty: false,
 };
 let writeTimer: NodeJS.Timeout;
 
 type SplitAsset = { hash?: string; path?: string; imports?: string[]; inline?: string; omit?: boolean };
+type SvgIcon = { viewBox: string; contents: string };
 
 export type Manifest = Record<string, SplitAsset>;
-export type ManifestUpdate = Partial<Omit<typeof manifest, 'dirty'>>;
+export type ManifestUpdate = Partial<Pick<typeof manifest, 'i18n' | 'js' | 'css' | 'hashed' | 'svgIcons'>>;
 
 export function stopManifest(clear = false): void {
   clearTimeout(writeTimer);
@@ -29,18 +31,25 @@ export function stopManifest(clear = false): void {
     manifest.js = {};
     manifest.css = {};
     manifest.hashed = {};
+    manifest.svgIcons = {};
     manifest.dirty = false;
   }
 }
 
 export function updateManifest(update: ManifestUpdate = {}): void {
-  for (const [key, partial] of Object.entries(update) as [keyof ManifestUpdate, Manifest][]) {
+  for (const key of ['i18n', 'js', 'css', 'hashed'] as const) {
+    const partial = update[key];
+    if (!partial) continue;
     const full = manifest[key];
     if (isContained(full, partial)) continue;
     for (const [name, entry] of Object.entries(partial)) {
       full[name] = shallowSort({ ...full[name], ...entry });
     }
     manifest[key] = shallowSort(full);
+    manifest.dirty = true;
+  }
+  if (update.svgIcons && !isEquivalent(manifest.svgIcons, update.svgIcons)) {
+    manifest.svgIcons = update.svgIcons;
     manifest.dirty = true;
   }
   if (manifest.dirty) {
@@ -73,7 +82,9 @@ async function writeManifest() {
     .filter(([, { omit }]) => !omit)
     .map(([name, { hash }]) => pairLine([name, { hash }]))
     .join(',');
-  clientJs.push(`s.manifest={\ncss:{${cssLines}},\njs:{${jsLines}},\nhashed:{${hashedLines}}\n};`);
+  clientJs.push(
+    `s.manifest={\ncss:{${cssLines}},\njs:{${jsLines}},\nhashed:{${hashedLines}},\nsvgIcons:${JSON.stringify(manifest.svgIcons)}\n};`,
+  );
 
   const hashable = clientJs.join('\n');
   const hash = getHash(hashable);
@@ -84,6 +95,7 @@ async function writeManifest() {
       js: compactManifest({ manifest: { hash }, ...manifest.js, ...manifest.i18n }),
       css: compactManifest(manifest.css),
       hashed: compactManifest(manifest.hashed),
+      svgIcons: manifest.svgIcons,
     },
     null,
     env.prod ? undefined : 2,

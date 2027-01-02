@@ -5,4 +5,4 @@ trait SvgIcons:
 
   enum icons:
     case heart, `heart-outline`, prune, friends, `bell-outline`, search
-    def svg = SvgHelper.svgUse(assetPath(s"images/icons/$this.svg"))
+    def svg = inlineSvgIcon(this.toString)

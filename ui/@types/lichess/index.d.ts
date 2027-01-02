@@ -44,6 +44,7 @@ interface Site {
     css: Manifest;
     js: Manifest;
     hashed: Manifest;
+    svgIcons: Record<string, { viewBox: string; contents: string }>;
     i18n?: Manifest;
   };
 }

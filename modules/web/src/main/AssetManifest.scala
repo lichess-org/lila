@@ -8,10 +8,11 @@ import lila.common.config.GetRelativeFile
 
 final class AssetManifest(getFile: GetRelativeFile):
 
-  private var maps: AssetMaps = AssetMaps(Map.empty, Map.empty, Map.empty, java.time.Instant.MIN)
+  private var maps: AssetMaps = AssetMaps(Map.empty, Map.empty, Map.empty, Map.empty, java.time.Instant.MIN)
 
   def css(key: String): String = maps.css.getOrElse(key, key)
   def hashed(path: String): Option[String] = maps.hashed.get(path)
+  def svgIcon(name: String): Option[InlineSvgIcon] = maps.svgIcons.get(name)
   def js(key: String): Option[String] = maps.jsGet(key).flatMap(_.path)
   def jsAndDeps(keys: List[String]): List[String] = keys.flatMap { key =>
     maps.jsGet(key).so(_.allModules)
@@ -87,7 +88,20 @@ final class AssetManifest(getFile: GetRelativeFile):
         (key, s"hashed/$hashedName")
       .toMap
 
-    AssetMaps(js, css, hashed, nowInstant)
+    val svgIcons = (manifest \ "svgIcons")
+      .asOpt[JsObject]
+      .fold(Map.empty[String, InlineSvgIcon])(
+        _.value
+          .map { case (name, icon) =>
+            name -> InlineSvgIcon(
+              (icon \ "viewBox").as[String],
+              (icon \ "contents").as[String]
+            )
+          }
+          .toMap
+      )
+
+    AssetMaps(js, css, hashed, svgIcons, nowInstant)
 
   update()
 
@@ -98,6 +112,7 @@ final class AssetManifest(getFile: GetRelativeFile):
       js: Map[String, SplitAsset],
       css: Map[String, String],
       hashed: Map[String, String],
+      svgIcons: Map[String, InlineSvgIcon],
       modified: Instant
   ):
     def jsGet(key: String): Option[SplitAsset] =
@@ -108,5 +123,7 @@ final class AssetManifest(getFile: GetRelativeFile):
             val dot = key.lastIndexOf('.')
             if dot > 0 then js.get(s"${key.slice(0, dot)}.en-GB")
             else none
+
+final case class InlineSvgIcon(viewBox: String, contents: String)
 
 private case object AssetManifestUpdate
