@@ -71,6 +71,6 @@ final class Analyser(
     val tree = TreeBuilder(game, analysis.some, initialFen, ExportOptions.default, lila.log.system.warn)
     val division = divider(game.id, game.sans, game.variant, initialFen.some)
     Json.obj(
-      "analysis" -> JsonView.bothPlayers(game.startedAtPly, analysis, division = division),
+      "analysis" -> JsonView.bothPlayers(game.startedAtPly, analysis, game.variant, division = division),
       "tree" -> Node.lichobileNodeJsonWriter.writes(tree)
     )

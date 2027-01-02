@@ -106,7 +106,8 @@ private[study] final class Merger(
             Progress(
               chapterId = chapter.id,
               tree = chapter.root,
-              analysis = analysisJson.bothPlayers(chapter.root.ply, analysis, division = division),
+              analysis = analysisJson
+                .bothPlayers(chapter.root.ply, analysis, chapter.setup.variant, division = division),
               division = division
             )
           )
@@ -137,7 +138,7 @@ private def withAnalysis(
     variant: chess.variant.Variant,
     analysis: Analysis
 ): Root = cleanRoot.mainline
-  .zip(analysis.infoAdvices)
+  .zip(analysis.infoAdvices(variant))
   .foldLeft(cleanRoot.copy(eval = analysis.initialScore.map(lila.tree.evals.fromScore)) -> UciPath.root):
     case ((root, path), (node, (info, advOpt))) =>
       val nextPath = path + node.id
@@ -173,7 +174,7 @@ private def incomingCompPaths(chapter: Chapter, analysis: Analysis): Set[UciPath
         loop(restNodes, restInfoAdvices, path + node.id, paths ++ linePaths)
       case _ => paths
 
-  loop(chapter.root.mainline, analysis.infoAdvices, UciPath.root, Set.empty)
+  loop(chapter.root.mainline, analysis.infoAdvices(chapter.setup.variant), UciPath.root, Set.empty)
 
 private def compPaths(parentPath: UciPath, line: Branch): Set[UciPath] =
   val path = parentPath + line.id

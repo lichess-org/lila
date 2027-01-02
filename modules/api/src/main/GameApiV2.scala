@@ -344,7 +344,7 @@ final class GameApiV2(
           .player(p, user)
           .add:
             "analysis" -> analysisOption.flatMap:
-              analysisJson.player(g.pov(p.color).sideAndStart)(_, accuracy, ~phases)
+              analysisJson.player(g.pov(p.color).sideAndStart)(_, g.variant, accuracy, ~phases)
           .add("team" -> teams.map(_(p.color))))
     )
     .add("fullId" -> config.by.flatMap(Pov(g, _)).map(_.fullId))
@@ -359,7 +359,10 @@ final class GameApiV2(
     })
     .add("pgn" -> pgn)
     .add("daysPerTurn" -> g.daysPerTurn)
-    .add("analysis" -> analysisOption.ifTrue(flags.evals).map(analysisJson.moves(_, withGlyph = false)))
+    .add:
+      "analysis" -> analysisOption
+        .ifTrue(flags.evals)
+        .map(analysisJson.moves(_, g.variant, withGlyph = false))
     .add("arenaTour" -> arena)
     .add("swissTour" -> g.swissId.map(id => Json.obj("id" -> id)))
     .add("clock" -> g.clock.map: clock =>

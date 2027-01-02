@@ -144,9 +144,9 @@ final class GifExport(
         .add("white", c.white.lift((ply - 1).atLeast(0) / 2).map(_.centis))
         .add("black", c.black.lift((ply - 2).atLeast(0) / 2).map(_.centis))
 
-  private def glyphsMap(analysis: Option[Analysis]): Map[Ply, Glyph] =
+  private def glyphsMap(game: Game, analysis: Option[Analysis]): Map[Ply, Glyph] =
     analysis.fold(Map.empty[Ply, Glyph]): a =>
-      a.advices.map(adv => adv.ply -> adv.judgment.glyph).toMap
+      a.advices(game.variant).map(adv => adv.ply -> adv.judgment.glyph).toMap
 
   private def frames(
       game: Game,
@@ -155,7 +155,7 @@ final class GifExport(
       options: GifExport.Options
   ): JsArray =
     val positions = Position(game.variant, initialFen).playPositions(game.sans).getOrElse(List(game.position))
-    val glyphs = options.glyphs.so(glyphsMap(analysis))
+    val glyphs = options.glyphs.so(glyphsMap(game, analysis))
     val clocks = options.clocks.so(game.clockHistory)
     framesRec(
       positions.zip(scaleMoveTimes(~game.moveTimes).map(some).padTo(positions.length, None)),
