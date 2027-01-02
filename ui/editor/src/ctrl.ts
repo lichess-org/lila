@@ -35,6 +35,14 @@ import {
   CASTLING_TOGGLES,
 } from './interfaces';
 
+interface EditorPosition {
+  fen: FEN;
+  variant: VariantKey;
+  chess960PositionId?: number;
+  guessCastlingToggles: boolean;
+  castlingToggles: CastlingToggles<boolean>;
+}
+
 export default class EditorCtrl implements CevalHandler {
   options: Options;
   chessground?: CgApi;
@@ -59,6 +67,8 @@ export default class EditorCtrl implements CevalHandler {
   threatMode: Prop<boolean> = prop(false);
   private readonly cevalEnabledProp = prop(false);
   private cevalPosition?: string;
+  private readonly history: EditorPosition[] = [];
+  private historyIndex = -1;
 
   constructor(
     readonly cfg: Config,
@@ -95,7 +105,9 @@ export default class EditorCtrl implements CevalHandler {
         .bind('l', () => this.cevalEnabled(!this.cevalEnabled()))
         .bind('x', () => this.toggleThreatMode())
         .bind('c', () => this.clearBoard())
-        .bind('p', () => this.startPosition());
+        .bind('p', () => this.startPosition())
+        .bind('mod+z', () => this.stepHistory(-1))
+        .bind('mod+shift+z', () => this.stepHistory(1));
 
     this.castlingToggles = { K: false, Q: false, k: false, q: false };
     const params = new URLSearchParams(location.search);
@@ -123,6 +135,7 @@ export default class EditorCtrl implements CevalHandler {
       this.setSetup(defaultSetup());
     });
 
+    this.recordPosition(this.getFen());
     const cevalFen = this.getLegalFen() || this.getFen();
     this.cevalNode = this.makeCevalNode(cevalFen);
     this.ceval = new CevalCtrl(this.makeCevalOpts(cevalFen));
@@ -259,6 +272,37 @@ export default class EditorCtrl implements CevalHandler {
     return this.cevalNode;
   }
 
+  private recordPosition(fen: FEN): void {
+    if (this.options.bindHotkeys === false) return;
+    const current = this.history[this.historyIndex];
+    if (current?.fen === fen && current.variant === this.variant) return;
+
+    this.history.splice(this.historyIndex + 1);
+    this.history.push({
+      fen,
+      variant: this.variant,
+      chess960PositionId: this.chess960PositionId,
+      guessCastlingToggles: this.guessCastlingToggles,
+      castlingToggles: { ...this.castlingToggles },
+    });
+    if (this.history.length > 100) this.history.shift();
+    this.historyIndex = this.history.length - 1;
+  }
+
+  private stepHistory(delta: number): void {
+    const position = this.history[this.historyIndex + delta];
+    if (!position) return;
+    this.historyIndex += delta;
+    this.chessground?.cancelMove();
+    this.variant = position.variant;
+    this.chess960PositionId = position.chess960PositionId;
+    this.chessground?.set({ fen: position.fen });
+    this.setSetup(parseFen(position.fen).unwrap());
+    this.guessCastlingToggles = position.guessCastlingToggles;
+    this.castlingToggles = { ...position.castlingToggles };
+    this.onChange();
+  }
+
   onChange(): void {
     // We can use the first field of the fen now; it's the ep and castle fields that may be inaccurate at the moment.
     this.chess960PositionId = boardFenToChess960Id(this.getFen().split(' ')[0]) ?? this.chess960PositionId;
@@ -268,6 +312,7 @@ export default class EditorCtrl implements CevalHandler {
       this.castlingToggles = { ...this.enabledCastlingToggles };
     }
     const fen = this.fenFixedEp(this.getFen());
+    this.recordPosition(fen);
     if (!this.cfg.embed) {
       window.history.replaceState(null, '', this.makeEditorUrl(fen, this.bottomColor()));
     }
@@ -493,13 +538,14 @@ export default class EditorCtrl implements CevalHandler {
       _ => false,
     );
 
-  setVariant(variant: VariantKey): void {
+  setVariant(variant: VariantKey, random960 = false): void {
     this.variant = variant;
     if (variant === 'crazyhouse') this.pockets ||= Material.empty();
     else this.pockets = undefined;
     if (variant === 'threeCheck') this.remainingChecks ||= RemainingChecks.default();
     else this.remainingChecks = undefined;
-    this.onChange();
+    if (random960) this.setRandom960Position();
+    else this.onChange();
   }
 
   setOrientation(o: Color): void {
