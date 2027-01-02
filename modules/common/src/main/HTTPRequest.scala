@@ -114,13 +114,6 @@ object HTTPRequest:
   def actionName(req: Req): String =
     req.attrs.get(Router.Attrs.ActionName).getOrElse("NoHandler")
 
-  private val LichobileVersionHeaderPattern = """application/vnd\.lichess\.v(\d++)\+json""".r
-
-  def apiVersion(req: Req): Option[ApiVersion] =
-    accepts(req).flatMap:
-      case LichobileVersionHeaderPattern(v) => ApiVersion.from(v.toIntOption)
-      case _ => none
-
   def queryStringGet(name: String)(using req: Req): Option[String] =
     req.queryString.get(name).flatMap(_.headOption).filter(_.nonEmpty)
 

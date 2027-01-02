@@ -34,7 +34,7 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
       result: => Option[Result] = None
   )(using ctx: Context): Fu[Result] = {
     for
-      authId <- api.saveAuthentication(u.id, ctx.mobileApiVersion, pwned)
+      authId <- api.saveAuthentication(u.id, pwned)
       res <- negotiate(
         result | Redirect(referrerOr(routes.Lobby.home)),
         for
@@ -344,7 +344,7 @@ final class Auth(env: Env, accountC: => Account) extends LilaController(env):
 
   private def redirectNewUser(user: UserModel)(using Context) =
     api
-      .saveAuthentication(user.id, ctx.mobileApiVersion, pwned = IsPwned.No)
+      .saveAuthentication(user.id, pwned = IsPwned.No)
       .flatMap: sessionId =>
         authenticateCookie(sessionId, remember = true):
           Redirect(referrerOr(routes.User.show(user.username)))

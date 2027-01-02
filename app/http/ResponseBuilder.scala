@@ -67,11 +67,9 @@ trait ResponseBuilder(using Executor)
     )
 
   def negotiateApi(html: => Fu[Result], api: ApiVersion => Fu[Result])(using ctx: Context): Fu[Result] =
-    lila.security.Mobile.Api
-      .requestVersion(ctx.req)
-      .match
-        case Some(v) => api(v).dmap(_.varyAccept)
-        case None => negotiate(html, api(ApiVersion.mobile))
+    lila.security.Mobile.Api.lichobileRequestVersion.match
+      case Some(v) => api(v).dmap(_.varyAccept)
+      case None => negotiate(html, api(ApiVersion.mobile))
 
   def negotiate(html: => Fu[Result], json: => Fu[Result])(using ctx: Context): Fu[Result] = {
     if HTTPRequest.acceptsJson(ctx.req) || HTTPRequest.acceptsNdJson(ctx.req) then json

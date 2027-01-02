@@ -56,7 +56,7 @@ final private[api] class RoundApi(
           jsonView.playerJson(pov, prefs, users, initialFen, ctxFlags),
           pov.game.simulId.so(simulApi.find),
           swissApi.gameView(pov),
-          ctx.myId.ifTrue(ctx.isMobileApi).so(noteApi.get(pov.gameId, _)),
+          lichobileUserNotes(pov.gameId),
           forecastApi.loadForDisplay(pov),
           bookmarkApi.exists(pov.game, ctx.me)
         ).tupled
@@ -88,7 +88,7 @@ final private[api] class RoundApi(
           jsonView.watcherJson(pov, users, opening, ctx.pref.some, ctx.me, tv, initialFen, ctxFlags),
           pov.game.simulId.so(simulApi.find),
           details.so(swissApi.gameView(pov)),
-          ctx.me.ifTrue(ctx.isMobileApi).so(noteApi.get(pov.gameId, _)),
+          lichobileUserNotes(pov.gameId),
           bookmarkApi.exists(pov.game, ctx.me)
         ).tupled
     yield (
@@ -133,7 +133,7 @@ final private[api] class RoundApi(
       tourApi.gameView.analysis(pov.game),
       pov.game.simulId.so(simulApi.find),
       swissApi.gameView(pov),
-      ctx.me.ifTrue(ctx.isMobileApi).so(noteApi.get(pov.gameId, _)),
+      lichobileUserNotes(pov.gameId),
       owner.so(forecastApi.loadForDisplay(pov)),
       withFlags.puzzles.so(opening).so(puzzleOpeningApi.getClosestTo(_, true)),
       bookmarkApi.exists(pov.game, ctx.me)
@@ -259,16 +259,8 @@ final private[api] class RoundApi(
         )
         .add("secondsToFinish" -> v.tour.isStarted.option(v.tour.secondsToFinish))
         .add("berserkable" -> v.tour.isStarted.option(v.tour.berserkable))
-        // mobile app API BC / should use game.expiration instead
-        .add("nbSecondsForFirstMove" -> v.tour.isStarted.option {
-          pov.game.timeForFirstMove.toSeconds
-        })
         .add("ranks" -> v.ranks)
-        .add(
-          "top",
-          v.top.map:
-            lila.tournament.JsonView.top(_, getLightUser)
-        )
+        .add("top", v.top.map(lila.tournament.JsonView.top(_, getLightUser)))
         .add(
           "team",
           v.teamVs
@@ -306,3 +298,6 @@ final private[api] class RoundApi(
           "nbPlaying" -> simul.playingPairings.size
         )
     )
+
+  private def lichobileUserNotes(game: GameId)(using ctx: Context) =
+    HTTPRequest.isLichobile(using ctx.req).so(ctx.myId).so(noteApi.get(game, _))

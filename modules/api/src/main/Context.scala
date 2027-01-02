@@ -46,9 +46,7 @@ class Context(
 ) extends lila.ui.Context:
   export loginContext.*
   def ip: IpAddress = HTTPRequest.ipAddress(req)
-  lazy val mobileApiVersion = lila.security.Mobile.Api.requestVersion(req)
   lazy val blind = req.cookies.get(lila.web.WebConfig.blindCookie.name).exists(_.value.nonEmpty)
-  def isMobileApi = mobileApiVersion.isDefined
   def kid = KidMode(HTTPRequest.isKid(req) || loginContext.user.exists(_.kid.yes))
   def withLang(l: Lang) = new Context(req, l, loginContext, pref)
   def updatePref(f: Update[Pref]) = new Context(req, lang, loginContext, f(pref))

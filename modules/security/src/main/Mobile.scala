@@ -23,10 +23,15 @@ object Mobile:
 
     val acceptedVersions: Set[ApiVersion] = ApiVersion.from(Set(1, 2, 3, 4, 5, 6))
 
-    def requestVersion(req: Req): Option[ApiVersion] =
-      HTTPRequest.apiVersion(req).filter(acceptedVersions.contains)
+    private val LichobileVersionHeaderPattern = """application/vnd\.lichess\.v(\d++)\+json""".r
 
-    def requested(using req: Req) = requestVersion(req).isDefined
+    def lichobileRequestVersion(using req: Req): Option[ApiVersion] =
+      HTTPRequest
+        .accepts(req)
+        .flatMap:
+          case LichobileVersionHeaderPattern(v) =>
+            ApiVersion.from(v.toIntOption).filter(acceptedVersions.contains)
+          case _ => none
 
   // Lichess Mobile/{version} as:{username|anon} sri:{sri} os:{Android|iOS}/{os-version} dev:{device info}
   // see modules/api/src/test/MobileTest.scala

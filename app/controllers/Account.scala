@@ -163,7 +163,7 @@ final class Account(
     _ <- env.security.store.closeAllSessionsOf(me)
     _ <- env.push.browserSub.unsubscribeByUser(me)
     _ <- env.push.unregisterDevices(me)
-    authId <- env.security.api.saveAuthentication(me, ctx.mobileApiVersion, pwned)
+    authId <- env.security.api.saveAuthentication(me, pwned)
   yield result.withCookies:
     env.security.lilaCookie.withNewSession:
       _ + (env.security.api.authIdKey -> authId.value)

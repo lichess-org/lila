@@ -145,9 +145,7 @@ final class SecurityApi(
       )
       .increment()
 
-  def saveAuthentication(userId: UserId, apiVersion: Option[ApiVersion], pwned: IsPwned)(using
-      req: Req
-  ): Fu[AuthId] =
+  def saveAuthentication(userId: UserId, pwned: IsPwned)(using req: Req): Fu[AuthId] =
     userRepo
       .mustConfirmEmail(userId)
       .flatMap:
@@ -156,9 +154,10 @@ final class SecurityApi(
           if pwned.yes then logger.info(s"Pwned login $userId ${HTTPRequest.print}")
           for
             proxy <- ip2proxy.ofReq(req)
+            lichobileApiVersion = Mobile.Api.lichobileRequestVersion
             _ = proxy.name.foreach: p =>
               logger.info(s"Proxy login $p $userId ${HTTPRequest.print}")
-            authId <- store.save(isSignup = false, userId, req, apiVersion, fp = none, proxy, pwned)
+            authId <- store.save(isSignup = false, userId, req, lichobileApiVersion, fp = none, proxy, pwned)
           yield authId
 
   def saveSignup(userId: UserId, apiVersion: Option[ApiVersion], fp: Option[FingerPrint], pwned: IsPwned)(

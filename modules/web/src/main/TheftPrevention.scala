@@ -19,9 +19,7 @@ trait TheftPrevention:
       (pov.player.userId, ctx.userId) match
         case (Some(_), None) => true
         case (Some(playerUserId), Some(userId)) => playerUserId != userId
-        case (None, _) =>
-          lila.common.HTTPRequest.apiVersion(ctx.req).isEmpty &&
-          !ctx.req.cookies.get(anonCookieName).exists(_.value == pov.playerId.value)
+        case (None, _) => !ctx.req.cookies.get(anonCookieName).exists(_.value == pov.playerId.value)
     }
 
   protected def isMyPov(pov: Pov)(using Context) = !isTheft(pov)

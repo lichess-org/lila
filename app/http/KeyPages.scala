@@ -44,7 +44,7 @@ final class KeyPages(val env: Env)(using Executor)
   def notFoundEmbed(msg: Option[String])(using EmbedContext): Result =
     NotFound.snip(views.base.notFoundEmbed(msg))
 
-  def blacklisted(using Context): Result =
-    if lila.security.Mobile.Api.requested
+  def blacklisted(using ctx: Context): Result =
+    if lila.common.HTTPRequest.acceptsJson(ctx.req)
     then Unauthorized(jsonError(views.site.message.blacklistedMessage))
     else Unauthorized(views.site.message.blacklistedSnippet)
