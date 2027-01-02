@@ -174,7 +174,6 @@
   <string name="variants">Amrywiadau</string>
   <string name="timeControl">Reolaith amser</string>
   <string name="realTime">Amser real</string>
-  <string name="correspondence">Drwy\'r post</string>
   <string name="daysPerTurn">Dyddiau y tro</string>
   <string name="oneDay">Un dydd</string>
   <plurals name="nbDays">
@@ -686,6 +685,7 @@
   <string name="edit">Addasu</string>
   <string name="rapid">Chwim</string>
   <string name="classical">Clasurol</string>
+  <string name="correspondence">Drwy\'r post</string>
   <string name="bulletDesc">Gemau gyflym iawn: llai na 3 munud</string>
   <string name="blitzDesc">Gemau gyflym: 3 i 8 munud</string>
   <string name="rapidDesc">Gemau chwim: 8 i 25 munud</string>

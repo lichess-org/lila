@@ -29,4 +29,5 @@
   <string name="allFeaturesAreFreeForEverybody">Alli Funktione sind gratis, für Alli und für immer!</string>
   <string name="ifYouLoveLichess">Wänn du Lichess liebsch,</string>
   <string name="supportUsWithAPatronAccount">underschtütz eus mit eme Gönner*ine - Konto!</string>
+  <string name="unlimitedUse" comment="Indicates unlimited use/access to features. Please keep short.&#10;&#10;URL: https://lichess.org/features">Unbegränzt</string>
 </resources>

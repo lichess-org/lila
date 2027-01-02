@@ -217,7 +217,6 @@
   <string name="variantsDescription">Lisää pelitapoja</string>
   <string name="timeControl">Aikajärjestelmä</string>
   <string name="realTime">Reaaliaikainen</string>
-  <string name="correspondence">Kirjeshakki</string>
   <string name="daysPerTurn">Päivää per vuoro</string>
   <string name="oneDay">Yksi päivä</string>
   <plurals name="nbSeconds">
@@ -953,10 +952,13 @@ Kavereita pelaamassa: %2$s</string>
   <string name="searchOrStartNewDiscussion">Hae tai aloita uusi keskustelu</string>
   <string name="edit">Muokkaa</string>
   <string name="ultraBullet" comment="Probably best left untranslated. Leave it as 'UltraBullet' unless your language has a better word for it.">UltraLuoti</string>
+  <string name="hyperBullet" comment="A very fast time control used by some arena tournaments, faster than Bullet. Games count towards the Bullet rating, so if possible use your translation of 'Bullet' as part of the word. You may keep it as HyperBullet if that is common in your language.">Hyperluoti</string>
   <string name="bullet" comment="Probably best left untranslated. Leave it as 'Bullet' unless your language has a better word for it.">Luoti</string>
+  <string name="superBlitz" comment="A fast time control used by some arena tournaments, between Blitz and Bullet. Games count towards the Blitz rating, so if possible use your translation of 'Blitz' as part of the word. You may keep it as SuperBlitz if that is common in your language.">Superpikapeli</string>
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Pikapeli</string>
   <string name="rapid">Nopea</string>
   <string name="classical">Klassinen</string>
+  <string name="correspondence">Kirjeshakki</string>
   <string name="ultraBulletDesc">Järjettömän nopeat pelit: alle 30 sekuntia</string>
   <string name="bulletDesc">Hyvin nopeat pelit: alle 3 minuuttia</string>
   <string name="blitzDesc">Pikapelit: 3-8 minuuttia</string>

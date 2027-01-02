@@ -193,7 +193,6 @@
   <string name="variants">Varianti</string>
   <string name="timeControl">Laika kontrole</string>
   <string name="realTime">Reāllaikā</string>
-  <string name="correspondence">Korespondencšahs</string>
   <string name="daysPerTurn">Dienu skaits uz gājienu</string>
   <string name="oneDay">Viena diena</string>
   <plurals name="nbSeconds">
@@ -874,6 +873,7 @@
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Blitz</string>
   <string name="rapid">Ātrais</string>
   <string name="classical">Klasiskais</string>
+  <string name="correspondence">Korespondencšahs</string>
   <string name="ultraBulletDesc">Neprātīgi ātras spēles—mazāk kā 30 sekundes</string>
   <string name="bulletDesc">Ļoti ātras spēles — mazāk kā 3 minūtes</string>
   <string name="blitzDesc">Ātras spēles — 3 līdz 8 minūtes</string>

@@ -207,7 +207,6 @@
   <string name="variants">Варыянты</string>
   <string name="timeControl">Абмежаванне часу</string>
   <string name="realTime">Жывая гульня</string>
-  <string name="correspondence">Па ліставанні</string>
   <string name="daysPerTurn">Дзён на ход</string>
   <string name="oneDay">Aдзін дзень</string>
   <plurals name="nbSeconds">
@@ -912,6 +911,7 @@
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Бліц</string>
   <string name="rapid">Хуткія</string>
   <string name="classical">Класіка</string>
+  <string name="correspondence">Па ліставанні</string>
   <string name="ultraBulletDesc">Вар\'яцкі хуткія гульні: меней 30 секунд</string>
   <string name="bulletDesc">Вельмі хуткія гульні: меней 3 хвілін</string>
   <string name="blitzDesc">Хуткія гульні: ад 3 да 8 хвілін</string>

@@ -203,7 +203,6 @@
   <string name="variantsDescription">Fler sätt att spela</string>
   <string name="timeControl">Tidskontroll</string>
   <string name="realTime">Realtid</string>
-  <string name="correspondence">Korrespondens</string>
   <string name="daysPerTurn">Dagar per drag</string>
   <string name="oneDay">En dag</string>
   <plurals name="nbSeconds">
@@ -922,6 +921,7 @@
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Blitz</string>
   <string name="rapid">Snabbschack</string>
   <string name="classical">Classical</string>
+  <string name="correspondence">Korrespondens</string>
   <string name="ultraBulletDesc">Vansinnigt snabba partier: mindre än 30 sekunder</string>
   <string name="bulletDesc">Mycket snabba partier: mindre än 3 minuter</string>
   <string name="blitzDesc">Snabba partier: 3 till 8 minuter</string>

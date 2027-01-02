@@ -187,7 +187,6 @@
   <string name="variants">Variants</string>
   <string name="timeControl">Time set</string>
   <string name="realTime">Real time</string>
-  <string name="correspondence">Lang-Screedit Chess</string>
   <string name="daysPerTurn">Days per turn</string>
   <string name="oneDay">Wan day</string>
   <plurals name="nbMinutes">
@@ -497,5 +496,6 @@
   <string name="withFriends">Wae freends</string>
   <string name="withEverybody">Wae aebody</string>
   <string name="kidMode">Bairn mode</string>
+  <string name="correspondence">Lang-Screedit Chess</string>
   <string name="abortTheGame">Misgae gemm</string>
 </resources>

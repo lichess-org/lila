@@ -1,14 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="cleanAllGood">Váš účet nie je označený ani obmedzený. Všetko je v poriadku!</string>
+  <string name="engineMarked">Váš účet bol obmedzený z dôvodu používania enginu/počítačovej pomoci v partiách.</string>
   <string name="engineMarkedInfo">Definujeme to ako využívanie akejkoľvek externej pomoci na posilnenie svojich vedomostí a/alebo schopností kalkulácie s cieľom získať neférovú výhodu nad súperom. Viac informácií nájdete na stránke %s.</string>
   <string name="arenaBanned">Vášmu účtu je zakázané vstupovať do arén.</string>
   <string name="prizeBanned">Váš účet má zakázané zúčastňovať sa turnajov so skutočnými cenami.</string>
+  <string name="boosterMarked">Váš účet bol obmedzený z dôvodu manipulácie s hodnotením/zdieľania účtu.</string>
   <string name="accountMuted">Posielanie správ je u Vášho konta zakázané.</string>
   <string name="accountMutedInfo">Prečítajte si naše %s. Nedodržanie komunikačných pokynov môže viesť k zákazu posielania správ.</string>
   <string name="excludedFromLeaderboards">Vaše konto bolo vylúčené z rebríčkov.</string>
+  <string name="onlyOneAccountOnLeaderboards">V rebríčkoch sa môže objaviť len jeden účet na osobu.</string>
   <string name="closedByModerators">Váš účet bol zrušený moderátormi.</string>
+  <string name="blogRestriction">Máte obmedzené blogovanie.</string>
+  <string name="blogRestrictionInfo">Prečítajte si našu %s, porušenie týchto pravidiel môže mať za následok rôzne opatrenia.</string>
+  <string name="reportBanned">Nemôžete posielať hlásenia moderátorom</string>
+  <string name="reportBannedInfo">Zaznamenali sme, že náš systém nahlasovania je zneužívaný. Môže to mať rôzne príčiny, napríklad neustály výber nesprávnych kategórií, používanie vulgárneho, nevhodného alebo urážlivého jazyka, nahlasovanie nadmerného počtu partií alebo neuvádzanie dôvodov, prečo si myslíte, že súper porušil pravidlá.</string>
+  <string name="temporarilyRestrictedFromPlaying" comment="play timeout = Lichess prevents you temporarily from playing any games">Váš účet má dočasne obmedzený prístup k hraniu.</string>
   <string name="communicationGuidelines">komunikačné smernice</string>
-  <string name="blogEtiquette">blogová etiketa</string>
+  <string name="blogEtiquette">blogovú etiketu</string>
   <string name="fairPlay">Fair Play</string>
 </resources>

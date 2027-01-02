@@ -197,7 +197,6 @@
   <string name="variants">Athróga</string>
   <string name="timeControl">Rialú ama</string>
   <string name="realTime">Fíor-am</string>
-  <string name="correspondence">Comhfhreagras</string>
   <string name="daysPerTurn">Laethanta sa bheart</string>
   <string name="oneDay">Lá amháin</string>
   <plurals name="nbSeconds">
@@ -902,6 +901,7 @@ anailís ríomhaire, comhrá cluiche agus URL inroinnte.</string>
   <string name="edit">Athraigh</string>
   <string name="rapid">Mear</string>
   <string name="classical">Clasaiceach</string>
+  <string name="correspondence">Comhfhreagras</string>
   <string name="ultraBulletDesc">Cluichí ríghasta; níos lú ná 30 soicind</string>
   <string name="bulletDesc">Cluichí an-ghasta: níos lú ná 3 nóiméad</string>
   <string name="blitzDesc">Cluichí gasta: 3 go 8 nóiméad</string>

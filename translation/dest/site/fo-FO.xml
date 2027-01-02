@@ -165,7 +165,6 @@
   <string name="variants">Avbrigdi</string>
   <string name="timeControl">Tíðaravmarking</string>
   <string name="realTime">Verulig tíð</string>
-  <string name="correspondence">Brævtalv</string>
   <string name="daysPerTurn">Dagar fyri hvønn leik</string>
   <string name="oneDay">Ein dag</string>
   <plurals name="nbSeconds">
@@ -733,6 +732,7 @@
   <string name="edit">Broyt</string>
   <string name="rapid">Kviktalv</string>
   <string name="classical">Vanligt</string>
+  <string name="correspondence">Brævtalv</string>
   <string name="ultraBulletDesc">Vitleyst skjót talv: styttri enn 30 sekund</string>
   <string name="bulletDesc">Ógvuliga skjót talv: styttri enn 3 minuttir</string>
   <string name="blitzDesc">Skjót talv: 3 til 8 minuttir</string>

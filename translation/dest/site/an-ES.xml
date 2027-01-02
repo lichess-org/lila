@@ -217,7 +217,6 @@
   <string name="variantsDescription">Mas maneras de chugar</string>
   <string name="timeControl">Control de tiempo</string>
   <string name="realTime">Tiempo real</string>
-  <string name="correspondence">Correspondencia</string>
   <string name="daysPerTurn">Días per redolín</string>
   <string name="oneDay">Un día</string>
   <plurals name="nbSeconds">
@@ -958,6 +957,7 @@ Amigos chugando: %2$s</string>
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Blitz</string>
   <string name="rapid">Rapidas</string>
   <string name="classical">Clasica</string>
+  <string name="correspondence">Correspondencia</string>
   <string name="ultraBulletDesc">Partidas increyiblement rapidas: menos de 30 segundos</string>
   <string name="bulletDesc">Partidas muito rapidas: menos de 3 minutos</string>
   <string name="blitzDesc">Partidas rapidas: de 3 a 8 minutos</string>

@@ -115,9 +115,9 @@
   <string name="pin">Väzba</string>
   <string name="pinDescription">Taktika spojená s väzbou, kedy sa figúrka nemôže pohnúť bez toho aby neodkryla napadnutie figúry vyššej hodnoty.</string>
   <string name="promotion">Premena</string>
-  <string name="promotePawnToQueenRookOrMinor">Premeňte jedného zo svojich pešiakov na kráľovnú, vežu alebo menšiu figúru.</string>
+  <string name="promotePawnToQueenRookOrMinor">Premeňte jedného zo svojich pešiakov na dámu, vežu alebo menšiu figúru.</string>
   <string name="queenEndgame">Dámska koncovka</string>
-  <string name="queenEndgameDescription">Koncovka iba s kráľovnami a pešiakmi.</string>
+  <string name="queenEndgameDescription">Koncovka iba s dámami a pešiakmi.</string>
   <string name="queenRookEndgame">Dáma a Veža</string>
   <string name="queenRookEndgameDescription">Koncovka iba s dámami, vežami a pešiakmi.</string>
   <string name="queensideAttack">Útok na dámskom krídle</string>

@@ -2,7 +2,7 @@
 <resources>
   <string name="voiceCommands">Ovozli buyruqlar</string>
   <string name="watchTheVideoTutorial">Video yöriqnomani köriş</string>
-  <string name="instructions1">Ovozni aniqlaşni yoqiş yoki öçiriş uçun %1$s tugmasini bosing; uşbu yordam oynasini oçiş uçun %2$s tugmasini bosing; nutq sozlamalarini özgartiriş uçun esa %3$s tugmasini bosing.</string>
+  <string name="instructions1">Ovozni aniqlaşni yoqiş yoki öçirib qöyiş uçun %1$s tugmasini bosing; uşbu yordam oynasini oçiş uçun %2$s tugmasini bosing; nutq sozlamalarini özgartiriş uçun esa %3$s tugmasini bosing.</string>
   <string name="instructions2">Qaysi yuriş ekanligi aniq bölmasa, bir neçta strelkalar çiqadi. Kerakli yurişni tanlaş uçun tegişli körsatkiçning rangi yoki raqamini ayting.</string>
   <string name="instructions3">Agar strelkada radar aylanayotgan bölsa, doira tölişi bilan öşa yuriş amalga oşadi. Bu vaqt içida yurişni darhol bajariş uçun %1$s, bekorqiliş uçun %2$s deb ayting yoki boşqa strelkaning rangi/raqamini ayting. Bu taymerni sozlamalarda özgartiriş yoki öçirib qöyiş mumkin.</string>
   <string name="instructions4">Şovqinli joylarda %s funksiyasini yoqing. Bu funksiya yoniq bölganda, buyruqlarni aytiş vaqtida \"Şift\" tugmasini bosib turing.</string>

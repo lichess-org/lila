@@ -45,7 +45,7 @@
   <string name="oneTeamPerLine">Har bir qatorga bittadan jamoa kiriting. Avtomatik töldiriş işlatişingiz mumkin.</string>
   <string name="oneTeamPerLineHelp">Uşbu röyxatni bir turnirdan boşqasiga köçirişingiz mumkin!
 
-Agar biror öyinçi uşbu bilan turnirga qöşilgan bölsa, öşa jamoani röyxatdan öçira olmaysiz.</string>
+Agar biror öyinçi uşbu bilan turnirga qöşilgan bölsa, öşa jamoani röyxatdan öçirib taşlay olmaysiz.</string>
   <string name="numberOfLeadsPerTeam">Har bir jamoadagi peşqadamlar soni. Peşqadamlar oçkolar yiğindisi jamoaning umumiy oçkosini belgilaydi.</string>
   <string name="numberOfLeadsPerTeamHelp">Turnir boşlanganidan keyin bu qiymatni özgartirmaslikni qatʼiy tavsiya qilamiz!</string>
   <string name="teamIntroPrompt">Jamoangiz haqida boşqalarga sözlab bering!</string>

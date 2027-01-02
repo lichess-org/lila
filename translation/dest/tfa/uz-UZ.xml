@@ -9,9 +9,9 @@
   <string name="authenticationCode">Autentifikatsiya kodi</string>
   <string name="ifYouLoseAccessTwoFactor">Diqqat: ikki bosqiçli autentifikatsiya kodlaridan foydalaniş imkoniyati bölmagan taqdirda, e‑poçta orqali %singiz mumkin.</string>
   <string name="enableTwoFactor">Ikki bosqiçli autentifikatsiyani yoqiş</string>
-  <string name="disableTwoFactor">Ikki bosqiçli autentifikatsiyani öçiriş</string>
+  <string name="disableTwoFactor">Ikki bosqiçli autentifikatsiyani öçirib qöyiş</string>
   <string name="twoFactorEnabled">Ikki bosqiçli autentifikatsiya yoqilgan</string>
-  <string name="twoFactorToDisable">Ikki bosqiçli autentifikatsiyani öçiriş uçun parolingiz va autentifikatsiya kodini kiriting.</string>
+  <string name="twoFactorToDisable">Ikki bosqiçli autentifikatsiyani öçirib qöyiş uçun parolingiz va autentifikatsiya kodini kiriting.</string>
   <string name="openTwoFactorApp">Autentifikatsiya kodini köriş va şaxsingizni tasdiqlaş uçun qurilmangizdagi ikki bosqiçli autentifikatsiya ilovasini oçing.</string>
   <string name="setupReminder">Akkauntingiz xavfsizligini ta’minlaş uçun https://lichess.org/account/twofactor sahifasida ikki bosqiçli autentifikatsiyani yoqing.
 Siz bu xabarni akkauntingizda maxsus masʼuliyatlar (unvonli öyinçi, jamoa sardori, murabbiy, öqituvçi yoki strimer) bölgani uçun oldingiz.</string>

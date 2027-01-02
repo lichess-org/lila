@@ -81,6 +81,7 @@
   <string name="weekly">毎週の</string>
   <string name="daily">毎日の</string>
   <string name="marathon">マラソン</string>
+  <string name="eliteArena">エリートアリーナ</string>
   <string name="onlyTitled">公式タイトル保持者のみ</string>
   <string name="onlyTitledHelp">参加には公式タイトルの保持を必須とする</string>
   <string name="tournamentPairingsAreNowClosed">トーナメントの対局の組み合わせは終了しました。</string>

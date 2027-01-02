@@ -160,7 +160,6 @@
   <string name="variants">انواع</string>
   <string name="timeControl">دورانیہ</string>
   <string name="realTime">کم مدتی</string>
-  <string name="correspondence">طویل مدتی</string>
   <string name="daysPerTurn">چال کیلیے دن</string>
   <string name="oneDay">ایک دن</string>
   <plurals name="nbSeconds">
@@ -707,6 +706,7 @@
   <string name="edit">ترمیم کریں</string>
   <string name="rapid">ریپڈ</string>
   <string name="classical">کلاسکل</string>
+  <string name="correspondence">طویل مدتی</string>
   <string name="ultraBulletDesc">حد سے زیادہ تیز بازیاں: 30 سیکنڈ سے کم</string>
   <string name="bulletDesc">بہت تیز بازیاں: 3 منٹ سے کم</string>
   <string name="blitzDesc">تیز بازیاں: 3 سے لے کر 8 منٹ</string>

@@ -214,7 +214,6 @@
   <string name="variantsDescription">Περισσότεροι τρόποι για να παίξετε</string>
   <string name="timeControl">Χρονόμετρο</string>
   <string name="realTime">Πραγματικού χρόνου</string>
-  <string name="correspondence">Αλληλογραφία</string>
   <string name="daysPerTurn">Ημέρες ανά κίνηση</string>
   <string name="oneDay">Μία ημέρα</string>
   <plurals name="nbSeconds">
@@ -948,6 +947,7 @@
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Blitz</string>
   <string name="rapid">Rapid</string>
   <string name="classical">Κλασικό</string>
+  <string name="correspondence">Αλληλογραφία</string>
   <string name="ultraBulletDesc">Εξαιρετικά γρήγορες παρτίδες: λιγότερο από 30 δευτερόλεπτα</string>
   <string name="bulletDesc">Πολύ γρήγορες παρτίδες: λιγότερο από 3 λεπτά</string>
   <string name="blitzDesc">Γρήγορες παρτίδες: 3 έως 8 λεπτά</string>

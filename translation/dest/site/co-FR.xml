@@ -172,7 +172,6 @@
   <string name="variants">Varianti</string>
   <string name="timeControl">Cuntrollu di u tempu</string>
   <string name="realTime">Tempu reale</string>
-  <string name="correspondence">Currispundenza</string>
   <string name="daysPerTurn">Ghjorni per ghjucà</string>
   <string name="oneDay">Un ghjornu</string>
   <plurals name="nbSeconds">
@@ -754,6 +753,7 @@
   <string name="edit">Edità</string>
   <string name="rapid">Rapida</string>
   <string name="classical">Classica</string>
+  <string name="correspondence">Currispundenza</string>
   <string name="ultraBulletDesc">Partite cù una cadenza scema: menu di 30 secunde</string>
   <string name="bulletDesc">Partite veramente à l\' infuria: menu di 3 minuti</string>
   <string name="blitzDesc">Partite à spiccera: da 3 à 8 minuti</string>

@@ -187,7 +187,6 @@
   <string name="variants">प्रकार</string>
   <string name="timeControl">समय नियंत्रण</string>
   <string name="realTime">वास्तविक खेल</string>
-  <string name="correspondence">काफी लम्बे वक़्त का खेल</string>
   <string name="daysPerTurn">दिन प्रति चाल</string>
   <string name="oneDay">एक दिन</string>
   <plurals name="nbSeconds">
@@ -804,6 +803,7 @@
   <string name="edit">संशोधन करें</string>
   <string name="rapid">रैपिड</string>
   <string name="classical">क्लॅसिकल</string>
+  <string name="correspondence">काफी लम्बे वक़्त का खेल</string>
   <string name="ultraBulletDesc">बेहद तेज खेल: 30 सेकंड से कम</string>
   <string name="bulletDesc">बहुत तेज खेल: 3 मिनट से कम</string>
   <string name="blitzDesc">तेज खेल: 3 से 8 मिनट</string>

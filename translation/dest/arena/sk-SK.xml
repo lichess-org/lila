@@ -91,6 +91,7 @@ Napríklad priemerný rebríčkový výsledok 3% znamená, že sa zvyčajne umie
   <string name="weekly">Týždenný</string>
   <string name="daily">Denný</string>
   <string name="marathon">Maratón</string>
+  <string name="eliteArena">Elitná Aréna</string>
   <string name="onlyTitled">Iba hráči s titulom</string>
   <string name="onlyTitledHelp">Na účasť v turnaji je potrebný oficiálny titul</string>
   <string name="tournamentPairingsAreNowClosed">Párovanie hráčov v turnaji je už uzavreté.</string>

@@ -26,7 +26,7 @@
   <string name="tournamentWrite">Vytvárať, upravovať a pripájať sa do turnajov</string>
   <string name="racerWrite">Vytvárať preteky v šachových úlohách a pripájať sa do nich</string>
   <string name="puzzleRead">Čítať aktivitu v šachových úlohách</string>
-  <string name="puzzleWrite">Riešiť hlavolamy</string>
+  <string name="puzzleWrite">Riešiť úlohy</string>
   <string name="teamRead">Čítať súkromné informácie o tímoch</string>
   <string name="teamWrite">Pripojiť sa k tímom alebo sa odpojiť</string>
   <string name="manageTeamsYouLead">Spravovať tímy ktoré vediete: posielať priame správy, odstrániť členov</string>

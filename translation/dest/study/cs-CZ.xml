@@ -105,6 +105,18 @@
   <string name="loadAPositionFromFen">Načíst polohu z FEN</string>
   <string name="loadAGameFromPgn">Načíst hru z PGN</string>
   <string name="automatic">Automatický</string>
+  <plurals name="pasteYourPgnTextHereUpToNbGames" comment="It is possible to create multiple chapters in one go. Please try to convey this using a short translation.">
+    <item quantity="one">Zde vložte text PGN, až pro %s hru.</item>
+    <item quantity="few">Zde vložte text PGN, až pro %s her.</item>
+    <item quantity="many">Zde vložte text PGN, až pro %s her.</item>
+    <item quantity="other">Zde vložte hry jako text PGN. Pro každou hru je vytvořena nová kapitola. Studie může mít až %s kapitol.</item>
+  </plurals>
+  <plurals name="onlyFirstNbGamesCanBeImported">
+    <item quantity="one">Pouze první hra může být importována. Vytvořte novou studii, abyste importovali zbytek.</item>
+    <item quantity="few">Pouze prvních %s her může být importovaných. Vytvořte novou studii, abyste importovali zbytek.</item>
+    <item quantity="many">Pouze prvních %s her může být importovaných. Vytvořte novou studii, abyste importovali zbytek.</item>
+    <item quantity="other">Pouze prvních %s her může být importovaných. Vytvořte novou studii, abyste importovali zbytek.</item>
+  </plurals>
   <string name="urlOfTheGame">URL hry</string>
   <string name="createChapter">Vytvořit kapitolu</string>
   <string name="createStudy">Vytvořit studii</string>

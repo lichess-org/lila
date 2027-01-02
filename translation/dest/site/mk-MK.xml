@@ -179,7 +179,6 @@
   <string name="variants">Варијанти</string>
   <string name="timeControl">Временска контрола</string>
   <string name="realTime">Реално време</string>
-  <string name="correspondence">Дописен шах</string>
   <string name="daysPerTurn">Денови по потег</string>
   <string name="oneDay">Еден ден</string>
   <plurals name="nbSeconds">
@@ -796,6 +795,7 @@
   <string name="edit">Уреди</string>
   <string name="rapid">Рапид</string>
   <string name="classical">Класично</string>
+  <string name="correspondence">Дописен шах</string>
   <string name="ultraBulletDesc">Неверојатно брзи партии: под 30 секунди</string>
   <string name="bulletDesc">Многу брзи партии: под 3 минути</string>
   <string name="blitzDesc">Брзи партии: 3 до 8 минути</string>

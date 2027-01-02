@@ -35,11 +35,11 @@
   <string name="shareThisBroadcastByUrl">Uşbu translyatsiyani URL manzil orqali ulaşiş</string>
   <string name="downloadPgn">PGN yuklab oliş</string>
   <string name="resetRound">Uşbu turni qayta sozlaş</string>
-  <string name="deleteRound">Uşbu turni öçiriş</string>
+  <string name="deleteRound">Uşbu turni öçirib taşlaş</string>
   <string name="permanentlyDeleteRound" comment="Refers to live tournaments being broadcast on Lichess (https://lichess.org/broadcast).&#10;&#10;Description (also translateable): Delete all games of this round. The source will need to be active in order to re-create them. This string has been amended since its initial publication; it didn't say &quot;all its games&quot; at the time.">Uşbu tur va uning barça öyinlarini butunlay öçirib taşlamoqçimisiz?</string>
   <string name="deleteAllGamesOfThisRound">Uşbu turning barça öyinlarini öçirib taşlaş. Ularni qayta tiklaş uçun manba faol holatda bölişi lozim.</string>
   <string name="editRoundStudy">Tur saboğini tahrirlaş</string>
-  <string name="deleteTournament">Uşbu turnirni öçiriş</string>
+  <string name="deleteTournament">Uşbu turnirni öçirib taşlaş</string>
   <string name="permanentlyDeleteTournament" comment="definitivelyDeleteTournament&#10;&#10;Confirmation prompt, when attempting to delete a broadcast on https://lichess.org/broadcast">Uşbu turnir va undagi barça turlar va öyinlar butunlay öçirib taşlansinmi?</string>
   <string name="showScores">Öyin natijalari asosida öyinçilarning oçkolarini körsatiş</string>
   <string name="replacePlayerTags">Ixtiyoriy: öyinçilar ismlari, reytinglari va unvonlarini özgartiriş</string>
@@ -57,9 +57,9 @@
   <string name="boards">Taxtalar</string>
   <string name="overview">Obzor</string>
   <string name="subscribeTitle">Turlar boşlanişidan xabardor böliş uçun obuna böling. Bildirişnomalarni akkaunt sozlamalaridan boşqariş mumkin.</string>
-  <string name="uploadImage">Turnir rasmini yuklaş</string>
-  <string name="noBoardsYet">Hozirça taxtalar yöq. Öyinlar yuklangaç, ular şu yerda körinadi.</string>
-  <string name="noPlayersYet">Hali öyinçilar yöq. Öyinlar yuklangaç, ular paydo böladi.</string>
+  <string name="uploadImage">Turnir rasmini yuklab qöyiş</string>
+  <string name="noBoardsYet">Hozirça taxtalar yöq. Öyinlar yuklab qöyilgaç, ular şu yerda körinadi.</string>
+  <string name="noPlayersYet">Hali öyinçilar yöq. Öyinlar yuklab qöyilgaç, ular paydo böladi.</string>
   <string name="boardsCanBeLoaded" comment="%s is 'Broadcaster App'">Taxtalarni manba yoki %s orqali yuklaş mumkin</string>
   <string name="startsAfter">%sdan keyin boşlanadi</string>
   <string name="startVerySoon">Translyatsiya tez orada boşlanadi.</string>

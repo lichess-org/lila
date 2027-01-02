@@ -149,7 +149,6 @@
   <string name="variants">lo drata javni gunma</string>
   <string name="timeControl">tu\'a lo temci</string>
   <string name="realTime">sutra</string>
-  <string name="correspondence">masno</string>
   <string name="daysPerTurn">lo se djedi be lo kelka\'u</string>
   <string name="oneDay">djedi li pa</string>
   <plurals name="nbSeconds">
@@ -611,6 +610,7 @@
   <string name="edit">galfi</string>
   <string name="rapid">sutra tadji</string>
   <string name="classical">fadni tadji</string>
+  <string name="correspondence">masno</string>
   <string name="important">vajni bi\'u</string>
   <string name="subscribe">terbejbi\'o</string>
   <string name="unsubscribe">to\'e terbejbi\'o</string>

@@ -29,4 +29,5 @@
   <string name="allFeaturesAreFreeForEverybody">Alle funksjonane er gratis og fritt tilgjengelege for alle, for alltid!</string>
   <string name="ifYouLoveLichess">Om du likar Lichess,</string>
   <string name="supportUsWithAPatronAccount">støtt oss med ein mesen-konto!</string>
+  <string name="unlimitedUse" comment="Indicates unlimited use/access to features. Please keep short.&#10;&#10;URL: https://lichess.org/features">Uavgrensa</string>
 </resources>

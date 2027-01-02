@@ -62,7 +62,7 @@
   <string name="requestAComputerAnalysis">Kompyuter tahlilini söraş</string>
   <string name="computerAnalysis">Kompyuter tahlili</string>
   <string name="computerAnalysisAvailable">Kompyuter tahlili mavjud</string>
-  <string name="computerAnalysisDisabled">Kompyuter tahlili öçirilgan</string>
+  <string name="computerAnalysisDisabled">Kompyuter tahlili öçirib qöyilgan</string>
   <string name="analysis">Tahlil taxtasi</string>
   <string name="depthX">Fikrlaş çuqurligi %s</string>
   <string name="usingServerAnalysis">Server tahlili qöllanilmoqda</string>
@@ -76,7 +76,7 @@
   <string name="toggleLocalEvaluation">Brauzer tahlilini yoqiş</string>
   <string name="promoteVariation">Variantni kötariş</string>
   <string name="makeMainLine">Asosiy variant deb belgilaş</string>
-  <string name="deleteFromHere">Bu yerdan öçiriş</string>
+  <string name="deleteFromHere">Bu yerdan öçirib taşlaş</string>
   <string name="collapseVariations">Variantlarni yaşiriş</string>
   <string name="expandVariations">Variantlarni körsatiş</string>
   <string name="forceVariation">Variant deb belgilaş</string>
@@ -121,8 +121,8 @@
   <string name="unknownDueToRounding">Ga‘laba/Mağlubiyat kafolatlanadi agarda oxirgi donani oliş yoki Syzygy jadvalidagi DTZ ning qiymatiga asosan aylanaga olingan piyoda yurişidan keyin tavsiya etilgan yurişlar ketma‑ketligiga rioya qilingan bölinsa.</string>
   <string name="allSet">Tayyor!</string>
   <string name="importPgn">PGNʼni import qiliş</string>
-  <string name="delete">Öçiriş</string>
-  <string name="deleteThisImportedGame">Import qilingan öyin öçirilsinmi?</string>
+  <string name="delete">Öçirib taşlaş</string>
+  <string name="deleteThisImportedGame">Import qilingan öyin öçirib taşlansinmi?</string>
   <string name="replayMode">Körib çiqiş rejimi</string>
   <string name="realtimeReplay">Haqiqiy vaqt</string>
   <string name="byCPL">CPL böyiça</string>
@@ -217,7 +217,6 @@
   <string name="variantsDescription">Öynaşni boşqa usullari</string>
   <string name="timeControl">Vaqt nazorati</string>
   <string name="realTime">Real vaqt</string>
-  <string name="correspondence">Yozişmali öyin</string>
   <string name="daysPerTurn">Har bir yuriş uçun beriladigan vaqt (kunlarda)</string>
   <string name="oneDay">Bir kun</string>
   <plurals name="nbSeconds">
@@ -448,7 +447,7 @@ Reytingli öyinlar öynasangiz reyting barqarorligi oşadi.</string>
   <string name="moveAnnotations">Yuriş annotatsiyalari</string>
   <string name="pasteTheFenStringHere">FEN matnini şu yerga qöying</string>
   <string name="pasteThePgnStringHere">PGN matnini şu yerga qöying</string>
-  <string name="orUploadPgnFile">Yoki PGN fayl yuklang</string>
+  <string name="orUploadPgnFile">Yoki PGN fayl yuklab qöying</string>
   <string name="selectImage">Rasm tanlaş</string>
   <string name="continueFromHere">Şu pozitsiyadan davom etiş</string>
   <string name="toStudy">Örganiş</string>
@@ -558,7 +557,7 @@ Reytingli öyinlar öynasangiz reyting barqarorligi oşadi.</string>
   <string name="oneUrlPerLine">Bir qatorda bir havola.</string>
   <string name="inlineNotation">Qator içi notatsiyasi</string>
   <string name="makeAStudy">Saqlab qöyiş va ulaşiş uçun saboq yaratişni tavsiya qilamiz.</string>
-  <string name="clearLocalData">Lokal maʼlumotlarni öçiriş</string>
+  <string name="clearLocalData">Lokal maʼlumotlarni öçirib taşlaş</string>
   <string name="previouslyOnLichessTV">Lichess TVdagi avvalgi körsatuvlar</string>
   <string name="onlinePlayers">Onlayn öyinçilar</string>
   <string name="activePlayers">Faol öyinçilar</string>
@@ -732,7 +731,7 @@ Reytingli öyinlar öynasangiz reyting barqarorligi oşadi.</string>
   <string name="aboutSimulImage">Fişer 50 ta raqibdan 47 tasini mağlub qilgan, 2 ta öyinda durang öynagan va bittasiga mağlub bölgan.</string>
   <string name="aboutSimulRealLife">Uşbu tuşunça hayotiy voqealardan olingan. Real hayotda seans ötkazuvçisi stoldan‑stolga yurib bittadan yuriş amalga oşiradi.</string>
   <string name="aboutSimulRules">Seans boşlanganda, har bir iştirokçi seans ötkazuvçi bilan öyinni boşlaydi. Seans hamma öyinlar tugaganda yakunlanadi.</string>
-  <string name="aboutSimulSettings">Seanslar reytingsiz öynaladi. Revanşlar, yurişni ortga qaytariş va vaqt qöşib beriş imkoniyatlari öçirilgan.</string>
+  <string name="aboutSimulSettings">Seanslar reytingsiz öynaladi. Revanşlar, yurişni ortga qaytariş va vaqt qöşib beriş imkoniyatlari öçirib qöyilgan.</string>
   <string name="create">Yaratiş</string>
   <string name="creatingASimul" comment="A basic description of what a simul is like, on the form that lets you create a new simul https://lichess.org/simul/new">Sinxron öyin yaratiş bir vaqtning özida bir neçta raqiblarga qarşi öynaş imkonini beradi.</string>
   <string name="simulVariantsHint">Bir neçta variant tanlasangiz, har bir öyinçi qaysi variantda öynaşni özi tanlaydi.</string>
@@ -758,9 +757,9 @@ Reytingli öyinlar öynasangiz reyting barqarorligi oşadi.</string>
   <string name="keyNextBranch">Keyingi tarmoq</string>
   <string name="toggleVariationArrows">Variatsiya strelkalarini almaştiriş</string>
   <string name="cyclePreviousOrNextVariation">Oldingi/keyingi özgarişlarni aylantiring</string>
-  <string name="toggleGlyphAnnotations">Yuriş belgilarini yoqiş/öçiriş</string>
-  <string name="togglePositionAnnotations">Pozitsiya belgilarini yoqiş/öçiriş</string>
-  <string name="toggleObservationAnnotations">Kuzatiş annotatsiyalarini yoqiş/öçiriş</string>
+  <string name="toggleGlyphAnnotations">Yuriş belgilarini körsatiş</string>
+  <string name="togglePositionAnnotations">Pozitsiya belgilarini körsatiş</string>
+  <string name="toggleObservationAnnotations">Kuzatiş annotatsiyalarini körsatiş</string>
   <string name="variationArrowsInfo">Variatsiya strelkalari köçiriş röyxatidan foydalanmasdan harakatlaniş imkonini beradi.</string>
   <string name="playSelectedMove">tanlangan yurişni öynaş</string>
   <string name="newTournament">Yangi turnir</string>
@@ -815,9 +814,9 @@ Reytingli öyinlar öynasangiz reyting barqarorligi oşadi.</string>
   <string name="kidModeIsEnabled">Bola rejimi yoqilgan.</string>
   <string name="kidModeExplanation">Bu xavfsizlik uçun. Bola rejimida saytdagi barça muloqot imkoniyatlari öçirib qöyiladi. Farzandlaringizni va öquvçilaringizni boşqa internet foydalanuvçilaridan himoya qilişni istasangiz uşbu rejimni yoqing.</string>
   <string name="inKidModeTheLichessLogoGetsIconX">Farzandlaringiz xavfsizligini bildiriş uçun bola rejimida Lichess logotipi %s belgisi bilan körsatiladi.</string>
-  <string name="askYourChessTeacherAboutLiftingKidMode">Akkauntingiz nazorat ostida. Bola rejimini öçiriş uçun şaxmat murabbiyingizga murojaat qiling.</string>
+  <string name="askYourChessTeacherAboutLiftingKidMode">Akkauntingiz nazorat ostida. Bola rejimini öçirib qöyiş uçun şaxmat murabbiyingizga murojaat qiling.</string>
   <string name="enableKidMode">Bola rejimini yoqiş</string>
-  <string name="disableKidMode">Bola rejimini öçiriş</string>
+  <string name="disableKidMode">Bola rejimini öçirib qöyiş</string>
   <string name="security">Xavfsizlik</string>
   <string name="activeSessionsDescription">Bu akkauntingizga kirgan qurilmalar va ilovalar röyxati. Agar şubhali amallarni sezsangiz, &lt;a href=\'%1$s\'&gt;tiklaş uçun elektron poçtangizni tekşiring&lt;/a&gt; va &lt;a href=\'%2$s\'&gt;parolingizni özgartiring&lt;/a&gt;.</string>
   <string name="sessions">Faol qurilmalar</string>
@@ -826,7 +825,7 @@ Reytingli öyinlar öynasangiz reyting barqarorligi oşadi.</string>
   <string name="everybodyGetsAllFeaturesForFree">Barça funksiyalar hamma uçun bepul</string>
   <string name="viewTheSolution">Yeçimni köriş</string>
   <string name="noChallenges">Çorlovlar yöq.</string>
-  <string name="browserNotificationsDenied">Brazuer sozlamasi tufayli qalqib çiquvçi bildirişnomalar öçirilgan</string>
+  <string name="browserNotificationsDenied">Brazuer sozlamasi tufayli qalqib çiquvçi bildirişnomalar öçirib qöyilgan</string>
   <plurals name="availableInNbLanguages">
     <item quantity="one">%s ta tilda mavjud!</item>
     <item quantity="other">%s ta tilda mavjud!</item>
@@ -958,6 +957,7 @@ Reytingli öyinlar öynasangiz reyting barqarorligi oşadi.</string>
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Blits</string>
   <string name="rapid">Rapid</string>
   <string name="classical">Klassik</string>
+  <string name="correspondence">Yozişmali öyin</string>
   <string name="ultraBulletDesc">Öta tez öyinlar: 30 sekunddan kam</string>
   <string name="bulletDesc">Juda tez öyinlar: 3 minutdan kam</string>
   <string name="blitzDesc">Tez öyinlar: 3–8 minut</string>
@@ -1057,7 +1057,7 @@ FEN pozitsiyani yaratiş uçun %s bölimidan foydalanişingiz mumkin.
   <string name="stats">Statistika</string>
   <string name="accessibility">Maxsus qulayliklar</string>
   <string name="enableBlindMode">Közi ojizlar rejimini yoqiş</string>
-  <string name="disableBlindMode">Közi ojizlar rejimini öçiriş</string>
+  <string name="disableBlindMode">Közi ojizlar rejimini öçirib qöyiş</string>
   <string name="copyToClipboard">Nusxa oliş</string>
   <string name="online" comment="status of a user">onlayn</string>
   <string name="offline" comment="status of a user">oflayn</string>

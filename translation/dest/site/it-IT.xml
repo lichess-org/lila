@@ -211,7 +211,6 @@
   <string name="variantsDescription">Più modi di giocare</string>
   <string name="timeControl">Cadenza di gioco</string>
   <string name="realTime">Partite a tempo</string>
-  <string name="correspondence">Corrispondenza</string>
   <string name="daysPerTurn">Giorni per mossa</string>
   <string name="oneDay">Un giorno</string>
   <plurals name="nbSeconds">
@@ -914,6 +913,7 @@ analizzarla con il computer, commentarla in chat, e condividerla tramite un indi
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Blitz</string>
   <string name="rapid">Rapid</string>
   <string name="classical">Classical</string>
+  <string name="correspondence">Corrispondenza</string>
   <string name="ultraBulletDesc">Partite follemente veloci: meno di 30 secondi</string>
   <string name="bulletDesc">Partite molto veloci: meno di 3 minuti</string>
   <string name="blitzDesc">Partite veloci: da 3 a 8 minuti</string>

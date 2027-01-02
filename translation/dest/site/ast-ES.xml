@@ -192,7 +192,6 @@
   <string name="variants">Variantes</string>
   <string name="timeControl">Control de tiempu</string>
   <string name="realTime">Tiempu real</string>
-  <string name="correspondence">Correspondencia</string>
   <string name="daysPerTurn">Díes per vez</string>
   <string name="oneDay">Un día</string>
   <plurals name="nbSeconds">
@@ -869,6 +868,7 @@
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Blitz</string>
   <string name="rapid">Rápida</string>
   <string name="classical">Clásica</string>
+  <string name="correspondence">Correspondencia</string>
   <string name="ultraBulletDesc">Partíes increíblemente rápides: menos de 30 segundos</string>
   <string name="bulletDesc">Partíes bien rápides: menos de 3 minutos</string>
   <string name="blitzDesc">Partíes rápides: de 3 a 8 minutos</string>

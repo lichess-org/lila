@@ -10,7 +10,7 @@
   <string name="forgotUsername">Foydalanuvçi nomimni unutib qöydim</string>
   <string name="youCanLoginWithEmail">Röyxatdan ötgan e‑poçta manzilingiz orqali ham tizimga kirişingiz mumkin</string>
   <string name="lost2FA">Ikki bosqiçli autentifikatsiya (2FA) kodlarimni yöqotib qöydim</string>
-  <string name="doPasswordReset">Ikki bosqiçli autentifikatsiyani öçiriş uçun parolingizni tiklang</string>
+  <string name="doPasswordReset">Ikki bosqiçli autentifikatsiyani öçirib qöyiş uçun parolingizni tiklang</string>
   <string name="accountSupport">Akkaunt böyiça yordam kerak</string>
   <string name="wantTitle">Lichessʼda unvonim körinişini xohlayman</string>
   <string name="visitTitleConfirmation">Lichess profilingizda unvoningizni körsatiş va unvonli öyinçilar arenalarida (Titled Arenas) qatnaşiş uçun unvonni tasdiqlaş sahifasiga öting</string>
@@ -24,8 +24,8 @@
   <string name="changeUsernameCase">Foydalanuvçi nomingizdagi harflar registrini (katta yoki kiçik harfga) özgartiriş uçun uşbu sahifaga öting</string>
   <string name="cantChangeMore">Harflar registridan boşqa heç narsani özgartira olmaymiz. Texnik sabablarga köra, foydalanuvçi nomini butunlay boşqasiga almaştirişning mutlaqo iloji yöq.</string>
   <string name="orCloseAccount">Lekin siz hozirgi akkauntingizni yopib, yangisini oçişingiz mumkin.</string>
-  <string name="wantClearHistory">Tariximni yoki reytingimni öçirmoqçiman</string>
-  <string name="cantClearHistoryOrResetRatings">Öyinlar tarixi, masalalar tarixi yoki reytinglarni öçirib bölmaydi.</string>
+  <string name="wantClearHistory">Tariximni yoki reytingimni tozalamoqçiman</string>
+  <string name="cantClearHistoryOrResetRatings">Öyinlar tarixi, masalalar tarixi yoki reytinglarni tozalab bölmaydi.</string>
   <string name="wantReport">Öyinçi ustidan şikoyat qilmoqçiman</string>
   <string name="toReportAPlayerUseForm">Öyinçi ustidan şikoyat qiliş uçun maxsus formani töldiring</string>
   <string name="youCanAlsoReachReportPage">Şuningdek, uşbu sahifaga foydalanuvçi profilidagi %s tugmasini bosiş orqali ham ötişingiz mumkin.</string>

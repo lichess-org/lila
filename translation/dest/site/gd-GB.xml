@@ -66,7 +66,6 @@
   <string name="variants">Seòrsachan</string>
   <string name="timeControl">Smachd air an ùine</string>
   <string name="realTime">Fìor-ùine</string>
-  <string name="correspondence">Co-sgrìobhadh</string>
   <string name="daysPerTurn">Làithean gach cuairt</string>
   <string name="oneDay">Aon latha</string>
   <string name="time">Ùine</string>
@@ -275,4 +274,5 @@
   <string name="byRegisteringYouAgreeToBeBoundByOur">Nuair a chlàraicheas tu, aontaichidh tu gum bi thu fo bhuaidh %s.</string>
   <string name="kidMode">Modh cloinne</string>
   <string name="playChessEverywhere">Cluich tàileasg àite sam bith</string>
+  <string name="correspondence">Co-sgrìobhadh</string>
 </resources>

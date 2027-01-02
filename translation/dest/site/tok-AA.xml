@@ -208,7 +208,6 @@ jo musi pi awen ala</string>
   <string name="variantsDescription">nasin musi ante</string>
   <string name="timeControl">mute tenpo</string>
   <string name="realTime">tenpo lon</string>
-  <string name="correspondence">tenpo suno mute</string>
   <string name="daysPerTurn">jan musi li tawa kepeken tenpo suno seme</string>
   <string name="oneDay">tenpo suno wan</string>
   <plurals name="nbSeconds">
@@ -897,6 +896,7 @@ sina wile e ni la, o pali e tawa ken pi jan musi tu.</string>
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">nasin Blitz</string>
   <string name="rapid">nasin Rapid</string>
   <string name="classical">nasin Classical</string>
+  <string name="correspondence">tenpo suno mute</string>
   <string name="ultraBulletDesc">musi pi tenpo lili lili lili (tenpo Sekunta 30 li suli)</string>
   <string name="bulletDesc">musi pi tenpo lili lili (tenpo Minuta 3 li suli)</string>
   <string name="blitzDesc">musi pi tenpo lili (tenpo Minuta 3 - 8)</string>

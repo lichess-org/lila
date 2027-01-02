@@ -200,7 +200,6 @@
   <string name="variants">נגזרות שחמט</string>
   <string name="timeControl">קטגוריית זמן</string>
   <string name="realTime">זמן אמת</string>
-  <string name="correspondence">התכתבות</string>
   <string name="daysPerTurn">ימים למהלך</string>
   <string name="oneDay">יום אחד</string>
   <plurals name="nbSeconds">
@@ -906,6 +905,7 @@
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">בזק</string>
   <string name="rapid">זריז</string>
   <string name="classical">Classical</string>
+  <string name="correspondence">התכתבות</string>
   <string name="ultraBulletDesc">משחקים מהירים בטירוף: פחות מ־30 שניות על השעון</string>
   <string name="bulletDesc">משחקים מהירים מאוד: פחות מ3 דקות על השעון</string>
   <string name="blitzDesc">משחקים מהירים: בין 3 ל8 דקות</string>

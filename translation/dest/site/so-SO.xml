@@ -184,7 +184,6 @@
   <string name="variants">Faracyada</string>
   <string name="timeControl">Xadka wakhtiga</string>
   <string name="realTime">Imika</string>
-  <string name="correspondence">Maalinle</string>
   <string name="daysPerTurn">Maalmood doorkiiba</string>
   <string name="oneDay">Hal maalin</string>
   <plurals name="nbMinutes">
@@ -384,6 +383,7 @@
   <string name="sorry">Waan ka xumahay :(</string>
   <string name="why">Waayo?</string>
   <string name="lifetimeScore">Dhibcaha abid</string>
+  <string name="correspondence">Maalinle</string>
   <string name="correspondenceDesc">Jes maalinle ah: hal ama dhowr cisho dhaqaaqiiba</string>
   <string name="puzzleDesc">Tababaraha xeeladaha jesta</string>
   <string name="gameVsX">Ciyaarta &gt;&lt; %1$s</string>

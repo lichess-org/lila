@@ -68,7 +68,7 @@ Lekin homiylar öz profillarida körinib turadigan çiroyli \"homiylik qanotlari
   <string name="cancelSupport">Oylik yordamni bekor qiliş</string>
   <string name="xOrY">%1$s yoki %2$s</string>
   <string name="decideHowMuch">Lichess siz uçun qançalik qadrli ekanini özingiz belgilang:</string>
-  <string name="stopPayments">Bank kartasini öçiriş va tölovlarni töxtatiş:</string>
+  <string name="stopPayments">Bank kartasini bekor qiliş va tölovlarni töxtatiş:</string>
   <string name="stopPaymentsPayPal">PayPal obunasini bekor qiliş va tölovlarni töxtatiş:</string>
   <string name="noLongerSupport">Lichessʼni qöllab‑quvvatlaşni töxtatiş</string>
   <string name="viewOthers">Boşqa Lichess homiylarini köriş</string>

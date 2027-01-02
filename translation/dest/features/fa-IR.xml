@@ -29,4 +29,5 @@
   <string name="allFeaturesAreFreeForEverybody">همه‌ی ویژگی‌ها برای همیشه و همه‌کس، رایگان‌اند!</string>
   <string name="ifYouLoveLichess">اگر دوستدار Lichessید،</string>
   <string name="supportUsWithAPatronAccount">با حسابِ یاور، از ما حمایت کنید!</string>
+  <string name="unlimitedUse" comment="Indicates unlimited use/access to features. Please keep short.&#10;&#10;URL: https://lichess.org/features">نامحدود</string>
 </resources>

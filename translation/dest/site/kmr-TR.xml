@@ -208,7 +208,6 @@
   <string name="variantsDescription">Awayên zêdetir ji lîstinê re</string>
   <string name="timeControl">Kontrola demê</string>
   <string name="realTime">Dema heqîqî</string>
-  <string name="correspondence">Lîstika bi nivîs</string>
   <string name="daysPerTurn">Rojên ji bo her dorekê</string>
   <string name="oneDay">Yek roj</string>
   <plurals name="nbSeconds">
@@ -897,6 +896,7 @@
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Birûsk</string>
   <string name="rapid">Bilez</string>
   <string name="classical">Klasîk</string>
+  <string name="correspondence">Lîstika bi nivîs</string>
   <string name="ultraBulletDesc">Lîstikên zêde zêde bilez: ji 30 sanîye kêmtir</string>
   <string name="bulletDesc">Lîstikên pir bilez: ji 3 deqeyê kêmtir</string>
   <string name="blitzDesc">Lîstikên bilez: 3 - 8 deqe</string>

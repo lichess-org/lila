@@ -131,7 +131,6 @@
   <string name="variants">ପ୍ରକାର ଗୁଡିକ</string>
   <string name="timeControl">ସମୟ ନିୟନ୍ତ୍ରଣ</string>
   <string name="realTime">ପ୍ରକୃତ ସମୟ</string>
-  <string name="correspondence">ବହୁତ ଲମ୍ବା ସମୟ ର ଖେଳ</string>
   <string name="oneDay">ଦିନେ</string>
   <plurals name="nbMinutes">
     <item quantity="one">%s ମିନିଟ୍</item>
@@ -278,6 +277,7 @@
   <string name="edit">ସମ୍ପାଦନା</string>
   <string name="rapid">ଶୀଘ୍ର</string>
   <string name="classical">ଶାସ୍ତ୍ରୀୟ</string>
+  <string name="correspondence">ବହୁତ ଲମ୍ବା ସମୟ ର ଖେଳ</string>
   <string name="classicalDesc">ଶାସ୍ତ୍ରୀୟ ଖେଳ: ୨୫ ମିନିଟ୍ ଓ ଅଧିକ</string>
   <string name="puzzleDesc">ଚେସ୍ କୌଶଳ ପ୍ରଶିକ୍ଷକ</string>
   <string name="subscribe">ସଦସ୍ୟତା ନିଅନ୍ତୁ</string>

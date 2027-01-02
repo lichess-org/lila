@@ -208,7 +208,6 @@
   <string name="variantsDescription">ทางเลือกอื่นในการเล่น</string>
   <string name="timeControl">กำหนดเวลา</string>
   <string name="realTime">เวลาตามจริง</string>
-  <string name="correspondence">ยาวนาน</string>
   <string name="daysPerTurn">วันต่อตาเดิน</string>
   <string name="oneDay">หนึ่งวัน</string>
   <plurals name="nbSeconds">
@@ -912,6 +911,7 @@
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">บลิตซ์</string>
   <string name="rapid">แรปพิด</string>
   <string name="classical">คลาสสิก</string>
+  <string name="correspondence">ยาวนาน</string>
   <string name="ultraBulletDesc">เกมด่วนจี๋: น้อยกว่า 30 วินาที</string>
   <string name="bulletDesc">เกมไวมาก: น้อยกว่า 3 นาที</string>
   <string name="blitzDesc">เกมไว: 3 - 8 นาที</string>
