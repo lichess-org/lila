@@ -649,6 +649,7 @@ export default class StudyCtrl {
     this.ctrl.userJump(this.ctrl.path);
     if (!o) this.xhrReload();
     else if (o === 'analyse') this.ctrl.startCevalIfEnabled();
+    else this.ctrl.ceval.reset();
   };
   explorerGame = (ref: ExplorerGameRef, insert: boolean) =>
     this.makeChange('explorerGame', this.withPosition({ ...ref, insert }));
