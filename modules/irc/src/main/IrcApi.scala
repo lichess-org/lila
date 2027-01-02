@@ -162,7 +162,7 @@ final class IrcApi(
       zulip.sendAndGetLink(_.payments, p.tourName)(content)
 
   def broadcasterDm(topicUserId: UserId, senderId: UserId, content: String): Funit =
-    zulip(_.broadcastDms, s"/${lightUser(topicUserId).name}"):
+    zulip(_.broadcast.dms, s"/${lightUser(topicUserId).name}"):
       s"${markdown.userLink(lightUser(senderId))}:\n${markdown.quote(content)}"
 
   def broadcastTourUpdate(
@@ -177,7 +177,7 @@ final class IrcApi(
     val user = lightUser(userId)
     val impersonator = impersonatedBy.map(id => lightUser(id.userId))
     val channelUser = impersonator.getOrElse(user)
-    zulip(_.broadcastLogs, s"/${channelUser.name}"):
+    zulip(_.broadcast.logs, s"/${channelUser.name}"):
       s"${markdown.userLink(user.name)}${impersonatedByText(impersonator)} updated ${markdown.lichessLink(s"/broadcast/$tourSlug/$tourId", tourName)}\n${markdown.diff(diff)}"
 
   def openingEdit(user: LightUser, opening: String, moves: String): Funit =
@@ -190,14 +190,14 @@ final class IrcApi(
       s"${markdown.userLink(user)} reported ${markdown.lichessLink(s"/training/$puzzleId", puzzleId)} because $escaped"
 
   def broadcastStart(id: RelayRoundId, fullName: String): Funit =
-    zulip(_.broadcast, "non-tiered broadcasts"):
+    zulip(_.broadcast.monitor, "non-tiered broadcasts"):
       s":note: ${markdown.broadcastLink(id, fullName)}"
 
   def broadcastError(id: RelayRoundId, name: String, error: String): Funit =
-    zulip(_.broadcast, "lila error log")(s"${markdown.broadcastLink(id, name)} $error")
+    zulip(_.broadcast.monitor, "error log")(s"${markdown.broadcastLink(id, name)} $error")
 
   def broadcastMissingFideId(id: RelayRoundId, name: String, players: List[(StudyChapterId, String)]): Funit =
-    zulip(_.broadcast, "lila missing FIDE IDs"):
+    zulip(_.broadcast.monitor, "missing FIDE IDs"):
       s"${players.size} players lack a FIDE ID in ${markdown.broadcastLink(id, name)}\n" + players
         .map: (chapterId, playerName) =>
           s"- ${markdown.broadcastGameLink(id, chapterId, playerName)}"
@@ -208,7 +208,7 @@ final class IrcApi(
       name: String,
       players: List[(String, List[String])]
   ): Funit =
-    zulip(_.broadcast, "lila ambiguous player replacements"):
+    zulip(_.broadcast.monitor, "ambiguous player replacements"):
       s"${players.size} players have ambiguous name replacements in ${markdown.broadcastLink(id, name)}\n" + players
         .map: (from, tos) =>
           s"- $from -> ${tos.mkString(" | ")}"
@@ -221,7 +221,7 @@ final class IrcApi(
       boardName: StudyChapterName,
       tier: String
   ): Funit =
-    zulip(_.broadcast, s"orphan boards - $tier tier"):
+    zulip(_.broadcast.monitor, s"orphan boards - $tier tier"):
       s"""${markdown.broadcastGameLink(id, chapterId, name)} $boardName"""
 
   def userAppeal(user: LightUser, markers: List[ModId])(using mod: LightUser.Me): Funit =
