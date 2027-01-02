@@ -1,8 +1,11 @@
 import type { Config, PuzPrefs, Puzzle } from 'lib/puz/interfaces';
 
 export type RaceStatus = 'pre' | 'racing' | 'post';
-export type RacerPrefs = PuzPrefs;
 export type Vehicle = number;
+
+export interface RacerPrefs extends PuzPrefs {
+  keyboardMove: boolean;
+}
 
 export interface RacerOpts {
   data: RacerData;

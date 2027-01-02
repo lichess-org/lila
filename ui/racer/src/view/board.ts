@@ -19,7 +19,7 @@ export const renderBoard = (ctrl: RacerCtrl) => {
 const renderGround = (ctrl: RacerCtrl): VNode =>
   div('.cg-wrap', {
     hook: onInsert(el => {
-      ctrl.ground(
+      ctrl.setChessground(
         makeChessground(
           el,
           makeCgConfig(

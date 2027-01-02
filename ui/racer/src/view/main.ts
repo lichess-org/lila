@@ -1,3 +1,5 @@
+import { render as renderKeyboardMove } from 'keyboard-move';
+
 import { licon } from 'lib/licon';
 import { povMessage } from 'lib/puz/run';
 import renderClock from 'lib/puz/view/clock';
@@ -17,6 +19,9 @@ export default function (ctrl: RacerCtrl) {
     { class: { ...playModifiers(ctrl.run), [`racer--${ctrl.status()}`]: true } },
     [
       renderBoard(ctrl),
+      ctrl.keyboardMove && ctrl.isPlayer() && ctrl.status() !== 'post'
+        ? renderKeyboardMove(ctrl.keyboardMove)
+        : null,
       div('.puz-side', selectScreen(ctrl)),
       renderRace(ctrl),
       ctrl.status() === 'post' && ctrl.run.history.length > 0 ? renderHistory(ctrl) : null,

@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
+    "keyboard-move": "workspace:*",
     "lib": "workspace:*"
   },
   "build": {
