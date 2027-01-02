@@ -26,6 +26,7 @@ final class Env(
   lazy val teamRepo = TeamRepo(db(CollName("team")))
   lazy val memberRepo = TeamMemberRepo(db(CollName("team_member")))
   lazy val requestRepo = TeamRequestRepo(db(CollName("team_request")))
+  lazy val inviteRepo = TeamInviteRepo(db(CollName("team_invite"))) 
   private lazy val updateRepo = TeamUpdateRepo(db(CollName("team_update")))
 
   lazy val forms = wire[TeamForm]
