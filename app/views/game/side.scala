@@ -53,21 +53,22 @@ def meta(
                   variantLink(game.variant, game.perfType, initialFen, shortName = true)
                 )
             ),
-            game.pgnImport.flatMap(_.date).fold(pastMomentWithPreload(game.createdAt))(frag(_))
-          ),
-          game.pgnImport
-            .flatMap(_.user)
-            .map: importedBy =>
-              small(
-                trans.site.importedByX(userIdLink(importedBy.some, None, withOnline = false)),
-                ctx
-                  .is(importedBy)
-                  .option(form(cls := "delete", method := "post", action := routes.Game.delete(game.id)):
-                    submitButton(
-                      cls := "button-link yes-no-confirm",
-                      title := trans.site.deleteThisImportedGame.txt()
-                    )(trans.site.delete.txt()))
-              )
+            game.pgnImport.flatMap(_.date).fold(pastMomentWithPreload(game.createdAt))(frag(_)),
+            game.pgnImport
+              .flatMap(_.user)
+              .map: importedBy =>
+                div:
+                  small(
+                    trans.site.importedByX(userIdLink(importedBy.some, None, withOnline = false)),
+                    ctx
+                      .is(importedBy)
+                      .option(form(cls := "delete", method := "post", action := routes.Game.delete(game.id)):
+                        submitButton(
+                          cls := "button-link yes-no-confirm",
+                          title := trans.site.deleteThisImportedGame.txt()
+                        )(trans.site.delete.txt()))
+                  )
+          )
         ),
         div(cls := "game__meta__players")(
           game.players.mapList: p =>
