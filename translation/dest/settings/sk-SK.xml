@@ -1,14 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="settings">Nastavenia</string>
-  <string name="closeAccount">Zrušiť účet</string>
+  <string name="closeAccount">Zavrieť účet</string>
   <string name="managedAccountCannotBeClosed">Váš účet je spravovaný niekým iným a nemožno ho zrušiť.</string>
   <string name="cantOpenSimilarAccount">Nebudete si môcť založiť nový účet s rovnakým menom, ani keď sa bude líšiť veľkosť písmen.</string>
   <string name="cancelKeepAccount">Zrušiť a ponechať si účet</string>
   <string name="closeAccountAreYouSure">Ste si istí, že chcete zrušiť svoj účet?</string>
   <string name="thisAccountIsClosed">Účet zrušený.</string>
   <string name="wereSorryToSeeYouGo">Je nám ľúto, že odchádzate.</string>
+  <string name="closeAccountForeverLabel">Zavrieť natrvalo: znemožniť opätovné otvorenie</string>
+  <string name="closeAccountForeverWarning">Zabráňte neskoršiemu opätovnému otvoreniu účtu. Ak zaškrtnete toto políčko, ani správcovia nebudú môcť na vašu žiadosť váš účet opäť otvoriť.</string>
   <string name="deleteYourAccount">Zmazať svoj účet</string>
+  <string name="deleteAccountWarning">Akonáhle svoj účet vymažete, bude z Lichess odstránený a naši správcovia ho už nebudú môcť pre vás obnoviť.</string>
+  <string name="wouldYouLikeToXInstead" comment="%s is close your account">Chceli by ste radšej %s?</string>
   <string name="closeYourAccount">zavrieť svoj účet</string>
   <string name="deleteAccountConfirmText">Rozumiem že zmazané účty sú neobnoviteľné</string>
 </resources>

@@ -202,7 +202,6 @@
   <string name="variants">ಶೈಲಿಗಳು</string>
   <string name="timeControl">ನಿಗದಿತ ಅವಧಿ</string>
   <string name="realTime">ವಾಸ್ತವ</string>
-  <string name="correspondence">ಒಪ್ಪಂದ</string>
   <string name="daysPerTurn">ಪ್ರತಿ ಸರದಿಗೆ ಇರುವ ದಿನಗಳು</string>
   <string name="oneDay">ಒಂದು ದಿನ</string>
   <plurals name="nbSeconds">
@@ -822,6 +821,7 @@
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">ಬ್ಲಿಟ್ಜ್</string>
   <string name="rapid">ತ್ವರಿತ</string>
   <string name="classical">ಶಾಸ್ತ್ರೀಯ</string>
+  <string name="correspondence">ಒಪ್ಪಂದ</string>
   <string name="ultraBulletDesc">ಅಂಕೆ ಮೀರಿದ ಅತೀ ವೇಗದ ಆಟಗಳು: ೩೦ ಸೆಕೆಂಡುಗಳಿಗಿಂತಲೂ ಕಡಿಮೆ ಸಮಯ</string>
   <string name="bulletDesc">ಅತೀ ವೇಗದ ಆಟಗಳು: ೩ ನಿಮಿಷಕ್ಕಿಂತ ಕಡಿಮೆ ಸಮಯ</string>
   <string name="blitzDesc">ವೇಗದ ಆಟಗಳು: ೩ ರಿನ ೮ ನಿಮಷಗಳ ಸಮಯ</string>

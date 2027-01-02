@@ -7,6 +7,7 @@
   <string name="yesItWillBeFixedSoon">Áno. Bude to čoskoro opravené!</string>
   <string name="andNowTheLongAnswerLagComposedOfTwoValues">A teraz, dlhšia odpoveď! Lag hry sa skladá z dvoch nesúvisiacich hodnôt (menšia je lepšia):</string>
   <string name="lichessServerLatency">Odozva serverov Lichessu</string>
+  <string name="serverLatencyAndLoadExplanation">Čas, ako dlho trvá spracovať ťah na serveri. Je rovnaký pre všetkých a záleží iba na zaťažení servera. Čím viac hráčov, tým väčšie zaťaženie servera, ale robíme čo najviac bolo čo najnižšie. Zriedka prekročí 10ms.</string>
   <string name="networkBetweenLichessAndYou">Sieť medzi Vami a Lichessom</string>
   <string name="networkBetweenLichessAndYouExplanation">Čas, koľko trvá poslanie ťahu z Vášho zariadenia do Lichess serveru a prevzanie odpovede. Je daný Vašou vzdialenosťou od Lichessu (Francúzko), ako aj kvalitou Vášho internetového pripojenia. Developeri Lichessu nemôžu opraviť Vašu wifi alebo zrýchliť rýchlosť svetla.</string>
   <string name="youCanFindTheseValuesAtAnyTimeByClickingOnYourUsername">Tieto hodnoty môžete nájsť hocikedy, kliknutím na Vaše používateľské meno v hornej lište.</string>

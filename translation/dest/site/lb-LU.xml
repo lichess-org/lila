@@ -204,7 +204,6 @@
   <string name="variantsDescription">Weider Spillaarten</string>
   <string name="timeControl">Kadenz</string>
   <string name="realTime">Echtzäit</string>
-  <string name="correspondence">Fernschach</string>
   <string name="daysPerTurn">Deeg pro Zuch</string>
   <string name="oneDay">Een Dag</string>
   <plurals name="nbSeconds">
@@ -902,6 +901,7 @@ Kolleegen am Spillen: %2$s</string>
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Blitz</string>
   <string name="rapid">Rapid</string>
   <string name="classical">Klassesch</string>
+  <string name="correspondence">Fernschach</string>
   <string name="ultraBulletDesc">Immens séier Partien: Manner wéi 30 Sekonnen</string>
   <string name="bulletDesc">Ganz schnell Partien: manner wéi 3 Minutten</string>
   <string name="blitzDesc">Schnell Partien: 3 bis 8 Minutten</string>

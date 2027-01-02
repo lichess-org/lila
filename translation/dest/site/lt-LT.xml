@@ -217,7 +217,6 @@
   <string name="variantsDescription">Daugiau žaidimo variantų</string>
   <string name="timeControl">Laiko kontrolė</string>
   <string name="realTime">Realiu laiku</string>
-  <string name="correspondence">Korespondencija</string>
   <string name="daysPerTurn">Dienų ėjimui</string>
   <string name="oneDay">Viena diena</string>
   <plurals name="nbSeconds">
@@ -963,6 +962,7 @@ kompiuterinę analizę, partijos pokalbį bei URL dalinimuisi.</string>
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Žaibas</string>
   <string name="rapid">Greitieji</string>
   <string name="classical">Klasikiniai</string>
+  <string name="correspondence">Korespondencija</string>
   <string name="ultraBulletDesc">Be proto greitos partijos: mažiau nei 30 sekundžių</string>
   <string name="bulletDesc">Labai greitos partijos: mažiau nei 3 minutės</string>
   <string name="blitzDesc">Žaibo partijos: nuo 3 iki 8 minučių</string>

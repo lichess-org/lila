@@ -29,4 +29,5 @@
   <string name="allFeaturesAreFreeForEverybody">Kaikki ominaisuudet ovat ilmaisia kaikille, aina ja ikuisesti!</string>
   <string name="ifYouLoveLichess">Jos sinustakin Lichess on mahtava,</string>
   <string name="supportUsWithAPatronAccount">tue meitä ryhtymällä Tukijaksi!</string>
+  <string name="unlimitedUse" comment="Indicates unlimited use/access to features. Please keep short.&#10;&#10;URL: https://lichess.org/features">Rajattomasti</string>
 </resources>

@@ -87,6 +87,7 @@ Par exemple, un rang moyen de 3 % signifie que vous êtes habituellement parmi 
   <string name="weekly">Hebdomadaire</string>
   <string name="daily">Quotidien</string>
   <string name="marathon">Marathon</string>
+  <string name="eliteArena">Arène élite</string>
   <string name="onlyTitled">Uniquement les joueurs titrés</string>
   <string name="onlyTitledHelp">Un titre officiel est requis pour participer au tournoi</string>
   <string name="tournamentPairingsAreNowClosed">Les appariements sont terminés.</string>

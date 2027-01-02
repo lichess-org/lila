@@ -226,7 +226,6 @@
   <string name="variantsDescription">Булше способу забавити</string>
   <string name="timeControl">Без часу</string>
   <string name="realTime">На час</string>
-  <string name="correspondence">По писаню</string>
   <string name="daysPerTurn">Дню на ход</string>
   <string name="oneDay">Єден динь</string>
   <plurals name="nbSeconds">
@@ -943,6 +942,7 @@
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Блітц</string>
   <string name="rapid">Рапід</string>
   <string name="classical">Простый</string>
+  <string name="correspondence">По писаню</string>
   <string name="important">Важно</string>
   <string name="thisTopicIsArchived">Ся тема у архівови, не мож ї булше коментовати.</string>
   <string name="teamNamedX">%1$s дружина</string>

@@ -28,4 +28,5 @@
   <string name="allFeaturesAreFreeForEverybody">모든 기능이 모두에게 공짜입니다, 영원히요!</string>
   <string name="ifYouLoveLichess">만약 당신이 Lichess를 사랑하신다면,</string>
   <string name="supportUsWithAPatronAccount">Patron 계정으로 저희를 후원해주세요!</string>
+  <string name="unlimitedUse" comment="Indicates unlimited use/access to features. Please keep short.&#10;&#10;URL: https://lichess.org/features">무제한</string>
 </resources>

@@ -208,7 +208,6 @@
   <string name="variantsDescription">さまざまな遊び方</string>
   <string name="timeControl">持時間</string>
   <string name="realTime">実時間</string>
-  <string name="correspondence">通信チェス</string>
   <string name="daysPerTurn">1 手あたり日数</string>
   <string name="oneDay">1日</string>
   <plurals name="nbSeconds">
@@ -911,10 +910,13 @@
   <string name="searchOrStartNewDiscussion">検索または新しいトピックを始める</string>
   <string name="edit">編集</string>
   <string name="ultraBullet" comment="Probably best left untranslated. Leave it as 'UltraBullet' unless your language has a better word for it.">ウルトラブレット</string>
+  <string name="hyperBullet" comment="A very fast time control used by some arena tournaments, faster than Bullet. Games count towards the Bullet rating, so if possible use your translation of 'Bullet' as part of the word. You may keep it as HyperBullet if that is common in your language.">ハイパーブレット</string>
   <string name="bullet" comment="Probably best left untranslated. Leave it as 'Bullet' unless your language has a better word for it.">ブレット</string>
+  <string name="superBlitz" comment="A fast time control used by some arena tournaments, between Blitz and Bullet. Games count towards the Blitz rating, so if possible use your translation of 'Blitz' as part of the word. You may keep it as SuperBlitz if that is common in your language.">スーパーブリッツ</string>
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">ブリッツ</string>
   <string name="rapid">ラピッド</string>
   <string name="classical">クラシカル</string>
+  <string name="correspondence">通信チェス</string>
   <string name="ultraBulletDesc">極早指し戦：30 秒未満</string>
   <string name="bulletDesc">超早指し戦：3 分未満</string>
   <string name="blitzDesc">早指し戦：3 分から 8 分</string>

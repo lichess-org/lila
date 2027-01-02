@@ -208,7 +208,6 @@
   <string name="variantsDescription">더 많은 플레이 방법</string>
   <string name="timeControl">시간 제한</string>
   <string name="realTime">실시간</string>
-  <string name="correspondence">통신 대국</string>
   <string name="daysPerTurn">수당 일 수</string>
   <string name="oneDay">1일</string>
   <plurals name="nbSeconds">
@@ -912,10 +911,13 @@
   <string name="searchOrStartNewDiscussion">대화 찾기 또는 새 대화 시작하기</string>
   <string name="edit">편집</string>
   <string name="ultraBullet" comment="Probably best left untranslated. Leave it as 'UltraBullet' unless your language has a better word for it.">울트라불릿</string>
+  <string name="hyperBullet" comment="A very fast time control used by some arena tournaments, faster than Bullet. Games count towards the Bullet rating, so if possible use your translation of 'Bullet' as part of the word. You may keep it as HyperBullet if that is common in your language.">하이퍼불릿</string>
   <string name="bullet" comment="Probably best left untranslated. Leave it as 'Bullet' unless your language has a better word for it.">불릿</string>
+  <string name="superBlitz" comment="A fast time control used by some arena tournaments, between Blitz and Bullet. Games count towards the Blitz rating, so if possible use your translation of 'Blitz' as part of the word. You may keep it as SuperBlitz if that is common in your language.">슈퍼불릿</string>
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">블리츠</string>
   <string name="rapid">래피드</string>
   <string name="classical">클래시컬</string>
+  <string name="correspondence">통신 대국</string>
   <string name="ultraBulletDesc">가장 빠른 대국: 30초 미만</string>
   <string name="bulletDesc">매우 빠른 대국: 3분 미만</string>
   <string name="blitzDesc">빠른 대국: 3에서 8분</string>

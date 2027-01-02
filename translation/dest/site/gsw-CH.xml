@@ -218,7 +218,6 @@ Au vum Erschtelle vu mehrere Konte wird dringend abgrate - übermässigs Multiko
   <string name="variantsDescription">Meh Schpilvariante</string>
   <string name="timeControl">Bedänkzit</string>
   <string name="realTime">Ächtzit</string>
-  <string name="correspondence">Fernschach</string>
   <string name="daysPerTurn">Täg pro Zug</string>
   <string name="oneDay">Ein Tag</string>
   <plurals name="nbSeconds">
@@ -962,10 +961,13 @@ gits nöd und es isch nie g\'wertet.</string>
   <string name="searchOrStartNewDiscussion">Suech e Underhaltig oder fang e Neui a</string>
   <string name="edit">Bearbeite</string>
   <string name="ultraBullet" comment="Probably best left untranslated. Leave it as 'UltraBullet' unless your language has a better word for it.">UltraBullet</string>
+  <string name="hyperBullet" comment="A very fast time control used by some arena tournaments, faster than Bullet. Games count towards the Bullet rating, so if possible use your translation of 'Bullet' as part of the word. You may keep it as HyperBullet if that is common in your language.">Hyper Bullet</string>
   <string name="bullet" comment="Probably best left untranslated. Leave it as 'Bullet' unless your language has a better word for it.">Bullet</string>
+  <string name="superBlitz" comment="A fast time control used by some arena tournaments, between Blitz and Bullet. Games count towards the Blitz rating, so if possible use your translation of 'Blitz' as part of the word. You may keep it as SuperBlitz if that is common in your language.">Super Blitz</string>
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Blitz</string>
   <string name="rapid">Schnällschach</string>
   <string name="classical">Klassisch</string>
+  <string name="correspondence">Fernschach</string>
   <string name="ultraBulletDesc">Wahnsinnig schnälli Schpi: weniger als 30 Sekunde</string>
   <string name="bulletDesc">Sehr schnälli Schpil: weniger als 3 Minute</string>
   <string name="blitzDesc">Schnälli Schpil: 3 bis 8 Minute</string>

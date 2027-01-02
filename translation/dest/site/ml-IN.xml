@@ -189,7 +189,6 @@
   <string name="variantsDescription">കളിക്കാൻ ഇനിയും വഴികൾ</string>
   <string name="timeControl">സമയ നിയന്ത്രണം</string>
   <string name="realTime">റിയല്‍ ടൈം</string>
-  <string name="correspondence">ദീർഘകാലകളി</string>
   <string name="daysPerTurn">ഓരോ നീക്കത്തിനും വേണ്ട ദിവസങ്ങള്‍</string>
   <string name="oneDay">ഒരു ദിവസം</string>
   <plurals name="nbSeconds">
@@ -864,6 +863,7 @@
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">മിന്നൽകളി</string>
   <string name="rapid">റാപിഡ്</string>
   <string name="classical">ക്ലാസിക്കല്‍</string>
+  <string name="correspondence">ദീർഘകാലകളി</string>
   <string name="ultraBulletDesc">തീവ്രവേഗത്തിലുള്ള കളികള്‍: 30 സെക്കന്‍റില്‍ താഴെ</string>
   <string name="bulletDesc">അതിവേഗത്തിലുള്ള കളികള്‍: 3 മിനിറ്റില്‍ താഴെ</string>
   <string name="blitzDesc">വേഗത്തില്‍ ഉള്ള കളികള്‍: 3 മുതല്‍ 8 മിനിട്ട് വരെ</string>

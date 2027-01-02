@@ -217,7 +217,6 @@
   <string name="variantsDescription">Més formes de jugar</string>
   <string name="timeControl">Control de temps</string>
   <string name="realTime">En temps real</string>
-  <string name="correspondence">Correspondència</string>
   <string name="daysPerTurn">Dies per torn</string>
   <string name="oneDay">Un dia</string>
   <plurals name="nbSeconds">
@@ -954,6 +953,7 @@ Amics jugant: %2$s</string>
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Llampec</string>
   <string name="rapid">Ràpides</string>
   <string name="classical">Clàssic</string>
+  <string name="correspondence">Correspondència</string>
   <string name="ultraBulletDesc">Partides extramadament ràpides: menys de 30 segons</string>
   <string name="bulletDesc">Partides molt ràpides, menys de 3 minuts</string>
   <string name="blitzDesc">Partides ràpides: 3 a 8 minuts</string>

@@ -208,7 +208,6 @@
   <string name="variantsDescription">Nhiều cách chơi hơn</string>
   <string name="timeControl">Kiểu thời gian</string>
   <string name="realTime">Thời gian thực</string>
-  <string name="correspondence">Cờ qua thư</string>
   <string name="daysPerTurn">Số ngày cho mỗi nước đi</string>
   <string name="oneDay">Một ngày</string>
   <plurals name="nbSeconds">
@@ -913,6 +912,7 @@ Bạn bè đang chơi: %2$s</string>
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Cờ chớp</string>
   <string name="rapid">Cờ nhanh</string>
   <string name="classical">Cờ chậm</string>
+  <string name="correspondence">Cờ qua thư</string>
   <string name="ultraBulletDesc">Các ván cờ cực nhanh: ít hơn 30 giây</string>
   <string name="bulletDesc">Các ván cờ rất nhanh: ít hơn 3 phút</string>
   <string name="blitzDesc">Các ván cờ nhanh: 3 đến 8 phút</string>

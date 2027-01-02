@@ -82,9 +82,9 @@
   <string name="saveChapter">Bobni saqlaş</string>
   <string name="clearAnnotations">Annotatsiyalarni tozalaş</string>
   <string name="clearVariations">Variantlarni tozalaş</string>
-  <string name="deleteChapter">Bobni öçiriş</string>
-  <string name="deleteThisChapter">Uşbu bob öçirilsinmi? Bu amalni ortga qaytarib bölmaydi!</string>
-  <string name="clearAllCommentsInThisChapter">Uşbu bobdagi barça şarhlar, belgilar va çizmalarni öçiriş</string>
+  <string name="deleteChapter">Bobni öçirib taşlaş</string>
+  <string name="deleteThisChapter">Uşbu bob öçirib taşlansinmi? Bu amalni ortga qaytarib bölmaydi!</string>
+  <string name="clearAllCommentsInThisChapter">Uşbu bobdagi barça şarhlar, belgilar va çizmalarni öçirib taşlaş</string>
   <string name="rightUnderTheBoard">Taxta ostida</string>
   <string name="noPinnedComment">Yöq</string>
   <string name="normalAnalysis">Normal tahlil</string>
@@ -126,9 +126,9 @@
   <string name="noLetPeopleBrowseFreely">Yöq: erkin körib çiqişga ruxsat beriş</string>
   <string name="pinnedStudyComment">Qadalgan saboq şarhi</string>
   <string name="start">Boşlaş</string>
-  <string name="clearChat">Çatni öçiriş</string>
-  <string name="deleteTheStudyChatHistory">Saboq çat tarixi öçirilsinmi? Bu amalni ortga qaytarib bölmaydi!</string>
-  <string name="deleteStudy">Saboqni öçiriş</string>
+  <string name="clearChat">Çatni tozalaş</string>
+  <string name="deleteTheStudyChatHistory">Saboq çat tarixi öçirib taşlansinmi? Bu amalni ortga qaytarib bölmaydi!</string>
+  <string name="deleteStudy">Saboqni öçirib taşlaş</string>
   <string name="confirmDeleteStudy" comment="%s is replaced with the name of the study">Butun saboq öçirib taşlansinmi? Bu amalni ortga qaytarib bölmaydi! Tasdiqlaş uçun saboq nomini yozing: %s</string>
   <string name="whereDoYouWantToStudyThat">Saboqni qayerdan boşlamoqçisiz?</string>
   <string name="goodMove">Yaxşi yuriş</string>

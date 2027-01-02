@@ -136,7 +136,7 @@ Reyting — bu şunçaki \"nisbiy\" körsatkiç. U faqat bir guruh öyinçilar i
   <string name="connexionLostCanIGetMyRatingBack">Internet uzilişi yoki qotib qolişi (lag) sababli yutqazib qöydim. Reytingimni qaytarib olsam böladimi?</string>
   <string name="weCannotDoThatEvenIfItIsServerSideButThatsRare">Afsuski, internet sustligi yoki aloqa uzilişi sababli yöqotilgan oçkolar qaytarib berilmaydi. Muammo siz tomonda böladimi yoki bizning serverda — buning ahamiyati yöq (garçi bizda bunday nosozliklar juda kam uçrasa‑da). Faqat bir holatda istisno bölişi mumkin: agar Lichess serveri qayta işga tuşişi natijasida vaqtingiz tugab yutqazsangiz, adolatsizlikka yöl qöymaslik uçun öyin natijasi biz tomondan bekor qilinadi.</string>
   <string name="howToThreeDots">Qanday qilib...</string>
-  <string name="enableDisableNotificationPopUps">Bildirişnomalarni yoqiş yoki öçiriş mumkin?</string>
+  <string name="enableDisableNotificationPopUps">Bildirişnomalarni qanday yoqiş yoki öçirib qöyiş mumkin?</string>
   <string name="viewSiteInformationPopUp">Sayt haqida maʼlumot oliş oynasini köriş</string>
   <string name="lichessCanOptionnalySendPopUps">Lichess ixtiyoriy ravişda qalqib çiquvçi bildirişnomalarni yuborişi mumkin. Masalan, sizning galingiz kelganida yoki şaxsiy xabar olganingizda.
 

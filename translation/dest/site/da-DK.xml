@@ -217,7 +217,6 @@
   <string name="variantsDescription">Flere måder at spille på</string>
   <string name="timeControl">Tidskontrol</string>
   <string name="realTime">Realtid</string>
-  <string name="correspondence">Korrespondance</string>
   <string name="daysPerTurn">Dage pr. træk</string>
   <string name="oneDay">En dag</string>
   <plurals name="nbSeconds">
@@ -958,6 +957,7 @@ Venner der spiller: %2$s</string>
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Blitz</string>
   <string name="rapid">Rapid</string>
   <string name="classical">Klassisk</string>
+  <string name="correspondence">Korrespondance</string>
   <string name="ultraBulletDesc">Vanvittigt hurtige spil: mindre end 30 sekunder</string>
   <string name="bulletDesc">Meget hurtige spil: mindre end 3 minutter</string>
   <string name="blitzDesc">Hurtige spil: 3 til 8 minutter</string>

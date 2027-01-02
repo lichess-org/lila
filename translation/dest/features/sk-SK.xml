@@ -11,7 +11,7 @@
     <item quantity="other">%s partií denne</item>
   </plurals>
   <string name="boardEditorAndAnalysisBoardWithEngine" comment="%s is the engine name (Stockfish, Fairy-Stockfish)">Editor šachovnice a analýza partie s %s</string>
-  <string name="cloudEngineAnalysis">Analýza cloudového motora</string>
+  <string name="cloudEngineAnalysis">Analýza cloudového enginu</string>
   <string name="studies">Štúdie (zdieľaná a trvalá analýza)</string>
   <string name="chessInsights">Šachový prehľad (podrobná analýza Vašej hry)</string>
   <string name="allChessBasicsLessons">Všetky lekcie základov šachu</string>
@@ -31,4 +31,5 @@
   <string name="allFeaturesAreFreeForEverybody">Všetky funkcie sú bezplatné navždy a pre každého!</string>
   <string name="ifYouLoveLichess">Ak máte radi Lichess,</string>
   <string name="supportUsWithAPatronAccount">Podporte nás prostredníctvom Patrónskeho účtu!</string>
+  <string name="unlimitedUse" comment="Indicates unlimited use/access to features. Please keep short.&#10;&#10;URL: https://lichess.org/features">Bez obmedzenia</string>
 </resources>

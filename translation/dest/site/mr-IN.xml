@@ -215,7 +215,6 @@
   <string name="variantsDescription">खेळण्याचे आणखी मार्ग</string>
   <string name="timeControl">वेळाचे नियंत्रण</string>
   <string name="realTime">प्रत्यक्ष वेळी</string>
-  <string name="correspondence">दीर्घकालीन</string>
   <string name="daysPerTurn">दिवस / चाल</string>
   <string name="oneDay">एक दिवस</string>
   <plurals name="nbSeconds">
@@ -949,6 +948,7 @@
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">वेगवान</string>
   <string name="rapid">द्रुतगती</string>
   <string name="classical">शास्त्रीय</string>
+  <string name="correspondence">दीर्घकालीन</string>
   <string name="ultraBulletDesc">अत्यंत वेगवान खेळ: ३० सेकंदांपेक्षा कमी</string>
   <string name="bulletDesc">खूप वेगवान खेळ: ३ मिनिटांपेक्षा कमी</string>
   <string name="blitzDesc">फारच जलद खेळ: ३ ते ८ मिनिटे</string>

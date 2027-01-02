@@ -164,7 +164,6 @@
   <string name="variants">Шатрын төрлүүд</string>
   <string name="timeControl">Хугацаа</string>
   <string name="realTime">Бодит цагт тоглогдох өрөг</string>
-  <string name="correspondence">Бодит цагт тоглогдохгүй өрөг</string>
   <string name="daysPerTurn">Нэг нүүдэл хийх өдөр</string>
   <string name="oneDay">Нэг өдөр</string>
   <plurals name="nbSeconds">
@@ -738,6 +737,7 @@
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Блитц</string>
   <string name="rapid">Түргэн</string>
   <string name="classical">Удаан</string>
+  <string name="correspondence">Бодит цагт тоглогдохгүй өрөг</string>
   <string name="ultraBulletDesc">Асар хурдан тоглолт: 30-аас доош секундэд дуусна</string>
   <string name="bulletDesc">Маш хурдан тоглолт: 3-аас доош минутанд дуусна</string>
   <string name="blitzDesc">Хурдан тоглолтууд: 3-аас 8 минутын хооронд дуусна</string>

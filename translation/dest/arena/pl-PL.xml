@@ -93,6 +93,7 @@ Na przykład średni ranking na poziomie 3% oznacza, że zazwyczaj kończysz w g
   <string name="weekly">Cotygodniowy</string>
   <string name="daily">Codzienny</string>
   <string name="marathon">Maraton</string>
+  <string name="eliteArena">Elite Arena</string>
   <string name="onlyTitled">Tylko gracze z tytułem</string>
   <string name="onlyTitledHelp">Wymagany oficjalny tytuł, aby dołączyć do turnieju</string>
   <string name="tournamentPairingsAreNowClosed">Zakończono kojarzenie par.</string>

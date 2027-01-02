@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="featuredEvents">Vybrané podujatia</string>
+  <string name="featuredEvents">Vybrané udalosti</string>
   <string name="moveList">Zoznam ťahov</string>
   <string name="gameInfo">Info o pratii</string>
   <string name="pieces">Figúrky</string>
   <string name="gameStatus">Stav partie</string>
   <string name="lastMove">Posledný ťah</string>
-  <string name="inputForm">Formulár pre vstupné údaje</string>
+  <string name="inputForm">Formulár pre vstupné príkazy</string>
   <string name="actions">Úkony</string>
   <string name="yourClock">Vaše hodiny</string>
   <string name="opponentClock">Súperove hodiny</string>
@@ -20,9 +20,14 @@
   <string name="announcePossibleMoves">Oznámiť možné ťahy pre zvolenú figúrku.</string>
   <string name="announcePossibleCaptures">Oznámiť možnosti brania pre zvolenú figúrku.</string>
   <string name="moveWithArrows">Potiahnite na susedné políčko vľavo, vpravo, hore alebo dole.</string>
+  <string name="moveToPieceByType">Presuňte sa na polia podľa názvov figúrok. Napríklad: opakované „n“ presunie figúru na každé pole, na ktorom stojí jazdec. Použitím veľkých písmen poradie obrátite.</string>
   <string name="moveToRank">Potiahnuť na rad 1 až 8.</string>
   <string name="moveToFile">Potiahnuť na stĺpec a až h.</string>
+  <string name="announcePieceLocations">Oznámte polohy figúrok. Príklad: „p veľké písmeno N“ pre bieleho jazdca, „p malé písmeno k“ pre čierneho kráľa, „p veľké písmeno A“ pre všetky biele figúrky.</string>
   <string name="announcePiecesOnRankOrFile">Oznámiť figúrky na rade alebo stĺpci. Príklad: s a, s 1.</string>
+  <string name="goToBoard">Prejdite na šachovnicu. Predvolené pole je e-4. Môžete určiť konkrétne pole: „board a-1“ alebo „b a-1“ vás presunie na pole a-1.</string>
+  <string name="movePiece">Na ťah figúrky použite štandardný algebraický zápis.</string>
+  <string name="promotion">Ak chcete premeniť figúrku na inú figúrku ako dámu, použite „equals“. Napríklad a-8-equals-n premení na jazdca.</string>
   <string name="king">kráľ</string>
   <string name="whiteKing">biely kráľ</string>
   <string name="blackKing">čierny kráľ</string>

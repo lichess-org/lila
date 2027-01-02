@@ -235,7 +235,6 @@
   <string name="variantsDescription">Больше способов сыграть</string>
   <string name="timeControl">Контроль времени</string>
   <string name="realTime">По часам</string>
-  <string name="correspondence">Игра по переписке</string>
   <string name="daysPerTurn">Дней на ход</string>
   <string name="oneDay">Один день</string>
   <plurals name="nbSeconds">
@@ -1042,6 +1041,7 @@
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Блиц</string>
   <string name="rapid">Рапид</string>
   <string name="classical">Классика</string>
+  <string name="correspondence">Игра по переписке</string>
   <string name="ultraBulletDesc">Невероятно быстрые партии: менее 30 секунд</string>
   <string name="bulletDesc">Очень быстрые партии: меньше 3 минут</string>
   <string name="blitzDesc">Быстрые партии: от 3 до 8 минут</string>

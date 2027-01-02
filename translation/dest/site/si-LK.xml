@@ -217,7 +217,6 @@
   <string name="variantsDescription">ක්‍රීඩා කිරීමට තවත් ක්‍රම</string>
   <string name="timeControl">කාල පරාසය</string>
   <string name="realTime">සත්‍ය වේලාව</string>
-  <string name="correspondence">දීර්ඝ කාල පරාසය</string>
   <string name="daysPerTurn">දින ගණන</string>
   <string name="oneDay">එක් දිනක්</string>
   <plurals name="nbMinutes">
@@ -745,4 +744,5 @@
   <string name="weHaveSentYouAnEmailTo">අපි ඔබට විද්‍යුත් තැපෑලක් %sට එවා ඇත. සබැදිය මගින් මුරපදය නැවත සෑදීම සිදු කළ හැක.</string>
   <string name="opacity">පාරාන්ධතාව</string>
   <string name="pieceSet">ඉත්තන් පෙළ</string>
+  <string name="correspondence">දීර්ඝ කාල පරාසය</string>
 </resources>

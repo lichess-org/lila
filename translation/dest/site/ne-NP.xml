@@ -175,7 +175,6 @@
   <string name="variants">परिमार्जनहरु</string>
   <string name="timeControl">समय सिमा</string>
   <string name="realTime">वास्तविक समय</string>
-  <string name="correspondence">पत्राचार</string>
   <string name="daysPerTurn">दिन प्रति चाल</string>
   <string name="oneDay">एक दिन</string>
   <plurals name="nbSeconds">
@@ -748,6 +747,7 @@
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">ब्लिट्ज</string>
   <string name="rapid">छिटो खेल</string>
   <string name="classical">शास्त्रिय ।</string>
+  <string name="correspondence">पत्राचार</string>
   <string name="ultraBulletDesc">अल्ट्राबुलेट: ३० सेकेन्ड भन्दा कम</string>
   <string name="bulletDesc">तोप: ३ मिनेट भन्दा कम</string>
   <string name="blitzDesc">ब्लिट्ज : ३ देखि ८ मिनेटका  खेलहरू</string>

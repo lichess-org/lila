@@ -217,7 +217,6 @@
   <string name="variantsDescription">More ways to play</string>
   <string name="timeControl">Time control</string>
   <string name="realTime">Real time</string>
-  <string name="correspondence">Correspondence</string>
   <string name="daysPerTurn">Days per turn</string>
   <string name="oneDay">One day</string>
   <plurals name="nbSeconds">
@@ -958,6 +957,7 @@ Friends playing: %2$s</string>
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Blitz</string>
   <string name="rapid">Rapid</string>
   <string name="classical">Classical</string>
+  <string name="correspondence">Correspondence</string>
   <string name="ultraBulletDesc">Insanely fast games: less than 30 seconds</string>
   <string name="bulletDesc">Very fast games: less than 3 minutes</string>
   <string name="blitzDesc">Fast games: 3 to 8 minutes</string>

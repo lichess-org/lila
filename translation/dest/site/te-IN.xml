@@ -212,7 +212,6 @@
   <string name="variantsDescription">ఆడటానికి మరిన్ని మార్గాలు</string>
   <string name="timeControl">సమయ పాలన</string>
   <string name="realTime">ప్రస్తుతం</string>
-  <string name="correspondence">సుదూర</string>
   <string name="daysPerTurn">రోజుకి కదలికలు</string>
   <string name="oneDay">ఒక రోజు</string>
   <plurals name="nbMinutes">
@@ -766,6 +765,7 @@
   <string name="withFriends">స్నేహితులతో</string>
   <string name="withEverybody">With everybody</string>
   <string name="kidMode">కిడ్ మోడ్</string>
+  <string name="correspondence">సుదూర</string>
   <string name="since">నుండి</string>
   <string name="until">వరకు</string>
   <string name="lichessDbExplanation">లిచెస్ ఆటగాళ్ళందరి నుండి రేటెడ్ ఆటలు నమూనా చేయబడ్డాయి</string>

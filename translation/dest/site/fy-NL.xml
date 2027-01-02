@@ -169,7 +169,6 @@
   <string name="variants">Farianten</string>
   <string name="timeControl">Spyltiid</string>
   <string name="realTime">No \'live\'</string>
-  <string name="correspondence">Korrespondinsje</string>
   <string name="daysPerTurn">dagen per bar</string>
   <string name="oneDay">Ien dei</string>
   <plurals name="nbMinutes">
@@ -479,4 +478,5 @@ kompjûteranalyze, partijpetear en dielbere URL te krijen.</string>
   <string name="bestWasX">It bêste wie %s</string>
   <string name="doItAgain">Noch in kear dwaan</string>
   <string name="why">Wêrom?</string>
+  <string name="correspondence">Korrespondinsje</string>
 </resources>

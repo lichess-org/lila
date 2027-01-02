@@ -190,7 +190,6 @@
   <string name="variants">شێوازەکان</string>
   <string name="timeControl">کات دانان</string>
   <string name="realTime">کاتی راستەقینە</string>
-  <string name="correspondence">نامە ناردن</string>
   <string name="daysPerTurn">بۆ هەر جوڵەیەک یەک رۆژ</string>
   <string name="oneDay">یەک رۆژ</string>
   <plurals name="nbSeconds">
@@ -855,6 +854,7 @@
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">ئاگرین\"بڵیتز\"</string>
   <string name="rapid">خێرا</string>
   <string name="classical">کلاسیک</string>
+  <string name="correspondence">نامە ناردن</string>
   <string name="ultraBulletDesc">یارییە شێتانە خێراکان: کەمتر لە ٣٠ چرکە</string>
   <string name="bulletDesc">یارییە زۆر خێراکان: کەمتر لە ٣ خولەک</string>
   <string name="blitzDesc">یارییە خێراکان: ٣ بۆ ٨ خولەک</string>

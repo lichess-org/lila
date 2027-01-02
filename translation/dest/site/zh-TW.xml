@@ -208,7 +208,6 @@
   <string name="variantsDescription">更多玩法</string>
   <string name="timeControl">時間限制</string>
   <string name="realTime">實時棋局</string>
-  <string name="correspondence">通信棋局</string>
   <string name="daysPerTurn">每步允許天數</string>
   <string name="oneDay">一天</string>
   <plurals name="nbSeconds">
@@ -912,6 +911,7 @@
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Blitz</string>
   <string name="rapid">快速模式</string>
   <string name="classical">經典</string>
+  <string name="correspondence">通信棋局</string>
   <string name="ultraBulletDesc">瘋狂速度模式：低於30秒</string>
   <string name="bulletDesc">極快速模式：低於3分鐘</string>
   <string name="blitzDesc">快速模式：3到8分鐘</string>

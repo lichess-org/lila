@@ -21,7 +21,7 @@
   <string name="challengeWrite">Çorlovlarni yuboriş, qabul qiliş va rad etiş</string>
   <string name="challengeBulk">Boşqa öyinçilar uçun bir vaqtning özida köplab öyinlar yaratiş</string>
   <string name="studyRead">Şaxsiy saboqlar va translyatsiyalarni köriş</string>
-  <string name="studyWrite">Saboqlarni va translyatsiyalarni yaratiş, yangilaş hamda öçiriş</string>
+  <string name="studyWrite">Saboqlarni va translyatsiyalarni yaratiş, yangilaş hamda öçirib taşlaş</string>
   <string name="tournamentRead">Maxfiy turnirlarni öqiş</string>
   <string name="tournamentWrite">Turnirlar yaratiş, yangilaş va ularga qöşiliş</string>
   <string name="racerWrite">Puzzle race yaratiş va unga qöşiliş</string>

@@ -3,7 +3,7 @@
   <string name="emailConfirm_subject">%s, lichess.org akkauntingizni tasdiqlang</string>
   <string name="emailConfirm_intro">Lichessʼda röyxatdan ötganingiz uçun taşakkur!</string>
   <string name="emailConfirm_click" comment="emailConfirm_click&#10;&#10;Part of the confirmation email upon registering for a Lichess account.&#10;&#10;The unique reset link is presented just after this string.">Lichess akkauntingizni yoqiş uçun quyidagi havolani bosing:</string>
-  <string name="emailConfirm_justIgnore">Agar Lichessʼda röyxatdan ötmagan bölsangiz, bu xabarga eʼtibor bermang. Tasdiqlanmagan akkauntingiz va e‑poçtangiz izlari 48 soatdan keyin tizimlarimizdan öçiriladi.</string>
+  <string name="emailConfirm_justIgnore">Agar Lichessʼda röyxatdan ötmagan bölsangiz, bu xabarga eʼtibor bermang. Tasdiqlanmagan akkauntingiz va e‑poçtangiz izlari 48 soatdan keyin tizimlarimizdan öçirib taşlanadi.</string>
   <string name="passwordReset_subject">%s, lichess.org parolingizni tiklang</string>
   <string name="passwordReset_intro">Akkauntingiz parolini tiklaş böyiça bizga sörov kelib tuşdi.</string>
   <string name="passwordReset_clickOrIgnore">Agar uşbu sörovni siz yuborgan bölsangiz, quyidagi havolani bosing. Aks holda, uşbu xatga eʼtibor bermang.</string>
