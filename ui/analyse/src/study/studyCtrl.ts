@@ -807,7 +807,13 @@ export default class StudyCtrl {
       if (d.w?.s === site.sri) {
         this.vm.mode.write = this.relay ? this.relayRecProp() : this.nonRelayRecMapProp(this.data.id);
       }
-      this.xhrReload(true, () => this.chapters.scroller.request('smooth'));
+      const scroll = () => this.chapters.scroller.request('smooth');
+      this.xhrReload(true, () => {
+        if (d.w?.s === site.sri && !this.vm.mode.sticky) {
+          this.vm.chapterId = d.p.chapterId;
+          this.xhrReload(true, scroll);
+        } else scroll();
+      });
     },
     members: d => {
       this.members.update(d);
