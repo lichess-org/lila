@@ -93,6 +93,12 @@ object page:
         )
       )
 
+  def closed(using Context) =
+    Page(trans.settings.thisAccountIsClosed.txt()):
+      main(cls := "page-small box box-pad page")(
+        h1(cls := "box__top")(trans.settings.thisAccountIsClosed())
+      )
+
   def userGameFilterTitle(u: User, nbs: UserInfo.NbGames, filter: GameFilter)(using
       Context,
       Translate
