@@ -142,7 +142,6 @@
   <string name="variants">Wariantlar</string>
   <string name="timeControl">Wagt dolandyrmasy</string>
   <string name="realTime">Hakyky wagt</string>
-  <string name="correspondence">Günlük</string>
   <string name="daysPerTurn">Göçüm üçin gün</string>
   <string name="oneDay">1 gün</string>
   <plurals name="nbSeconds">
@@ -637,4 +636,5 @@ kompýuter derňewi, oýun çäti we paýlaşmaga URL alýaňyz.</string>
   </plurals>
   <string name="sorry">Bagyşlaň :(</string>
   <string name="weHadToTimeYouOutForAWhile">Biz sizi wagtlaýyn oýnamaz ýaly etmeli bolduk.</string>
+  <string name="correspondence">Günlük</string>
 </resources>

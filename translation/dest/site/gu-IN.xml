@@ -195,7 +195,6 @@
   <string name="variants">પ્રકારો</string>
   <string name="timeControl">સમય નિયંત્રણ</string>
   <string name="realTime">હાલમાં</string>
-  <string name="correspondence">પત્રવ્યવહાર</string>
   <string name="daysPerTurn">દિવસો પ્રતિ વારો</string>
   <string name="oneDay">એક દિવસ</string>
   <plurals name="nbSeconds">
@@ -878,6 +877,7 @@
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">બ્લિટ્ઝ</string>
   <string name="rapid">રેપિડ</string>
   <string name="classical">કલાસિકલ</string>
+  <string name="correspondence">પત્રવ્યવહાર</string>
   <string name="ultraBulletDesc">ખૂબ જ ઝડપી રમતો: ૩૦ સેકન્ડથી ઓછી</string>
   <string name="bulletDesc">ખૂબ જ ઝડપી રમતો: 3 મિનિટથી ઓછી</string>
   <string name="blitzDesc">ઝડપી રમતો: ૩ થી ૮ મિનિટ</string>

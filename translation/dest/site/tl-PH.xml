@@ -197,7 +197,6 @@
   <string name="variants">Mga pagkakaiba-iba</string>
   <string name="timeControl">Kontrol sa Oras</string>
   <string name="realTime">Totoong oras</string>
-  <string name="correspondence">Pagsusulatan</string>
   <string name="daysPerTurn">Araw kada paggalaw</string>
   <string name="oneDay">Isang Araw</string>
   <plurals name="nbSeconds">
@@ -830,6 +829,7 @@
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Blitz</string>
   <string name="rapid">Mabilisan</string>
   <string name="classical">Klasiko</string>
+  <string name="correspondence">Pagsusulatan</string>
   <string name="ultraBulletDesc">Napakabilis na mga laro: mas mababa sa 30 segundo</string>
   <string name="bulletDesc">Sobrang bilis na mga laro: mas mababa sa 3 minuto</string>
   <string name="blitzDesc">Mabibilis na mga laro: tatlo hanggang walong minuto</string>

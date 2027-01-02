@@ -189,7 +189,6 @@
   <string name="variants">Түрі</string>
   <string name="timeControl">Уақыт қалпы</string>
   <string name="realTime">Шын уақытта</string>
-  <string name="correspondence">Хат-хабарлы</string>
   <string name="daysPerTurn">Күн бір жүріске</string>
   <string name="oneDay">Бір күн</string>
   <plurals name="nbSeconds">
@@ -856,6 +855,7 @@
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Блиц</string>
   <string name="rapid">Рапид</string>
   <string name="classical">Классикалық</string>
+  <string name="correspondence">Хат-хабарлы</string>
   <string name="ultraBulletDesc">Лезде ойындар: 30 секундтан кем</string>
   <string name="bulletDesc">Аса жылдам ойындар: 3 минуттан аз</string>
   <string name="blitzDesc">Жылдам ойындар: 3-тен 8 минутке дейін</string>

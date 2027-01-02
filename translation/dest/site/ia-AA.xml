@@ -143,7 +143,6 @@
   <string name="variants">Variantes</string>
   <string name="timeControl">Controlo de tempore</string>
   <string name="realTime">Tempore real</string>
-  <string name="correspondence">Correspondentia</string>
   <string name="daysPerTurn">Dies per torno</string>
   <string name="oneDay">Un die</string>
   <plurals name="nbSeconds">
@@ -682,6 +681,7 @@
   <string name="edit">Modificar</string>
   <string name="rapid">Rapide</string>
   <string name="classical">Classic</string>
+  <string name="correspondence">Correspondentia</string>
   <string name="ultraBulletDesc">Partitas insanmente veloce: minus que 30 secundas</string>
   <string name="bulletDesc">Partitas multo veloce: minus que 3 minutas</string>
   <string name="blitzDesc">Partitas veloce: 3 a 8 minutas</string>

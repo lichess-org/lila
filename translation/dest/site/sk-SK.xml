@@ -235,7 +235,6 @@
   <string name="variantsDescription">Ďalšie možnosti pokračovania partie</string>
   <string name="timeControl">Čas</string>
   <string name="realTime">Nastaviť čas</string>
-  <string name="correspondence">Korešpondenčný šach</string>
   <string name="daysPerTurn">Počet dní na ťah</string>
   <string name="oneDay">Jeden deň</string>
   <plurals name="nbSeconds">
@@ -780,7 +779,7 @@ Priatelia hrajúci: %2$s</string>
   <string name="tpTimeSpentOnTV">Čas strávený na TV: %s</string>
   <string name="watch">Sledovať</string>
   <string name="videoLibrary">Video knižnica</string>
-  <string name="streamersMenu">Strímeri</string>
+  <string name="streamersMenu">Streameri</string>
   <string name="mobileApp">Mobilná aplikácia</string>
   <string name="webmasters">Správcovia</string>
   <string name="about">Viac o</string>
@@ -1038,10 +1037,13 @@ Priatelia hrajúci: %2$s</string>
   <string name="searchOrStartNewDiscussion">Prehľadávať alebo začať novú konverzáciu</string>
   <string name="edit">Upraviť</string>
   <string name="ultraBullet" comment="Probably best left untranslated. Leave it as 'UltraBullet' unless your language has a better word for it.">UltraBullet</string>
+  <string name="hyperBullet" comment="A very fast time control used by some arena tournaments, faster than Bullet. Games count towards the Bullet rating, so if possible use your translation of 'Bullet' as part of the word. You may keep it as HyperBullet if that is common in your language.">HyperBullet</string>
   <string name="bullet" comment="Probably best left untranslated. Leave it as 'Bullet' unless your language has a better word for it.">Bullet</string>
+  <string name="superBlitz" comment="A fast time control used by some arena tournaments, between Blitz and Bullet. Games count towards the Blitz rating, so if possible use your translation of 'Blitz' as part of the word. You may keep it as SuperBlitz if that is common in your language.">SuperBlitz</string>
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Blitz</string>
   <string name="rapid">Rapid</string>
   <string name="classical">Klasický šach</string>
+  <string name="correspondence">Korešpondenčný šach</string>
   <string name="ultraBulletDesc">Šialene rýchle partie: menej než 30 sekúnd</string>
   <string name="bulletDesc">Veľmi rýchle partie: menej než 3 minúty</string>
   <string name="blitzDesc">Rýchle partie: 3 až 8 minút</string>

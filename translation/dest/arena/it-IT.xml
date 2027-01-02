@@ -55,6 +55,7 @@ Gioca in fretta e ritorna nella lobby per avere la possibilità di giocare più 
     <item quantity="other">Visualizza tutte le %s squadre</item>
   </plurals>
   <string name="newTeamBattle">Nuova Battaglia di Squadra</string>
+  <string name="startDate">Data d\'inizio</string>
   <string name="customStartDate">Data iniziale personalizzata</string>
   <string name="customStartDateHelp">Nel tuo fuso orario locale. Questo sovrascrive l\'impostazione \"Tempo prima dell\'inizio del torneo\"</string>
   <string name="allowBerserk">Consenti Berserk</string>
@@ -89,4 +90,6 @@ Gioca in fretta e ritorna nella lobby per avere la possibilità di giocare più 
   <string name="onlyTitledHelp">Richiedi un titolo ufficiale per partecipare al torneo</string>
   <string name="tournamentPairingsAreNowClosed">Gli abbinamenti del torneo sono ora chiusi.</string>
   <string name="berserkRate">Percentuale Berserk</string>
+  <string name="leaguesAndStreamerBattles">Campionati &amp; sfide tra steamer</string>
+  <string name="allowBotAccountsDescription">Consenti &lt;a href=\'%s\' target=\'_blank\'&gt;hai bot&lt;/a&gt; di partecipare al torneo e di giocare con i propri motori scacchistici. Questo spesso scoraggia i giocatori umani.</string>
 </resources>

@@ -217,7 +217,6 @@
   <string name="variantsDescription">Jokatzeko modu gehiago</string>
   <string name="timeControl">Denbora kontrola</string>
   <string name="realTime">Partida arinak</string>
-  <string name="correspondence">Posta bidezko partidak</string>
   <string name="daysPerTurn">Zenbat egun txandako</string>
   <string name="oneDay">Egun bat</string>
   <plurals name="nbSeconds">
@@ -958,6 +957,7 @@ Jokatzen ari diren lagunak: %2$s</string>
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Blitz</string>
   <string name="rapid">Aktiboa</string>
   <string name="classical">Estandarra</string>
+  <string name="correspondence">Posta bidezko partidak</string>
   <string name="ultraBulletDesc">Partida oso oso azkarrak: 30 segundo baino gutxiago</string>
   <string name="bulletDesc">Partida oso azkarrak: 3 minutu baino gutxiago</string>
   <string name="blitzDesc">Partida azkarrak: 3-8 minutu artekoak</string>

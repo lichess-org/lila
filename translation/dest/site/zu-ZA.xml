@@ -143,7 +143,6 @@
   <string name="variants">Okuhlukile</string>
   <string name="timeControl">Ukulawulwa kwesikhathi</string>
   <string name="realTime">Isikhathi sangempela</string>
-  <string name="correspondence">Ukuxhumana</string>
   <string name="daysPerTurn">Izinsuku ngakunye</string>
   <string name="oneDay">Usuku olulodwa</string>
   <plurals name="nbHours">
@@ -285,4 +284,5 @@
   </plurals>
   <string name="yourPerfRatingIsProvisional">Isilinganiso sakho se-%s esesikhashana</string>
   <string name="yourPerfRatingIsTooHigh">Isilinganiso sakho se-%1$s (%2$s) siphezulu kakhulu</string>
+  <string name="correspondence">Ukuxhumana</string>
 </resources>

@@ -183,7 +183,6 @@
   <string name="variants">ຮູບແບບຕ່າງໆ</string>
   <string name="timeControl">ການຄວບຄຸມເວລາ</string>
   <string name="realTime">ເວລາຈິງ</string>
-  <string name="correspondence">ເກມແບບສົ່ງຕໍ່</string>
   <string name="daysPerTurn">ຈຳນວນມື້ຕໍ່ຕາເດີນ</string>
   <string name="oneDay">ມື້ດຽວ</string>
   <plurals name="nbSeconds">
@@ -828,6 +827,7 @@
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Blitz</string>
   <string name="rapid">Rapid</string>
   <string name="classical">Classical</string>
+  <string name="correspondence">ເກມແບບສົ່ງຕໍ່</string>
   <string name="ultraBulletDesc">ເກມທີ່ໄວທີ່ສຸດ: ໜ້ອຍກວ່າ 30 ວິນາທີ</string>
   <string name="bulletDesc">ເກມທີ່ໄວຫຼາຍ: ໜ້ອຍກວ່າ 3 ນາທີ</string>
   <string name="blitzDesc">ເກມໄວ: 3 ຫາ 8 ນາທີ</string>

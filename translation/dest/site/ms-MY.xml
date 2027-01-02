@@ -189,7 +189,6 @@
   <string name="variantsDescription">Cara lain untuk bermain</string>
   <string name="timeControl">Peruntukan masa</string>
   <string name="realTime">Masa sebenar</string>
-  <string name="correspondence">Jangka panjang</string>
   <string name="daysPerTurn">Hari setiap giliran</string>
   <string name="oneDay">Satu hari</string>
   <plurals name="nbSeconds">
@@ -720,6 +719,7 @@ analisis komputer, perbualan dalam permainan dan URL kongsi bersama.</string>
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Blitz</string>
   <string name="rapid">Pantas</string>
   <string name="classical">Classical</string>
+  <string name="correspondence">Jangka panjang</string>
   <string name="important">Penting</string>
   <string name="yourQuestionMayHaveBeenAnswered">Soalan anda mungkin telah dijawab %1$s</string>
   <string name="inTheFAQ">di halaman SOALAN-SOALAN LAZIM</string>

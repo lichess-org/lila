@@ -100,7 +100,6 @@
   <string name="variants">Вӑйӑ тӗсӗ</string>
   <string name="timeControl">Вӑхӑт хушши</string>
   <string name="realTime">Чӑн самант</string>
-  <string name="correspondence">Ҫыру ҫӳретни</string>
   <string name="daysPerTurn">Пӗрре ҫӳрессишӗн вӑхӑт</string>
   <string name="oneDay">Пӗр кун</string>
   <plurals name="nbSeconds">
@@ -445,6 +444,7 @@
   <string name="edit">Тӳрлет</string>
   <string name="rapid">Хӑвӑрт</string>
   <string name="classical">Классикӑллӑ</string>
+  <string name="correspondence">Ҫыру ҫӳретни</string>
   <string name="teamNamedX">%1$s ушкӑн</string>
   <string name="subscribe">Ҫырӑн</string>
   <string name="unsubscribe">Ҫырӑнма пӑрах</string>

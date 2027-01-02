@@ -184,7 +184,6 @@
   <string name="variants">Вариантал</string>
   <string name="timeControl">Заманалда тӀад хъаравуллъи</string>
   <string name="realTime">Унгояб заман</string>
-  <string name="correspondence">Цоцахъе хъвай</string>
   <string name="daysPerTurn">Хъурщиялъе къо</string>
   <string name="oneDay">Цо къо</string>
   <plurals name="nbSeconds">
@@ -813,6 +812,7 @@
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Блиц</string>
   <string name="rapid">Рапид</string>
   <string name="classical">Киласик</string>
+  <string name="correspondence">Цоцахъе хъвай</string>
   <string name="ultraBulletDesc">ХӀисаб тун хехал хӀаял: 30 секундалдаса дагьаб</string>
   <string name="bulletDesc">ЦӀакъ хехал хӀаял: 3 минуталдаса дагьаб</string>
   <string name="blitzDesc">Хехал хӀаял: 3-ялдаса 8 минуталде щвезегӀан</string>

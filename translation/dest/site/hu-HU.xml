@@ -206,7 +206,6 @@
   <string name="variantsDescription">Több játékmód</string>
   <string name="timeControl">Játékidő</string>
   <string name="realTime">Valós idő</string>
-  <string name="correspondence">Levelező</string>
   <string name="daysPerTurn">Nap lépésenként</string>
   <string name="oneDay">Egy nap</string>
   <plurals name="nbSeconds">
@@ -892,6 +891,7 @@ Jelszavad megváltoztatásához kattints az üzenetben lévő linkre.</string>
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Blitz</string>
   <string name="rapid">Rapid</string>
   <string name="classical">Klasszikus</string>
+  <string name="correspondence">Levelező</string>
   <string name="ultraBulletDesc">Rendkívül gyors játszmák: kevesebb, mint 30 másodperc</string>
   <string name="bulletDesc">Nagyon gyors játszmák: kevesebb, mint 3 perc</string>
   <string name="blitzDesc">Gyors játszmák: 3 és 8 perc között</string>

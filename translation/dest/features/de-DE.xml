@@ -29,4 +29,5 @@
   <string name="allFeaturesAreFreeForEverybody">Sämtliche Funktionen sind für alle kostenlos, für immer!</string>
   <string name="ifYouLoveLichess">Falls du Lichess magst,</string>
   <string name="supportUsWithAPatronAccount">unterstütze uns mit einem Patron-Konto!</string>
+  <string name="unlimitedUse" comment="Indicates unlimited use/access to features. Please keep short.&#10;&#10;URL: https://lichess.org/features">Unbegrenzt</string>
 </resources>

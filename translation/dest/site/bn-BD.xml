@@ -215,7 +215,6 @@
   <string name="variantsDescription">খেলার আরও উপায়</string>
   <string name="timeControl">সময় নিয়ন্ত্রণ</string>
   <string name="realTime">সঠিক সময়</string>
-  <string name="correspondence">দীর্ঘ খেলা</string>
   <string name="daysPerTurn">প্রতিটি চালের জন্য বরাদ্দ দিন</string>
   <string name="oneDay">একদিন</string>
   <plurals name="nbSeconds">
@@ -897,6 +896,7 @@
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">ব্লিজ</string>
   <string name="rapid">র‍্যাপিড</string>
   <string name="classical">ক্লাসিক্যাল</string>
+  <string name="correspondence">দীর্ঘ খেলা</string>
   <string name="ultraBulletDesc">অত্যন্ত দ্রুত গেমস: 30 সেকেন্ডেরও কম</string>
   <string name="bulletDesc">খুবই দ্রুত গেমস: 3 মিনিটেরও কম</string>
   <string name="blitzDesc">দ্রুত গেমস: 3 থেকে 8 মিনিট</string>

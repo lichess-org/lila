@@ -211,7 +211,6 @@
   <string name="variantsDescription">Више начина за играње</string>
   <string name="timeControl">Временско ограничење</string>
   <string name="realTime">Игра на време</string>
-  <string name="correspondence">Дописна</string>
   <string name="daysPerTurn">Дана по потезу</string>
   <string name="oneDay">Један дан</string>
   <plurals name="nbSeconds">
@@ -928,6 +927,7 @@
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Блиц</string>
   <string name="rapid">Брзопотезни</string>
   <string name="classical">Класични</string>
+  <string name="correspondence">Дописна</string>
   <string name="ultraBulletDesc">Ненормално брзе партије: мање од 30 секунди</string>
   <string name="bulletDesc">Веома брзе партије: испод 3 минута</string>
   <string name="blitzDesc">Брзе партије: 3 до 8 минута</string>

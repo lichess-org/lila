@@ -217,7 +217,6 @@
   <string name="variantsDescription">Autres façons de jouer</string>
   <string name="timeControl">Cadence</string>
   <string name="realTime">Temps réel</string>
-  <string name="correspondence">Correspondance</string>
   <string name="daysPerTurn">Jours par coup</string>
   <string name="oneDay">Un jour</string>
   <plurals name="nbSeconds">
@@ -953,10 +952,13 @@ Amis jouant : %2$s</string>
   <string name="searchOrStartNewDiscussion">Rechercher ou démarrer une nouvelle conversation</string>
   <string name="edit">Éditer</string>
   <string name="ultraBullet" comment="Probably best left untranslated. Leave it as 'UltraBullet' unless your language has a better word for it.">Ultrabullet</string>
+  <string name="hyperBullet" comment="A very fast time control used by some arena tournaments, faster than Bullet. Games count towards the Bullet rating, so if possible use your translation of 'Bullet' as part of the word. You may keep it as HyperBullet if that is common in your language.">Hyperbullet</string>
   <string name="bullet" comment="Probably best left untranslated. Leave it as 'Bullet' unless your language has a better word for it.">Bullet</string>
+  <string name="superBlitz" comment="A fast time control used by some arena tournaments, between Blitz and Bullet. Games count towards the Blitz rating, so if possible use your translation of 'Blitz' as part of the word. You may keep it as SuperBlitz if that is common in your language.">Superblitz</string>
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Blitz</string>
   <string name="rapid">Rapide</string>
   <string name="classical">Classique</string>
+  <string name="correspondence">Correspondance</string>
   <string name="ultraBulletDesc">Parties éclairs : moins de 30 secondes</string>
   <string name="bulletDesc">Parties extrêmement rapides : moins de 3 minutes</string>
   <string name="blitzDesc">Parties très rapides : de 3 à 8 minutes</string>

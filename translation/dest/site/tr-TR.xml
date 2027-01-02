@@ -217,7 +217,6 @@
   <string name="variantsDescription">Oynamanın daha fazla yolu</string>
   <string name="timeControl">Süre ayarı</string>
   <string name="realTime">Gerçek zaman</string>
-  <string name="correspondence">Yazışma</string>
   <string name="daysPerTurn">Hamle başına gün</string>
   <string name="oneDay">Bir gün</string>
   <plurals name="nbSeconds">
@@ -958,6 +957,7 @@ Oynayan arkadaşlar: %2$s</string>
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Yıldırım</string>
   <string name="rapid">Hızlı</string>
   <string name="classical">Klasik</string>
+  <string name="correspondence">Yazışma</string>
   <string name="ultraBulletDesc">Aşırı hızlı oyunlar: 30 saniyeden daha az</string>
   <string name="bulletDesc">Çok yüksek tempolu oyunlar: 3 dakikadan daha az</string>
   <string name="blitzDesc">Yüksek tempolu oyunlar: 3 ile 8 dakika arası</string>

@@ -2,4 +2,11 @@
 <resources>
   <string name="lichobileNewAppAvailable">Je k dispozícii nová aplikácia Lichess!</string>
   <string name="lichobileNewAppDownload" comment="The parameter links to https://lichess.org/app">Stiahnite si, prosím, novú oficiálnu aplikáciu Lichess na %s.</string>
+  <string name="modActionFeedback">Dobrý deň,
+
+Preverili sme vaše nedávne nahlásenie a prijali sme príslušné opatrenia. Hoci nemôžeme zverejniť podrobnosti o prijatých opatreniach, vážime si vaše nahlásenie.
+
+Ďakujeme vám za pomoc pri udržiavaní Lichessu ako príjemného miesta pre všetkých.</string>
+  <string name="oldAppNoLongerSupportsPuzzles">Táto stará aplikácia už nepodporuje úlohy. Prosím nainštalujte is novú aplikáciu Lichess: %s</string>
+  <string name="xDoesntAcceptNewMessages">%s neprijíma nové správy.</string>
 </resources>

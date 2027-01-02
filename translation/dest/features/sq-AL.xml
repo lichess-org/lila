@@ -27,4 +27,5 @@
   <string name="allFeaturesAreFreeForEverybody">Krejt veçoritë janë falas për këdo, përgjithmonë!</string>
   <string name="ifYouLoveLichess">Nëse e doni Lichess-in,</string>
   <string name="supportUsWithAPatronAccount">Përkrahnani me një llogari Patron!</string>
+  <string name="unlimitedUse" comment="Indicates unlimited use/access to features. Please keep short.&#10;&#10;URL: https://lichess.org/features">E pakufizuar</string>
 </resources>

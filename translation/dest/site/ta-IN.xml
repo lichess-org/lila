@@ -188,7 +188,6 @@
   <string name="variants">திரிபுருக்கள்</string>
   <string name="timeControl">கால வரம்பு</string>
   <string name="realTime">நிகழ்காலம்</string>
-  <string name="correspondence">இசைவு</string>
   <string name="daysPerTurn">ஒரு முறைக்கு எத்தனை நாட்கள்</string>
   <string name="oneDay">ஒரு நாள்</string>
   <plurals name="nbSeconds">
@@ -851,6 +850,7 @@
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">மின்னல்</string>
   <string name="rapid">துரிதம்</string>
   <string name="classical">செவ்வியல்</string>
+  <string name="correspondence">இசைவு</string>
   <string name="ultraBulletDesc">அதிவேகமான ஆட்டங்கள்: 30 வினாடிகளுக்கும் குறைவானது</string>
   <string name="bulletDesc">வேகமான ஆட்டங்கள்: 3 நிமிடங்களுக்கும் குறைவானது</string>
   <string name="blitzDesc">வேகமான விளையாட்டுகள்: 3 முதல் 8 நிமிடங்கள்</string>

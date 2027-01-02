@@ -90,6 +90,7 @@ Zum Beispiel bedeutet ein Tabellenplatz-Durchschnitt von 3% typischerweise das E
   <string name="weekly">Wöchentlich</string>
   <string name="daily">Täglich</string>
   <string name="marathon">Marathon</string>
+  <string name="eliteArena">Elite-Arena</string>
   <string name="onlyTitled">Nur Spieler mit Titel</string>
   <string name="onlyTitledHelp">Für die Teilnahme am Turnier ist ein offizieller Titel erforderlich</string>
   <string name="tournamentPairingsAreNowClosed">Die Turnierpaarungen sind jetzt geschlossen.</string>

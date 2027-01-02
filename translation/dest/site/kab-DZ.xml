@@ -81,7 +81,6 @@
   <string name="variant">Tamzarayt</string>
   <string name="variants">Tamzarayt</string>
   <string name="timeControl">Asenqed n akud</string>
-  <string name="correspondence">Amyaru</string>
   <string name="daysPerTurn">Ussan s nnuba</string>
   <string name="oneDay">Yiwen n wass</string>
   <plurals name="nbHours">
@@ -236,4 +235,5 @@
   <string name="victory">Tarennawt!</string>
   <string name="host">Asenneftaɣ</string>
   <string name="hostColorX">Ini n usenneftaɣ: %s</string>
+  <string name="correspondence">Amyaru</string>
 </resources>

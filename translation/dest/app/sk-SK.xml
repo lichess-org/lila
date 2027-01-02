@@ -10,4 +10,14 @@
   <string name="downloadOnGooglePlay">Stiahnuť na Google Play</string>
   <string name="downloadOnFdroid">Stiahnuť cez F-Droid</string>
   <string name="lichessMobileScreen" comment="Alt text for screenshot of the Lichess mobile app">Obrázok z aplikácie Lichess</string>
+  <string name="asFreeAsLichess">Slobodný ako lichess</string>
+  <string name="builtForTheLoveOfChessNotMoney">Vytvorené z lásky k šachu, nie pre peniaze</string>
+  <string name="noAdsNoTracking">Žiadne reklamy, žiadne sledovanie</string>
+  <string name="entirelyOpenSource" comment="Link to the mobile app source code">Kompletne Open Source</string>
+  <string name="fullyFeatured">Plne vybavený</string>
+  <string name="phoneAndTablet">Mobil a tablet</string>
+  <string name="bulletBlitzClassicalVariants">Bullet, blitz, klasické šachy, varianty</string>
+  <string name="correspondenceChess">Korešpondenčný šach</string>
+  <string name="unlimitedPuzzles">Neobmedzené úlohy</string>
+  <string name="gameAnalysis">Analýza partie</string>
 </resources>

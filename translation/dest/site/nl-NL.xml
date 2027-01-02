@@ -217,7 +217,6 @@
   <string name="variantsDescription">Meer manieren om te spelen</string>
   <string name="timeControl">Speeltempo</string>
   <string name="realTime">Live</string>
-  <string name="correspondence">Correspondentie</string>
   <string name="daysPerTurn">Dagen per zet</string>
   <string name="oneDay">Eén dag</string>
   <plurals name="nbSeconds">
@@ -957,6 +956,7 @@ Vrienden die spelen: %2$s</string>
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Blitz</string>
   <string name="rapid">Rapid</string>
   <string name="classical">Klassiek</string>
+  <string name="correspondence">Correspondentie</string>
   <string name="ultraBulletDesc">Extreem snelle partijen: minder dan 30 seconden</string>
   <string name="bulletDesc">Zeer snelle partijen: minder dan 3 minuten</string>
   <string name="blitzDesc">Snelle partijen: 3 tot 8 minuten</string>

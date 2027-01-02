@@ -215,7 +215,6 @@
   <string name="variantsDescription">Veel võimalusi mängimiseks</string>
   <string name="timeControl">Aja kontroll</string>
   <string name="realTime">Reaalajas</string>
-  <string name="correspondence">Kirimale</string>
   <string name="daysPerTurn">Päevi käiguks</string>
   <string name="oneDay">Üks päev</string>
   <plurals name="nbSeconds">
@@ -948,6 +947,7 @@ Sõbrad mängimas: %2$s</string>
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Välkmale</string>
   <string name="rapid">Kiirmale</string>
   <string name="classical">Klassikaline</string>
+  <string name="correspondence">Kirimale</string>
   <string name="ultraBulletDesc">Ultrakiired mängud: vähem kui 30 sekundit</string>
   <string name="bulletDesc">Ülikiired mängud: vähem kui 3 minutit</string>
   <string name="blitzDesc">Väga kiired mängud: 3 kuni 8 minutit</string>

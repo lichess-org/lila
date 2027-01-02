@@ -184,7 +184,6 @@
   <string name="variants">Տարբերակներ</string>
   <string name="timeControl">Ժամակարգ</string>
   <string name="realTime">Ժամանակով</string>
-  <string name="correspondence">Նամակագրական</string>
   <string name="daysPerTurn">Օրեր քայլի համար</string>
   <string name="oneDay">Մեկ օր</string>
   <plurals name="nbSeconds">
@@ -819,6 +818,7 @@
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Բլից</string>
   <string name="rapid">Արագ</string>
   <string name="classical">Դասական</string>
+  <string name="correspondence">Նամակագրական</string>
   <string name="ultraBulletDesc">Խելահեղորեն արագ պարտիաներ` 30 վայրկյանից պակաս</string>
   <string name="bulletDesc">Շատ արագ պարտիաներ` 3 րոպեից պակաս</string>
   <string name="blitzDesc">Արագ պարտիաներ` 3-ից 8 րոպե</string>

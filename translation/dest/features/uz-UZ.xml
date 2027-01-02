@@ -18,7 +18,7 @@
   <string name="personalOpeningExplorer">Şaxsiy debyutlar bazasi</string>
   <string name="globalOpeningExplorerInNbGames">Global debyutlar bazasi (%s ta öyin!)</string>
   <string name="endgameTablebase">7 donali endşpillar bazasi</string>
-  <string name="downloadOrUploadAnyGameAsPgn">Istalgan öyinni PGN formatida yuklab oliş/yuklaş</string>
+  <string name="downloadOrUploadAnyGameAsPgn">Istalgan öyinni PGN formatida yuklab oliş/qöyiş</string>
   <string name="tvForumBlogTeamsMessagingFriendsChallenges">Blog, forum, jamoalar, TV, xabarlar, döstlar, çorlovlar</string>
   <string name="lightOrDarkThemeCustomBoardsPiecesAndBackground">Yoruğ/qoronğu tema, maxsus taxtalar, donalar va orqa fonlar</string>
   <string name="ultraBulletBulletBlitzRapidClassicalAndCorrespondenceChess">UltraBullet, bullet, blits, rapid, klassik, yozişmali şaxmat</string>

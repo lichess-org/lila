@@ -171,7 +171,6 @@
   <string name="variants">Вариантлар</string>
   <string name="timeControl">Вакыт контроле</string>
   <string name="realTime">Хәзерге вакытта</string>
-  <string name="correspondence">Хат алмашып уйнау</string>
   <string name="daysPerTurn">Бер йөреш вакыты</string>
   <string name="oneDay">Бер көн</string>
   <plurals name="nbSeconds">
@@ -739,6 +738,7 @@
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Блиц</string>
   <string name="rapid">Тиз</string>
   <string name="classical">Классика</string>
+  <string name="correspondence">Хат алмашып уйнау</string>
   <string name="ultraBulletDesc">Гаҗәеп тиз уеннар: 30 секундтан да азрак</string>
   <string name="bulletDesc">Бик тиз уеннар: 3 минуттан да азрак</string>
   <string name="blitzDesc">Тиз уеннар: 3 - 8 минут</string>

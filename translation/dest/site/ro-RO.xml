@@ -226,7 +226,6 @@
   <string name="variantsDescription">Mai multe moduri de a juca</string>
   <string name="timeControl">Controlul de timp</string>
   <string name="realTime">În timp real</string>
-  <string name="correspondence">Corespondență</string>
   <string name="daysPerTurn">Zile pentru o mutare</string>
   <string name="oneDay">O zi</string>
   <plurals name="nbSeconds">
@@ -995,6 +994,7 @@ Prieteni jucând: %2$s</string>
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Blitz</string>
   <string name="rapid">Rapid</string>
   <string name="classical">Clasic</string>
+  <string name="correspondence">Corespondență</string>
   <string name="ultraBulletDesc">Partide incredibil de rapide: mai puțin de 30 de secunde</string>
   <string name="bulletDesc">Partide foarte rapide: mai puțin de 3 minute</string>
   <string name="blitzDesc">Partide rapide: între 3 și 8 minute</string>

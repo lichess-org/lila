@@ -12,10 +12,10 @@
   <string name="teachersX">Öqituvçilar: %s</string>
   <string name="newClass">Yangi sinf</string>
   <string name="closeClass">Sinfni yopiş</string>
-  <string name="removedByX">%s tomonidan öçirilgan</string>
+  <string name="removedByX">%s çiqardi</string>
   <string name="reopen">Qayta oçiş</string>
-  <string name="removeStudent">Öquvçini öçiriş</string>
-  <string name="removedStudents">Öçirildi</string>
+  <string name="removeStudent">Öquvçini çiqariş</string>
+  <string name="removedStudents">Çiqarildi</string>
   <string name="inviteTheStudentBack">Öquvçini qayta taklif qiliş</string>
   <string name="sendAMessage">Barça öquvçilarga habar yuboriş.</string>
   <string name="aLinkToTheClassWillBeAdded">Xabar oxiriga sinf havolasi avtomatik ravişda qöşiladi, şuning uçun uni özingiz yozişingizga hojat yöq.</string>
@@ -85,7 +85,7 @@ Sinfga kiriş uçun havola quyidagiça.</string>
   <string name="students">Öquvçilar</string>
   <string name="progress">Progress</string>
   <string name="noStudents">Hali sinfda öquvçilar yöq.</string>
-  <string name="noRemovedStudents">Öçirilgan öquvçilar yöq</string>
+  <string name="noRemovedStudents">Çiqarilgan öquvçilar yöq</string>
   <string name="overDays">Muddat</string>
   <string name="timePlaying">Öyin vaqti</string>
   <string name="variantXOverLastY">Oxirgi %2$s kunda %1$s</string>
@@ -98,7 +98,7 @@ Sinfga kiriş uçun havola quyidagiça.</string>
   <string name="notifyAllStudents">Barça öquvçilarni xabardor qiliş</string>
   <string name="nothingHere">Hali heç nima yöq.</string>
   <string name="newsEdit1">Barça sinf yangiliklari bitta maydonda.</string>
-  <string name="newsEdit2">Yangi habarlarni tepaga qöşing. Avvalgi yangiliklarni öçirmang.</string>
+  <string name="newsEdit2">Yangi habarlarni tepaga qöşing. Avvalgi yangiliklarni öçirib taşlamang.</string>
   <string name="newsEdit3">Yangiliklarni --- 
 bilan ajrating, u gorizontal çiziqni tasvirlaydi.</string>
   <string name="invite">Taklif etiş</string>

@@ -168,7 +168,6 @@
   <string name="variants">Mga Paglahi-lahi</string>
   <string name="timeControl">Pagkontrol sa oras</string>
   <string name="realTime">Tinoud nga oras</string>
-  <string name="correspondence">Pagsuwatay</string>
   <string name="daysPerTurn">Adlaw kada lihok</string>
   <string name="oneDay">Usa ka adlaw</string>
   <plurals name="nbDays">
@@ -227,4 +226,5 @@
     <item quantity="one">%s Tabla</item>
     <item quantity="other">%s Mga Tabla</item>
   </plurals>
+  <string name="correspondence">Pagsuwatay</string>
 </resources>

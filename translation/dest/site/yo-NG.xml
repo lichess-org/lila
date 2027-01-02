@@ -40,7 +40,6 @@
   <string name="signUp">Forukọsilẹ</string>
   <string name="games">Ere</string>
   <string name="forum">Forum</string>
-  <string name="correspondence">Lẹta</string>
   <string name="time">akoko</string>
   <string name="rating">Rating</string>
   <string name="password">ọrọigbaniwọle</string>
@@ -60,4 +59,5 @@
   <string name="winner">Olubori ọkunrin</string>
   <string name="thankYou">E dupe!</string>
   <string name="victory">Isegun!</string>
+  <string name="correspondence">Lẹta</string>
 </resources>

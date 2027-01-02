@@ -215,7 +215,6 @@
   <string name="variantsDescription">Më tepër mënyra për luajtje</string>
   <string name="timeControl">Kontroll kohe</string>
   <string name="realTime">Kohë reale</string>
-  <string name="correspondence">Korrespondencë</string>
   <string name="daysPerTurn">Ditë për lëvizje</string>
   <string name="oneDay">Një ditë</string>
   <plurals name="nbSeconds">
@@ -939,6 +938,7 @@ Shokë që po luajnë: %2$s</string>
   <string name="edit">Përpunojeni</string>
   <string name="rapid">E shpejtë</string>
   <string name="classical">Klasike</string>
+  <string name="correspondence">Korrespondencë</string>
   <string name="ultraBulletDesc">Lojëra marrëzisht të shpejta: më pak se 30 sekonda</string>
   <string name="bulletDesc">Lojëra shumë të shpejta: më pak se 3 minuta</string>
   <string name="blitzDesc">Lojëra të shpejta: 3 deri në 8 minuta</string>

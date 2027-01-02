@@ -91,6 +91,7 @@ Así, unha clasificación media do 3% significa que tipicamente ficas no 3% supe
   <string name="weekly">Semanal</string>
   <string name="daily">Diaria</string>
   <string name="marathon">Maratón</string>
+  <string name="eliteArena">Arena Elite</string>
   <string name="onlyTitled">Só xogadores titulados</string>
   <string name="onlyTitledHelp">Esixir un título oficial para unirse ó torneo</string>
   <string name="tournamentPairingsAreNowClosed">Os emparellamentos do torneo están pechados.</string>

@@ -192,7 +192,6 @@
   <string name="variants">Afbrigði</string>
   <string name="timeControl">Tímaskorður</string>
   <string name="realTime">Rauntími</string>
-  <string name="correspondence">Bréfskák</string>
   <string name="daysPerTurn">Dagar á leik</string>
   <string name="oneDay">Einn dagur</string>
   <plurals name="nbSeconds">
@@ -869,6 +868,7 @@
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Hraðskák</string>
   <string name="rapid">Atskák</string>
   <string name="classical">Hægskák</string>
+  <string name="correspondence">Bréfskák</string>
   <string name="ultraBulletDesc">Brjálæðislega fljótar skákir: minna en 30 sekúndur</string>
   <string name="bulletDesc">Mjög hraðar skákir: styttri en 3 mínútur</string>
   <string name="blitzDesc">Hraðar skákir: 3 til 8 mínútur</string>

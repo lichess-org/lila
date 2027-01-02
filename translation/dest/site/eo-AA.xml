@@ -215,7 +215,6 @@
   <string name="variantsDescription">Aliaj manieroj ludi</string>
   <string name="timeControl">Temporegado</string>
   <string name="realTime">Reala tempo</string>
-  <string name="correspondence">Korespondo</string>
   <string name="daysPerTurn">Tagoj pomovaj</string>
   <string name="oneDay">Unu tago</string>
   <plurals name="nbSeconds">
@@ -944,6 +943,7 @@ Amikoj ludantaj: %2$s</string>
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Blitz</string>
   <string name="rapid">Rapida</string>
   <string name="classical">Klasika</string>
+  <string name="correspondence">Korespondo</string>
   <string name="ultraBulletDesc">Freneze rapidaj ludoj: malpli ol 30 sekundoj</string>
   <string name="bulletDesc">Tre rapidaj ludoj: malpli ol 3 minutoj</string>
   <string name="blitzDesc">Rapidaj ludoj: 3 ĝis 8 minutoj</string>

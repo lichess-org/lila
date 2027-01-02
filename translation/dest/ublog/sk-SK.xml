@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="community">Komunita</string>
+  <string name="communityBlogs">Komunitné blogy</string>
   <string name="best">Najlepšie</string>
   <string name="all">Všetky</string>
   <string name="byMonth">Poda mesiaca</string>
@@ -10,6 +11,7 @@
   <string name="myLikes">Obľúbené</string>
   <string name="myBlog">Môj blog</string>
   <string name="likedBlogs">Blogové príspevky, ktoré sa Vám páčia</string>
+  <string name="blogPostsByFriends">Príspevky na blogu od priateľov</string>
   <plurals name="blogPosts">
     <item quantity="one">%s blogový príspevok</item>
     <item quantity="few">%s blogové príspevky</item>
@@ -32,6 +34,9 @@
   <string name="createBlogDiscussionHelp">Na fóre sa vytvorí téma, v ktorej budú ľudia môcť komentovať Váš príspevok</string>
   <string name="publishOnYourBlog">Zverejnené na tvojom blogu</string>
   <string name="publishHelp">Ak je toto pole začiarknuté, príspevok bude uvedený na vašom blogu. Ak nie je, bude príspevok uvedený ako súkromný vo forme konceptu</string>
+  <string name="includesPromotedContent">Obsahuje propagovaný/sponzorovaný obsah alebo odporúčacie odkazy</string>
+  <string name="mandatoryForSponsoredContent">Povinné pre sponzorovaný obsah, partnerské odkazy alebo komerčnú reklamu</string>
+  <string name="containsSponsoredContent">Obsahuje sponzorovaný obsah, partnerské odkazy alebo komerčnú reklamu</string>
   <string name="stickyPost" comment="Label for the toggle that can make this blog post sticky.">Prilepiť príspevok</string>
   <string name="stickyPostHelp">Ak zapnuté, tento príspevok bude uvedený ako prvý v posledných príspevkoch vo Vašom profile.</string>
   <plurals name="publishedNbBlogPosts">
@@ -61,7 +66,9 @@
   </plurals>
   <string name="imageAlt">Alternatívny popis obrázka</string>
   <string name="imageCredit">Vlastník obrázka</string>
+  <string name="coverImage">Titulný obrázok</string>
   <string name="deleteBlog">Definitívne vymazať tento blogový príspevok</string>
+  <string name="freeImagesComplyWithLicensing" comment="safeToUseImages&#10;&#10;This is mentioned because the images there are royalty-free, so there is no risk of copyright infringement.">Nasledujúce webové stránky ponúkajú obrázky zadarmo. Uistite sa, prosím, že dodržiavate licenčné podmienky týkajúce sa obrázku, ktorý používate.</string>
   <string name="selectPostTopics">Zvoľte témy o ktorých je Váš príspevok</string>
   <string name="topicChess">Šach</string>
   <string name="topicPuzzle">Hlavolam</string>
@@ -76,9 +83,11 @@
   <string name="topicPosts">%s príspevkov</string>
   <string name="etiquette">Etiketa</string>
   <string name="safeAndRespectfulContent">Prosím, dbajte na to aby vaše príspevky neboli pohoršujúce a rešpektovali ostatných. Nekopírujte príspevky niekoho iného.</string>
+  <string name="noCopyrightedImages">Používajte iba obrázky, na ktoré sa nevzťahujú autorské práva inej osoby.</string>
   <string name="inappropriateContentAccountClosed">Akýkoľvek nevhodný obsah môže mať za následok zrušenie Vášho účtu.</string>
   <string name="blogTips">Naše jednoduché tipy ako písať skvelé blogové príspevky</string>
   <string name="discussThisBlogPostInTheForum">Diskutovať o tomto príspevku na fóre</string>
+  <string name="opinionsExpressedByContributorsAreTheirOwn">Názory vyjadrené prispievateľmi na Lichess sú ich vlastné.</string>
   <string name="youMayAlsoLike">Môže sa vám tiež páčiť</string>
   <string name="youBlockedByBlogAuthor">Autor blogu Vás zablokoval.</string>
 </resources>

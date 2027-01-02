@@ -179,7 +179,6 @@
   <string name="variants">ვარიანტები</string>
   <string name="timeControl">დროითი კონტროლი</string>
   <string name="realTime">ცოცხალ რეჟიმში</string>
-  <string name="correspondence">საკორესპონდენტო</string>
   <string name="daysPerTurn">დღეების რაოდენობა თითო სვლისთვის</string>
   <string name="oneDay">ერთი დღე</string>
   <plurals name="nbSeconds">
@@ -801,6 +800,7 @@
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">ბლიცი</string>
   <string name="rapid">სწრაფი</string>
   <string name="classical">კლასიკური</string>
+  <string name="correspondence">საკორესპონდენტო</string>
   <string name="ultraBulletDesc">გიჟურად ჩქარი თამაში: 30 წამზე ნაკლები</string>
   <string name="bulletDesc">ძალზედ ჩქარი თამაში: 3 წუთზე ნაკლები</string>
   <string name="blitzDesc">ჩქარი თამაში: 3-დან 8 წუთამდე</string>

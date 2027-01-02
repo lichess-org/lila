@@ -185,7 +185,6 @@
   <string name="variants">Variante</string>
   <string name="timeControl">Tydkontrole</string>
   <string name="realTime">Intyds</string>
-  <string name="correspondence">Korrespondensie</string>
   <string name="daysPerTurn">Dae per beurt</string>
   <string name="oneDay">Een dag</string>
   <plurals name="nbSeconds">
@@ -838,6 +837,7 @@ rekenaar analise, kletskamer en deelbare URL te kry.</string>
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Blits</string>
   <string name="rapid">Rapid</string>
   <string name="classical">Klassieke</string>
+  <string name="correspondence">Korrespondensie</string>
   <string name="ultraBulletDesc">Bitter vinnige spelle: minder as 30 sekondes</string>
   <string name="bulletDesc">Baie vinnige spelle: minder as 3 minute</string>
   <string name="blitzDesc">Vinnige spelle: 3 tot 8 minute</string>

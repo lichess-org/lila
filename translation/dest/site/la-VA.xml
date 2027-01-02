@@ -171,7 +171,6 @@
   <string name="variants">variationes</string>
   <string name="timeControl">Temporis curatio</string>
   <string name="realTime">Praesens tempus</string>
-  <string name="correspondence">Epistularis</string>
   <string name="daysPerTurn">Dies per motum</string>
   <string name="oneDay">Unus dies</string>
   <plurals name="nbSeconds">
@@ -676,6 +675,7 @@
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Fulmineus</string>
   <string name="rapid">Rapidus</string>
   <string name="classical">Classicus</string>
+  <string name="correspondence">Epistularis</string>
   <string name="gameVsX">Ludus contra %1$s</string>
   <string name="timeAlmostUp">Tempus paene deest!</string>
   <string name="hangOn">Expecta!</string>

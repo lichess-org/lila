@@ -31,4 +31,5 @@
   <string name="allFeaturesAreFreeForEverybody">Vse funkcije so brezplačne za vse, za vedno!</string>
   <string name="ifYouLoveLichess">Če imate radi Lichess,</string>
   <string name="supportUsWithAPatronAccount">Podprite nas z računom pokrovitelja!</string>
+  <string name="unlimitedUse" comment="Indicates unlimited use/access to features. Please keep short.&#10;&#10;URL: https://lichess.org/features">Neomejeno</string>
 </resources>

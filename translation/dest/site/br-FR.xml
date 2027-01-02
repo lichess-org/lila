@@ -198,7 +198,6 @@
   <string name="variants">Eilstummoù</string>
   <string name="timeControl">Tizh</string>
   <string name="realTime">Amzer wirion</string>
-  <string name="correspondence">Krogadoù war hir dermen</string>
   <string name="daysPerTurn">Deizioù dre fiñvadenn</string>
   <string name="oneDay">Un deiz</string>
   <plurals name="nbSeconds">
@@ -893,6 +892,7 @@
   <string name="edit">Cheñch</string>
   <string name="rapid">Prim</string>
   <string name="classical">Klasel</string>
+  <string name="correspondence">Krogadoù war hir dermen</string>
   <string name="ultraBulletDesc">Krogadoù prim-prim-kenañ: nebeutoc\'h evit 30 eilenn</string>
   <string name="bulletDesc">Krogadoù prim-tre: nebeutoc\'h evit 3 munutenn</string>
   <string name="blitzDesc">Krogadoù prim: etre 3 ha 8 munutenn</string>

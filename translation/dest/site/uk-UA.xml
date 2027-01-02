@@ -236,7 +236,6 @@
   <string name="variantsDescription">Більше способів гри</string>
   <string name="timeControl">Контроль часу</string>
   <string name="realTime">Наживо</string>
-  <string name="correspondence">Заочні</string>
   <string name="daysPerTurn">Днів на хід</string>
   <string name="oneDay">Один день</string>
   <plurals name="nbSeconds">
@@ -1043,6 +1042,7 @@
   <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Бліц</string>
   <string name="rapid">Швидкі</string>
   <string name="classical">Класичні</string>
+  <string name="correspondence">Заочні</string>
   <string name="ultraBulletDesc">Неймовірно швидкі ігри: менш ніж 30 секунд</string>
   <string name="bulletDesc">Дуже швидкі ігри: менш ніж 3 хвилини</string>
   <string name="blitzDesc">Швидкі ігри: від 3 до 8 хвилин</string>
